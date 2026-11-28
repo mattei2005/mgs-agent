@@ -2092,6 +2092,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1576282904009506937",
+      "next_step": "Publish reviewed exact reports and summaries; final GET reconciliation and archive",
+      "objective": "Gerar sete Intradays G006 com resumo financeiro individual; somente leitura",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1576282904009506937/approved-review.json",
+      "state": "prepared_approved_hash_bound;7pairs;149campaigns;42parts+7summaries;freshfinancial28/11/2026_12:07_est;65regressions+5summary+5gate+6archivefixtures_pass;zero_meta_writes",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-11-28T17:17:11+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -10639,12 +10649,12 @@
     {
       "agent": "ares",
       "id": "intake-1576262908906840266",
-      "next_step": "Consumir complete;monitor unico;ultimo batch mesmo request e manutencao final. Foreground somente audita/publica;cron sem mensagens nem limpeza de scratch.",
+      "next_step": "Consumir complete;monitor unico para manutencao final dos originais;conferir conjunto32. Foreground somente audita/publica;cron sem mensagens nem limpeza de scratch.",
       "objective": "Tratar32 videos Kelly US SHEIN EN common",
-      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/phase-02198752657f37bd8508073baefc04cc.json",
-      "state": "24/32 completos;batch7 02198752657f37bd8508073baefc04cc fontes25-28 tratadas/verificadas. cron atual dono midia;complete ativo proc_a64e8f935a8d arquivo/ack/stock. provas/horarios/qa/naming preservados.",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/phase-3bacb0e87f12bf91a4ae9384c80acf09.json",
+      "state": "28/32 completos;ultimo batch 3bacb0e87f12bf91a4ae9384c80acf09 fontes29-32 tratadas/verificadas. cron atual dono midia;complete ativo proc_9932c5e0280a arquivo/ack/stock. provas/horarios/qa/naming preservados.",
       "thread_id": "1576262908906840266",
-      "updated_at": "2026-11-28T17:03:57+00:00"
+      "updated_at": "2026-11-28T17:12:59+00:00"
     },
     {
       "agent": "zeus",
@@ -13008,5 +13018,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T17:03:57+00:00"
+  "updated_at": "2026-11-28T17:17:11+00:00"
 }
