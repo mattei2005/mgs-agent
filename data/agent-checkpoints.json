@@ -11039,12 +11039,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Aguardar autenticação humana da Meta no Chrome PC1; manter job/cadência/escopo; reconciliar recibos antes de retomar H/D e API final. REPORT-INFRA pendente por restrição de entrega manual neste tick.",
-      "objective": "Atualização financeira recorrente ativa; bloqueio humano Meta/passkey",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261128T0802/partial-financial-validation.json",
-      "state": "refresh28nov08:02et parcial: 52 métricas api e invoices outubro atualizadas; h/d preservados. gate real meta/passkey confirmado no mesmo chrome rodolfo em pixels+ax. 8 d atuais pendentes, 35 h sem leitura nova; três abas congeladas intactas;lease livre;nenhum pagamento/billing.",
+      "next_step": "Mesmo supervisor retoma só H/D após rede e superfície exata verificadas, sem bypass do gate humano histórico; API final e validação. REPORT-INFRA pendente por restrição de entrega manual neste tick.",
+      "objective": "Atualização financeira recorrente ativa; recuperar PC1 offline",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261128T1402/partial-financial-validation.json",
+      "state": "refresh28nov14:02et parcial: 52 métricas api e invoices outubro atualizadas; h/d preservados. pc1 offline tailscale e ssh timeout; autenticação atual não verificada. 8 d atuais pendentes, 35 h sem leitura nova; três abas congeladas intactas;lease livre;nenhum pagamento/billing. fila d4ac4624177b2427cc4cd460, retry 2026-11-28t14:12:14.940350-05:00, consumidor existente ativo.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-11-28T13:05:52+00:00"
+      "updated_at": "2026-11-28T19:07:15+00:00"
     },
     {
       "agent": "zeus",
@@ -13018,5 +13018,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T17:23:43+00:00"
+  "updated_at": "2026-11-28T19:07:15+00:00"
 }
