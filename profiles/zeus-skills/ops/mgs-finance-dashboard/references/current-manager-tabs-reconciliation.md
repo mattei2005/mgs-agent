@@ -18,7 +18,7 @@ Rodolfo confirmou que ROI líquido de 1.900% sem gasto de mídia não possui sen
 
 ## Remuneração atual e progresso do piso — aprovação `1548770990954119179`
 
-A correção conceitual de Rodolfo `1548770555963113584` separa comissão calculada de remuneração efetivamente devida. Na visão do gestor, o segundo card atual não mostra mais a comissão teórica como se fosse pagamento: ele mostra `Remuneração atual`, em BRL principal e USD secundário, lida do mesmo registro `COMMISSION_FLOOR` usado por Pagamentos. A tela de Pagamentos permanece inalterada e exibe somente o valor devido, saldo anterior, ajustes/pagamentos e saldo a pagar.
+Separe comissão calculada de remuneração efetivamente devida. Na visão do gestor, o segundo card atual mostra `Remuneração atual`, lida do mesmo registro `COMMISSION_FLOOR` usado por Pagamentos, e não a comissão teórica como se fosse pagamento. Resolva a moeda de apresentação pelo contrato `docs/finance-november-display-currencies.md` da competência: BRL principal/USD secundário descreve o layout histórico, não uma exigência para os períodos com apresentação USD. A política de piso/faixa continua na moeda contratual; converter sua apresentação não muda seus valores nominais. A tela de Pagamentos permanece inalterada e exibe somente o valor devido, saldo anterior, ajustes/pagamentos e saldo a pagar.
 
 Estados visuais automáticos:
 
@@ -56,7 +56,7 @@ Mostrar cinco cards:
 - linha estimada: `Referência 7% estimada = resultado estimado × 7%`;
 - linha estimada: `Referência 10% estimada = resultado estimado × 10%`.
 
-Usar `domain.realized.elapsed_days`; fallback somente para o dia do cutoff da própria competência. Zero dias preenchidos mantém a estimativa indisponível. Todos os cards exibem USD principal e BRL secundário pela cotação da competência. O piso permanece na regra de pagamento e não muda a comissão/faixa mostrada no segundo card.
+Usar `domain.realized.elapsed_days`; fallback somente para o dia do cutoff da própria competência. Zero dias preenchidos mantém a estimativa indisponível. Resolva a exibição monetária pelo contrato da competência em `docs/finance-november-display-currencies.md`; não restaure BRL secundário nos períodos com apresentação USD. A descrição acima da comissão teórica no segundo card é histórica: para o card atual, use a seção **Remuneração atual e progresso do piso**, incluindo o piso no valor devido. Preserve as referências percentuais estimadas como alternativas explicativas, não como pagamentos.
 
 Relatório e readback: `/root/mgs-agent/reports/finance-manager-card-formula-1548174919920128083.md`.
 

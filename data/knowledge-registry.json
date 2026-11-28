@@ -10809,6 +10809,24 @@
       "updated_at": "2026-09-08T01:44:30+00:00"
     },
     {
+      "canonical_key": "finance.payroll.usd-target-proposal",
+      "canonical_source": "docs/finance-november-display-currencies.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-11-28T15:14:36+00:00",
+      "id": "FINANCE-KEEP-BRL-TARGETS-1576254770933538957",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Metas permanecem em BRL; proposta de metas nominais USD encerrada",
+      "updated_at": "2026-11-28T15:14:36+00:00"
+    },
+    {
       "canonical_key": "finance-system.summary-layout-refresh",
       "canonical_source": "docs/finance-system-product-direction.md",
       "consumers": [
@@ -18431,5 +18449,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-27T17:30:23+00:00"
+  "updated_at": "2026-11-28T15:14:36+00:00"
 }

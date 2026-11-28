@@ -15,6 +15,13 @@ metadata:
 
 Audit and validate MGS financial rules and govern the finance-system initiative without treating visually valid formulas as financially correct.
 
+## Recall and close remuneration-policy decisions
+
+1. For questions about previously discussed targets, read the matching registry entry and initiative checkpoints, then their canonical decision sources. Filter by the finance initiative, remuneration or currency-policy key before returning results; print only matching records and short source sections, not the whole registry or every finance reference.
+2. Separate the **active calculation policy**, **display currency**, and **unapproved proposal**. A dashboard shown in USD does not make its BRL floor or commission threshold fixed in USD. Lead with whether the proposal was implemented or remains pending; give the inclusive bracket boundary and whether the rate applies to the whole result only as needed to explain the answer.
+3. When Rodolfo chooses to retain the existing policy, resolve that choice against the rule just explained. Close the proposal without changing financial inputs, code, currency presentation or effective dates, and without requesting new target values. Preserve separately approved exceptions; retaining the general policy does not revoke them.
+4. Record the decision in the existing canonical source and close every checkpoint still advertising that proposal as pending. Preserve the old proposal as explicitly superseded history, not a competing active instruction. Validate the registry and exact checkpoint readbacks, then confirm briefly that the rule remains and the proposal is closed; do not present documentation closure as a new financial deployment.
+
 ## Explain a verified defect before seeking repair approval
 
 When Rodolfo says he already deleted an item, distinguish **his completed deletion**, **any remaining financial effect**, and **a stale name still offered by the interface**. Acknowledge the confirmed deletion first; do not imply that he needs to delete it again. Name the exact screen/control that still shows it and state whether any amount is affected.

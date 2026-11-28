@@ -43,7 +43,11 @@ Textos livres e provas originais não são reescritos para inventar moedas. Camp
 - Concluído e validado em produção: 148 vistas HTTPS, 218 controles Decimal, 28 recusas esperadas por escopo e 19 destinos por hash. Sessão temporária encerrada com replay do token original recusado. Inventário e REPORT-INFRA `1575313446390472786` lidos de volta. Evidência final: `reports/finance-usd-display-1575226305702797474.md`.
 - Nenhuma migração monetária, transferência bancária ou lançamento financeiro produtivo integra este pacote.
 
-## Fila posterior, separada desta publicação
+## Decisão final sobre metas — Rodolfo1576254770933538957
+
+Na thread `1545426987756298340`, Rodolfo decidiu: “vou manter o que era antes.” Fica encerrada, sem implementação, a proposta de fixar piso e patamar nominal em USD. Mantém-se a política ativa `finance.payroll.threshold-and-effective-period`: para gestor ativo, abaixo de R$100.000 de resultado líquido mensal, maior entre R$3.000 e 7%; a partir de R$100.000 inclusive, 10% sobre todo o resultado, sem somar piso. Inativo permanece zero. A apresentação em USD desde novembro e as exceções aprovadas permanecem intactas; os equivalentes usam o câmbio da competência. Não há alteração de valores financeiros, código, percentuais ou vigência. Esta decisão supersede somente a pendência do ponto2 registrada abaixo, preservada como histórico.
+
+## Fila posterior histórica, encerrada pela decisão acima
 
 Rodolfo `1575238236975014088` pediu concluir este trabalho antes de:
 

@@ -6976,12 +6976,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-PENDING-1575364424246763643",
-      "next_step": "Ponto1 encerrado,não reaplicar/não excluir dados. Ponto2: discutir e confirmar piso/meta nominalUSD,percentuais e vigência antes de qualquer mudança financeira.",
-      "objective": "Ponto1 correção visual dos beneficiários encerrada;ponto2 metasUSD separado",
-      "source": "docs/finance-retired-payees-oct-nov.md;reports/finance-retired-payees-1575374541897601075.md;apps/finance-system/private/payment-party-filter-1575374541897601075/acceptance.json",
-      "state": "point1_completed_validated:approval1575374541897601075,releasecommitted;node320/python259;stage38prod38;326scenarios40historyledgeridentical;hashes3verified;sessionclosed;point2notapplied",
-      "thread_id": "1575312872190382223",
-      "updated_at": "2026-11-26T05:26:51+00:00"
+      "next_step": "Nenhum: Rodolfo1576254770933538957 manteve a regra BRL; não implementar metas nominais USD. Ponto1 já concluído.",
+      "objective": "Encerrar pontos1 e2 preservando regra de remuneração BRL",
+      "source": "docs/finance-november-display-currencies.md",
+      "state": "completed",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-11-28T15:14:36+00:00"
     },
     {
       "agent": "zeus",
@@ -7316,12 +7316,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-USD-NOV-1575226305702797474",
-      "next_step": "Somente ponto2 permanece:discutir piso/meta nominalUSD,percentuais evigência. Ponto1 concluído no checkpointZEUS-FINANCE-PENDING-1575364424246763643;nenhuma exclusão adicional pendente.",
-      "objective": "ApresentaçãoUSD/CAD concluída;vestígioGustavo/Rafael encerrado;metasUSD ainda separadas",
-      "source": "docs/finance-november-display-currencies.md;docs/finance-retired-payees-oct-nov.md;reports/finance-usd-display-1575226305702797474.md;reports/finance-retired-payees-1575374541897601075.md",
-      "state": "completed_validated;currency display published and bounded payee visual fix1575374541897601075 also completed;no monetary policy change",
+      "next_step": "Nenhum: manter apresentação USD/CAD e política BRL vigente, conforme Rodolfo1576254770933538957.",
+      "objective": "Apresentação USD/CAD concluída; pontos posteriores encerrados",
+      "source": "docs/finance-november-display-currencies.md",
+      "state": "completed",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-11-26T05:26:51+00:00"
+      "updated_at": "2026-11-28T15:14:36+00:00"
     },
     {
       "agent": "zeus",
@@ -12998,5 +12998,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T13:05:52+00:00"
+  "updated_at": "2026-11-28T15:14:36+00:00"
 }
