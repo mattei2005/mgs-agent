@@ -10639,12 +10639,12 @@
     {
       "agent": "ares",
       "id": "intake-1576262908906840266",
-      "next_step": "Acompanhar complete atual;nao repetir tratamento. Depois monitor unico e proximo batch mesmo request;auditoria integral32 e entrega mapa;recovery supersede erro de publicacao anterior apos sucesso",
+      "next_step": "Consumir mesmo complete e depois monitor unico; continuar batches do mesmo request ate32. Foreground somente audita/publica;cron nao publica nem limpa scratch compartilhado. Preservar provas e primeiros horarios.",
       "objective": "Tratar32 videos Kelly US SHEIN EN common",
-      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/reconcile-publish-de1adab946dbe9caca1da9d44bb7f5b0.json",
-      "state": "8 completos;batch3 quatro tratados. source_changed_during_read diagnosticado metadata;3leituras com streams estabilizados;2requests nativos iguais aos jobs locais reconciliados sem republicacao;backup/fingerprint/readback preservados. mesmo complete em proc_30aae42c3b2c;foreground dono midia e publicacao",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/phase-b22818c8743c3bb87e8f431ab90ce453.json",
+      "state": "12/32 completos; batch4 b22818c8743c3bb87e8f431ab90ce453 fontes13-16 tratadas e hashes/qa/plano reutilizados e verificados. cron atual dono da midia; complete ativo handle proc_9fccf6020779, fase arquivo/ack/stock; nao repetir tratamento.",
       "thread_id": "1576262908906840266",
-      "updated_at": "2026-11-28T16:24:09+00:00"
+      "updated_at": "2026-11-28T16:34:47+00:00"
     },
     {
       "agent": "zeus",
@@ -13008,5 +13008,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T16:24:09+00:00"
+  "updated_at": "2026-11-28T16:34:47+00:00"
 }
