@@ -1,0 +1,155 @@
+{
+  "operation_key": "d4ac4624177b2427cc4cd460",
+  "source_key": "native:zeus:2ee720363d7d:20261128T1402",
+  "mode": "resume_safe",
+  "checked_at": "2026-11-28T15:45:19.562189-05:00",
+  "authority": [
+    {
+      "message_id": "1563960055504838767",
+      "thread_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "content": "Faz entao",
+      "GET_verified": true
+    },
+    {
+      "message_id": "1563960345826037821",
+      "thread_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "content": "Eu quero que a planilha seja atualizada 3x por dia\n1x por volta das 8am, \n2x por volta das 2pm\n3x por volta das 9pm",
+      "GET_verified": true
+    },
+    {
+      "message_id": "1575022093777637377",
+      "thread_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "content": "isso ai mantem entao a atualizacao do cron apenas na aba com contas com saldo.",
+      "GET_verified": true
+    },
+    {
+      "message_id": "1575252034100138135",
+      "thread_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "content": "conta de anuncio adicionada nova na BM\nincluir na planilha\nMavroa-US-SHEIN-ES-07-G004\n1770569568407466\n\npode por na aba com saldo pois o joe vai comecar a usar ela hoje e vai ter cobrancas.",
+      "GET_verified": true
+    },
+    {
+      "message_id": "1570815017794674749",
+      "thread_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "content": "sei la, resolve ai o que tiver que resolver.",
+      "GET_verified": true
+    },
+    {
+      "message_id": "1569193434189668453",
+      "thread_id": "1569185140502954077",
+      "author_id": "344196393512075265",
+      "content": "pode implementar entao as correcoes e prevencoes de tudo.",
+      "GET_verified": true
+    }
+  ],
+  "ownership": {
+    "supervisor": "supervisor:1829672",
+    "worker": {
+      "pid": 1830759,
+      "start_ticks": "40747795",
+      "started": 1795898587.7472484,
+      "state": "running"
+    },
+    "financial_workers": [],
+    "fire_claim": null,
+    "writer_free": true,
+    "pc1_lease_absent": true
+  },
+  "source": {
+    "completed_layers": [
+      "funding",
+      "invoices",
+      "metrics",
+      "source_to_sheet_readback"
+    ],
+    "contract_hash": "d5a6d274c446ed023710223f25d8c149737300e3de60ee43be1d0244b5229f60",
+    "financial_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261128T1402/partial-financial-validation.json",
+    "job_id": "2ee720363d7d",
+    "kind": "native",
+    "pending_account_ids_D": [
+      "1062446663435585",
+      "1635726541410028",
+      "2323706575049143",
+      "1547524853816263",
+      "1867022354284742",
+      "1414197490675732",
+      "1543098427832443",
+      "2852476828464907"
+    ],
+    "pending_account_ids_H": [
+      "1542257646409395",
+      "1062887799996139",
+      "814915838330687",
+      "1034081997659047",
+      "1498990138663094",
+      "1526280818302320",
+      "1877104513669062",
+      "2031917360813819",
+      "1419148446852410",
+      "1018267074603840",
+      "897046653487466",
+      "1754588462350629",
+      "1492168699397108",
+      "1736068407518263",
+      "536294549227786",
+      "1085117577390237",
+      "908704754163659",
+      "1753257812779707",
+      "869857549542755",
+      "4511685129081248",
+      "1744611463000838",
+      "1001115192056600",
+      "1245683183659911",
+      "1851640026221079",
+      "1663268201836138",
+      "2633813727134360",
+      "937846586033361",
+      "1829406761389732",
+      "1107653168698121",
+      "7840111366055613",
+      "781612907182683",
+      "787796726891306",
+      "1583000095650153",
+      "1600310064116258",
+      "2429758060563333"
+    ],
+    "pending_cause": "pc1_offline_transport_timeout",
+    "pending_layers": [
+      "H_accounts_outstanding_balance",
+      "D_current_payment_instrument",
+      "final_API_reconciliation_and_validation"
+    ],
+    "profile": "zeus",
+    "resource": "pc1",
+    "resume_policy": "Same occurrence and live active contract only. Reconcile native fire claim, writer, later receipts and ledger before input or writes; preserve original times. First prove network, same Rodolfo Chrome and BM plus native dialogues read-only. Prior Meta passkey gate remains historical and may require human authentication; never bypass or assume resolved. Resume only missing H/D, then final API and independent validation. No repeat funding/invoices, new cron, parallel writer, archive reads or writes, billing or payments. Do not use a future slot as completion of this occurrence. No duplicate business notice from agent.",
+    "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261128T1402",
+    "scheduled_at": "2026-11-28T14:02:00-05:00",
+    "thread_id": "1563926766286803004",
+    "time_sensitive": false
+  },
+  "authored_sheet_parity": {
+    "554305337": true,
+    "271321738": true,
+    "794137639": true,
+    "1293802358": true
+  },
+  "active_accounts": 52,
+  "evidence_hashes": {
+    "partial-financial-validation.json": "d7f9f1fdb56fc458ce7fa3527d6911bef2ebb17eb13a2da24b079eb45421c247",
+    "partial-full-workbook-readback.json": "68522b79d3225deb5f9c0d94674b33c7ae87d50d81fed2e8dc37669ed380b821",
+    "pc1-card-ledger.json": "4e9473b13c0d8eeb85090ec097f49fad791f9e58018bc0c7e577446cee5692a5",
+    "pc1-pay-now-ledger.json": "906afcbd6985c94e682820890a5763bb00311e77aa0ac6af0dfb2fae46610dee"
+  },
+  "pc1": {
+    "Online": true,
+    "Active": false,
+    "LastSeen": "2026-11-28T19:10:00.1Z"
+  },
+  "business_writes": 0,
+  "status": "reconciled_desktop_preflight_pending"
+}
