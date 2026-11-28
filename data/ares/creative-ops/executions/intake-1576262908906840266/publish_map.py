@@ -19,7 +19,7 @@ assert req('GET','/users/@me')['id']==BOT
 partial='--partial' in sys.argv;apply='--apply' in sys.argv
 registry=b.read_json(b.DATA/'flat-intake-requests.json')['requests'][RID];received={s['id'] for s in registry['sources']};assert len(received)==32
 claims=sorted([v for v in b.read_json(b.DATA/'intake-state.json')['claims'].values() if v['batch'].get('flat_request_id')==RID],key=lambda v:v['claimed_at'])
-proofdoc=b.read_json(P/('partial-audit.json' if partial else 'final-audit.json'));proofs={x['source_id']:x for x in proofdoc['proofs']}
+proofdoc=b.read_json(P/'partial-audit.json' if partial else P/'foreground-audit/final-audit.json');proofs={x['source_id']:x for x in proofdoc['proofs']}
 assert set(proofs)<=received and all(x.get('permanent_verified') is True and x.get('metadata_clean_verified') is True for x in proofs.values())
 if not partial:assert registry['status']=='complete' and proofdoc['status']=='complete' and set(proofs)==received
 published=set()

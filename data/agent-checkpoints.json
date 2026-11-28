@@ -2093,12 +2093,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1576282904009506937",
-      "next_step": "Publish reviewed exact reports and summaries; final GET reconciliation and archive",
+      "next_step": "Concluido; nao reenviar. Atraso GAM/SB 67-68min nas contas com atividade; Boostingecon sem atividade e atraso n/d. Novo pedido exige fontes novas. Campanhas budgets e agendas preservados.",
       "objective": "Gerar sete Intradays G006 com resumo financeiro individual; somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1576282904009506937/approved-review.json",
-      "state": "prepared_approved_hash_bound;7pairs;149campaigns;42parts+7summaries;freshfinancial28/11/2026_12:07_est;65regressions+5summary+5gate+6archivefixtures_pass;zero_meta_writes",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1576282904009506937/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;149campaigns;42integralparts+7summaries;49unique_messages;cutoff28/11/2026_12:07_est;usd;zero_meta_writes;archive_bytes_hashes_verified;65regressions+5summary+5gate+6archivechecks_pass",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-11-28T17:17:11+00:00"
+      "updated_at": "2026-11-28T17:19:22+00:00"
     },
     {
       "agent": "ares",
@@ -10649,12 +10649,12 @@
     {
       "agent": "ares",
       "id": "intake-1576262908906840266",
-      "next_step": "Consumir complete;monitor unico para manutencao final dos originais;conferir conjunto32. Foreground somente audita/publica;cron sem mensagens nem limpeza de scratch.",
-      "objective": "Tratar32 videos Kelly US SHEIN EN common",
-      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/phase-3bacb0e87f12bf91a4ae9384c80acf09.json",
-      "state": "28/32 completos;ultimo batch 3bacb0e87f12bf91a4ae9384c80acf09 fontes29-32 tratadas/verificadas. cron atual dono midia;complete ativo proc_9932c5e0280a arquivo/ack/stock. provas/horarios/qa/naming preservados.",
+      "next_step": "Nenhuma pendencia organizacional;nao repetir tratamento/arquivo/mapa nem reabrir por notificacoesatrasadas. Resumo nativo final na origem com links READY/LEGACY e ressalvas de conteudo. Uso em campanha exige pedido e gates proprios.",
+      "objective": "Tratar32 videos Kelly US SHEIN EN common e entregar mapa integral",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1576262908906840266/foreground-audit/final-audit.json",
+      "state": "concluido request0989bc1893d15c9e639d92e704475f36 complete8batches32novos0duplicatas0pendencias;auditoria independente foreground32 originais nativos mesmosids+rawproviderlegacy+cleanproviderready fullsha bytes clean=true e reservas kellyares_eligible=false. mapa32 publicado12+20 em4partes e cada mensagem relida, cobertura exataids. midia local transitoria removida apos auditoria e liberacao do scheduler;provas duraveis preservadas. recovery batch3 conciliou2 registros locais sem republicacao;report-infra1576277072995950694 relido. ressalvas por fonte preservadas sem reedicao.",
       "thread_id": "1576262908906840266",
-      "updated_at": "2026-11-28T17:12:59+00:00"
+      "updated_at": "2026-11-28T17:23:43+00:00"
     },
     {
       "agent": "zeus",
@@ -13018,5 +13018,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-28T17:17:11+00:00"
+  "updated_at": "2026-11-28T17:23:43+00:00"
 }
