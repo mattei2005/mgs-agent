@@ -12189,12 +12189,12 @@
     {
       "agent": "ares",
       "id": "shein-1576412361365921814",
-      "next_step": "Obter aceite de Kelly na origem para as sete omissoes nao confirmadas; validar binding/receipt reviewed_copy_omissions do mesmo request; retomar somente QA restante/ativacao pelo runner original, cadastrar UTMs na SB e fechar por readback integral, sem recriar.",
+      "next_step": "Pedido concluido; inicio futuro configurado. Sem nova criacao, reativacao ou recadastro SB. Entrega e gasto nao comprovados nesta verificacao.",
       "objective": "Duplicar C322 cinco vezes na conta Yolokfx-US-SHEIN-EN-03-G005, USD150/dia por campanha e Cost per result goal USD0.80.",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1576412361365921814/feature-diagnostic.json",
-      "state": "aguardando_review_material: c323-c327 criadas paused, 5 conjuntos e 10 anuncios; usd750/dia configurados e cost_cap 80 centavos conferidos por get. inicio configurado 29/11/2026 00:00 america/new_york, sem ativacao. em 10/10 anuncios a api omite 7 recursos opt_in da fonte: image_animation, image_brightness_and_contrast, image_templates, image_text_translation, image_touchups, image_uncrop, video_uncrop. sem changed ou added_rejected. qa renderizado parcial 2/5 campanhas; core complete_paused; preservar todos ids e selos.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1576412361365921814/completion-receipt.json",
+      "state": "complete_future_active: c323, c324, c325, c326, c327; 5 campanhas, 5 conjuntos e 10 anuncios active. qa semantico e renderizado integral; ids iguais ao checkpoint; sem recriacao. usd150/dia cada, lote usd750/dia; cost_cap usd0.80. inicio 29/11/2026 00:00 america/new_york preservado. sete omissoes de api aceitas por kelly em 1576413988139311196; flags opcionais age/gender omitidas e posts novos. sb: 5 utm_campaign e 5 utm_adgroup cadastrados, http201 e gaminsert=ok nas duas chaves; reconferencia independente indisponivel. budget ativo da conta usd10120/dia por get.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-11-29T01:46:09+00:00"
+      "updated_at": "2026-11-29T01:52:37+00:00"
     },
     {
       "agent": "ares",
@@ -13038,5 +13038,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-29T01:46:09+00:00"
+  "updated_at": "2026-11-29T01:52:37+00:00"
 }
