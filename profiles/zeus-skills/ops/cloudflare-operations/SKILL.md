@@ -107,6 +107,12 @@ For a safe capability smoke test after Rodolfo's Critical Subset confirmation:
 
 A token created through the API is a sub-token and cannot itself receive permission to manage other tokens. Cloudflare rejects that recovery-token pattern with error `1001: sub-token is not allowed to have permissions to manage other tokens`. Do not rely on an API-created token as rollback authority for editing the only token-management credential. Require either an independently dashboard-created management credential or a new Critical Subset confirmation for an atomic self-update with manual dashboard rollback if access is lost.
 
+## New-domain nameservers and onboarding preflight
+
+- For an account's “DNS” during domain purchase, distinguish registrar **nameservers** from an **A record**. Give only the pair verified on the target zone, never a pair borrowed from another domain in the account; an unseen target has no verified assignment through that access.
+- Separate domain registration, registrar delegation, zone activation, origin readiness and public HTTPS in status reports; none proves the next stage. Keep nameserver-only questions read-only and bounded to the target.
+- For exact-zone API lookup, two-resolver SERVFAIL diagnosis and onboarding acceptance, load `references/domain-onboarding.md`.
+
 ## Zone Resolution
 
 Cloudflare zones are usually apex domains. For a requested hostname:

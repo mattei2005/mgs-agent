@@ -35,7 +35,9 @@ Do not use this for normal editorial WordPress posting, REC/P1 publication, or g
 
 ## Architecture Pattern
 
-Preferred architecture:
+Choose the branch before applying migration or validation steps. For **lead-capture quizzes**, use the REST/SMS architecture below. For **direct-traffic LPs with no lead capture**, WordPress is the editing/publishing control plane and the public route is a generated physical `index.html`; do not remove those intentional static files as rewrite conflicts, or add lead/SMS requirements. Resolve the active plugin and contract from the canonical acquisition source rather than inferring architecture from the word “quiz”.
+
+Preferred lead-capture architecture:
 
 1. Public quiz URL served by WordPress/plugin rewrite, not a physical static folder.
 2. Frontend quiz submits lead to WordPress REST endpoint.
@@ -58,7 +60,17 @@ Recommended split:
 - Reference: balance monitoring and manual-recharge alerts — `references/sms-funnel-balance-monitor.md`.
 - Template/checklist: repeatable execution — e.g. `templates/sms-funnel-test-matrix.md`.
 
+## Direct-traffic LP discovery and URL delivery
+
+1. For “which URLs did we create?”, consult the institutional registry/checkpoint and the pointed-to acquisition source before broad history or repository searches. Recover the exact entry domain, route pattern, visual models, active gestor variants, public language and CTA destination; the entry domain may differ from the editorial REC domain.
+2. State the full gestor/model scope before showing an example. When Rodolfo asks for **all links**, expand only the verified active combinations in code, verify uniqueness and the count against the source manifest, and deliver clickable URLs grouped by gestor with V1/V2/V3 labels. Do not substitute one gestor's examples for the complete request or infer that all combinations exist from a naming convention alone.
+3. Separate historical deployment evidence from current availability. A stored successful validation establishes what was deployed then; claim that a link works now only after a current public check. Generated URLs that are not yet deployed must be labeled proposed, not published.
+4. For a new LP entry domain, preserve the original editorial installation and destination REC. Inventory the source's active model-by-gestor matrix before copying: requesting parity across all gestores can require completing missing variants on the **new** domain without activating them on the origin. Keep public language explicit; `/us/` identifies country and does not imply English.
+5. For direct LP acceptance, check generated static files, public/mobile rendering, the selected model and language, real CTA navigation and parameters preserved exactly once. Do not apply lead-row/SMS checks to this no-lead branch. For nameserver and new-zone preflight, load `cloudflare-operations`; a proposed hosting package is not a completed deployment.
+
 ## Operational Workflow
+
+The lead-capture workflow below applies to the REST/SMS branch; use the direct-LP rules above for static no-lead pages.
 
 ### 1. Preflight
 
