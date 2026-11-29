@@ -2,6 +2,8 @@
 
 Use para guard, proveniência ou ativação pendente. Mídia/cópias: `general-campaign-fast-route.md`. Handoff de miniaturas e erro regional 3858634: `video-handoff-and-regional-compliance.md`.
 
+No aceite, use `message_digest` nas mensagens reais e `content_digest(receipt)` no grant: o hash do binding isolado não protege a aprovação. Releia o índice sob lock e preserve os demais grants na escrita atômica.
+
 ## 1. Classificar a camada antes de corrigir
 
 ### Pedido para hoje e ativação manual informada
