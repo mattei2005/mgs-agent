@@ -104,5 +104,20 @@
   "source_config_unchanged": true,
   "static_published_count": 18,
   "assets_imported_count": 7,
-  "plugin_version": "1.2.1"
+  "plugin_version": "1.2.1",
+  "origin_http_ok": 18,
+  "origin_assets_ok": 9,
+  "origin_mobile_ok": 18,
+  "origin_browser_clicks_ok": 3,
+  "stored_admin_credential_validated": true,
+  "stored_database_credential_validated": true,
+  "state": "blocked_human_nameserver_change",
+  "remaining": [
+    "registrar NS chan/kipp",
+    "zone activation",
+    "origin TLS certificate",
+    "public HTTPS 18 routes/mobile/clicks",
+    "authenticated HTTP panel"
+  ],
+  "public_https_verified": false
 }

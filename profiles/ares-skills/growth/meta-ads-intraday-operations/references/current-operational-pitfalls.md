@@ -139,6 +139,13 @@ Um `croniter` timezone-aware pode não avançar corretamente em uma transição 
 3. Reconcilie a cobertura após a retomada pelos pares conta/thread, IDs selecionados e fontes exigidas; confira novamente a cobertura RPS por ID antes de materializar. Preserve os horários originais das fontes recuperadas e informe o intervalo real de cortes financeiros do lote, pois completar uma conta depois não renova as demais.
 4. Valide o reuso com uma fixture de uma conta completa e outra com fonte faltante: a completa deve conservar bytes e timestamps, e somente a leitura ausente deve ser chamada. Inclua uma captura UI já completa e exija que não seja reaberta; retorno zero do processo não substitui a conferência dos artefatos.
 
+### Ordem dos testes e da aprovação antes de publicar
+
+1. Separe regressões independentes de testes que consomem artefatos do request. Execute primeiro as suítes financeiras, de layout, resumo e arquivo; depois materialize e revise o relatório completo. Não execute um teste do gate que lê `approved-review.json` antes de gerar essa aprovação: arquivo ausente nesse ponto comprova dependência não satisfeita, não reprovação do conteúdo.
+2. Grave os recibos de revisão e cobertura integral; só então execute o preparador de aprovação com os hashes atuais. Após a aprovação, rode os testes positivos e negativos do gate, incluindo request incorreto, binding ausente e hash alterado. Não faça o preparador depender do resultado desses testes posteriores, pois isso criaria um ciclo aprovação → teste → aprovação.
+3. Antes do transporte, exija conjuntamente os recibos das regressões, da revisão aprovada e dos testes do gate, todos do request atual. Confira os artefatos e seu status mesmo quando o launcher retornar zero; o código de saída externo isolado não prova que a etapa interna produziu seu recibo. Encadeie as fases por pré-requisitos explícitos, não apenas por comandos em sequência.
+4. Se somente um teste foi chamado fora de ordem, retome esse teste depois de satisfazer seu pré-requisito; preserve fontes e texto já revisados. Se ele revelar mudança real de conteúdo, refaça revisão, aprovação e testes do gate sobre os novos hashes antes de qualquer POST.
+
 ### Retomada de renderização com refresh remoto
 
 - Ao reutilizar o arquivador de uma rodada recuperada, inclua `refresh-diagnostic-*.json` somente quando os arquivos realmente existirem no request atual. A rota normal pode concluir o refresh sem diagnósticos; não torne esses artefatos opcionais de recuperação pré-requisitos do arquivo. Mantenha obrigatórios manifests, fontes, modelos e recibos exigidos; teste ausência, cobertura parcial e cobertura completa dos diagnósticos e retome apenas o arquivo, sem nova coleta ou publicação.
