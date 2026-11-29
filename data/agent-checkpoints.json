@@ -2113,12 +2113,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1576427335681314869",
-      "next_step": "Refresh de configuracao, render e QA completo antes de publicar",
+      "next_step": "Concluido; nao reenviar. Atraso GAM/SB 41min nas contas com atividade; Boostingecon sem atividade e atraso n/d. Novo pedido exige fontes novas. Campanhas budgets e agendas preservados.",
       "objective": "Nova coleta e entrega de sete Intradays G006 com resumo financeiro por conta, somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/intraday-1576427335681314869/request.json",
-      "state": "collected_http_and_ui;7pairs;149campaigns;zero_meta_writes",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1576427335681314869/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;149campaigns;42integralparts+7summaries;49unique_messages;cutoff28/11/2026_21:40_est;usd;zero_meta_writes;264archive_files_bytes_hashes_verified;65regressions+5summary+5gate+6archive+7content_review_tests_pass",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-11-29T02:42:28+00:00"
+      "updated_at": "2026-11-29T02:50:16+00:00"
     },
     {
       "agent": "ares",
@@ -5760,6 +5760,16 @@
       "state": "7/8 active por get integral; excecoes pausadas; invariantes preservados",
       "thread_id": "1558134300325716050",
       "updated_at": "2026-11-23T05:11:19+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1576427738544480288",
+      "next_step": "Preparar e validar reativacao29novembro2026 00hEST, mesmos IDs",
+      "objective": "Pausar 43 campanhas nominais Yolokfx08 G006 e reativar29novembro2026 00hEST status-only",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1576427738544480288/activation.json",
+      "state": "paused_activation_pending",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-11-29T02:48:51+00:00"
     },
     {
       "agent": "zeus",
@@ -13058,5 +13068,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-29T02:42:28+00:00"
+  "updated_at": "2026-11-29T02:50:16+00:00"
 }
