@@ -12198,6 +12198,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1576416420475047997",
+      "next_step": "Obter aceite especifico de Kelly na origem para as sete omissoes; registrar e validar reviewed_copy_omissions do mesmo request; concluir QA restante e ativacao central dos mesmos IDs, cadastrar UTMs na SB e verificar lote integral. Nao recriar nem transferir aceite de outro lote.",
+      "objective": "Duplicar C320 cinco vezes na Yolokfx-US-SHEIN-EN-03-G005, USD150/dia cada, Cost per result goal USD0.75.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1576416420475047997/feature-diagnostic.json",
+      "state": "aguardando_review_material: c328, c329, c330, c331, c332 criadas paused; 5 conjuntos e 10 anuncios conferidos por get; usd150/dia cada, total usd750/dia configurado; cost_cap usd0.75. inicio configurado 29/11/2026 00:00 america/new_york. api omite em 10/10 anuncios image_animation, image_brightness_and_contrast, image_templates, image_text_translation, image_touchups, image_uncrop, video_uncrop; fonte fresca opt_in; sem changed ou added_rejected. core complete_paused e qa renderizado parcial 2/5. preservar ids e selos; aceite anterior de c323-c327 nao cobre este novo lote.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-11-29T02:00:49+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13038,5 +13048,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-29T01:52:37+00:00"
+  "updated_at": "2026-11-29T02:00:49+00:00"
 }
