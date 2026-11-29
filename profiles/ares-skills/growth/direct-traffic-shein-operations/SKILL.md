@@ -21,6 +21,8 @@ QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `referenc
 
 Feche por configured/effective; não reative pausas manuais posteriores ao QA.
 
+Pausa/reativação nominal começa em `references/status-only-readiness-and-signatures.md` e no binding exato da thread. Confirme a pausa antes de preparar a retomada; não abra criação, financeiro ou registros globais sem necessidade. Em spillover da skill, extraia só a seção pertinente: despejar todo o conteúdo atrasa a interrupção de gasto.
+
 Separe autorizações/recibos de pausa, criação, omissões, ensaio e revisão: aceite de um delta não libera outro. Veja `references/forcerunstatus.md`. Antes de uma conclusão tardia, releia também os IDs pausados: sucesso histórico não comprova estado atual. Audite reativações posteriores em Activities antes de repetir writes; informe perfil/aplicativo sem inferir o humano e peça decisão apenas sobre os IDs com intervenção posterior conflitante. Pausa pontual não autoriza enforcement contínuo.
 
 Falhas/destinos: `references/read-only-batch-child-recovery.md`. Horário: `references/native-copy-time-precision.md`.
@@ -66,7 +68,7 @@ Lote global exige fontes novas por conta/publisher, gate dos seis domínios, ide
 
 ### Budget Used — padrão global36 aprovado
 
-Rodolfo aprovou expressamente a extensão de **B.U.% às36contas/threads SHEIN**, seis sites e seis gestores, na thread `1558146725376557126`, após a confirmação de escopo associada à mensagem `1561845294080204821`. Fonte única: `on_demand_default_layout.budget_used_standard` e `account_budget_display_overrides`, política `ARES-SHEIN-ALL36-BUDGET-USED-20261019`. Aplicar prospectivamente pelo horário financeiro registrado no contrato; `previous_rule` conserva a semântica dos snapshots anteriores, inclusive a exceção inicial Geizian/YolokfxG002. A mudança substitui somente a métrica/rótulo B.R.% por B.U.%, preservando colunas, ordenações, largura, histórico, Meta, crons e relatórios remotos anteriores. O nome lógico `Budget R.` e perfis históricos continuam como compatibilidade interna; o renderer produz o rótulo efetivo B.U.% para fontes novas. Não ampliar globalmente a posição de RPS por essa autorização. Procedimento e testes em `references/canonical-report-renderer.md`, seção Budget Used.
+Aplique B.U.% às36contas/threads SHEIN pelo contrato vivo `on_demand_default_layout.budget_used_standard` e `account_budget_display_overrides`, respeitando a vigência financeira. Preserve semântica histórica em `previous_rule` e compatibilidade interna de `Budget R.`; não altere outras colunas, posição de RPS, rankings, histórico, Meta, crons ou relatórios remotos por essa regra. Procedimento e testes: `references/canonical-report-renderer.md`, seção Budget Used.
 
 ### Padrão global — larguras numéricas adaptativas
 
