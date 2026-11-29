@@ -33,6 +33,10 @@ Use when Rodolfo asks to:
 
 Do not use this for normal editorial WordPress posting, REC/P1 publication, or generic plugin updates that do not involve quiz lead funnels.
 
+## Standalone SHEIN entry domains
+
+For a separate LP domain using the existing `mgs-direct-quiz` models and original editorial REC, load `references/standalone-shein-domain-provisioning.md`. It covers per-zone Cloudflare nameservers, isolated RunCloud/1Password provisioning, native static publication, origin-versus-public validation, and human DNS blockers.
+
 ## Architecture Pattern
 
 Choose the branch before applying migration or validation steps. For **lead-capture quizzes**, use the REST/SMS architecture below. For **direct-traffic LPs with no lead capture**, WordPress is the editing/publishing control plane and the public route is a generated physical `index.html`; do not remove those intentional static files as rewrite conflicts, or add lead/SMS requirements. Resolve the active plugin and contract from the canonical acquisition source rather than inferring architecture from the word “quiz”.

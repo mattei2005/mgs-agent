@@ -10789,12 +10789,12 @@
     {
       "agent": "zeus",
       "id": "lp-mav-1576715990891372576",
-      "next_step": "Reconciliar zona/app/credenciais;criar somente ausentes;publicar e validar18 rotas/mobile/CTA/UTM/painel;inventario e REPORT-INFRA",
+      "next_step": "Rodolfo trocar NS para chan.ns.cloudflare.com e kipp.ns.cloudflare.com; depois reconciliar mesmosIDs,emitir certificado e validar18HTTPS/mobile/CTAs/UTMs/painel;sem recriar app/zona/credenciais. Codigo e evidencias no workdir.",
       "objective": "Implantar lp-mav.com na Cloudflare mattei20052 e MatteiInc01;18 quizzes espanhol V1-V3 G001-G006,sem alterar origem Mavroa",
-      "source": "discord:1576692805965979776#1576717341461315829",
-      "state": "authorized_preflight;confirmacao critica1576717341461315829",
+      "source": "context/acquisition.md;work/lp-mav-1576715990891372576/state.json;discord:1576692805965979776#1576717341461315829",
+      "state": "blocked_human_nameserver_change;zone5e0a7f2be257ba49e5d4bd05454e4508 pending;app3153778;18rotas http origem e18mobile fixture ok;ssl origem/publico/painel http pendentes",
       "thread_id": "1576692805965979776",
-      "updated_at": "2026-11-29T21:52:06+00:00"
+      "updated_at": "2026-11-29T22:04:23+00:00"
     },
     {
       "agent": "zeus",
@@ -13098,5 +13098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-29T21:57:53+00:00"
+  "updated_at": "2026-11-29T22:04:23+00:00"
 }
