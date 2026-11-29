@@ -2112,6 +2112,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1576427335681314869",
+      "next_step": "Refresh de configuracao, render e QA completo antes de publicar",
+      "objective": "Nova coleta e entrega de sete Intradays G006 com resumo financeiro por conta, somente leitura",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/intraday-1576427335681314869/request.json",
+      "state": "collected_http_and_ui;7pairs;149campaigns;zero_meta_writes",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-11-29T02:42:28+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -13048,5 +13058,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-29T02:05:40+00:00"
+  "updated_at": "2026-11-29T02:42:28+00:00"
 }
