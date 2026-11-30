@@ -2153,12 +2153,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1577007399708131471",
-      "next_step": "Consumir gates no launcher, publicar partes e resumos com nonce/intents e GET; reconciliar e arquivar",
+      "next_step": "Concluído; não reenviar. Atraso GAM/SB66min nas contas com atividade; Boostingecon sem atividade e atraso n/d. Mavroa024 sem investimento/receitas SB neste corte; consolidados financeiros n/d, linhas conhecidas preservadas. Nova rodada exige novas fontes. Campanhas budgets e agendas preservados.",
       "objective": "Gerar sete Intradays G006 nas threads individuais com resumo financeiro; somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1577007399708131471/approved-review.json",
-      "state": "prepared_review_approved;7pairs;154campaigns;43parts+7summaries;new_financial_cutoff30/11/2026_12:05-12:06est;all_cells_and_hashes_checked;zero_meta_writes;mavroa024_without_sb_totals_nd",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1577007399708131471/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;154campaigns;43integralparts+7summaries;50unique_messages;cutoff30/11/2026_12:05-12:06est;usd;zero_meta_writes;265archive_files_bytes_hashes_verified;65regressions+5summary+5gate+6archive+7content_review_tests_pass;pretransport_receipts_consumed",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-11-30T17:14:03+00:00"
+      "updated_at": "2026-11-30T17:16:24+00:00"
     },
     {
       "agent": "ares",
@@ -13188,5 +13188,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T17:14:03+00:00"
+  "updated_at": "2026-11-30T17:16:24+00:00"
 }
