@@ -11169,12 +11169,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Aguardar autenticação humana da Meta no Chrome PC1; manter job/cadência/escopo; reconciliar recibos antes de retomar H/D e API final. REPORT-INFRA pendente por restrição de entrega manual neste tick.",
-      "objective": "Atualização financeira recorrente ativa; bloqueio humano Meta/passkey",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T0802/partial-financial-validation.json",
-      "state": "refresh30nov08:02et parcial: 52 métricas api e invoices outubro atualizadas; h/d preservados. gate real meta/passkey confirmado no mesmo chrome rodolfo em pixels+ax. 11 d atuais pendentes, 35 h sem leitura nova; três abas congeladas intactas;lease livre;nenhum pagamento/billing.",
+      "next_step": "Mesmo job próximo30nov14:02ET; nova coleta contratada e eventosDnovos. Autenticação e refresh manual validados, não garantia de ticks futuros. Filas históricas com escopo distinto continuam separadas, sem replay. REPORT-INFRA e entrega única na origem.",
+      "objective": "Atualização manual30nov autorizada1576965960101920891 mesmas52contas35H;mesmo workbook/job",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1576965960101920891/financial-validation.json",
+      "state": "completed_validated: api52 final09:57et;h35 pixels+ledger usd869025.73;11 eventosdatuais conferidos em cartão e pending_ui vazio;invoicesoutubro30 usd417864.11;37dhistóricosvaziosqualificados;3abas alheias e6abaschrome preservadas;0pagamentos/billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-11-30T13:05:23+00:00"
+      "updated_at": "2026-11-30T14:59:57+00:00"
     },
     {
       "agent": "zeus",
@@ -13168,5 +13168,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:48:56+00:00"
+  "updated_at": "2026-11-30T14:59:57+00:00"
 }
