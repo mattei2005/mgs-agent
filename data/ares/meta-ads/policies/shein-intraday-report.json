@@ -51,7 +51,10 @@
     "869857549542755",
     "1583000095650153",
     "1663268201836138",
-    "1492168699397108"
+    "1492168699397108",
+    "2392553118185242",
+    "1193600879907304",
+    "1667350644977659"
   ],
   "thread_ids": [
     "1558146396320698428",
@@ -79,9 +82,12 @@
     "1558147459698655425",
     "1558147479432601670",
     "1570858183700910221",
-    "1569767319339663361"
+    "1569767319339663361",
+    "1576794693788762193",
+    "1576793766269026326",
+    "1576794257233154060"
   ],
-  "expected_reports": 26,
+  "expected_reports": 29,
   "source_BINDINGS": "data/ares/discord/shein-intraday-report-bindings.json",
   "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
   "budget_reference": "current_Meta_daily_budget_with_actual_observed_timestamp",
@@ -125,13 +131,37 @@
       "permission_approval_message_id": "1570862320408596491",
       "resume_message_id": "1570864612889600177",
       "daily_d1_change_authorized": false
+    },
+    {
+      "account_id": "2392553118185242",
+      "thread_id": "1576794693788762193",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795371005288541",
+      "permission_approval_message_id": "1576796146297209004",
+      "daily_d1_change_authorized": false
+    },
+    {
+      "account_id": "1193600879907304",
+      "thread_id": "1576793766269026326",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795412851986665",
+      "permission_approval_message_id": "1576796396340650075",
+      "daily_d1_change_authorized": false
+    },
+    {
+      "account_id": "1667350644977659",
+      "thread_id": "1576794257233154060",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795382598606849",
+      "permission_approval_message_id": "1576796160209981504",
+      "daily_d1_change_authorized": false
     }
   ],
   "expected_reports_by_manager": {
-    "g001": 4,
+    "g001": 5,
     "g002": 5,
-    "g003": 4,
-    "g004": 4,
+    "g003": 5,
+    "g004": 5,
     "g005": 4,
     "g006": 5
   },
@@ -153,6 +183,33 @@
       "source_message_id": "1570858841023713285",
       "permission_approval_message_id": "1570860329947103396",
       "evidence": "data/ares/meta-ads/audit/yolo07-cron-1570858841023713285/smoke-result.json"
+    },
+    "2392553118185242": {
+      "thread_id": "1576794693788762193",
+      "manager_code": "g004",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795371005288541",
+      "permission_approval_message_id": "1576796146297209004",
+      "evidence": "data/ares/meta-ads/audit/yolo09-cron-1576795371005288541/live-smoke/validation.json"
+    },
+    "1193600879907304": {
+      "thread_id": "1576793766269026326",
+      "manager_code": "g001",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795412851986665",
+      "permission_approval_message_id": "1576796396340650075",
+      "evidence": "data/ares/meta-ads/audit/yolo10-cron-1576795412851986665/live-smoke/validation.json",
+      "enrolled_at": "2026-11-29T22:14:35.373109-05:00"
+    },
+    "1667350644977659": {
+      "thread_id": "1576794257233154060",
+      "manager_code": "g003",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1576795382598606849",
+      "permission_approval_message_id": "1576796160209981504",
+      "evidence": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/live-smoke-final/validation.json",
+      "reporting_enrolled_at": "2026-11-30T03:10:12.285521+00:00",
+      "activated_at": "2026-11-30T03:16:01.124542+00:00"
     }
   }
 }

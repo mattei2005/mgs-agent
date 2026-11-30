@@ -19,7 +19,10 @@
       "account_name_declared": "Mavroa-US-SHEIN-ES-07-G004",
       "business_id": "155263197283282",
       "system_user_id": "122095869861482193",
-      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "required_tasks": [
+        "ADVERTISE",
+        "ANALYZE"
+      ],
       "repeat_approval_required": false,
       "scope": "Repair delegation of this exact ad account to the existing corporate integration for the current and future separately authorized Campaign Ops requests. Preserve existing tasks and add only ADVERTISE and ANALYZE when absent. This is permission-repair authority, not automatic campaign execution.",
       "requirements": [
@@ -30,7 +33,17 @@
         "administrative assignment readback and access readback with original corporate credential",
         "preserve original request, E2E clock, IDs, QA, budget, bid and campaign authority"
       ],
-      "exclusions": ["other accounts or Pages", "MANAGE task", "ownership transfer", "credential issuance or rotation", "app permission changes", "billing", "account_spend_limit", "pixel or CAPI configuration", "automatic campaigns or recurrence"]
+      "exclusions": [
+        "other accounts or Pages",
+        "MANAGE task",
+        "ownership transfer",
+        "credential issuance or rotation",
+        "app permission changes",
+        "billing",
+        "account_spend_limit",
+        "pixel or CAPI configuration",
+        "automatic campaigns or recurrence"
+      ]
     }
   },
   "page_delegation_repair_authorizations": {
@@ -56,7 +69,14 @@
         "separate administrative provisioning executor when Ares Page write guard is GET-only; never bypass guard or change campaign identity",
         "resume original request and IDs through central Engine v3 with original E2E, QA and activation gates"
       ],
-      "exclusions": ["ownership transfer", "credential issuance or rotation", "app permission changes", "billing", "other Pages or accounts", "unapproved recurrence"],
+      "exclusions": [
+        "ownership transfer",
+        "credential issuance or rotation",
+        "app permission changes",
+        "billing",
+        "other Pages or accounts",
+        "unapproved recurrence"
+      ],
       "initial_request_id": "shein-1572705957413392539"
     },
     "680516861808576": {
@@ -1751,6 +1771,55 @@
           "formula": "100 * Meta campaign spend on report civil date / Meta campaign daily_budget",
           "scope": "same_existing_SHEIN_report_layout_for_account08_only",
           "request_text": "Incluir na rotina existente, seguindo os mesmos horarios e formato dos demais canais SHEIN."
+        },
+        "2392553118185242": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-ALL36-BUDGET-USED-20261019",
+          "account_name": "Yolokfx-US-SHEIN-EN-09-G004",
+          "source_thread_id": "1576794693788762193",
+          "authorization_source_thread_id": "1576794693788762193",
+          "authorized_by_discord_id": "344196393512075265",
+          "confirmation_request_message_id": "1576795371005288541",
+          "effective_from_report_date": "2026-11-29",
+          "effective_from_financial_snapshot": "2026-11-30T03:09:52.145807+00:00",
+          "metric": "daily_spend_over_daily_budget_percent",
+          "display_header": "B.U.%",
+          "formula": "100 * Meta campaign spend on report civil date / Meta campaign daily_budget",
+          "scope": "same_existing_SHEIN_layout_account09_only",
+          "request_text": "Incluir no Intraday existente com formato vigente."
+        },
+        "1667350644977659": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-ALL36-BUDGET-USED-20261019",
+          "account_name": "Yolokfx-US-SHEIN-EN-11-G003",
+          "source_thread_id": "1576794257233154060",
+          "authorization_source_thread_id": "1576794257233154060",
+          "authorized_by_discord_id": "344196393512075265",
+          "confirmation_request_message_id": "1576795382598606849",
+          "effective_from_report_date": "2026-11-29",
+          "effective_from_financial_snapshot": "2026-11-30T03:10:12.285521+00:00",
+          "metric": "daily_spend_over_daily_budget_percent",
+          "display_header": "B.U.%",
+          "formula": "100 * Meta campaign spend on report civil date / Meta campaign daily_budget",
+          "scope": "same_existing_SHEIN_report_layout_account11_only",
+          "request_text": "Incluir na rotina existente, seguindo os mesmos horarios e formato dos demais canais SHEIN.",
+          "reporting_enrolled_at": "2026-11-30T03:10:12.285521+00:00"
+        },
+        "1193600879907304": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-ALL36-BUDGET-USED-20261019",
+          "account_name": "Yolokfx-US-SHEIN-EN-10-G001",
+          "source_thread_id": "1576793766269026326",
+          "authorization_source_thread_id": "1576793766269026326",
+          "authorized_by_discord_id": "344196393512075265",
+          "confirmation_request_message_id": "1576795412851986665",
+          "effective_from_report_date": "2026-11-29",
+          "effective_from_financial_snapshot": "2026-11-30T03:10:24.079419+00:00",
+          "metric": "daily_spend_over_daily_budget_percent",
+          "display_header": "B.U.%",
+          "formula": "100 * Meta campaign spend on report civil date / Meta campaign daily_budget",
+          "scope": "same_existing_SHEIN_report_layout_account10_only",
+          "request_text": "Incluir conta10 na rotina Intraday existente com o mesmo formato dos demais SHEIN."
         }
       },
       "account_column_overrides": {
@@ -3461,6 +3530,99 @@
             "request_text": "Incluir Conta08 na rotina existente com os mesmos horarios e formato dos demais canais SHEIN."
           },
           "domain": "yolokfx.com"
+        },
+        "2392553118185242": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-YOLO09-STANDARD-1576795371005288541",
+          "account_name": "Yolokfx-US-SHEIN-EN-09-G004",
+          "thread_id": "1576794693788762193",
+          "manager_code": "g004",
+          "authorized_by_discord_id": "344196393512075265",
+          "source_thread_id": "1576794693788762193",
+          "source_message_id": "1576795371005288541",
+          "effective_from_financial_snapshot": "2026-11-30T03:09:52.145807+00:00",
+          "reporting_enrolled_at": "2026-11-30T03:09:52.145807+00:00",
+          "scope": "same_existing_SHEIN_layout_account09_only",
+          "rps_source": "visible_SB_dashboard_column_only_no_API_or_local_calculation",
+          "options": {
+            "mode": "estimated_roi_desc",
+            "history_sort": "campaign_number_asc",
+            "hide_copy_origin_notes": true,
+            "include_rps": true,
+            "include_status": true,
+            "budget_remaining_display": "percent_daily_budget",
+            "status_codes": {
+              "ACTIVE": "A",
+              "PAUSED": "P",
+              "DELETED": "D",
+              "ARCHIVED": "A"
+            },
+            "format_profile_id": "SHEIN_ALL36_UNIFORM_G001_CAPS_V1",
+            "authorized_by_discord_id": "344196393512075265",
+            "source_thread_id": "1576794693788762193",
+            "request_text": "Incluir conta 09 no Intraday existente; preservar horários e formato vigente."
+          },
+          "domain": "yolokfx.com"
+        },
+        "1667350644977659": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-YOLO11-STANDARD-1576795382598606849",
+          "account_name": "Yolokfx-US-SHEIN-EN-11-G003",
+          "thread_id": "1576794257233154060",
+          "manager_code": "g003",
+          "authorized_by_discord_id": "344196393512075265",
+          "source_thread_id": "1576794257233154060",
+          "source_message_id": "1576795382598606849",
+          "effective_from_financial_snapshot": "2026-11-30T03:10:12.285521+00:00",
+          "scope": "same_existing_SHEIN_report_layout_account11_only",
+          "rps_source": "visible_SB_dashboard_column_only_no_API_or_local_calculation",
+          "options": {
+            "mode": "estimated_roi_desc",
+            "history_sort": "campaign_number_asc",
+            "hide_copy_origin_notes": true,
+            "include_rps": true,
+            "include_status": true,
+            "budget_remaining_display": "percent_daily_budget",
+            "status_codes": {
+              "ACTIVE": "A",
+              "PAUSED": "P",
+              "DELETED": "D",
+              "ARCHIVED": "A"
+            },
+            "format_profile_id": "SHEIN_ALL36_UNIFORM_G001_CAPS_V1",
+            "authorized_by_discord_id": "344196393512075265",
+            "source_thread_id": "1576794257233154060",
+            "request_text": "Adicionar esta conta ao cron Intraday existente, nesta thread, preservando horários e modelo vigentes."
+          },
+          "domain": "yolokfx.com",
+          "reporting_enrolled_at": "2026-11-30T03:10:12.285521+00:00"
+        },
+        "1193600879907304": {
+          "status": "active",
+          "policy_id": "ARES-SHEIN-YOLO10-STANDARD-1576795412851986665",
+          "account_name": "Yolokfx-US-SHEIN-EN-10-G001",
+          "thread_id": "1576793766269026326",
+          "manager_code": "g001",
+          "authorized_by_discord_id": "344196393512075265",
+          "source_thread_id": "1576793766269026326",
+          "source_message_id": "1576795412851986665",
+          "effective_from_financial_snapshot": "2026-11-30T03:10:24.079419+00:00",
+          "reporting_enrolled_at": "2026-11-30T03:10:24.079419+00:00",
+          "scope": "same_existing_SHEIN_report_layout_account10_only",
+          "rps_source": "visible_SB_dashboard_column_only_no_API_or_local_calculation",
+          "options": {
+            "include_rps": true,
+            "include_status": true,
+            "budget_remaining_display": "percent_daily_budget",
+            "format_profile_id": "SHEIN_ALL36_UNIFORM_G001_CAPS_V1",
+            "mode": "estimated_roi_desc",
+            "history_sort": "campaign_number_asc",
+            "hide_copy_origin_notes": true,
+            "authorized_by_discord_id": "344196393512075265",
+            "source_thread_id": "1576793766269026326",
+            "request_text": "Incluir conta10 na rotina Intraday existente com os mesmos horarios e formato dos demais SHEIN."
+          },
+          "domain": "yolokfx.com"
         }
       },
       "format_profiles": {
@@ -3587,7 +3749,10 @@
             "869857549542755",
             "1583000095650153",
             "1492168699397108",
-            "1663268201836138"
+            "1663268201836138",
+            "2392553118185242",
+            "1667350644977659",
+            "1193600879907304"
           ],
           "reference_manager": "g001",
           "display_columns": [
@@ -3703,7 +3868,10 @@
           "897046653487466",
           "937846586033361",
           "1492168699397108",
-          "1663268201836138"
+          "1663268201836138",
+          "2392553118185242",
+          "1667350644977659",
+          "1193600879907304"
         ],
         "thread_ids": [
           "1558146381871587390",
@@ -3743,7 +3911,10 @@
           "1558147459698655425",
           "1558147479432601670",
           "1569767319339663361",
-          "1570858183700910221"
+          "1570858183700910221",
+          "1576794693788762193",
+          "1576794257233154060",
+          "1576793766269026326"
         ],
         "effective_from_financial_snapshot": "2026-10-19T16:59:37.406578-04:00",
         "metric": "daily_spend_over_daily_budget_percent",
@@ -3803,7 +3974,10 @@
           "897046653487466",
           "937846586033361",
           "1492168699397108",
-          "1663268201836138"
+          "1663268201836138",
+          "2392553118185242",
+          "1667350644977659",
+          "1193600879907304"
         ],
         "account_bindings": {
           "1018267074603840": {
@@ -3995,6 +4169,21 @@
             "account_name": "Yolokfx-US-SHEIN-EN-08-G006",
             "thread_id": "1570858183700910221",
             "manager_code": "g006"
+          },
+          "2392553118185242": {
+            "account_name": "Yolokfx-US-SHEIN-EN-09-G004",
+            "thread_id": "1576794693788762193",
+            "manager_code": "g004"
+          },
+          "1667350644977659": {
+            "account_name": "Yolokfx-US-SHEIN-EN-11-G003",
+            "thread_id": "1576794257233154060",
+            "manager_code": "g003"
+          },
+          "1193600879907304": {
+            "account_name": "Yolokfx-US-SHEIN-EN-10-G001",
+            "thread_id": "1576793766269026326",
+            "manager_code": "g001"
           }
         },
         "approved_preview_policy_id": "ARES-YOLO-G001-NO-STATUS-PREVIEW-20261019",

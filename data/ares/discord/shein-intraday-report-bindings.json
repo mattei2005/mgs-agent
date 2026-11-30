@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SHEIN six manager report channels; 38 canonical account Intraday threads",
+  "scope": "SHEIN six manager report channels; 41 canonical account Intraday threads",
   "source_thread_id": "1560303769680355525",
   "bindings": [
     {
@@ -501,6 +501,53 @@
       "historical_messages_not_default_model": true,
       "source_message_id": "1570859539019079793",
       "resume_message_id": "1570864612889600177"
+    },
+    {
+      "thread_id": "1576794693788762193",
+      "channel_id": "1558147066826334309",
+      "thread_name": "📈Yolokfx Conta 04 Intraday",
+      "manager_code": "g004",
+      "account_id": "2392553118185242",
+      "account_name": "Yolokfx-US-SHEIN-EN-09-G004",
+      "mode": "on_demand_read_only",
+      "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
+      "renderer": "/root/.hermes/profiles/ares/scripts/shein-report-layout.py",
+      "require_render_and_validate_before_delivery": true,
+      "historical_messages_not_default_model": true,
+      "source_message_id": "1576795371005288541",
+      "reporting_enrolled_at": "2026-11-30T03:09:52.145807+00:00",
+      "permission_authority_message_id": "1576796146297209004"
+    },
+    {
+      "thread_id": "1576794257233154060",
+      "channel_id": "1558146737108033577",
+      "thread_name": "📈Yolokfx Conta 11 Intraday",
+      "manager_code": "g003",
+      "account_id": "1667350644977659",
+      "account_name": "Yolokfx-US-SHEIN-EN-11-G003",
+      "mode": "on_demand_read_only",
+      "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
+      "renderer": "/root/.hermes/profiles/ares/scripts/shein-report-layout.py",
+      "require_render_and_validate_before_delivery": true,
+      "historical_messages_not_default_model": true,
+      "source_message_id": "1576795382598606849",
+      "permission_approval_message_id": "1576796160209981504",
+      "reporting_enrolled_at": "2026-11-30T03:10:12.285521+00:00"
+    },
+    {
+      "thread_id": "1576793766269026326",
+      "channel_id": "1558146374636412959",
+      "thread_name": "📈Yolokfx Conta 10 Intraday",
+      "manager_code": "g001",
+      "account_id": "1193600879907304",
+      "account_name": "Yolokfx-US-SHEIN-EN-10-G001",
+      "mode": "on_demand_read_only",
+      "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
+      "renderer": "/root/.hermes/profiles/ares/scripts/shein-report-layout.py",
+      "require_render_and_validate_before_delivery": true,
+      "historical_messages_not_default_model": true,
+      "source_message_id": "1576795412851986665",
+      "reporting_enrolled_at": "2026-11-30T03:10:24.079419+00:00"
     }
   ],
   "pending_bindings": [
@@ -518,5 +565,5 @@
     }
   ],
   "publication_policy": "new reports only after a new explicit authorized human request; audit/cleanup never posts a report",
-  "binding_count": 37
+  "binding_count": 41
 }
