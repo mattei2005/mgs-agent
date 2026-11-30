@@ -1,0 +1,26 @@
+{
+  "host": "scorexboost.com",
+  "checks": {
+    "admin_range_206": true,
+    "attachment": true,
+    "no_store": true,
+    "anonymous_403": true,
+    "missing_nonce_403": true,
+    "invalid_nonce_403": true,
+    "traversal_404": true,
+    "invalid_range_416": true,
+    "head_200": true,
+    "direct_file_still_403": true,
+    "home_200": true,
+    "full_transfer_complete": true
+  },
+  "expires": 1796189507,
+  "first_1024_sha256": "c3b492f8fe1bf304e99b9ebb301200f57c18dd4c9cf6e30e866c0fa16e374f3d",
+  "archive": "scorexboost-com-20261126-071648-6zfmh9coo3ad.wpress",
+  "full_download": {
+    "bytes": 1136458715,
+    "expected_bytes": 1136458715,
+    "sha256": "d3b3b2a88b3da5c18def5b21c91f1fbc3c687e705e9fbc293466a2e9018084b6",
+    "complete": true
+  }
+}
