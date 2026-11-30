@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "canonical_key": "ares.shein.mavroa-yolokfx.lp-destination-authority",
+  "status": "ACTIVE",
+  "authority": {
+    "approved_by": "344196393512075265",
+    "approved_by_name": "Rodolfo Mattei",
+    "source_guild_id": "1185714635991679006",
+    "source_channel_id": "1508853425952133180",
+    "source_thread_id": "1576793090860126259",
+    "source_message_id": "1576793090860126259",
+    "source_url": "https://discord.com/channels/1185714635991679006/1508853425952133180/1576793090860126259",
+    "source_timestamp": "2026-11-30T02:52:48.260000+00:00",
+    "source_readback": "Exact parent-channel message and human author ID verified via Discord fetch_messages.",
+    "literal_decision": "registre na documentacao para que nao haja necessidade de eu aprovar nada qndo eles pedirem pra criar, duplicar ou clonar campanhas."
+  },
+  "operation_id": "SHEIN-US-DIRECT",
+  "business_id": "155263197283282",
+  "allowed_request_actions": ["create", "duplicate", "clone"],
+  "repeat_ceo_approval_required_for_listed_destinations": false,
+  "repeat_ceo_campaign_approval_required_within_existing_delegation": false,
+  "scope": "Pedidos explícitos de gestores autorizados para criar, duplicar ou clonar campanhas nas contas Mavroa e Yolokfx já autorizadas, usando as URLs literais abaixo conforme família da conta, partição G001–G006 e versão V1–V3. Não exigir novo OK de Rodolfo pelo uso destes destinos nem repetir aprovação comercial já coberta pela delegação vigente da operação.",
+  "requester_and_account_authority_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/channel_authorization_policy",
+  "campaign_authority_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/authority",
+  "destination_classification_source": "context/ares-asset-scope.md#url-de-destino-como-dado-de-campanha-meta",
+  "destinations": [
+    {"account_family": "Mavroa", "manager_code": "G001", "V1": "https://lp-mav.com/quiz/us/sh1-g001/", "V2": "https://lp-mav.com/quiz/us/sh2-g001/", "V3": "https://lp-mav.com/quiz/us/sh3-g001/"},
+    {"account_family": "Mavroa", "manager_code": "G002", "V1": "https://lp-mav.com/quiz/us/sh1-g002/", "V2": "https://lp-mav.com/quiz/us/sh2-g002/", "V3": "https://lp-mav.com/quiz/us/sh3-g002/"},
+    {"account_family": "Mavroa", "manager_code": "G003", "V1": "https://lp-mav.com/quiz/us/sh1-g003/", "V2": "https://lp-mav.com/quiz/us/sh2-g003/", "V3": "https://lp-mav.com/quiz/us/sh3-g003/"},
+    {"account_family": "Mavroa", "manager_code": "G004", "V1": "https://lp-mav.com/quiz/us/sh1-g004/", "V2": "https://lp-mav.com/quiz/us/sh2-g004/", "V3": "https://lp-mav.com/quiz/us/sh3-g004/"},
+    {"account_family": "Mavroa", "manager_code": "G005", "V1": "https://lp-mav.com/quiz/us/sh1-g005/", "V2": "https://lp-mav.com/quiz/us/sh2-g005/", "V3": "https://lp-mav.com/quiz/us/sh3-g005/"},
+    {"account_family": "Mavroa", "manager_code": "G006", "V1": "https://lp-mav.com/quiz/us/sh1-g006/", "V2": "https://lp-mav.com/quiz/us/sh2-g006/", "V3": "https://lp-mav.com/quiz/us/sh3-g006/"},
+    {"account_family": "Yolokfx", "manager_code": "G001", "V1": "https://lp-yolo.com/quiz/us/sh1-g001/", "V2": "https://lp-yolo.com/quiz/us/sh2-g001/", "V3": "https://lp-yolo.com/quiz/us/sh3-g001/"},
+    {"account_family": "Yolokfx", "manager_code": "G002", "V1": "https://lp-yolo.com/quiz/us/sh1-g002/", "V2": "https://lp-yolo.com/quiz/us/sh2-g002/", "V3": "https://lp-yolo.com/quiz/us/sh3-g002/"},
+    {"account_family": "Yolokfx", "manager_code": "G003", "V1": "https://lp-yolo.com/quiz/us/sh1-g003/", "V2": "https://lp-yolo.com/quiz/us/sh2-g003/", "V3": "https://lp-yolo.com/quiz/us/sh3-g003/"},
+    {"account_family": "Yolokfx", "manager_code": "G004", "V1": "https://lp-yolo.com/quiz/us/sh1-g004/", "V2": "https://lp-yolo.com/quiz/us/sh2-g004/", "V3": "https://lp-yolo.com/quiz/us/sh3-g004/"},
+    {"account_family": "Yolokfx", "manager_code": "G005", "V1": "https://lp-yolo.com/quiz/us/sh1-g005/", "V2": "https://lp-yolo.com/quiz/us/sh2-g005/", "V3": "https://lp-yolo.com/quiz/us/sh3-g005/"},
+    {"account_family": "Yolokfx", "manager_code": "G006", "V1": "https://lp-yolo.com/quiz/us/sh1-g006/", "V2": "https://lp-yolo.com/quiz/us/sh2-g006/", "V3": "https://lp-yolo.com/quiz/us/sh3-g006/"}
+  ],
+  "required_controls": [
+    "Validar ID humano, acesso efetivo live ao canal/thread e conta/perfil pertencentes à partição autorizada; não promover solicitantes à whitelist global.",
+    "Aplicar check-account e exigir allowed=true antes de consulta ou write Meta; esta política não adiciona contas ao catálogo.",
+    "Resolver a família e G00N pelo binding exato da conta, não pelo nome do solicitante; manter versão solicitada e URL literal, caminho e UTMs.",
+    "Validar HTTP(S), host e ausência de credenciais sem navegar. URL como campo Meta não exige aprovação/cadastro SB do host de entrada nem checker de domínio.",
+    "Manter o site monetizado da operação no binding canônico; host de entrada não substitui publisher, REC nem tracking da operação.",
+    "Budget, moeda, lance, início e status devem estar definidos conforme pedido/contrato vigente e autoridade já delegada; não exigir novo OK do CEO quando cobertos pela delegação SHEIN.",
+    "Manter conciliação/reserva de mídia, executor central, readiness, pre-read, QA semântico/renderizado, readback e pós-processamento da campanha. Autorização documental não prova capacidade técnica nem publicação.",
+    "Em clone/duplicação, alterar o destino somente conforme pedido; não migrar fontes, campanhas históricas, perfis, manifests selados ou pedidos pendentes automaticamente."
+  ],
+  "excluded": [
+    "Administração ou consulta do site/quiz, DNS, hospedagem, WordPress, Cloudflare ou Router pelo simples uso da URL em campanha",
+    "Ampliação de contas, perfis, partições, BMs, usuários globais ou permissões remotas",
+    "Credenciais, billing, account_spend_limit, ownership, permissões de app e configuração crítica de pixel/CAPI",
+    "Alterações na Dash financeira ou Dash do Router",
+    "Automação recorrente ou escala automática sem política própria",
+    "Execução de campanha sem pedido explícito; a mensagem de origem solicita apenas o registro da autorização permanente"
+  ],
+  "supersession": {
+    "replaces": "Somente a exigência de novo OK de Rodolfo para aceitar estes destinos nos pedidos create/duplicate/clone cobertos pela autoridade vigente.",
+    "preserves": "Delegação SHEIN existente, histórico, destinos antigos não substituídos por pedido, dados e gates críticos; nenhum host é promovido ao catálogo de ativos por esta política."
+  }
+}

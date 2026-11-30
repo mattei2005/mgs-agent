@@ -4008,6 +4008,25 @@
       "updated_at": "2026-11-05T19:09:07+00:00"
     },
     {
+      "canonical_key": "ares.shein.mavroa-yolokfx.lp-destination-authority",
+      "canonical_source": "data/ares/meta-ads/policies/mavroa-yolokfx-lp-destination-authority.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T02:52:48.260000+00:00",
+      "id": "ARES-MAVROA-YOLO-LP-DESTINATIONS-1576793090860126259",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Mavroa/Yolokfx: destinos LP V1-V3 G001-G006 autorizados sem novo OK do CEO",
+      "updated_at": "2026-11-30T02:55:30+00:00"
+    },
+    {
       "canonical_key": "ares.discord.thread.1575250717093011567.scope",
       "canonical_source": "data/ares/discord/thread-scopes/1575250717093011567.json",
       "consumers": [
@@ -6521,6 +6540,41 @@
       "superseded_by": "ARES-THREAD-1558138059344576593-DELETED-BY-RODOLFO",
       "title": "Thread exclusiva de relatorios Yolokfx-US-SHEIN-EN-01-G002",
       "updated_at": "2026-10-09T15:30:32+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576793766269026326.scope",
+      "canonical_source": "data/ares/discord/thread-scopes/1576793766269026326.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T02:55:29.290000+00:00",
+      "id": "ARES-THREAD-REPORTING-1576793766269026326",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 10 G001: thread exclusiva de relatórios",
+      "updated_at": "2026-11-30T02:57:04+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576793921487634483.scope",
+      "canonical_source": "/root/mgs-agent/data/ares/discord/thread-scopes/1576793921487634483.json",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "ares.campaign-ops",
+      "effective_at": "2026-11-30T02:56:06.297000+00:00",
+      "id": "ARES-THREAD-SCOPE-1576793921487634483",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 10 G001: thread fixa de pedidos de campanhas",
+      "updated_at": "2026-11-30T02:57:16+00:00"
     },
     {
       "canonical_key": "ares.creative.upload.context-layout",
@@ -18483,5 +18537,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T02:39:44+00:00"
+  "updated_at": "2026-11-30T02:57:16+00:00"
 }
