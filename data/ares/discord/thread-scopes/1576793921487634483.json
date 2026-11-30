@@ -31,12 +31,33 @@
       "409878085807112207"
     ]
   },
+  "campaign_request_authorization": {
+    "standing_authorization": true,
+    "operations": ["create", "duplicate", "clone"],
+    "eligible_requesters": "Human members with live effective communication access to the canonical parent channel and this originating thread",
+    "account_id": "1193600879907304",
+    "requires_repeated_rodolfo_approval": false,
+    "authority_message_id": "1576795217959460928",
+    "authority_user_id": "344196393512075265",
+    "authority_timestamp": "2026-11-30T03:01:15.400000+00:00",
+    "authority_source_url": "https://discord.com/channels/1185714635991679006/1576793921487634483/1576795217959460928",
+    "message_readback_verified": true,
+    "canonical_parent_policy": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/channel_authorization_policy",
+    "relation_to_parent_policy": "Thread-specific reaffirmation; does not restrict or supersede broader valid SHEIN channel authority",
+    "preserved_gates": [
+      "Explicit campaign request and exact requested parameters",
+      "Live requester authority and exact account scope before execution",
+      "Account readiness, canonical executor, creative reservation and QA, platform readback",
+      "Existing Critical Subset, billing, credentials, permissions and cross-partition restrictions",
+      "No recurring automation authorized by this declaration"
+    ]
+  },
   "constraints": {
     "applies_to_current_thread_only": true,
     "preserve_manual_title": true,
     "other_accounts_not_allowed_here": true,
     "campaign_requested_now": false,
-    "campaign_writes_authorized": false,
+    "campaign_execution_requested_now": false,
     "schedule_authorized": false,
     "schedule_changed": false,
     "meta_identity_readback_performed": false,

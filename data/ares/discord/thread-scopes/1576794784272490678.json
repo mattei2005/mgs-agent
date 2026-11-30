@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "thread_id": "1576794784272490678",
+  "parent_channel_id": "1548149654926135486",
+  "thread_name": "🎯Yolokfx Conta 09 Criar Camp",
+  "scope": "exclusive_account_campaign_requests",
+  "fixed_by_owner": true,
+  "account_id": "2392553118185242",
+  "account_name_declared": "Yolokfx-US-SHEIN-EN-09-G004",
+  "manager_code": "G004",
+  "authority": {
+    "name": "Rodolfo Mattei",
+    "user_id": "344196393512075265",
+    "message_id": "1576794784272490678",
+    "message_timestamp": "2026-11-30T02:59:32.001000+00:00",
+    "source_url": "https://discord.com/channels/1185714635991679006/1548149654926135486/1576794784272490678",
+    "message_readback_verified": true,
+    "title_message_id": "1576794952179122288"
+  },
+  "asset_scope": {"allowed": true, "business_id": "155263197283282"},
+  "discord_readback": {
+    "title_verified": true,
+    "parent_verified": true,
+    "verified_member_ids": ["1496296175014252634", "344196393512075265", "321263240782807040", "1214246869484576890"]
+  },
+  "constraints": {
+    "applies_to_current_thread_only": true,
+    "preserve_manual_title": true,
+    "other_accounts_not_allowed_here": true,
+    "campaign_requested_now": false,
+    "campaign_writes_authorized_by_this_declaration": false,
+    "schedule_authorized": false,
+    "schedule_changed": false,
+    "meta_identity_readback_performed": false,
+    "account_name_is_user_declared_not_live_verified": true,
+    "no_inherited_campaign_parameters": true
+  },
+  "member_campaign_authorization": {
+    "authority_message_id": "1576795285148143679",
+    "authority_user_id": "344196393512075265",
+    "message_timestamp": "2026-11-30T03:01:31.419000+00:00",
+    "message_readback_verified": true,
+    "literal": "So para ressalvo, os membros dessa trhead nao precisam pedir autorizacao pra mim para criar, duplicar ou clonar campanhas, ja estao autorizados ok !!",
+    "canonical_policy_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/channel_authorization_policy",
+    "eligible_requesters": "Human members with live effective access to this thread and its canonical parent channel",
+    "authorized_actions": ["create", "duplicate", "clone"],
+    "account_id": "2392553118185242",
+    "repeat_ceo_approval_required": false,
+    "scope": "Reaffirmation of existing SHEIN channel authority for explicit requests in this thread and this account only; not an immediate campaign order",
+    "preserved_gates": ["live requester authority", "account and channel partition", "exact budget and currency", "creative reservation and QA", "central executor and platform readback", "Critical Subset"],
+    "excluded": ["credentials", "billing", "app permissions", "ownership", "critical pixel/CAPI changes", "other account partitions", "recurring automation without its own policy"]
+  },
+  "status": "SCOPE_REGISTERED_AWAITING_CAMPAIGN_REQUEST"
+}

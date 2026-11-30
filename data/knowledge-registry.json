@@ -5171,6 +5171,24 @@
       "updated_at": "2026-10-09T14:41:45+00:00"
     },
     {
+      "canonical_key": "ares.discord.thread-scope.1576794368575143957",
+      "canonical_source": "data/ares/discord/thread-scopes/1576794368575143957.json",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T02:57:52.891000+00:00",
+      "id": "ARES-SHEIN-G003-YOLO11-CREATION-1576794368575143957",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Thread fixa de criacao Yolokfx Conta 11 G003",
+      "updated_at": "2026-11-30T02:59:08+00:00"
+    },
+    {
       "canonical_key": "ares.shein-us-direct.thread.1558131342082973767.scope",
       "canonical_source": "context/ares-operational-map.md",
       "consumers": [
@@ -5206,6 +5224,43 @@
       "superseded_by": null,
       "title": "Thread exclusiva de criacao Mavroa-US-SHEIN-ES-04-G004",
       "updated_at": "2026-10-09T14:59:37+00:00"
+    },
+    {
+      "canonical_key": "ares.shein-us-direct.thread.1576794784272490678.scope",
+      "canonical_source": "data/ares/discord/thread-scopes/1576794784272490678.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T02:59:32.001000+00:00",
+      "id": "ARES-SHEIN-G004-YOLO09-CAMPAIGN-THREAD-1576794784272490678",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Thread fixa de pedidos de campanhas Yolokfx Conta 09 G004",
+      "updated_at": "2026-11-30T03:01:12+00:00"
+    },
+    {
+      "canonical_key": "ares.shein-us-direct.thread.1576794784272490678.member-authority",
+      "canonical_source": "data/ares/discord/thread-scopes/1576794784272490678.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T03:01:31.419000+00:00",
+      "id": "ARES-SHEIN-G004-YOLO09-MEMBER-AUTHORITY-1576795285148143679",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Reafirmacao: membros da thread Conta09 G004 podem criar duplicar e clonar sem novo OK do CEO",
+      "updated_at": "2026-11-30T03:02:09+00:00"
     },
     {
       "canonical_key": "ares.shein-us-direct.g005-bisu-canary",
@@ -6506,6 +6561,24 @@
       "updated_at": "2026-11-13T18:23:55+00:00"
     },
     {
+      "canonical_key": "ares.discord.thread-member-campaign-authority.1576794368575143957",
+      "canonical_source": "data/ares/discord/thread-scopes/1576794368575143957.json",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T03:01:25.554000+00:00",
+      "id": "ARES-SHEIN-YOLO11-MEMBER-AUTHORITY-1576795260548419696",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Membros da thread Yolokfx 11 G003 autorizados a criar duplicar e clonar sem novo OK do CEO",
+      "updated_at": "2026-11-30T03:02:06+00:00"
+    },
+    {
       "canonical_key": "ares.discord.thread.1558138059344576593.scope",
       "canonical_source": "context/ares-operational-map.md",
       "consumers": [
@@ -6540,6 +6613,24 @@
       "superseded_by": "ARES-THREAD-1558138059344576593-DELETED-BY-RODOLFO",
       "title": "Thread exclusiva de relatorios Yolokfx-US-SHEIN-EN-01-G002",
       "updated_at": "2026-10-09T15:30:32+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576793921487634483.campaign-request-authorization",
+      "canonical_source": "/root/mgs-agent/data/ares/discord/thread-scopes/1576793921487634483.json",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "ares.campaign-ops",
+      "effective_at": "2026-11-30T03:01:15.400000+00:00",
+      "id": "ARES-THREAD-CAMPAIGN-AUTH-1576795217959460928",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Conta 10 G001: membros da thread autorizados a criar, duplicar e clonar sem novo OK de Rodolfo",
+      "updated_at": "2026-11-30T03:01:57+00:00"
     },
     {
       "canonical_key": "ares.discord.thread.1576793766269026326.scope",
@@ -6959,6 +7050,91 @@
       "superseded_by": null,
       "title": "Yolokfx08G006 excluir teste888 da sequencia operacional por ID exato",
       "updated_at": "2026-11-19T01:40:46+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576794693788762193.scope",
+      "canonical_source": "context/ares-operational-map.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T03:04:11+00:00",
+      "id": "ARES-YOLO09-G004-INTRADAY-ENROLLMENT-1576795371005288541",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 09 G004: inclusão Intraday solicitada; aguarda confirmação de permissão mínima",
+      "updated_at": "2026-11-30T03:04:11+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576794693788762193.scope",
+      "canonical_source": "context/ares-operational-map.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T03:00:52+00:00",
+      "id": "ARES-YOLO09-G004-REPORT-THREAD-1576794693788762193",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-YOLO09-G004-INTRADAY-ENROLLMENT-1576795371005288541",
+      "title": "Yolokfx Conta 09 G004: destino de relatórios e título literal Conta 04",
+      "updated_at": "2026-11-30T03:04:11+00:00"
+    },
+    {
+      "canonical_key": "ares.reporting.intraday.account.1193600879907304",
+      "canonical_source": "data/ares/discord/thread-report-1576793766269026326.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-30T03:02:01.866000+00:00",
+      "id": "ARES-YOLO10-INTRADAY-1576795412851986665",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 10 G001: inclusão Intraday autorizada, acesso de leitura pendente",
+      "updated_at": "2026-11-30T03:05:25+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.account.1667350644977659.intraday-enrollment",
+      "canonical_source": "data/ares/discord/thread-report-1576794257233154060.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T03:03:40+00:00",
+      "id": "ARES-YOLO11-G003-INTRADAY-ENROLLMENT-1576795382598606849",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 11 G003: inclusão Intraday autorizada; grant de leitura pendente",
+      "updated_at": "2026-11-30T03:03:40+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576794257233154060.scope",
+      "canonical_source": "context/ares-operational-map.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T02:59:15+00:00",
+      "id": "ARES-YOLO11-G003-REPORT-THREAD-1576794257233154060",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 11 G003: destino fixo de relatórios e título manual",
+      "updated_at": "2026-11-30T02:59:15+00:00"
     },
     {
       "canonical_key": "content.wordpress.scoped-author-security-exception-qa",
@@ -18537,5 +18713,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T02:57:16+00:00"
+  "updated_at": "2026-11-30T03:05:25+00:00"
 }

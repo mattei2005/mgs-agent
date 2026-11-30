@@ -4,7 +4,7 @@
   "parent_channel_id": "1558146374636412959",
   "thread_name": "📈Yolokfx Conta 10 Intraday",
   "scope": "exclusive_account_reporting",
-  "account_id": null,
+  "account_id": "1193600879907304",
   "account_name_declared": "Yolokfx-US-SHEIN-EN-10-G001",
   "account_number_declared": "10",
   "manager_code": "G001",
@@ -25,7 +25,9 @@
     "other_accounts_not_allowed_here": true,
     "campaign_writes_authorized": false,
     "report_requested_now": false,
-    "schedule_authorized": false,
+    "schedule_authorized": true,
+    "schedule_authority_message_id": "1576795412851986665",
+    "schedule_request": "data/ares/discord/thread-report-1576793766269026326.json",
     "schedule_changed": false,
     "meta_identity_readback_performed": false,
     "account_name_is_user_declared_not_live_verified": true,
@@ -34,7 +36,11 @@
   "account_resolution": {
     "exact_name_found_in_shein_catalog": false,
     "account_id_must_not_be_inferred_from_account_number": true,
-    "resolve_before_report_execution": true
+    "resolve_before_report_execution": true,
+    "account_id_resolved": true,
+    "account_id_resolution_source": "data/ares/discord/thread-scopes/1576793921487634483.json",
+    "asset_scope_allowed": true,
+    "business_id": "155263197283282"
   },
-  "status": "DECLARED_REPORTING_SCOPE_REGISTERED_ACCOUNT_ID_UNRESOLVED"
+  "status": "REPORTING_ENROLLMENT_PENDING_ACCOUNT_READ_GRANT"
 }

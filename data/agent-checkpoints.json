@@ -3962,6 +3962,16 @@
       "updated_at": "2026-11-13T18:23:55+00:00"
     },
     {
+      "agent": "ares",
+      "id": "ARES-YOLO11-G003-REPORT-ENROLLMENT-1576795382598606849",
+      "next_step": "Obter confirmação específica de Rodolfo para conceder somente ANALYZE ao System User existente na conta 1667350644977659; depois provisionar com pre-read/union/readback e retomar mesmo enrollment com smoke e membership Intraday; preservar D-1/horários.",
+      "objective": "Incluir somente Yolokfx Conta 11 G003 no Intraday automático existente nesta thread",
+      "source": "discord:1576794257233154060/message:1576795382598606849;data/ares/discord/thread-report-1576794257233154060.json",
+      "state": "pending_critical_permission_confirmation. identidade corporativa live http200 minibot system user da digital trust; conta http403/code200 por grant ausente. nenhum cron, credencial, permissão ou campanha alterado. request persistido.",
+      "thread_id": "1576794257233154060",
+      "updated_at": "2026-11-30T03:03:40+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "ATENA-TECHNICAL-EQUIVALENCE-1565746078425423954",
       "next_step": "Atena prepara e valida o metodo na origem. So gates criticos reais continuam protegidos; nao afirmar reparo concluido nem prometer adesao futura. Zeus nao executa reparo paralelo.",
@@ -9537,6 +9547,26 @@
       "updated_at": "2026-11-13T18:33:43+00:00"
     },
     {
+      "agent": "ares",
+      "id": "ares-yolo09-g004-report-enrollment-1576795371005288541",
+      "next_step": "Executar provisionamento mínimo com pre-read/readback e continuar enrollment e smoke.",
+      "objective": "Incluir conta 2392553118185242 no Intraday existente após grant ANALYZE autorizado em 1576796146297209004.",
+      "source": "data/ares/discord/thread-report-1576794693788762193.json",
+      "state": "permission_approved_preflight",
+      "thread_id": "1576794693788762193",
+      "updated_at": "2026-11-30T03:05:36+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-yolo10-g001-reporting-1576795412851986665",
+      "next_step": "Confirmacao critica de Rodolfo para somente ANALYZE no minibot System User; reconciliar atribuicoes antes de grant, validar com identidade original e seguir enrollment do mesmo request, sem novo cron ou D-1",
+      "objective": "Incluir Yolokfx-US-SHEIN-EN-10-G001 no Intraday existente com destino exclusivo desta thread",
+      "source": "data/ares/discord/thread-report-1576793766269026326.json",
+      "state": "pending_critical_confirmation_analyze_grant; conta 1193600879907304 allowed; identidade corporativa 200; conta exata 403 code200 por grant ausente; sem write de permissao ou cron",
+      "thread_id": "1576793766269026326",
+      "updated_at": "2026-11-30T03:05:25+00:00"
+    },
+    {
       "agent": "atena",
       "id": "atena-access-clarification-1569465550864908481",
       "next_step": "Na próxima execução autorizada, usar somente acessos canônicos existentes; não ampliar transporte. Fincgriffin aguarda aviso de migração quando a etapa não puder ser concluída noWordPress; não presumir mudança concluída.",
@@ -13118,5 +13148,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T02:40:22+00:00"
+  "updated_at": "2026-11-30T03:05:36+00:00"
 }

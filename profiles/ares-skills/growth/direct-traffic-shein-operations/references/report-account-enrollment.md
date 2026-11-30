@@ -7,6 +7,14 @@
 - Use a identidade administrativa validada somente para provisioning, nunca como fallback de leitura financeira/campanhas. Antes do ativo, confira `/me?fields=id,name` e `business_management` granted. IDs pessoais são app-scoped: um ID de outro app/recibo não substitui o readback da identidade selecionada. Um erro de campo exigindo business_management não prova token inválido e não autoriza rotação.
 - Para conta de anúncios, confirme ownership no Business operacional e leia integralmente `act_<ID>/assigned_users`. Calcule tarefas atuais ∪ {ANALYZE}, preserve outras atribuições, persista o intent e faça POST somente se faltar a tarefa. Em resposta incerta, releia antes de repetir. Confirme a atribuição administrativa e o GET da conta com a identidade corporativa original; não cacheie o token administrativo no cache do token operacional.
 
+## Registro de destino antes de enrollment
+
+1. Classifique a instrução humana: definir uma thread de relatórios registra somente escopo/destino; incluir nos agendamentos solicita uma alteração de produtor; pedir um relatório solicita uma execução pontual. Não converta uma dessas intenções nas demais por causa do nome Intraday.
+2. Autentique a mensagem inicial no endpoint em que ela existe. Em thread criada a partir de mensagem, procure o starter no pai real quando ele não aparecer nas mensagens internas; autentique complementos enviados dentro da thread no endpoint da própria thread. Confira autor, ID e conta literais antes de persistir.
+3. Para destino apenas, registre origem, pai, conta, gestor, finalidade e fontes na rota canônica e indexe a decisão pelo controle institucional. Preserve separadamente ausência de validação de acesso live e ausência de alteração de agenda; não acrescente um binding executável ao índice usado pelos produtores nem copie a prontidão de outra conta.
+4. Quando houver título humano explícito, leia o canal, altere somente `name` se necessário e faça GET do mesmo canal para conferir igualdade literal. Não confunda título definido pelo humano com o título automático anterior; não aplique a regra de tamanho dos títulos gerados ao nome exato solicitado.
+5. Termine após validar registro e título, informando brevemente conta e situação da agenda. Só avance ao enrollment abaixo quando o pedido realmente incluir esse escopo.
+
 ## Enrollment recuperável
 
 1. Promova somente a conta e o destino comprovados: identidade/moeda/fuso live, catálogo report-only, binding canônico e elegibilidade nos mapas/perfis globais efetivamente usados pelo renderer. Remova apenas seu pending binding e preserve título manual. Não copiar `engine_registered`, modos de criação ou prontidão de campanha de uma conta-modelo.

@@ -27,6 +27,8 @@ Separe autorizações/recibos de pausa, criação, omissões, ensaio e revisão:
 
 Falhas/destinos: `references/read-only-batch-child-recovery.md`. Horário: `references/native-copy-time-precision.md`.
 
+Destinos Mavroa/Yolokfx sem novo OK: `SHEIN-US-DIRECT.json#/campaign_destination_authority` (Rodolfo `1576793090860126259`); ler política vinculada antes de criar/duplicar/clonar.
+
 ## Duplicação e recuperação — precedência obrigatória
 
 Valide `context/meta-creative-copy-policy.md`, inclusive aceite permanente de omissões: se aplicável, continue sem reconfirmação com receipt próprio. Na cópia, só `image_background_gen` OPT_IN→OPT_OUT; preserve fonte, mídia/copy/CTA, demais recursos e novas UTMs aprovadas. A política permanente prevalece sobre bindings históricos: não crie outro adapter por pedido para um delta já representado pelo core. Autorização, implementação e conclusão são provas distintas; só encerre após QA integral e readback do estado final.

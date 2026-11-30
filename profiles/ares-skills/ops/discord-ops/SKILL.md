@@ -9,6 +9,8 @@ related_skills: [log-monitor-discord-alert, wp-plugin-mass-operation, hermes-upd
 
 ## Regras de execução e fechamento
 
+- Para definir uma thread fixa de relatórios, autentique origem/pai e conta e persista somente o destino conversacional canônico; não infira pin, coleta imediata ou inclusão em agenda. Limite a descoberta à conta/origem, sem varrer históricos financeiros. Autentique o starter no canal pai quando não estiver nas mensagens internas, e os complementos no endpoint da própria thread. Nome explícito posterior complementa o mesmo pedido: leia o canal, aplique somente `name` se necessário e confira igualdade literal por GET; preserve o título humano, sem impor o tamanho dos títulos gerados. Encerre informando título, conta e situação real da agenda, sem confundir registro de destino com acesso Meta/SB validado.
+
 - Antes de uma limpeza de mensagens, separar mensagens próprias das de outros autores e conferir as permissões efetivas na thread e no canal pai; conseguir apagar mensagens próprias não comprova `MANAGE_MESSAGES` para as demais. Preservar canais/threads e inventariar os IDs exatos antes de excluir.
 - Tratar autorização de limpeza e autorização de alterar permissões como escopos distintos. Se faltar capacidade, registrar o restante e encaminhar a um administrador autorizado pela rota operacional, sem usar a credencial dele nem conceder acesso permanente como atalho. Procedimento em `references/route-pack-02.md`.
 - Conferir handoffs por GET, incluindo a mention efetiva do destinatário. Distinguir pedido entregue, trabalho aceito e resultado validado; só este último encerra a pendência. Não transformar REPORT-INFRA em fila de execução nem chamar um handoff confirmado de tarefa concluída.
