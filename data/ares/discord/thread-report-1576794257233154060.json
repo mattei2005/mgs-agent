@@ -10,12 +10,20 @@
   "account_id": "1667350644977659",
   "account_name_declared": "Yolokfx-US-SHEIN-EN-11-G003",
   "manager_code": "g003",
-  "status": "PENDING_CRITICAL_PERMISSION_CONFIRMATION",
+  "status": "ACTIVE_CRON_MEMBERSHIP_VALIDATED",
   "report_mode": "read_only_sources_discord_reports_only",
   "schedule_scope": "existing_intraday_only",
   "daily_d1_change_authorized": false,
   "source_message_get_verified": true,
-  "preflight": {
+  "next_action": "Aguardar a primeira entrega do cron existente; nenhuma publicacao de smoke/catchup. Primeira entrega agendada ainda nao observada.",
+  "scheduler_changed": false,
+  "cron_membership": "active_existing_intraday_policy",
+  "credential_changed": false,
+  "permission_changed": true,
+  "meta_campaign_writes": 0,
+  "dashboard_writes": 0,
+  "deletes": 0,
+  "initial_preflight": {
     "account_scope_allowed": true,
     "corporate_identity_http": 200,
     "corporate_identity_id": "122095869861482193",
@@ -27,12 +35,21 @@
     "identity_currency_timezone_verified": false,
     "evidence": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/corporate-preflight.json"
   },
-  "next_action": "Obter confirmacao critica de Rodolfo nesta origem para conceder somente ANALYZE ao minibot System User existente nesta conta. Depois: ownership administrativo e assigned_users completos, uniao de tarefas preservando atribuicoes, POST somente se faltar ANALYZE, GET administrativo e GET pela identidade corporativa original. Retomar este mesmo request: catalogo report-only, binding/perfil, smoke Meta/SB/DOM, render/validate e negatives, membership Intraday sob lock, auditoria de oito datas pre/post, readback e REPORT-INFRA. Nao criar cron novo, nao ampliar D-1, nao publicar smoke/catchup.",
-  "scheduler_changed": false,
-  "cron_membership": "not_added_pending_permission_and_live_validation",
-  "credential_changed": false,
-  "permission_changed": false,
-  "meta_campaign_writes": 0,
-  "dashboard_writes": 0,
-  "deletes": 0
+  "permission_approval_message_id": "1576796160209981504",
+  "permission_approval_get_verified": true,
+  "permission_delta": {
+    "system_user_id": "122095869861482193",
+    "tasks_added": [
+      "ANALYZE"
+    ],
+    "other_assignments_preserved": true
+  },
+  "completion": {
+    "readback": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/enrollment-readback.json",
+    "permission_journal": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/permission-journal.json",
+    "smoke": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/live-smoke-final/validation.json",
+    "regressions": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/regression-delta.json",
+    "schedule_audit": "data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/schedule-comparison.json",
+    "first_scheduled_delivery_observed": false
+  }
 }

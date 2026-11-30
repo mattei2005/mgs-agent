@@ -3964,12 +3964,12 @@
     {
       "agent": "ares",
       "id": "ARES-YOLO11-G003-REPORT-ENROLLMENT-1576795382598606849",
-      "next_step": "Concluir comparação de regressões, ativar somente membership Intraday sob lock, resolver produtores D1/Intraday e auditar oito datas pós; preservar crontab/D1/horários e validar entrega agendada futura separadamente.",
+      "next_step": "Nenhuma ação humana pendente. Próxima rodada prevista 23:31 America/New_York de 29/11; cron existente coleta e publica na thread fixa. Distinguir membership ativo de primeira entrega GET-verificada; não executar catchup nem criar cron adicional.",
       "objective": "Incluir somente Yolokfx Conta 11 G003 no Intraday automático existente nesta thread",
-      "source": "discord:1576794257233154060/message:1576795382598606849;approval:1576796160209981504;data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/live-smoke-final/validation.json",
-      "state": "permissão analyze concedida após sim autenticado 1576796160209981504; get assignment e leitura corporativa http200 confirmados. catálogo/binding report-only e perfil preparados sem membership. smoke meta/sb/dom e render/negative destino/conta passaram; 0 campanhas com entrega no recorte; 42 testes direcionados passaram. comparação da suíte global em andamento para distinguir baseline/concorrência.",
+      "source": "discord:1576794257233154060/message:1576795382598606849;approval:1576796160209981504;data/ares/meta-ads/audit/yolo11-cron-1576795382598606849/enrollment-readback.json",
+      "state": "complete_active_readback_verified. grant mínimo analyze aplicado e get conferido; leitura corporativa original http200. catálogo report-only/binding/perfil e membership intraday ativos. smoke real meta/sb/dom/render/negativos passou; 42 testes direcionados aprovados; suíte245 sem novas falhas atribuíveis ao enrollment (baseline5falhas2erros preservado). auditoria8datas passou e agendas/d1 intactos. sem relatório de teste publicado nem writes em campanha/budget/credencial. primeira entrega agendada ainda não observada.",
       "thread_id": "1576794257233154060",
-      "updated_at": "2026-11-30T03:15:47+00:00"
+      "updated_at": "2026-11-30T03:17:49+00:00"
     },
     {
       "agent": "zeus",
@@ -9549,22 +9549,22 @@
     {
       "agent": "ares",
       "id": "ares-yolo09-g004-report-enrollment-1576795371005288541",
-      "next_step": "Executar provisionamento mínimo com pre-read/readback e continuar enrollment e smoke.",
+      "next_step": "Aguardar horários existentes; próximo início validado 29/11 às23:31 Eastern. Primeira entrega futura ainda não observada; não repetir grant, enrollment ou publicação de teste.",
       "objective": "Incluir conta 2392553118185242 no Intraday existente após grant ANALYZE autorizado em 1576796146297209004.",
       "source": "data/ares/discord/thread-report-1576794693788762193.json",
-      "state": "permission_approved_preflight",
+      "state": "active_intraday_validated",
       "thread_id": "1576794693788762193",
-      "updated_at": "2026-11-30T03:05:36+00:00"
+      "updated_at": "2026-11-30T03:16:37+00:00"
     },
     {
       "agent": "ares",
       "id": "ares-yolo10-g001-reporting-1576795412851986665",
-      "next_step": "Pre-read administrativo exato de identidade, business e assigned_users; union tarefas atuais com ANALYZE; intent, POST unico e GET corporativo; depois validar enrollment",
+      "next_step": "Aguardar os slots existentes 09:32,14:11,16:02,20:02,23:31 America/New_York. Primeira entrega futura ainda nao observada; reconciliar mesmo journal antes de replay.",
       "objective": "Concluir grant ANALYZE e enrollment Intraday Yolokfx Conta10 G001",
       "source": "data/ares/discord/thread-report-1576793766269026326.json",
-      "state": "confirmacao critica sim autenticada1576796396340650075 vinculada ao prompt1576796304397439097; retomar mesmo request",
+      "state": "active_intraday_validated; grant minimo e get corporativo verificados; meta/sb/dom e render aprovados; 20 testes intraday e13 d-1 aprovados; sem cron novo, campanha ou d-1 alterado",
       "thread_id": "1576793766269026326",
-      "updated_at": "2026-11-30T03:06:57+00:00"
+      "updated_at": "2026-11-30T03:16:56+00:00"
     },
     {
       "agent": "atena",
@@ -13148,5 +13148,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:15:47+00:00"
+  "updated_at": "2026-11-30T03:17:49+00:00"
 }

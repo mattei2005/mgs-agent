@@ -7058,15 +7058,32 @@
         "ares"
       ],
       "domain": "growth.reporting",
-      "effective_at": "2026-11-30T03:04:11+00:00",
-      "id": "ARES-YOLO09-G004-INTRADAY-ENROLLMENT-1576795371005288541",
+      "effective_at": "2026-11-30T03:16:37+00:00",
+      "id": "ARES-YOLO09-G004-INTRADAY-ACTIVE-1576796146297209004",
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Yolokfx Conta 09 G004: ANALYZE validado e Intraday ativo na thread de título Conta 04",
+      "updated_at": "2026-11-30T03:16:37+00:00"
+    },
+    {
+      "canonical_key": "ares.discord.thread.1576794693788762193.scope",
+      "canonical_source": "context/ares-operational-map.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T03:04:11+00:00",
+      "id": "ARES-YOLO09-G004-INTRADAY-ENROLLMENT-1576795371005288541",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-YOLO09-G004-INTRADAY-ACTIVE-1576796146297209004",
       "title": "Yolokfx Conta 09 G004: inclusão Intraday solicitada; aguarda confirmação de permissão mínima",
-      "updated_at": "2026-11-30T03:04:11+00:00"
+      "updated_at": "2026-11-30T03:16:37+00:00"
     },
     {
       "canonical_key": "ares.discord.thread.1576794693788762193.scope",
@@ -7097,10 +7114,44 @@
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-YOLO10-INTRADAY-ACTIVE-1576796396340650075",
+      "title": "Yolokfx Conta 10 G001: inclusão Intraday autorizada, acesso de leitura pendente",
+      "updated_at": "2026-11-30T03:16:56+00:00"
+    },
+    {
+      "canonical_key": "ares.reporting.intraday.account.1193600879907304",
+      "canonical_source": "data/ares/discord/thread-report-1576793766269026326.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-11-29T22:14:35.373109-05:00",
+      "id": "ARES-YOLO10-INTRADAY-ACTIVE-1576796396340650075",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Yolokfx Conta 10 G001: inclusão Intraday autorizada, acesso de leitura pendente",
-      "updated_at": "2026-11-30T03:05:25+00:00"
+      "title": "Yolokfx Conta10 G001: Intraday ativo, grant ANALYZE e coleta/render validados",
+      "updated_at": "2026-11-30T03:16:56+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.account.1667350644977659.intraday-enrollment",
+      "canonical_source": "data/ares/discord/thread-report-1576794257233154060.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-30T03:17:49+00:00",
+      "id": "ARES-YOLO11-G003-INTRADAY-ACTIVE-1576796160209981504",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 11 G003: grant ANALYZE e inclusão Intraday ativos e validados",
+      "updated_at": "2026-11-30T03:17:49+00:00"
     },
     {
       "canonical_key": "ares.shein.account.1667350644977659.intraday-enrollment",
@@ -7114,10 +7165,10 @@
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "ARES-YOLO11-G003-INTRADAY-ACTIVE-1576796160209981504",
       "title": "Yolokfx Conta 11 G003: inclusão Intraday autorizada; grant de leitura pendente",
-      "updated_at": "2026-11-30T03:03:40+00:00"
+      "updated_at": "2026-11-30T03:17:49+00:00"
     },
     {
       "canonical_key": "ares.discord.thread.1576794257233154060.scope",
@@ -18713,5 +18764,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:05:25+00:00"
+  "updated_at": "2026-11-30T03:17:49+00:00"
 }
