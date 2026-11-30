@@ -43,7 +43,11 @@ Textos livres e provas originais não são reescritos para inventar moedas. Camp
 - Concluído e validado em produção: 148 vistas HTTPS, 218 controles Decimal, 28 recusas esperadas por escopo e 19 destinos por hash. Sessão temporária encerrada com replay do token original recusado. Inventário e REPORT-INFRA `1575313446390472786` lidos de volta. Evidência final: `reports/finance-usd-display-1575226305702797474.md`.
 - Nenhuma migração monetária, transferência bancária ou lançamento financeiro produtivo integra este pacote.
 
-## Decisão final sobre metas — Rodolfo1576254770933538957
+## Supersessão da faixa de10% — Rodolfo1576973117417586710
+
+A decisão abaixo permanece histórica: Rodolfo aprovou posteriormente o patamar fixoUSD17000 inclusive para10%, com7% abaixo, desde2026-11. PisoBRL3000 e períodos anteriores permanecem preservados. Fonte ativa: `docs/finance-payroll-usd17000-november.md`; publicação/readback no checkpoint `ZEUS-FINANCE-USD17K-1576973117417586710`. Isso também supersede as referências anteriores à faixaUSD meramente equivalente, não a equivalência do piso nem as regras de apresentação/armazenamento.
+
+## Decisão histórica sobre metas — Rodolfo1576254770933538957
 
 Na thread `1545426987756298340`, Rodolfo decidiu: “vou manter o que era antes.” Fica encerrada, sem implementação, a proposta de fixar piso e patamar nominal em USD. Mantém-se a política ativa `finance.payroll.threshold-and-effective-period`: para gestor ativo, abaixo de R$100.000 de resultado líquido mensal, maior entre R$3.000 e 7%; a partir de R$100.000 inclusive, 10% sobre todo o resultado, sem somar piso. Inativo permanece zero. A apresentação em USD desde novembro e as exceções aprovadas permanecem intactas; os equivalentes usam o câmbio da competência. Não há alteração de valores financeiros, código, percentuais ou vigência. Esta decisão supersede somente a pendência do ponto2 registrada abaixo, preservada como histórico.
 

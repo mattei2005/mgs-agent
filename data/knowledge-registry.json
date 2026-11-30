@@ -11102,10 +11102,10 @@
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "FINANCE-USD-TARGET-1576973117417586710",
       "title": "Metas permanecem em BRL; proposta de metas nominais USD encerrada",
-      "updated_at": "2026-11-28T15:14:36+00:00"
+      "updated_at": "2026-11-30T15:02:40+00:00"
     },
     {
       "canonical_key": "finance-system.summary-layout-refresh",
@@ -11951,10 +11951,28 @@
       "kind": "decision",
       "owner": "Rodolfo",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "FINANCE-PAYROLL-USD17K-1576973117417586710",
+      "title": "Folha: 10% em 100 mil inclusive, piso e atividade desde agosto",
+      "updated_at": "2026-11-30T15:02:40+00:00"
+    },
+    {
+      "canonical_key": "finance.payroll.threshold-and-effective-period",
+      "canonical_source": "docs/finance-payroll-usd17000-november.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-11-01",
+      "id": "FINANCE-PAYROLL-USD17K-1576973117417586710",
+      "kind": "policy",
+      "owner": "Rodolfo",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Folha: 10% em 100 mil inclusive, piso e atividade desde agosto",
-      "updated_at": "2026-09-07T04:45:13+00:00"
+      "title": "Faixa10% USD17000 inclusiva desde novembro; pisoBRL e histórico preservados",
+      "updated_at": "2026-11-30T15:02:40+00:00"
     },
     {
       "canonical_key": "finance.native-sites-allocation",
@@ -12795,6 +12813,24 @@
       "superseded_by": null,
       "title": "Sidebar preta, perfil inferior, histórico humano e ROI mensal",
       "updated_at": "2026-09-08T04:55:03+00:00"
+    },
+    {
+      "canonical_key": "finance.payroll.usd-target-proposal",
+      "canonical_source": "docs/finance-payroll-usd17000-november.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-11-01",
+      "id": "FINANCE-USD-TARGET-1576973117417586710",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Patamar10% USD17000 aprovado; piso continuaBRL3000",
+      "updated_at": "2026-11-30T15:02:40+00:00"
     },
     {
       "canonical_key": "finance.user-preview",
@@ -18764,5 +18800,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T03:17:49+00:00"
+  "updated_at": "2026-11-30T15:02:40+00:00"
 }
