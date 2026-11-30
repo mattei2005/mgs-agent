@@ -15472,15 +15472,33 @@
         "zeus"
       ],
       "domain": "tech",
-      "effective_at": "2026-11-04T17:42:01+00:00",
-      "id": "ZEUS-INFRA-DEV-FULL-TECH-WAF-1567593717487902802",
+      "effective_at": "2026-11-30T15:37:54.839000+00:00",
+      "id": "ZEUS-INFRA-DEV-FULL-TECH-BACKUP-1576985637008048240",
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Full técnico infra-dev com delegações WAF e download controlado de backups",
+      "updated_at": "2026-11-30T15:39:22+00:00"
+    },
+    {
+      "canonical_key": "zeus.authorization.infra-dev.963808102891798649",
+      "canonical_source": "data/authorized-users.json",
+      "consumers": [
+        "infra-dev",
+        "zeus"
+      ],
+      "domain": "tech",
+      "effective_at": "2026-11-04T17:42:01+00:00",
+      "id": "ZEUS-INFRA-DEV-FULL-TECH-WAF-1567593717487902802",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ZEUS-INFRA-DEV-FULL-TECH-BACKUP-1576985637008048240",
       "title": "Full técnico infra-dev com delegação WAF por site e endpoint",
-      "updated_at": "2026-11-04T17:42:01+00:00"
+      "updated_at": "2026-11-30T15:39:22+00:00"
     },
     {
       "canonical_key": "zeus.web.perplexity_canary",
@@ -18800,5 +18818,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:02:40+00:00"
+  "updated_at": "2026-11-30T15:39:22+00:00"
 }
