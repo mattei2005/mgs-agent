@@ -6215,6 +6215,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-BACKUP-DOWNLOAD-1576966684260958339",
+      "next_step": "Zeus registra decisão 1576985637008048240; dev informa IP público e duração para aplicar exceção limitada com rollback. Nenhuma liberação pública autorizada.",
+      "objective": "Liberar download controlado All-in-One em scorexboost.com e jobs.scorexboost.com e registrar delegação equivalente",
+      "source": "discord:1576966684260958339/1576985637008048240",
+      "state": "awaiting_operator_ip",
+      "thread_id": "1576966684260958339",
+      "updated_at": "2026-11-30T15:38:38+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-BROWSER-BUDGET-FOUR-CONSUMERS-1555702597925470400",
       "next_step": "Primeira rodada concluida: 4 consumidores, 286 testes, 4 canarios autenticados e 4 Chromium locais; inventario e REPORT-INFRA 1555714099772391446 com readback. Avaliar ciclos naturais antes de atribuir ganho causal; sem novas mudancas de producao autorizadas.",
       "objective": "Integrar e validar quatro consumidores agendados no budget compartilhado sem alterar horarios ou regras de negocio",
@@ -7426,12 +7436,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-USD17K-1576973117417586710",
-      "next_step": "Publicado committed; recálculo1173→1174 audit8484,58vistas produtivas e logout401 confirmados. Finalizar relatório, REPORT-INFRA/readback e checkpoint.",
-      "objective": "Faixa10% USD17000 inclusiva desde novembro, piso e histórico preservados",
-      "source": "docs/finance-payroll-usd17000-november.md",
-      "state": "in_progress",
+      "next_step": "Nenhum; publicado, aplicado e readback real concluídos. REPORT-INFRA1576985231876030617 lido; manter regra nos próximos meses.",
+      "objective": "Aplicar faixa10% USD17000 inclusiva desde novembro, preservando piso e histórico",
+      "source": "reports/finance-usd17k-1576973117417586710.md",
+      "state": "completed",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-11-30T15:34:46+00:00"
+      "updated_at": "2026-11-30T15:37:10+00:00"
     },
     {
       "agent": "zeus",
@@ -13168,5 +13178,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:34:46+00:00"
+  "updated_at": "2026-11-30T15:38:38+00:00"
 }

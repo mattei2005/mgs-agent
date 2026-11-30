@@ -16,6 +16,6 @@ Rodolfo Mattei344196393512075265, thread1545426987756298340: pedido1576972965487
 
 Checkpoint: `ZEUS-FINANCE-USD17K-1576973117417586710`. Pacote: `apps/finance-system/private/usd17k-1576973117417586710/`.
 
-Estado inicial: autorizado, candidato isolado e testes em andamento; não confundir decisão ativa com publicação concluída.
+Publicado/aplicado e validado: release`usd17k-1576973117417586710`committed; novembro1173→1174, audit8484;588testes completos,48vistas públicas+10conferênciasPagamentos,sessionlogout401,11destinos porhash. Comosresultados atuais, a mudança não alterou valoresdevidos; todos continuavam nasmesmasfaixas. Ledger, fontes, histórico eoutrascompetências preservados. Relatório:`reports/finance-usd17k-1576973117417586710.md`; REPORT-INFRA1576985231876030617 lido de volta e checkpoint concluído.
 
 Aceitação: fronteiras16999.99/17000/17000.01 com câmbios distintos, meses anterior/atual/futuro, zero/negativo/piso/atividade, mesma regra noengine e cartões, texto de faixa fixaUSD sem confundir piso equivalente; testes completosNode/Python, backup/hash, ensaio transacional idempotente, publicação coordenada, readback dos cinco gestores/Pagamentos, ausência de alterações de receitas/gastos/fontes/histórico/ledger e registro da política.

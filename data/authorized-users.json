@@ -108,6 +108,32 @@
             "excluded": ["firewall dos servidores, Fail2Ban e SSH", "credenciais e permissões", "billing", "regras globais de conta ou proteção indiscriminada do portfólio", "outros itens do Critical Subset"],
             "supersedes": "Obrigação de confirmação exclusiva de Rodolfo para este recorte WAF; demais gates da decisão 1566814888150700154 preservados."
           },
+          "backup_download_delegation": {
+            "status": "active",
+            "permanent": true,
+            "authorized_by_discord_id": "344196393512075265",
+            "authority_message_id": "1576985637008048240",
+            "source_thread_id": "1576966684260958339",
+            "scope": "Pedidos equivalentes de liberação temporária e controlada de download de backups de plugins WordPress em sites MGS, solicitados por santosoliv_dev_br no infra-dev e threads filhas. Inclui alteração estritamente necessária nas regras Nginx por site em /etc/nginx-rc/ para esse download e sua restauração, sem nova confirmação de Rodolfo.",
+            "operator_request_and_target_details_sufficient": true,
+            "new_rodolfo_confirmation_required": false,
+            "requirements": [
+              "sites e diretório/arquivos de backup explicitamente delimitados",
+              "IP público do solicitante ou outro controle de acesso validado; não liberar backups publicamente",
+              "janela de download definida com o operador",
+              "executor único, backup da configuração e rollback",
+              "nginx config test e validação HTTP de download restrito e preservação do bloqueio externo",
+              "restaurar proteção ao encerrar a janela e validar"
+            ],
+            "excluded": [
+              "desligamento global de proteção ou alteração de outros endpoints",
+              "firewall de servidor, Fail2Ban e SSH",
+              "credenciais, permissões e novas autorizações",
+              "exclusão de backups ou outros arquivos",
+              "billing e demais operações críticas fora do recorte explícito"
+            ],
+            "supersedes": "Para este recorte, confirmação exclusiva de Rodolfo para alteração dos arquivos Nginx em /etc/nginx-rc/; demais gates e delegação WAF existentes preservados."
+          },
           "credential_and_permission_governance_unchanged": true,
           "authorized_by_discord_id": "344196393512075265",
           "authority_message_id": "1566814888150700154",
