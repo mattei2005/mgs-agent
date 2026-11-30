@@ -6226,12 +6226,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-BACKUP-DOWNLOAD-1576966684260958339",
-      "next_step": "Zeus registra decisão 1576985637008048240; dev informa IP público e duração para aplicar exceção limitada com rollback. Nenhuma liberação pública autorizada.",
-      "objective": "Liberar download controlado All-in-One em scorexboost.com e jobs.scorexboost.com e registrar delegação equivalente",
-      "source": "discord:1576966684260958339/1576985637008048240",
-      "state": "awaiting_operator_ip",
+      "next_step": "Zeus valida rota nativa e aplica acesso pelo painel com sessão administrativa, sem liberar backups anonimamente. Confirmação dev: 1577013477409824970.",
+      "objective": "Download autenticado de backups All-in-One nos dois sites por 36 horas",
+      "source": "discord:1576966684260958339/1577013477409824970",
+      "state": "implementing_authenticated_download",
       "thread_id": "1576966684260958339",
-      "updated_at": "2026-11-30T15:38:38+00:00"
+      "updated_at": "2026-11-30T17:28:57+00:00"
     },
     {
       "agent": "zeus",
@@ -13188,5 +13188,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T17:16:24+00:00"
+  "updated_at": "2026-11-30T17:28:57+00:00"
 }
