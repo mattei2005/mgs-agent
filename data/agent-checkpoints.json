@@ -2143,12 +2143,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1576966088439242974",
-      "next_step": "Autenticar pedido e destinos; preflight identidade live; coletar novas fontes HTTP e DOM",
+      "next_step": "Concluído; não reenviar. Atraso GAM/SB22-23min em Growpowerhub/Mavroa e82-83min em Escalatepower/Vizioid/Yolokfx02/Yolokfx08; Boostingecon sem atividade e atraso n/d. Novo pedido exige fontes novas. Campanhas budgets e agendas preservados.",
       "objective": "Gerar sete Intradays G006 nas threads individuais com resumo financeiro; somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1576966088439242974/intraday.py",
-      "state": "init;reusable_code_hash_verified;7pairs_from_canonical_batch;zero_meta_writes",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1576966088439242974/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;153campaigns;43integralparts+7summaries;50unique_messages;cutoff30/11/2026_09:22est;usd;zero_meta_writes;265archive_files_bytes_hashes_verified;65regressions+5summary+5gate+6archive+7content_review_tests_pass",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-11-30T14:21:49+00:00"
+      "updated_at": "2026-11-30T14:32:37+00:00"
     },
     {
       "agent": "ares",
@@ -13158,5 +13158,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T14:21:49+00:00"
+  "updated_at": "2026-11-30T14:32:37+00:00"
 }
