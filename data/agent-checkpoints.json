@@ -12348,6 +12348,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1577036872335761459",
+      "next_step": "Revisao pendente: um anuncio reprovado na327; preservar IDs e nao recriar nem forcar ativacao. Solicitar decisao de revisao ou conteudo corrigido; cinco anuncios aguardam analise Meta.",
+      "objective": "Duplicar tres vezes a campanha 312 da Yolokfx Conta04 G004 com inicio imediato e configuracoes herdadas",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577036872335761459/completion-receipt.json",
+      "state": "created_active_with_meta_rejection: campanhas 327, 328, 329; 3 campanhas active; usd100/dia cada; delta usd300/dia; cost_cap usd0.90; 6 anuncios habilitados, 5 pending_review e 1 disapproved na327; qa integral, ids preservados; sb duas chaves http201 gaminsert ok; reconferencia sb independente indisponivel",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-11-30T19:08:28+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13188,5 +13198,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T17:37:50+00:00"
+  "updated_at": "2026-11-30T19:08:28+00:00"
 }

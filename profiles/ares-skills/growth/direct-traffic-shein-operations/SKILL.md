@@ -19,7 +19,7 @@ Intake: `references/request-intake.md`. Grupos `campN` continuados completam o m
 
 QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `references/reviewed-genai-sourcing-order.md`.
 
-Feche por configured/effective; não reative pausas manuais posteriores ao QA.
+Feche por configured/effective; preserve pausas. Reprovação: diagnostique read-only sem novo OK.
 
 Pausa/reativação nominal começa em `references/status-only-readiness-and-signatures.md` e no binding exato da thread. Confirme a pausa antes de preparar a retomada; não abra criação, financeiro ou registros globais sem necessidade. Em spillover da skill, extraia só a seção pertinente: despejar todo o conteúdo atrasa a interrupção de gasto.
 
