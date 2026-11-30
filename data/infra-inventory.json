@@ -73970,6 +73970,100 @@
         "billing_changes": 0
       },
       "report_infra_message_id": "1576976088163160106"
+    },
+    {
+      "id": "zeus-finance-usd17k-1576973117417586710",
+      "agent": "zeus",
+      "type": "finance_usd17000_threshold",
+      "status": "published_verified",
+      "source_message_id": "1576973117417586710",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-11-30T15:34:36.237301+00:00",
+      "canonical_source": "docs/finance-payroll-usd17000-november.md",
+      "report": "reports/finance-usd17k-1576973117417586710.md",
+      "evidence": "apps/finance-system/private/usd17k-1576973117417586710",
+      "targets": [
+        {
+          "host": "local",
+          "path": "apps/finance-system/expenses.py",
+          "sha256": "d9bb49689d12644cef55bb7a9c0063966b75b84231e2aacce36422cdea053fb8"
+        },
+        {
+          "host": "remote",
+          "path": "expenses.py",
+          "sha256": "d9bb49689d12644cef55bb7a9c0063966b75b84231e2aacce36422cdea053fb8"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/manager-view.mjs",
+          "sha256": "f025f40cb245915716a3643b4097b98215872780d0f61514b67cac409fe636cc"
+        },
+        {
+          "host": "remote",
+          "path": "manager-view.mjs",
+          "sha256": "f025f40cb245915716a3643b4097b98215872780d0f61514b67cac409fe636cc"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/app.js",
+          "sha256": "11f7bf368110559d2d3d650cc14a0ee61aacc9e3d81bd1bf07ecb1e75647f9aa"
+        },
+        {
+          "host": "remote",
+          "path": "public/app.js",
+          "sha256": "11f7bf368110559d2d3d650cc14a0ee61aacc9e3d81bd1bf07ecb1e75647f9aa"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/operations.js",
+          "sha256": "b7f9d7b78c8310603a90847be23d60cc5f93d70a8c5bd79bb25b85862c5982e2"
+        },
+        {
+          "host": "remote",
+          "path": "public/operations.js",
+          "sha256": "b7f9d7b78c8310603a90847be23d60cc5f93d70a8c5bd79bb25b85862c5982e2"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/test_payroll_policy.py",
+          "sha256": "47b6365e0b24324e08a4d778cedce5b6a2b2ba5a3163e61074e04dd6024b9915"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/manager-current-period.test.mjs",
+          "sha256": "6accdd9914f0dce8145a51b0ddc796df2c286a3ae6ad1db98fa216e044b5f1eb"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/ui-layout.test.mjs",
+          "sha256": "5cc67b54349b0acb0f0086f500d3d011b22967dd1ae3593ee821611935e2a82c"
+        }
+      ],
+      "backup_journal": "apps/finance-system/private/releases/usd17k-1576973117417586710",
+      "preserved": "Previous periods, monetary facts, ledger, history, native salaries, floor and permissions; threshold changes only from2026-11",
+      "monetary_values_unchanged": true,
+      "financial_recalculations": 1,
+      "audit_id": "8484",
+      "verification": {
+        "node": {
+          "tests": 327,
+          "pass": 327,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "python": {
+          "tests": 261
+        },
+        "isolated_transaction_phases": 4,
+        "production_views": 48,
+        "production_payments": 10,
+        "roles": 6,
+        "session_revocation": 401
+      },
+      "retention": "Candidate, explicit fixtures, private evidence and rollback retained; no cleanup authorized",
+      "report_infra_status": "pending"
     }
   ],
   "profile_skill_references": [
