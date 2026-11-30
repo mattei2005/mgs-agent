@@ -42,14 +42,16 @@ def apply_payroll_policy(rows,changes,managers,fx,period=None):
    totals=[m for m in managers if m['manager']==row['manager'] and m['row']==12]
    if len(totals)!=1:raise ValueError('Monthly manager result not uniquely mapped')
    profit=num(totals[0]['profit']);base=profit*fx
-   brl=(compensation(profit,fx)*fx).quantize(D('.01'),rounding=ROUND_HALF_UP)
+   usd_policy=period is not None and period>='2026-11'
+   rate=D('.10') if (profit>=D(17000) if usd_policy else base>=D(100000)) else D('.07')
+   brl=(-max(D(3000),base*rate) if usd_policy else compensation(profit,fx)*fx).quantize(D('.01'),rounding=ROUND_HALF_UP)
    normal_brl=brl
    exception=cfg.get('commission_exception')
    if exception:
     target=max(D(0),base*D('.10')).quantize(D('.01'),rounding=ROUND_HALF_UP)
     brl=-max(abs(normal_brl),target)
     row['commission_exception']={**exception,'normal_brl':abs(normal_brl),'normal_usd':abs(normal_brl)/fx,'complement_brl':abs(brl)-abs(normal_brl),'complement_usd':(abs(brl)-abs(normal_brl))/fx}
-   row.update(usd=brl/fx,brl=brl,commission_base_brl=base,commission_rate=D('.10') if exception or base>=D(100000) else D('.07'),floor_brl=D(3000))
+   row.update(usd=brl/fx,brl=brl,commission_base_brl=base,commission_rate=D('.10') if exception else rate,floor_brl=D(3000))
   elif cfg.get('manager_role'):
    raise ValueError('Active manager requires an explicit result mapping')
  return output

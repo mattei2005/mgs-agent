@@ -51,4 +51,24 @@ class PayrollPolicyTests(unittest.TestCase):
   rows=self.rows();changes=[dict(kind='expense',id='personnel|148',payroll_rule='monthly-v1',commission_exception=self.exception())];original=deepcopy((rows,changes));args=(rows,changes,[dict(manager='joe',row=12,profit=D('98787.11')/5)],D(5));a=apply_payroll_policy(*args,period='2026-10');b=apply_payroll_policy(*args,period='2026-10');self.assertEqual(a,b);self.assertEqual((rows,changes),original)
   with self.assertRaises(ValueError):apply_payroll_policy(rows,changes+changes,[],D(5),period='2026-10')
 
+ def test_usd17000_inclusive_from_november_only(self):
+  from decimal import ROUND_HALF_UP
+  for period in ['2026-10','2026-11','2026-12','2027-01']:
+   for fx in map(D,['4','5.7519','7']):
+    for profit in map(D,['-100','0','100','16999.99','17000','17000.01','25000']):
+     with self.subTest(period=period,fx=fx,profit=profit):
+      rate=D('.10') if (profit>=17000 if period>='2026-11' else profit*fx>=100000) else D('.07')
+      expected=-max(D(3000),profit*fx*rate).quantize(D('.01'),rounding=ROUND_HALF_UP)
+      rows=self.rows();cfg=[dict(kind='expense',id='personnel|148',payroll_rule='monthly-v1',activity='ATIVO')]
+      out=apply_payroll_policy(rows,cfg,[dict(manager='joe',row=12,profit=profit)],fx,period=period)[0]
+      self.assertEqual(out['brl'],expected);self.assertEqual(out['commission_rate'],rate)
+      self.assertEqual(out['commission_base_brl'],profit*fx)
+ def test_usd17000_activity_archive_and_fixed_roles_preserved(self):
+  for field in ['activity','archived']:
+   rows=self.rows();cfg=[dict(kind='expense',id=x['id'],payroll_rule='monthly-v1',activity='INATIVO' if field=='activity' else 'ATIVO')for x in rows]
+   if field=='archived':
+    for x in rows:x['archived']=True
+   out=apply_payroll_policy(rows,cfg,[dict(manager='joe',row=12,profit=D('17000'))],D('5.7519'),period='2026-11')
+   self.assertTrue(all(x['usd']==0 for x in out))
+
 if __name__=='__main__':unittest.main()
