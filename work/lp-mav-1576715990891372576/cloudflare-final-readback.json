@@ -1,0 +1,40 @@
+[
+  {
+    "id": "5e0a7f2be257ba49e5d4bd05454e4508",
+    "name": "lp-mav.com",
+    "status": "active",
+    "name_servers": [
+      "chan.ns.cloudflare.com",
+      "kipp.ns.cloudflare.com"
+    ]
+  },
+  {
+    "id": "73629c2bbd3147e249d05c0fc70e97b5",
+    "name": "lp-mav.com",
+    "content": "162.55.28.178",
+    "proxied": true
+  },
+  {
+    "value": "full"
+  },
+  [
+    {
+      "type": "universal",
+      "status": "active",
+      "hosts": [
+        "lp-mav.com",
+        "*.lp-mav.com"
+      ],
+      "expires_on": null
+    },
+    {
+      "type": "universal",
+      "status": "backup_issued",
+      "hosts": [
+        "lp-mav.com",
+        "*.lp-mav.com"
+      ],
+      "expires_on": null
+    }
+  ]
+]
