@@ -18,8 +18,11 @@ def run(host,full=False):
     assert any(c.name.startswith('wordpress_logged_in_') for c in jar),'login failed'
     assert 'id="mgs-ai1wm-auth-download-js"' in body,'UI bridge missing'
     script=body.split('id="mgs-ai1wm-auth-download-js">',1)[1].split('</script>',1)[0]
-    cfg=json.loads(re.search(r'\}\)\((\{.*?\})\);',script,re.S).group(1))
-    archive=html.unescape(re.search(r'\bdownload="([^"/]+\.wpress)"',body).group(1))
+    config_match=re.search(r'\}\)\((\{.*?\})\);',script,re.S)
+    archive_match=re.search(r'\bdownload="([^"/]+\.wpress)"',body)
+    assert config_match is not None and archive_match is not None, 'UI config/archive not found'
+    cfg=json.loads(config_match.group(1))
+    archive=html.unescape(archive_match.group(1))
     query={'action':'mgs_ai1wm_download','archive':archive,'_wpnonce':cfg['nonce']};url=cfg['url']+'?'+urllib.parse.urlencode(query)
     public=urllib.request.build_opener();public.addheaders=[('User-Agent','MGS-WordPress-maintenance/1.0')]
     checks={}

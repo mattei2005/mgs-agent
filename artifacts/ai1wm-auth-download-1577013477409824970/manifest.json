@@ -1,0 +1,114 @@
+{
+  "record": {
+    "id": "ai1wm-auth-download-1577013477409824970",
+    "type": "temporary_wordpress_authenticated_backup_download",
+    "agent": "zeus",
+    "status": "active_validated_auto_expiring",
+    "source_thread_id": "1576966684260958339",
+    "authority_message_id": "1576985637008048240",
+    "operator_confirmation_message_id": "1577013477409824970",
+    "targets": [
+      "scorexboost.com",
+      "jobs.scorexboost.com"
+    ],
+    "server": "MatteiInc01",
+    "remote_paths": [
+      "/home/runcloud/webapps/scorexboost/wp-content/mu-plugins/mgs-ai1wm-auth-download.php",
+      "/home/runcloud/webapps/sscorexboost-jobs/wp-content/mu-plugins/mgs-ai1wm-auth-download.php"
+    ],
+    "source": "/root/mgs-agent/artifacts/ai1wm-auth-download-1577013477409824970/mgs-ai1wm-auth-download.php",
+    "sha256": "9e4c7293e5853ca77c1e62c19813781a6b6c8ecf6b2cc12e1e8eafaaee68057c",
+    "evidence": "/root/mgs-agent/artifacts/ai1wm-auth-download-1577013477409824970",
+    "backup": "MatteiInc01:/home/runcloud/.mgs-backups/ai1wm-auth-download-1577013477409824970",
+    "expires_epoch": 1796189507,
+    "expires_at_utc": "2026-12-02T05:31:47Z",
+    "expiry_mechanism": "Server-side time gate on every authenticated download; HTTP410 after expiry; UI also blocks. No scheduler dependency. Inert MU adapter retained.",
+    "anonymous_access": "403; backup directories remain blocked",
+    "nginx_changed": false,
+    "native_plugin_changed": false,
+    "full_http_downloads_hash_match_remote": true,
+    "updated_at": "2026-11-30T17:37:50.001623+00:00"
+  },
+  "http_validation": [
+    {
+      "host": "scorexboost.com",
+      "checks": {
+        "admin_range_206": true,
+        "attachment": true,
+        "no_store": true,
+        "anonymous_403": true,
+        "missing_nonce_403": true,
+        "invalid_nonce_403": true,
+        "traversal_404": true,
+        "invalid_range_416": true,
+        "head_200": true,
+        "direct_file_still_403": true,
+        "home_200": true,
+        "full_transfer_complete": true
+      },
+      "expires": 1796189507,
+      "first_1024_sha256": "c3b492f8fe1bf304e99b9ebb301200f57c18dd4c9cf6e30e866c0fa16e374f3d",
+      "archive": "scorexboost-com-20261126-071648-6zfmh9coo3ad.wpress",
+      "full_download": {
+        "bytes": 1136458715,
+        "expected_bytes": 1136458715,
+        "sha256": "d3b3b2a88b3da5c18def5b21c91f1fbc3c687e705e9fbc293466a2e9018084b6",
+        "complete": true
+      }
+    },
+    {
+      "host": "jobs.scorexboost.com",
+      "checks": {
+        "admin_range_206": true,
+        "attachment": true,
+        "no_store": true,
+        "anonymous_403": true,
+        "missing_nonce_403": true,
+        "invalid_nonce_403": true,
+        "traversal_404": true,
+        "invalid_range_416": true,
+        "head_200": true,
+        "direct_file_still_403": true,
+        "home_200": true,
+        "full_transfer_complete": true
+      },
+      "expires": 1796189507,
+      "first_1024_sha256": "822f769a5fba80007fe862b6da6aacdc24e27a72f71e033f9a01bd2c2ae97623",
+      "archive": "jobs-scorexboost-com-20261126-045557-b6u2gzdms2yh.wpress",
+      "full_download": {
+        "bytes": 1289719377,
+        "expected_bytes": 1289719377,
+        "sha256": "fcbad18b3db38957bf64ec0c90f78a7703c333457792ed4c2e67dc8d59492b88",
+        "complete": true
+      }
+    }
+  ],
+  "preservation_validation": [
+    {
+      "host": "scorexboost.com",
+      "checks": {
+        "nginx_unchanged": true,
+        "mu_source_matches": true,
+        "native_plugin_unchanged": true,
+        "http_full_hash_matches_disk": true,
+        "guest_denied": true,
+        "nonadmin_denied": true
+      }
+    },
+    {
+      "host": "jobs.scorexboost.com",
+      "checks": {
+        "nginx_unchanged": true,
+        "mu_source_matches": true,
+        "native_plugin_unchanged": true,
+        "http_full_hash_matches_disk": true,
+        "guest_denied": true,
+        "nonadmin_denied": true
+      }
+    }
+  ],
+  "initial_validation_issues_resolved": [
+    "Isolated expiry harness PHP tag concatenation parse error corrected; production never modified by harness.",
+    "Browser vault unavailable for this session; authenticated HTTP validation used canonical 1Password wrapper in memory."
+  ]
+}

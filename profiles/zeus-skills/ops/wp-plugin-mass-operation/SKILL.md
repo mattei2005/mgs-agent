@@ -38,6 +38,7 @@ Completion criterion: only the procedure and evidence required for the current a
 - **Instalar/enforçar WP 2FA em todo o portfólio** → `references/wp2fa-mass-enforcement-rollout.md`
 - **Publicar três páginas informativas de Branding OAuth em um site aprovado** → `references/oauth-branding-pages-publication.md`
 - **Migrar páginas e cards Lazy Blocks entre sites** → `references/lazyblocks-native-cross-site-migration.md`
+- **Liberar download autenticado de backup All-in-One sem expor pasta pública** → `references/ai1wm-authenticated-backup-download.md`
 
 ## Diagnosticar acesso antes de propor transporte novo
 

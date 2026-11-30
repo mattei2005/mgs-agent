@@ -1,0 +1,26 @@
+{
+  "host": "jobs.scorexboost.com",
+  "checks": {
+    "admin_range_206": true,
+    "attachment": true,
+    "no_store": true,
+    "anonymous_403": true,
+    "missing_nonce_403": true,
+    "invalid_nonce_403": true,
+    "traversal_404": true,
+    "invalid_range_416": true,
+    "head_200": true,
+    "direct_file_still_403": true,
+    "home_200": true,
+    "full_transfer_complete": true
+  },
+  "expires": 1796189507,
+  "first_1024_sha256": "822f769a5fba80007fe862b6da6aacdc24e27a72f71e033f9a01bd2c2ae97623",
+  "archive": "jobs-scorexboost-com-20261126-045557-b6u2gzdms2yh.wpress",
+  "full_download": {
+    "bytes": 1289719377,
+    "expected_bytes": 1289719377,
+    "sha256": "fcbad18b3db38957bf64ec0c90f78a7703c333457792ed4c2e67dc8d59492b88",
+    "complete": true
+  }
+}
