@@ -601,13 +601,25 @@
       "account_id": "1770569568407466",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-11-27T11:49:29.768953-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1575908532640030872/card-history/empty-viewport/verified-1770569568407466.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1575908532640030872/card-history/empty-viewport/1770569568407466-receipt.json",
-      "rows": [],
-      "latest_card": null,
-      "status": "no_charge_located",
-      "no_recent_spending_message": true
+      "read_at": "2026-11-30T14:27:39.157548-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T1402/card-history-scrolled/verified-1770569568407466.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T1402/card-history-scrolled/1770569568407466-receipt.json",
+      "rows": [
+        {
+          "date": "Nov 30, 2026",
+          "method": "American Express ···· 1003",
+          "amount": "93.00",
+          "status": "Paid"
+        }
+      ],
+      "latest_card": {
+        "date": "Nov 30, 2026",
+        "method": "American Express ···· 1003",
+        "amount": "93.00",
+        "status": "Paid"
+      },
+      "status": "verified_card",
+      "no_recent_spending_message": false
     },
     "1034081997659047": {
       "account_id": "1034081997659047",

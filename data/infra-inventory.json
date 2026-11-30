@@ -74113,6 +74113,32 @@
       ],
       "type": "temporary_wordpress_authenticated_backup_download",
       "updated_at": "2026-11-30T17:37:50.001623+00:00"
+    },
+    {
+      "id": "meta-manual-payments-cron-20261130T1402",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "completed_validated",
+      "scheduled_at": "2026-11-30T14:02:00-05:00",
+      "updated_at": "2026-11-30T14:31:17.806734-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T1402/financial-validation.json",
+      "report_infra_status": "pending_due_to_cron_no_manual_delivery",
+      "verification": {
+        "accounts": 52,
+        "fresh_metrics": 52,
+        "fresh_h": 35,
+        "renewed_d": 1,
+        "pending_ui": 0,
+        "historical_blank_d": 36,
+        "source_parity_cgij_ef_h_d": true,
+        "other_sheet_data_unchanged": true,
+        "other_sheets_count": 3,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments": 0,
+        "billing_changes": 0,
+        "cron_changes": 0
+      }
     }
   ],
   "profile_skill_references": [
