@@ -10219,12 +10219,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1577130999803019336",
-      "next_step": "Executor avança tratamento + complete + um monitor por batch do mesmo request; não iniciar outro writer. Foreground audita/publica após REQUEST_COMPLETE; consultar foreground.json e claims para fase real.",
-      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN em common com originais preservados",
+      "next_step": "Não iniciar outro writer. Mesmo executor continua 13 fontes; depois auditoria independente integral e publicação do mapa na thread. Usar scratch intake-1577130999803019336/audit.py e publish.py somente após REQUEST_COMPLETE.",
+      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN em common com RAW/reservas preservados",
       "source": "discord:1185714635991679006/1516887105543077949/1577130999803019336",
-      "state": "foreground é writer único. executor task-local execute.py ativo sob lock intake-operation-shein_us_en.lock; pid 140615, handle proc_fd7b912f9bd6. request 9922148c926779e9bc10ebebb95f1b86; primeiro batch 5f9e98d526faf06224de5d011286183f. plano canônico em intake-batches/request-9922148c926779e9bc10ebebb95f1b86/plan.json. 25 qa/hashes congelados. scheduler anterior liberou sem efeitos.",
+      "state": "executor foreground único pid 140615/handle proc_fd7b912f9bd6 segue ativo sob lock operacional; 12/25 fontes com claims completos. request 9922148c926779e9bc10ebebb95f1b86 permanece registrado; sem fechamento integral. plano e diário em intake-batches/request-9922148c926779e9bc10ebebb95f1b86; fase viva foreground.json. qa de 25 fontes preservada; três batches tratados/arquivados, manutenção same-id em transição.",
       "thread_id": "1577130999803019336",
-      "updated_at": "2026-12-01T01:30:45+00:00"
+      "updated_at": "2026-12-01T01:55:07+00:00"
     },
     {
       "agent": "ares",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T01:30:45+00:00"
+  "updated_at": "2026-12-01T01:55:07+00:00"
 }
