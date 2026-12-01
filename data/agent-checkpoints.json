@@ -2183,12 +2183,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1577427961500401807",
-      "next_step": "Preflight live; coleta Meta/SB e RPS UI; revisar e entregar sete integrais e sete resumos; campanhas preservadas",
+      "next_step": "Concluido; nao reenviar. Mavroa C024 sem dados SB deixa totais n/d; atrasos54-58min e Boostingecon n/d. Nova rodada exige fontes novas. Campanhas budgets e agendas preservados.",
       "objective": "Gerar sete Intradays G006 nas threads individuais com resumo financeiro; somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1577427961500401807/request.json",
-      "state": "init_authenticated_seven_pairs",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1577427961500401807/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;154campaigns;43integralparts+7summaries;50unique_messages;cutoff01/12/2026_15:57-15:58est;usd;zero_meta_writes;archive_bytes_verified",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-01T20:57:28+00:00"
+      "updated_at": "2026-12-01T21:07:29+00:00"
     },
     {
       "agent": "ares",
@@ -13308,5 +13308,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T20:57:28+00:00"
+  "updated_at": "2026-12-01T21:07:29+00:00"
 }
