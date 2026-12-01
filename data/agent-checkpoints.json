@@ -12489,12 +12489,22 @@
     {
       "agent": "ares",
       "id": "shein-1577451911584546830",
-      "next_step": "Aguardar aceite material de Kelly nesta thread sobre sete omissoes API registradas em feature-diagnostic.json; autenticar dialogo por GET, gerar/validar reviewed_copy_omissions receipt do mesmo request/IDs, retomar somente QA/ativacao pelo runner central, completar cadastro SB e readback. Nao recriar objetos, nao repetir copias, nao alterar manifests/fonte.",
-      "objective": "Duplicar 5 vezes C333 na conta Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia e Cost per result goal USD0.75",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1577451911584546830/feature-diagnostic.json",
-      "state": "postprocess_pending: c336-c340 criadas, 5 campanhas / 10 anuncios paused; usd150/dia cada, usd750/dia total; cost_cap usd0.75 confirmado nos 5 conjuntos; inicio 2026-12-02t00:00:00-05:00. erro meta transitorio do conjunto c340 recuperado com mesmos campaign ids. api omite sete recursos individuais opt_in nos dez anuncios; fonte fresca ainda os expoe. qa renderizado parcial 2/5 campanhas; ativacao nao executada.",
+      "next_step": "Pedido concluido; preservar analise externa de 5 anuncios PENDING_REVIEW. Nenhuma recriacao ou reativacao automatica. Confirmacao nativa na thread de origem.",
+      "objective": "Concluir cinco copias C333, USD150/dia e COCAP USD0.75, conforme aceite de Kelly",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1577451911584546830/completion-receipt.json",
+      "state": "complete_future_active_verified: c336-c340, 5 campanhas/10 anuncios com qa integral, mesmos ids e utms proprias; usd150/dia cada / usd750/dia no lote; cost_cap usd0.75; inicio 2026-12-02t00:00:00-05:00; 10 configured active, efetivos 5 active e 5 pending_review. aceite de sete omissoes api validado por get kelly 1577454516184285215, sem opt-out extra. posts novos; normalizacao opcional age/gender registrada. sb utm_campaign + utm_adgroup http201/gaminsert ok (sem leitura independente). budget ativo da conta usd10890/dia em 2026-12-01t22:47:00z. report-infra confirmado por get.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-01T22:39:17+00:00"
+      "updated_at": "2026-12-01T22:47:16+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1577456162469580863",
+      "next_step": "Executar mesmo request pelo runner central, QA PAUSED integral, ativacao e cadastro SB; aceite anterior de omissoes da C333 nao se transfere a este pedido.",
+      "objective": "Duplicar cinco vezes C335 na Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia e COCAP USD0.75",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577456162469580863/request.json",
+      "state": "prepared, dry-run live aprovado; 5 copias, fonte 120250991803080331, proximo numero 341, inicio 2026-12-02t00:00:00-05:00. zero campaign writes no dry-run.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-01T22:48:30+00:00"
     },
     {
       "agent": "ares",
@@ -13338,5 +13348,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:39:17+00:00"
+  "updated_at": "2026-12-01T22:48:30+00:00"
 }
