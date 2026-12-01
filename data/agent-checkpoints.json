@@ -12488,6 +12488,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1577451911584546830",
+      "next_step": "Aguardar aceite material de Kelly nesta thread sobre sete omissoes API registradas em feature-diagnostic.json; autenticar dialogo por GET, gerar/validar reviewed_copy_omissions receipt do mesmo request/IDs, retomar somente QA/ativacao pelo runner central, completar cadastro SB e readback. Nao recriar objetos, nao repetir copias, nao alterar manifests/fonte.",
+      "objective": "Duplicar 5 vezes C333 na conta Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia e Cost per result goal USD0.75",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1577451911584546830/feature-diagnostic.json",
+      "state": "postprocess_pending: c336-c340 criadas, 5 campanhas / 10 anuncios paused; usd150/dia cada, usd750/dia total; cost_cap usd0.75 confirmado nos 5 conjuntos; inicio 2026-12-02t00:00:00-05:00. erro meta transitorio do conjunto c340 recuperado com mesmos campaign ids. api omite sete recursos individuais opt_in nos dez anuncios; fonte fresca ainda os expoe. qa renderizado parcial 2/5 campanhas; ativacao nao executada.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-01T22:39:17+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13328,5 +13338,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T21:32:26+00:00"
+  "updated_at": "2026-12-01T22:39:17+00:00"
 }
