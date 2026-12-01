@@ -10219,12 +10219,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1577130999803019336",
-      "next_step": "Não iniciar outro writer. Mesmo executor continua 13 fontes; depois auditoria independente integral e publicação do mapa na thread. Usar scratch intake-1577130999803019336/audit.py e publish.py somente após REQUEST_COMPLETE.",
+      "next_step": "Mesmo executor continua 5 fontes e manutenção final; não iniciar outro writer. Após REQUEST_COMPLETE, auditor independente audit.py no scratch intake-1577130999803019336; publish.py --dry-run e --apply para mapa exato; resumo humano na thread.",
       "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN em common com RAW/reservas preservados",
       "source": "discord:1185714635991679006/1516887105543077949/1577130999803019336",
-      "state": "executor foreground único pid 140615/handle proc_fd7b912f9bd6 segue ativo sob lock operacional; 12/25 fontes com claims completos. request 9922148c926779e9bc10ebebb95f1b86 permanece registrado; sem fechamento integral. plano e diário em intake-batches/request-9922148c926779e9bc10ebebb95f1b86; fase viva foreground.json. qa de 25 fontes preservada; três batches tratados/arquivados, manutenção same-id em transição.",
+      "state": "20/25 claims completos, 5 fontes restantes no mesmo request 9922148c926779e9bc10ebebb95f1b86. executor foreground único pid 140615/handle proc_fd7b912f9bd6 ativo sob lock; etapa viva foreground.json em intake-batches/request-9922148c926779e9bc10ebebb95f1b86. não declarar entrega integral antes de auditoria permanente e mapa. qa/planos imutáveis preservados, 6 fontes com ressalvas de conteúdo.",
       "thread_id": "1577130999803019336",
-      "updated_at": "2026-12-01T01:55:07+00:00"
+      "updated_at": "2026-12-01T02:15:05+00:00"
     },
     {
       "agent": "ares",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T02:09:34+00:00"
+  "updated_at": "2026-12-01T02:15:05+00:00"
 }
