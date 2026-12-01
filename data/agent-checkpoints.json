@@ -10219,12 +10219,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1577130999803019336",
-      "next_step": "Mesmo executor continua 5 fontes e manutenção final; não iniciar outro writer. Após REQUEST_COMPLETE, auditor independente audit.py no scratch intake-1577130999803019336; publish.py --dry-run e --apply para mapa exato; resumo humano na thread.",
-      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN em common com RAW/reservas preservados",
+      "next_step": "Consumir auditoria atual; exigir 25 permanent_verified=true e metadata_clean_verified=true, então publish.py --dry-run/--apply e GET das partes. Encerrar na origem com contagens, pasta e 6 fontes ressalvadas.",
+      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN common com preservação e entrega auditada",
       "source": "discord:1185714635991679006/1516887105543077949/1577130999803019336",
-      "state": "20/25 claims completos, 5 fontes restantes no mesmo request 9922148c926779e9bc10ebebb95f1b86. executor foreground único pid 140615/handle proc_fd7b912f9bd6 ativo sob lock; etapa viva foreground.json em intake-batches/request-9922148c926779e9bc10ebebb95f1b86. não declarar entrega integral antes de auditoria permanente e mapa. qa/planos imutáveis preservados, 6 fontes com ressalvas de conteúdo.",
+      "state": "request 9922148c926779e9bc10ebebb95f1b86 status=complete, 7 batches/25 fontes concluídos; execute.py terminou exit 0 e monitor final retornou. auditoria independente integral ativa handle proc_e13ab7186ae5 em scratch intake-1577130999803019336/audit.py. plano/recibos mantidos em intake-batches/request-9922148c926779e9bc10ebebb95f1b86. não repetir tratamento/complete/monitor; mapa ainda não publicado.",
       "thread_id": "1577130999803019336",
-      "updated_at": "2026-12-01T02:15:05+00:00"
+      "updated_at": "2026-12-01T02:29:55+00:00"
     },
     {
       "agent": "ares",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T02:15:05+00:00"
+  "updated_at": "2026-12-01T02:29:55+00:00"
 }
