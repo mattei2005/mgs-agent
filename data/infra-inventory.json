@@ -74350,6 +74350,47 @@
         "billing_changes": 0,
         "cron_changes": 0
       }
+    },
+    {
+      "id": "shein-status-1577431726479638591",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "status": "SCHEDULED",
+      "account_id": "1663268201836138",
+      "source_thread_id": "1570857869790945455",
+      "source_message_id": "1577431726479638591",
+      "paused_count": 58,
+      "pause_writes": 58,
+      "scheduled_count": 58,
+      "blocked_numbers": [],
+      "business_target": "2026-12-02T00:00:00-05:00",
+      "physical_start": "2026-12-01T23:58:15-05:00",
+      "scheduler_job_id": "e9ba2765fe34",
+      "tests_passed": 20,
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577431726479638591/activation.json",
+      "updated_at": "2026-12-01T16:32:26.983103-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577431726479638591.py",
+          "size_bytes": 17992,
+          "sha256": "0e4719a869b08c1737bea3030895e9331f1c574139e1df1595602347f6e176c3"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577431726479638591-audit.py",
+          "size_bytes": 4144,
+          "sha256": "f43d3ecefa50859f1cc15ae473fe6c6415a21a1ad81942337e2f06850dbb29b5"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577431726479638591-tests.py",
+          "size_bytes": 7554,
+          "sha256": "076c8aa069009cc181cd17a75db8609d0866d443103374bb3059472b97ee100d"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577431726479638591-finalize.py",
+          "size_bytes": 5202,
+          "sha256": "58edae6485ae86bf2f032f840795a4180a8d88d08b8253656ce04c59e4ba978a"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
