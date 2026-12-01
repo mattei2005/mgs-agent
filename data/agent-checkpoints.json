@@ -10219,12 +10219,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1577130999803019336",
-      "next_step": "Consumir auditoria atual; exigir 25 permanent_verified=true e metadata_clean_verified=true, então publish.py --dry-run/--apply e GET das partes. Encerrar na origem com contagens, pasta e 6 fontes ressalvadas.",
-      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN common com preservação e entrega auditada",
+      "next_step": "Nenhum saldo de intake; não reprocessar nem republicar mapa. Resumo final na origem destaca 4 marcas-dágua TikTok e 3 fontes com erros de grafia (uma sobreposição), preservadas sem editar. Não há autorização de campanha ou liberação de reserva.",
+      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN common preservando RAW, linhagem e reservas",
       "source": "discord:1185714635991679006/1516887105543077949/1577130999803019336",
-      "state": "request 9922148c926779e9bc10ebebb95f1b86 status=complete, 7 batches/25 fontes concluídos; execute.py terminou exit 0 e monitor final retornou. auditoria independente integral ativa handle proc_e13ab7186ae5 em scratch intake-1577130999803019336/audit.py. plano/recibos mantidos em intake-batches/request-9922148c926779e9bc10ebebb95f1b86. não repetir tratamento/complete/monitor; mapa ainda não publicado.",
+      "state": "concluído e auditado: request 9922148c926779e9bc10ebebb95f1b86 complete; 25 recebidos/25 novos/25 clean únicos/0 duplicatas/0 pendências de organização. independente: 25 permanent_verified=true, metadata_clean_verified=true, raw same-id e estoques raw/clean conferidos por streams/hashes. mapas integralmente publicados e relidos com identidade ares: 1577150288421200006,1577150290938044468,1577150293362089995. pasta ready 1ssvmxyghxfimtn8nsaoyoer0do-zawfh; legacy 1smyyjhxxrppzrgfibxnzuwvo1mhvfdf5. reservas intactas. 6 fontes com ressalvas de conteúdo, sem reedição. provas e outbox em intake-batches/request-9922148c926779e9bc10ebebb95f1b86.",
       "thread_id": "1577130999803019336",
-      "updated_at": "2026-12-01T02:29:55+00:00"
+      "updated_at": "2026-12-01T02:32:24+00:00"
     },
     {
       "agent": "ares",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T02:29:55+00:00"
+  "updated_at": "2026-12-01T02:32:24+00:00"
 }
