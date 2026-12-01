@@ -12499,12 +12499,12 @@
     {
       "agent": "ares",
       "id": "shein-1577456162469580863",
-      "next_step": "Executar mesmo request pelo runner central, QA PAUSED integral, ativacao e cadastro SB; aceite anterior de omissoes da C333 nao se transfere a este pedido.",
-      "objective": "Duplicar cinco vezes C335 na Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia e COCAP USD0.75",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577456162469580863/request.json",
-      "state": "prepared, dry-run live aprovado; 5 copias, fonte 120250991803080331, proximo numero 341, inicio 2026-12-02t00:00:00-05:00. zero campaign writes no dry-run.",
+      "next_step": "Concluir resposta nativa com status efetivo e ressalvas. Nao recriar nem reativar automaticamente objetos terminais; processamento/revisao Meta separado de QA.",
+      "objective": "Concluir cinco copias C335, USD150/dia e COCAP USD0.75, conforme aceite de Kelly",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1577456162469580863/completion-receipt.json",
+      "state": "complete_future_active_verified: c341-c345, 5 campanhas/10 anuncios com qa integral e mesmos ids; usd150/dia cada / usd750/dia no lote; cost_cap usd0.75; inicio 2026-12-02t00:00:00-05:00. configured {'active': 10}; efetivos {'active': 10}. aceite de sete omissoes api validado por get kelly 1577457720322301975, sem opt-out extra. posts novos; omissao de flags opcionais age/gender registrada. sb utm_campaign + utm_adgroup http201/gaminsert ok, sem leitura independente. budget ativo da conta usd11640/dia em 2026-12-01t22:59:17.090072+00:00. report-infra confirmado por get.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-01T22:48:30+00:00"
+      "updated_at": "2026-12-01T22:59:17+00:00"
     },
     {
       "agent": "ares",
@@ -13348,5 +13348,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:48:30+00:00"
+  "updated_at": "2026-12-01T22:59:17+00:00"
 }
