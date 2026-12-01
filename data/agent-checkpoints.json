@@ -10219,12 +10219,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1577130999803019336",
-      "next_step": "Registrar conjunto exato; consumir batches pelo executor canônico com QA por fonte e auditoria permanente",
-      "objective": "Tratar e mover 25 vídeos US SHEIN EN enviados por Kelly, destino common, preservando RAW e reservas",
+      "next_step": "Executor avança tratamento + complete + um monitor por batch do mesmo request; não iniciar outro writer. Foreground audita/publica após REQUEST_COMPLETE; consultar foreground.json e claims para fase real.",
+      "objective": "Tratar/mover 25 vídeos Kelly US SHEIN EN em common com originais preservados",
       "source": "discord:1185714635991679006/1516887105543077949/1577130999803019336",
-      "state": "25 fontes recentes estáveis em três polls; sem sobreposição em registry/claims/inventário; descoberta preservada no scratch da tarefa",
+      "state": "foreground é writer único. executor task-local execute.py ativo sob lock intake-operation-shein_us_en.lock; pid 140615, handle proc_fd7b912f9bd6. request 9922148c926779e9bc10ebebb95f1b86; primeiro batch 5f9e98d526faf06224de5d011286183f. plano canônico em intake-batches/request-9922148c926779e9bc10ebebb95f1b86/plan.json. 25 qa/hashes congelados. scheduler anterior liberou sem efeitos.",
       "thread_id": "1577130999803019336",
-      "updated_at": "2026-12-01T01:17:40+00:00"
+      "updated_at": "2026-12-01T01:30:45+00:00"
     },
     {
       "agent": "ares",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T01:17:40+00:00"
+  "updated_at": "2026-12-01T01:30:45+00:00"
 }
