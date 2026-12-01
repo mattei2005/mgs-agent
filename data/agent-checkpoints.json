@@ -5243,6 +5243,16 @@
     },
     {
       "agent": "ares",
+      "id": "SHEIN-CAMPAIGN-shein-1577358096647454771",
+      "next_step": "Concluído, sem recorrência; cadastro SB confirmado pelo serviço, reconferência independente indisponível",
+      "objective": "Duplicar quatro vezes a campanha 243 Yolokfx04 G004 com início imediato e orçamento herdado",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1577358096647454771/sb-key-values-receipt.json",
+      "state": "complete: c330 c331 c332 c333 active; 8 anúncios com qa, usd80/dia cada; utms sb http201 gaminsert ok; c328 permanece paused",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-01T16:26:27+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "SHEIN-CREATE-1572779977701724274",
       "next_step": "Entregar confirmacao nativa e bloco Iris com UTMs finais;veiculacao futura nao comprovada;pedido de15pausas permanece separado",
       "objective": "Concluir13copias185 Mavroa06:USD55,CostGoal0.90,26videosES,19nov2026 00h15EST",
@@ -11198,6 +11208,16 @@
     },
     {
       "agent": "zeus",
+      "id": "meta-card-availability-1577345954041036852",
+      "next_step": "Entregar lista de disponíveis/faltantes. Cadastro pelo dono; qualquer futura troca requer escopo exato e confirmação crítica separada. Nenhuma ação futura agendada por esta auditoria.",
+      "objective": "Auditar disponibilidade dos Amex4173/1003 nas contas com cartão da BM DigitalTrust, sem alterar billing",
+      "source": "/root/.hermes/profiles/zeus/artifacts/meta-card-availability-1577345954041036852/acceptance.json",
+      "state": "validated_readonly:351 inventariadas;57tipo1 conferidas ui=54comcartão+3vazias;4173em5,1003em4,ambos0,nenhum45;2ativasapisemfunding também semcartõesui;api351finalsemalteração;57pixels+ax e15contatos conferidos;abas6preservadas,lease livre;0billing/pagamentos/sheets.",
+      "thread_id": "1563926766286803004",
+      "updated_at": "2026-12-01T16:26:13+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "meta-digital-trust-40-1557475850310393879",
       "next_step": "À primeira janela2026-10-10T00:03:20-04:00, wrapper canônico cria no máximo1 e valida popup/ID/owner; manter30min e parar40. Primeiro tick mutante após correção pendente.",
       "objective": "Concluir exatamente40 contas001 na Digital Trust155263197283282, sem billing/permissões novas, a cada30min; retomar à meia-noite ET autorizada1558155693205364737.",
@@ -13268,5 +13288,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T16:18:44+00:00"
+  "updated_at": "2026-12-01T16:26:27+00:00"
 }
