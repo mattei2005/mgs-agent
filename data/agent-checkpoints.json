@@ -6715,6 +6715,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-DECEMBER-1577120414855991369",
+      "next_step": "Comparar configuração, backup, tabelas protegidas e validar API/seletor; encerrar com inventário e report",
+      "objective": "Criar somente dezembro2026 a partir da configuração vigente de novembro; preservar realizado/histórico/pagamentos",
+      "source": "Discord1577120414855991369;apps/finance-system/private/december-open-1577120414855991369/apply.json",
+      "state": "created_audit8555_revision0;novembro1192_preservado;readback_db_ok",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-01T00:36:34+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-DEPENDENCY-FINDINGS-1566204324680302656",
       "next_step": "Nenhuma pendencia destes dois advisories;manter monitoramento normal sem garantia universal de seguranca",
       "objective": "Corrigir os advisories body-parser e qs da dash",
@@ -13228,5 +13238,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T22:16:43+00:00"
+  "updated_at": "2026-12-01T00:36:34+00:00"
 }
