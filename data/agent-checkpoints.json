@@ -5422,6 +5422,16 @@
       "updated_at": "2026-11-18T14:58:37+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-PAUSE-1577357856775209022",
+      "next_step": "Concluído; sem recorrência ou reativação",
+      "objective": "Pausar somente campanha 328 na Yolokfx Conta 04 G004",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-pause-1577357856775209022/request.json",
+      "state": "complete_paused: campanha 328 confirmada paused por get individual e batch final",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-01T16:18:44+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SHEIN-QUEUE-t_8e65299d",
       "next_step": "Ares t_8f7a90a8 assume hold via central --take-foreground ORIGINAL_INPUT; prepare-media/request-ready/dry-run/confirm-execute no mesmo request e relógio; histórico006/007 intacto",
@@ -13258,5 +13268,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T13:05:41+00:00"
+  "updated_at": "2026-12-01T16:18:44+00:00"
 }
