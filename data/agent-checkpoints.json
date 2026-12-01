@@ -4003,6 +4003,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-YOLO08-INTRADAY-1577370709985067049",
+      "next_step": "Concluido; novo pedido exige novo request e novas fontes; nao reenviar este corte",
+      "objective": "Intraday pontual atual da conta08 G006, somente leitura",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/yolo08-intraday-1577370709985067049/final-reconciliation.json",
+      "state": "complete_get_verified_and_archived:118 campanhas;21 partes exatas get verificadas;70 testes aprovados;meta sb dom novos;zero writes meta;sem alteracao de agenda",
+      "thread_id": "1570858183700910221",
+      "updated_at": "2026-12-01T17:19:14+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-YOLO11-G003-REPORT-ENROLLMENT-1576795382598606849",
       "next_step": "Nenhuma ação humana pendente. Próxima rodada prevista 23:31 America/New_York de 29/11; cron existente coleta e publica na thread fixa. Distinguir membership ativo de primeira entrega GET-verificada; não executar catchup nem criar cron adicional.",
       "objective": "Incluir somente Yolokfx Conta 11 G003 no Intraday automático existente nesta thread",
@@ -13288,5 +13298,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T16:26:27+00:00"
+  "updated_at": "2026-12-01T17:19:14+00:00"
 }
