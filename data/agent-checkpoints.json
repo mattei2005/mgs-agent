@@ -2173,12 +2173,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1577166993558216898",
-      "next_step": "Preflight Meta; novas fontes HTTP/UI; QA integral e resumos; publicar e conferir por GET",
+      "next_step": "Concluido; nao reenviar. Atraso GAM/SB41min em cinco contas; Boostingecon e Escalatepower atraso n/d. Campanhas budgets e agendas preservados. Nova rodada exige fontes novas.",
       "objective": "Gerar sete Intradays G006 nas threads individuais com resumo financeiro; somente leitura",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1577166993558216898/request.json",
-      "state": "init_authenticated_seven_pairs",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1577166993558216898/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;156campaigns;43integralparts+7summaries;50unique_messages;cutoff30/11/2026_22:40-22:41est;usd;zero_meta_writes;265archive_files_hashes_verified",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-01T03:40:38+00:00"
+      "updated_at": "2026-12-01T03:48:50+00:00"
     },
     {
       "agent": "ares",
@@ -13258,5 +13258,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T03:40:38+00:00"
+  "updated_at": "2026-12-01T03:48:50+00:00"
 }
