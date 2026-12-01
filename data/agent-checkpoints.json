@@ -6716,12 +6716,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-DECEMBER-1577120414855991369",
-      "next_step": "Comparar configuração, backup, tabelas protegidas e validar API/seletor; encerrar com inventário e report",
+      "next_step": "Nenhuma pendência deste escopo; dezembro disponível. Fallback mensal preservado e idempotente; não repetir lançamentos.",
       "objective": "Criar somente dezembro2026 a partir da configuração vigente de novembro; preservar realizado/histórico/pagamentos",
-      "source": "Discord1577120414855991369;apps/finance-system/private/december-open-1577120414855991369/apply.json",
-      "state": "created_audit8555_revision0;novembro1192_preservado;readback_db_ok",
+      "source": "reports/finance-december-open-1577120414855991369.md;apps/finance-system/private/december-open-1577120414855991369/report-infra-readback.json",
+      "state": "completed_verified:audit8555/rev0;novembro1192 e demais cenários/tabelas protegidos;19checagens+12vistas+3apis;seletor/reload/5gestores;replay0;janeiroausente;backupvalidado;sessãotécnicafechada;report-infra1577122211414810736relido",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-01T00:36:34+00:00"
+      "updated_at": "2026-12-01T00:41:01+00:00"
     },
     {
       "agent": "zeus",
@@ -13238,5 +13238,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T00:36:34+00:00"
+  "updated_at": "2026-12-01T00:41:01+00:00"
 }
