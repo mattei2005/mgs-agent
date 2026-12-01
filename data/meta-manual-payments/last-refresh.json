@@ -1,7 +1,18 @@
 {
-  "status": "updated_validated",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261130T142838729695",
-  "collected_at": "2026-11-30T14:28:36.074104-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261130T210543137649",
+  "collected_at": "2026-11-30T21:05:39.797687-05:00",
   "accounts": 52,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "1062446663435585",
+      "name": "Escalatepower-US-SHEIN-EN-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1635726541410028",
+      "name": "Growpowerhub-US-SHEIN-EN-01-G001",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }

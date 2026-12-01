@@ -11239,12 +11239,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Same job and active scope; next tick 2026-11-30T21:02:00-05:00. Revalidate target surface and only new D events; archived accounts frozen. REPORT-INFRA pending due to this cron's no-manual-delivery restriction; do not duplicate business delivery.",
-      "objective": "Atualização financeira recorrente ativa, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T1402/financial-validation.json",
-      "state": "refresh30nov14:02et completed_validated: 52 active accounts api; 35 h outstanding balance pixels+ax+ledger usd873026.50; one new d paid-card event resolved; pending_ui empty; 36 historical d blanks qualified; october invoices 30 usd417864.11; three other sheets and six browser tabs unchanged; no payments/billing.",
+      "next_step": "Dono disponibilizar janela Billing no mesmo Chrome PC1; validar perfil/BM antes de retomar somente H/D faltantes e API final. Mesma ocorrência em fila bloqueada por superfície, sem novo job/cadência/writer. REPORT-INFRA pendente por restrição de entrega manual.",
+      "objective": "Atualização financeira recorrente ativa; superfície Billing PC1 não verificável",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261130T2102/partial-financial-validation.json",
+      "state": "refresh30nov21:02et parcial: métricas api de todos os52ids e30invoices outubro usd417864.11 atualizadas/readback. h35 e d preservados;2eventosd novos pendentes. chrome pid/handle aprovado captura devtools/landing pública, sem sessão billing verificável; logout não comprovado. foco e redescoberta não recuperaram superfície; interfaces humanas preservadas.3abas congeladas intactas;lease livre;nenhum pagamento/billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-11-30T19:31:18+00:00"
+      "updated_at": "2026-12-01T02:09:34+00:00"
     },
     {
       "agent": "zeus",
@@ -13248,5 +13248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T01:55:07+00:00"
+  "updated_at": "2026-12-01T02:09:34+00:00"
 }
