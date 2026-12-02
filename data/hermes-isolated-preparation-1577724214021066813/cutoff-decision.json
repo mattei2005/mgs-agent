@@ -1,0 +1,22 @@
+{
+  "authority_message_id": "1577789827498250384",
+  "author_discord_id": "344196393512075265",
+  "thread_id": "1577695660730486892",
+  "approved_at": "2026-12-02T20:53:28.793000+00:00",
+  "policy": "fixed_commit_cutoff_for_this_batch",
+  "upstream_target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+  "validated_tree": "f4098bf536d205075f997610558ee227e102314d",
+  "frozen_upstream_commits": 18834,
+  "later_upstream_commits": "deferred_to_a_separate_batch_do_not_rebase_this_candidate",
+  "authorized": [
+    "complete_isolated_preparation",
+    "preserve_fixed_target"
+  ],
+  "not_authorized": [
+    "runtime_activation",
+    "launcher_switch",
+    "gateway_restart",
+    "production_config_changes",
+    "deletion"
+  ]
+}

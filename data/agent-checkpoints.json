@@ -10759,12 +10759,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Completar integração do guard e smokes isolados. Fixar política do alvo móvel antes da confirmação de ativação. Não trocar launcher nem reiniciar.",
-      "objective": "Preparar port Hermes isolado; preservar GPT-6.2 Sol e produção",
-      "source": "data/hermes-isolated-preparation-1577724214021066813/sealed-preparation-status.json",
-      "state": "hermes_isolated_port_tests_validated_integration_gates_pending",
+      "next_step": "Concluir integração isolada do guard e startup dos perfis; apresentar gate de ativação separado, sem agendar ou reiniciar.",
+      "objective": "Validar candidato isolado Hermes no corte confirmado 67df7fe708; produção continua ativa sem mudanças",
+      "source": "data/hermes-isolated-preparation-1577724214021066813/cutoff-decision.json",
+      "state": "hermes_cutoff_confirmed_isolated_validation",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-02T17:24:14+00:00"
+      "updated_at": "2026-12-02T20:54:28+00:00"
     },
     {
       "agent": "zeus",
@@ -13398,5 +13398,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:18:36+00:00"
+  "updated_at": "2026-12-02T20:54:28+00:00"
 }
