@@ -74649,6 +74649,21 @@
       "report_readback": true,
       "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/final-status.json",
       "updated_at": "2026-12-02T21:56:22.658024+00:00"
+    },
+    {
+      "id": "hermes-expanded-cutover-1577808060833992725",
+      "type": "hermes_authorized_runtime_activation",
+      "agent": "zeus",
+      "thread_id": "1577695660730486892",
+      "authority_message_id": "1577808060833992725",
+      "status": "activation_failed_rolled_back",
+      "target": "b2ae3c05b1254093160bc0092f8121a02280fdee",
+      "candidate_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+      "active_runtime_port": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+      "report_message_id": "1577810149333274715",
+      "report_readback": true,
+      "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577808060833992725/final-status.json",
+      "updated_at": "2026-12-02T22:14:14.236225+00:00"
     }
   ],
   "profile_skill_references": [
