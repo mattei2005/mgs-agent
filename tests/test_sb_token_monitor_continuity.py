@@ -72,6 +72,45 @@ class TokenMonitorContinuityTests(unittest.TestCase):
         self.state['last_check'] = '2026-11-17T16:38:01-05:00'; self.save()
         self.assertFalse(self.observe()['verified'])
 
+    def test_december_occurrence_has_independent_receipt_and_closure(self):
+        from mgs_automation_continuity import Queue
+        from mgs_automation_supervisor import drive
+        key = '30a0fa5072c640801ae68885'
+        alert = '1577677620479262761'
+        now = 1796219500
+        self.state['last_check'] = '2026-12-02T08:42:10-05:00'
+        self.save()
+        root = self.base / 'reports/automation-recovery' / key
+        root.mkdir()
+        receipt = dict(self.receipt, operation_key=key, alert_id=alert,
+                       natural_tick_not_before=1796218056.555)
+        (root / 'checkpoint.json').write_text(json.dumps(receipt))
+        q = Queue(self.base / 'december-isolated.sqlite3')
+        self.addCleanup(q.close)
+        row = q.enqueue('alert:' + alert, {'kind': 'alert', 'profile': 'zeus'},
+                        'alert_unresolved', now=1796218390.2164075)
+        self.assertEqual(row['key'], key)
+        result = target.observation(self.base, lambda base: self.live,
+                                    now=now, queue_path=q.path,
+                                    key=key, alert=alert)
+        self.assertTrue(result['verified'])
+        self.assertEqual(result['target'], 'alert:' + alert)
+        calls = []
+        drive(q, {result['target']: result}, lambda *args: self.fail('business replay'),
+              lambda: False, lambda source: False, lambda *args: calls.append(args),
+              now=now, max_jobs=1)
+        self.assertEqual(q.get(key)['state'], 'completed_validated')
+        self.assertEqual(len(calls), 1)
+        self.assertIsNone(target.observation(self.base, lambda base: self.fail('closed probe'),
+                                            now=now, queue_path=q.path,
+                                            key=key, alert=alert))
+        self.assertIsNone(target.observation(self.base, queue_path=None,
+                                            key=key, alert=target.ALERT))
+        (root / 'checkpoint.json').write_text(json.dumps(self.receipt))
+        self.assertFalse(target.observation(self.base, lambda base: self.live,
+                                           now=now, queue_path=None,
+                                           key=key, alert=alert)['verified'])
+
     def test_subsequent_failure_not_green(self):
         self.state['consecutive_failures'] = 1; self.save()
         self.assertFalse(self.observe()['verified'])
