@@ -74476,6 +74476,28 @@
       "retention": "Candidate, explicit fixtures, private evidence, dump and rollback retained; no cleanup authorized",
       "report_infra_status": "readback_verified",
       "report_infra_message_id": "1577528840475901973"
+    },
+    {
+      "id": "meta-manual-payments-cron-20261202T0802",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "blocked_decision",
+      "scheduled_at": "2026-12-02T08:02:00-05:00",
+      "updated_at": "2026-12-02T08:04:34.057645-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T0802/blocked-validation.json",
+      "report_infra_status": "pending_due_to_cron_no_manual_delivery",
+      "reason": "older_open_invoices_require_reconciliation_before_period_roll",
+      "verification": {
+        "active_accounts": 52,
+        "fresh_metrics": 0,
+        "fresh_h": 0,
+        "all_workbook_data_unchanged": true,
+        "payments": 0,
+        "billing_changes": 0,
+        "meta_writes": 0,
+        "cron_changes": 0,
+        "lease_free": true
+      }
     }
   ],
   "profile_skill_references": [

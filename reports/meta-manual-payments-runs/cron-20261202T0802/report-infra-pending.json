@@ -1,0 +1,8 @@
+{
+  "status": "pending_due_to_cron_no_manual_delivery",
+  "destination": "1498132022634483894",
+  "helper": "/root/mgs-agent/scripts/send-report-infra-embed.sh",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T0802/blocked-validation.json",
+  "summary": "Refresh 02dez08:02ET blocked_decision: Meta generated November invoices while 30 active October invoices remain open, USD417864.11. Canonical invoice period-roll safety gate preserved; workbook full readback identical across all tabs. Funding validated52 active IDs17card/35line; no reclassification. API metrics/H/D not refreshed. Chrome Rodolfo live; current displayed BM different, no authentication gate established and no navigation/input attempted. Lease free; no payment/billing/cron changes.",
+  "no_manual_message_sent": true
+}

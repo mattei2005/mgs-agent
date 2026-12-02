@@ -11341,10 +11341,10 @@
       "id": "meta-manual-payments-digital-trust",
       "next_step": "Await owner decision to reconcile/display overlapping open invoice periods without hiding October debt. Preserve existing workbook and archive; same job/scope/cadence. REPORT-INFRA pending because scheduled run prohibits manual message delivery.",
       "objective": "Atualização financeira recorrente ativa, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T2102/blocked-validation.json",
-      "state": "refresh 01dez21:02et blocked_decision: meta generated november invoices while 30 active october invoices remain open, usd417864.11. canonical invoice period-roll safety gate preserved; workbook full readback identical across all tabs. funding validated52 active ids17card/35line; no reclassification. api metrics/h/d not refreshed. chrome rodolfo live; current displayed bm different, no authentication gate established and no navigation/input attempted. lease free; no payment/billing/cron changes.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T0802/blocked-validation.json",
+      "state": "refresh 02dez08:02et blocked_decision: meta generated november invoices while 30 active october invoices remain open, usd417864.11. canonical invoice period-roll safety gate preserved; workbook full readback identical across all tabs. funding validated52 active ids17card/35line; no reclassification. api metrics/h/d not refreshed. chrome rodolfo live; current displayed bm different, no authentication gate established and no navigation/input attempted. lease free; no payment/billing/cron changes.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-02T02:05:58+00:00"
+      "updated_at": "2026-12-02T13:04:49+00:00"
     },
     {
       "agent": "zeus",
@@ -13368,5 +13368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T05:11:40+00:00"
+  "updated_at": "2026-12-02T13:04:49+00:00"
 }
