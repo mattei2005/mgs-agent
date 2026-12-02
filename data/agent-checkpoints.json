@@ -6876,12 +6876,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-FLOOR-BRL-1577519937667342488",
-      "next_step": "Aplicar apresentação isolada, validar gates e telas, publicar pelo controlador e readback",
+      "next_step": "Consumir gates Node/Python; backup, publicação coordenada e readback público",
       "objective": "Cartão de remuneração: piso em BRL e comissão em USD, sem alteração financeira",
-      "source": "Discord1577519937667342488; apps/finance-system/private/floor-brl-1577519937667342488/",
-      "state": "autorização e identidade lidas; preparação isolada em andamento",
+      "source": "docs/finance-manager-floor-brl-headline.md; apps/finance-system/private/floor-brl-1577519937667342488/",
+      "state": "tdd e50vistas isoladas aprovadas; stage público50vistas+20pagamentos+6perfis, sessãoqa revogada; gates completos em execução silenciosa proc_f707079459c7",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-02T03:02:35+00:00"
+      "updated_at": "2026-12-02T03:12:55+00:00"
     },
     {
       "agent": "zeus",
@@ -13368,5 +13368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T03:02:35+00:00"
+  "updated_at": "2026-12-02T03:12:55+00:00"
 }

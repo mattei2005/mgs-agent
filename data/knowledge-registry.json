@@ -10348,6 +10348,24 @@
       "updated_at": "2026-11-27T17:30:22+00:00"
     },
     {
+      "canonical_key": "finance.display.manager-floor-brl-headline",
+      "canonical_source": "docs/finance-manager-floor-brl-headline.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-02T03:12:55+00:00",
+      "id": "FINANCE-FLOOR-BRL-1577519937667342488",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Gestor: piso BRL no destaque, comissão e projeções USD",
+      "updated_at": "2026-12-02T03:12:55+00:00"
+    },
+    {
       "canonical_key": "finance.2026-08.full-domain-manager-review",
       "canonical_source": "reports/finance-full-review-1551317339968901264.md",
       "consumers": [
@@ -18818,5 +18836,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-11-30T15:39:22+00:00"
+  "updated_at": "2026-12-02T03:12:55+00:00"
 }

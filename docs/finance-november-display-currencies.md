@@ -19,6 +19,10 @@ Thread `1545426987756298340`, Rodolfo Mattei (`344196393512075265`):
 
 Isso supersede apenas os requisitos antigos de BRL visível para as novas competências: cartões, colunas secundárias, seletores, remuneração, extratos e observações SMS. As regras financeiras e a conservação das moedas originais continuam vigentes.
 
+## Exceção posterior — piso no cartão do gestor
+
+Rodolfo1577519937667342488 aprova, desde novembro2026, BRL **somente no destaque de Remuneração atual quando o piso se aplica**. Comissão prevalecente e projeções permanecemUSD, assim comoPagamentos. Isso supersede apenas a restrição deBRL desse destaque, sem alterar política financeira ou outras exceções. Contrato: `docs/finance-manager-floor-brl-headline.md`; publicação/readback: checkpoint `ZEUS-FINANCE-FLOOR-BRL-1577519937667342488`.
+
 ## Conversão, edição e fonte
 
 1. Preferir o USD já calculado e salvo. Em particular, consumo SMS usa o débito USD registrado, agregado e por site; não aplicar uma segunda conversão ao seu BRL. Preservar correções assinadas e a separação entre consumo e crédito pré-pago.
