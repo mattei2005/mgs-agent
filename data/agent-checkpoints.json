@@ -392,6 +392,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-CPR-ROI-1577489362965372949",
+      "next_step": "Validar QA, revisar e entregar inicial; auditar e instalar agenda finita sem writes Meta",
+      "objective": "CPR e ROI a cada30min ate fim01dez somente campanhas subidas hoje Yolokfx04",
+      "source": "data/ares/meta-ads/state/cpr-roi-updates/1577489362965372949/manifest.json",
+      "state": "cohort_frozen_preparing_qa",
+      "thread_id": "1558147211026501643",
+      "updated_at": "2026-12-02T01:02:36+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-CPR-UPDATES-1567630190232739864",
       "next_step": "Enviar todos os CPR acumulados a cada30min nesta origem, mesmo sem threshold; expirar05/11/2026 00:00 EST antes de API; retomar somente camadas/slots incompletos",
       "objective": "Atualizar CPR a cada30min das campanhas Mavroa04 iniciadas hoje, read-only",
@@ -13348,5 +13358,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-01T22:59:17+00:00"
+  "updated_at": "2026-12-02T01:02:36+00:00"
 }
