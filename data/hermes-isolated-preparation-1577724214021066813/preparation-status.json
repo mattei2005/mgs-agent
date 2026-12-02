@@ -1,0 +1,76 @@
+{
+  "id": "hermes-isolated-preparation-1577724214021066813",
+  "status": "isolated_candidate_reproducible_validation_incomplete",
+  "at": "2026-12-02T17:09:41.952199+00:00",
+  "authority_message_id": "1577724214021066813",
+  "thread_id": "1577695660730486892",
+  "runtime_unchanged": true,
+  "activation_authorized": false,
+  "restart_performed": false,
+  "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+  "active_head": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+  "commits_in_frozen_batch": 18834,
+  "stable": "v0.23.6",
+  "stable_pending": 18116,
+  "changed_paths_original": 117,
+  "overlap_paths": 55,
+  "textual_blockers": 24,
+  "three_way_conflicts_resolved_textually": 20,
+  "baseline": {
+    "tests": 1594,
+    "passed": 1578,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 16,
+    "xfail": 1
+  },
+  "baseline_modules": 60,
+  "candidate_broad_modules_observed_across_iterations": 60,
+  "candidate_remaining_nonpassing_modules": [
+    {
+      "module": "tests/hermes_cli/test_doctor.py",
+      "failed": 1,
+      "errors": 0
+    },
+    {
+      "module": "tests/hermes_cli/test_tui_resume_flow.py",
+      "failed": 4,
+      "errors": 0
+    }
+  ],
+  "candidate_most_recent_critical_compatibility_probe": {
+    "tests": 118,
+    "passed": 118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "candidate_replacement_cli_probe": {
+    "tests": 7,
+    "passed": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "candidate_patch": {
+    "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+    "candidate_tree": "f12e8ba6985ddf90f6ff6f4257bf5171e8b11efa",
+    "paths": 117,
+    "compiled_py": 106,
+    "clean_index_reproduces_exact_tree": true,
+    "reverse_candidate_applies": true,
+    "patch_sha256": "73cf55d2cf377d11f4f153f8c89c276bf1a5aced9fd07fd3842760048ff98f9b",
+    "patch_path": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813/candidate-inactive-wip.patch",
+    "status": "not_approved_for_activation"
+  },
+  "still_required": [
+    "resolve/attribute doctor pool-only diagnostic",
+    "complete lifecycle equivalence for retired local one-shot tests",
+    "full rerun on exact candidate tree; three-state guard; isolated functional smokes; refreeze moving main before activation"
+  ],
+  "backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813",
+  "isolated_checkout": "/root/.hermes/profiles/zeus/cache/scratch/hermes-port-1577724214021066813/candidate",
+  "reference_mirror_sha256": "dd0c712853e53537542181c595096caf2a15a3648d6fd047737ec300b51048ae"
+}

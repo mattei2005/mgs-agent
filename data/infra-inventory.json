@@ -74566,6 +74566,23 @@
       "report_infra_readback": true,
       "result_path": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433/final-result.json",
       "skill_reference": "profiles/zeus-skills/ops/hermes-agent-operations/references/openai-codex-multi-profile-model-rollout.md"
+    },
+    {
+      "id": "hermes-isolated-preparation-1577724214021066813",
+      "agent": "zeus",
+      "type": "hermes_isolated_staging",
+      "status": "isolated_candidate_reproducible_validation_incomplete",
+      "source_message_id": "1577724214021066813",
+      "source_thread_id": "1577695660730486892",
+      "path": "/root/.hermes/profiles/zeus/cache/scratch/hermes-port-1577724214021066813/candidate",
+      "backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813",
+      "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+      "evidence": "/root/mgs-agent/data/hermes-isolated-preparation-1577724214021066813/preparation-status.json",
+      "activation_performed": false,
+      "report_infra_status": "delivered_verified",
+      "modified_at": "2026-12-02T17:09:41.952199+00:00",
+      "report_infra_message_id": "1577733660814213122",
+      "report_infra_readback": true
     }
   ],
   "profile_skill_references": [
