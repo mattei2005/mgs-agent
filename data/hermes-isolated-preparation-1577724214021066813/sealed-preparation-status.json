@@ -1,0 +1,67 @@
+{
+  "id": "hermes-isolated-preparation-1577724214021066813",
+  "status": "isolated_port_tests_validated_integration_gates_pending",
+  "at": "2026-12-02T17:24:14.430076+00:00",
+  "authority_message_id": "1577724214021066813",
+  "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+  "installed_head": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+  "frozen_commits": 18834,
+  "stable": "v0.23.6",
+  "stable_pending": 18116,
+  "main_recheck": {
+    "observed_at": "2026-12-02T12:15:28.018960-05:00",
+    "frozen_target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+    "live_main": "06e84983e94746b99167668379646245c2c1e791",
+    "is_descendant": true,
+    "new_commits": 157,
+    "pending_total_main": 18991
+  },
+  "candidate": {
+    "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+    "tree": "f4098bf536d205075f997610558ee227e102314d",
+    "paths": 117,
+    "compiled_py": 106,
+    "patch_path": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813/candidate-v2-inactive.patch",
+    "sha256": "a39412c3df1221bfc0ca89afb91517c3b9b5f62cd6d55575ac2658e2b794f4b6",
+    "exact_reproduction": true
+  },
+  "candidate_tests": {
+    "modules": 63,
+    "tests": 1663,
+    "passed": 1648,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 15,
+    "xfail": 0
+  },
+  "patch_states": {
+    "legacy_reverse": true,
+    "clean_frozen_forward": true,
+    "candidate_reverse": true
+  },
+  "candidate_core_imports": 6,
+  "initial_open_test_gates_resolved": [
+    "doctor isolated OS HOME no longer aliases the synthetic credential root",
+    "four retired local one-shot lifecycle tests remapped to gateway routing, settlement and cleanup plus a no-inline-owner invariant"
+  ],
+  "remaining": [
+    "complete integration of the production guard and updater manifest for the new module layout; do not promote them without tested legacy compatibility",
+    "validate isolated runtime/profile startup and qualify external Honcho and real provider/runtime gates",
+    "freeze activation target policy for moving main, then request distinct production cutover authorization"
+  ],
+  "production_unchanged": true,
+  "pids": {
+    "zeus": "1504",
+    "atena": "1829",
+    "ares": "751"
+  },
+  "activated": false,
+  "restart": false,
+  "backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813",
+  "infra_preparation_milestone": {
+    "channel_id": "1498132022634483894",
+    "message_id": "1577733660814213122",
+    "readback": true,
+    "verified_at": "2026-12-02T17:10:18.000497+00:00"
+  }
+}

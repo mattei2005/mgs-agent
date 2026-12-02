@@ -10749,12 +10749,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Resolver diagnóstico pool-only no doctor e comprovar equivalência lifecycle do one-shot removido; repetir suíte no SHA exato, guard e smokes isolados antes de apresentar corte. Produção intocada.",
-      "objective": "GPT-6.2 Sol já ativo; portar Hermes em candidato isolado sem ativação/restart",
-      "source": "data/hermes-isolated-preparation-1577724214021066813/preparation-status.json",
-      "state": "hermes_candidate_reproducible_validation_incomplete",
+      "next_step": "Completar integração do guard e smokes isolados. Fixar política do alvo móvel antes da confirmação de ativação. Não trocar launcher nem reiniciar.",
+      "objective": "Preparar port Hermes isolado; preservar GPT-6.2 Sol e produção",
+      "source": "data/hermes-isolated-preparation-1577724214021066813/sealed-preparation-status.json",
+      "state": "hermes_isolated_port_tests_validated_integration_gates_pending",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-02T17:09:42+00:00"
+      "updated_at": "2026-12-02T17:24:14+00:00"
     },
     {
       "agent": "zeus",
@@ -13388,5 +13388,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T17:09:42+00:00"
+  "updated_at": "2026-12-02T17:24:14+00:00"
 }
