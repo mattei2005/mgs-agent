@@ -393,12 +393,12 @@
     {
       "agent": "ares",
       "id": "ARES-CPR-ROI-1577489362965372949",
-      "next_step": "Validar QA, revisar e entregar inicial; auditar e instalar agenda finita sem writes Meta",
-      "objective": "CPR e ROI a cada30min ate fim01dez somente campanhas subidas hoje Yolokfx04",
-      "source": "data/ares/meta-ads/state/cpr-roi-updates/1577489362965372949/manifest.json",
-      "state": "cohort_frozen_preparing_qa",
+      "next_step": "Executar mesmo job cada30min; preservar coorte, snapshots e recibos; expirar02dez00hEST antesAPI; sem descoberta futura nem writesMeta.",
+      "objective": "CPR e ROI cada30min ate fim01dez: campanhas subidas hoje Yolokfx04",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/cpr-roi-updates/1577489362965372949/manifest.json",
+      "state": "active_finite_schedule_verified;4campanhas330-333;inicialget20h03est;111testes;8slots20h08-23h38est;prepos0conflitos;reportinfra_get",
       "thread_id": "1558147211026501643",
-      "updated_at": "2026-12-02T01:02:36+00:00"
+      "updated_at": "2026-12-02T01:07:30+00:00"
     },
     {
       "agent": "ares",
@@ -13358,5 +13358,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:02:36+00:00"
+  "updated_at": "2026-12-02T01:07:30+00:00"
 }
