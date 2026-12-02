@@ -17,7 +17,7 @@
     "source": "https://api.jbfdigital.com.br/notification",
     "target_channel_id": "1521350832426188961"
   },
-  "consecutive_failures": 1,
+  "consecutive_failures": 2,
   "daily": {
     "date": "2026-12-02",
     "last_result": {
@@ -7779,7 +7779,7 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-02T07:57:36-05:00",
+  "last_check": "2026-12-02T08:12:36-05:00",
   "last_delivery": {
     "at": "2026-12-02T07:12:10-05:00",
     "cursor_ids": [
@@ -7789,7 +7789,7 @@
     "notification_ids": []
   },
   "last_error": {
-    "at": "2026-12-02T07:57:36-05:00",
+    "at": "2026-12-02T08:12:36-05:00",
     "message": "Smart Bidding canonical login required; authentication wall; no credential changed",
     "type": "RuntimeError"
   },
