@@ -1,0 +1,335 @@
+{
+  "status": "configured_validated_runtime_canaries_pending",
+  "at": "2026-12-02T16:21:26.743242+00:00",
+  "target": "gpt-6.2-sol",
+  "profiles": [
+    {
+      "profile": "zeus",
+      "changes": [
+        {
+          "key": "model.default",
+          "before": "gpt-6.1-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.kanban_decomposer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.vision.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.tts_audio_tags.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.tts_audio_tags.provider",
+          "before": "auto",
+          "after": "openai-codex"
+        },
+        {
+          "key": "auxiliary.compression.model",
+          "before": "gpt-5.6-sol-900k",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.profile_describer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.skills_hub.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.title_generation.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.monitor.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.monitor.provider",
+          "before": "auto",
+          "after": "openai-codex"
+        },
+        {
+          "key": "auxiliary.web_extract.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.curator.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.mcp.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.approval.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.triage_specifier.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.session_search.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.provider",
+          "before": "",
+          "after": "openai-codex"
+        },
+        {
+          "key": "discord.channel_overrides.1545426987756298340.model",
+          "before": "gpt-6-astra-900k",
+          "after": "gpt-6.2-sol"
+        }
+      ],
+      "mirror_matches": true,
+      "live_sha256": "2581fccd7641dc90937f625da4fa38391677272c9d70964d5289b3da483df7d3",
+      "mirror_sha256": "2581fccd7641dc90937f625da4fa38391677272c9d70964d5289b3da483df7d3"
+    },
+    {
+      "profile": "atena",
+      "changes": [
+        {
+          "key": "auxiliary.kanban_decomposer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.vision.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.compression.model",
+          "before": "gpt-5.6-sol-900k",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.profile_describer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.skills_hub.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.title_generation.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.web_extract.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.curator.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.mcp.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.approval.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.triage_specifier.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.session_search.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.provider",
+          "before": "",
+          "after": "openai-codex"
+        },
+        {
+          "key": "model.default",
+          "before": "gpt-6.1-sol",
+          "after": "gpt-6.2-sol"
+        }
+      ],
+      "mirror_matches": true,
+      "live_sha256": "0a9815c1e4f9ab796ab8b7515685e5f058e4801824d342fc23cd75edfb8af34c",
+      "mirror_sha256": "0a9815c1e4f9ab796ab8b7515685e5f058e4801824d342fc23cd75edfb8af34c"
+    },
+    {
+      "profile": "ares",
+      "changes": [
+        {
+          "key": "model.default",
+          "before": "gpt-6.1-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.kanban_decomposer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.vision.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.tts_audio_tags.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.tts_audio_tags.provider",
+          "before": "auto",
+          "after": "openai-codex"
+        },
+        {
+          "key": "auxiliary.compression.model",
+          "before": "gpt-5.6-sol-900k",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.profile_describer.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.skills_hub.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.title_generation.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.monitor.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.monitor.provider",
+          "before": "auto",
+          "after": "openai-codex"
+        },
+        {
+          "key": "auxiliary.web_extract.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.curator.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.mcp.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.approval.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.triage_specifier.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "auxiliary.session_search.model",
+          "before": "gpt-5.6-sol",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.model",
+          "before": "",
+          "after": "gpt-6.2-sol"
+        },
+        {
+          "key": "delegation.provider",
+          "before": "",
+          "after": "openai-codex"
+        }
+      ],
+      "mirror_matches": true,
+      "live_sha256": "bb9e8521825aaa3af8646ee649dcc9a9814a81534b5f2232ad7e9ceddc6f91d8",
+      "mirror_sha256": "5ff9afaf81f64eae331a675aaab6364c761d1affb78b3a4f2048ea961461ce4c"
+    }
+  ],
+  "cron_results": [
+    {
+      "profile": "zeus",
+      "id": "62dfebef142b",
+      "model": "gpt-6.2-sol",
+      "provider": "openai-codex",
+      "enabled": true,
+      "schedule_unchanged": true,
+      "delivery_unchanged": true
+    },
+    {
+      "profile": "atena",
+      "id": "8e765001573d",
+      "model": "gpt-6.2-sol",
+      "provider": "openai-codex",
+      "enabled": false,
+      "schedule_unchanged": true,
+      "delivery_unchanged": true
+    }
+  ],
+  "schedule_and_delivery_unchanged": true,
+  "backup": "/root/.hermes/secure-backups/model-rollout-1577719710949179433",
+  "runtime_head": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+  "preserved": [
+    "OAuth",
+    "provider subscription route",
+    "reasoning defaults",
+    "compression threshold 0.9",
+    "Honcho",
+    "curator disabled",
+    "standalone gateways",
+    "TTS and media engines",
+    "cron schedules, enabled flags and delivery"
+  ]
+}

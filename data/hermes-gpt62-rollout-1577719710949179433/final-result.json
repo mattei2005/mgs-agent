@@ -1,0 +1,26 @@
+{
+  "status": "completed_validated",
+  "target": "gpt-6.2-sol",
+  "profiles": [
+    "zeus",
+    "atena",
+    "ares"
+  ],
+  "gateway_canaries": 3,
+  "auxiliary_canaries": 9,
+  "report_infra": {
+    "channel_id": "1498132022634483894",
+    "message_id": "1577722708924309585",
+    "send_rc": 0,
+    "readback_pending": false,
+    "readback_verified": true,
+    "readback_author_id": "1496296175014252634",
+    "readback_content_empty": true,
+    "verified_at": "2026-12-02T16:27:28.514996+00:00"
+  },
+  "restart_performed": false,
+  "hermes_update_performed": false,
+  "backup": "/root/.hermes/secure-backups/model-rollout-1577719710949179433",
+  "finished_at": "2026-12-02T16:27:28.514996+00:00",
+  "next_step": "Present controlled Hermes plan only; candidate preparation/cutover not started."
+}

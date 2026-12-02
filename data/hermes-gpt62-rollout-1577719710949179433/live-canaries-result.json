@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-12-02T16:22:30.895451+00:00",
+  "results": [
+    {
+      "profile": "atena",
+      "rc": 0,
+      "reply_exact": true,
+      "session_id": "local-ad7f2be266a39ce044d3cbeee21a6b33725e83058770aca5999874408703e4fc",
+      "persisted_model": "gpt-6.2-sol",
+      "no_tool_calls": true,
+      "evidence": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433/atena-live-canary.jsonl",
+      "passed": true
+    },
+    {
+      "profile": "ares",
+      "rc": 0,
+      "reply_exact": true,
+      "session_id": "local-f1d5096c9cc558512620f7c078cb67db327b86332466500f8cd5570108c34389",
+      "persisted_model": "gpt-6.2-sol",
+      "no_tool_calls": true,
+      "evidence": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433/ares-live-canary.jsonl",
+      "passed": true
+    },
+    {
+      "profile": "zeus",
+      "rc": 0,
+      "reply_exact": true,
+      "session_id": "local-587d6ff34a944348cfc210665a268bbd263de4cd19e80c509b4eec977ce894a0",
+      "persisted_model": "gpt-6.2-sol",
+      "no_tool_calls": true,
+      "evidence": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433/zeus-live-canary.jsonl",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

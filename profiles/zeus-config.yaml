@@ -1,5 +1,5 @@
 model:
-  default: gpt-6.1-sol
+  default: gpt-6.2-sol
   provider: openai-codex
   base_url: https://chatgpt.com/backend-api/codex
 fallback_providers: []
@@ -147,88 +147,88 @@ bedrock:
 auxiliary:
   vision:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 120
     download_timeout: 30
   compression:
     provider: openai-codex
-    model: gpt-5.6-sol-900k
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 300
     context_length: 1050000
   skills_hub:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 30
   approval:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 30
   mcp:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 30
   title_generation:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 30
     language: Brazilian Portuguese (PT-BR)
   tts_audio_tags:
-    provider: auto
-    model: ''
+    provider: openai-codex
+    model: 'gpt-6.2-sol'
     base_url: ''
     api_key: ''
     timeout: 30
   triage_specifier:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 120
   kanban_decomposer:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 180
   profile_describer:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 60
   curator:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 600
   monitor:
-    provider: auto
-    model: ''
+    provider: openai-codex
+    model: 'gpt-6.2-sol'
     base_url: ''
     api_key: ''
     timeout: 60
   web_extract:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 120
   session_search:
     provider: openai-codex
-    model: gpt-5.6-sol
+    model: gpt-6.2-sol
     base_url: ''
     api_key: ''
     timeout: 30
@@ -376,8 +376,8 @@ memory:
   provider: honcho
   flush_min_turns: 6
 delegation:
-  model: ''
-  provider: ''
+  model: 'gpt-6.2-sol'
+  provider: 'openai-codex'
   base_url: ''
   api_key: ''
   api_mode: ''
@@ -544,7 +544,7 @@ discord:
   long_response_batch_delay_seconds: 1.0
   channel_overrides:
     '1545426987756298340':
-      model: gpt-6-astra-900k
+      model: gpt-6.2-sol
       provider: openai-codex
   allow_from:
     - '344196393512075265'

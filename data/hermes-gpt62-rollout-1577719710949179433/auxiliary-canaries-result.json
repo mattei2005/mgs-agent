@@ -1,0 +1,77 @@
+{
+  "results": [
+    {
+      "profile": "zeus",
+      "rc": 0,
+      "passed": true,
+      "checks": [
+        {
+          "task": "vision",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "reply": "RED"
+        },
+        {
+          "task": "compression",
+          "model": "gpt-6.2-sol",
+          "passed": true
+        },
+        {
+          "task": "mcp_tool_call",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "profile": "atena",
+      "rc": 0,
+      "passed": true,
+      "checks": [
+        {
+          "task": "vision",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "reply": "RED"
+        },
+        {
+          "task": "compression",
+          "model": "gpt-6.2-sol",
+          "passed": true
+        },
+        {
+          "task": "mcp_tool_call",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "calls": 1
+        }
+      ]
+    },
+    {
+      "profile": "ares",
+      "rc": 0,
+      "passed": true,
+      "checks": [
+        {
+          "task": "vision",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "reply": "RED"
+        },
+        {
+          "task": "compression",
+          "model": "gpt-6.2-sol",
+          "passed": true
+        },
+        {
+          "task": "mcp_tool_call",
+          "model": "gpt-6.2-sol",
+          "passed": true,
+          "calls": 1
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

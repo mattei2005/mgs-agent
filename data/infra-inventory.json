@@ -74537,6 +74537,35 @@
         "cron_changes": 0,
         "lease_free": true
       }
+    },
+    {
+      "id": "mgs-gpt62-sol-rollout-1577719710949179433",
+      "agent": "zeus",
+      "type": "llm-model-rollout",
+      "status": "completed_validated",
+      "updated_at": "2026-12-02T16:27:28.514996+00:00",
+      "source_message_id": "1577719710949179433",
+      "source_thread_id": "1577695660730486892",
+      "profiles": [
+        "zeus",
+        "atena",
+        "ares"
+      ],
+      "model": "gpt-6.2-sol",
+      "provider": "openai-codex",
+      "scope": "principal, all auxiliary LLM routes, delegation, GPT channel override, 2 cron pins",
+      "preserved": "auth, billing, reasoning, 90% compression, Honcho, standalone, scheduler and delivery, TTS/media",
+      "live_canaries": 3,
+      "auxiliary_canaries": 9,
+      "restart_performed": false,
+      "evidence": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433",
+      "backup": "/root/.hermes/secure-backups/model-rollout-1577719710949179433",
+      "runtime_head_unchanged": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+      "report_infra_status": "delivered_verified",
+      "report_infra_message_id": "1577722708924309585",
+      "report_infra_readback": true,
+      "result_path": "/root/mgs-agent/data/hermes-gpt62-rollout-1577719710949179433/final-result.json",
+      "skill_reference": "profiles/zeus-skills/ops/hermes-agent-operations/references/openai-codex-multi-profile-model-rollout.md"
     }
   ],
   "profile_skill_references": [
