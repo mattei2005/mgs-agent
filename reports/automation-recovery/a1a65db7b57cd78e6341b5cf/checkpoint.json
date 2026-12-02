@@ -1,0 +1,75 @@
+{
+  "operation_id": "a1a65db7b57cd78e6341b5cf",
+  "mode": "resume_safe",
+  "status": "waiting_human",
+  "source_key": "producer:sync-sb-sms-revenue-daily.sh",
+  "alert_id": "1577674469479161957",
+  "alert_channel": "1498132022634483894",
+  "queue_owner_preserved": "supervisor:1768090",
+  "authority": {
+    "implementation_message_id": "1569193434189668453",
+    "implementation_channel_id": "1569185140502954077",
+    "live_get_author_id": "344196393512075265",
+    "live_get_content": "pode implementar entao as correcoes e prevencoes de tudo.",
+    "current_registry_super_admin_verified": true,
+    "business_scope_evidence": "logs/events-audit.jsonl:895; canonical wp-quiz-lead-funnel/references/br-car-creditoparaveiculo.md:254-263; active exact root cron",
+    "business_original_message_not_independently_retrieved": true,
+    "business_write_attempted_by_this_worker": false
+  },
+  "scope": {
+    "target_date": "2026-12-01",
+    "publisher": "digital-trust_creditoparaveiculo",
+    "domain": "creditoparaveiculo",
+    "metric": "NET_REVENUE",
+    "runner": "/root/mgs-agent/scripts/sync-sb-sms-revenue-daily.sh",
+    "lock": "/var/lock/sync_sb_sms_revenue_daily.lock",
+    "destination": "creditoparaveiculo WordPress daily revenue table"
+  },
+  "reconciliation": {
+    "native_run": "2026-12-02 08:00 America/New_York",
+    "native_attempts": 2,
+    "native_result": "SYNC_FAILED TimeoutError; END rc=75 at 08:09:16-05:00",
+    "native_date_success_receipt": null,
+    "last_prior_success_date": "2026-11-30",
+    "worker_fetch_only_started": "2026-12-02T08:19:30-05:00",
+    "worker_fetch_only_result": "SYNC_FAILED TimeoutError after 122.798 seconds; wrapper entered existing 300-second backoff",
+    "terminal_transport_timeout_seconds": 420,
+    "after_timeout_process_reconciliation": "No sync-sb-sms-revenue-daily.py or .sh process remained; no retry launched after this check",
+    "wordpress_readback": "not performed; no claim that destination was externally reconciled",
+    "queue_transition": "not performed; active supervisor retains ownership",
+    "schedule_changed": false,
+    "credentials_changed": false,
+    "gateway_restarted": false
+  },
+  "live_auth_probe": {
+    "method": "Read-only headed Chromium/Xvfb using same canonical storage state, viewport and user agent, under original workflow flock",
+    "target": "https://app.smartbiddingdigital.com/reports/sms",
+    "final_host": "jbfdigital.us.auth0.com",
+    "final_path": "/u/login",
+    "password_inputs": 1,
+    "login_markers": ["log in"],
+    "api_responses": [],
+    "page_errors": [],
+    "result": "Authentication required; no same-target positive authenticated access; no AUTH_READY"
+  },
+  "diagnosis": "Canonical persisted SB session reaches Auth0 login instead of issuing performance_per_sms. The collector waits for the missing request and emits an empty TimeoutError. Session-expiry mechanism itself is unproved; login requirement is directly observed.",
+  "completed_steps": [
+    "Policy, current authorization registry and canonical domain procedures read",
+    "Implementation authority and original source alert GET-verified",
+    "Queue ownership, native cron, processes and actual logs reconciled",
+    "Exact consumer fetch-only failure confirmed without WordPress writes",
+    "Same-target read-only browser probe proved Auth0 login gate"
+  ],
+  "pending_steps": [
+    "Release required authentication in canonical Zeus Smart Bidding session without changing credentials or bypassing challenges",
+    "Obtain positive authenticated same-target proof and canonical company HTTP 200 before persisting refreshed state through protected approved login flow",
+    "Reconcile original business authority, exact-date WordPress state and any concurrent writer before retry",
+    "Run only missing canonical 2026-12-01 stage with idempotent import/readback if still required",
+    "Independent supervisor validation and original-alert delivery"
+  ],
+  "retry_condition": "Positive authenticated read of same target after protected session reauthentication; preserve exact 2026-12-01 date, publisher, source key and existing supervisor",
+  "recommendation": "Do not continue blind timeout retries or substitute API credentials. Reauthenticate existing canonical SB session, then let same supervisor resume the missing stage.",
+  "human_question": "Pode liberar a autenticação da sessão canônica Zeus na Smart Bidding, incluindo eventual desafio humano, para retomar somente a receita de 01/12?",
+  "delivery": "Final diagnosis to owning supervisor; no separate Discord message sent by worker",
+  "closure": "Not resolved; no independent completion receipt and no business delivery claim"
+}
