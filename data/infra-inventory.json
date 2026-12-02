@@ -1190,6 +1190,32 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "sb-token-monitor-recovery-30a0fa5072c640801ae68885",
+      "type": "scoped_monitor_recovery",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1545180305961386055",
+      "source_alert_id": "1577677620479262761",
+      "owner": "Original supervisor:1779921; queue closure and diagnostic delivery preserved",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_sb_token_monitor_continuity.py",
+        "/root/mgs-agent/tests/test_sb_token_monitor_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "receipt": "/root/mgs-agent/reports/automation-recovery/30a0fa5072c640801ae68885/checkpoint.json",
+      "independent_observation": "/root/mgs-agent/reports/automation-recovery/30a0fa5072c640801ae68885/independent-observation.json",
+      "description": "Exact occurrence added to existing read-only verifier. Existing natural 08:42 ET tick already recovered authentication and returned noop. No worker login or apply replay; 1024 matching live alerts, zero new notifications, cursor 786924 preserved. Intermittent authentication-wall cause unproved.",
+      "validation": "65 adapter, monitor and supervisor tests PASS; exact-consumer live observation OK/verified=true for original alert. Initial new fixture failed due to artificial enqueue timestamp; corrected to exact occurrence timestamp and rerun passed. git diff --check PASS.",
+      "credentials_changed": false,
+      "cadence_changed": false,
+      "gateway_restart": false,
+      "business_posts": 0,
+      "status": "target_and_natural_tick_verified_original_supervisor_closure_pending",
+      "report_infra_get_verified": true,
+      "report_infra_message_id": "1577683216263946322",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/30a0fa5072c640801ae68885/rollback; restore only scoped observer/test changes, preserving queue and receipts"
+    },
+    {
       "agent": "zeus",
       "authority_message_id": "1576717341461315829",
       "canonical_source": "context/acquisition.md#dominio-de-entrada-exclusivo-lp-mav-com",
@@ -78753,8 +78779,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_sb_token_monitor_continuity.py",
-      "size_bytes": 4905,
-      "modified_at": "2026-11-25T02:10:45-05:00"
+      "size_bytes": 4960,
+      "modified_at": "2026-12-02T08:47:50-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_scheduler_health.py",

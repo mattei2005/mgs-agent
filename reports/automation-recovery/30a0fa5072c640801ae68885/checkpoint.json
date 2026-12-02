@@ -30,5 +30,16 @@
   "cron_changed": false,
   "gateway_restarts": 0,
   "cron_sha256": "c26474b2a8b32baf7d06a7e08e255e8c62fc2dd87148d13c901f9c906c9cd5de",
-  "next": "Bind this exact occurrence to the existing read-only observer, test independently, inventory/audit/REPORT-INFRA with GET. Leave original owned row and final diagnostic delivery to the natural supervisor tick; never replay business work."
+  "tests_passed": 65,
+  "initial_test_failure": "New isolated fixture used an artificial enqueue timestamp, deriving a different key. Fixed fixture to exact recorded enqueue timestamp; all 65 tests then passed. No production queue edit.",
+  "scoped_observer_verified": true,
+  "independent_observation": "/root/mgs-agent/reports/automation-recovery/30a0fa5072c640801ae68885/independent-observation.json",
+  "report_infra_message_id": "1577683216263946322",
+  "report_infra_get_verified": true,
+  "report_infra_content_empty": true,
+  "report_infra_mentions": 0,
+  "inventory_readback_verified": true,
+  "audit_readback_verified": true,
+  "skill_canonical_mirror_hash_equal": true,
+  "next": "Original supervisor retains its running row and already-imported recovery map. Next natural supervisor tick loads the new exact-occurrence verifier, rechecks live no-op and performs independent queue closure plus diagnostic delivery. Do not launch a second dispatcher, mutate its owned row or repeat login/apply."
 }
