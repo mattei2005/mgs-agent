@@ -10749,12 +10749,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Entregar plano controlado: main observado fee9dafd245b93db4860cd2907e834b5a53182de, 18811 pendentes às 11:23 EST; nenhum staging/cutover/restart/exclusão iniciado. Preparação isolada depende da decisão seguinte de Rodolfo.",
-      "objective": "Passo 1 migrar todo LLM de Zeus/Atena/Ares para GPT-6.2 Sol; passo 2 apresentar plano Hermes sem iniciar update.",
-      "source": "data/hermes-gpt62-rollout-1577719710949179433/final-result.json",
-      "state": "gpt62_completed_validated_hermes_plan_ready_for_owner",
+      "next_step": "Congelar main, preservar patches e estado, validar baseline e preparar candidato isolado",
+      "objective": "GPT-6.2 Sol já ativo; preparar port Hermes isolado, sem ativação/restart",
+      "source": "discord:1577695660730486892/1577724214021066813",
+      "state": "hermes_isolated_preparation_authorized",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-02T16:27:28+00:00"
+      "updated_at": "2026-12-02T16:33:35+00:00"
     },
     {
       "agent": "zeus",
@@ -13388,5 +13388,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T16:27:28+00:00"
+  "updated_at": "2026-12-02T16:33:35+00:00"
 }

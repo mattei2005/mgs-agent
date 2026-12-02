@@ -92,6 +92,8 @@ Use it to distinguish tool availability, backend configuration, credential prese
 
 Primary reference: `references/providers-codex-oauth.md`.
 
+For principal/auxiliary model changes across profiles, use `references/openai-codex-multi-profile-model-rollout.md`: account-scoped discovery, exact selector inventory, protected backup/native writes, gateway-default and auxiliary canaries, and verified hot adoption versus safe restart.
+
 Load an exact supporting playbook only for the requested branch: rollout, reauthentication, purge, cron pinning, or cost audit.
 
 ### Image, video, Grok/xAI, or Creative Ops provider
