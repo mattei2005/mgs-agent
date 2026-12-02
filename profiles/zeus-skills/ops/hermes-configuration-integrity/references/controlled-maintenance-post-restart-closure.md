@@ -80,6 +80,8 @@ If the finalizer intentionally replaces a managed config, SOUL, launcher, or oth
 
 This separates a legitimate state transition from mutable closure artifacts and prevents both false rollback and post-hoc snapshot blessing.
 
+- Exercise the actual gateway startup entry point with disposable copies of the deployed config and mirror. Calling `load_config()` alone does not exercise startup disk writes to `_config_version`. If startup only advances that stamp, accept only the exact tested source and target integer versions, compare the entire remaining parsed config recursively by both type and value, and require live/mirror equality. Test that other changed keys, type changes and unexpected stamp values still abort. Preserve the original preimage, and record separately which config and DB schema stamps persist after a code-only rollback.
+
 ### Path-set pitfall: tracked diff can undercount
 
 `git diff --name-only HEAD` excludes untracked files. A 39-path patch can therefore appear as 33 tracked modifications when six patch files are new/untracked. Validate the set instead:
