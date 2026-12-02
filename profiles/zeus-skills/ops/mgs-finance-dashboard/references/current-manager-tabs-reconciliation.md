@@ -29,6 +29,12 @@ Estados visuais automáticos:
 
 Com piso BRL 3.000, taxa 7% e arredondamento half-up da folha, o primeiro resultado em centavos cuja comissão paga excede o piso é BRL 42.857,22. Este limiar é apresentação derivada da política ativa; não altera `expenses.py`, a base, o pagamento nem o ledger. O fluxo continua: resultado row12 → câmbio BRL → `COMMISSION_FLOOR` → remuneração em `domain.expenses` → devido de Pagamentos. Pagamentos registrados permanecem fixos; devido/saldo provisórios acompanham o recálculo.
 
+## Piso nativo no destaque desde novembro — Rodolfo1577519937667342488
+
+Resolva `docs/finance-manager-floor-brl-headline.md` e checkpoint `ZEUS-FINANCE-FLOOR-BRL-1577519937667342488`. A exceção permite BRL somente no destaque de Remuneração atual quando a API indicar `status=floor`; use `due.brl` salvo, nunca um3000 hardcoded ou novo cálculo no navegador. Comissão prevalecente e referências estimadas continuamUSD;Pagamentos e todo o restante preservados. Dados ausentes permanecem indisponíveis, inativo não ganha piso. Preserve o aviso de provisoriedade dos períodos nativos sujeitos ao fechamento, sem deduzir fechamento por calendário/cutoff. Esta regra supersede a apresentação exclusivamenteUSD desse destaque, não a política financeira ou o histórico anterior.
+
+Para mudanças tão delimitadas, compare o DOM completo antigo/candidato nos snapshots reais: antes de novembro deve ser idêntico; desde novembro, remova somente o cartão autorizado e exija igualdade do restante. Teste piso/comissões/inativo/valor ausente e futuros períodos, mantendo cálculoAPI e pagamentos intactos. Valide também a tela real por preview owner, desktop/mobile/reload e a revogação da sessãoQA; uma captura de comissão não comprova visualmente a apresentação do piso.
+
 ## Explicação de custo direto no card de resultado — Rodolfo `1555449010519679079`, ampliada por `1555455453410885714`
 
 Quando a competência possui `direct_monthly_cost` para o gestor, a API expõe `direct_cost_note` derivada das adições vivas e do audit financeiro `SMS_DIRECT_COST_RECONCILED`, nunca de texto ou valor hardcoded no navegador. O card `Resultado líquido` mostra uma nota contextual no espaço à direita, sem competir com `Remuneração atual`.
