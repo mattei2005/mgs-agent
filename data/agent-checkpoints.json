@@ -10759,12 +10759,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Portar para b2ae3c05b1254093160bc0092f8121a02280fdee, revalidar e preparar cutover detached",
-      "objective": "Atualizar Hermes com os 317 adicionais e reiniciar os três agentes",
-      "source": "discord:1577796936055005336",
-      "state": "expanded_batch_authorized_revalidating",
+      "next_step": "Consultar o resultado verificado; preservar backups e não repetir ações já confirmadas.",
+      "objective": "Hermes: lote autorizado com 19.151 commits e reinício de três gateways",
+      "source": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/final-status.json",
+      "state": "activation_failed_rolled_back",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-02T21:24:24+00:00"
+      "updated_at": "2026-12-02T21:56:21+00:00"
     },
     {
       "agent": "zeus",
@@ -13398,5 +13398,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T21:24:24+00:00"
+  "updated_at": "2026-12-02T21:56:21+00:00"
 }
