@@ -8,6 +8,14 @@ Use quando Rodolfo quiser trocar provider de Zeus/Atena/Ares, usar GPT via assin
 
 Para rollout de modelo/reasoning em múltiplos profiles, incluindo distinção principal vs. auxiliares, verificação auth por agente, smoke real 4/4, limites de `xhigh` vs. Sol Pro e proibição de chamar default fixo de “roteamento automático”, use `references/openai-codex-multi-profile-model-rollout.md`.
 
+### Read-only model inventory and newer-model questions
+
+1. Resolve the deployed checkout from the launcher and gateway process. Use that checkout's config loader; for a bounded standalone probe on runtimes exposing these modules, add the resolved repo to `sys.path`, import `hermes_bootstrap`, then parse with `hermes_yaml.safe_load`. Do not install a YAML package merely to inspect Hermes configuration when its native parser is available.
+2. For each requested profile, read only `model.default`, `model.provider`, the model/provider leaves under `auxiliary`, delegation overrides, and relevant fallback selectors. Print an allowlisted summary, never the full configuration or auth store. Preserve explicit slugs exactly; a compression variant is not interchangeable with the principal model.
+3. Answer with the principal per profile, followed immediately by any auxiliary differences. Say "configured" when only configuration was checked. To establish the model used by a particular conversation, inspect its resolved override or observed request metadata read-only; checking defaults alone does not prove every turn or cron uses them. List cron-specific pins only when the question includes scheduled executions or all workloads.
+4. For newer versions, retrieve the provider's official announcement and current plan/help documentation. Separate published availability, inclusion in the user's subscription, Hermes integration support, account catalog exposure and a successful inference. An upstream Hermes catalog entry proves neither subscription entitlement nor working access; an official subscription announcement can establish plan inclusion without pretending the local integration has passed a smoke.
+5. Keep the response concise for a model-status question: principal models, auxiliary exception, newer options and the exact unvalidated gate. Do not silently turn inspection into a model change, OAuth refresh, paid API fallback or gateway restart.
+
 ### Provider incident gate — before credential repair
 
 - Before proposing reauthentication, credential copying, config edits or restarts for sudden Codex401s, check the official OpenAI incident feed (`https://status.openai.com/api/v2/incidents.json`) and correlate UTC timestamps across the affected profiles. An `invalid_api_key` message alone does not prove local credential damage; simultaneous failures with unchanged configuration can originate at the provider. Never call an outage confirmed from a screenshot alone, and never call credential corruption confirmed from the HTTP label alone.
@@ -53,7 +61,7 @@ Para rollout de modelo/reasoning em múltiplos profiles, incluindo distinção p
 - Endpoint Codex: `https://chatgpt.com/backend-api/codex` (não `api.openai.com`).
 - Auth: OAuth device-code via assinatura ChatGPT; tokens em `auth.json`.
 - Billing Hermes: `openai-codex` deve aparecer como `subscription_included`/included, sem pay-per-token.
-- Modelo principal MGS atual: `gpt-5.6-sol` via plano ChatGPT; `gpt-5.5` é legado/fallback apenas quando explicitamente mantido.
+- Modelo principal MGS atual: resolver em `model.default`/`model.provider` de cada profile e conferir os auxiliares separadamente; slugs de exemplos e playbooks históricos não são evidência do estado atual. Preservar o acesso via assinatura ChatGPT e não introduzir fallback legado sem decisão explícita.
 - Roteamento MGS por dificuldade: Medium para simples, High para operação normal e `xhigh`/Extra High para crítico/long/code-heavy. Override explícito `/reasoning` sempre vence. Implementação e validação: `references/gpt56-sol-auto-reasoning-routing-mgs.md`.
 - Migração de modelo/config só termina após restart seguro + smoke real de cada profile. Quando Zeus precisar reiniciar, não depender de auto-resume: preparar finalizer externo com callback verificável para a thread de origem. Em `systemd-run`, usar executável absoluto (`/root/.local/bin/hermes`), porque unidades detached não herdam o PATH interativo. Agendar só depois da resposta pré-restart e deixar o turno ativo terminar; caso contrário Zeus pode permanecer `deactivating` e gerar falso `not ready`.
 - `gpt-5.6-sol-pro` só pode ser oferecido depois de smoke real. Não confiar apenas no picker/lista sintetizada: no OAuth ChatGPT MGS, uma chamada real ao slug retornou HTTP 400 “model is not supported when using Codex with a ChatGPT account”. Para trabalho crítico, usar `gpt-5.6-sol` com `xhigh` até um smoke Pro passar.
@@ -152,7 +160,7 @@ Auditoria read-only não autoriza apagar, mover ou rotacionar. Exclusão de back
 
 ### Cron jobs e custo após migração
 
-- Cron agent-based sem override herda provider/model do perfil. Após migração para Codex, jobs com `model/provider: null` passam a herdar `openai-codex` + `gpt-5.5`.
+- Cron agent-based sem override herda provider/model resolvidos do perfil; conferir os seletores atuais, não um slug histórico. Inventariar pins por job antes de afirmar que todos os workloads usam o mesmo modelo.
 - Preferir `script` + `no_agent: true` para watchdogs determinísticos.
 - Antes de reativar cron antigo, auditar model/provider e evitar fallback Anthropic acidental.
 - Procurar `ANTHROPIC_API_KEY`, `api.anthropic.com`, `anthropic.Anthropic`, `claude-*`, `provider: anthropic` em serviços/repos ativos.
