@@ -1,0 +1,13 @@
+{
+  "status": "blocked_state_contract_inventory_checkpoint_audit_readback_pass",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T2102/blocked-validation.json",
+  "business_refresh_complete": false,
+  "request_remains_open": true,
+  "owner": "zeus",
+  "next_step": "Await owner decision to reconcile/display overlapping open invoice periods without hiding October debt. Preserve existing workbook and archive; same job/scope/cadence. REPORT-INFRA pending because scheduled run prohibits manual message delivery.",
+  "all_workbook_data_unchanged": true,
+  "report_infra_status": "pending_due_to_cron_no_manual_delivery",
+  "payments": 0,
+  "billing_changes": 0,
+  "cron_changes": 0
+}

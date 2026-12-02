@@ -74391,6 +74391,28 @@
           "sha256": "58edae6485ae86bf2f032f840795a4180a8d88d08b8253656ce04c59e4ba978a"
         }
       ]
+    },
+    {
+      "id": "meta-manual-payments-cron-20261201T2102",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "blocked_decision",
+      "scheduled_at": "2026-12-01T21:02:00-05:00",
+      "updated_at": "2026-12-01T21:05:13.290125-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T2102/blocked-validation.json",
+      "report_infra_status": "pending_due_to_cron_no_manual_delivery",
+      "reason": "older_open_invoices_require_reconciliation_before_period_roll",
+      "verification": {
+        "active_accounts": 52,
+        "fresh_metrics": 0,
+        "fresh_h": 0,
+        "all_workbook_data_unchanged": true,
+        "payments": 0,
+        "billing_changes": 0,
+        "meta_writes": 0,
+        "cron_changes": 0,
+        "lease_free": true
+      }
     }
   ],
   "profile_skill_references": [

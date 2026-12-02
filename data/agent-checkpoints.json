@@ -11329,12 +11329,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Same job and active scope; next tick 2026-12-01T21:02:00-05:00. Revalidate target surface and only new D events; archived accounts frozen. REPORT-INFRA pending due to this cron's no-manual-delivery restriction; do not duplicate business delivery.",
+      "next_step": "Await owner decision to reconcile/display overlapping open invoice periods without hiding October debt. Preserve existing workbook and archive; same job/scope/cadence. REPORT-INFRA pending because scheduled run prohibits manual message delivery.",
       "objective": "Atualização financeira recorrente ativa, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T1402/financial-validation.json",
-      "state": "refresh01dez14:02et completed_validated: 52 active accounts api; 35 h outstanding balance pixels+ax+ledger usd890621.78; 5 new d paid-card events resolved; pending_ui empty; 36 historical d blanks qualified across all active accounts; october invoices 30 usd417864.11; 3 other sheets and 6 browser tabs unchanged; no payments/billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T2102/blocked-validation.json",
+      "state": "refresh 01dez21:02et blocked_decision: meta generated november invoices while 30 active october invoices remain open, usd417864.11. canonical invoice period-roll safety gate preserved; workbook full readback identical across all tabs. funding validated52 active ids17card/35line; no reclassification. api metrics/h/d not refreshed. chrome rodolfo live; current displayed bm different, no authentication gate established and no navigation/input attempted. lease free; no payment/billing/cron changes.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-01T19:40:36+00:00"
+      "updated_at": "2026-12-02T02:05:58+00:00"
     },
     {
       "agent": "zeus",
@@ -13358,5 +13358,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T01:07:30+00:00"
+  "updated_at": "2026-12-02T02:05:58+00:00"
 }

@@ -1,0 +1,28 @@
+{
+  "status": "blocked_decision",
+  "reason": "older_open_invoices_require_reconciliation_before_period_roll",
+  "selected_generated_period": "2026-11-01",
+  "current_published_period": "2026-10-01",
+  "older_open_invoice_count": 30,
+  "older_open_active_invoice_count": 30,
+  "older_open_active_usd": "417864.11",
+  "older_open_periods": [
+    "2026-10-01"
+  ],
+  "generated_selected_invoice_count": 13,
+  "accounts": 52,
+  "fresh_metrics_count": 0,
+  "fresh_h_count": 0,
+  "invoices_updated": false,
+  "payments_executed": 0,
+  "billing_changes": 0,
+  "meta_writes": 0,
+  "scheduled_at": "2026-12-01T21:02:00-05:00",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T2102/blocked-validation.json",
+  "verified_at": "2026-12-01T21:05:13.290125-05:00",
+  "report_infra_status": "pending_due_to_cron_no_manual_delivery",
+  "all_workbook_data_unchanged": true,
+  "other_sheet_data_unchanged": true,
+  "active_sheet_unchanged": true,
+  "lease_free": true
+}
