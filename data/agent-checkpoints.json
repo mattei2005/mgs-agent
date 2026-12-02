@@ -6875,6 +6875,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-FLOOR-BRL-1577519937667342488",
+      "next_step": "Aplicar apresentação isolada, validar gates e telas, publicar pelo controlador e readback",
+      "objective": "Cartão de remuneração: piso em BRL e comissão em USD, sem alteração financeira",
+      "source": "Discord1577519937667342488; apps/finance-system/private/floor-brl-1577519937667342488/",
+      "state": "autorização e identidade lidas; preparação isolada em andamento",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-02T03:02:35+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-FULL-AUDIT-1548008533608636527",
       "next_step": "Monitorar o primeiro ciclo natural intake08:03-08:28 -> spend09:03 -> revenue finalizer09:22/09:31/09:41. Manter PEND-092 para ActiveView agosto em18/09; novas divergências devem bloquear e perguntar nesta thread.",
       "objective": "Auditar integralmente dashboard, cálculos, automações, acessos, skills e referências; corrigir riscos sem alterar valores financeiros",
@@ -13358,5 +13368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:05:58+00:00"
+  "updated_at": "2026-12-02T03:02:35+00:00"
 }
