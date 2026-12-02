@@ -15,7 +15,7 @@ metadata:
 
 SHEIN≠CAR/CPV; headline≠CTA. Preserve IDs/relógio/selos/URL; renumere UTMs. Usados≠`source_account`.
 
-Intake: `references/request-intake.md`. Grupos `campN` continuados completam o mesmo pedido. Quiz: `references/quiz-version-clone-delta.md`; `target_quiz_version`≠profile global.
+Intake: `references/request-intake.md` (metadata/headings exatos; `campN` continua). Quiz: `references/quiz-version-clone-delta.md`; `target_quiz_version`≠profile global.
 
 QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `references/reviewed-genai-sourcing-order.md`.
 
