@@ -74413,6 +74413,68 @@
         "cron_changes": 0,
         "lease_free": true
       }
+    },
+    {
+      "id": "zeus-finance-floor-brl-1577519937667342488",
+      "agent": "zeus",
+      "type": "finance_manager_floor_brl_headline",
+      "status": "published_verified",
+      "source_message_id": "1577519937667342488",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-12-02T03:36:09.556665+00:00",
+      "canonical_source": "docs/finance-manager-floor-brl-headline.md",
+      "report": "reports/finance-floor-brl-1577519937667342488.md",
+      "evidence": "apps/finance-system/private/floor-brl-1577519937667342488",
+      "targets": [
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/operations.js",
+          "sha256": "1292ba03576a3cb72e9a46765b2da6ffe41913e89e939c5bdf5cc05c71046f30"
+        },
+        {
+          "host": "remote",
+          "path": "public/operations.js",
+          "sha256": "1292ba03576a3cb72e9a46765b2da6ffe41913e89e939c5bdf5cc05c71046f30"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/manager-layout.test.mjs",
+          "sha256": "583d221ffed059e58d7735153686e9a3045c063a346a540604e2eaf8cc4a2893"
+        }
+      ],
+      "backup_journal": "apps/finance-system/private/releases/floor-brl-1577519937667342488",
+      "database_backup": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/finance-before.dump",
+      "database_backup_sha256": "c3f88d7837640b3311dd96eee605894678a6a8920360af823650b14f3a3c14ae",
+      "preserved": "Financial engine, API payloads, all scenarios, ledger, history, permissions, payroll policy, payments and pre-November DOM",
+      "financial_writes": 0,
+      "verification": {
+        "node": {
+          "tests": 328,
+          "pass": 328,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "python": {
+          "tests": 261
+        },
+        "isolated_views": 50,
+        "stage_views": 50,
+        "production_views": 50,
+        "payments": 20,
+        "roles": 6,
+        "session_revocation": 401
+      },
+      "governance_paths": [
+        "docs/finance-manager-floor-brl-headline.md",
+        "docs/finance-november-display-currencies.md",
+        "data/knowledge-registry.json",
+        "data/agent-checkpoints.json",
+        "profiles/zeus-skills/ops/mgs-finance-dashboard/references/current-manager-tabs-reconciliation.md"
+      ],
+      "retention": "Candidate, explicit fixtures, private evidence, dump and rollback retained; no cleanup authorized",
+      "report_infra_status": "pending"
     }
   ],
   "profile_skill_references": [

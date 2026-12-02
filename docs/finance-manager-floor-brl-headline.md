@@ -19,4 +19,4 @@ Esta decisão supersede a apresentação exclusivamenteUSD em `docs/finance-nove
 
 Checkpoint: `ZEUS-FINANCE-FLOOR-BRL-1577519937667342488`.
 Pacote: `apps/finance-system/private/floor-brl-1577519937667342488/`.
-Estado: preparado e ensaiado isoladamente; publicação ainda pendente dos gates completos e readback produtivo. Aprovação não constitui prova de publicação.
+Estado: publicado e validado. Release`floor-brl-1577519937667342488`committed;589testes completos,50vistas isoladas,50vistas públicas emstage e50emprodução,20conferênciasPagamentos porfase e6controles deperfil.341cenários,40linhas históricas eledger preservados soblocks;zeroescrita financeira. Readback detalhado e governança: `reports/finance-floor-brl-1577519937667342488.md`.

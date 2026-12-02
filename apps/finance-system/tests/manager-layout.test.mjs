@@ -33,6 +33,22 @@ test('Personal SMS complement is September-only, fixed BRL, dynamic payable and 
 });
 test('All manager tables remove vertical cap; total cell descendants inherit accessible foreground and transparent background',()=>{const css=fs.readFileSync(new URL('../public/operations.css',import.meta.url),'utf8'),nav=fs.readFileSync(new URL('../public/navigation.css',import.meta.url),'utf8');assert.match(css,/\.manager-block \.table\s*\{[^}]*max-height:none/);assert.match(css,/\.manager-result-card\s*\{[^}]*grid-template-columns/);assert.match(css,/\.manager-adjustment-note\s*\{[^}]*background:/);assert.match(nav,/\.subtotal td :is\(span,strong,b,a\)\s*\{[^}]*color:inherit!important[^}]*background:transparent!important/);});
 
+test('November onward remuneration headline uses native floor BRL only; commissions, estimates and inactive stay USD',()=>{
+ const ctx=vm.createContext({Intl,console,URLSearchParams,location:{search:'?view=manager'}});
+ vm.runInContext('globalThis.window={};\n'+fs.readFileSync(new URL('../public/navigation.js',import.meta.url),'utf8').split('/* Shared shell.')[0],ctx);
+ vm.runInContext(code.split("$('#cancel').onclick")[0],ctx);
+ const render=(r,month)=>{ctx.sample=r;vm.runInContext(`period=${JSON.stringify(month)};state={fx:'5'};`,ctx);const before=JSON.stringify(r),html=vm.runInContext(`managerRemunerationCard(sample,${JSON.stringify(month)},'nicolas')`,ctx);assert.equal(JSON.stringify(r),before);return html;};
+ const floor={status:'floor',due:{brl:'3000',usd:'600'},floor:{brl:'3000',usd:'600'},calculated_commission:{rate:'.07',brl:'35',usd:'7'},current_result_brl:'500'};
+ for(const month of ['2026-11','2026-12','2027-01','2027-12']){
+  const h=render(floor,month);assert.match(h,/<span>Remuneração atual<\/span><strong>R\$\s*3\.000,00<\/strong>/);assert.equal((h.match(/R\$/g)||[]).length,1);assert.match(h,/A comissão calculada ainda não supera o mínimo garantido/);assert.match(h,/Provisório — sujeito ao fechamento/);assert.match(h,/Comissão calculada em 7%/);assert.match(h,/US\$/);assert.doesNotMatch(h,/secondary-currency/);
+  for(const [status,brl,usd] of [['commission7','3500','700'],['commission10','8500','1700'],['inactive','0','0']]){const x=render({...floor,status,due:{brl,usd}},month);assert.doesNotMatch(x,/R\$/);assert.ok(x.includes('<strong>'+new Intl.NumberFormat('pt-BR',{style:'currency',currency:'USD'}).format(Number(usd))+'</strong>'));if(status==='inactive')assert.doesNotMatch(x,/Provisório — sujeito ao fechamento|mínimo garantido/);}
+  for(const value of ['',null,undefined])assert.match(render({...floor,due:{brl:value,usd:'600'}},month),/<span>Remuneração atual<\/span><strong>—<\/strong>/);
+  const changed=render({...floor,due:{brl:'3100',usd:'620'},floor:{brl:'3100',usd:'620'}},month);assert.match(changed,/R\$\s*3\.100,00/);assert.doesNotMatch(changed,/3\.000,00/);
+  assert.doesNotMatch(vm.runInContext("managerCard('Referência 7% estimada','700','3500')+managerCard('Referência 10% estimada','1000','5000')",ctx),/R\$/);
+ }
+ for(const month of ['2026-08','2026-09','2026-10']){const h=render(floor,month);assert.match(h,/R\$\s*3\.000,00/);assert.match(h,/secondary-currency/);assert.doesNotMatch(h,/data-payroll-provisional|mínimo garantido/);}
+});
+
 test('September personal SMS amounts have scoped large typography and a dominant total without inline styles',()=>{
  const css=fs.readFileSync(new URL('../public/operations.css',import.meta.url),'utf8');
  assert.match(css,/\.manager-payroll-card \.manager-personal-sms strong\{[^}]*font-size:28px;line-height:1.2/);
