@@ -74587,6 +74587,48 @@
       "candidate_tree": "f4098bf536d205075f997610558ee227e102314d",
       "candidate_tests_passed": 1648,
       "candidate_test_modules": 63
+    },
+    {
+      "id": "meta-manual-payments-cron-20261202T1402",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "partial_validated_waiting_human_meta_passkey",
+      "scheduled_at": "2026-12-02T14:02:00-05:00",
+      "updated_at": "2026-12-02T14:12:22.739114-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/partial-financial-validation.json",
+      "report_infra_status": "sent_verified",
+      "verification": {
+        "accounts": 52,
+        "fresh_metrics": 52,
+        "invoice_period": "2026-11-01",
+        "fresh_h": 0,
+        "retained_h": 35,
+        "pending_d": 6,
+        "other_sheets_count": 3,
+        "other_sheet_data_unchanged": true,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments": 0,
+        "billing_changes": 0,
+        "cron_changes": 0
+      },
+      "report_infra_message_id": "1577764504861810800",
+      "report_infra_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/report-infra-readback.json"
+    },
+    {
+      "id": "meta-manual-payments-active-scope-invoice-guard-runbook",
+      "agent": "zeus",
+      "type": "skill_reference",
+      "status": "validated",
+      "updated_at": "2026-12-02T14:15:04.712834-05:00",
+      "canonical": "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md",
+      "mirror": "/root/mgs-agent/profiles/zeus-skills/ops/meta-manual-payments-planning/references/recurring-refresh.md",
+      "sha256": "e6ceab47cb035b50ed358855d1a3729b04a83287ee40ea960522e3146915402c",
+      "scope": "Active-tab-only invoice worker read guard; verify actual period rollover before reusing historic gate. Documentation only, no worker or cron deployed.",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/skill-change.json",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1577765154983248004",
+      "report_infra_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/skill-report-infra-readback.json"
     }
   ],
   "profile_skill_references": [

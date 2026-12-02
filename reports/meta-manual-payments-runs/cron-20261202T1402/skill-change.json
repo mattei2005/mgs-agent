@@ -1,0 +1,13 @@
+{
+  "id": "meta-manual-payments-active-scope-invoice-guard-runbook",
+  "agent": "zeus",
+  "type": "skill_reference",
+  "status": "validated",
+  "updated_at": "2026-12-02T14:15:04.712834-05:00",
+  "canonical": "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md",
+  "mirror": "/root/mgs-agent/profiles/zeus-skills/ops/meta-manual-payments-planning/references/recurring-refresh.md",
+  "sha256": "e6ceab47cb035b50ed358855d1a3729b04a83287ee40ea960522e3146915402c",
+  "scope": "Active-tab-only invoice worker read guard; verify actual period rollover before reusing historic gate. Documentation only, no worker or cron deployed.",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/skill-change.json",
+  "report_infra_status": "pending_post"
+}
