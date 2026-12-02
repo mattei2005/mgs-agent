@@ -10759,12 +10759,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Concluir integração isolada do guard e startup dos perfis; apresentar gate de ativação separado, sem agendar ou reiniciar.",
-      "objective": "Validar candidato isolado Hermes no corte confirmado 67df7fe708; produção continua ativa sem mudanças",
-      "source": "data/hermes-isolated-preparation-1577724214021066813/cutoff-decision.json",
-      "state": "hermes_cutoff_confirmed_isolated_validation",
+      "next_step": "Ativação não autorizada; somente depois de autorização preparar finalizer externo e executar Ares, Atena, Zeus com rollback e validação real. Commits após corte ficam em outro lote.",
+      "objective": "Hermes: corte fixo 67df7fe708; produção preservada",
+      "source": "data/hermes-isolated-preparation-1577724214021066813/cutoff-validation.json",
+      "state": "hermes_cutoff_confirmed_isolated_gates_passed_awaiting_activation",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-02T20:54:28+00:00"
+      "updated_at": "2026-12-02T21:12:18+00:00"
     },
     {
       "agent": "zeus",
@@ -13398,5 +13398,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:54:28+00:00"
+  "updated_at": "2026-12-02T21:12:18+00:00"
 }

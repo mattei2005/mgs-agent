@@ -64,6 +64,7 @@ For the concrete semantic-merge pattern, one-shot Honcho teardown diagnosis, exa
 
 - When a host-cwd unit fixture sits under `/root`, the native container-prefix detector may intentionally classify it as container-local. In that isolated test only, mark the exact synthetic launch path as host; do not relax production path classification or Docker access policy.
 - Once a supplement is absorbed into a new consolidated artifact, require guard/manifest ownership equality and its behavior tests instead of reverse-applying the obsolete supplement against refactored source or normalized fixtures. Keep rollback artifacts unchanged and fail closed if ownership is missing.
+- Adapt the patch guard and manifest in a staged MGS base, not in production. Run the guard read-only on both the patched candidate and the previous runtime clone; run the updater's actual guard/manifest selection logic against that staged base and apply-check its exact selected patches on the untouched upstream tree. For regression tests selected by the guard, use an isolated per-file runner that fails if any named path is missing or duplicated, and preserve separate receipts for candidate and rollback compatibility. Read-only guard mode must refuse corrective writes, including retired-ID cleanup.
 - Never update checksum-frozen initial preparation metadata to track a rebased candidate. Keep a separate `candidate-state.json` and append-only validation receipts; preserve and verify the original rollback manifest before promotion.
 
 ### Bounded native-runner recipe

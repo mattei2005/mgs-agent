@@ -1,0 +1,88 @@
+{
+  "status": "isolated_gates_passed_activation_not_authorized",
+  "at": "2026-12-02T21:12:18.512261+00:00",
+  "authority": "1577789827498250384",
+  "target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+  "frozen_commits": 18834,
+  "tree": "f4098bf536d205075f997610558ee227e102314d",
+  "patch_sha256": "a39412c3df1221bfc0ca89afb91517c3b9b5f62cd6d55575ac2658e2b794f4b6",
+  "candidate_broad_tests": {
+    "tests": 1663,
+    "passed": 1648,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 15,
+    "xfail": 0
+  },
+  "integration_guard": {
+    "candidate": {
+      "modules": 39,
+      "tests": {
+        "tests": 748,
+        "passed": 748,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "rollback": {
+      "modules": 36,
+      "tests": {
+        "tests": 739,
+        "passed": 739,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  },
+  "updater_manifest_passed": true,
+  "startup": {
+    "zeus": {
+      "gateway_turn": true,
+      "persisted_model": "gpt-6.2-sol",
+      "fake_codex": true
+    },
+    "atena": {
+      "gateway_turn": true,
+      "persisted_model": "gpt-6.2-sol",
+      "fake_codex": true
+    },
+    "ares": {
+      "gateway_turn": true,
+      "persisted_model": "gpt-6.2-sol",
+      "fake_codex": true
+    }
+  },
+  "honcho_load": {
+    "zeus": {
+      "external_provider": "HonchoMemoryProvider",
+      "sdk": "2.8.0",
+      "source_copy_matches": true
+    },
+    "atena": {
+      "external_provider": "HonchoMemoryProvider",
+      "sdk": "2.8.0",
+      "source_copy_matches": true
+    },
+    "ares": {
+      "external_provider": "HonchoMemoryProvider",
+      "sdk": "2.8.0",
+      "source_copy_matches": true
+    }
+  },
+  "main_recheck": {
+    "observed_at": "2026-12-02T16:11:07.156857-05:00",
+    "frozen_target": "67df7fe708dc2d469a456d59638dd422ebff1ec1",
+    "live_main": "b2ae3c05b1254093160bc0092f8121a02280fdee",
+    "is_descendant": true,
+    "new_commits": 317,
+    "pending_total_main": 19151
+  },
+  "production_runtime": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+  "activation_performed": false,
+  "restart_performed": false,
+  "live_config_modified": false,
+  "artifacts": "/root/.hermes/secure-backups/hermes-update/20261202-1577724214021066813/isolated-integration-1577789827498250384",
+  "next_step": "Separate authorization for activation; freeze launcher and rollback set just in time. No production changes until authorization."
+}
