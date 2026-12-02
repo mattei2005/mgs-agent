@@ -81,6 +81,7 @@ If the finalizer intentionally replaces a managed config, SOUL, launcher, or oth
 This separates a legitimate state transition from mutable closure artifacts and prevents both false rollback and post-hoc snapshot blessing.
 
 - Exercise the actual gateway startup entry point with disposable copies of the deployed config and mirror. Calling `load_config()` alone does not exercise startup disk writes to `_config_version`. If startup only advances that stamp, accept only the exact tested source and target integer versions, compare the entire remaining parsed config recursively by both type and value, and require live/mirror equality. Test that other changed keys, type changes and unexpected stamp values still abort. Preserve the original preimage, and record separately which config and DB schema stamps persist after a code-only rollback.
+- Do not depend on the asynchronous config mirror to catch up during a restart gate. After validating the live transition independently, accept an already synchronized mirror or, if the authorized plan names this write, synchronously publish the exact validated bytes using the canonical lock/writer only while the mirror still equals its frozen preimage. Read back both files before advancing to the next gateway; a third state or intervening edit must fail closed. Exercise the stale-mirror case and the conflicting-write case in the corrected controller before scheduling.
 
 ### Path-set pitfall: tracked diff can undercount
 
