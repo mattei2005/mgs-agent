@@ -1043,12 +1043,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1577820291290107986",
-      "next_step": "8/32 concluídos no estado canônico; saldo 24. A publicação humana cabe à thread de origem. Batch 3d0db50d0c8c8806cd977dd6d23519fa em execute e depois complete no cron canônico, PID executor 2444453, handle proc_3dd1f013ebb0. Preflight sem writes de tentativa anterior corrigido pelo contexto MGS_CREATIVE_REQUEST_ID do mesmo pedido. Prosseguir somente no request 97653ee7b4b1f816c8c0c8fcb77a6cb7; não duplicar writer.",
+      "next_step": "12/32 auditados no acervo definitivo, mapas parciais publicados e relidos; 20 pendentes. Scheduler original assumiu a continuidade pelo mesmo request 97653ee7b4b1f816c8c0c8fcb77a6cb7. Não duplicar writers. Após o último complete, confirmar manutenção same-ID e auditar o conjunto integral antes de publicar somente o saldo.",
       "objective": "Tratar 32 vídeos SHEIN US EN e entregar em VID/01_READY comum preservando os originais.",
       "source": "discord:1185714635991679006/1516887105543077949/1577820291290107986",
       "state": "in_progress",
       "thread_id": "1577820291290107986",
-      "updated_at": "2026-12-02T23:23:55+00:00"
+      "updated_at": "2026-12-02T23:40:24+00:00"
     },
     {
       "agent": "zeus",
@@ -13408,5 +13408,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-02T23:23:55+00:00"
+  "updated_at": "2026-12-02T23:40:24+00:00"
 }

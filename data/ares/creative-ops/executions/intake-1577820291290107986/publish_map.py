@@ -19,7 +19,10 @@ assert req('GET','/users/@me')['id']==BOT
 partial='--partial' in sys.argv;apply='--apply' in sys.argv
 registry=b.read_json(b.DATA/'flat-intake-requests.json')['requests'][RID];received={s['id'] for s in registry['sources']};assert len(received)==32
 claims=sorted([v for v in b.read_json(b.DATA/'intake-state.json')['claims'].values() if v['batch'].get('flat_request_id')==RID],key=lambda v:v['claimed_at'])
-proofdoc=b.read_json(P/'partial-audit.json' if partial else P/'final-audit.json');proofs={x['source_id']:x for x in proofdoc['proofs']}
+snap=os.environ.get('MGS_AUDIT_SNAPSHOT'); assert not snap or __import__('re').fullmatch(r'[a-z0-9-]{2,40}',snap)
+proofdir=P/('audit-snapshot-'+snap) if snap else P
+proofdoc=b.read_json(proofdir/('partial-audit.json' if partial else 'final-audit.json'));proofs={x['source_id']:x for x in proofdoc['proofs']}
+assert len(proofs)==len(proofdoc['proofs']) and set(proofs)<=received
 assert set(proofs)<=received and all(x.get('permanent_verified') is True and x.get('metadata_clean_verified') is True for x in proofs.values())
 if not partial:assert registry['status']=='complete' and proofdoc['status']=='complete' and set(proofs)==received
 published=set()
