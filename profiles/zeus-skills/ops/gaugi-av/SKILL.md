@@ -35,6 +35,7 @@ Nome solicitado por Rodolfo: `gaugi-av`; produto/documentação: **Gaudi**, da A
 9. `references/source-manifest.json`: origem e integridade dos documentos/imagens.
 10. `assets/source-screenshots/`: todas as imagens fornecidas nesta sequência, preservadas como evidência (não especificação executável).
 11. `references/draft-write-validation.md`: canário autorizado Monteralis, escrita draft comprovada, tratamento de shell sem tradução e limites do teste de path.
+12. `references/ai-subscription-integration.md`: avaliar BYOK versus ChatGPT/Codex, benefício API elegível, OAuth nativo e pipeline editorial externo sem confundir credenciais ou disponibilidade.
 
 ## Pré-requisitos e autoridade
 
