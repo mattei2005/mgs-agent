@@ -21,6 +21,17 @@ SHEET = '1sTkBE6RQPQ3obq1j6m8RSu_22beEUbZjkQ-OttI01XY'
 EXPECTED_SHA = '900bde8902b44b6a50660da377ea48aa2dbba74726984c4565a486b493534453'
 CENT = Decimal('0.01')
 QUEUE_DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
+RECOVERIES = {
+    KEY: {'alert': ALERT, 'sha': EXPECTED_SHA, 'authority': '1571311723217035436',
+          'start': '2026-11-15', 'end': '2026-11-17', 'days': 3},
+    'd84eb6aaf2efe7742303e905': {
+        'alert': '1577675480759402648',
+        'sha': '54471744708d74df27e68522a8ee181c103b96119b53dfcdcd8abfb439ee8418',
+        'authority': '1572624743071350866',
+        'start': '2026-11-26', 'end': '2026-12-02', 'days': 7,
+        'script_sha': '5c78105750b21c62f35eb2dc41f0db04188970de5c72170d1f2e0f7421d934ae',
+    },
+}
 
 
 def read_column(base, row_count):
@@ -40,38 +51,49 @@ def read_column(base, row_count):
     return data.get('values') or []
 
 
-def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB):
-    root = base / 'reports/automation-recovery' / KEY
+def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY):
+    spec = RECOVERIES.get(key)
+    if spec is None:
+        return None
+    alert = spec['alert']
+    source_key = 'alert:' + alert
+    root = base / 'reports/automation-recovery' / key
     if not (root / 'checkpoint.json').exists():
         return None
     # Do not add a recurring credential lookup once the original owner closed it.
     if queue_path is not None:
         try:
             with sqlite3.connect(f'file:{queue_path}?mode=ro', uri=True, timeout=5) as db:
-                row = db.execute('SELECT source_key,state FROM requests WHERE key=?', (KEY,)).fetchone()
-            if row is None or row[0] != SOURCE_KEY or row[1] in ('completed_validated', 'cancelled_owner'):
+                row = db.execute('SELECT source_key,state FROM requests WHERE key=?', (key,)).fetchone()
+            if row is None or row[0] != source_key or row[1] in ('completed_validated', 'cancelled_owner'):
                 return None
         except (OSError, sqlite3.Error):
             return None
-    result = {'status': 'UNKNOWN', 'verified': False, 'target': SOURCE_KEY,
+    result = {'status': 'UNKNOWN', 'verified': False, 'target': source_key,
               'receipt': str(root / 'checkpoint.json'), 'at': time.time() if now is None else now,
-              'source': {'kind': 'alert', 'profile': 'zeus', 'alert_id': ALERT,
+              'source': {'kind': 'alert', 'profile': 'zeus', 'alert_id': alert,
                          'alert_channel': '1498132022634483894'}}
     try:
         receipt = json.loads((root / 'checkpoint.json').read_text())
-        if receipt.get('operation_id') != KEY or receipt.get('alert_id') != ALERT or receipt.get('status') != 'business_validated':
+        if receipt.get('operation_id') != key or receipt.get('alert_id') != alert or receipt.get('status') != 'business_validated':
             raise ValueError('Wrong or incomplete occurrence receipt')
-        if receipt.get('authority_message_id') != '1571311723217035436':
+        if receipt.get('authority_message_id') != spec['authority']:
             raise ValueError('Wrong original authority')
         if receipt.get('target') != {'sheet_id': SHEET, 'tab': 'Migracao 22/06', 'gid': 542936436, 'column': 'C'}:
             raise ValueError('Wrong business target')
         state = json.loads((base / 'data/sb-messenger-revenue-sheet-sync-state.json').read_text())
         if state != receipt['canonical_state'] or state.get('status') != 'SYNC_OK' or state.get('readback') != 'exact_cents_ok':
             raise ValueError('Canonical state changed or not verified')
-        if state.get('period_start') != '2026-11-15' or state.get('period_end') != '2026-11-17' or state.get('days') != 3 or state.get('includes_current_day') is not True:
+        if state.get('period_start') != spec['start'] or state.get('period_end') != spec['end'] or state.get('days') != spec['days'] or state.get('includes_current_day') is not True:
             raise ValueError('Wrong recovered report dates')
+        if spec.get('script_sha'):
+            actual_sha = hashlib.sha256((base / 'scripts/sync-sb-messenger-revenue-sheet.py').read_bytes()).hexdigest()
+            if actual_sha != spec['script_sha'] or receipt.get('script_sha256') != actual_sha:
+                raise ValueError('Canonical runner drift')
+            if receipt.get('other_columns_formulas_preserved') is not True:
+                raise ValueError('Missing non-target preservation receipt')
         raw = (root / 'expected-column.json').read_bytes()
-        if hashlib.sha256(raw).hexdigest() != EXPECTED_SHA:
+        if hashlib.sha256(raw).hexdigest() != spec['sha']:
             raise ValueError('Frozen business write values changed')
         expected = json.loads(raw)
         row_count = expected['row_count']
@@ -83,7 +105,7 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB):
         with Path('/var/lock/sync_sb_messenger_revenue_sheet.lock').open('r') as lock:
             fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
             values = (reader or (lambda n: read_column(base, n)))(row_count)
-        if not values or values[0] != ['RECEITA 3 DIAS'] or len(values) > row_count:
+        if not values or values[0] != [f"RECEITA {spec['days']} DIAS"] or len(values) > row_count:
             raise ValueError('Sheet header/bounds drift')
         actual = {}
         for row, cells in enumerate(values[1:], 2):
@@ -97,7 +119,7 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB):
             raise ValueError('Live full-column exact-cent mismatch')
         result.update(status='OK', verified=True, evidence={'written_rows': len(actual), 'written_total': total,
                       'period_start': state['period_start'], 'period_end': state['period_end'],
-                      'expected_sha256': EXPECTED_SHA, 'live_google_get': True})
+                      'expected_sha256': spec['sha'], 'live_google_get': True})
     except Exception as exc:
         result['receipt'] += '; unverified:' + type(exc).__name__
     return result

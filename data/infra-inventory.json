@@ -20221,6 +20221,19 @@
         "exact-cent readback with automatic value rollback"
       ],
       "id": "zeus-sb-messenger-revenue-sheet-daily-sync-20260808",
+      "recovery_d84eb6aaf2efe7742303e905": {
+        "alert_id": "1577675480759402648",
+        "authority_message_id": "1572624743071350866",
+        "status": "business_validated_pending_natural_supervisor_closure",
+        "cause": "Expired persistent SB session redirected the exact consumer to Auth0 login; no report request was emitted, causing the 120-second wait timeout.",
+        "correction": "Existing identity reauthenticated under SB session lease; company GET200 before storage-state save0600. Canonical dry-run and single locked apply succeeded.",
+        "receipt": "/root/mgs-agent/reports/automation-recovery/d84eb6aaf2efe7742303e905/checkpoint.json",
+        "readback": "137 numeric cells,58 positive,79 zero,78 unmatched blank; BRL1015.47;26Nov-02Dec2026 including today partial; all non-C formulas preserved; independent full-column GET exact cents verified.",
+        "adapter": "/root/mgs-agent/scripts/mgs_sb_revenue_continuity.py",
+        "tests": "21 revenue occurrence tests plus7 queue and7 producer-ownership tests PASS",
+        "next_step": "Existing supervisor owner retains closure and idempotent delivery; next natural tick independently validates this exact alert without business replay.",
+        "schedule_unchanged": "17 8 * * * America/New_York"
+      },
       "last_change": "Rodolfo1572624743071350866 restores seven-day revenue including today partial, superseding1571311723217035436. Locked live apply12–18/11/2026:156 numeric rows, BRL12974.31;59 unmatched rows blank. Independent source sums and full-column exact-cent readback PASS; every non-C column preserved;27 regression tests PASS; schedule08:17 unchanged.",
       "log": "/root/mgs-agent/logs/sync-sb-messenger-revenue-sheet.log",
       "owner": "Zeus/Revenue Tech",

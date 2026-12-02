@@ -111,9 +111,10 @@ def collect(base=BASE,profiles=PROFILES):
     observations=monitor_observations(result.stdout if result.returncode==0 else '',now)
     observations['producer:dtr-sb-daily-match-audit.sh']=dtr_observation(base=base,now=now)
     # Verify this exact alert's delivered Sheet effect, without replaying sync.
-    from mgs_sb_revenue_continuity import observation as revenue_observation
-    recovered=revenue_observation(base=base,now=now)
-    if recovered is not None:observations[recovered['target']]=recovered
+    from mgs_sb_revenue_continuity import RECOVERIES as REVENUE_RECOVERIES, observation as revenue_observation
+    for key in REVENUE_RECOVERIES:
+        recovered=revenue_observation(base=base,now=now,key=key)
+        if recovered is not None:observations[recovered['target']]=recovered
     from mgs_sb_token_monitor_continuity import RECOVERIES as TOKEN_RECOVERIES, observation as token_monitor_observation
     for key,alert in TOKEN_RECOVERIES.items():
         recovered=token_monitor_observation(base=base,now=now,key=key,alert=alert)
