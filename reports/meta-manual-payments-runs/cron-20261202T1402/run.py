@@ -8,7 +8,14 @@ from pm.environments import activate_dependencies
 activate_dependencies(R)
 S=Path('/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts');H=Path('/root/mgs-agent/data/meta-manual-payments')
 def save(name,d):
- with (B/name).open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2)
+ path=B/name
+ if path.exists():
+  old=json.loads(path.read_text())
+  if name=='job-before.json':
+   assert old['last_dispatch']==d['last_dispatch'] and old['fire_claim']['by']==d['fire_claim']['by'] and old['schedule']==d['schedule'] and old['timezone']==d['timezone']
+  else:assert d==old,'immutable_preflight_changed_'+name
+  return
+ with path.open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2)
 def job():return next(x for x in json.loads(Path('/root/.hermes/profiles/zeus/cron/jobs.json').read_text())['jobs'] if x['id']=='2ee720363d7d')
 if sys.argv[1]=='preflight':
  c=json.loads((H/'digital-trust-workbook-contract.json').read_text());assert c['recurring_scope']['mode']=='active_tab_only' and not c['balance_views']['enabled'] and c['sheet_id']==794137639 and set(c['account_ids'])==set(c['recurring_scope']['account_ids']) and c['business_id']=='155263197283282' and not c['payments_authorized'];save('contract-before.json',c)
@@ -20,7 +27,7 @@ if sys.argv[1]=='preflight':
  assert not any(any(n in line for n in workers) and 'python' in line.split(None,2)[1].lower() for line in ps.splitlines()),'concurrent_worker'
  with (H/'writer.lock').open('a') as f:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
  sys.path.insert(0,'/root/mgs-agent/scripts');from mgs_automation_continuity import Queue
- q=Queue();active=[x for x in q.open() if c['cron_job_id'] in x.get('source','') and x['owner']];assert not active,'finance_recovery_owner_active'
+ q=Queue();active_recoveries=[x for x in q.open() if c['cron_job_id'] in x.get('source','') and x['owner']];assert not active_recoveries,'finance_recovery_owner_active'
  import mgs_google_workspace_auth as g
  g.load_env();assert all(os.getenv(k)=='service_account' for k in ['ARES_DRIVE_AUTH_MODE','MGS_DRIVE_AUTH_PRIMARY','MGS_GOOGLE_SHEETS_AUTH_MODE','MGS_META_APP_ROLES_GOOGLE_AUTH_MODE'])
  sa=g.load_service_account();assert sa['project_id']=='mgs-core-prod' and sa['client_email']=='mgsagent@mgs-core-prod.iam.gserviceaccount.com' and sa['private_key'];t=g.service_account_access_token()
