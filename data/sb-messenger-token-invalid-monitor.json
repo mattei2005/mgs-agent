@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    736831,
     736848,
     736869,
     736899,
@@ -1029,7 +1028,8 @@
     788915,
     788934,
     788959,
-    788979
+    788979,
+    789624
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -1810,9 +1810,9 @@
     "digital-trust|ducapesfinance|73|530": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-02T12:03:45.000Z",
+        "created_at": "2026-12-03T16:03:12.000Z",
         "domain": "ducapesfinance",
-        "notification_id": 786924,
+        "notification_id": 789624,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 1,
@@ -1842,7 +1842,8 @@
         759603,
         762979,
         765703,
-        786924
+        786924,
+        789624
       ],
       "opened_at": "2026-11-11T07:12:16-05:00",
       "repeat_count": 0,
@@ -7822,35 +7823,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-03T10:57:11-05:00",
+  "last_check": "2026-12-03T11:12:13-05:00",
   "last_delivery": {
-    "at": "2026-12-02T15:12:27-05:00",
+    "at": "2026-12-03T11:12:13-05:00",
     "cursor_ids": [
-      788453,
-      788607,
-      788627,
-      788649,
-      788680,
-      788697,
-      788719,
-      788739,
-      788763,
-      788785,
-      788807,
-      788828,
-      788849,
-      788872,
-      788895,
-      788915,
-      788934,
-      788959,
-      788979
+      789624
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 788979,
+  "last_seen_id": 789624,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
