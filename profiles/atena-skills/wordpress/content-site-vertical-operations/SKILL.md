@@ -37,7 +37,7 @@ Trate pedidos editoriais de Raquel Oliveira como autorizados dentro de Content O
 
 ### Continuidade autorizada e apoio técnico
 
-Quando Raquel ordenar seguir ou concluir um pedido ContentOps já delimitado, trate a ordem como autorização suficiente para as correções localizadas cobertas pela autoridade vigente, inclusive idioma apresentado, autoria, dados estruturados, categorias/sitemaps e cache seletivo. Não peça outro “pode seguir”, nova aprovação genérica de Rodolfo nem uma confirmação apenas para solicitar o apoio técnico necessário. Consulte a fonte canônica de autoridade para os limites; esta aplicação não cria uma permissão global nova.
+Quando Raquel ordenar seguir ou concluir um pedido ContentOps já delimitado, trate a ordem como autorização suficiente para as correções localizadas cobertas pela autoridade vigente, inclusive idioma apresentado, autoria, dados estruturados e categorias/sitemaps. Para invalidar ou excluir cópias seletivas de cache, vincule a autorização da gestora aos alvos exatos já aprovados: uma ordem genérica de prosseguir não inclui URLs descobertas depois. Não peça outro “pode seguir”, nova aprovação genérica de Rodolfo nem nova confirmação para alvos já aprovados. Se faltar aprovação para um novo alvo de cache comprovado, delimite só a URL, a cópia e o efeito; continue o restante autorizado.
 
 Execute a continuidade nesta ordem:
 

@@ -81,7 +81,7 @@ Consulte `references/exact-production-bundle-readonly-analysis.md` para escolher
 
 Ao analisar uma revisão já publicada, não use automaticamente o ID de categoria do anteprojeto como estado atual. Uma integração nativa aprovada pode ter criado o termo definitivo depois do manifesto de planejamento. Reconcilie os recibos e a projeção canônica da publicação com a leitura nativa, incluindo ID, nome, slug, idioma/locale e relações de tradução. Gere um binding novo e restrito aos IDs analisados para a expectativa do request, preservando os manifests/pins históricos e todas as categorias/tags efetivas. Não reatribua o post ao termo antigo para satisfazer o scorer nem remova o guard: sem linhagem e equivalência comprovadas, interrompa somente o alvo divergente.
 
-Se houver resultado baixo, reporte os assessments reais; um reparo editorial autorizado pode ajustar apenas os trechos responsáveis e deve gerar nova revisão/hash/análise, nunca um número fixo ou conectivos de enchimento.
+Se houver resultado baixo, reporte os assessments reais e aplique o gate do briefing, não o limite de outro produto editorial. Se o post ainda estiver em `draft`, mantenha-o no mesmo ID enquanto corrige apenas os trechos responsáveis e produz nova revisão/hash/análise; não recrie o rascunho ou a mídia para recalcular. Após publicar, recalcule sobre o permalink efetivo: se as duas camadas já guardarem as notas exatas, conclua o gate de Yoast por readback somente leitura, sem gravação para comprovar um valor já presente. Use `references/canary-score-publication-readback.md` para reconciliar essa etapa sem confundi-la com o QA público.
 
 ## § Divergência entre editor, dados salvos e barra publicada
 
