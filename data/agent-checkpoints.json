@@ -9909,12 +9909,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar revisão editorial independente exata de 28 e revisar as 2 pautas substitutas sob segundo leitor; consolidar QA visual local e liberar primeiro artigo por rota somente após gates. Manter a planilha ligada aos IDs e provar cada efeito",
+      "next_step": "Reconferir 9 revisões por hash em paralelo; continuar mídia e canários de portais independentes. Nos canários publicados, reconciliar HTML/category/sitemaps/autoria em URL normal antes de escalar qualquer invalidação; corrigir somente efeitos comprovados e manter status separado na planilha.",
       "objective": "Executar e validar SEO245: piloto de 30 e saldo de 215 em ondas",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parent-contract-v3.json",
-      "state": "seo245 aprovado; 30 rascunhos locais verificados contra os 30 ids, abertura/meta reconciliadas e contrato v3 passou 30; 28 seguem qa independente, 2 pautas es sobrepostas serão substituídas; 5 imagens canário locais, 3 aprovadas visualmente e 2 para regenerar. nenhum upload ou post novo publicado. marevelx en segue com cópia wpfc comprovada e pergunta do alvo exato em aberto; xyvlov sem write",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/sheets-publish-pilot-first-v1-readback.json",
+      "state": "30 artigos locais passam no contrato v4; qa independente válido em 21; outras 9 revisões/replacements ainda sem readback independente. canários 61791 e 52564 publicados e http 200, ambas notas yoast nativas confirmadas; nenhuma url tem aceite público integral. planilha 245 relida com prova exata. marevelx en: cache de /en/ comprovado e alvo exato ainda sem confirmação.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-03T17:21:52+00:00"
+      "updated_at": "2026-12-03T17:38:02+00:00"
     },
     {
       "agent": "atena",
@@ -13538,5 +13538,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:22:44+00:00"
+  "updated_at": "2026-12-03T17:38:02+00:00"
 }
