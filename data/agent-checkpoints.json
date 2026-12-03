@@ -12588,6 +12588,26 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1577881587453005979",
+      "next_step": "Manutenção separada da rota central: validar um override de base por request sem alterar fonte, perfil, site ou outros pedidos; validar URL/UTM 24/24 no plano. Reconciliar os 18 vínculos Creative Ops sem remover histórico nem liberar outra partição por inferência; retomar os mesmos IDs de pedido e horário confirmado conforme política vigente.",
+      "objective": "Duplicar 12 vezes a 088 na Mavroa-06-G006; US$35 por campanha, criativos da pasta do gestor, base explícita com UTMs próprias, início 03/12/2026 00:02 EST",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/preflight.json",
+      "state": "bloqueado antes de writes. api confirma que a 088 usa outra base; rota de clone com novas imagens não aceita a troca de host. os 24 arquivos estão na pasta exclusivos correta; 18 retêm reservas históricas de dois intakes completos de outra partição, sem transferência feita. zero criação/ativação meta, uploads ou reservas novas.",
+      "thread_id": "1558134703565967394",
+      "updated_at": "2026-12-03T03:07:22+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1577883345612837035",
+      "next_step": "Preservar ambos os pedidos, reservas e relógio. Retomar pela rota central somente após resolução legítima da dependência ou emenda expressa com substitutos aprovados, sem contornar reprovação nem alterar lote anterior. Revalidar início, autoridade, mídia e escopo antes de qualquer write.",
+      "objective": "Duplicar 005 em Vizioid 06: 10 campanhas, USD20/dia por campanha, COCAP USD0.90, 03/12/2026 00:15 EST",
+      "source": "data/ares/meta-ads/state/shein-campaigns/queue/jobs/shein-1577883345612837035.json",
+      "state": "pedido integral autenticado nas duas mensagens, 10 grupos/20 arquivos. job waiting verificado, zero writes de campanha, sem preparação/manifest. doze arquivos dos grupos 2, 4, 7, 8, 9, 10 continuam reservados no pedido shein-1575198254822326443 (escalatepower 06, activation_pending / review_decision_required após reprovação); as outras oito linhagens têm donos terminais.",
+      "thread_id": "1558134653242703935",
+      "updated_at": "2026-12-03T03:07:49+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13428,5 +13448,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:38:38+00:00"
+  "updated_at": "2026-12-03T03:07:49+00:00"
 }
