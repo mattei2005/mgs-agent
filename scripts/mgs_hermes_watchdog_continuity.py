@@ -66,22 +66,39 @@ def trusted_embed(message, mid, title, color):
     return {f['name']: f['value'] for f in embeds[0]['fields']}
 
 
+def matches_failure_alert(message, failed):
+    """Bind the fresh GET to the frozen failure, not to generic alert metadata."""
+    title = 'Hermes patch watchdog falhou'
+    embeds = message.get('embeds') or []
+    if (message.get('id') != ALERT or message.get('channel_id') != CHANNEL or message.get('webhook_id')
+            or (message.get('author') or {}).get('id') != BOT or (message.get('author') or {}).get('bot') is not True
+            or len(embeds) != 1 or embeds[0].get('title') != title):
+        return False
+    fields = {f['name']: f['value'] for f in embeds[0]['fields']}
+    return (fields.get('Status') == 'Falha na validação dos patches MGS do Hermes'
+            and fields.get('Exit code') == '`1`' and abs(stamp(message['timestamp']) - failed) <= 2)
+
+
+def read_job(profiles):
+    matches = [j for j in read_json(profiles / 'zeus/cron/jobs.json')['jobs'] if j.get('id') == JOB]
+    return matches[0] if len(matches) == 1 else {}
+
+
+def matches_job(job):
+    return (native_contract_hash(job) == CONTRACT and job.get('enabled') is True
+            and job.get('state') == 'scheduled' and not job.get('fire_claim'))
+
+
 def observe(base, profiles, run_root, now, get_message):
     """Return (planned instant, exact receipt or None); no producer/scheduler writes."""
     failed, recovered, due = checkpoint_due(run_root)
     if now < due:
         return due, None
     cron = profiles / 'zeus' / 'cron'
-    jobs = cron / 'jobs.json'
     state_path = base / 'data/hermes-mgs-patch-watchdog-state.json'
 
-    def read_job():
-        matches = [j for j in read_json(jobs)['jobs'] if j.get('id') == JOB]
-        return matches[0] if len(matches) == 1 else {}
-
-    j = read_job()
-    if (native_contract_hash(j) != CONTRACT or j.get('enabled') is not True or j.get('state') != 'scheduled'
-            or j.get('fire_claim') or j.get('last_status') != 'ok' or j.get('last_delivery_error')
+    j = read_job(profiles)
+    if (not matches_job(j) or j.get('last_status') != 'ok' or j.get('last_delivery_error')
             or j.get('last_delivery_unverified') or stamp(j['last_dispatch']['scheduled_at']) != due):
         return due, None
     with closing(sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True, timeout=3)) as db:
@@ -111,7 +128,7 @@ def observe(base, profiles, run_root, now, get_message):
     report = get_message(INFRA)
     fields = trusted_embed(report, INFRA, 'REPORT-INFRA — criada', 3447003)
     if (not fields or NATIVE not in fields.get('Evidência', '') or RECOVERY not in fields.get('Evidência', '')
-            or not recovered <= stamp(report['timestamp']) < due or read_job() != j or read_json(state_path) != state):
+            or not recovered <= stamp(report['timestamp']) < due or read_job(profiles) != j or read_json(state_path) != state):
         return due, None
     return due, {'kind': KIND, 'native_operation': NATIVE, 'alert_id': ALERT, 'job_id': JOB,
                  'original_execution_id': FAILED_EXECUTION, 'verified_execution_id': r['id'],

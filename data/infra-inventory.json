@@ -74997,6 +74997,17 @@
         "report_infra_get_verified": true,
         "validation": "58 tests and 8 subtests passed; isolated queue using live incident metadata preserved owner and deferred both original keys to the unchanged native slot. Native job and original notice remained untouched."
       },
+      "false_historical_hold_correction": {
+        "status": "observer_regression_tested_natural_acceptance_pending",
+        "cause": "Legacy alert record without timestamps was classified as historical despite the exact recent Discord source.",
+        "checkpoint": "/root/.hermes/shared/automation-continuity/runs/5d898feac997a24240f0637f/watchdog-false-historical-hold-checkpoint.json",
+        "rollback_path": "/root/.hermes/shared/automation-continuity/runs/5d898feac997a24240f0637f/rollback-historical-hold-20261203",
+        "tests_passed": 80,
+        "subtests_passed": 8,
+        "report_infra_message_id": "1578078399308763137",
+        "report_infra_get_verified": true,
+        "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/5d898feac997a24240f0637f/false-historical-hold-report-readback.json"
+      },
       "updated_at": "2026-12-03T10:34:35-05:00"
     },
     {

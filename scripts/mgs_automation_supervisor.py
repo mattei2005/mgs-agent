@@ -305,10 +305,11 @@ def original_active(source):
 
 
 def reconcile_watchdog(q, observations, get_message, *, active=original_active, now=None,
-                       base=BASE, profiles=PROFILES, run_root=None):
+                       base=BASE, profiles=PROFILES, run_root=None, failure_message=None):
     """The existing dispatcher owns both queue records for this one incident."""
     now=time.time() if now is None else now
     pending=[]
+    held=None
     for key, target in watchdog.SCOPE.items():
         row=q.get(key)
         if not row or row['source_key']!=target:continue
@@ -319,19 +320,35 @@ def reconcile_watchdog(q, observations, get_message, *, active=original_active, 
                                             or source.get('alert_channel')!=watchdog.CHANNEL):continue
         if not row['owner'] and row['state'] in ('queued','retry_scheduled','verifying') and not row['needs_reconciliation']:
             pending.append((row, source))
-    if not pending:return
+        if (key==watchdog.ALERT_REQUEST and row['state']=='blocked_decision' and row['cause']=='historical_scope_review'
+                and not row['owner'] and not row['needs_reconciliation'] and not row['delivery_id']):
+            held=(row, source)  # Candidate machine hold; never an explicit decision.
+    if not pending and held is None:return
     for key in watchdog.SCOPE:
         row=q.get(key)
-        if row and (row['owner'] or row['state'] in ('running','waiting_human','blocked_decision','needs_diagnosis','cancelled_owner')
-                    or active({'continuity_key':key})):return
+        if not row:continue
+        if row['owner'] or active({'continuity_key':key}):return
+        if row['state'] in ('running','waiting_human','blocked_decision','needs_diagnosis','cancelled_owner'):
+            if held is None or row!=held[0]:return
     if active({'kind':'native','profile':'zeus','job_id':watchdog.JOB}):return
     root=Path(run_root or os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))
     try:
-        due=watchdog.checkpoint_due(root)[2]
-        if now>=due and not any(row['due']<=now for row,_ in pending):return
+        failed,_,due=watchdog.checkpoint_due(root)
+        if held is not None:
+            row,_=held
+            job=watchdog.read_job(profiles)
+            if (not failed<=row['created']<due or not watchdog.matches_failure_alert(failure_message or {},failed)
+                    or not watchdog.matches_job(job) or (now<due and watchdog.stamp(job['next_run_at'])!=due)):return
+        if pending and now>=due and not any(row['due']<=now for row,_ in pending):return
         due,receipt=watchdog.observe(base,profiles,root,now,get_message)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,sqlite3.Error):
         return  # Preserve the default pending/diagnosis path for bad evidence.
+    if held is not None:
+        row,source=held
+        q.defer(row['key'],'verifying','watchdog_false_historical_hold_reconciled',now=now,
+                delay=due-now if now<due else 300,
+                observation='Pendente: alerta original recente confirmado por GET; verificar apenas a execução nativa já prevista.')
+        pending.append((q.get(row['key']),source))
     for row,source in pending:
         if receipt:
             obs={'status':'OK','verified':True,'target':row['source_key'],'at':receipt['verified_at'],
@@ -575,8 +592,12 @@ def main(resolver):
                 continue
             row=q.enqueue(key,source,'alert_unresolved')
             assert row is not None
-            age=time.time()-epoch(prior.get('started_at') or prior.get('processed_at'))
-            if prior and age>2*86400 and key not in observations:
+            # The continuity ledger can contain only identity/status. A missing
+            # ledger timestamp is not proof that a fresh Discord alert is old.
+            started=(epoch(prior.get('started_at')) or epoch(prior.get('processed_at'))
+                     or epoch(message.get('timestamp')))
+            if (prior and time.time()-started>2*86400 and key not in observations
+                    and not row['owner'] and row['state'] in ('queued','retry_scheduled')):
                 # Old unresolved one-offs stay visible but are never replayed as
                 # a newly authorized campaign/payment/expired-time operation.
                 q.defer(row['key'],'blocked_decision','historical_scope_review',delay=86400,observation='Histórico preservado; operação fora do inventário ativo, sem replay autorizado.')
@@ -590,7 +611,8 @@ def main(resolver):
         def watchdog_receipt(mid):
             status,message=resolver.discord_api(token,'GET',f'/channels/{resolver.CHANNEL_ID}/messages/{mid}')
             return message if status==200 else {}
-        reconcile_watchdog(q,observations,watchdog_receipt,active=original_active)
+        reconcile_watchdog(q,observations,watchdog_receipt,active=original_active,
+                           failure_message=indexed.get(watchdog.ALERT))
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)

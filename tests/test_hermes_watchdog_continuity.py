@@ -30,7 +30,7 @@ def occurrence(tmp_path, monkeypatch):
     job = {'id': target.JOB, 'origin': {'thread_id': target.THREAD}, 'enabled': True, 'state': 'scheduled',
            'schedule': {'kind': 'interval', 'minutes': 360}, 'script': 'hermes-mgs-patch-watchdog.sh',
            'deliver': 'local', 'last_status': 'ok', 'last_run_at': iso(due + 100),
-           'last_dispatch': {'scheduled_at': iso(due)}}
+           'last_dispatch': {'scheduled_at': iso(due)}, 'next_run_at': iso(due)}
     contract = native_contract_hash(job)
     monkeypatch.setattr(target, 'CONTRACT', contract)
     (cron / 'jobs.json').write_text(json.dumps({'jobs': [job]}))
@@ -60,6 +60,8 @@ def occurrence(tmp_path, monkeypatch):
                 'timestamp': iso(at), 'embeds': [{'title': title, 'color': color,
                     'fields': [{'name': name, 'value': value} for name, value in fields.items()]}]}
     notices = {
+        target.ALERT: notice(target.ALERT, 'Hermes patch watchdog falhou', None, original,
+            {'Status': 'Falha na validação dos patches MGS do Hermes', 'Exit code': '`1`'}),
         target.RECOVERY: notice(target.RECOVERY, 'Hermes patch watchdog recuperado', 3066993, recovered,
             {'Status': 'Validação dos patches MGS voltou a passar', 'Log completo': '`/root/mgs-agent/logs/hermes-mgs-patch-watchdog.log`'}),
         target.INFRA: notice(target.INFRA, 'REPORT-INFRA — criada', 3447003, recovered + 90,
@@ -132,10 +134,39 @@ def test_scope_holds_both_and_does_not_touch_a_current_owner(occurrence, tmp_pat
     q.close()
 
 
-def test_existing_supervisor_entrypoint_verifies_same_alert_without_a_second_post(occurrence, tmp_path, monkeypatch):
-    due, _, messages, _ = occurrence
+@pytest.mark.parametrize('gate', ['explicit_decision', 'wrong_message', 'wrong_time', 'active_native', 'paused', 'different_slot'])
+def test_false_historical_hold_requires_exact_readback_and_preserves_other_gates(occurrence, tmp_path, gate):
+    due, job, notices, cron = occurrence
     q = Queue(tmp_path / 'queue.sqlite3')
+    seed(q, due - 8000)
+    alert = copy.deepcopy(notices[target.ALERT])
+    reason = 'explicit_decision' if gate == 'explicit_decision' else 'historical_scope_review'
+    q.defer(target.ALERT_REQUEST, 'blocked_decision', reason, now=due-7900, delay=86400)
+    if gate == 'wrong_message':
+        alert['author']['id'] = 'other'
+    if gate == 'wrong_time':
+        alert['timestamp'] = iso(due - 21610)
+    if gate == 'paused':
+        (cron / 'jobs.json').write_text(json.dumps({'jobs': [{**job, 'state': 'paused'}]}))
+    if gate == 'different_slot':
+        (cron / 'jobs.json').write_text(json.dumps({'jobs': [{**job, 'next_run_at': iso(due+1)}]}))
+    supervisor.reconcile_watchdog(q, {}, no_call, now=due-5000, base=tmp_path, profiles=tmp_path,
+        run_root=tmp_path, failure_message=alert, active=lambda source: gate=='active_native' and 'job_id' in source)
+    assert q.get(target.ALERT_REQUEST)['cause'] == reason
+    assert q.get(target.ALERT_REQUEST)['state'] == 'blocked_decision'
+    assert q.get(target.NATIVE)['state'] == 'queued'
+    q.close()
+
+
+@pytest.mark.parametrize('held', [False, True])
+def test_existing_supervisor_entrypoint_verifies_same_alert_without_a_second_post(occurrence, tmp_path, monkeypatch, held):
+    due, _, messages, _ = occurrence
+    path = tmp_path / 'queue.sqlite3'
+    q = Queue(path)
     seed(q, due-8000)
+    if held:
+        q.defer(target.ALERT_REQUEST, 'blocked_decision', 'historical_scope_review', now=due-7900, delay=86400)
+    q.close()
     obs = {'status':'OK', 'verified':True, 'target':target.NATIVE_SOURCE, 'at':due,
            'source':{'contract_hash':target.CONTRACT}, 'receipt':'coarse scheduler green'}
     assert not supervisor.completion_scope_matches(obs['source'], obs, operation=target.NATIVE)
@@ -143,18 +174,18 @@ def test_existing_supervisor_entrypoint_verifies_same_alert_without_a_second_pos
     assert spec and spec.loader
     resolver = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(resolver)
-    alert = {'id':target.ALERT, 'channel_id':target.CHANNEL, 'author':{'id':target.BOT, 'bot':True},
-             'content':'Hermes patch watchdog falhou', 'embeds':[]}
-    messages[target.ALERT] = alert
+    messages[target.ALERT]['content'] = 'Hermes patch watchdog falhou'
     legacy = {'last_seen_id':target.ALERT, 'processed':{target.ALERT:{
-        'status':'continuity_owned', 'continuity_key':target.ALERT_REQUEST, 'started_at':iso(due-8000)}}}
+        'status':'continuity_owned', 'continuity_key':target.ALERT_REQUEST}}}
     monkeypatch.setattr(supervisor, 'collect', lambda: ({target.NATIVE_SOURCE:obs}, []))
-    monkeypatch.setattr(supervisor, 'Queue', lambda: q)
+    monkeypatch.setattr(supervisor, 'Queue', lambda: Queue(path))
     monkeypatch.setattr(supervisor, 'original_active', lambda _: False)
     monkeypatch.setattr(supervisor, 'run_worker', no_call)
+    now = due - 5000
+    monkeypatch.setattr(supervisor.time, 'time', lambda: now)
     reconcile = supervisor.reconcile_watchdog
     monkeypatch.setattr(supervisor, 'reconcile_watchdog', lambda *a, **kw: reconcile(*a, **kw,
-        now=due+110, base=tmp_path, profiles=tmp_path, run_root=tmp_path))
+        base=tmp_path, profiles=tmp_path, run_root=tmp_path))
     monkeypatch.setattr(resolver, 'load_token', lambda: 'fixture')
     monkeypatch.setattr(resolver, 'load_state', lambda: legacy)
     monkeypatch.setattr(resolver, 'save_state', lambda _: None)
@@ -165,9 +196,14 @@ def test_existing_supervisor_entrypoint_verifies_same_alert_without_a_second_pos
     sent = []
     monkeypatch.setattr(transport, 'post_verified', lambda *args, **kw: sent.append(kw['channel']) or 'native-delivery-fixture')
     assert supervisor.main(resolver) == 0
+    assert sent == []
+    with sqlite3.connect(path) as check:
+        assert check.execute('SELECT DISTINCT state,due FROM requests').fetchall() == [('verifying', due)]
+    now = due + 110
+    assert supervisor.main(resolver) == 0
     assert sent == [target.THREAD]
     assert legacy['processed'][target.ALERT]['status'] == 'done'
-    with sqlite3.connect(tmp_path / 'queue.sqlite3') as check:
+    with sqlite3.connect(path) as check:
         verified = check.execute('SELECT state,evidence FROM requests').fetchall()
     assert len(verified) == 2
     for state, evidence in verified:
