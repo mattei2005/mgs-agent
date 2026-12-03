@@ -130,6 +130,8 @@ For each profile:
 
 Summarize only rc and marker presence; never print auth material.
 
+When the real Codex/Honcho canary runs out of a disposable `HOME` and its spawned local gateway says no PM dependency environment is committed, seed the isolated install key with the frozen candidate's exact `facts.json` and expose only its validated dependency generations for reuse; do not run `pm repair`, borrow the live profile, or change the deployment launcher just to make the test pass. Do not copy reusable production OAuth refresh tokens or unrelated secrets into the disposable profile. Use `honcho_profile(peer="ai")`, keep memory writes disabled in the test, and require a single exact-argument read with a successful tool result, real model/provider, exact response and exit 0. A successful test with the candidate still does not prove that any production gateway loaded it.
+
 ## 7. Preservation checks
 
 - Compare live and versioned config/SOUL byte-for-byte for every managed agent.

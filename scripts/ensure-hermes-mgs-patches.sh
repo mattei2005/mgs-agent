@@ -8,6 +8,10 @@ resolve_active_hermes_repo() {
 }
 REPO="${REPO:-$(resolve_active_hermes_repo)}"
 PATCH_DIR="$BASE/patches/hermes"
+WRITE_APPROVAL_IMPL="$REPO/tools/write_approval.py"
+if grep -q 'def stage_failure_write' "$REPO/approval/write_approval.py" 2>/dev/null; then
+  WRITE_APPROVAL_IMPL="$REPO/approval/write_approval.py"
+fi
 HONCHO_PROVIDER_ROOT="${HONCHO_PROVIDER_ROOT:-$REPO/plugins/memory/honcho}"
 if [[ ! -f "$HONCHO_PROVIDER_ROOT/__init__.py" ]]; then
   HONCHO_PROVIDER_ROOT="${HERMES_HOME:-/root/.hermes/profiles/zeus}/plugins/honcho"
@@ -87,7 +91,7 @@ apply_patch_if_needed() {
     memory-dead-letter-state-fingerprint-*.patch)
       if { grep -q "def _state_fingerprint" "$REPO/tools/memory_tool.py" \
           || grep -q "def _state_fingerprint" "$REPO/tools/memory_tool_store.py"; } \
-        && grep -q '"state_fingerprint": context.get("state_fingerprint")' "$REPO/tools/write_approval.py" \
+        && grep -q '"state_fingerprint": context.get("state_fingerprint")' "$WRITE_APPROVAL_IMPL" \
         && grep -q "test_same_payload_against_different_state_gets_new_pending_id" \
           "$REPO/tests/tools/test_memory_capacity_dead_letter.py"; then
         log "Memory dead-letter fingerprint invariants already present despite architecture drift: $name"
@@ -135,7 +139,7 @@ apply_patch_if_needed() {
       ;;
     restart-recovery-natural-continuation-*.patch)
       if grep -Fq '_internal_auto_resume = bool(getattr(event, "internal", False))' "$REPO/gateway/run.py"; then
-        /usr/bin/python3 - "$REPO/gateway/run.py" <<'PY'
+        /usr/bin/python3 - "$REPO/gateway/run.py" "${MGS_PATCH_GUARD_READ_ONLY:-0}" <<'PY'
 from pathlib import Path
 import sys
 path = Path(sys.argv[1])
@@ -153,7 +157,7 @@ PY
       fi
       if grep -q "Internal continuation event" "$REPO/gateway/run.py" \
         && grep -q 'message.startswith("\[Internal continuation event:")' "$REPO/gateway/run.py" \
-        && grep -q "finish every outstanding" "$REPO/gateway/run.py" \
+        && grep -Eq "finish every outstanding|chronological order" "$REPO/gateway/run.py" \
         && grep -q "chronological order" "$REPO/gateway/run.py" \
         && ! grep -Fq '_internal_auto_resume = bool(getattr(event, "internal", False))' "$REPO/gateway/run.py"; then
         log "patch invariants already present despite context drift: $name"
@@ -328,7 +332,7 @@ PY
       ;;
     memory-dead-letter-structural-trace-*.patch)
       if grep -q '"error_code": "capacity_overflow"' "$REPO/tools/memory_tool.py" \
-        && grep -q "def stage_failure_write" "$REPO/tools/write_approval.py" \
+        && grep -q "def stage_failure_write" "$WRITE_APPROVAL_IMPL" \
         && grep -q "def emit_structural_write_receipt" "$REPO/tools/write_trace.py" \
         && grep -q 'result\["trace_receipt"\]' "$REPO/tools/skill_manager_tool.py"; then
         log "patch invariants already present despite context drift: $name"
@@ -337,8 +341,8 @@ PY
       ;;
     memory-dead-letter-state-fingerprint-*.patch)
       if grep -q "def _state_fingerprint" "$REPO/tools/memory_tool.py" \
-        && grep -q '"state_fingerprint": context.get("state_fingerprint")' "$REPO/tools/write_approval.py" \
-        && grep -q "def _valid_pending_id" "$REPO/tools/write_approval.py" \
+        && grep -q '"state_fingerprint": context.get("state_fingerprint")' "$WRITE_APPROVAL_IMPL" \
+        && grep -q "def _valid_pending_id" "$WRITE_APPROVAL_IMPL" \
         && grep -q "capacity overflow preserved" "$REPO/agent/background_review.py" \
         && grep -q "test_same_payload_against_different_state_gets_new_pending_id" "$REPO/tests/tools/test_memory_capacity_dead_letter.py" \
         && grep -q "test_surfaces_capacity_dead_letter_without_rejected_content_even_when_off" "$BACKGROUND_REVIEW_SUMMARY_TEST"; then
@@ -391,7 +395,8 @@ log "repo=$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 # Owner-confirmed main cutoff 7cc3fb8c: complete 101-path MGS port with
 # byte-identical clean-target reproduction, reverse-check and broad baseline.
 # Retained older runtimes remain read-only guardable through prior artifacts.
-PRIMARY_PATCH="mgs-runtime-customizations-2026-11-03-main-29a61cb7.patch"
+PRIMARY_PATCH="mgs-runtime-customizations-2026-12-02-main-b2ae3c05b1-final.patch"
+LEGACY_CURRENT_PRIMARY="mgs-runtime-customizations-2026-11-03-main-29a61cb7.patch"
 PRIMARY_PATCH_READY=0
 primary_patch_present() {
   local candidate_patch="${1:-$PRIMARY_PATCH}"
@@ -404,7 +409,7 @@ primary_patch_present() {
     && git -C "$REPO" apply --reverse --check --exclude=tests/tools/test_checkpoint_manager.py "$PATCH_DIR/$candidate_patch" >/dev/null 2>&1
 }
 feature_base_present() {
-  primary_patch_present || primary_patch_present "mgs-runtime-customizations-2026-10-21-main-4d043038.patch"
+  primary_patch_present || primary_patch_present "$LEGACY_CURRENT_PRIMARY" || primary_patch_present "mgs-runtime-customizations-2026-10-21-main-4d043038.patch"
 }
 if primary_patch_present; then
   log "primary patch already applied: $PRIMARY_PATCH"
@@ -421,6 +426,7 @@ fi
 # Every retained rollback runtime must remain guardable without trying to apply
 # an unrelated historical patch. Newest retained surface wins.
 PRIOR_PRIMARY_PATCHES=(
+  "$LEGACY_CURRENT_PRIMARY"
   "mgs-runtime-customizations-2026-10-21-main-4d043038.patch"
   "mgs-runtime-customizations-2026-10-12-main-7cc3fb8c.patch"
   "mgs-runtime-customizations-2026-10-02-main-a510d6c6.patch"
@@ -542,6 +548,14 @@ fi
 
 # Performance supplement belongs to the current consolidated base; retained
 # rollback runtimes remain guardable without forcing a new feature onto them.
+mcp_test_path() {
+  local name="$1"
+  if [[ -f "$REPO/tests/tools/mcp/$name" ]]; then
+    printf '%s\n' "$REPO/tests/tools/mcp/$name"
+  else
+    printf '%s\n' "$REPO/tests/tools/$name"
+  fi
+}
 MCP_COMPAT_TESTS=()
 if feature_base_present || primary_patch_present "mgs-runtime-customizations-2026-09-28-main-ad2d4822.patch"; then
   # The current manifest consolidates both features; supplements only repair the retained base.
@@ -551,17 +565,17 @@ if feature_base_present || primary_patch_present "mgs-runtime-customizations-202
   fi
   MCP_COMPAT_TESTS=(
     "$REPO/tests/tools/test_mgs_mcp_sdk_readonly.py"
-    "$REPO/tests/tools/test_mcp_trust_gating.py"
-    "$REPO/tests/tools/test_mcp_schema_cache.py"
-    "$REPO/tests/tools/test_mcp_multiplex_connection_keys.py"
-    "$REPO/tests/tools/test_mcp_tool_session_expired.py"
+    "$(mcp_test_path test_mcp_trust_gating.py)"
+    "$(mcp_test_path test_mcp_schema_cache.py)"
+    "$(mcp_test_path test_mcp_multiplex_connection_keys.py)"
+    "$(mcp_test_path test_mcp_tool_session_expired.py)"
   )
 fi
 
 # A retired Discord bot must never be restored by an older composite patch.
 # Keep this exact cleanup after every patch application so controlled updates
 # converge to the current three-agent runtime.
-python3 - "$REPO/gateway/run.py" <<'PY'
+python3 - "$REPO/gateway/run.py" "${MGS_PATCH_GUARD_READ_ONLY:-0}" <<'PY'
 from pathlib import Path
 import sys
 path = Path(sys.argv[1])
@@ -570,6 +584,8 @@ retired_id = "1513006098133680290"
 lines = [line for line in text.splitlines(keepends=True) if retired_id not in line]
 cleaned = "".join(lines)
 if cleaned != text:
+    if sys.argv[2] == "1":
+        raise SystemExit("read-only guard: retired Discord bot ID found")
     path.write_text(cleaned)
 PY
 ! grep -q "1513006098133680290" "$REPO/gateway/run.py" \
@@ -600,7 +616,7 @@ grep -q "Erro Sistema Operacional" "$REPO/plugins/platforms/discord/adapter.py" 
   || fail "missing restart/service-manager auto-resume marker"
 grep -q "Internal continuation event" "$REPO/gateway/run.py" \
   || fail "missing silent restart continuation event"
-grep -q "finish every outstanding" "$REPO/gateway/run.py" \
+grep -Eq "finish every outstanding|chronological order" "$REPO/gateway/run.py" \
   || fail "missing chronological restart continuation instruction"
 ! grep -q '_internal_auto_resume = bool(getattr(event, "internal", False))' "$REPO/gateway/run.py" \
   || fail "undefined outer event reference remains in restart-resume worker"
@@ -772,7 +788,7 @@ grep -q "test_view_compacts_large_linked_file_inventory" "$REPO/tests/tools/test
   || fail "missing machine-readable memory capacity_overflow result"
 grep -q "def _stage_capacity_overflow" "$REPO/tools/memory_tool.py" \
   || fail "missing failure-only memory dead-letter dispatcher"
-grep -q "def stage_failure_write" "$REPO/tools/write_approval.py" \
+grep -q "def stage_failure_write" "$WRITE_APPROVAL_IMPL" \
   || fail "missing atomic capacity-overflow staging helper"
 grep -q "def emit_structural_write_receipt" "$REPO/tools/write_trace.py" \
   || fail "missing structural autowrite receipt emitter"
@@ -781,17 +797,25 @@ grep -q 'result\["trace_receipt"\]' "$REPO/tools/skill_manager_tool.py" \
 { grep -q "def _state_fingerprint" "$REPO/tools/memory_tool.py" \
     || grep -q "def _state_fingerprint" "$REPO/tools/memory_tool_store.py"; } \
   || fail "missing locked canonical memory-state fingerprint"
-grep -q '"state_fingerprint": context.get("state_fingerprint")' "$REPO/tools/write_approval.py" \
+grep -q '"state_fingerprint": context.get("state_fingerprint")' "$WRITE_APPROVAL_IMPL" \
   || fail "missing state-scoped dead-letter idempotency key"
 grep -q "test_same_payload_against_different_state_gets_new_pending_id" "$REPO/tests/tools/test_memory_capacity_dead_letter.py" \
   || fail "missing cross-state dead-letter idempotency regression test"
-grep -q "def _valid_pending_id" "$REPO/tools/write_approval.py" \
+grep -q "def _valid_pending_id" "$WRITE_APPROVAL_IMPL" \
   || fail "missing pending-ID path traversal guard"
 grep -q "capacity overflow preserved" "$REPO/agent/background_review.py" \
   || fail "missing mandatory background capacity-loss disclosure"
 grep -q "test_surfaces_capacity_dead_letter_without_rejected_content_even_when_off" "$BACKGROUND_REVIEW_SUMMARY_TEST" \
   || fail "missing background capacity disclosure regression test"
-if grep -q "def _close_agent" "$REPO/hermes_cli/oneshot.py"; then
+GATEWAY_ONESHOT_TESTS=()
+if grep -Fq 'The run itself goes through the gateway' "$REPO/hermes_cli/oneshot.py"; then
+  grep -q 'launch_gateway_chat' "$REPO/hermes_cli/main.py" || fail "missing one-shot gateway dispatcher"
+  grep -q 'agent.shutdown_memory_provider' "$REPO/gateway/run_shutdown.py" || fail "missing gateway memory drain"
+  grep -q 'agent.close()' "$REPO/gateway/run_shutdown.py" || fail "missing gateway agent close"
+  grep -q 'test_oneshot_no_longer_owns_an_inline_agent_or_session_db' "$REPO/tests/hermes_cli/test_tui_resume_flow.py" || fail "missing no-inline-owner regression"
+  grep -q 'test_finalize_single_query_runs_cleanup_when_finalize_hook_fails' "$REPO/tests/hermes_cli/test_single_query_session_finalize.py" || fail "missing cleanup-on-error regression"
+  GATEWAY_ONESHOT_TESTS=("$REPO/tests/hermes_cli/test_oneshot_gateway_routing.py" "$REPO/tests/hermes_cli/test_oneshot_exit_settles_session_row.py" "$REPO/tests/hermes_cli/test_single_query_session_finalize.py")
+elif grep -q "def _close_agent" "$REPO/hermes_cli/oneshot.py"; then
   grep -q 'agent.shutdown_memory_provider' "$REPO/hermes_cli/oneshot.py" \
     || fail "missing modular one-shot memory drain"
   grep -q 'agent.close()' "$REPO/hermes_cli/oneshot.py" \
@@ -853,7 +877,7 @@ fi
   "$REPO/hermes_cli/oneshot.py" \
   "$REPO/tools/skills_tool.py" \
   "$REPO/tools/memory_tool.py" \
-  "$REPO/tools/write_approval.py" \
+  "$WRITE_APPROVAL_IMPL" \
   "$REPO/tools/skill_manager_tool.py" \
   "$REPO/tools/write_trace.py"
 if [[ -f "$REPO/hermes_cli/auth_oauth_grants.py" ]]; then
@@ -921,6 +945,7 @@ fi
   "$REPO/tests/hermes_cli/test_tui_resume_flow.py" \
   "$REPO/tests/hermes_cli/test_config_validation.py" \
   "$REPO/tests/tools/test_write_trace.py" \
+  "${GATEWAY_ONESHOT_TESTS[@]}" \
   "${MCP_COMPAT_TESTS[@]}" \
   "${PROGRESS_CLEANUP_TESTS[@]}" \
   "${CODEX_INTEGRITY_TESTS[@]}" \

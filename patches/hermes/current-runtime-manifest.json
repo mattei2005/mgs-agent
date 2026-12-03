@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "primary_patch": "mgs-runtime-customizations-2026-11-03-main-29a61cb7.patch",
-  "upstream_sha": "29a61cb7ab509cda0c376bf3860edb87210b0755",
+  "primary_patch": "mgs-runtime-customizations-2026-12-02-main-b2ae3c05b1-final.patch",
+  "upstream_sha": "b2ae3c05b1254093160bc0092f8121a02280fdee",
   "supplemental_patches": [],
   "absorbed_supplements": [
     "mgs-browser-budget-hygiene-2026-10-02.patch",
@@ -19,11 +19,20 @@
     }
   ],
   "source_surface_paths": 112,
-  "consolidated_paths": 117,
+  "consolidated_paths": 118,
   "status": "active_validated",
   "authority": "1567355643902558321",
-  "activation_authority": "1567390752403755019",
-  "active_runtime_port": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
-  "activation_evidence": "/root/mgs-agent/reports/hermes-updates/20261103-activation-1567354570823172209/retry-1/execution-state.json",
-  "activated_at": "2026-11-04T05:35:02.152966+00:00"
+  "candidate_tree": "f4098bf536d205075f997610558ee227e102314d",
+  "candidate_patch_sha256": "a39412c3df1221bfc0ca89afb91517c3b9b5f62cd6d55575ac2658e2b794f4b6",
+  "cutoff_authority": "1577789827498250384",
+  "prior_active_manifest": {
+    "primary_patch": "mgs-runtime-customizations-2026-11-03-main-29a61cb7.patch",
+    "upstream_sha": "29a61cb7ab509cda0c376bf3860edb87210b0755",
+    "active_runtime_port": "afbd6248003ab1364b27bedd9275e13eeca3aac5"
+  },
+  "candidate_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+  "active_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+  "activation_authority": "1578057603550814320",
+  "activation_evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
+  "activated_at": "2026-12-03T14:50:25.797470+00:00"
 }
