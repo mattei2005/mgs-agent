@@ -55,7 +55,7 @@ For auditing and safely splitting monolithic agent skills while preserving conte
 - Before compacting MEMORY/USER, classify every atomic fact as **always-active** or **on-demand**. Existence in a routed skill/reference is not equivalent to context residency; remove an always-active fact only after proving full semantic coverage in SOUL/AGENT/USER/MEMORY. Treat write gates, curator pruning, automatic-write transparency, and context residency as independent controls.
 - Before designing or extending a custom semantic autocompactor, inspect the active Hermes memory provider and Honcho profile state. For MGS, native Honcho integration is the approved cross-agent architecture for longitudinal context; USER/MEMORY compaction is residual capacity protection, not the primary memory architecture. Distinguish a manual external Honcho copilot from `memory.provider: honcho` plus profile-local provider configuration and a live canary.
 - Any script/config/data/skill/SOUL/AGENT infrastructure change requires inventory/audit handling and REPORT-INFRA according to MGS policy before completion.
-- Discord reports to Rodolfo are concise, inline, and free of raw tool traces, unsolicited attachments, Markdown pipe tables, or language-tagged fences.
+- Treat an explicit request to finish a controlled Hermes update as execution, not another plan or status review. Resume the frozen, authorized batch from the live checkpoint, repair and retest the failed step within scope, and advance to the next permitted step. Do not reopen completed phases or widen the cutoff to moving upstream. Keep the Discord thread free of stage-by-stage narration: send only the required verified pre-restart handoff, a specific blocker Rodolfo must decide, or the validated outcome. Say **scheduled**, **active but not yet validated**, or **validated** according to readback; never present an isolated test or a dispatched executor as a completed update. Keep replies concise and inline, without raw traces, unsolicited attachments, pipe tables, or language-tagged fences.
 
 Environment, service names, and baseline posture: `references/operational-posture-and-environment.md`.
 
@@ -75,7 +75,8 @@ Primary references:
 - Standard update execution workflow → `references/hermes-update-core.md`
 - Large customization port, patch-inventory drift, broad-baseline reconciliation, or staged no-restart preservation proof → `references/hermes-update-preport-baseline-and-patch-coverage.md`
 - Large port where a real `hermes -z` smoke prints the answer but exits abnormally, Honcho workers survive one-shot teardown, or the restart snapshot must expand with the patch → `references/hermes-update-2026-07-19-port-lifecycle.md`
-- Failure, drift, ENOSPC, restart collision, stale cache, rollback, or unusual updater behavior → `references/hermes-update-pitfalls.md`
+- Retry after a controller/validator-caused rollback, including startup schema migration or asynchronous config-mirror drift → `hermes-configuration-integrity/references/controlled-maintenance-post-restart-closure.md` (two-state validation and retry preflight).
+- Other failures, drift, ENOSPC, restart collision, stale cache, or unusual updater behavior → `references/hermes-update-pitfalls.md`
 - Exact scenario playbook → load only the matching file named by those references or by `references/reference-catalog.md`
 
 Do not load the pitfalls catalog for a simple version/status question. Do not execute an update from memory.
