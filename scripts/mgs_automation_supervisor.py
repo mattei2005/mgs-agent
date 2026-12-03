@@ -16,6 +16,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
+import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
 
 
@@ -37,6 +38,8 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
+    if operation==dr_sla.KEY or (alert_id or source.get('alert_id'))==dr_sla.ALERT:
+        return dr_sla.qualifies(observation)
     if operation in watchdog.SCOPE or (alert_id or source.get('alert_id'))==watchdog.ALERT:
         receipt=observation.get('receipt')
         return bool(observation.get('target')==watchdog.SCOPE.get(operation or '',watchdog.ALERT_SOURCE)
@@ -404,10 +407,12 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         elif previous=='waiting_human':mode='probe_only'
         elif previous=='reconciling' or row['needs_reconciliation']:mode='reconcile_first'
         elif previous=='verifying':mode='verify_only'
+        if row['key']==dr_sla.KEY and source.get('alert_id')==dr_sla.ALERT and mode in ('resume_safe','reconcile_first'):
+            mode='verify_only'  # SLA diagnosis does not authorize another full backup.
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
-            if row['key'] in watchdog.SCOPE and previous=='verifying' and state=='retry_scheduled':state='verifying'
+            if ((row['key'] in watchdog.SCOPE and previous=='verifying') or row['key']==dr_sla.KEY) and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
             q.defer(row['key'],state,state,now=clock(),delay=delay,observation=text[:8000])
         except ScopeBlocked as exc:
@@ -508,6 +513,9 @@ def notify_result(q,row,text,transport):
         evidence=json.loads(row['evidence'])
         if completion_scope_matches(source,evidence,operation=row['key']):
             return  # Existing recovery embed was GET-verified by this observer.
+    if row['key']==dr_sla.KEY and row['state']=='completed_validated' and row.get('evidence'):
+        if dr_sla.qualifies(json.loads(row['evidence'])):
+            return  # The native SLA monitor already delivered the verified embed.
     key='notice:'+row['key']+':'+row['state']
     r=q.db.execute('SELECT value FROM service WHERE key=?',(key,)).fetchone()
     intent=json.loads(r[0]) if r else {'nonce':row['key'][:15]+row['state'][:9],'state':row['state']}
@@ -534,6 +542,22 @@ def notify_result(q,row,text,transport):
     else:
         mid=transport(body,channel=str(channel),prior_id=intent.get('message_id'),on_created=created)
     intent.update(message_id=mid,verified=True);q.service(key,intent)
+
+
+def reconcile_dr_sla(q, observations, original_message, get_notice, *, active=original_active,
+                     base=BASE, profiles=PROFILES, now=None, read_gate=dr_sla.read_gate):
+    row=q.get(dr_sla.KEY)
+    if not original_message or not row or row['owner'] or active({'continuity_key':dr_sla.KEY}):
+        return
+    now=time.time() if now is None else now
+    recovered, due=read_gate(row,original_message,base=base,profile=profiles/'zeus',
+                            get_notice=get_notice,active=active,now=now)
+    if recovered:
+        observations[dr_sla.SOURCE]=recovered
+        q.observe(dr_sla.SOURCE,'OK',recovered,now=now)
+    elif due and due>row['due']:
+        q.defer(dr_sla.KEY,'verifying','waiting_native_dr_sla_recovery',now=now,delay=due-now,
+                observation='Pendente: aguardar execução nativa do backup completo, recibo no Drive e aviso canônico de recuperação SLA. Não repetir o backup histórico.')
 
 
 def main(resolver):
@@ -613,6 +637,7 @@ def main(resolver):
             return message if status==200 else {}
         reconcile_watchdog(q,observations,watchdog_receipt,active=original_active,
                            failure_message=indexed.get(watchdog.ALERT))
+        reconcile_dr_sla(q,observations,indexed.get(dr_sla.ALERT),watchdog_receipt,active=original_active)
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)
