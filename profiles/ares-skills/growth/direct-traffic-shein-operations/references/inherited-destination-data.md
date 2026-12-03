@@ -10,6 +10,10 @@ Antes de preparar mídia ou transferir reservas de pedido terminal, exigir autor
 
 Quando o operador disser que alterou a fonte, reconcilie o ID original e todas as campanhas com o número inicial exato no inventário paginado: o ajuste pode ter criado uma `Copy` com o mesmo número. Compare conta, ID, base literal completa (incluindo o caminho; novo host não implica nova versão) em todos os anúncios e tracking. Se o preflight reportar fonte ambígua, não selecione a mais recente por horário, nem renomeie, pause ou altere a original por inferência. Registre as diferenças e solicite só a decisão/correção material da fonte; em seguida passe o mesmo preflight central antes de qualquer reserva, preservando identidade e horário do pedido.
 
+## Host vivo diferente da referência histórica
+
+Se o ID original for único e todos os anúncios confirmarem base e UTMs alinhadas ao pedido, mas o preflight recusar host diferente do profile, separe autoridade do destino de suporte do runner. Para Mavroa/Yolokfx, confira a fonte ativa `mavroa-yolokfx-lp-destination-authority.json` pela família, partição e versão literais; ela não exige novo OK comercial e não autoriza migrar perfil histórico. Não peça outro ajuste da fonte nem use checker de site. Escale a correção restrita ao request no runner central, sem reserva de mídia ou mudança de cadastro, e preserve a prova live para repetir o preflight após a correção. A rejeição atual por host divergente é verificável em `test_shein_inherited_destination_data.py`; o teste verde não torna um destino autorizado executável.
+
 ## Referência ausente no profile antes do preflight
 
 1. Se `validate_request_destinations` lançar `invalid literal campaign destination URL`, identificar qual valor foi validado antes de atribuir a falha ao destino da Meta. Conferir a presença e o tipo de `profiles[account_id].destination_base`: um campo ausente pode causar esse erro antes de qualquer GET da campanha. Acesso a conta/Page/pixel validado não comprova referência de campanha preenchida.
