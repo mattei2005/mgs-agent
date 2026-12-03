@@ -1,0 +1,119 @@
+"""Read-only native acceptance for the recovered Dec 3 patch watchdog incident."""
+from datetime import datetime
+import json
+from pathlib import Path
+import sqlite3
+
+from mgs_automation_continuity import native_contract_hash
+
+NATIVE = '5d898feac997a24240f0637f'
+ALERT_REQUEST = 'fa509893670f31c23e5dc82f'
+ALERT = '1578068583022329859'
+RECOVERY = '1578071862011891713'
+INFRA = '1578072284948725811'
+CHANNEL = '1498132022634483894'
+BOT = '1496296175014252634'
+JOB = '44671121f3cc'
+THREAD = '1511521657922261082'
+FAILED_EXECUTION = '3c89d458fce0462fa65ddf2a4e92e74a'
+CONTRACT = '8c4a6f179cdfb61663e3bd4fca9bff3f1f724c5b2a03e30514827f06d84c65fd'
+NATIVE_SOURCE = f'native:zeus:{JOB}'
+ALERT_SOURCE = f'alert:{ALERT}'
+KIND = 'hermes_watchdog_exact_native_recovery'
+SCOPE = {NATIVE: NATIVE_SOURCE, ALERT_REQUEST: ALERT_SOURCE}
+
+
+def stamp(value):
+    dt = datetime.fromisoformat(value)
+    if dt.tzinfo is None:
+        raise ValueError('naive incident instant')
+    return dt.timestamp()
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def checkpoint_due(run_root):
+    c = read_json(run_root / NATIVE / 'watchdog-recovery-checkpoint.json')
+    expected = {'operation_id': NATIVE, 'source_key': NATIVE_SOURCE, 'contract_hash': CONTRACT,
+                'thread_id': THREAD, 'failed_native_execution_id': FAILED_EXECUTION,
+                'failure_alert_GET_verified': ALERT, 'recovery_notice_get_verified': RECOVERY,
+                'report_infra_get_verified': INFRA, 'authority_author_id': '344196393512075265',
+                'state': 'wrapper_recovered_native_verification_pending'}
+    if any(c.get(k) != v for k, v in expected.items()):
+        raise ValueError('watchdog incident checkpoint mismatch')
+    if set(c['authority_message_ids_GET_verified']) != {'1511525168885797084', '1511525527985328139', '1569193434189668453'}:
+        raise ValueError('watchdog incident authority mismatch')
+    retry = c['wrapper_retry']
+    failed, recovered, due = map(stamp, (c['failed_at'], retry['last_check'], c['next_native_run_at']))
+    if (stamp(c['retry_at']) != due or not failed < recovered < due
+            or retry['rc'] != 0 or retry['tests_passed'] != 742 or retry['tests_failed'] != 0):
+        raise ValueError('watchdog incident receipt mismatch')
+    return failed, recovered, due
+
+
+def trusted_embed(message, mid, title, color):
+    if (message.get('id') != mid or message.get('channel_id') != CHANNEL or message.get('webhook_id')
+            or (message.get('author') or {}).get('id') != BOT or (message.get('author') or {}).get('bot') is not True
+            or message.get('content') != '' or message.get('mentions') or message.get('mention_roles')
+            or message.get('mention_everyone')):
+        return None
+    embeds = message.get('embeds') or []
+    if len(embeds) != 1 or embeds[0].get('title') != title or embeds[0].get('color') != color:
+        return None
+    return {f['name']: f['value'] for f in embeds[0]['fields']}
+
+
+def observe(base, profiles, run_root, now, get_message):
+    """Return (planned instant, exact receipt or None); no producer/scheduler writes."""
+    failed, recovered, due = checkpoint_due(run_root)
+    if now < due:
+        return due, None
+    cron = profiles / 'zeus' / 'cron'
+    jobs = cron / 'jobs.json'
+    state_path = base / 'data/hermes-mgs-patch-watchdog-state.json'
+
+    def read_job():
+        matches = [j for j in read_json(jobs)['jobs'] if j.get('id') == JOB]
+        return matches[0] if len(matches) == 1 else {}
+
+    j = read_job()
+    if (native_contract_hash(j) != CONTRACT or j.get('enabled') is not True or j.get('state') != 'scheduled'
+            or j.get('fire_claim') or j.get('last_status') != 'ok' or j.get('last_delivery_error')
+            or j.get('last_delivery_unverified') or stamp(j['last_dispatch']['scheduled_at']) != due):
+        return due, None
+    with sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True) as db:
+        db.row_factory = sqlite3.Row
+        original = db.execute('SELECT * FROM executions WHERE id=? AND job_id=?', (FAILED_EXECUTION, JOB)).fetchone()
+        rows = db.execute('SELECT * FROM executions WHERE job_id=? ORDER BY rowid DESC LIMIT 1', (JOB,)).fetchall()
+    if (not original or original['status'] != 'failed' or original['source'] != 'builtin'
+            or abs(stamp(original['finished_at']) - failed) > 2 or len(rows) != 1):
+        return due, None
+    r = rows[0]
+    if (r['source'] != 'builtin' or r['status'] != 'completed' or r['handoff_pending']
+            or r['delivery_outcome'] != 'suppressed' or stamp(r['scheduled_instant']) != due):
+        return due, None
+    start, finish, last = map(stamp, (r['started_at'], r['finished_at'], j['last_run_at']))
+    state = read_json(state_path)
+    check = stamp(state['last_check'])
+    if (not due <= start <= last <= finish <= now or not start - 1 <= check <= finish
+            or state.get('status') != 'ok' or state.get('last_failure_rc') != 0):
+        return due, None
+
+    recovery = get_message(RECOVERY)
+    fields = trusted_embed(recovery, RECOVERY, 'Hermes patch watchdog recuperado', 3066993)
+    if (fields != {'Status': 'Validação dos patches MGS voltou a passar',
+                   'Log completo': '`/root/mgs-agent/logs/hermes-mgs-patch-watchdog.log`'}
+            or abs(stamp(recovery['timestamp']) - recovered) > 2):
+        return due, None
+    report = get_message(INFRA)
+    fields = trusted_embed(report, INFRA, 'REPORT-INFRA — criada', 3447003)
+    if (not fields or NATIVE not in fields.get('Evidência', '') or RECOVERY not in fields.get('Evidência', '')
+            or not recovered <= stamp(report['timestamp']) < due or read_job() != j or read_json(state_path) != state):
+        return due, None
+    return due, {'kind': KIND, 'native_operation': NATIVE, 'alert_id': ALERT, 'job_id': JOB,
+                 'original_execution_id': FAILED_EXECUTION, 'verified_execution_id': r['id'],
+                 'scheduled_at': r['scheduled_instant'], 'watchdog_last_check': state['last_check'],
+                 'verified_at': finish, 'recovery_notice_get_verified': RECOVERY,
+                 'report_infra_get_verified': INFRA}

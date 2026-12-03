@@ -16,6 +16,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
+import mgs_hermes_watchdog_continuity as watchdog
 
 
 class ScopeBlocked(RuntimeError):pass
@@ -36,6 +37,14 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
+    if operation in watchdog.SCOPE or (alert_id or source.get('alert_id'))==watchdog.ALERT:
+        receipt=observation.get('receipt')
+        return bool(observation.get('target')==watchdog.SCOPE.get(operation,watchdog.ALERT_SOURCE)
+                    and isinstance(receipt,dict) and receipt.get('kind')==watchdog.KIND
+                    and receipt.get('native_operation')==watchdog.NATIVE
+                    and receipt.get('alert_id')==watchdog.ALERT
+                    and receipt.get('recovery_notice_get_verified')==watchdog.RECOVERY
+                    and receipt.get('report_infra_get_verified')==watchdog.INFRA)
     if operation!=FULL_DR_MISSING_OPERATION and (alert_id or source.get('alert_id'))!=FULL_DR_MISSING_ALERT:
         return True
     receipt=observation.get('receipt')
@@ -295,6 +304,43 @@ def original_active(source):
     return False
 
 
+def reconcile_watchdog(q, observations, get_message, *, active=original_active, now=None,
+                       base=BASE, profiles=PROFILES, run_root=None):
+    """The existing dispatcher owns both queue records for this one incident."""
+    now=time.time() if now is None else now
+    pending=[]
+    for key, target in watchdog.SCOPE.items():
+        row=q.get(key)
+        if not row or row['source_key']!=target:continue
+        source=json.loads(row['source'])
+        if key==watchdog.NATIVE and (source.get('contract_hash')!=watchdog.CONTRACT
+                                    or source.get('thread_id')!=watchdog.THREAD):continue
+        if key==watchdog.ALERT_REQUEST and (source.get('alert_id')!=watchdog.ALERT
+                                            or source.get('alert_channel')!=watchdog.CHANNEL):continue
+        if not row['owner'] and row['state'] in ('queued','retry_scheduled','verifying') and not row['needs_reconciliation']:
+            pending.append((row, source))
+    if not pending:return
+    for key in watchdog.SCOPE:
+        row=q.get(key)
+        if row and (row['owner'] or row['state'] in ('running','waiting_human','blocked_decision','needs_diagnosis','cancelled_owner')
+                    or active({'continuity_key':key})):return
+    if active({'kind':'native','profile':'zeus','job_id':watchdog.JOB}):return
+    root=Path(run_root or os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))
+    try:
+        due,receipt=watchdog.observe(base,profiles,root,now,get_message)
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,sqlite3.Error):
+        return  # Preserve the default pending/diagnosis path for bad evidence.
+    for row,source in pending:
+        if receipt:
+            obs={'status':'OK','verified':True,'target':row['source_key'],'at':receipt['verified_at'],
+                 'source':source,'receipt':receipt}
+            observations[row['source_key']]=obs
+            q.observe(row['source_key'],'OK',obs,now=now)
+        elif now<due and row['due']<due:
+            q.defer(row['key'],'verifying','watchdog_native_acceptance_pending',now=now,delay=due-now,
+                    observation='Pendente: correção e avisos já validados. Aguardar o slot nativo original; não repetir wrapper nem publicação.')
+
+
 def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
     fixed_clock=now is not None
     now=time.time() if now is None else now
@@ -438,6 +484,10 @@ def notify_result(q,row,text,transport):
     if row['state'] not in ('waiting_human','blocked_decision','completed_validated'):return
     source=json.loads(row['source']);channel=source.get('alert_channel') or source.get('thread_id')
     if not channel:return
+    if row['key']==watchdog.ALERT_REQUEST and row['state']=='completed_validated' and row.get('evidence'):
+        evidence=json.loads(row['evidence'])
+        if completion_scope_matches(source,evidence,operation=row['key']):
+            return  # Existing recovery embed was GET-verified by this observer.
     key='notice:'+row['key']+':'+row['state']
     r=q.db.execute('SELECT value FROM service WHERE key=?',(key,)).fetchone()
     intent=json.loads(r[0]) if r else {'nonce':row['key'][:15]+row['state'][:9],'state':row['state']}
@@ -534,6 +584,10 @@ def main(resolver):
             legacy.setdefault('processed',{})[mid]={**prior,'status':'continuity_owned','continuity_key':row['key'],'url':source['alert_url']}
         if messages:legacy['last_seen_id']=str(max(int(legacy.get('last_seen_id') or 0),max(int(m['id']) for m in messages)))
         resolver.save_state(legacy)
+        def watchdog_receipt(mid):
+            status,message=resolver.discord_api(token,'GET',f'/channels/{resolver.CHANNEL_ID}/messages/{mid}')
+            return message if status==200 else {}
+        reconcile_watchdog(q,observations,watchdog_receipt,active=original_active)
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)
