@@ -1043,12 +1043,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1577820291290107986",
-      "next_step": "Reconciliar somente o intent da geração 1AXSHxSxs1sXc0ezco2Wfc1FGVTBptZYF no destino congelado, com evidência nativa da tentativa; releitura confirma parent original, versão 1 e ausência de recibo. Não repetir PATCH nem alterar journal, ACL ou guard. Após liberação, confirmar preservação dos 8 originais, consumir as 4 fontes restantes do mesmo request 97653ee7b4b1f816c8c0c8fcb77a6cb7 pelo monitor e auditar 32/32; na thread original publicar só o saldo não comunicado após readback das partes anteriores.",
+      "next_step": "Supersede a retomada baseada só no parent/versão: reconciliar a tentativa nativa exata e validar recuperação autorizada que cubra todos os membros vivos e preserve acessos, sem repetir PATCH nem alterar intent/snapshot. Após liberação e readback, confirmar preservação dos 8 originais, continuar somente as 4 fontes restantes do request 97653ee7b4b1f816c8c0c8fcb77a6cb7 e auditar 32/32. Evidência: data/ares/creative-ops/executions/intake-1577820291290107986/maintenance-reconciliation-1995869.json.",
       "objective": "Tratar 32 vídeos SHEIN US EN e entregar em VID/01_READY comum preservando os originais.",
       "source": "discord:1185714635991679006/1516887105543077949/1577820291290107986",
-      "state": "blocked: 28/32 com intake completo; 20 originais preservados por mesmo id e já comunicados na origem; 8 originais no legacy do staging aguardando preservação; 4 fontes intactas no upload manual. batch 9b0c4edb0d350671ac3833742f5f362b com estoque raw/clean verificado por bytes, mapa local e sem nova publicação. o novo saldo substitui o checkpoint anterior de 24/32 tratados.",
+      "state": "bloqueado: 28/32 no intake canônico; 20 originais preservados e já comunicados, 8 originais no legacy de staging e 4 fontes intactas em upload manual. geração 1axshxsxs1sxc0ezco2wfc1fgvtbptzyf no parent original, versão 1; destino vazio e sem recibo. snapshot cobre 8 de 16 binários vivos; 4 pares raw/clean fora dele, hashes conferidos.",
       "thread_id": "1577820291290107986",
-      "updated_at": "2026-12-03T05:10:18+00:00"
+      "updated_at": "2026-12-03T07:32:39+00:00"
     },
     {
       "agent": "zeus",
@@ -13488,5 +13488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T06:57:37+00:00"
+  "updated_at": "2026-12-03T07:32:39+00:00"
 }
