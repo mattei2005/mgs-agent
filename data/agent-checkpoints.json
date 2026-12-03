@@ -10809,12 +10809,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "Controller externo verifica entrega ao Rodolfo antes de ativar em sequência; validação e relatório no recibo final.",
-      "objective": "Hermes: lote autorizado de 19.151 commits no corte b2ae3c05b1",
+      "next_step": "Verificar a causa no recibo; não reexecutar o cutover às cegas.",
+      "objective": "Hermes: lote autorizado com 19.151 commits e reinício de três gateways",
       "source": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577925331774476319/final-status.json",
-      "state": "cutover_preflight_pass_detached_handoff",
+      "state": "activation_failed_rolled_back",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T05:58:33+00:00"
+      "updated_at": "2026-12-03T06:03:27+00:00"
     },
     {
       "agent": "zeus",
@@ -13488,5 +13488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T05:58:33+00:00"
+  "updated_at": "2026-12-03T06:03:27+00:00"
 }
