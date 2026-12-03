@@ -1,0 +1,26 @@
+{
+  "id": "meta-manual-payments-cron-20261203T1402",
+  "agent": "zeus",
+  "type": "scheduled_financial_refresh",
+  "status": "partial_validated_waiting_human_meta_passkey",
+  "scheduled_at": "2026-12-03T14:02:00-05:00",
+  "updated_at": "2026-12-03T14:08:36.381782-05:00",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/partial-financial-validation.json",
+  "report_infra_status": "pending_post",
+  "skill_compatibility_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/skill-compatibility.json",
+  "verification": {
+    "accounts": 52,
+    "fresh_metrics": 52,
+    "invoice_period": "2026-11-01",
+    "fresh_h": 0,
+    "retained_h": 35,
+    "pending_d": 9,
+    "other_sheets_count": 3,
+    "other_sheet_data_unchanged": true,
+    "browser_tabs_preserved": true,
+    "lease_free": true,
+    "payments": 0,
+    "billing_changes": 0,
+    "cron_changes": 0
+  }
+}

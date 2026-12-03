@@ -75095,13 +75095,21 @@
       "id": "storage-recovery-plan-1578113916091891743",
       "type": "storage_consolidated_recovery_plan",
       "agent": "zeus",
-      "status": "diagnostico_confirmado_plano_registrado",
+      "status": "aguardando_confirmacao_critica",
       "source_message_id": "1578113916091891743",
       "thread_id": "1577695660730486892",
       "path": "/root/mgs-agent/context/storage-recovery-plan-1578113916091891743.md",
       "sha256": "da8c8a9774059f5c445d86512889c216aed095f7a7e0b53ca17124ab621ec796",
       "deletions": 0,
-      "automatic_policy_active": false
+      "automatic_policy_active": false,
+      "execution_message_id": "1578125391762170008",
+      "manifest": "/root/.hermes/secure-backups/storage-consolidated-1578125391762170008/manifest.json",
+      "target_set_sha256": "0bd2127d6a27db4979fdbf14ca7a93991eff2457751edebb17c83400e9887492",
+      "targets": 39,
+      "estimated_reclaim_bytes": 20945518592,
+      "protected": "Mantidos conjunto Hermes atual, rollback, bundle DR completo, bases de produção, evidências Meta, 24 saídas financeiras recentes/referenciadas e backups fora dos alvos exatos.",
+      "report_message_id": "1578127894214086658",
+      "report_readback": true
     },
     {
       "id": "meta-manual-payments-cron-20261203T1402",
@@ -75111,7 +75119,7 @@
       "scheduled_at": "2026-12-03T14:02:00-05:00",
       "updated_at": "2026-12-03T14:08:36.381782-05:00",
       "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/partial-financial-validation.json",
-      "report_infra_status": "pending_post",
+      "report_infra_status": "sent_verified",
       "skill_compatibility_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/skill-compatibility.json",
       "verification": {
         "accounts": 52,
@@ -75127,7 +75135,9 @@
         "payments": 0,
         "billing_changes": 0,
         "cron_changes": 0
-      }
+      },
+      "report_infra_message_id": "1578125940872061051",
+      "report_infra_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/report-infra-readback.json"
     }
   ],
   "profile_skill_references": [
