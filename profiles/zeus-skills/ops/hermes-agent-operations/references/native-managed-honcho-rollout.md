@@ -51,7 +51,7 @@ For each agent, in blast-radius order:
 8. Run a full Hermes-agent canary that calls `honcho_profile` without creating conclusions.
 9. Proceed to the next agent only after the current one passes or its unrelated blocker is isolated and reported.
 
-Do not use a manual copilot success as proof of native provider activation.
+Do not use a manual copilot success as proof of native provider activation. When a local one-shot lacks a verified human principal, never ask it to read `peer="user"` or fake Discord identity. For a pipeline-only canary, test `honcho_profile(peer="ai")` against the agent's own non-human peer and require an actual successful tool event, exact marker and rc=0. Validate any human-peer behavior separately from an authenticated origin if needed. An explicit identity refusal proves the authorization boundary worked, not that Codex or Honcho failed; record the failed canary contract and correct it in isolation before another cutover.
 
 ## 5. Canary layers
 
