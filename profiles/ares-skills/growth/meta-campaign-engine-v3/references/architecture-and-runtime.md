@@ -78,6 +78,8 @@ Quando o operador exigir condução visível na conversa, superseder somente o t
    Em pedidos multifonte, persistir no agregador canônico os inputs completos de todas as linhas, inclusive as ainda não executadas, com seus request IDs, origem e parâmetros originais. Não depender apenas de caminhos no scratch para retomar um saldo aguardando decisão; o worker de uma linha enfileirada não comprova que as demais linhas também terão consumidor. Manter essas linhas pendentes até a verificação terminal da anterior, sem afirmar execução ou agendamento.
 5. Não apresentar suspensão/liberação como procedimento validado apenas porque o diagnóstico terminou: executar eventual transição somente pela coordenação canônica, dentro da autoridade recebida, e verificar seu readback antes de retomar o writer atual. Após a liberação efetiva, revalidar admissão e horário no mesmo request, reutilizando mídia/IDs já comprovados.
 
+Na correção mínima de público em conjuntos SHEIN pausados, valide `status` e `configured_status` como PAUSED, targeting integral, conta, pai e início. Compare `effective_status` separadamente: a Meta pode passar de `PAUSED` para `IN_PROCESS` após o POST sem mudar a configuração. Se o GET já confirmar o delta correto, preserve o intent, não repita o POST e trate só os alvos ainda sem write.
+
 Uma rejeição na admissão anterior ao writer deve ser registrada como bloqueio local, não como rejeição da Meta ou campanha criada. Não generalizar essa conclusão para falhas em estágios posteriores, que exigem reconciliação dos efeitos parciais.
 
 #### Suspensão autorizada e retomada do pedido atual
