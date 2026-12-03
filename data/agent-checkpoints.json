@@ -12718,6 +12718,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1578167531737190612",
+      "next_step": "Autenticar aceite especifico na origem; vincular receipt aos mesmos IDs, validar e retomar via runner central apenas QA/ativacao; verificar readback terminal e cadastrar UTMs na SB",
+      "objective": "Duplicar C348 cinco vezes em Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia cada e COST_CAP USD0.65",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1578167531737190612/paused-feature-readback.json",
+      "state": "c350 a c354 paused verificadas; 10 anuncios; 7 omissoes de features confirmadas em cada anuncio; qa semantico e ativacao pendentes de aceite material; inicio configurado 04/12 00:00 et; sb pendente do fechamento",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-03T22:00:38+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13568,5 +13578,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T21:17:26+00:00"
+  "updated_at": "2026-12-03T22:00:38+00:00"
 }
