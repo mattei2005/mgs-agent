@@ -12639,12 +12639,12 @@
     {
       "agent": "ares",
       "id": "shein-1577885633886683167",
-      "next_step": "Executar somente input efetivo pelo preparador, dry-run e runner SHEIN comuns; validar QA, status e UTMs por readback do mesmo lote.",
-      "objective": "Duplicar C002 na EscalatePower 06 em dez campanhas, USD20/dia por campanha, COCAP USD0.90, início 03/12/2026 00:15 New York",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577885633886683167/amendment-1577896594789892130/authority.json",
-      "state": "emenda 1577896594789892130 autenticada e aplicada somente aos grupos 8–10: silicone teether pv_001/002, dj controller nv_001/pv_003 e baby pillow pv_003/004. 20 linhagens únicas verificadas no drive/meta e gate de dependências vazio. grupos 1–7, fonte, orçamento, lance, data, id e relógio originais preservados. sem writes meta neste preflight.",
+      "next_step": "Aguardar decisão explícita para solicitar revisão dos anúncios reprovados ou revisar conteúdo/oferta; não reenviar, criar novamente, transferir reservas ou forçar ativação. Após autorização, conferir status atuais pelos mesmos IDs, seguir rota de revisão e concluir camada pendente quando elegível, preservando início e manifests.",
+      "objective": "Duplicar C002 na EscalatePower 06: dez campanhas USD20/dia cada, COCAP USD0.90, início 03/12/2026 00:15 New York",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577885633886683167/current-review-readback.json",
+      "state": "emenda aplicada somente aos grupos 8–10 com as primeiras opções válidas; 20 vídeos prontos e c024–033 criadas com 10 conjuntos/20 anúncios. público restaurado apenas nos 10 conjuntos-alvo e relido; fonte preservada. campanhas e conjuntos paused; usd20/dia cada, usd200/dia configurado, zero delta ativo; cap usd0.90 e horário 03/12 00:15 est confirmados. meta: 13 disapproved, 1 with_issues (3858760) e 6 pending_review na leitura de 04:29:55 utc. nove campanhas passaram verificação semântica; c024 bloqueou por issue; qa renderizada/ativação e sb não concluídas. job review_decision_required em foreground e sem journal de ativação.",
       "thread_id": "1558134405313200150",
-      "updated_at": "2026-12-03T04:02:15+00:00"
+      "updated_at": "2026-12-03T04:30:38+00:00"
     },
     {
       "agent": "ares",
@@ -13488,5 +13488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:14:53+00:00"
+  "updated_at": "2026-12-03T04:30:38+00:00"
 }
