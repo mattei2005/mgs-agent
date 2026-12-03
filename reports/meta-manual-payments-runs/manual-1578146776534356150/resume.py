@@ -75,14 +75,28 @@ elif sys.argv[1] == 'baseline':
 elif sys.argv[1] == 'worker':
     name = sys.argv[2]
     assert name in {'publish_pay_now.py','read_pc1_accounts_uia.py','read_pc1_accounts_list.py','refresh_workbook.py','read_pc1_billing_history.py','read_pc1_history_uia.py','record_pc1_proof.py','validate_workbook_readonly.py'}
-    from urllib.parse import urlparse
+    from urllib.parse import unquote, urlparse
     import requests
     real = requests.Session.request
+    def scoped_path(raw):
+        path = unquote(raw)
+        assert all(not segment.startswith('act_') or segment[4:] in ids for segment in path.split('/')), 'outside_account_scope'
     def guarded(self, method, url, *args, **kwargs):
         parsed = urlparse(url)
         if parsed.hostname == 'graph.facebook.com':
-            assert method.upper()=='GET', 'meta_write_blocked'
-            assert all(not segment.startswith('act_') or segment[4:] in ids for segment in parsed.path.split('/')), 'outside_account_scope'
+            if method.upper() == 'POST':
+                assert name == 'refresh_workbook.py' and parsed.scheme == 'https' and parsed.path == '/v26.0/' and not parsed.query, 'meta_write_blocked'
+                assert not args and not kwargs.get('json') and set(kwargs.get('data', {})) == {'access_token','batch'}, 'unexpected_graph_batch_form'
+                batch = json.loads(kwargs['data']['batch'])
+                assert isinstance(batch, list) and 1 <= len(batch) <= 40
+                for item in batch:
+                    assert set(item) == {'method','relative_url'} and item['method'] == 'GET', 'meta_batch_write_blocked'
+                    child = urlparse(item['relative_url'])
+                    assert not child.scheme and not child.netloc and '\\' not in child.path and '..' not in unquote(child.path).split('/'), 'unexpected_graph_child_path'
+                    scoped_path(child.path)
+            else:
+                assert method.upper() == 'GET', 'meta_write_blocked'
+                scoped_path(parsed.path)
         return real(self,method,url,*args,**kwargs)
     requests.Session.request = guarded
     sys.argv = [str(S/name), *sys.argv[3:]]

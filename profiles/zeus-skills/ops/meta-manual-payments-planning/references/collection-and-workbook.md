@@ -4,7 +4,7 @@
 
 - Resolver a credencial Meta BM-admin existente no 1Password pela operação aprovada e validar `/me`, permissões e a BM exata; não copiar tokens para esta skill ou argumentos de shell. Os itens podem mudar: nomes/IDs de credencial não são fixados como verdade nesta referência.
 - Graph `v26.0` foi a versão efetivamente exercitada no caso inicial. Validar versão suportada ao retomar; não extrapolar campos/tipos sem readback.
-- Meta é leitura: GETs diretos ou Graph batch transport POST com filhos exclusivamente `method=GET`. Transport POST não autoriza pagamento ou mutação Meta e não contorna quota.
+- Meta é leitura: GETs diretos ou Graph batch transport POST com filhos exclusivamente `method=GET`. Transport POST não autoriza pagamento ou mutação Meta e não contorna quota. Em wrapper de recuperação, não aplique uma regra de verbo do transporte a todos os workers: o `refresh_workbook.py` usa POST no endpoint raiz versionado do Graph para agrupar leituras. Permita somente esse endpoint no worker exato, valide a forma do batch e todos os filhos GET com caminhos relativos e IDs dentro do contrato antes do envio; bloqueie qualquer outra mutação. Um bloqueio local ocorrido antes do envio não é falha da Meta nem motivo para repetir evidências H/D já publicadas: preserve o recibo e repita somente a reconciliação API.
 - Para diagnóstico Google do alvo, usar `terminal(command="python3 /root/mgs-agent/scripts/mgs_google_workspace_auth.py --check-drive-id <SPREADSHEET_ID> --check-sheet-id <SPREADSHEET_ID>", timeout=180)`. Esse comando não publica tokens. O consumer real deve importar o mesmo helper, validar `project_id` e `client_email`, e usar `api_json` com quota project `mgs-core-prod`.
 
 ## Inventário e funding atual

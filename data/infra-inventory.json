@@ -75160,6 +75160,33 @@
       "production_changed": false,
       "automatic_policy_active": false,
       "deletions": 0
+    },
+    {
+      "id": "meta-manual-payments-manual-1578146776534356150",
+      "agent": "zeus",
+      "type": "manual_financial_refresh_continuation",
+      "source_message_id": "1578146776534356150",
+      "recovered_scheduled_at": "2026-12-03T14:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1578146776534356150/financial-validation.json",
+      "status": "completed_validated",
+      "updated_at": "2026-12-03T16:17:26.149401-05:00",
+      "report_infra_status": "posted_readback_verified",
+      "skill_reference": "ops/meta-manual-payments-planning/references/collection-and-workbook.md",
+      "skill_sha256": "5631bda03c35913d7d0a765041db50875dbfb6f76c1f0de79e1c973560c44a40",
+      "verification": {
+        "accounts": 52,
+        "fresh_metrics_count": 52,
+        "fresh_h_count": 35,
+        "renewed_d_count": 9,
+        "other_sheet_data_unchanged": true,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments_executed": 0,
+        "meta_writes": 0,
+        "billing_changes": 0,
+        "cron_changed": false
+      },
+      "report_infra_message_id": "1578158248958103676"
     }
   ],
   "profile_skill_references": [
