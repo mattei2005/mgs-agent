@@ -12909,12 +12909,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Dry-run da prevenção no produtor Financeiro; validar testes, somente temporários registrados, preservação em falhas e recibos. Limpeza automática permanece desativada.",
-      "objective": "Limpeza pontual consolidada e prevenção de acúmulo no VPS",
-      "source": "/root/.hermes/secure-backups/storage-consolidated-1578125391762170008/final-result.json",
-      "state": "limpeza_pontual_concluida_validada_automacao_pendente",
+      "next_step": "Ensaiar em candidato isolado sem exclusão, com testes reais e injeção de falha; nenhuma ativação recorrente antes de autorização separada",
+      "objective": "Prevenção de acúmulo nos testes locais Financeiro após limpeza pontual validada",
+      "source": "/root/mgs-agent/context/storage-recovery-plan-1578113916091891743.md",
+      "state": "dry_run_financeiro_em_andamento",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T20:19:52+00:00"
+      "updated_at": "2026-12-03T20:28:29+00:00"
     },
     {
       "agent": "ares",
@@ -13558,5 +13558,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T20:19:52+00:00"
+  "updated_at": "2026-12-03T20:28:29+00:00"
 }
