@@ -6,6 +6,10 @@ Em `pure_clone`/`clone_prestaged` com campanha-fonte expressa na mesma conta, tr
 
 Antes de preparar mídia ou transferir reservas de pedido terminal, exigir autoridade/origem atuais, identidade corporativa/conta, fonte única com número completo e conta exata, evento SHEIN, Page/pixel/tarefas, pais/posts e tracking efetivo. Validar HTTP(S), host e ausência de credenciais de cada link, sem navegar. A admissão estática não é prova da fonte: `_prepare(source_only=True)` deve concluir essas leituras antes de assets ou manifest. Preservar fonte, localização contratada do tracking e rematerializar somente os tokens previstos por número-alvo pelo compiler normal.
 
+## Rechecagem após ajuste manual
+
+Quando o operador disser que alterou a fonte, reconcilie o ID original e todas as campanhas com o número inicial exato no inventário paginado: o ajuste pode ter criado uma `Copy` com o mesmo número. Compare conta, ID, base literal completa (incluindo o caminho; novo host não implica nova versão) em todos os anúncios e tracking. Se o preflight reportar fonte ambígua, não selecione a mais recente por horário, nem renomeie, pause ou altere a original por inferência. Registre as diferenças e solicite só a decisão/correção material da fonte; em seguida passe o mesmo preflight central antes de qualquer reserva, preservando identidade e horário do pedido.
+
 ## Referência ausente no profile antes do preflight
 
 1. Se `validate_request_destinations` lançar `invalid literal campaign destination URL`, identificar qual valor foi validado antes de atribuir a falha ao destino da Meta. Conferir a presença e o tipo de `profiles[account_id].destination_base`: um campo ausente pode causar esse erro antes de qualquer GET da campanha. Acesso a conta/Page/pixel validado não comprova referência de campanha preenchida.
