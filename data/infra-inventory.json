@@ -74985,6 +74985,18 @@
       "report_infra_get_verified": true,
       "native_next_run_at": "2026-12-03T16:21:09.534839-05:00",
       "evidence": "/root/.hermes/shared/automation-continuity/runs/5d898feac997a24240f0637f/watchdog-recovery-checkpoint.json",
+      "continuity_reconciliation": {
+        "operation_id": "fa509893670f31c23e5dc82f",
+        "alert_id": "1578068583022329859",
+        "status": "scoped_observer_tested_pending_native_slot",
+        "observer": "/root/mgs-agent/scripts/mgs_hermes_watchdog_continuity.py",
+        "consumer": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "test": "/root/mgs-agent/tests/test_hermes_watchdog_continuity.py",
+        "checkpoint": "/root/.hermes/shared/automation-continuity/runs/fa509893670f31c23e5dc82f/watchdog-alert-reconciliation.json",
+        "report_infra_message_id": "1578075224837070869",
+        "report_infra_get_verified": true,
+        "validation": "58 tests and 8 subtests passed; isolated queue using live incident metadata preserved owner and deferred both original keys to the unchanged native slot. Native job and original notice remained untouched."
+      },
       "updated_at": "2026-12-03T10:34:35-05:00"
     },
     {
@@ -75023,6 +75035,21 @@
       "report_readback": true,
       "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
       "updated_at": "2026-12-03T15:36:39.209391+00:00"
+    },
+    {
+      "id": "hermes-update-cleanup-1578074300777496599",
+      "type": "hermes_post_update_cleanup_preflight",
+      "agent": "zeus",
+      "status": "aguardando_confirmacao_critica",
+      "thread_id": "1577695660730486892",
+      "source_message_id": "1578074300777496599",
+      "update_receipt": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
+      "manifest": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/cleanup-1578074300777496599/manifest.json",
+      "target_set_sha256": "8f6d17ec26b2d096c7df7d936d71e225e0244f0bee27736a19eb2e03f60d9b72",
+      "targets": 204,
+      "estimated_reclaim_bytes": 632569856,
+      "removed": 0,
+      "retention": "no backups or runtimes targeted"
     }
   ],
   "profile_skill_references": [
@@ -79090,8 +79117,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 38590,
-      "modified_at": "2026-12-03T05:09:34-05:00"
+      "size_bytes": 42526,
+      "modified_at": "2026-12-03T10:44:03-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -79102,6 +79129,11 @@
       "path": "/root/mgs-agent/scripts/mgs_autopush_rollback_continuity.py",
       "size_bytes": 6997,
       "modified_at": "2026-11-20T15:02:39-05:00"
+    },
+    {
+      "path": "/root/mgs-agent/scripts/mgs_hermes_watchdog_continuity.py",
+      "size_bytes": 6249,
+      "modified_at": "2026-12-03T10:45:42-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_backup_archive.py",

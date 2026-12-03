@@ -39,7 +39,7 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
         return False
     if operation in watchdog.SCOPE or (alert_id or source.get('alert_id'))==watchdog.ALERT:
         receipt=observation.get('receipt')
-        return bool(observation.get('target')==watchdog.SCOPE.get(operation,watchdog.ALERT_SOURCE)
+        return bool(observation.get('target')==watchdog.SCOPE.get(operation or '',watchdog.ALERT_SOURCE)
                     and isinstance(receipt,dict) and receipt.get('kind')==watchdog.KIND
                     and receipt.get('native_operation')==watchdog.NATIVE
                     and receipt.get('alert_id')==watchdog.ALERT
@@ -327,6 +327,8 @@ def reconcile_watchdog(q, observations, get_message, *, active=original_active, 
     if active({'kind':'native','profile':'zeus','job_id':watchdog.JOB}):return
     root=Path(run_root or os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))
     try:
+        due=watchdog.checkpoint_due(root)[2]
+        if now>=due and not any(row['due']<=now for row,_ in pending):return
         due,receipt=watchdog.observe(base,profiles,root,now,get_message)
     except (OSError,ValueError,KeyError,TypeError,AttributeError,sqlite3.Error):
         return  # Preserve the default pending/diagnosis path for bad evidence.
@@ -355,7 +357,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             source['resource']='pc1'
             q.enqueue(row['source_key'],source,row['cause'],now=clock())
         if row['state']=='running':continue  # claim() reconciles an expired owner.
-        if active(source):
+        if active(source) or (row['key'] in watchdog.SCOPE and active({'kind':'native','profile':'zeus','job_id':watchdog.JOB})):
             state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
             q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now));continue
         matching_scope=completion_scope_matches(source,obs,operation=row['key'])
@@ -388,6 +390,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
+            if row['key'] in watchdog.SCOPE and previous=='verifying' and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
             q.defer(row['key'],state,state,now=clock(),delay=delay,observation=text[:8000])
         except ScopeBlocked as exc:

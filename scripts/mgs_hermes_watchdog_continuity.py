@@ -1,4 +1,5 @@
 """Read-only native acceptance for the recovered Dec 3 patch watchdog incident."""
+from contextlib import closing
 from datetime import datetime
 import json
 from pathlib import Path
@@ -47,7 +48,7 @@ def checkpoint_due(run_root):
         raise ValueError('watchdog incident authority mismatch')
     retry = c['wrapper_retry']
     failed, recovered, due = map(stamp, (c['failed_at'], retry['last_check'], c['next_native_run_at']))
-    if (stamp(c['retry_at']) != due or not failed < recovered < due
+    if (stamp(c['retry_at']) != due or due != failed + 21600 or not failed < recovered < due
             or retry['rc'] != 0 or retry['tests_passed'] != 742 or retry['tests_failed'] != 0):
         raise ValueError('watchdog incident receipt mismatch')
     return failed, recovered, due
@@ -83,7 +84,7 @@ def observe(base, profiles, run_root, now, get_message):
             or j.get('fire_claim') or j.get('last_status') != 'ok' or j.get('last_delivery_error')
             or j.get('last_delivery_unverified') or stamp(j['last_dispatch']['scheduled_at']) != due):
         return due, None
-    with sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True) as db:
+    with closing(sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True, timeout=3)) as db:
         db.row_factory = sqlite3.Row
         original = db.execute('SELECT * FROM executions WHERE id=? AND job_id=?', (FAILED_EXECUTION, JOB)).fetchone()
         rows = db.execute('SELECT * FROM executions WHERE job_id=? ORDER BY rowid DESC LIMIT 1', (JOB,)).fetchall()

@@ -10888,6 +10888,16 @@
     },
     {
       "agent": "zeus",
+      "id": "hermes-update-cleanup-1578074300777496599",
+      "next_step": "Aguardar confirmação explícita de Rodolfo para o SHA 8f6d17ec26b2d096c7df7d936d71e225e0244f0bee27736a19eb2e03f60d9b72; reconferir escopo inalterado e executar somente o lote confirmado. Preservar backup, rollback, perfis e evidências.",
+      "objective": "Limpeza pós-update Hermes: somente 204 diretórios temporários isolados de testes, sem backups",
+      "source": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/cleanup-1578074300777496599/manifest.json",
+      "state": "aguardando_confirmacao_critica",
+      "thread_id": "1577695660730486892",
+      "updated_at": "2026-12-03T15:48:50+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "hermes-update-monitor-runtime-resolution-20260728",
       "next_step": "Observar o próximo ciclo regular às 14:37 ET; qualquer novo alerta usará o runtime ativo. Nenhum restart ou mudança de cron é necessária.",
       "objective": "Corrigir o alerta Hermes que calculava commits pendentes contra checkout legado em vez do runtime ativo.",
@@ -13498,5 +13508,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T15:36:38+00:00"
+  "updated_at": "2026-12-03T15:48:50+00:00"
 }
