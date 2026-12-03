@@ -12578,6 +12578,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1577876371990913065",
+      "next_step": "Validar e executar as fontes em sequência pela rota canônica, registrar QA e readback por linha",
+      "objective": "Duplicar 3x cada uma das dez fontes Yolokfx Conta 08, US$45 por campanha",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/multi-source/shein-1577876371990913065/batch.json",
+      "state": "preflight: horário literal 02/12 00h08 est já vencido no mesmo dia da conta; runner resolve imediato após qa se elegível",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-03T02:38:38+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13418,5 +13428,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:14:48+00:00"
+  "updated_at": "2026-12-03T02:38:38+00:00"
 }

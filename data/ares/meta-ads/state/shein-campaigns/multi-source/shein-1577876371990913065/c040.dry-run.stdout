@@ -1,0 +1,58 @@
+{
+  "status": "DRY_RUN_OK",
+  "request_id": "shein-1577876371990913065-c040",
+  "account_id": "1663268201836138",
+  "source_campaign_id": "120251915244340087",
+  "number": 167,
+  "name": "167 - 02/12 - v2 - FREE INFLATABLE TENT - COCAP - (b01fb08c167) - COPY C40 - (US_APP) - event_add_to_wishlist",
+  "budget_usd": 45.0,
+  "start_time": "2026-12-02T21:39:27-05:00",
+  "delivery_status": "ACTIVE",
+  "plan": {
+    "request_id": "shein-1577876371990913065-c040",
+    "lane_count": 1,
+    "global_wave_count": 2,
+    "campaigns_per_global_wave": [
+      2,
+      1
+    ],
+    "lanes": {
+      "1663268201836138": [
+        {
+          "bundle": 1,
+          "campaigns": 2,
+          "modes": [
+            "pure_clone"
+          ],
+          "outer_write_calls": 5,
+          "outer_readback_calls": 1,
+          "intermediate_get_calls": 0
+        },
+        {
+          "bundle": 2,
+          "campaigns": 1,
+          "modes": [
+            "pure_clone"
+          ],
+          "outer_write_calls": 5,
+          "outer_readback_calls": 1,
+          "intermediate_get_calls": 0
+        }
+      ]
+    }
+  },
+  "timings": {
+    "preparation_ms": 19952.955
+  },
+  "campaign_writes": 0,
+  "effective_payload_recovery": {
+    "recipe": "shein-static-image-sourcing-v1",
+    "legacy_image_slots": 0,
+    "fresh_zero_ads_readback_required": false,
+    "meta_acceptance_verified": false
+  },
+  "creation_status": "PAUSED",
+  "batch_qa_before_activation": true,
+  "read_http_requests": 4,
+  "logical_gets": 11
+}
