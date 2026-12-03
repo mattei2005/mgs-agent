@@ -12619,12 +12619,12 @@
     {
       "agent": "ares",
       "id": "shein-1577881587453005979",
-      "next_step": "Aprovar e validar manutenção separada do runner agrupado: admitir a base viva autorizada apenas neste request com conta, fonte, anunciante, partição, caminho e UTMs verificados; sem migrar o cadastro histórico, fonte, templates ou outros pedidos. Após preflight canônico, reconciliar mídia e dry-run; retomar o mesmo pedido com o horário confirmado e a política vigente de atraso.",
-      "objective": "Duplicar 12 vezes a campanha 088 da Mavroa-06-G006, US$35 por campanha, 24 imagens com UTMs próprias, início 03/12/2026 00:02 EST e base lp-mav.com/quiz/us/sh3-g006/",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/sh3-amendment-1577894353093791935.json",
-      "state": "fonte única confirmada: a 088 original tem sh3 no novo host e utms originais válidas em 2/2 anúncios, copy archived. emenda para sh3 autenticada e destino coberto pela autoridade vigente. o runner rejeita a base viva porque compara o host ao cadastro histórico. zero campanhas, agendamentos, uploads ou reservas novos.",
+      "next_step": "Validar manutenção separada e restrita ao pedido para aceitar base literal aprovada na rota central; preservar conta/fonte/perfil, UTMs, política e demais pedidos. Revalidar preflight, reconciliar mídia e reservas, executar o mesmo pedido; se o horário já tiver passado no mesmo dia da conta, aplicar a política de início após QA, sem simular agendamento.",
+      "objective": "Duplicar 12 vezes a 088 de Mavroa-06-G006, US$35 por campanha, 24 imagens e UTMs novas, sh3-g006 em lp-mav.com, início solicitado 03/12/2026 às 08:00 EST",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/start-amendment-1578026045045612666.json",
+      "state": "emenda de horário do nicolas autenticada. nova tentativa no runner central em modo leitura recusou o host vivo por diferir da referência histórica; sem preparação, manifest, job de fila ou write de campanha neste pedido. não agendado.",
       "thread_id": "1558134703565967394",
-      "updated_at": "2026-12-03T03:51:24+00:00"
+      "updated_at": "2026-12-03T12:35:57+00:00"
     },
     {
       "agent": "ares",
@@ -13488,5 +13488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:32:39+00:00"
+  "updated_at": "2026-12-03T12:35:57+00:00"
 }
