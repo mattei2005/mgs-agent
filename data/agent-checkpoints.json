@@ -12729,12 +12729,12 @@
     {
       "agent": "ares",
       "id": "shein-1578167531737190612",
-      "next_step": "Autenticar aceite especifico na origem; vincular receipt aos mesmos IDs, validar e retomar via runner central apenas QA/ativacao; verificar readback terminal e cadastrar UTMs na SB",
-      "objective": "Duplicar C348 cinco vezes em Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia cada e COST_CAP USD0.65",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1578167531737190612/paused-feature-readback.json",
-      "state": "c350 a c354 paused verificadas; 10 anuncios; 7 omissoes de features confirmadas em cada anuncio; qa semantico e ativacao pendentes de aceite material; inicio configurado 04/12 00:00 et; sb pendente do fechamento",
+      "next_step": "Sem writes pendentes; nao recriar, reativar nem reenviar cadastro. Inicio programado nao comprova entrega.",
+      "objective": "Concluir cinco copias C348 em Yolokfx-US-SHEIN-EN-03-G005 com USD150/dia cada e COST_CAP USD0.65, com aceite de Kelly",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1578167531737190612/completion-receipt.json",
+      "state": "complete_future_active_verified: c350 a c354 e todos os 10 anuncios active no get, sem recriar; inicio 04/12 00:00 et; usd750/dia no lote. qa validado com aceite especifico de sete omissoes de api; flags opcionais de sugestao de idade e genero ausentes. utms das duas chaves aceitas na sb/gam sem leitura independente disponivel. report-infra verificado.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-03T22:00:38+00:00"
+      "updated_at": "2026-12-03T22:46:44+00:00"
     },
     {
       "agent": "ares",
@@ -13588,5 +13588,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:23:59+00:00"
+  "updated_at": "2026-12-03T22:46:44+00:00"
 }
