@@ -17,7 +17,7 @@ Antes de `prepare-media`, confirme por preflight read-only a base viva da fonte 
 
 #### Coleta compacta antes do dry-run
 
-- Recolha o ambiente por lista explícita: `HERMES_SESSION_USER_ID`, `HERMES_SESSION_MESSAGE_ID`, `HERMES_SESSION_PARENT_CHAT_ID`, `HERMES_SESSION_THREAD_ID` e `HERMES_SESSION_CHAT_ID`. Não use `startswith('HERMES_SESSION')`: o prefixo também inclui nomes e outros campos que não resolvem a autoridade operacional.
+- Leia a metadata no shell da sessão: `printenv HERMES_SESSION_USER_ID HERMES_SESSION_MESSAGE_ID HERMES_SESSION_PARENT_CHAT_ID HERMES_SESSION_THREAD_ID HERMES_SESSION_CHAT_ID`. Se um kernel auxiliar não enxergar essas variáveis, confira o shell antes de declarar metadata ausente: os processos podem receber ambientes diferentes. Não despeje o ambiente por prefixo. Confronte com o evento Discord; se a ferramenta retornar uma janela de mensagens, selecione pelo ID literal da mensagem acionadora e confira autor, origem e conteúdo, nunca por posição ou recência, pois a janela pode incluir o próprio progresso do agente.
 - Para consultar comandos numa referência extensa, localize o heading exato do branch e extraia somente sua seção. Se houver mais de um trecho necessário, una e deduplique os intervalos antes de imprimir, com orçamento de saída de aproximadamente 5 KB. Não faça um loop que imprima contexto a cada ocorrência de `--input`, `request_id` ou `source_message`: esses tokens aparecem em vários branches e as janelas sobrepostas podem reproduzir quase o documento inteiro.
 - Se a saída já foi truncada e arquivada pela ferramenta, consulte o trecho pertinente do arquivo local indicado; não repita a leitura ampla nem a chamada remota. Isso reduz latência sem substituir gates, preflight ou readback.
 
