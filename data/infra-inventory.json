@@ -2386,6 +2386,30 @@
       "validation": "44 adapter/monitor/owner regression tests PASS; 18 initial existing tests PASS (overlap, not additive). Live exact-alert observer OK/verified=true. Native watcher PID 1206220 unchanged. Canonical monitor zero failures. Skill canonical/mirror SHA256 equal."
     },
     {
+      "id": "dr-full-exact-occurrence-4e7bbebc14436be93b366e26",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "original_authority_message_id": "1527178807168204810",
+      "source_alert_id": "1577984018836754493",
+      "job_id": "f0222c3bfcf0",
+      "slot": "2026-12-03T04:15:00-05:00",
+      "status": "exact_occurrence_guard_validated_backup_pending_capacity",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/mgs-agent/tests/test_continuity_integration.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/dr-resumable-upload-recovery.md"
+      ],
+      "supervisor_sha256": "b88df05f77ef2984772971540a8e0c86ee2639c7c22eafdf02ba8e69367491e1",
+      "evidence": "/root/.hermes/shared/automation-continuity/evidence/4e7bbebc14436be93b366e26/recheck-20261203T100638Z.json",
+      "validation": "77 isolated tests PASS. Later native health cannot resolve the frozen queue incident or its legacy alert. Prior archive and ACK independently verified by GET; no original archive or ACK found.",
+      "report_infra_status": "sent_verified",
+      "report_infra_channel_id": "1498132022634483894",
+      "report_infra_message_id": "1577990455449358387",
+      "native_schedule_changed": false,
+      "backup_replayed": false
+    },
+    {
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
       "business_delivery_message_id": "1572646146399273201",
@@ -78973,8 +78997,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 37174,
-      "modified_at": "2026-12-02T08:41:43-05:00"
+      "size_bytes": 38590,
+      "modified_at": "2026-12-03T05:09:34-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",

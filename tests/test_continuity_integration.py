@@ -76,4 +76,20 @@ class IntegrationTests(unittest.TestCase):
         self.tick();q=Queue(self.db);self.assertEqual(q.open(),[]);q.close()
         self.assertEqual(self.resolver.state['processed']['100']['status'],'done')
 
+    def test_full_dr_legacy_ingress_rejects_later_green(self):
+        alert='1577984018836754493'
+        key='native:zeus:f0222c3bfcf0'
+        self.resolver.state={'last_seen_id':alert,'processed':{alert:{'status':'pending'}}}
+        self.resolver.message={'id':alert,'embeds':[{'fields':[{'name':'Script','value':'`hermes:zeus:f0222c3bfcf0`'}]}]}
+        self.obs={key:dict(status='OK',verified=True,target=key,receipt='monitor-predicate:later PASS',
+                           at=time.time(),slot='2026-12-04T04:15:00-05:00',
+                           source=dict(kind='native',profile='zeus',job_id='f0222c3bfcf0',
+                                       contract_hash='c6127586210aaa2a260e37101c838afc2177211756b2f35b7b9ace9c074a3498'))}
+        self.tick()
+        q=Queue(self.db);self.addCleanup(q.close)
+        rows=q.open();self.assertEqual(len(rows),1)
+        self.assertEqual(self.resolver.state['processed'][alert]['continuity_key'],rows[0]['key'])
+        self.assertNotEqual(self.resolver.state['processed'][alert]['status'],'done')
+        self.assertFalse(self.sent)
+
 if __name__=='__main__':unittest.main()

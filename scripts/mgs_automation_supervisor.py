@@ -24,6 +24,30 @@ BASE=Path('/root/mgs-agent')
 PROFILES=Path('/root/.hermes/profiles')
 AUTHORITY='1569193434189668453'
 
+# Existing incident whose original full backup did not land. A later PASS can
+# prove current producer health, but not delivery of this frozen occurrence.
+FULL_DR_MISSING_OPERATION='4e7bbebc14436be93b366e26'
+FULL_DR_MISSING_ALERT='1577984018836754493'
+FULL_DR_MISSING_SLOT='2026-12-03T04:15:00-05:00'
+FULL_DR_MISSING_CONTRACT='c6127586210aaa2a260e37101c838afc2177211756b2f35b7b9ace9c074a3498'
+
+
+def completion_scope_matches(source, observation, *, operation=None, alert_id=None):
+    observation=observation or {}
+    if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
+        return False
+    if operation!=FULL_DR_MISSING_OPERATION and (alert_id or source.get('alert_id'))!=FULL_DR_MISSING_ALERT:
+        return True
+    receipt=observation.get('receipt')
+    return bool(source.get('contract_hash')==FULL_DR_MISSING_CONTRACT
+                and observation.get('target')=='native:zeus:f0222c3bfcf0'
+                and observation.get('slot')==FULL_DR_MISSING_SLOT
+                and isinstance(receipt,dict) and receipt.get('kind')=='dr_full_exact_occurrence'
+                and receipt.get('operation')==FULL_DR_MISSING_OPERATION
+                and receipt.get('archive_id') and receipt.get('ack_id')
+                and receipt.get('archive_and_ack_get_verified') is True
+                and receipt.get('canonical_local_delivery_verified') is True)
+
 
 def epoch(value):
     try:return datetime.fromisoformat(str(value).replace('Z','+00:00')).timestamp()
@@ -288,7 +312,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         if active(source):
             state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
             q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now));continue
-        matching_scope=not source.get('contract_hash') or bool(obs and (obs.get('source') or {}).get('contract_hash')==source['contract_hash'])
+        matching_scope=completion_scope_matches(source,obs,operation=row['key'])
         if matching_scope and verified_observation(obs) and float(obs.get('at',0))>=row['created']:
             # Confirmed producer readback, never just the worker's final wording.
             q.complete(row['key'],obs,now=now)
@@ -493,7 +517,7 @@ def main(resolver):
             source=dict(observations.get(key,{}).get('source') or {'kind':'alert','profile':'zeus'})
             source.update(alert_id=mid,alert_channel=resolver.CHANNEL_ID,alert_url=resolver.message_url(message))
             obs=observations.get(key)
-            if obs and not prior.get('continuity_key') and verified_observation(obs) and float(obs.get('at',0))>=epoch(prior.get('started_at')) and not original_active(source):
+            if obs and not prior.get('continuity_key') and completion_scope_matches(source,obs,alert_id=mid) and verified_observation(obs) and float(obs.get('at',0))>=epoch(prior.get('started_at')) and not original_active(source):
                 legacy.setdefault('processed',{})[mid]={**prior,'status':'done','outcome':'resolved','evidence':obs,'reconciled_at':time.time()}
                 continue
             row=q.enqueue(key,source,'alert_unresolved')
