@@ -12608,6 +12608,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1577885633886683167",
+      "next_step": "Solicitar substitutos elegíveis para camp8–camp10 ou revisão específica dos anúncios reprovados; obter autorização delimitada para suspender apenas a recuperação pendente 014–023, preservando os objetos e reservas. Na retomada do mesmo pedido, revalidar horário, autoridade, elegibilidade, identidade e dependências pelo runner comum. Não clonar anúncios reprovados nem modificar campanhas anteriores sem autorização.",
+      "objective": "Duplicar 002 na EscalatePower 06 em dez campanhas com vinte vídeos e copy literal, USD20/dia por campanha, COCAP USD0.90, início 03/12/2026 às 00:15 America/New_York",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577885633886683167/dependency-readback.json",
+      "state": "pedido completo em duas mensagens autenticadas. c002 active, 1 ad active e 2 disapproved. dependência de conta: lote 014–023 paused com 19 anúncios disapproved e 1 with_issues, revisão pendente sem decisão posterior; os 4 vídeos exatos camp9/camp10 estão associados a anúncios disapproved desse lote. os 2 vídeos camp8 ainda vinculados a pedido suspenso e anúncios archived. intake e get meta read-only preservados, sem upload, reserva, write de campanha, agendamento ou despacho automático.",
+      "thread_id": "1558134405313200150",
+      "updated_at": "2026-12-03T03:19:12+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13448,5 +13458,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:07:49+00:00"
+  "updated_at": "2026-12-03T03:19:13+00:00"
 }
