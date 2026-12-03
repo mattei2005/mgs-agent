@@ -13,7 +13,7 @@ Use the specific VPS/Hermes references for implementation details; this document
 3. **Critical gates stay exact.** Modifying `/usr`, `/etc`, `/boot`, rebooting, or deleting files requires the `AGENT.md` confirmation with exact current→target state. Scope drift, including reduction or volatile-cache drift, invalidates the confirmation.
 4. **Small, reversible, sequential.** VPS package maintenance closes before Hermes activation when the phases depend on each other. Reboot and gateway cutover use durable external validators; Zeus is never restarted from its own active foreground chain. Before scheduling a detached finalizer that will restart Zeus, deliver the current user-facing reply first, then schedule the silent external job; never leave Rodolfo believing he must answer merely to let an already-authorized cutover continue.
 5. **No success by implication.** `packages installed`, `new boot healthy`, `Hermes staged`, `Hermes activated`, and `cleanup complete` are independent acceptance states.
-6. **Cleanup follows update provenance and the owner’s explicit retention target.** Normally remove update-created residue, not working caches that will refill. When Rodolfo requires only the latest Hermes/VPS maintenance backup, that explicit override replaces the default multi-rollback retention for that operational class: retain the active runtime plus one latest validated backup, freeze every older backup/runtime/launcher in one exact manifest, and keep the task open until the separately confirmed deletion passes readback. Never widen this shorthand to system, site, browser-session, or credential backups unless he names those classes.
+6. **Cleanup follows update provenance and the owner’s explicit retention target.** Review update-created residue rather than ordinary caches that will refill. When Rodolfo specifies latest-only backup retention, identify the named recovery class, prove the retained recovery set, and freeze only eligible older backups in that class. Backup-only language does not authorize runtime or launcher retirement, which requires separate dependency validation and explicit scope. Keep the active runtime and immediate rollback, as well as unrelated backup classes, outside the lot. Close deletion only after exact confirmation and post-action readback.
 7. **One final truth.** Close with live readback, inventory/audit/checkpoint, Git synchronization, and one canonical REPORT-INFRA. The user-facing answer always uses the same status fields below.
 
 ## Phase 0 — Intake and ledger
@@ -131,7 +131,7 @@ Follow the same shared sequence; version-label equality does not eliminate the c
 4. Require clean Git, `fsck`, reverse patch checks, compile, patch guard, regression and profile/config/auth checks.
 5. Activate through the safe detached flow in explicit order, with Zeus last.
 6. Post-activation require launcher/head/version exact, new gateway PIDs, fresh Discord markers, mirrors, operational auth, guard/regression and real smokes.
-7. If any gate fails, rollback to the frozen runtime and report the actual state.
+7. Classify the failed gate before acting. Use the authorized detached rollback for a failed production acceptance gate under the frozen contract. If production acceptance already passed and only the verification harness or governance closure failed, preserve the accepted runtime, fix and rerun the missing check without restarting, and finish the existing receipt. Keep overall status open until validation and reporting readback pass.
 
 ### Protected workload collateral proof
 
@@ -240,7 +240,7 @@ Say **“limpeza concluída”** only when either:
 
 ## Fixed executive response shape
 
-Every plan/status/final answer uses these labels in this order:
+Use these labels, in order, for the consolidated plan and final verdict of a combined maintenance initiative. For a focused follow-up, apply the standing communication rules in `SKILL.md`: read back the exact phase, finish technical work Zeus already owns, and answer only the changed state, the remaining gate, and its owner. Do not repeat the full template at each check-in:
 
 - **Resultado:** success, partial, blocked, or already current.
 - **VPS:** packages/tooling/kernel/reboot state.

@@ -1,5 +1,10 @@
 # Reparo editorial limitado com nova análise nativa
 
+## Candidato estritamente local
+
+- Quando o escopo proibir acesso remoto, vincule o JSON revisado ao ID/locale e à revisão arquivada cruzando recibo, payload, readback e hash raw. Reponha o bloco de imagem arquivado no marcador e exija igualdade byte a byte com o raw de base; se divergir, não afirme identidade de revisão.
+- Entregue candidato e relatório separados, com diff unificado reversível apenas do corpo fonte, SHA-256 do corpo UTF-8 pré/pós e hashes dos arquivos. Corra o validador local do contrato e compare os demais campos, âncoras, números e mídia. Se incluir raw projetado, rotule-o como projeção local, não readback; indicadores heurísticos de frases/seções não são novas notas Yoast nem aprovação editorial ou de publicação.
+
 ## Adaptador local de revisão publicada
 
 - Quando o CLI histórico exige receipt de criação/draft, não enfraqueça nem regrave esses gates. Construa um orquestrador task-local com revisão independente final por ID/hash, importando transporte, reconciliação, preservação, helper DOM e scorer originais com pins. Restrinja o PHP derivado à rota de scores e remova writers de taxonomia; não implante componente novo.
@@ -9,6 +14,7 @@
 
 - Faça GET exato `context=edit` e snapshot por ID de post, mídia, source, payload, receipt, postmeta, indexable e língua nativa antes de editar; isso separa alterações editoriais de alterações produzidas pelo salvamento.
 - Leia os artigos completos e assessments individuais antes de selecionar frases. Converta passivas somente quando o agente estiver claro; conecte relações lógicas reais, sem preencher conectivos para atingir percentuais.
+- Quando o escopo for somente um candidato local sem notas, use apenas as pesquisas relevantes do Researcher no idioma (por exemplo, `getSubheadingTextLengths` e `getSentenceBeginnings`) para localizar o problema e verificar a edição. Identifique separadamente o HTML renderizado histórico e o corpo local com marcador; não execute os assessors nem chame essa comparação de nova análise nativa. Vincule o diff aos SHA-256 dos dois arquivos e corpos e teste ida e volta byte a byte.
 - Preserve valores, qualificadores legais, links, tags HTML e atributos. Teste `source.body_html` com marcador de imagem recomposto contra `payload.content` e o raw do readback, em vez de comparar hashes de representações diferentes.
 - Envie somente `content` pelo cliente aprovado e releia o mesmo alvo antes de reconciliar arquivos. Compare todos os campos protegidos e o objeto de mídia. Uma exceção autorizada para `comment_status` legado vazio→`closed` deve aceitar somente essa normalização, nunca enviá-la manualmente nem restaurar vazio.
 - Após cada rodada aplicada, reconcilie source/payload/receipt e gere manifesto novo com hashes atuais e workdir novo. Não altere manifests, releases ou QA aprovado históricos para encaixar conteúdo novo.
