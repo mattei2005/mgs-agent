@@ -21,8 +21,8 @@ if partial:
   m=d.meta(x['id']);assert m['id']==x['id'] and m['name']==x['name'] and m['trashed'] is False
   if compat.verify(d,m,asset,job) is True:return x,True
   parents=m.get('parents',[])
-  assert len(parents)==1 and d.relative_parent(parents[0],b.SOURCE_ROOT)=='SHEIN_US_EN/VID/99_LEGACY'
-  assert not any(a.get('type')=='anyone' for a in m.get('permissions',[]))
+  assert len(parents)==1 and d.relative_parent(parents[0],b.SOURCE_ROOT)==['SHEIN_US_EN','VID','99_LEGACY']
+  assert not any(a.get('type') in ('anyone','domain') for a in m.get('permissions',[]))
   h=d.hashes(x['id']);assert h['sha256']==x['raw_sha256'] and h['md5']==x['md5Checksum'] and h['size']==x['size']
   assert d.meta(x['id'])==m
   return x,False
