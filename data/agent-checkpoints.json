@@ -1043,12 +1043,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1577820291290107986",
-      "next_step": "20/32 auditados e mapa publicado/relido nas mensagens 1577824934951129129, 1577831758953586791 e 1577840655399522446. 4 originais no staging aguardam preservação e 8 na entrada. Relato 1577840502877724753. Rodolfo: autorizar reconciliação isolada do intent da geração 1AXSHxSxs1sXc0ezco2Wfc1FGVTBptZYF no mesmo destino, exigindo evidência nativa da tentativa antes de qualquer movimento; manter journal, IDs e checksums, sem mudança de guard/ACL/agenda. Depois retomar request 97653ee7b4b1f816c8c0c8fcb77a6cb7 e publicar somente 12 linhas não entregues.",
+      "next_step": "Reconciliar somente o intent da geração 1AXSHxSxs1sXc0ezco2Wfc1FGVTBptZYF no destino congelado, com evidência nativa da tentativa; releitura confirma parent original, versão 1 e ausência de recibo. Não repetir PATCH nem alterar journal, ACL ou guard. Após liberação, confirmar preservação dos 8 originais, consumir as 4 fontes restantes do mesmo request 97653ee7b4b1f816c8c0c8fcb77a6cb7 pelo monitor e auditar 32/32; na thread original publicar só o saldo não comunicado após readback das partes anteriores.",
       "objective": "Tratar 32 vídeos SHEIN US EN e entregar em VID/01_READY comum preservando os originais.",
       "source": "discord:1185714635991679006/1516887105543077949/1577820291290107986",
-      "state": "blocked",
+      "state": "blocked: 28/32 com intake completo; 20 originais preservados por mesmo id e já comunicados na origem; 8 originais no legacy do staging aguardando preservação; 4 fontes intactas no upload manual. batch 9b0c4edb0d350671ac3833742f5f362b com estoque raw/clean verificado por bytes, mapa local e sem nova publicação. o novo saldo substitui o checkpoint anterior de 24/32 tratados.",
       "thread_id": "1577820291290107986",
-      "updated_at": "2026-12-03T00:15:45+00:00"
+      "updated_at": "2026-12-03T05:10:18+00:00"
     },
     {
       "agent": "zeus",
@@ -5984,12 +5984,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1577864781182795937",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "Concluido;nenhuma recorrencia.",
       "objective": "Pausar 69 campanhas nominais Yolokfx08 G006 e reativar3dezembro2026 00hEST status-only",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577864781182795937/activation.json",
-      "state": "scheduled:69/69 paused por get integral; 69 aptas; reativacao 3 dezembro 2026 00h00 est; one-shot e auditoria pos-write validados",
+      "state": "complete_activated:69/69 active por get integral;invariantes preservados",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-03T02:14:48+00:00"
+      "updated_at": "2026-12-03T05:14:18+00:00"
     },
     {
       "agent": "ares",
@@ -5997,9 +5997,9 @@
       "next_step": "Conferir recibo Meta e excecoes do mesmo pedido",
       "objective": "Orcamento diario USD 25 e ativacao nominal de 16 campanhas Yolokfx Conta 02 em 03/12/2026 00h10 EST",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577896349066596423/activation.json",
-      "state": "scheduled: 16/16 com budget us$25; 11 ativadas/planejadas nesta fase",
+      "state": "complete_activated: 16/16 com budget us$25; 16 ativadas/planejadas nesta fase",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-03T04:06:14+00:00"
+      "updated_at": "2026-12-03T05:11:35+00:00"
     },
     {
       "agent": "ares",
@@ -6017,9 +6017,9 @@
       "next_step": "Preservar coortes disjuntas e conferir readback Meta do mesmo pedido.",
       "objective": "Ajuste diário US$25 e ativação de 5 campanhas adicionais Yolokfx 02 às 00h10 EST",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577899666312528023/activation.json",
-      "state": "scheduled: 5/5 orçamentos confirmados em us$25; 4 ativas/planejadas na fase",
+      "state": "complete_activated: 5/5 orçamentos confirmados em us$25; 5 ativas/planejadas na fase",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-03T04:14:53+00:00"
+      "updated_at": "2026-12-03T05:12:11+00:00"
     },
     {
       "agent": "zeus",
@@ -13488,5 +13488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:30:38+00:00"
+  "updated_at": "2026-12-03T05:14:19+00:00"
 }
