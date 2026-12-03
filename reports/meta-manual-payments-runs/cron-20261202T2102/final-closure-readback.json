@@ -1,0 +1,22 @@
+{
+  "closure": {
+    "status": "partial_state_contract_inventory_checkpoint_audit_readback_pass",
+    "business_refresh_complete": false,
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T2102/partial-financial-validation.json",
+    "inventory_id": "meta-manual-payments-cron-20261202T2102",
+    "report_infra_status": "pending_post",
+    "next_step": "Await human authentication, then validate same target Chrome PC1 and reconcile only missing H/D for this slot under a single writer or collect fresh on the unchanged recurring job. Do not treat historical H/D as refreshed."
+  },
+  "administrative_report": {
+    "channel_id": "1498132022634483894",
+    "message_id": "1577869093103599738",
+    "status": "sent_verified",
+    "verified_at": "2026-12-02T21:09:15.584773-05:00",
+    "embed_only": true,
+    "no_mentions": true,
+    "no_business_delivery_sent_by_tool": true
+  },
+  "inventory_readback": true,
+  "business_refresh_complete": false,
+  "notice_transport": "cron_auto_final_only"
+}

@@ -5984,12 +5984,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1577864781182795937",
-      "next_step": "Concluir pausa nominal e preparar reativacao pontual do mesmo request",
+      "next_step": "Preparar e validar reativacao3dezembro2026 00hEST, mesmos IDs",
       "objective": "Pausar 69 campanhas nominais Yolokfx08 G006 e reativar3dezembro2026 00hEST status-only",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577864781182795937/activation.json",
-      "state": "pause_pending",
+      "state": "paused_activation_pending",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-03T01:52:32+00:00"
+      "updated_at": "2026-12-03T02:04:13+00:00"
     },
     {
       "agent": "zeus",
@@ -11391,10 +11391,10 @@
       "id": "meta-manual-payments-digital-trust",
       "next_step": "Await human authentication, then validate same target Chrome PC1 and reconcile only missing H/D for this slot under a single writer or collect fresh on the unchanged recurring job. Do not treat historical H/D as refreshed.",
       "objective": "Atualização financeira recorrente ativa, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T1402/partial-financial-validation.json",
-      "state": "scheduled 2026-12-02t14:02:00-05:00 partial, waiting for confirmed meta passkey in approved chrome/pc1. validated active scope 52 and c/g/i/j; invoice period moved from 2026-10-01 to 2026-11-01 after canonical gate cleared, 34 pending in scope; 0 fresh h, 35 historical h preserved; 6 current d events await proof. other tabs and browser tabs unchanged, no payment/billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261202T2102/partial-financial-validation.json",
+      "state": "scheduled 2026-12-02t21:02:00-05:00 partial, waiting for confirmed meta passkey in approved chrome/pc1. validated active scope 52 and c/g/i/j; live closed generated invoice period 2026-11-01 confirmed, 34 pending in scope; 0 fresh h, 35 historical h preserved; 8 current d events await proof. other tabs and browser tabs unchanged, no payment/billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-02T19:12:23+00:00"
+      "updated_at": "2026-12-03T02:08:13+00:00"
     },
     {
       "agent": "zeus",
@@ -13418,5 +13418,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T01:52:32+00:00"
+  "updated_at": "2026-12-03T02:08:13+00:00"
 }
