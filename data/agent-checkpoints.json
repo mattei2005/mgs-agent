@@ -10809,12 +10809,12 @@
     {
       "agent": "zeus",
       "id": "hermes-gpt62-rollout-20261202",
-      "next_step": "O controlador externo aguarda o handoff exato na thread, ativa Ares → Atena → Zeus, valida e publica o veredito. Não iniciar outro executor.",
-      "objective": "Hermes: ativar o lote congelado de 19.151 commits nos três gateways",
+      "next_step": "Verificar a causa no recibo; não reexecutar o cutover às cegas.",
+      "objective": "Hermes: lote autorizado com 19.151 commits e reinício de três gateways",
       "source": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
-      "state": "preflight_pass_armed",
+      "state": "activated_validated_closure_pending",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T14:46:59+00:00"
+      "updated_at": "2026-12-03T14:52:32+00:00"
     },
     {
       "agent": "zeus",
@@ -13498,5 +13498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:46:59+00:00"
+  "updated_at": "2026-12-03T14:52:32+00:00"
 }

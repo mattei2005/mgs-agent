@@ -74964,17 +74964,36 @@
       "agent": "zeus",
       "thread_id": "1577695660730486892",
       "authority_message_id": "1578057603550814320",
-      "status": "waiting_for_delivered_handoff",
+      "status": "activated_validated_closure_pending",
       "controller_sha256": "2ee8c09c63d12ea0e03057b322da643e8db17e9744ac55622395eea9590ebed4",
       "rollback_db_backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577938928885960705",
-      "gateway_results": {},
+      "gateway_results": {
+        "ares": {
+          "pid": "3228835",
+          "code_sha": "a4c271d87b19b835504a35219aca638668cd643e",
+          "canary_ok": true,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T144708Z-3228573.log"
+        },
+        "atena": {
+          "pid": "3229716",
+          "code_sha": "a4c271d87b19b835504a35219aca638668cd643e",
+          "canary_ok": true,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T144800Z-3229431.log"
+        },
+        "zeus": {
+          "pid": "3230635",
+          "code_sha": "a4c271d87b19b835504a35219aca638668cd643e",
+          "canary_ok": true,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T144855Z-3230315.log"
+        }
+      },
       "target": "b2ae3c05b1254093160bc0092f8121a02280fdee",
       "candidate_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
-      "active_runtime_port": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
-      "report_message_id": null,
-      "report_readback": false,
+      "active_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+      "report_message_id": "1578061386846703627",
+      "report_readback": true,
       "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
-      "updated_at": "2026-12-03T14:46:58.874777+00:00"
+      "updated_at": "2026-12-03T14:52:34.212883+00:00"
     }
   ],
   "profile_skill_references": [
