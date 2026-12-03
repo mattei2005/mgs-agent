@@ -1043,12 +1043,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1577820291290107986",
-      "next_step": "Supersede a retomada baseada só no parent/versão: reconciliar a tentativa nativa exata e validar recuperação autorizada que cubra todos os membros vivos e preserve acessos, sem repetir PATCH nem alterar intent/snapshot. Após liberação e readback, confirmar preservação dos 8 originais, continuar somente as 4 fontes restantes do request 97653ee7b4b1f816c8c0c8fcb77a6cb7 e auditar 32/32. Evidência: data/ares/creative-ops/executions/intake-1577820291290107986/maintenance-reconciliation-1995869.json.",
+      "next_step": "Após saída do monitor deste mesmo executor, conferir o estado da manutenção e auditar os originais e o mapa do batch 8442f5c6f79047394143de7f261b342b. Não interpretar complete como retirada do staging.",
       "objective": "Tratar 32 vídeos SHEIN US EN e entregar em VID/01_READY comum preservando os originais.",
-      "source": "discord:1185714635991679006/1516887105543077949/1577820291290107986",
-      "state": "bloqueado: 28/32 no intake canônico; 20 originais preservados e já comunicados, 8 originais no legacy de staging e 4 fontes intactas em upload manual. geração 1axshxsxs1sxc0ezco2wfc1fgvtbptzyf no parent original, versão 1; destino vazio e sem recibo. snapshot cobre 8 de 16 binários vivos; 4 pares raw/clean fora dele, hashes conferidos.",
+      "source": "data/ares/creative-ops/executions/intake-1577820291290107986/cron-complete-8442f5c6f79047394143de7f261b342b.json",
+      "state": "em execução: 32/32 fontes concluídas no intake canônico e request complete; último lote com quatro pares verificados no arquivo e estoque. preservação nativa dos originais ainda não foi fechada.",
       "thread_id": "1577820291290107986",
-      "updated_at": "2026-12-03T07:32:39+00:00"
+      "updated_at": "2026-12-03T22:22:05+00:00"
     },
     {
       "agent": "zeus",
@@ -2233,12 +2233,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1578169515957817498",
-      "next_step": "Validar identidades Meta e publishers SB, coletar fontes novas e capturar RPS visível.",
+      "next_step": "Concluído; não reenviar. Atraso GAM/SB n/d nas sete contas. Boostingecon e Escalatepower sem atividade no recorte. Campanhas e agendas preservadas.",
       "objective": "Gerar sete Intradays G006 com resumo financeiro nas threads vinculadas; somente leitura Meta/SB",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578169515957817498/request.json",
-      "state": "authorized;7pairs;destinations_get_verified;zero_meta_writes",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1578169515957817498/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;197campaigns;49integralparts+7summaries;56unique_messages;cutoff2026-12-03_17:05-17:05_utc-05:00;usd;zero_meta_writes;273_archive_files_hashes_verified",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-03T22:05:02+00:00"
+      "updated_at": "2026-12-03T22:17:21+00:00"
     },
     {
       "agent": "ares",
@@ -13588,5 +13588,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T22:05:02+00:00"
+  "updated_at": "2026-12-03T22:22:05+00:00"
 }
