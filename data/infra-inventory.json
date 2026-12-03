@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-03T12:53:02-05:00",
+    "updated_at": "2026-12-03T12:53:38-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -75073,7 +75073,7 @@
       "id": "ZEUS-FINANCE-GAM-LOCAL-DUMP-CLEANUP-1578105658065158240",
       "agent": "zeus",
       "type": "finance_gam_duplicate_backup_cleanup_preflight",
-      "status": "aguardando_confirmacao_critica",
+      "status": "completed_validated",
       "thread_id": "1577695660730486892",
       "source_message_id": "1578105658065158240",
       "manifest": "/root/.hermes/secure-backups/finance-duplicate-gam-1578105658065158240/manifest.json",
@@ -75082,9 +75082,14 @@
       "retained_local": 4,
       "retained_remote_verified": 17,
       "estimated_reclaim_bytes": 3764523008,
-      "removed": 0,
-      "report_message_id": "1578106423970111509",
-      "report_readback": true
+      "removed": 16,
+      "report_message_id": "1578107670945071236",
+      "report_readback": true,
+      "approval_message_id": "1578106754242187339",
+      "final_result": "/root/.hermes/secure-backups/finance-duplicate-gam-1578105658065158240/final-result.json",
+      "final_result_sha256": "97428fd4901f7a8fcb57181fe18138ed059974029ddb368186988f8904de64f4",
+      "observed_free_delta_bytes": 3764514816,
+      "updated_at": "2026-12-03T17:56:28.837039+00:00"
     }
   ],
   "profile_skill_references": [
@@ -83285,8 +83290,8 @@
     {
       "path": "/root/mgs-agent/data/hermes-memory-capacity-state.json",
       "size_bytes": 7404,
-      "md5": "7aab60e138b00aadb6c631e6887fba45",
-      "modified_at": "2026-12-03T12:44:02-05:00"
+      "md5": "38d46141f5a1ef747913784b0e8c0352",
+      "modified_at": "2026-12-03T12:54:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-mgs-patch-watchdog-state.json",
@@ -83303,14 +83308,14 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 140194,
-      "md5": "d82bbb8c1183357934a81b9f51c9125b",
-      "modified_at": "2026-12-03T12:53:01-05:00"
+      "md5": "3a9eea566599127156f58d1524c66416",
+      "modified_at": "2026-12-03T12:54:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
       "size_bytes": 358,
-      "md5": "be5ae365ca8136cc2606cd4724ea251c",
-      "modified_at": "2026-12-03T12:53:01-05:00"
+      "md5": "bcd3944994ab2e984f5b0975a12be3e5",
+      "modified_at": "2026-12-03T12:54:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -83405,8 +83410,8 @@
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
       "size_bytes": 4029144,
-      "md5": "4876133907915b58f850ec91103243c9",
-      "modified_at": "2026-12-03T12:51:31-05:00"
+      "md5": "1bde9ed4757fc71d839f930f6d121948",
+      "modified_at": "2026-12-03T12:53:36-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -83440,9 +83445,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14279,
-      "md5": "b1bda0eb2f1c42a603c08fee375a1360",
-      "modified_at": "2026-12-03T12:52:57-05:00"
+      "size_bytes": 14288,
+      "md5": "6593ca38944d79f03c144da486eae1b1",
+      "modified_at": "2026-12-03T12:53:56-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -84190,9 +84195,9 @@
     },
     {
       "path": "/root/mgs-agent/data/zeus-learning-origin-state.json",
-      "size_bytes": 67499,
-      "md5": "e401d606ccb02e6600e75438a32a9c5b",
-      "modified_at": "2026-12-03T11:44:38-05:00"
+      "size_bytes": 67529,
+      "md5": "32eec841bd6255018e77dcb385e8c5dd",
+      "modified_at": "2026-12-03T12:53:37-05:00"
     },
     {
       "path": "/root/mgs-agent/data/zeus-startup-promotion-fix-state.json",
