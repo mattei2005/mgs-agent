@@ -33,6 +33,8 @@ compressed filesystem archive
 
 Do not use an arbitrary `3× + fixed large reserve` gate. It can reject a safe run after a large valid archive already occupies disk. Recalculate after every partial attempt from current `df` plus the exact artifacts already present.
 
+For the canonical full MGS DR producer, measure the staging filesystem under the backup lock. Estimate initial demand from the last valid full receipt's component ZIPs/dump, stored outer ZIP and encrypted copy, which coexist, plus an explicit filesystem reserve. Recheck pending allocations from measured component sizes before outer ZIP creation and the actual outer ZIP size before encryption; do not count already allocated files again. A low-space rejection is failure containment, not restored coverage. After ENOSPC, reconcile the exact slot's workspace, slot journal, Drive objects and ACK before any retry; a fresh backup cannot recreate a missing historical snapshot, and an hourly or later daily success does not certify it.
+
 For a live database, require transactional table engines before using `--single-transaction`. If nontransactional engines are present, stop and obtain a controlled consistency plan rather than pretending a nonlocking dump is a coherent snapshot.
 
 Hash a bounded static-code set before backup—core, plugins, mu-plugins, themes, `wp-config.php`, and root PHP entrypoints—so cache/content churn does not make the production-integrity gate meaningless.
