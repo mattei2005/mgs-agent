@@ -74959,12 +74959,41 @@
       "report_infra_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T0802/report-infra-readback.json"
     },
     {
+      "id": "hermes-watchdog-native-pm-testenv-5d898feac997a24240f0637f",
+      "type": "hermes_watchdog_test_environment_recovery",
+      "agent": "zeus",
+      "job_id": "44671121f3cc",
+      "thread_id": "1511521657922261082",
+      "authority_message_id": "1569193434189668453",
+      "status": "wrapper_recovered_native_verification_pending",
+      "runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+      "test_environment_selection": "/root/.hermes/installs/6bbdbb6ce04d6961/test-environment/active.json",
+      "test_environment_generation": "gen-03750e69829a472fac08b6bc4e6d5eae",
+      "test_environment_inputs": "8494b18cb4b33bcde90550de01fda55ed066a5707a24111c0a95483e0718ec51",
+      "test_extras": [
+        "all",
+        "discord"
+      ],
+      "test_groups": [
+        "dev",
+        "test"
+      ],
+      "wrapper_tests_passed": 742,
+      "wrapper_tests_failed": 0,
+      "recovery_notice_get_verified": "1578071862011891713",
+      "report_infra_message_id": "1578072284948725811",
+      "report_infra_get_verified": true,
+      "native_next_run_at": "2026-12-03T16:21:09.534839-05:00",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/5d898feac997a24240f0637f/watchdog-recovery-checkpoint.json",
+      "updated_at": "2026-12-03T10:34:35-05:00"
+    },
+    {
       "id": "hermes-expanded-cutover-1578057603550814320",
       "type": "hermes_authorized_runtime_activation",
       "agent": "zeus",
       "thread_id": "1577695660730486892",
       "authority_message_id": "1578057603550814320",
-      "status": "activated_validated_closure_pending",
+      "status": "activated_validated",
       "controller_sha256": "2ee8c09c63d12ea0e03057b322da643e8db17e9744ac55622395eea9590ebed4",
       "rollback_db_backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577938928885960705",
       "gateway_results": {
@@ -74990,10 +75019,10 @@
       "target": "b2ae3c05b1254093160bc0092f8121a02280fdee",
       "candidate_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
       "active_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
-      "report_message_id": "1578061386846703627",
+      "report_message_id": "1578072481883750410",
       "report_readback": true,
       "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1578057603550814320/final-status.json",
-      "updated_at": "2026-12-03T14:52:34.212883+00:00"
+      "updated_at": "2026-12-03T15:36:39.209391+00:00"
     }
   ],
   "profile_skill_references": [
