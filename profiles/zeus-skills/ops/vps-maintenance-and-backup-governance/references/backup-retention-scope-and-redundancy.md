@@ -24,7 +24,7 @@ Include, when present:
 - retired-agent or deactivated archives outside normal backup roots;
 - offsite backup state separately from local disk usage.
 
-Avoid double counting nested sets: either total a root or its children, not both in the grand total.
+For a size-only inventory, start with `df -B1` and `du -x -B1 -d 1 -- <backup roots>` in one invocation to locate dedicated local backup sets. Then scan the application workdirs and reports revealed by that census for standalone recovery payloads; prune already-counted roots, mounts, and symlinks. Classify generic names like `before.dump` using producer context and a format check: for PostgreSQL custom-format archives, compare exactly the first five bytes to `b'PGDMP'` without logging file contents. This identifies the format, not integrity or restore readiness. Build the additive total from one metadata ledger using `st_blocks * 512` and distinct `(st_dev, st_ino)` across both passes; count a root or its children, never both. Keep mixed or unclassified workspaces and offsite copies out of the confirmed local-backup total, and convert units only after summing exact bytes.
 
 Define the counting unit before reporting an exhaustive backup inventory: distinguish complete VPS recovery points, operational recovery sets, individual backup files, empty containers and filename-only matches. Group the executive list by purpose while retaining every exact member in the detailed ledger; never present hundreds of small rollback entries as hundreds of complete VPS backups. Separate provider/offsite inventories from local disk usage because removing an off-host recovery point does not reclaim guest filesystem space.
 

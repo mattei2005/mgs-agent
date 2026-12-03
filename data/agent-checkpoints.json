@@ -9898,6 +9898,16 @@
     },
     {
       "agent": "atena",
+      "id": "atena-seo245-1578087044838850662",
+      "next_step": "Aguardar aval nesta origem. Após autorização, confirmar cotas, abrir manifesto nominal, executar checagem somente leitura e iniciar piloto somente nos recortes liberados; isolar dependências",
+      "objective": "Planejar o lote SEO245 com critérios do SEO100, produção em ondas e QA por artigo",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/plano-proposto-v1.md",
+      "state": "aguardando aprovação da raquel; saldo canônico reconciliado e plano proposto; produção, mídia, rascunhos, publicação e taxonomia não iniciados",
+      "thread_id": "1578087044838850662",
+      "updated_at": "2026-12-03T16:38:11+00:00"
+    },
+    {
+      "agent": "atena",
       "id": "atena-spazio-editorial-rewrite-20260930",
       "next_step": "Closed. Keep noindex unchanged until Rodolfo separately decides indexation. Any later metadata-only cleanup for the seven service custom posts must use an authorized path that can edit protected Yoast post meta; it is not required for the completed content replacement.",
       "objective": "Rewrite, publish and validate 13 English institutional/SEO pages for Spazio while preserving URLs, layout/media, CTAs/tracking scope and frontend noindex.",
@@ -13518,5 +13528,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:13:23+00:00"
+  "updated_at": "2026-12-03T16:38:11+00:00"
 }
