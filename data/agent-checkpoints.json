@@ -2222,6 +2222,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1578095829896663091",
+      "next_step": "Confirmar data, moeda e escopo ao vivo; coletar e validar relatórios antes de publicar.",
+      "objective": "Gerar sete Intradays G006 com resumo financeiro nas threads vinculadas; somente leitura Meta/SB",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578095829896663091/request.json",
+      "state": "initialized_7_bindings_verified",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-03T17:11:00+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -9899,12 +9909,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Revisar as faixas exclusivas seo245-001 a seo245-030 pelo brief local, produzir mídia e liberar WordPress por canário com QA integral; em paralelo isolar camada da divergência EN e resolver rota localizada de menu sem tocar acervo nem idiomas alheios; integrar planilha e provas por objeto",
+      "next_step": "Ao retornar a unidade de redação, validar arquivos e fontes por ID, revisão independente e visual, canário WordPress/Yoast por combinação e QA antes das ondas. Separar o canário de cache pontual /en/ do diagnóstico das duas listagens Marevelx, e desenhar vinculação ES sem afetar MX. Atualizar planilha e histórico por leitura exata",
       "objective": "Executar e validar SEO245: piloto de 30 e saldo de 215 em ondas",
       "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/manifesto-v2.json",
-      "state": "aprovado por raquel em 1578091681721352256; 245 slots, 30 piloto 215 posteriores; planilha criada com readback; pesquisa e corpus do piloto iniciados; wp editor verificado em cinco portais piloto e nos dois portais da taxonomia; canário en marevelx alterou só o vínculo do menu e foi relido no wp, mas página pública normal ainda diverge; es marevelx não alterado, es/mx xyvlov compartilha menu; nenhum post publicado",
+      "state": "raquel reafirmou execução em 1578095025118511125; piloto local em quatro faixas exclusivas, planilha 245 relida; transporte nativo e 8 categorias do piloto confirmados em 5 portais. marevelx en: vínculo salvo, divergência pública comprovadamente cópia wpfc de /en/; nenhuma renovação sem alvo exato confirmado. marevelx es preservado. xyvlov: /es/ e /mx/ compartilham menu; sem mudança no menu compartilhado. nenhum post novo publicado nesta fase",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-03T17:03:52+00:00"
+      "updated_at": "2026-12-03T17:11:01+00:00"
     },
     {
       "agent": "atena",
@@ -13528,5 +13538,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T17:03:52+00:00"
+  "updated_at": "2026-12-03T17:11:01+00:00"
 }
