@@ -5992,6 +5992,26 @@
       "updated_at": "2026-12-03T02:14:48+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1577896349066596423",
+      "next_step": "Conferir recibo Meta e excecoes do mesmo pedido",
+      "objective": "Orcamento diario USD 25 e ativacao nominal de 16 campanhas Yolokfx Conta 02 em 03/12/2026 00h10 EST",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577896349066596423/activation.json",
+      "state": "scheduled: 16/16 com budget us$25; 11 ativadas/planejadas nesta fase",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-03T04:06:14+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1577897356672630981",
+      "next_step": "Preparar e validar reativacao3dezembro2026 00h10 EST, mesmos IDs",
+      "objective": "Pausar 30 campanhas nominais Yolokfx08 G006 e reativar3dezembro2026 00h10 EST status-only",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577897356672630981/activation.json",
+      "state": "paused_activation_pending",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-03T04:06:45+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SNAP-CORE22-AUTO-1566497067512369283",
       "next_step": "Nenhum:2987 ativa;2955 retida para rollback; Livepatch saudável; PIDs dos agentes iguais; sem reboot; Snap sem candidatos. Observadores d476a2649595 e f17da87f7d57 concluídos/desabilitados sem próximo disparo; histórico automático supersedido pela execução manual.",
@@ -12609,12 +12629,12 @@
     {
       "agent": "ares",
       "id": "shein-1577885633886683167",
-      "next_step": "Aguardar dois substitutos elegíveis em cada grupo camp8, camp9 e camp10. Manter input/relógio e escopo originais, revalidar início, autoridade, mídia, origem e dependências antes do runner comum. Não repetir autorização de suspensão já cumprida.",
-      "objective": "Duplicar C002 na EscalatePower 06 em dez campanhas; US$20/dia por campanha, COCAP US$0.90 e início 03/12/2026 às 00h15 America/New_York",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577885633886683167/suspend-predecessor-1577893672618557463/receipt.json",
-      "state": "dez grupos registrados em duas mensagens autenticadas. autorização curta 1577893672618557463 aplicada apenas à suspensão da recuperação c014–023; plataformas/campanhas antigas inalteradas. permanecem seis reservas: dois vídeos camp8 de outro lote suspenso e quatro vídeos camp9/camp10 ligados a anúncios reprovados do lote antigo. nenhuma cópia, upload, despacho ou agendamento deste pedido.",
+      "next_step": "Executar somente input efetivo pelo preparador, dry-run e runner SHEIN comuns; validar QA, status e UTMs por readback do mesmo lote.",
+      "objective": "Duplicar C002 na EscalatePower 06 em dez campanhas, USD20/dia por campanha, COCAP USD0.90, início 03/12/2026 00:15 New York",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1577885633886683167/amendment-1577896594789892130/authority.json",
+      "state": "emenda 1577896594789892130 autenticada e aplicada somente aos grupos 8–10: silicone teether pv_001/002, dj controller nv_001/pv_003 e baby pillow pv_003/004. 20 linhagens únicas verificadas no drive/meta e gate de dependências vazio. grupos 1–7, fonte, orçamento, lance, data, id e relógio originais preservados. sem writes meta neste preflight.",
       "thread_id": "1558134405313200150",
-      "updated_at": "2026-12-03T03:53:47+00:00"
+      "updated_at": "2026-12-03T04:02:15+00:00"
     },
     {
       "agent": "ares",
@@ -13458,5 +13478,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:53:47+00:00"
+  "updated_at": "2026-12-03T04:06:45+00:00"
 }

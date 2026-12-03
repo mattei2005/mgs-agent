@@ -2,6 +2,10 @@
 
 Use após cada linha terminal e novamente ao fechar um lote cuja recuperação tenha demorado. Este é um procedimento de leitura e consolidação; não cria objetos, não ativa campanhas e não substitui o QA central.
 
+## Conferência pontual de início solicitada pelo operador
+
+Para pedido expresso de aviso no lançamento, não confunda horário do verificador com `start_time` nem agendamento da leitura com campanha agendada. Quando a política permitir uma verificação diferida avulsa, isole a leitura do writer, com `no_agent=true`, execução única e janela absoluta. Congele a identidade do pedido, derive só os IDs comprovados dele e exclua a fonte; coorte vazia significa sem criação confirmada, não um filtro Meta vazio. Verifique hierarquia eficaz e impressões no fuso da conta; ausência de impressões não prova rejeição. Entregue só a exceção pela identidade da origem, com nonce e GET, sem envelope do scheduler. Teste dry-run sem postagem, exclusão da fonte, sucesso silencioso e alerta parcial; confirme por readback a agenda, não a entrega futura.
+
 ## 1. Consolidar cada linha antes de avançar
 
 Leia o state, o checkpoint e as árvores finais da mesma identidade determinística. Normalize coleções Graph pela lista `data`, conservando o envelope original para helpers que o exigem. Confira conta, quantidade de campanhas e anúncios, budget, estratégia/cap, horário, status e lineage contra a fonte daquela linha. Fontes diferentes podem ter cardinalidades e lances diferentes. Em `activation_result.trees`, leia os campos do pai em `tree['campaign']`, não no topo. Os filhos da projeção terminal podem não trazer `campaign_id`; confira hierarquia pelos edges e cruzamento dos `adset_id` e dos IDs do checkpoint, e valide `campaign_id` no GET fresco que inclua esse campo. Não transforme uma lacuna da projeção local em falha do writer nem reexecute um subpedido já terminal para preencher a lacuna.

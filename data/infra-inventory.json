@@ -1190,6 +1190,20 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "shein-088-delivery-check-1577898582298857554",
+      "type": "bounded_read_only_delivery_verification",
+      "agent": "ares",
+      "authority_message_id": "1577898582298857554",
+      "thread_id": "1558134703565967394",
+      "job_id": "57c381298147",
+      "next_run_at": "2026-12-03T00:25:00-05:00",
+      "expires_at": "2026-12-03T01:25:00-05:00",
+      "receipt": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/delivery-watch-registration.json",
+      "script": "/root/.hermes/profiles/ares/scripts/shein-088-verificacao-1577898582298857554.py",
+      "status": "one_shot_readback_verified",
+      "business_writes": 0
+    },
+    {
       "id": "sb-token-monitor-recovery-30a0fa5072c640801ae68885",
       "type": "scoped_monitor_recovery",
       "agent": "zeus",
@@ -74730,6 +74744,34 @@
           "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577864781182795937-finalize.py",
           "size_bytes": 5382,
           "sha256": "e1f3377645baca8ff37ceaba5e42885289c97eae2879d4f21e011fc41b0b9c5b"
+        }
+      ]
+    },
+    {
+      "id": "shein-status-1577896349066596423",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "status": "SCHEDULED",
+      "source_message_id": "1577896349066596423",
+      "source_thread_id": "1558134300325716050",
+      "account_id": "1583000095650153",
+      "business_target": "2026-12-03T00:10:00-05:00",
+      "scheduler_job_id": "c4a4cdddf100",
+      "physical_start": "2026-12-03T00:08:15-05:00",
+      "budget_confirmed": 16,
+      "scheduled_count": 11,
+      "tests_passed": 14,
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1577896349066596423/activation.json",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577896349066596423.py",
+          "size_bytes": 19406,
+          "sha256": "f40a9440f49fddf02da48e47e36589b187e18181a889d012d6f4c77327c803ac"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1577896349066596423-audit.py",
+          "size_bytes": 12632,
+          "sha256": "136d296dc5b221570e5dbd93010368c3829de92b93839d429b43e5ec48c03b42"
         }
       ]
     }
