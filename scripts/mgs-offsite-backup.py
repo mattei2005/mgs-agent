@@ -41,6 +41,7 @@ ENV_PATH = REPO / ".env"
 HERMES = Path("/root/.local/bin/hermes")
 FOLDER_MIME = "application/vnd.google-apps.folder"
 DRIVE_SCOPE = "https://www.googleapis.com/auth/drive"
+FULL_BACKUP_RESERVE_BYTES = 2 * 1024**3
 MGS_DATA_SUFFIXES = {
     "", ".json", ".jsonl", ".db", ".sqlite", ".csv", ".tsv", ".md",
     ".txt", ".yaml", ".yml", ".toml", ".py", ".sh", ".bash", ".js",
@@ -811,6 +812,44 @@ def materialize_finance_restore(dump_path: Path, database: str, *, drop_after_su
     return {"database": database, "counts": counts, "dropped_after_success": dropped, "production_database_untouched": True}
 
 
+class FullBackupSpaceError(RuntimeError):
+    """Not enough local staging space to proceed with the full backup."""
+
+
+def require_full_backup_space(path: Path, stage: str, pending_bytes: int) -> None:
+    available = shutil.disk_usage(path).free
+    required = pending_bytes + FULL_BACKUP_RESERVE_BYTES
+    if available < required:
+        raise FullBackupSpaceError(
+            f"full backup staging: insufficient space before {stage}; "
+            f"available_bytes={available}, estimated_required_bytes={required}, "
+            f"reserve_bytes={FULL_BACKUP_RESERVE_BYTES}, path={path}"
+        )
+
+
+def full_backup_previous_peak(config: dict[str, Any]) -> int | None:
+    """Estimate the simultaneous footprint from the most recent complete full receipt."""
+    receipt = state_load(config)["last_success"].get("full")
+    if not isinstance(receipt, dict) or receipt.get("status") != "PASS" or receipt.get("mode") != "full":
+        return None
+    bundle = receipt.get("bundle")
+    if not isinstance(bundle, dict):
+        return None
+    components = bundle.get("components")
+    if not isinstance(components, list) or len(components) != len(config["profiles"]) + 3:
+        return None
+    sizes = [item.get("size_bytes") for item in components if isinstance(item, dict)]
+    if len(sizes) != len(components):
+        return None
+    parts = [*sizes, bundle.get("bundle_size_bytes"), receipt.get("remote_size_bytes")]
+    peak = 0
+    for part in parts:
+        if type(part) is not int or part <= 0:
+            return None
+        peak += part
+    return peak
+
+
 def build_bundle(mode: str, work: Path, config: dict[str, Any]) -> tuple[Path, dict[str, Any]]:
     components: list[dict[str, Any]] = []
     component_paths: list[Path] = []
@@ -836,6 +875,10 @@ def build_bundle(mode: str, work: Path, config: dict[str, Any]) -> tuple[Path, d
         "components": components,
     }
     bundle = work / f"mgs-dr-{mode}-bundle.zip"
+    if mode == "full":
+        # Components already occupy space: only the stored ZIP and ciphertext
+        # still need allocation. The reserve also covers ZIP/GPG overhead.
+        require_full_backup_space(work, "bundle assembly", 2 * sum(path.stat().st_size for path in component_paths))
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_STORED) as archive:
         for component in component_paths:
             archive.write(component, component.name)
@@ -952,11 +995,18 @@ def backup(mode: str, *, apply_retention_policy: bool = True, private_archive_ca
     try:
         now = utcnow()
         tier = "hourly" if mode == "quick" else classify_full_tier(now)
-        with tempfile.TemporaryDirectory(prefix="mgs-dr-backup-", dir=str(REPO / "tmp")) as tmpdir:
+        staging = REPO / "tmp"
+        if mode == "full":
+            estimate = full_backup_previous_peak(config)
+            if estimate is not None:
+                require_full_backup_space(staging, "component collection", estimate)
+        with tempfile.TemporaryDirectory(prefix="mgs-dr-backup-", dir=str(staging)) as tmpdir:
             work = Path(tmpdir)
             bundle, manifest = build_bundle(mode, work, config)
             stamp = now.strftime("%Y%m%dT%H%M%SZ")
             encrypted = work / f"mgs-dr-{tier}-{stamp}.zip.gpg"
+            if mode == "full":
+                require_full_backup_space(work, "encryption", bundle.stat().st_size)
             fingerprint = encrypt_bundle(bundle, encrypted, config, work)
             encrypted_sha = sha256_file(encrypted)
             encrypted_md5 = md5_file(encrypted)

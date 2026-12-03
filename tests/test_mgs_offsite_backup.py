@@ -27,6 +27,79 @@ spec.loader.exec_module(mod)
 
 
 class OffsiteBackupTests(unittest.TestCase):
+    def test_full_peak_uses_measured_components_bundle_and_ciphertext(self):
+        config = {'profiles': ['zeus', 'atena', 'ares']}
+        full = {'status': 'PASS', 'mode': 'full', 'remote_size_bytes': 50,
+                'bundle': {'bundle_size_bytes': 48, 'components': [{'size_bytes': n} for n in range(4, 10)]}}
+        with patch.object(mod, 'state_load', return_value={'last_success': {'full': full}}):
+            self.assertEqual(mod.full_backup_previous_peak(config), 137)
+            full['bundle']['components'][-1]['size_bytes'] = True
+            self.assertIsNone(mod.full_backup_previous_peak(config))
+        with patch.object(mod, 'state_load', return_value={'last_success': {}}):
+            self.assertIsNone(mod.full_backup_previous_peak(config))
+
+    def test_full_backup_stops_before_collecting_or_contacting_drive(self):
+        free = mod.FULL_BACKUP_RESERVE_BYTES + 99
+        with patch.object(mod, 'load_config', return_value={}), \
+                patch.object(mod, 'acquire_lock') as lock, \
+                patch.object(mod, 'full_backup_previous_peak', return_value=100), \
+                patch.object(mod.shutil, 'disk_usage') as disk, \
+                patch.object(mod.tempfile, 'TemporaryDirectory') as work, \
+                patch.object(mod, 'build_bundle') as collect, \
+                patch.object(mod, 'drive_client') as drive, \
+                patch.object(mod, 'append_event') as audit:
+            disk.return_value.free = free
+            with self.assertRaisesRegex(mod.FullBackupSpaceError, f'component collection; available_bytes={free}'):
+                mod.backup('full')
+            disk.assert_called_once_with(mod.REPO / 'tmp')
+            audit.assert_called_once()
+            self.assertEqual(audit.call_args.args[1], 'backup_failure')
+            work.assert_not_called()
+            collect.assert_not_called()
+            drive.assert_not_called()
+            lock.return_value.close.assert_called_once()
+
+    def test_bundle_space_check_counts_only_remaining_artifacts(self):
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as raw:
+            work = Path(raw)
+
+            def component(path):
+                path.write_bytes(b'data')
+                return {}
+
+            with patch.object(mod, 'run_hermes_backup', side_effect=lambda p, m, path: component(path)), \
+                    patch.object(mod, 'build_mgs_zip', side_effect=lambda m, path, w: component(path)), \
+                    patch.object(mod, 'finance_infra_component', side_effect=component), \
+                    patch.object(mod, 'finance_dump_component', side_effect=component), \
+                    patch.object(mod, 'require_full_backup_space', side_effect=mod.FullBackupSpaceError) as check:
+                with self.assertRaises(mod.FullBackupSpaceError):
+                    mod.build_bundle('full', work, {'profiles': ['zeus', 'atena', 'ares']})
+                check.assert_called_once_with(work, 'bundle assembly', 48)
+                self.assertFalse((work / 'mgs-dr-full-bundle.zip').exists())
+                check.reset_mock()
+                bundle, _ = mod.build_bundle('quick', work, {'profiles': ['zeus']})
+                self.assertTrue(bundle.is_file())
+                check.assert_not_called()
+
+    def test_full_backup_rechecks_real_bundle_size_before_encryption(self):
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as raw:
+            work = Path(raw)
+            bundle = work / 'bundle.zip'
+            bundle.write_bytes(b'bundle')
+            with patch.object(mod, 'load_config', return_value={}), \
+                    patch.object(mod, 'acquire_lock'), \
+                    patch.object(mod, 'full_backup_previous_peak', return_value=None), \
+                    patch.object(mod.tempfile, 'TemporaryDirectory') as tmp, \
+                    patch.object(mod, 'build_bundle', return_value=(bundle, {})), \
+                    patch.object(mod, 'require_full_backup_space', side_effect=mod.FullBackupSpaceError) as check, \
+                    patch.object(mod, 'encrypt_bundle') as encrypt, \
+                    patch.object(mod, 'append_event'):
+                tmp.return_value.__enter__.return_value = raw
+                with self.assertRaises(mod.FullBackupSpaceError):
+                    mod.backup('full')
+                check.assert_called_once_with(work, 'encryption', 6)
+                encrypt.assert_not_called()
+
     def upload_fixture(self, replies):
         calls = []
         class Response:
