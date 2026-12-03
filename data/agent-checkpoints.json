@@ -9919,12 +9919,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar candidatos localizados de 62001/62003 assim que voltarem; preservar IDs, mídia, termos e idioma. Reconciliar categoria/sitemap/autoria por objeto no público; não repetir nem ampliar operações. Expandir somente depois dos gates do piloto.",
+      "next_step": "Só invalidar URLs exatas de cache quando houver aprovação aplicável; preservar backup/executor único/observação normal e os portais que exigem diagnóstico separado. Concluir os critérios de apresentação por instalação/idioma do piloto antes de expandir. Não repetir uploads/posts nem alterações de conteúdo já verificados.",
       "objective": "Executar e validar SEO245: piloto de 30 e saldo de 215 em ondas",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/sheets-pilot-full-visual-readback-v1.json",
-      "state": "piloto: 30 textos e 30 mídias aprovadas em artefatos exatos. 24 variantes iniciais e 11 substitutas geradas sem upload pelos processos locais; 3 conceitos rejeitados após segunda rodada receberam diagramas editoriais verificados com dados do artigo. 4 publicados http200 sem aceite público integral; rascunhos 62001 e 62003 aguardam ajustes de legibilidade. planilha 245 relida. seis urls de cache originário do piloto e home en marevelx aguardam autorização literal, sem purge.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/sheets-infinity-dual-pilot-readback-v1.json",
+      "state": "30 textos e 30 imagens com aprovação e hash; 6 publicados http 200 e dois yoast nativos persistidos para cada artigo, 0 qa público integral. infinity 62001/62003 preservaram ids/mídia/idioma, legibilidade 60→90, verificados desktop/mobile. todos os seis termos nativos confirmados; consultas explícitas de cinco incluem os posts, html público dos arquivos ainda diverge. sitemap de infinity também serve cópia wpfc antiga comprovada; nenhum purge. planilha 245 relida; nenhuma unidade ativa.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-03T18:08:19+00:00"
+      "updated_at": "2026-12-03T18:18:50+00:00"
     },
     {
       "agent": "atena",
@@ -13548,5 +13548,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:08:19+00:00"
+  "updated_at": "2026-12-03T18:18:50+00:00"
 }
