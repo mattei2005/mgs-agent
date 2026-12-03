@@ -12589,12 +12589,12 @@
     {
       "agent": "ares",
       "id": "shein-1577881587453005979",
-      "next_step": "Confirmar se a 088 com sufixo Copy é a fonte e corrigir o sh3 para o sh2 aprovado. Resolver correspondência única ou disambiguation suportada sem renomear/modificar outra campanha por inferência; revalidar compatibilidade de host na rota central. Conciliar somente os vínculos de intake common das imagens selecionadas, no mesmo pedido, depois de passar o preflight da fonte.",
-      "objective": "Duplicar 12 vezes a campanha 088 na conta Mavroa-06-G006, 24 imagens, US$35 por campanha, base sh2 explícita e UTMs próprias, início 03/12/2026 00:02 EST",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/source-088-inventory.json",
-      "state": "continuação autenticada e meta relida: há duas 088 na conta. a original está em mavroa.com/sh3; a mais recente, com sufixo copy, está em lp-mav.com/sh3 nos seus dois anúncios. nenhuma usa o sh2 pedido. o runner recusa a fonte ambígua. zero cópias, agendamentos e uploads feitos pelo ares. os 18 vínculos de mídia são de intake common concluído, não reserva exclusiva comprovada.",
+      "next_step": "Aprovar e validar manutenção separada do runner agrupado: admitir a base viva autorizada apenas neste request com conta, fonte, anunciante, partição, caminho e UTMs verificados; sem migrar o cadastro histórico, fonte, templates ou outros pedidos. Após preflight canônico, reconciliar mídia e dry-run; retomar o mesmo pedido com o horário confirmado e a política vigente de atraso.",
+      "objective": "Duplicar 12 vezes a campanha 088 da Mavroa-06-G006, US$35 por campanha, 24 imagens com UTMs próprias, início 03/12/2026 00:02 EST e base lp-mav.com/quiz/us/sh3-g006/",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1577881587453005979/sh3-amendment-1577894353093791935.json",
+      "state": "fonte única confirmada: a 088 original tem sh3 no novo host e utms originais válidas em 2/2 anúncios, copy archived. emenda para sh3 autenticada e destino coberto pela autoridade vigente. o runner rejeita a base viva porque compara o host ao cadastro histórico. zero campanhas, agendamentos, uploads ou reservas novos.",
       "thread_id": "1558134703565967394",
-      "updated_at": "2026-12-03T03:27:52+00:00"
+      "updated_at": "2026-12-03T03:51:24+00:00"
     },
     {
       "agent": "ares",
@@ -13458,5 +13458,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T03:27:52+00:00"
+  "updated_at": "2026-12-03T03:51:24+00:00"
 }
