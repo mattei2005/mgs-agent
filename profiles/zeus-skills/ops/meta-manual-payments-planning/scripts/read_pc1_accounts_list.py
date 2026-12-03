@@ -7,7 +7,11 @@ launcher=Path(shutil.which('hermes')).resolve();R=launcher.parents[2];sys.path.i
 from pm.environments import activate_dependencies
 activate_dependencies(R)
 os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
-from tools.computer_use_tool import handle_computer_use,release_computer_use_session
+try:
+ from tools.computer_use.tool import handle_computer_use,release_computer_use_session
+except ModuleNotFoundError as exc:
+ if exc.name != 'tools.computer_use.tool':raise
+ from tools.computer_use_tool import handle_computer_use,release_computer_use_session
 from tools.computer_use import cua_backend
 cua_backend._cua_configured_ax_max_elements=lambda:2400
 cua_backend._computer_use_max_image_dimension=lambda:3200

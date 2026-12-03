@@ -12,7 +12,11 @@ R=Path(shutil.which('hermes')).resolve().parents[2];sys.path.insert(0,str(R))
 from pm.environments import activate_dependencies
 activate_dependencies(R)
 os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
-from tools.computer_use_tool import handle_computer_use,release_computer_use_session
+try:
+ from tools.computer_use.tool import handle_computer_use,release_computer_use_session
+except ModuleNotFoundError as exc:
+ if exc.name != 'tools.computer_use.tool':raise
+ from tools.computer_use_tool import handle_computer_use,release_computer_use_session
 from tools.computer_use import cua_backend
 cua_backend._cua_configured_ax_max_elements=lambda:2400;cua_backend._computer_use_max_image_dimension=lambda:3200
 p=argparse.ArgumentParser();p.add_argument('--account-id',required=True);p.add_argument('--run-dir',required=True);p.add_argument('--owned-tab-proof',required=True);a=p.parse_args();C=json.loads(Path('/root/mgs-agent/data/meta-manual-payments/digital-trust-workbook-contract.json').read_text());assert a.account_id in C['account_ids'] and C['business_id']=='155263197283282' and not C['payments_authorized'];assert Path(a.owned_tab_proof).is_file();B=Path(a.run_dir);B.mkdir(parents=True,exist_ok=True);assert not (B/(a.account_id+'-receipt.json')).exists();bind=json.loads(Path('/root/mgs-agent/data/meta-manual-payments/pc1-browser-surface.json').read_text());s=os.environ['HERMES_SESSION_ID'];lock='/root/mgs-agent/scripts/mgs-pc1-computer-use-lock.py';r=subprocess.run([sys.executable,lock,'acquire','--agent','zeus','--session-id',s,'--thread-id',C['thread_id'],'--ttl','600'],capture_output=True,text=True);assert r.returncode==0,'lease_busy'

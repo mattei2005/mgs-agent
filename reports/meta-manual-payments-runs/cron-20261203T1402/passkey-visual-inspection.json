@@ -1,0 +1,14 @@
+{
+  "actual_document_passkey_gate": true,
+  "main_document_is_meta_security_challenge": true,
+  "actual_address_host": "business.facebook.com",
+  "actual_address_route_without_query": "/security/twofactor/reauth/",
+  "omnibox_is_suggestions_only": false,
+  "chrome_dialog": "Something went wrong. The request timed out.",
+  "native_dialog": "Windows Security passkey selection",
+  "native_passkey_rp": "accounts.meta.com",
+  "inspections": ["surface.png", "final-surface/surface.png", "final-surface/native-178868-9568480.png"],
+  "reason": "facebook_passkey_reauthentication_required",
+  "chrome_identity": "same owner-approved PID and window as live browser binding; native window explicitly rediscovered and inspected",
+  "pc1_actions": "read-only captures before any navigation; no input, no tabs opened or closed, no passkey interaction"
+}

@@ -11461,10 +11461,10 @@
       "id": "meta-manual-payments-digital-trust",
       "next_step": "Await human authentication, then validate same target Chrome PC1 and reconcile only missing H/D for this slot under a single writer or collect fresh on the unchanged recurring job. Do not treat historical H/D as refreshed.",
       "objective": "Atualização financeira recorrente ativa, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T0802/partial-financial-validation.json",
-      "state": "scheduled 2026-12-03t08:02:00-05:00 partial, waiting for confirmed meta passkey in approved chrome/pc1. validated active scope 52 and c/g/i/j; live closed generated invoice period 2026-11-01 confirmed, 34 pending in scope; 0 fresh h, 35 historical h preserved; 9 current d events await proof. other tabs and browser tabs unchanged, no payment/billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T1402/partial-financial-validation.json",
+      "state": "scheduled 2026-12-03t14:02:00-05:00 partial, waiting for confirmed meta passkey in approved chrome/pc1. validated active scope 52 and c/g/i/j; live closed generated invoice period 2026-11-01 confirmed, 34 pending in scope; 0 fresh h, 35 historical h preserved; 9 current d events await proof. other tabs and browser tabs unchanged, no payment/billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-03T13:08:09+00:00"
+      "updated_at": "2026-12-03T19:08:36+00:00"
     },
     {
       "agent": "zeus",
@@ -12909,12 +12909,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Qualificar alvos em pacote conjunto; preservar produção e último rollback; obter confirmação crítica antes de nova exclusão ou ativação de retenção. Sem novo continue por família.",
-      "objective": "Descarte consolidado de resíduos, latest-one para backup de atualização Hermes e proposta de prevenção automática",
+      "next_step": "Validar preservação, dependências, originais e retenção; congelar somente alvos comprovados e pedir confirmação crítica conjunta",
+      "objective": "Qualificação do lote consolidado Financeiro, Hermes e resíduos; prevenção em plano separado",
       "source": "/root/mgs-agent/context/storage-recovery-plan-1578113916091891743.md",
-      "state": "diagnostico_confirmado_plano_registrado",
+      "state": "qualificacao_em_andamento",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T18:23:16+00:00"
+      "updated_at": "2026-12-03T19:07:49+00:00"
     },
     {
       "agent": "ares",
@@ -13558,5 +13558,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:23:16+00:00"
+  "updated_at": "2026-12-03T19:08:36+00:00"
 }

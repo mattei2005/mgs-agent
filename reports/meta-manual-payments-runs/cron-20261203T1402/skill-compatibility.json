@@ -1,0 +1,31 @@
+{
+  "status": "compatibility_import_recovered_auth_still_blocked",
+  "workers_cli_boot_pass": 4,
+  "tests_passed": 22,
+  "live_capture_readonly": true,
+  "mirror_parity": true,
+  "changed_files": {
+    "scripts/read_pc1_accounts_list.py": {
+      "previous_sha256": "5841898b8e298f67329c3937a95cacc9032293f6b213085c18f7ef7891267854",
+      "current_sha256": "6b0e2b4f5986a0e3f835964601a87ea43a4769db0205c8eeebc47d1577eb0d7a"
+    },
+    "scripts/read_pc1_accounts_uia.py": {
+      "previous_sha256": "cf1d7eb1fc74e36ab6e468c9797774d3c4b4b2a97323f2f8204d11366d7ebf62",
+      "current_sha256": "ce0907f4d18791868a2d408af2ed0eeb564683f7c43c41c6e1cf6e6de4fb85b3"
+    },
+    "scripts/read_pc1_billing_history.py": {
+      "previous_sha256": "a96a88c98494371f6e529f2bf6c79706bea735da3caddce841924d9cc81c67a5",
+      "current_sha256": "6915c39453f3cfa541b4611a060d79b5f9602615de695063907875ed3fa364b5"
+    },
+    "scripts/read_pc1_history_uia.py": {
+      "previous_sha256": "7ea609335dfee3f340719fc188f95503f90fe0b2d206a79ca39c55291e842f3b",
+      "current_sha256": "24eee6cc49b655d1ae6667bd12a74d2820d952f8f8abfd6494130e2fa84bc3eb"
+    },
+    "references/recurring-refresh.md": {
+      "previous_sha256": "e6ceab47cb035b50ed358855d1a3729b04a83287ee40ea960522e3146915402c",
+      "current_sha256": "b38d95f371ed6d7e3091a4079dcd63bd9d60195d0e73c4761bc7e2080d91ee71"
+    }
+  },
+  "runtime_did_not_change": true,
+  "authenticated_h_d_collection_not_proven": true
+}

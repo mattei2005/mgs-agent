@@ -10,7 +10,11 @@ R=Path(shutil.which('hermes')).resolve().parents[2];sys.path.insert(0,str(R))
 from pm.environments import activate_dependencies
 activate_dependencies(R)
 os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
-from tools.computer_use_tool import handle_computer_use,release_computer_use_session
+try:
+ from tools.computer_use.tool import handle_computer_use,release_computer_use_session
+except ModuleNotFoundError as exc:
+ if exc.name != 'tools.computer_use.tool':raise
+ from tools.computer_use_tool import handle_computer_use,release_computer_use_session
 from tools.computer_use import cua_backend
 cua_backend._cua_configured_ax_max_elements=lambda:2400;cua_backend._computer_use_max_image_dimension=lambda:3200
 p=argparse.ArgumentParser();p.add_argument('--run-dir',required=True);p.add_argument('--account-ids',nargs='+',required=True);p.add_argument('--restore-blank-confirmed',action='store_true',required=True);a=p.parse_args();B=Path(a.run_dir);H=Path('/root/mgs-agent/data/meta-manual-payments');C=json.loads((H/'digital-trust-workbook-contract.json').read_text());T={t['account_id']:t for t in json.loads((B/'targets.json').read_text())};assert len(a.account_ids)<=6 and len(set(a.account_ids))==len(a.account_ids);assert set(a.account_ids)<=set(C['pay_now_account_ids'])<=set(T);assert C['business_id']=='155263197283282' and C['h_source']=='accounts_list_outstanding_balance' and not C['payments_authorized'];assert all(not(B/(i+'-receipt.json')).exists() for i in a.account_ids)
