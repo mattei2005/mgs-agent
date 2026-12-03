@@ -10758,6 +10758,16 @@
     },
     {
       "agent": "zeus",
+      "id": "finance-test-storage-dry-run-1578145765044265133",
+      "next_step": "Fechar pacote de integração local com compatibilidade dos recibos, proteção do workspace e validação do modo de exclusão apenas em dados de teste; gate crítico antes da ativação.",
+      "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/result.json",
+      "state": "dry_run_financeiro_validado_nao_ativado",
+      "thread_id": "1577695660730486892",
+      "updated_at": "2026-12-03T20:53:49+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "fincgriffin-wordpress-persistent-session",
       "next_step": "Rodolfo abre túnel SSH para 6084, autentica no WordPress e confirma; Zeus encerra processo visual graciosamente e executa probe persistente",
       "objective": "Criar e manter sessão Chromium persistente e reutilizável do WordPress Fincgriffin para operações Zeus autenticadas",
@@ -12909,12 +12919,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Ensaiar em candidato isolado sem exclusão, com testes reais e injeção de falha; nenhuma ativação recorrente antes de autorização separada",
-      "objective": "Prevenção de acúmulo nos testes locais Financeiro após limpeza pontual validada",
-      "source": "/root/mgs-agent/context/storage-recovery-plan-1578113916091891743.md",
-      "state": "dry_run_financeiro_em_andamento",
+      "next_step": "Fechar pacote de integração local com compatibilidade dos recibos, proteção do workspace e validação do modo de exclusão apenas em dados de teste; gate crítico antes da ativação.",
+      "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/result.json",
+      "state": "dry_run_financeiro_validado_nao_ativado",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T20:28:29+00:00"
+      "updated_at": "2026-12-03T20:53:49+00:00"
     },
     {
       "agent": "ares",
@@ -13558,5 +13568,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T20:28:29+00:00"
+  "updated_at": "2026-12-03T20:53:49+00:00"
 }
