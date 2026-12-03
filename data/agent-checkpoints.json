@@ -12909,12 +12909,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Aguardar confirmação do lote 0bd2127d6a27db4979fdbf14ca7a93991eff2457751edebb17c83400e9887492; repetir preflight e executar uma vez. Automação não ativada e exige gate separado.",
-      "objective": "Concluir limpeza consolidada do Financeiro, backups antigos do Hermes e duplicatas locais de backup",
-      "source": "/root/.hermes/secure-backups/storage-consolidated-1578125391762170008/manifest.json",
-      "state": "aguardando_confirmacao_critica",
+      "next_step": "Dry-run da prevenção no produtor Financeiro; validar testes, somente temporários registrados, preservação em falhas e recibos. Limpeza automática permanece desativada.",
+      "objective": "Limpeza pontual consolidada e prevenção de acúmulo no VPS",
+      "source": "/root/.hermes/secure-backups/storage-consolidated-1578125391762170008/final-result.json",
+      "state": "limpeza_pontual_concluida_validada_automacao_pendente",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T19:16:50+00:00"
+      "updated_at": "2026-12-03T20:19:52+00:00"
     },
     {
       "agent": "ares",
@@ -13558,5 +13558,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T19:16:50+00:00"
+  "updated_at": "2026-12-03T20:19:52+00:00"
 }

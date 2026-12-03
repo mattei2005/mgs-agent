@@ -26,7 +26,9 @@ Detect process use from `/proc/<pid>/cmdline` as well as `cwd`, `exe`, and open 
 
 Exclude the auditor PID and its ancestor shell/tool-wrapper chain from literal command-line matches: an inline Python or shell audit can contain every candidate path as data and otherwise report itself as a consumer. Compare exact paths or directory-boundary prefixes (`root + '/'`), not arbitrary substrings; `hermes-agent` must not match every `hermes-agent-port-*` sibling. Keep the exclusion list and scope in the receipt; do not exclude independent workers or infer semantic non-use from a zero-reference result.
 
-Delete only the exact confirmed set. Record every removed path. On any exception, emit a partial-failure event containing deleted and remaining paths before raising.
+Resolve the approval with native Discord reads of the exact question and reply plus the interval between them. A full page is not an incomplete interval if the exact question is on that page and all newer messages up to the reply were returned. Use the authenticated author ID; native human author objects can omit `bot`. Treat a request for the next step as non-mutating follow-up, not cancellation; stop on an explicit hold, changed scope or an ambiguous new instruction. Test the real read-only approval and filesystem gates before reaching the audit boundary.
+
+Delete only the exact confirmed set. Record a durable start and index before the first removal. Journal each removed path and keep post-deletion validation separately invocable so a checking defect never calls the destructive entry point again. On any exception, emit a partial-failure event containing deleted and remaining paths before raising.
 
 ## 2. Estimate disk recovery correctly
 
@@ -173,6 +175,7 @@ For MGS, expose only the provider's VPS product group or VPS-scoped MCP server w
 ### 4.2 Live backup high-water marks are not abandoned residue
 
 - Correlate a large temporary backup/encryption workspace with its actual scheduler, wrapper, producer lifecycle and exact success receipt before calling it waste. A full scan can observe profile ZIPs, plaintext bundle and encrypted upload together; a pre-existing `TemporaryDirectory` producer may legitimately remove that workspace before delivery. Preserve the scan ledger, record the exact departed subtree and native lifecycle separately, then capture fresh `df`; never count that automatic removal as savings caused by the audit or offer the already-absent subtree as a new deletion lot.
+- For a finished backup workspace containing both a complete local ZIP and its standalone component ZIPs, inspect the bundle manifest and exact member set, stream each named member with `zipfile.ZipFile.open()` and compare size and SHA-256 with its standalone file. Keep the complete bundle and pin its full hash; recheck the hash after deletion. Qualify only the redundant standalone files unless the bundle's own independent recovery path is proven and approved. A nearby upload-success timestamp does not bind the remote object to those local bytes, and zero process references does not prove equivalence.
 - Partition application trees and agent profiles by role before assigning necessity: separate source/dependencies, exports/archives, generated database state, historical snapshots, working/test copies, media/evidence, live conversation state and installed tools. A repository `backups/` or `tmp/` directory is not institutional source code; a profile `work/` or `workspace/` is not automatically conversation memory. Recompute one inode-aware category partition and keep detailed child views non-additive to the parent totals.
 
 ## 5. Evidence tiers for "unused"
