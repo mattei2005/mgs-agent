@@ -1043,12 +1043,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1577820291290107986",
-      "next_step": "24/32 concluídos no estado canônico, saldo 8. Batch 1607fcc2a9c34aff7ab46ef2add49feb e mapa técnico confirmados; monitor/manutenção em PID 2473988, handle proc_b0613f5754a5. Consumir somente o próximo batch do request 97653ee7b4b1f816c8c0c8fcb77a6cb7. Auditoria de preservação e publicação humana na origem; não duplicar writer nem mapa.",
+      "next_step": "24/32 completos no estado canônico, com estoque RAW/clean verificado; 20 originais com recibo nativo, 4 originais do último batch ainda no staging, 8 fontes congeladas pendentes. Monitor excedeu 540 s na manutenção da geração 1AXSHxSxs1sXc0ezco2Wfc1FGVTBptZYF; intent sem landed/recibo, mesmo ID/parent origem/versão/acesso confirmados. Gate AMBIGUOUS_MOVE_NO_REPLAY impede repetir a mutação. Diagnóstico e IDs exatos em intake-last-error.json. Reconciliar o intent pelo controlador autorizado; só então continuar o monitor do mesmo request 97653ee7b4b1f816c8c0c8fcb77a6cb7 e auditar o conjunto inteiro. Não retratar, não duplicar mapa parcial já entregue na origem (1577824934951129129).",
       "objective": "Tratar 32 vídeos SHEIN US EN e entregar em VID/01_READY comum preservando os originais.",
       "source": "discord:1185714635991679006/1516887105543077949/1577820291290107986",
-      "state": "in_progress",
+      "state": "blocked",
       "thread_id": "1577820291290107986",
-      "updated_at": "2026-12-03T00:03:58+00:00"
+      "updated_at": "2026-12-03T00:12:06+00:00"
     },
     {
       "agent": "zeus",
@@ -13408,5 +13408,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-03T00:03:58+00:00"
+  "updated_at": "2026-12-03T00:12:06+00:00"
 }
