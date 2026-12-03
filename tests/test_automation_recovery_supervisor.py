@@ -78,6 +78,21 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(self.q.get(j['key'])['state'],'blocked_decision')
         self.assertFalse(self.calls)
 
+    def test_later_full_dr_success_does_not_close_frozen_missing_slot(self):
+        operation='4e7bbebc14436be93b366e26'
+        key='native:zeus:f0222c3bfcf0'
+        contract='c6127586210aaa2a260e37101c838afc2177211756b2f35b7b9ace9c074a3498'
+        source=dict(kind='native',profile='zeus',job_id='f0222c3bfcf0',contract_hash=contract)
+        row=self.q.enqueue(key,source,'unhealthy_observation',now=100)
+        self.q.db.execute('UPDATE requests SET key=? WHERE key=?',(operation,row['key']))
+        self.q.defer(operation,'retry_scheduled','resource',now=150,delay=100)
+        obs={key:dict(status='OK',verified=True,target=key,receipt='monitor-predicate:later PASS',
+                      at=180,source=source,slot='2026-12-04T04:15:00-05:00')}
+        self.run_drive(obs)
+        self.assertEqual(self.q.get(operation)['state'],'retry_scheduled')
+        self.assertFalse(self.calls)
+        self.assertFalse(self.notices)
+
     def test_old_success_cannot_close_new_incident(self):
         j=self.add();obs={'native:zeus:abc':{'status':'OK','verified':True,'target':'abc','receipt':'old','at':90}}
         self.run_drive(obs);self.assertNotEqual(self.q.get(j['key'])['state'],'completed_validated')
