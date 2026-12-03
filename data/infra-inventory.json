@@ -74869,6 +74869,43 @@
       "report_readback": true,
       "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577925331774476319/final-status.json",
       "updated_at": "2026-12-03T06:03:28.803095+00:00"
+    },
+    {
+      "id": "hermes-expanded-cutover-1577938928885960705",
+      "type": "hermes_authorized_runtime_activation",
+      "agent": "zeus",
+      "thread_id": "1577695660730486892",
+      "authority_message_id": "1577938928885960705",
+      "status": "activation_failed_rolled_back",
+      "controller_sha256": "f155d44bbf6654d97d38c388c6126925ddf9652e526aa1a24f7ce9948f86ef21",
+      "rollback_db_backup": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336",
+      "gateway_results": {
+        "ares": {
+          "pid": "2810774",
+          "code_sha": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+          "canary_ok": true,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T064831Z-2807151.log"
+        },
+        "atena": {
+          "pid": "2811445",
+          "code_sha": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+          "canary_ok": true,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T064931Z-2808062.log"
+        },
+        "zeus": {
+          "pid": "2817286",
+          "code_sha": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+          "canary_ok": false,
+          "activation_log": "/root/mgs-agent/logs/mgs-gateway-restart-finalizer-20261203T065017Z-2808911.log"
+        }
+      },
+      "target": "b2ae3c05b1254093160bc0092f8121a02280fdee",
+      "candidate_runtime_port": "a4c271d87b19b835504a35219aca638668cd643e",
+      "active_runtime_port": "afbd6248003ab1364b27bedd9275e13eeca3aac5",
+      "report_message_id": null,
+      "report_readback": false,
+      "evidence": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336/retry-1577938928885960705/final-status.json",
+      "updated_at": "2026-12-03T06:57:37.543219+00:00"
     }
   ],
   "profile_skill_references": [
