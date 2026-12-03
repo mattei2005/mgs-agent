@@ -78703,8 +78703,22 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs-offsite-backup.py",
-      "size_bytes": 68572,
-      "modified_at": "2026-11-20T14:36:04-05:00"
+      "size_bytes": 70826,
+      "modified_at": "2026-12-03T04:48:31-05:00",
+      "full_backup_staging_guard": {
+        "operation_key": "4e7bbebc14436be93b366e26",
+        "authority_message_id": "1569193434189668453",
+        "job_id": "f0222c3bfcf0",
+        "status": "prevention_validated_backup_pending_capacity",
+        "sha256": "3f5d5170a8f397faf3376633fa69990de1b1a3c9b4776af2172c3ed17dd18ff0",
+        "regression_test": "tests/test_mgs_offsite_backup.py",
+        "tests_passed": 29,
+        "procedure": "vps-maintenance-and-backup-governance/references/live-webapp-backup-and-isolated-restore.md",
+        "report_infra_channel_id": "1498132022634483894",
+        "report_infra_message_id": "1577985862350930012",
+        "report_infra_get_verified": true,
+        "checkpoint": "/root/.hermes/shared/automation-continuity/evidence/4e7bbebc14436be93b366e26/checkpoint.json"
+      }
     },
     {
       "path": "/root/mgs-agent/scripts/mgs-offsite-restore-test.sh",
