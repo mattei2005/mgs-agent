@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Frentes ativas: Investitionen estritamente URL literal de categoria; verificar somente em leitura a rota de edição já permitida que preserve o rascunho #52576; sem atingir data definitiva/ACL/monetização ou repetir alvo já fechado.",
-      "objective": "Fechar piloto 30 antes das 212 pendências pós-piloto; total 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/parent-4392d8eb-sheet-readback-v1.json",
-      "state": "20 publicados (inclui reconciliação #1360), seis aceites integrais, quatro rascunhos verificados. #1363 com card bildung e xml confirmados; #1360 publicado e xml correto, card investitionen falta. data e mobile pendentes nos dois. dois caches origem e uma url borda de bildung; sem global, 118 entradas preservadas. #52576 intacto, 89/90 só candidato, sem gravação: rest muda data provisória e rota nativa rejeita edição. planilha relida.",
+      "next_step": "Integrar staging/gates reais #52576 quando disponíveis. QA de data e largura do DE preservado como pendente. Não repetir cache da categoria nem promover onda pós-piloto antes dos 30.",
+      "objective": "Concluir piloto 30 e depois 212 restantes do total 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/de-018-investitionen-v2/parent-exact-sheet-readback-v1.json",
+      "state": "20 publicados, seis qa integrais, quatro rascunhos verificados. #1360 primeiro e #1352 segundo em investitionen e sitemap exato, com nove cards preservados; #1363 e sitemap intactos. uma cópia de origem e uma url borda, sem global. #52576 sem fixar data: rascunho nunca publicado com gmt nativo zerado; skill canary-score-publication-readback permite data provisória natural, data editorial real no publish. rota rest content-only já autorizada, retomada um writer sem data no payload.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T05:12:18+00:00"
+      "updated_at": "2026-12-04T05:20:49+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:12:18+00:00"
+  "updated_at": "2026-12-04T05:20:49+00:00"
 }
