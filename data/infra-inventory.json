@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "ares-v2-footer-1578415115861098630",
+      "agent": "ares",
+      "type": "wordpress_landing_variant_template_deploy",
+      "status": "public_validated",
+      "paths": ["plugins/mgs-direct-quiz/templates/landing.php"],
+      "result": "work/ares-v2-footer-1578415115861098630/final-verification.json",
+      "result_sha256": "020347979e1e949e3c2414c721c347cb960a7b411f895c48eecd91ed9539a317",
+      "thread_id": "1576793090860126259",
+      "confirmation_message_id": "1578415115861098630",
+      "sites_published": 6,
+      "public_routes_verified": 36,
+      "protected_routes_unchanged": 45,
+      "browser_layout_checks": 12,
+      "report_infra_message_id": "1578417400741630076",
+      "report_readback": true
+    },
+    {
       "id": "backup-retirement-1578404835324334152",
       "agent": "zeus",
       "type": "exact_historical_backup_retirement_gate",

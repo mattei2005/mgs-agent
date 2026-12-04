@@ -1,0 +1,787 @@
+{
+  "status": "V2_FOOTER_PUBLIC_VERIFIED",
+  "request_message_id": "1578414679611412561",
+  "confirmation_message_id": "1578415115861098630",
+  "thread_id": "1576793090860126259",
+  "change": "Footer disclaimer only, 12px, locale preserved. No title, question, campaign, CTA destination or saved configuration changes.",
+  "source": "/root/mgs-agent/plugins/mgs-direct-quiz/templates/landing.php",
+  "source_sha256": "e44dffeb072671bfd498e5716e431f243655873d626f81578982d63f7aa92495",
+  "sites": {
+    "boostingecon.com": {
+      "before": {
+        "template": "c36d1679ec10f900126576c3c06fff5d6425e31496521c336e09b4615789a237",
+        "config": "10971efc3f1b086c0ef6486345a44223ed0b6783f1ff641cb68d72d2a541963a",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "9b7f8ae400da5c2d3d881db741a96b83198226f7098b8cb7d8e87f1680ee7687",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "5ea96ef0c377ba1bd2f6e981b6575e94c635184aa5a2659ed99de18309c35eb7",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "f36c0518fdaa8590523a43ebe33118ef8105ab92205506b8acb3b79a11f56bb7",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "1ad9c6d6c9ce82931561c9a9538cfc51236202baa69ca836154baf4d3e7e4a54",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "ba9cf52baa55102b3d15cc2684b12373b9d9b03b2b69e1722a860a65e1432643",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "adc6da221c9a54e3f524bc30a8a123cbb0e4175a2a043aae4d5e124035b1b3e7",
+            "lang": "es",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "b9f45004cea0c0e6e458b7f6a6a0a2c0a50087a5f413dff6045451016515e9be",
+          "quiz/us/sh3-g001/index.html": "f364220797403b074e2fbf3a7c8aca29075a677a24ff2fd9af7db268e5db1391",
+          "quiz/us/sh3-g002/index.html": "45d084731c9f32e01a5aaf9eb35e05c74696188d6804bf991000867428f7d588",
+          "quiz/us/sh3-g003/index.html": "3f1854a28f0e1debd18f633301046e2ef66b4b94aa7c3b2f6c2c9d5df288d52f",
+          "quiz/us/sh3-g004/index.html": "a57ef4e28cade30ff46de425712be67e329e539c4c68798dac30e2330a2d5ada",
+          "quiz/us/sh3-g005/index.html": "099bf6fe078c6e6d01f6273ddaeb33dbec3de4bb8f8c997b682eab83ab300537",
+          "quiz/us/sh3-g006/index.html": "27c828395fdc90744261d5c186dac3d4e60edd5bf6b1678e8e3414d07f2aa54d"
+        }
+      },
+      "after": {
+        "template": "e44dffeb072671bfd498e5716e431f243655873d626f81578982d63f7aa92495",
+        "config": "10971efc3f1b086c0ef6486345a44223ed0b6783f1ff641cb68d72d2a541963a",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "bd1dd3ed13158ddcf2de5198d86abc0d798e3005e15c406f816e7621ca17ff23",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "bd6f11bab1f1a95469e714dc9f82f9a048c6357a1e10802324886404e12dd2b0",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "9101eaf6ee8738f85e8512ad5230490f602a03b20a7c13d57adf04ca8a295248",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "8d4fcb525aee04f4dfce937d82b3e97dcf412183450c4014d9178937073f0b22",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "e03266f782bc71f3626e1016c24721e3f72f6845258919d9ae60f95da1f820e2",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "2066ccb4b62b0fd1bfd081d15e197233954f046d19ac44ba5a9361e731c83fca",
+            "lang": "es",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "b9f45004cea0c0e6e458b7f6a6a0a2c0a50087a5f413dff6045451016515e9be",
+          "quiz/us/sh3-g001/index.html": "f364220797403b074e2fbf3a7c8aca29075a677a24ff2fd9af7db268e5db1391",
+          "quiz/us/sh3-g002/index.html": "45d084731c9f32e01a5aaf9eb35e05c74696188d6804bf991000867428f7d588",
+          "quiz/us/sh3-g003/index.html": "3f1854a28f0e1debd18f633301046e2ef66b4b94aa7c3b2f6c2c9d5df288d52f",
+          "quiz/us/sh3-g004/index.html": "a57ef4e28cade30ff46de425712be67e329e539c4c68798dac30e2330a2d5ada",
+          "quiz/us/sh3-g005/index.html": "099bf6fe078c6e6d01f6273ddaeb33dbec3de4bb8f8c997b682eab83ab300537",
+          "quiz/us/sh3-g006/index.html": "27c828395fdc90744261d5c186dac3d4e60edd5bf6b1678e8e3414d07f2aa54d"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-boostingecon"
+    },
+    "escalatepower.com": {
+      "before": {
+        "template": "c36d1679ec10f900126576c3c06fff5d6425e31496521c336e09b4615789a237",
+        "config": "2a774bf19eea2bfac5cb47dee5cb1df08d16843369aae4e60f5023cc978ad56f",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "b5295ed8a6c3c2c53748c5d73849d2f60bed89e1d50886676e1053e940a51f02",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "c64745bf810d0a9dc61b4efba09a4e5273643334e99f34198d520c53a9e88407",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "a7622b0fcb3b97c046ebc1c82340e483fa5ccbe78e3408aac088c1327d92d8d5",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "d388d5536e3932ca1781a0c9195afe2d0d04b603d59b48c0dbebc0276b05ac45",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "b824e7491321091b90dfdd0a64114316825a73d0b4711a3dd248be539e51d827",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "0423598693d17f65f756a7989028400dbd0a0972ed3899a862684bd328ff8db7",
+            "lang": "en",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh3-g001/index.html": "148033c49d809134f6fbc3fecbce130a6424ada705cee000ff1a3b02f5fd3e0d",
+          "quiz/us/sh3-g002/index.html": "a37b67a10c502d7529c7548ffc84935041ee25437cf2894d7d79c6b7596b101b",
+          "quiz/us/sh3-g003/index.html": "9d1086295552ea4804344904fbcb548a416258e67e6283250755f858c3af0be6",
+          "quiz/us/sh3-g004/index.html": "b9fb40be62747ff0ed05cfb1ab540d11c60dc43ae89af7f8292b325fd9995aab",
+          "quiz/us/sh3-g005/index.html": "9416db264912f36cd7bf7b8fb7338c3801a24349fc1f3b62e7c24074f2eb203c",
+          "quiz/us/sh3-g006/index.html": "1b3a7ca0b4e07c82822b0fea2e99d5eabb94e97db99209484e80f263d4c5c310"
+        }
+      },
+      "after": {
+        "template": "e44dffeb072671bfd498e5716e431f243655873d626f81578982d63f7aa92495",
+        "config": "2a774bf19eea2bfac5cb47dee5cb1df08d16843369aae4e60f5023cc978ad56f",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "289606eea03971bec128dfb0a5ef03576a4215ca5831faa3945c53ef20dae79c",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "e75e379150f754edfd32ec8569df933065413080660d10c97da4aeceb3dd989b",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "515d7afb2786a1b0bbaf8a8edeb31e5c02a73ef201fb270125c172a9fdddd173",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "4657ffc0b09b2764b099109571caeb251cacba161fae0214ed480239d780a2d2",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "92c32a82d49d8c6c2a16926377d0c9c3d4104bc358a275159c7aed06fce00ea0",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "45cb94abca5db12a68a23d7c3e91e37c984080ae9846a5276cc4188a1f928a99",
+            "lang": "en",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh3-g001/index.html": "148033c49d809134f6fbc3fecbce130a6424ada705cee000ff1a3b02f5fd3e0d",
+          "quiz/us/sh3-g002/index.html": "a37b67a10c502d7529c7548ffc84935041ee25437cf2894d7d79c6b7596b101b",
+          "quiz/us/sh3-g003/index.html": "9d1086295552ea4804344904fbcb548a416258e67e6283250755f858c3af0be6",
+          "quiz/us/sh3-g004/index.html": "b9fb40be62747ff0ed05cfb1ab540d11c60dc43ae89af7f8292b325fd9995aab",
+          "quiz/us/sh3-g005/index.html": "9416db264912f36cd7bf7b8fb7338c3801a24349fc1f3b62e7c24074f2eb203c",
+          "quiz/us/sh3-g006/index.html": "1b3a7ca0b4e07c82822b0fea2e99d5eabb94e97db99209484e80f263d4c5c310"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-escalatepower"
+    },
+    "growpowerhub.com": {
+      "before": {
+        "template": "c36d1679ec10f900126576c3c06fff5d6425e31496521c336e09b4615789a237",
+        "config": "9905ae5a6a0c2a49f15735a63b395b3006ce0ee3c667269cfa88385a951d9426",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "aac2a8c425f64fbbfd859c00101c0235a0e9d88a0876a83aa441d57f0789d1c1",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "4cd7bc298b0664920bb6d3c4f2cf6cd49e0763914229ed4196cae173ff340a44",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "8632308a0ae02518c7bf0dc5de462755ee5bf794b77c94038a09d4cd669491f8",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "10616de3e7448110060bf4ef94407da8ef319ec8d10b077d42da3362e886c73f",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "9c56019b287234c3911c2254811f551e42d6b52976965a3d550731072dd33077",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "3e2583b6c48314c54eb3111acd1cb6995a93fab21ad7303d09c3439590495057",
+            "lang": "en",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh3-g001/index.html": "ffad1b8536c399f709cb5b3208c53670d8b1fbbc5e2a638072d95fc72f680ea1",
+          "quiz/us/sh3-g002/index.html": "06fafd3977e683d424bb3e2d7035fe99ca4360019aa8c66ba3755a21878c4d42",
+          "quiz/us/sh3-g003/index.html": "0492e65728a3a348292f2a3e9418bc86cec04eba5bbe3e15776c94b868e0ec76",
+          "quiz/us/sh3-g004/index.html": "5eca18d3a0e3194e08a9c01fb65d47b9ebfdb8819d08d880bc32f061dcf0b3ac",
+          "quiz/us/sh3-g005/index.html": "50a36b09acb9a631ba593acbf9624560799b8aa84260ef12a98de7403d6627c9",
+          "quiz/us/sh3-g006/index.html": "40df8fb3421291c5b8f219f979f636f71135b4f94a789b629a7ea5829d9dab88"
+        }
+      },
+      "after": {
+        "template": "e44dffeb072671bfd498e5716e431f243655873d626f81578982d63f7aa92495",
+        "config": "9905ae5a6a0c2a49f15735a63b395b3006ce0ee3c667269cfa88385a951d9426",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "73459a1245b8af7626550eaa8394f35d85908c2b0b488baabb004b276efac72e",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "9a65815963a7065aa0d7067f213d58c75290358542c1c5167461bda52fafd1f4",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "a69b30ac43116d7b3d03af2235bf15faf11a88d41c4407dea260b798aa4514bb",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "90af1c90472c41d46d418db604fc0864b2e77bc2aa38c97d520c9b0fbb5158de",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "b43d812051c3a1fc32f3b625d97403060d003b29ab0b3b70087f641dda89ae0f",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "00c40c7893bf4fecdd247ca9e07c0a3cffbb6e70830c46c4c53038bd64369365",
+            "lang": "en",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh3-g001/index.html": "ffad1b8536c399f709cb5b3208c53670d8b1fbbc5e2a638072d95fc72f680ea1",
+          "quiz/us/sh3-g002/index.html": "06fafd3977e683d424bb3e2d7035fe99ca4360019aa8c66ba3755a21878c4d42",
+          "quiz/us/sh3-g003/index.html": "0492e65728a3a348292f2a3e9418bc86cec04eba5bbe3e15776c94b868e0ec76",
+          "quiz/us/sh3-g004/index.html": "5eca18d3a0e3194e08a9c01fb65d47b9ebfdb8819d08d880bc32f061dcf0b3ac",
+          "quiz/us/sh3-g005/index.html": "50a36b09acb9a631ba593acbf9624560799b8aa84260ef12a98de7403d6627c9",
+          "quiz/us/sh3-g006/index.html": "40df8fb3421291c5b8f219f979f636f71135b4f94a789b629a7ea5829d9dab88"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-growpowerhub"
+    },
+    "mavroa.com": {
+      "before": {
+        "template": "c36d1679ec10f900126576c3c06fff5d6425e31496521c336e09b4615789a237",
+        "config": "6501c21dcc6fcb086bfec1cfb9d1ed5e2bccef689e4b58def3b79947fd9977fb",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "03fae8e57a8fb3b980788ea2160a7ea6cf786b3217b006b8e11a32e541971448",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "5c1138e07c8b9c3306ca67553069d9e2d6eb378cd347f9e5cece2bba5e8e10bc",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "99a3f06f1a5ba527dd683991239132ee27958d84b16c5286d0e1819c537be63e",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "7c50d8e7ffe13f20b46234504280363bc03227de50b7cffdfe3458d330b07261",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "21f4f43459a832178cdc49584179632f9b488e87ae4cdd4f33a5f2f7d7649883",
+            "lang": "es",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "d2eebb42a3af4670d854ffbe20beba609a902681562bc64110745024affecfc2",
+            "lang": "es",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "8771824015887eed1c40ea06e369f1880560fdba2abdafb1d7b80ee55df3e305",
+          "quiz/us/sh3-g001/index.html": "9844da802a44bc345b17dc890833579d0cfdb60a2e13268b5ac73b0e63199aa3",
+          "quiz/us/sh3-g002/index.html": "5b53962be438f58957dc782832dac4948766ab4728d5edf40feeb2a4578933bf",
+          "quiz/us/sh3-g003/index.html": "5895752dfb4894bbac224175509fde80524fac216d6987ef4181624fc646a621",
+          "quiz/us/sh3-g004/index.html": "d7fa9d54f54a4d538846ba518f3d5f90e4a723ef84dee69a5f2ee3c6341586ea",
+          "quiz/us/sh3-g005/index.html": "73027014b5744221efe0c0f1aa70025a3ef6e638d5c5664f17475a0df80238c4",
+          "quiz/us/sh3-g006/index.html": "1c690d971af916d16b7bdd28a41da19363340f7bb1f45fc1f6b3552d5bd00508"
+        }
+      },
+      "after": {
+        "template": "e44dffeb072671bfd498e5716e431f243655873d626f81578982d63f7aa92495",
+        "config": "6501c21dcc6fcb086bfec1cfb9d1ed5e2bccef689e4b58def3b79947fd9977fb",
+        "plugin": "1.2.1",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "132f46e69597cac98ee15dda268437183c041f76a60c47b4c61f1ff0eb37bef9",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "d16f20a318a6f1b9b3bbb6e57f7060b54ca0d85e985987d6bc195fc1b4745d09",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "3b33162550648e2b385aa54e2ebcdc9356163251544fdc5aad509be70fd08d9b",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "f35698c78c98cc4715c55395e3208cf7ab6b160c7f704bcb1861dcc372bafff1",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "77919aa1b7656b274c80ce4054611c6462550704daca76d70ab04c577374a467",
+            "lang": "es",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "fae7011eb6c2d882a514f60c39c0407dce87008c220e789abc40fa52fc3122ad",
+            "lang": "es",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "8771824015887eed1c40ea06e369f1880560fdba2abdafb1d7b80ee55df3e305",
+          "quiz/us/sh3-g001/index.html": "9844da802a44bc345b17dc890833579d0cfdb60a2e13268b5ac73b0e63199aa3",
+          "quiz/us/sh3-g002/index.html": "5b53962be438f58957dc782832dac4948766ab4728d5edf40feeb2a4578933bf",
+          "quiz/us/sh3-g003/index.html": "5895752dfb4894bbac224175509fde80524fac216d6987ef4181624fc646a621",
+          "quiz/us/sh3-g004/index.html": "d7fa9d54f54a4d538846ba518f3d5f90e4a723ef84dee69a5f2ee3c6341586ea",
+          "quiz/us/sh3-g005/index.html": "73027014b5744221efe0c0f1aa70025a3ef6e638d5c5664f17475a0df80238c4",
+          "quiz/us/sh3-g006/index.html": "1c690d971af916d16b7bdd28a41da19363340f7bb1f45fc1f6b3552d5bd00508"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-mavroa"
+    },
+    "vizioid.com": {
+      "before": {
+        "template": "84724fa35daa9043be5f5b72de6968222af9a0f413931057441e56e28ec02a68",
+        "config": "9ac9157254c00c8657614490bbc521db4938424beb3088b254bed921c3e0b573",
+        "plugin": "1.2.0",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "6a8243ebcceeaa065e97e0a5467ed70f58657b0b91ed5e60e481815f1644e9aa",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "837e1a13b3b32586d3c1e374c0bee5e89c5a063685c1e9b0d43c8008d5bbe543",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "2fe0059d708705a3f8390636654f9f6a1aa2897acf4f4dbab1369e6617b80b6c",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "6e049a780e72ded1189a04139f10cf31e75c31b157e06a9113513a1d12607a4f",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "e893d36b5535c5148d02c90a0a798cf75df764f75b269de950bcc4d186da025f",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "08bc59fedb9c7bd9283994a9de34025d8f9323c4479be6624f61103b8e07190e",
+            "lang": "en",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "5e0b8b47fb5239b82eba2cf825e0ecc02d9291ab314074269c4f9a4f81cad5ef",
+          "quiz/us/sh3-g001/index.html": "b662d4021682df9d8c76cac72f452ab0e57045ea736f233fce08214a9a2c4948",
+          "quiz/us/sh3-g002/index.html": "9d199cfc5e05076d22e1fbd447acb0236b74bc2949306d207f00cc9f6a5a4685",
+          "quiz/us/sh3-g003/index.html": "b85eecb7b170c9e0ee0afd1504afb0f0ed4bbb6add7e242af666bd8758c583f9",
+          "quiz/us/sh3-g004/index.html": "7ad19f84ec323f03e40729be8759c20dacbc9b66ff21c9198711cc61f33df074",
+          "quiz/us/sh3-g005/index.html": "d740ec0ae42a142461985dc0b41042e14c6f153cd2e6213a685152fa195b43e8",
+          "quiz/us/sh3-g006/index.html": "5e2e2ef1ea44831b098e5f99d2febe35c8a1a1b879e65c35151b67498206e397"
+        }
+      },
+      "after": {
+        "template": "42aea7866ad158e44e2985f487d5b35e9ab8348ea01f08eee1920f26e8aecaca",
+        "config": "9ac9157254c00c8657614490bbc521db4938424beb3088b254bed921c3e0b573",
+        "plugin": "1.2.0",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "5cac578e2fb84320e16b5d8a1165cc09aa804626b2fc40f1f0fd457defcaadb4",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "932e445732f22a3dfcc4d2f554695621085cbf655fa389975d8cdbbc1af15753",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "c0119f0943449e41fa5b44a99ad920547f783580ae8ef4210b70924ad59dc6d2",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "c845f92798b54929163e06f5fb78cc70b247a02bfd4ff2668801bda234877d20",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "21a84505df0959aff5de3bebac928af93471896d0309b4664055c58dc3974d61",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "bb2b59d3f870b9cd590a547721325b501be2524901eba8851718af579688d98e",
+            "lang": "en",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g002/index.html": "5e0b8b47fb5239b82eba2cf825e0ecc02d9291ab314074269c4f9a4f81cad5ef",
+          "quiz/us/sh3-g001/index.html": "b662d4021682df9d8c76cac72f452ab0e57045ea736f233fce08214a9a2c4948",
+          "quiz/us/sh3-g002/index.html": "9d199cfc5e05076d22e1fbd447acb0236b74bc2949306d207f00cc9f6a5a4685",
+          "quiz/us/sh3-g003/index.html": "b85eecb7b170c9e0ee0afd1504afb0f0ed4bbb6add7e242af666bd8758c583f9",
+          "quiz/us/sh3-g004/index.html": "7ad19f84ec323f03e40729be8759c20dacbc9b66ff21c9198711cc61f33df074",
+          "quiz/us/sh3-g005/index.html": "d740ec0ae42a142461985dc0b41042e14c6f153cd2e6213a685152fa195b43e8",
+          "quiz/us/sh3-g006/index.html": "5e2e2ef1ea44831b098e5f99d2febe35c8a1a1b879e65c35151b67498206e397"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-vizioid"
+    },
+    "yolokfx.com": {
+      "before": {
+        "template": "84724fa35daa9043be5f5b72de6968222af9a0f413931057441e56e28ec02a68",
+        "config": "10f7f63bc56f6860fe40786f6f971b648e3b2270414cbce3c93eafffa1c70b27",
+        "plugin": "1.2.0",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "6a93cb3c03fe8c97c23540ddab6c3c41c7655ccaf76abe64fba250249d804ac1",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "f1fd1d988285d9ec11622a3533a1bed0f1ce0d88dac016e09dab901872869478",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "b39ec10d47c4b2f2f31c8c8c8680a5594c6f5392424947663bbb305e36a03045",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "b496e1e51bcb0b391a464ea7c73c868e87658c2c577ad3247d8848127762a2d4",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "50010a6847b88bd5eeb1dd7d9392b5a86a91619425cf17e68e33a676684602aa",
+            "lang": "en",
+            "footer": false
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "c72d0f303b6b6a88c8c0feffac5f4b38283246f8881f0cb6e4f1e6113572a4e9",
+            "lang": "en",
+            "footer": false
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g001/index.html": "429ce39564de8fee1ad283e4bd69b3e46dde5b1958257596e63e053e763da92e",
+          "quiz/us/sh1-g002/index.html": "b9e4b97ef6eab0d3e78e93ec9e552f2e5c9ced6093eb8126b87364e57a1ef412",
+          "quiz/us/sh1-g003/index.html": "15589210175310e3cf370b9dbc64085a0f7d9ef1df0dbddbbabee9a228cae44b",
+          "quiz/us/sh1-g004/index.html": "inactive",
+          "quiz/us/sh1-g005/index.html": "363cc4a178eb336e1017d7642e9520dcc3e610200a9dc0a2cefd8a65521e8e89",
+          "quiz/us/sh1-g006/index.html": "7ed2781dc1d6a1aa9bae6e2070a4d365c0c36b33df0b234b6e86854d7b3007c9",
+          "quiz/us/sh3-g001/index.html": "6baa71e5ef616344ff8b255769ee42e3899aaa481ecb29990e2fa090d213a012",
+          "quiz/us/sh3-g002/index.html": "95195a5b0e121ff422124e774f57ee309ff330dc00c4e99e71e59de1d0a6a743",
+          "quiz/us/sh3-g003/index.html": "47c265f3cab36d327f616260c9b733449d66dfc5496d44aebd8d85876560fbe7",
+          "quiz/us/sh3-g004/index.html": "871e3effc3aa33af3d6e5cd094b697a2c41b0e4d728a7b226fa18016639c21cb",
+          "quiz/us/sh3-g005/index.html": "5d3381790826b1951d0acdc19d42d49da5322b2bed2bc0f7ed1f6e2f2568d12d",
+          "quiz/us/sh3-g006/index.html": "528448012ac4e60bcfa674303b83d593aa0fb8347cfaf4ad6f906e1181fcb911"
+        }
+      },
+      "after": {
+        "template": "42aea7866ad158e44e2985f487d5b35e9ab8348ea01f08eee1920f26e8aecaca",
+        "config": "10f7f63bc56f6860fe40786f6f971b648e3b2270414cbce3c93eafffa1c70b27",
+        "plugin": "1.2.0",
+        "v2": {
+          "quiz/us/sh2-g001/index.html": {
+            "sha": "781433426d9b27111c9a747e410b964cc0f28467676a77272ec0b66dd4b66df3",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g002/index.html": {
+            "sha": "0bbc1afc0a11a2bd9c4645f42c8b8e81ba72d85a4a3c4c84b1605ea66a43a6fe",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g003/index.html": {
+            "sha": "604c210cab3aec00012e2ae067de22063af57060c9babf34bd36a4e51cc71747",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g004/index.html": {
+            "sha": "06b1d6ee98612da300efa07f76d7a84a2352ed2cbd0d00399cbc39705a44389a",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g005/index.html": {
+            "sha": "7674dbd2da1038453feee010286d7c24731e0d2155c9ee9a4509746b28c08cfa",
+            "lang": "en",
+            "footer": true
+          },
+          "quiz/us/sh2-g006/index.html": {
+            "sha": "51b815b225ef6fc1479d515246e4c8f74d7d33eb18fe6d2eda5f91d092112daf",
+            "lang": "en",
+            "footer": true
+          }
+        },
+        "protected": {
+          "quiz/us/sh1-g001/index.html": "429ce39564de8fee1ad283e4bd69b3e46dde5b1958257596e63e053e763da92e",
+          "quiz/us/sh1-g002/index.html": "b9e4b97ef6eab0d3e78e93ec9e552f2e5c9ced6093eb8126b87364e57a1ef412",
+          "quiz/us/sh1-g003/index.html": "15589210175310e3cf370b9dbc64085a0f7d9ef1df0dbddbbabee9a228cae44b",
+          "quiz/us/sh1-g004/index.html": "inactive",
+          "quiz/us/sh1-g005/index.html": "363cc4a178eb336e1017d7642e9520dcc3e610200a9dc0a2cefd8a65521e8e89",
+          "quiz/us/sh1-g006/index.html": "7ed2781dc1d6a1aa9bae6e2070a4d365c0c36b33df0b234b6e86854d7b3007c9",
+          "quiz/us/sh3-g001/index.html": "6baa71e5ef616344ff8b255769ee42e3899aaa481ecb29990e2fa090d213a012",
+          "quiz/us/sh3-g002/index.html": "95195a5b0e121ff422124e774f57ee309ff330dc00c4e99e71e59de1d0a6a743",
+          "quiz/us/sh3-g003/index.html": "47c265f3cab36d327f616260c9b733449d66dfc5496d44aebd8d85876560fbe7",
+          "quiz/us/sh3-g004/index.html": "871e3effc3aa33af3d6e5cd094b697a2c41b0e4d728a7b226fa18016639c21cb",
+          "quiz/us/sh3-g005/index.html": "5d3381790826b1951d0acdc19d42d49da5322b2bed2bc0f7ed1f6e2f2568d12d",
+          "quiz/us/sh3-g006/index.html": "528448012ac4e60bcfa674303b83d593aa0fb8347cfaf4ad6f906e1181fcb911"
+        }
+      },
+      "backup": "/home/runcloud/backups/v2-footer-1578415115861098630-yolokfx"
+    }
+  },
+  "public": {
+    "pages": [
+      [
+        "boostingecon.com",
+        1
+      ],
+      [
+        "boostingecon.com",
+        2
+      ],
+      [
+        "boostingecon.com",
+        3
+      ],
+      [
+        "boostingecon.com",
+        4
+      ],
+      [
+        "boostingecon.com",
+        5
+      ],
+      [
+        "boostingecon.com",
+        6
+      ],
+      [
+        "escalatepower.com",
+        1
+      ],
+      [
+        "escalatepower.com",
+        2
+      ],
+      [
+        "escalatepower.com",
+        3
+      ],
+      [
+        "escalatepower.com",
+        4
+      ],
+      [
+        "escalatepower.com",
+        5
+      ],
+      [
+        "escalatepower.com",
+        6
+      ],
+      [
+        "growpowerhub.com",
+        1
+      ],
+      [
+        "growpowerhub.com",
+        2
+      ],
+      [
+        "growpowerhub.com",
+        3
+      ],
+      [
+        "growpowerhub.com",
+        4
+      ],
+      [
+        "growpowerhub.com",
+        5
+      ],
+      [
+        "growpowerhub.com",
+        6
+      ],
+      [
+        "mavroa.com",
+        1
+      ],
+      [
+        "mavroa.com",
+        2
+      ],
+      [
+        "mavroa.com",
+        3
+      ],
+      [
+        "mavroa.com",
+        4
+      ],
+      [
+        "mavroa.com",
+        5
+      ],
+      [
+        "mavroa.com",
+        6
+      ],
+      [
+        "vizioid.com",
+        1
+      ],
+      [
+        "vizioid.com",
+        2
+      ],
+      [
+        "vizioid.com",
+        3
+      ],
+      [
+        "vizioid.com",
+        4
+      ],
+      [
+        "vizioid.com",
+        5
+      ],
+      [
+        "vizioid.com",
+        6
+      ],
+      [
+        "yolokfx.com",
+        1
+      ],
+      [
+        "yolokfx.com",
+        2
+      ],
+      [
+        "yolokfx.com",
+        3
+      ],
+      [
+        "yolokfx.com",
+        4
+      ],
+      [
+        "yolokfx.com",
+        5
+      ],
+      [
+        "yolokfx.com",
+        6
+      ]
+    ],
+    "viewport_checks": [
+      [
+        "boostingecon.com",
+        390
+      ],
+      [
+        "boostingecon.com",
+        1440
+      ],
+      [
+        "escalatepower.com",
+        390
+      ],
+      [
+        "escalatepower.com",
+        1440
+      ],
+      [
+        "growpowerhub.com",
+        390
+      ],
+      [
+        "growpowerhub.com",
+        1440
+      ],
+      [
+        "mavroa.com",
+        390
+      ],
+      [
+        "mavroa.com",
+        1440
+      ],
+      [
+        "vizioid.com",
+        390
+      ],
+      [
+        "vizioid.com",
+        1440
+      ],
+      [
+        "yolokfx.com",
+        390
+      ],
+      [
+        "yolokfx.com",
+        1440
+      ]
+    ]
+  },
+  "protected_paths": 45,
+  "boostingecon_drift_resolution": "Preserved the already published logo on all six static V2 pages; saved config untouched."
+}
