@@ -75194,6 +75194,23 @@
     },
     {
       "id": "finance-test-storage-dry-run-1578145765044265133",
+      "closed_qa_retirement_lot": {
+        "status": "awaiting_exact_critical_confirmation",
+        "source_message_id": "1578242753056211005",
+        "checkpoint": "finance-test-retirement-1578242753056211005",
+        "manifest": "/root/.hermes/secure-backups/finance-test-retirement-1578242753056211005/manifest.json",
+        "manifest_sha256": "91ec476a57b53c1229f85ceb3a140773de03891ae753bcde5705d3775561ae21",
+        "target_set_sha256": "0c01ac815302c57f0b7e91d045b78c13df405a7d3a58e0f5efbe823a76664abb",
+        "database_trees": 15,
+        "restore_test_archives": 5,
+        "files": 15330,
+        "directories": 405,
+        "allocated_bytes": 4350050304,
+        "protected_test_paths": 33,
+        "read_only_preflight_passed": true,
+        "negative_scope_test_passed": true,
+        "deletions": 0
+      },
       "backup_consolidation_preflight": {
         "status": "replacement_recovery_pending_no_deletion",
         "source_message_id": "1578233919604793365",
@@ -75365,9 +75382,9 @@
     {
       "agent": "atena",
       "description": "Padrão obrigatório de fotografia de artigo SEO e QA de substituição editorial",
-      "modified_at": "2026-12-04T01:21:22.022468+00:00",
+      "modified_at": "2026-12-04T02:53:08.827658+00:00",
       "path": "/root/.hermes/profiles/atena/skills/wordpress/content-editorial-image-workflows/SKILL.md",
-      "sha256": "c198cd17e6d46be632fce041d49bb2c7a77f020b81064358a0571664f61cd97f"
+      "sha256": "e6fbfbd06b7b1dc6350311824fc9928a7c2291a650bc2ffc95716def5c2d5a4e"
     },
     {
       "agent": "atena",

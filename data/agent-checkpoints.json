@@ -9979,12 +9979,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar comprovação dos quatro objetos de categoria/sitemap já aprovados se intervenção necessária; recuperar legibilidade #62221 mesmo ID e publicar pelo gate; validar o novo canário #028; receber fix #61791 sem writer paralelo. Não abrir ondas até passar todos os critérios do piloto.",
-      "objective": "Concluir piloto de 30 com QA público em frentes paralelas e depois 212 em ondas (242 total)",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/three-lane-integrated-sheet-readback-v1.json",
-      "state": "nove publicados/zero aceites integrais; novos #1357 de 83/90 e #52567 es 90/90 confirmados wordpress/http200 e planilha exata. #62221 topfeed draft verificado com foto/autoria, leitura 81 seo e 30 legibilidade calculadas não persistidas. 21 faltam publicar, sendo um draft; 233 no projeto. foto #028 aprovada e nova frente infinity em execução. #61791 não retestado sem retorno do writer; correções independentes seguem.",
+      "next_step": "Conferir e integrar os recibos das frentes independentes; fechar atributos de idioma/autoria sem ampliar configuração e não confundir aceite de imagem com artigo inteiro. Proteger PT-BR público, saldos e caches.",
+      "objective": "Concluir piloto 30 em frentes paralelas, só depois ondas restantes do plano 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/photo-020-native-complete-1578232642883690527/parent-final-sheet-readback-v1.json",
+      "state": "último consolidado 9 publicados, 1 rascunho verificado e 0 aceitações integrais. foto de #61791 trocada e confirmada #61795 na destacada/corpo/og/schema, yoast 83/90 preservado e recalculado, corpo fora da imagem e data preservados, bio/idioma en seguem pendentes. apenas artigo e sitemap renovados na origem. sheet relido. frentes ativas #028 infinity, #006 topfeed, quatro listagens/xml, três novos pt (022/023/026) iniciados pela rota nativa após fim do writer do #61791.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T02:41:14+00:00"
+      "updated_at": "2026-12-04T02:54:54+00:00"
     },
     {
       "agent": "atena",
@@ -10815,6 +10815,16 @@
       "state": "concluído e verificado: autorização1554210060094283867; ajuste j137 com round(base,2)+0.01 e nota auditável; g103/j137/j139=73873.62; g132=-532.57; dash551 e hashes íntegros; zero erros",
       "thread_id": "1545426987756298340",
       "updated_at": "2026-09-28T19:23:39+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "finance-test-retirement-1578242753056211005",
+      "next_step": "Confirmar com Rodolfo o manifesto 91ec476a57b53c1229f85ceb3a140773de03891ae753bcde5705d3775561ae21, 20 alvos, 4350050304 bytes. Após confirmação exata, reaplicar preflight, executar sob confinamento e validar alvos ausentes e recibos, fontes, serviços e banco produtivo preservados.",
+      "objective": "Excluir somente 15 bancos QA e cinco tar de QA de execuções encerradas; não afetar operação ou meses",
+      "source": "/root/.hermes/secure-backups/finance-test-retirement-1578242753056211005/manifest.json",
+      "state": "aguardando_confirmacao_critica_do_lote_exato",
+      "thread_id": "1577695660730486892",
+      "updated_at": "2026-12-04T02:56:25+00:00"
     },
     {
       "agent": "zeus",
@@ -12989,12 +12999,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Validar geração externa exata e cobertura por classe; não repetir os lotes já apagados. Congelar manifesto único de alvos locais e pedir confirmação crítica; snapshot pontual no hPanel somente junto da janela. Nenhuma exclusão recorrente nem novo agendamento autorizados por este checkpoint.",
-      "objective": "Consolidar backups locais e preparar descarte seguro do Financeiro sem comprometer funcionamento ou histórico",
+      "next_step": "Lote financeiro vinculado ao checkpoint finance-test-retirement-1578242753056211005. Backups de recuperação continuam bloqueados até substituto exato restaurável e manifesto próprio; não misturar com os alvos de QA.",
+      "objective": "Consolidar backups locais e separar lote QA pronto de backups necessários à produção e recuperação",
       "source": "/root/mgs-agent/context/backup-consolidation-preflight-1578233919604793365.md",
-      "state": "substituto_a_validar_antes_do_manifesto_consolidado",
+      "state": "lote_qa_congelado_backups_dependem_de_recuperacao",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T02:24:12+00:00"
+      "updated_at": "2026-12-04T02:56:25+00:00"
     },
     {
       "agent": "ares",
@@ -13638,5 +13648,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:43:03+00:00"
+  "updated_at": "2026-12-04T02:56:25+00:00"
 }
