@@ -250,6 +250,8 @@ Valide o range escrito por GET da API e igualdade integral com a base local; exp
 
 ### Apresentação de planilhas para revisão humana
 
+Em projetos e lotes SEO, aplique sempre [o padrão obrigatório SEO100](references/seo100-report-standard.md). Ele é específico para SEO e não altera os esquemas de REC/P1 desta skill.
+
 Quando a gestora pedir reorganização, aplique o formato solicitado sem mudar os resultados da auditoria: domínio na primeira coluna, linhas de subtítulo por domínio, categorias/tags apenas com nomes e IDs técnicos fora da apresentação. Preserve a relação interna artigo → linha em artefato local, incluindo os ainda não publicados, e conte somente artigos, nunca as linhas de subtítulo. Traduza cada pendência a partir da evidência atual do objeto, diferenciando defeito observado, falta de comprovação e dependência de autorização; não exponha dicionários, flags ou pendências históricas já supersedidas. Mantenha limitações aceitas do Yoast separadas de bloqueios reais.
 
 Execute a reorganização nesta ordem:
