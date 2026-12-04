@@ -6084,12 +6084,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1578184808801247376",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "Concluido;nenhuma recorrencia.",
       "objective": "Pausar 60 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1578184808801247376/activation.json",
-      "state": "scheduled:60/60 paused por get integral; 60 aptas; reativação 4 dezembro 2026 00h00 est; one-shot e auditoria pos-write validados",
+      "state": "complete_activated:60/60 active por get integral;invariantes preservados",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-03T23:28:44+00:00"
+      "updated_at": "2026-12-04T05:12:08+00:00"
     },
     {
       "agent": "zeus",
@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Frentes já iniciadas: legibilidade e publicação do mesmo #52576 sem duplicar mídia; diagnóstico e renovação apenas de Bildung/sitemap #1363 se escopo validado. Aceite DE de apresentação separado; faltam publicar 11 no piloto.",
-      "objective": "Completar piloto de 30 e depois 212 em ondas, total 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/parent-efd70ae6-sheet-readback-v1.json",
-      "state": "19 publicados, seis aceites públicos integrais, quatro rascunhos verificados. #62234 topfeed integral, dois origin e dois edge de categoria, cinco anteriores preservados; #1363 bildung publicado 85/90 com data/formato mobile e listagens pendentes; #52576 préstamos rascunho, notas calculadas 89/60 não gravadas. planilha relida.",
+      "next_step": "Frentes ativas: Investitionen estritamente URL literal de categoria; verificar somente em leitura a rota de edição já permitida que preserve o rascunho #52576; sem atingir data definitiva/ACL/monetização ou repetir alvo já fechado.",
+      "objective": "Fechar piloto 30 antes das 212 pendências pós-piloto; total 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/parent-4392d8eb-sheet-readback-v1.json",
+      "state": "20 publicados (inclui reconciliação #1360), seis aceites integrais, quatro rascunhos verificados. #1363 com card bildung e xml confirmados; #1360 publicado e xml correto, card investitionen falta. data e mobile pendentes nos dois. dois caches origem e uma url borda de bildung; sem global, 118 entradas preservadas. #52576 intacto, 89/90 só candidato, sem gravação: rest muda data provisória e rota nativa rejeita edição. planilha relida.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T05:01:29+00:00"
+      "updated_at": "2026-12-04T05:12:18+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T05:01:29+00:00"
+  "updated_at": "2026-12-04T05:12:18+00:00"
 }
