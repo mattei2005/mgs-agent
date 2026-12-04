@@ -25,6 +25,8 @@ Determine whether a web application, database-admin UI, schema, user, or domain 
 
 0. **Reconcile decisions before proposing or resuming work.** Read the current checkpoint, its canonical decision source, and completion receipts. Map numbered replies to the exact preceding account list, preserving usernames, schemas, provider IDs and host pairs. Classify each target as protected/no-change, explanation-only, requested retirement with a pending gate, or completed. Persist an explicit no-change instruction as an execution exclusion; do not absorb protected accounts into a fleet-wide permissions batch. After a subset closes, subtract the verified completed targets from the original request and keep the remainder visible with its exact next gate. A subset's confirmation or backup never covers the remainder automatically.
 
+   Reconcile an initial “prepared/publication pending” checkpoint with later explicit supersession in the canonical report and actual publication/application/readback receipts before using it to hold old artifacts indefinitely. Require matching operation identity and real final completion, not merely a filename containing `final` or a preflight `pass`. Correct only the stale checkpoint through the canonical controller, preserve the old history and receipts, and never replay the original deployment or financial write to repair this bookkeeping.
+
 1. **Separate the object classes.** Build distinct records for:
    - control-plane application;
    - web root and virtual host;
