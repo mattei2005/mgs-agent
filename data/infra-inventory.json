@@ -3273,6 +3273,41 @@
   "runtime_artifacts": [
     {
       "agent": "zeus",
+      "daily_retention_active": false,
+      "deleted_nodes": 0,
+      "executor_sha256": "25e19c7391a87b36b7be3a04b0eaaccc7c3fbd9cc3830580766580537a79f53f",
+      "id": "storage-consolidated-lot-1578450581545156739",
+      "local_estimated_reclaim_bytes": 5423300608,
+      "local_nodes": {
+        "directories": 486,
+        "files": 18531
+      },
+      "local_primary_targets": {
+        "files": 140,
+        "trees": 18
+      },
+      "local_retained_clusters": 25,
+      "manifest": "/root/.hermes/profiles/zeus/artifacts/storage-qualification-1578450581545156739/package-manifest.json",
+      "manifest_sha256": "9834786b1d698cbff2ae986b20451e0f8c1f3d8196101a0c78b8c0251cb5fd49",
+      "parent_checkpoint": "STORAGE-FULL-CLEANUP-1578445043558129675",
+      "preparation_authority": "1578450581545156739",
+      "preparation_result": "/root/.hermes/profiles/zeus/artifacts/storage-qualification-1578450581545156739/preparation-final.json",
+      "preparation_result_sha256": "d3b6aa5a4720e7f70372662e48ae98119d659d0d24ae285ffebdbce16c4577b1",
+      "proof": "314858sourcecensuscomplete;2localpreflightPASS;remote69fullhash/cataloguePASS;4scopeNegatives;19017local+68remote deletioncalls mocked;applyMissingApprovalDenied",
+      "remote_estimated_reclaim_bytes": 12104323072,
+      "remote_retained_gam_dumps": 52,
+      "remote_target_files": 68,
+      "report_infra_message_id": "1578462585899057183",
+      "report_readback": true,
+      "report_source": "reports/storage-first-consolidated-lot-1578450581545156739.md",
+      "seal_sha256": "4af2b9eb09bb5985b35d0eac14b3ce791e9ee5d9634ef7322e787c769a7d28c0",
+      "skill_delta": "Own application-database-retirement-governance: distinguish CLI staging allowlists from selected live database and fixed QA readers from fresh-UUID factories.",
+      "status": "prepared_waiting_exact_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "type": "multi_host_exact_cleanup_gate"
+    },
+    {
+      "agent": "zeus",
       "authority_message_id": "1578445043558129675",
       "critical_confirmations_waived": false,
       "daily_cleanup_active": false,
@@ -77737,24 +77772,38 @@
     },
     {
       "agent": "zeus",
-      "candidate_id": "KCI-9020630e1e113dff",
-      "checkpoint": "data/agent-checkpoints.json#ARES-SHEIN-LP-VARIANT-1578452040483475517",
-      "executor": "ares",
-      "id": "ARES-SHEIN-LP-VARIANT-1578452040483475517",
-      "public_http_status": {
-        "previous_variant": 200,
-        "requested_destination": 404,
-        "source": 200
-      },
-      "report_infra": {
+      "authorization_message_id": "1578459480729850083",
+      "backup": "/root/.hermes/profiles/zeus/artifacts/ares-shein-lp-copy-1578459480729850083/before",
+      "blocked_report_infra": {
         "channel_id": "1498132022634483894",
         "message_id": "1578458644595343511",
         "state": "sent_verified"
       },
+      "candidate_id": "KCI-9020630e1e113dff",
+      "canonical_source": "context/security-policies.md",
+      "checkpoint": "data/agent-checkpoints.json#ARES-SHEIN-LP-VARIANT-1578452040483475517",
+      "executor": "ares",
+      "id": "ARES-SHEIN-LP-VARIANT-1578452040483475517",
+      "policy": "data/knowledge-registry.json#ARES-SHEIN-LP-COPY-VARIANTS-1578459480729850083",
+      "public_http_status": {
+        "previous_variant": 200,
+        "requested_destination": 200,
+        "source": 200
+      },
+      "receipt": "/root/.hermes/profiles/zeus/artifacts/ares-shein-lp-copy-1578459480729850083/validated.json",
+      "report_infra": {
+        "channel_id": "1498132022634483894",
+        "message_id": "1578463207452835941",
+        "state": "sent_verified"
+      },
+      "request_id": "4221f3fcb7cd2ce9d5d379cb",
+      "skill_updated": "landing-page-shein",
       "source": "discord:1576793090860126259#1578458119921467404",
-      "status": "blocked_critical_confirmation",
+      "status": "complete_validated",
+      "technical_followup_message_id": "1578461467479376025",
       "type": "critical_change_checkpoint",
-      "validated_at": "2026-12-04T17:10:49+00:00"
+      "validated_at": "2026-12-04T17:28:51+00:00",
+      "wordpress_id": "72362d45-01b5-40a4-9546-c4f60227cf78"
     }
   ],
   "scripts": [

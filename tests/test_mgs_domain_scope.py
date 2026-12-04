@@ -158,6 +158,23 @@ class DomainScopeTests(unittest.TestCase):
 
 
 class PublicSheinLpExceptionTests(unittest.TestCase):
+    def test_general_check_routes_owned_shein_without_granting_site_access(self):
+        import subprocess
+        target = 'https://lp-yolo.com/quiz/us/sh2-2-g001/'
+        for agent, url, route_expected in [('ares',target,True), ('atena',target,False),
+                                             ('ares',target.replace('lp-yolo.com','other.invalid'),False),
+                                             ('ares','https://lp-yolo.com/wp-admin/',False)]:
+            p = subprocess.run(['python3',str(SCRIPT),'check','--agent',agent,url,'--json'],capture_output=True,text=True,check=False)
+            result = json.loads(p.stdout)
+            self.assertEqual(p.returncode,3)
+            self.assertFalse(result['allowed'])
+            self.assertEqual('operation_route' in result,route_expected)
+            if route_expected:
+                self.assertFalse(result['operation_authorized_by_this_check'])
+                self.assertEqual(result['operation_status'],'run_dedicated_publication_check')
+                self.assertIn('publish-shein-lp',result['operation_route'])
+                self.assertIn('não a permissão de publicar',result['message'])
+
     def test_exception_denies_other_routes_agents_and_authorities_before_http(self):
         from unittest.mock import patch
         s = importlib.util.spec_from_file_location("domain_scope_lp_test", SCRIPT)

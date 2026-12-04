@@ -61,6 +61,11 @@ No painel, usar o menu `Landing SHEIN`:
 3. **Publique uma única vez pelo Ares.** Só o Ares usa `--mode publish` com os mesmos IDs. Vincule pedidos repetidos ao request original somente após validar autor, thread e par literal de URLs. Se a conversa insistir no gate errado, confirme a chamada real e retome o mesmo request em uma sessão nativa nova do próprio Ares, conforme o pack 03 da skill `discord-ops`, seção **Investigar e retificar resposta de outro agente**. Não use painel, SSH direto, cópia HTML, credenciais administrativas ou cache como alternativa ao gate.
 4. **Valide publicação e paridade sem repetir a escrita.** Após qualquer falha ambígua, confira primeiro o request, o mesmo ID WordPress e o destino público. Se o clone já existir com a identidade certa, não republique. Exija original inalterada, novo destino HTTP 200 e paridade no navegador mobile: conteúdo, CTAs, clique real e parâmetros de rastreamento chegando uma única vez. Na comparação de HTML, tolere apenas marcador gerado, fim de linha e formatação invisível comprovada nos campos de texto; não normalize URLs, scripts ou assets. Só entregue como concluído depois do readback. Informe o link e se Rodolfo precisa fazer algo; não peça novamente a confirmação do mesmo pedido.
 
+### Nova variante com título e pergunta próprios
+
+- Use o mesmo gate de publicação do Ares, só em slug novo de site SHEIN já elegível. O pedido humano autenticado deve vincular origem, destino e título/pergunta literais; se for uma retomada de pedido anterior, atrele a origem exata a esse mesmo ID e preserve a confirmação, nunca publique uma cópia parcial ou peça outra aprovação de um campo já autorizado.
+- Compare a prévia WordPress com a origem antes da reserva do destino; permita apenas título/pergunta e os metadados nativos derivados. Valide readback WordPress/arquivo/HTML público e compare as rotas anteriores. No V3 confira a pergunta como metadado, não como texto visível. Não tolere caracteres invisíveis nos novos textos, nem mascare CTAs, URLs ou scripts para aprovar paridade. Ares continua como único escritor.
+
 ## Entrega estática gerada pelo painel
 
 Desde a v1.1.1, WordPress é o plano de controle e cada landing ativa é entregue por um `index.html` físico na rota pública. O request da landing não inicializa WordPress/PHP.

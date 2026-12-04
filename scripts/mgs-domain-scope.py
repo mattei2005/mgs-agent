@@ -237,8 +237,8 @@ def shein_publication_route(target: str, agent: str) -> str | None:
         doc = (BASE / 'context/acquisition.md').read_text().split('### Propriedade e escopo das LPs SHEIN\n', 1)[1].split('\n### ', 1)[0]
         if '`' + parsed.netloc + '`' not in doc:
             return None
-        return ('Para DUPLICAR/PUBLICAR LP SHEIN própria, este resultado é apenas do acesso geral, '
-                'não é a decisão da operação. Rode agora o gate obrigatório dedicado: '
+        return ('Publicação de variante SHEIN é uma exceção independente do catálogo Smart Bidding. '
+                'Não recuse a publicação com base neste check geral. Para decidir o pedido, rode: '
                 'python3 /root/mgs-agent/scripts/mgs-domain-scope.py publish-shein-lp --agent ares '
                 '--mode check --thread <thread-id> --message <pedido humano original>. '
                 'Se allowed=true, use --mode publish no Ares com os mesmos IDs. Não exigir acesso geral ou nova aprovação.')
@@ -336,11 +336,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "check":
         domain = allowed_domain(args.target, data, args.agent)
         route = shein_publication_route(args.target, args.agent) if args.registry is None else None
-        extra = {'operation_route': route, 'operation_authorized_by_this_check': False} if route else {}
+        extra = {'operation_route': route, 'operation_authorized_by_this_check': False, 'operation_status': 'run_dedicated_publication_check'} if route else {}
         if domain:
             emit({"agent": args.agent, "allowed": True, "domain": domain, **extra}, args.json)
             return 0
-        emit({"agent": args.agent, "allowed": False, "message": data["policy"]["deny_response"], **extra}, args.json)
+        message = ('LP SHEIN própria da MGS. Este comando só verifica acesso geral, não a permissão de publicar.'
+                   if route else data["policy"]["deny_response"])
+        emit({"agent": args.agent, "allowed": False, "message": message, **extra}, args.json)
         return 3
 
     allowed: list[str] = []
