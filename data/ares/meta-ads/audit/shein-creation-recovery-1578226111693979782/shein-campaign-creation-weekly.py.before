@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Closed Monday-Sunday SHEIN creation report; Meta GET only."""
+import argparse
+from datetime import datetime, timedelta
+import fcntl
+import importlib.util
+from pathlib import Path
+import signal
+import sys
+
+HERE = Path(__file__).parent
+spec = importlib.util.spec_from_file_location('weekly_creation_daily', HERE / 'shein-campaign-creation-daily.py')
+d = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(d)
+POLICY = d.BASE / 'data/ares/meta-ads/policies/shein-campaign-creation-weekly.json'
+STATE = d.BASE / 'data/ares/meta-ads/state/shein-campaign-creation-weekly'
+
+
+def period(at):
+    at = at.astimezone(d.NY)
+    end = at.replace(hour=0, minute=0, second=0, microsecond=0) - timedelta(days=at.weekday())
+    return end - timedelta(days=7), end - timedelta(microseconds=1)
+
+
+def render(snapshot, policy):
+    text = d.render(snapshot, policy)
+    start = datetime.fromisoformat(snapshot['start'])
+    cutoff = datetime.fromisoformat(snapshot['cutoff'])
+    lines = text.splitlines()
+    lines[0] = f'**Campanhas novas SHEIN — semanal {start:%d/%m} a {cutoff:%d/%m/%Y}**'
+    lines[1] = 'Período: **segunda 00h00 a domingo 23h59min59s, Eastern** · criação real na Meta.'
+    lines[-1] = 'Agrupamento pelo gestor responsável pela conta, não pela identidade de quem executou. Semana fechada.'
+    text = '\n'.join(lines)
+    assert len(text.encode('utf-16-le')) // 2 <= 2000
+    return text
+
+
+def main(args):
+    policy = d.load(POLICY)
+    assert policy['authorization_message_id'] == '1575049871080030280'
+    at = d.now()
+    if args.scheduled and (at.weekday() != 0 or (at.hour, at.minute) < tuple(policy['publication_time'])):
+        return 0
+    start, cutoff = period(at)
+    STATE.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with (STATE / 'runner.lock').open('a+') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return 0
+        root = STATE / (start.date().isoformat() if args.scheduled else 'validation-' + start.date().isoformat())
+        root.mkdir(parents=True, exist_ok=True, mode=0o700)
+        # Replay uses the persisted intent before account/credential discovery.
+        if args.scheduled and (root / 'outbox.json').exists():
+            transport = d.module('weekly_transport', HERE / 'shein-daily-report.py')
+            intent = d.load(root / 'outbox.json')
+            d.deliver(transport.Discord(), root, policy, intent['content'], intent['key'])
+            return 0
+        signal.signal(signal.SIGALRM, d.deadline)
+        signal.alarm(policy['internal_deadline_seconds'])
+        try:
+            accounts = d.resolve(policy)
+            collector = d.Collector(policy, root, accounts, start, cutoff)
+            snapshot = collector.collect()
+            counts = d.aggregate(snapshot, policy)
+            content = render(snapshot, policy)
+            d.save(root / 'counts.json', counts)
+            (root / 'report.md').write_text(content + '\n')
+            transport = d.module('weekly_transport', HERE / 'shein-daily-report.py')
+            discord = transport.Discord()
+            if args.scheduled:
+                mid = d.deliver(discord, root, policy, content, 'weekly-' + start.date().isoformat())
+                d.save(root / 'delivery.json', {'status': 'GET_VERIFIED', 'message_id': mid, 'thread_id': policy['destination_thread_id']})
+            else:
+                discord.verify([{'thread_id': policy['destination_thread_id'], 'channel_id': policy['destination_parent_id']}])
+                print(content)
+            d.save(root / 'run.json', {'status': 'complete' if counts['complete'] else 'partial', 'complete_accounts': counts['complete_accounts'], 'observed_total': counts['observed_total'], 'meta_writes': 0, 'sheet_writes': 0, 'completed_at': d.now().isoformat()})
+            return 0 if counts['complete'] else 1
+        except Exception as exc:
+            d.save(root / 'failure.json', {'status': 'FAILED_RESUMABLE', 'error_type': type(exc).__name__, 'at': d.now().isoformat()})
+            if args.scheduled and not (root / 'outbox.json').exists():
+                transport = d.module('weekly_transport_failure', HERE / 'shein-daily-report.py')
+                content = f'⚠️ **Semanal de campanhas SHEIN — {start:%d/%m} a {cutoff:%d/%m/%Y}**\nConsulta incompleta; dados preservados para retomada. Ausência de dados não foi contada como zero.'
+                d.deliver(transport.Discord(), root / 'failure-notice', policy, content, 'weekly-failure-' + start.date().isoformat())
+            print('WEEKLY_CREATION_FAILED_RESUMABLE', file=sys.stderr)
+            return 1
+        finally:
+            signal.alarm(0)
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    m = p.add_mutually_exclusive_group(required=True)
+    m.add_argument('--scheduled', action='store_true')
+    m.add_argument('--validate-live', action='store_true')
+    raise SystemExit(main(p.parse_args()))

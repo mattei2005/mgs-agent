@@ -3372,6 +3372,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-CREATION-RECOVERY-1578226111693979782",
+      "next_step": "Isolar a seleção autorizada, testar localização de ausência/drift, validar coleta real e reconciliar as entregas já devidas.",
+      "objective": "Restaurar as contagens SHEIN diária e semanal no escopo já autorizado",
+      "source": "data/ares/meta-ads/policies/shein-campaign-creation-daily.json",
+      "state": "diagnóstico confirmado: desde 25/11 catálogo global saiu de 38 para 39 e depois 42, sem drift nas 38 aprovadas; diário e semanal abortam na validação compartilhada, antes da meta. último diário 24/11 e aviso semanal 30/11 auditados.",
+      "thread_id": "1565084013763371009",
+      "updated_at": "2026-12-04T01:50:23+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-DAILY-CREATION-1565429557547503729",
       "next_step": "Proximo disparo09/11/2026 18h08America/New_York;futuro ainda nao executado. Nenhuma pendencia desta manutencao;manter ressalva dos objetos historicos expostos naAPI e preservar envios04/05.",
       "objective": "Relatorio diario de criacoes SHEIN18h08Eastern;recuperar falha e06/07 autorizados1569186030475681874.",
@@ -9959,12 +9969,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar recibos dos seis arquivos e edge só se necessário; concluir CSS delimitado com rollback público nos dois artigos se seguro; conferir 30 revisões visuais, validar substitutas e aplicar só as reprovadas aos mesmos IDs com QA real; não expandir antes do aceite do piloto.",
+      "next_step": "Aplicar mídia aprovada em #61791 só via save protegido de efeitos globais, validar social e frontend, não alterar idioma nem post fora do escopo. Refinar alternativas genéricas e concluir QA final das 30. Concluir responsividade DE e os gates de data/autoria por combinação, depois avançar o saldo do piloto. Nenhuma onda antes do piloto e nenhuma limpeza global.",
       "objective": "Concluir 30 do piloto publicamente e só então abrir ondas do saldo de 212; 242 no plano vigente",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/exact-cache-authorized-1578219438887534643.json",
-      "state": "7 publicados, 0 aceites integrais no último fechamento. raquel 1578219438887534643 confirmou o conjunto apresentado de 6 listagens e 2 artigos condicionais para cache pontual; vinculado aos literais. renovação e revisão visual do piloto em execução. três infográficos reprovados pela atena em leitura visual e documentados, um em artigo publicado; nenhuma troca de mídia ainda. novo padrão obrigatório seo registrado/referenciado nas skills. planilha de pendências e autorização relida.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/visual-standard-1578219438887534643/parent-qa-live-v1/category-and-photo-state-integrated-readback.json",
+      "state": "7/30 publicados, todos os sete agora visíveis nas categorias públicas, nenhum com aceite integral. seis novas listagens com origem renovada e quatro requests literais cloudflare em três urls, 12/12 checks desktop/mobile. planilha relida. reauditoria visual dos 30 entregue; os cinco preservados são decisões preliminares salvo qa final, as 25 alternativas continuam locais. atena aprovou visualmente nova foto de #61791, reprovou a candidata genérica #62003. nenhuma troca de imagem nesta etapa. canário css de segue em frente independente; portais e dados preservados.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T01:23:43+00:00"
+      "updated_at": "2026-12-04T01:49:58+00:00"
     },
     {
       "agent": "atena",
@@ -10799,12 +10809,12 @@
     {
       "agent": "zeus",
       "id": "finance-test-storage-dry-run-1578145765044265133",
-      "next_step": "Validar confinamento por descritor e capacidade de excluir apenas artefatos da própria execução em ambiente isolado, fechar regressão dos produtores atuais e congelar o alvo exato; confirmação crítica antes de ativar qualquer exclusão.",
+      "next_step": "Após confirmação explícita de Rodolfo vinculada ao manifesto bc3ae9c0078d8a67af89cf925890d05fe9727cdda43e58fcf5b07e7fe68c8e9d, revalidar identidade e escopo e remover somente database e restore.tar do canário API isolado; verificar ausência, preservação do recibo e bytes. Não ativar rotina recorrente nem remover outros alvos por implicação.",
       "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
-      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/result.json",
-      "state": "compatibilidade_isolada_validada_nao_ativada",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/canary-manifest.json",
+      "state": "aguardando_confirmacao_do_canario_dois_alvos",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T01:41:52+00:00"
+      "updated_at": "2026-12-04T01:48:30+00:00"
     },
     {
       "agent": "zeus",
@@ -12969,12 +12979,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Validar confinamento por descritor e capacidade de excluir apenas artefatos da própria execução em ambiente isolado, fechar regressão dos produtores atuais e congelar o alvo exato; confirmação crítica antes de ativar qualquer exclusão.",
+      "next_step": "Após confirmação explícita de Rodolfo vinculada ao manifesto bc3ae9c0078d8a67af89cf925890d05fe9727cdda43e58fcf5b07e7fe68c8e9d, revalidar identidade e escopo e remover somente database e restore.tar do canário API isolado; verificar ausência, preservação do recibo e bytes. Não ativar rotina recorrente nem remover outros alvos por implicação.",
       "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
-      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/result.json",
-      "state": "compatibilidade_isolada_validada_nao_ativada",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/canary-manifest.json",
+      "state": "aguardando_confirmacao_do_canario_dois_alvos",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T01:41:53+00:00"
+      "updated_at": "2026-12-04T01:48:30+00:00"
     },
     {
       "agent": "ares",
@@ -13618,5 +13628,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:43:42+00:00"
+  "updated_at": "2026-12-04T01:50:23+00:00"
 }
