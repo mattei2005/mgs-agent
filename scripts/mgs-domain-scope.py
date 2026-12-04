@@ -257,6 +257,12 @@ def parser() -> argparse.ArgumentParser:
     read_lp.add_argument("--agent", required=True, choices=sorted(VALID_AGENTS))
     read_lp.add_argument("target")
 
+    publish_lp = commands.add_parser("publish-shein-lp", help="Dedicated Ares quiz clone/publish; never a general site grant.")
+    publish_lp.add_argument("--agent", required=True, choices=sorted(VALID_AGENTS))
+    publish_lp.add_argument("--mode", required=True, choices=("check", "publish"))
+    publish_lp.add_argument("--thread", required=True)
+    publish_lp.add_argument("--message", required=True)
+
     filter_cmd = commands.add_parser("filter")
     filter_cmd.add_argument("--agent", required=True, choices=sorted(VALID_AGENTS))
     filter_cmd.add_argument("targets", nargs="+")
@@ -292,6 +298,13 @@ def main(argv: list[str] | None = None) -> int:
             return 3
         emit(result, True)
         return 5 if "error" in result else 0
+    if args.command == "publish-shein-lp":
+        if args.agent != "ares" or args.registry is not None:
+            emit({"agent": args.agent, "allowed": False, "message": data["policy"]["deny_response"]}, True)
+            return 3
+        broker = str(BASE / "scripts/ares-shein-lp-publication.py")
+        os.execv(sys.executable, [sys.executable, broker, args.mode, "--thread", args.thread, "--message", args.message])
+        return 4
     if args.command == "check":
         domain = allowed_domain(args.target, data, args.agent)
         if domain:

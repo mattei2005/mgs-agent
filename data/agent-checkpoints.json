@@ -3773,12 +3773,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-QUIZ-PUBLICATION-1578420992911474885",
-      "next_step": "Não iniciar write via Zeus ou Ares. Reconciliar eventual efeito anterior sem reversão automática. Para retomar pelo Ares, exigir liberação operacional de publicação para o alvo exato e verificar o gate antes de qualquer acesso ao site.",
+      "next_step": "Reconciliar a exceção restrita com o escopo obrigatório do runtime Ares sem inventar cadastro SB nem conceder acesso geral. Ares continua único executor. Retomar o mesmo pedido original com validação e readback, sem nova confirmação humana do mesmo escopo.",
       "objective": "Publicar a variante exata solicitada na mensagem original exclusivamente pelo Ares, preservando a fonte.",
-      "source": "discord:1185714635991679006/1578420167635898573/1578423867548893266",
-      "state": "bloqueado: rodolfo rejeitou o repasse. retirada comunicada ao zeus na mensagem 1578424029541433418 e verificada por get; confirmação do executor pendente. ares não publicou: gate de publicação não permitido.",
+      "source": "discord:1185714635991679006/1578420167635898573/1578427548189335633",
+      "state": "bloqueado_por_escopo: autorização restrita 1578425305310175315 consta na política canônica e foi entregue em 1578427548189335633; o gate obrigatório do runtime segue negando o alvo (exit 3), pois a exceção foi implantada separadamente. ares não chamou o helper e não escreveu no site.",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T14:53:41+00:00"
+      "updated_at": "2026-12-04T15:08:21+00:00"
     },
     {
       "agent": "ares",
@@ -4282,10 +4282,10 @@
     {
       "agent": "zeus",
       "id": "DISK-AUDIT-1578421974219100382",
-      "next_step": "Censo fresco inode-aware por filesystem na VPS; censo remoto separado da Dash/backups/testes; resolver consumidores, geração e recuperação; separar elegível, condicionado e protegido. Não reutilizar os136 removidos nem autorização anterior. Entregar auditoria consolidada sem pedir continua; qualquer novo descarte requer manifesto e confirmação próprios.",
+      "next_step": "Auditoria entregue; nenhuma exclusão/retencao autorizada nem job pendente. Candidato local140arquivos manifesto3a74bf89b9f47ff4d06817497f5525397f4b344222a6e1d15a59c25216851a09 tem gate read-only, sem executor destrutivo: se Rodolfo pedir descarte, preparar/exercitar executor e confirmação crítica próprios. Preservar14provedores. Demais classes condicionadas documentadas:43clusters locais;199dumps remotos;62DB auxiliares;stages;midia/QA/runtime. Caches continuam pausados. Não interpretar potencial4.108GiB nem ocupações como lote liberado.",
       "objective": "Nova auditoria somente leitura dos arquivos/resíduos/backups em toda a VPS dos agentes e no escopo da Dash no MatteiInc01, após o lote136 já concluído.",
-      "source": "discord:1578246901164150859/1578421974219100382",
-      "state": "in_progress; read-only inventory and semantic qualification; no new deletion authorized",
+      "source": "reports/storage-audit-1578421974219100382.md; /root/.hermes/profiles/zeus/artifacts/disk-audit-1578421974219100382/",
+      "state": "audit_completed_readonly_with_preservation_limits; censo local1822429files3filesystems+remotoDash101945files;zeroerrors;904JSONhashed;140copias/1332633600bytes com14primarios e10closures,recoveryRAM+gatePASS;no deletion;136anterioresausentes",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-04T14:47:40+00:00"
     },
@@ -6386,12 +6386,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
-      "next_step": "Confirmação crítica recebida em 1578425305310175315. Implementar e validar operação dedicada sem dar credencial ao Ares, sem editar originais e sem piloto publicado por Zeus; Ares mantém o pedido 1578420992911474885.",
+      "next_step": "Autorização ativa para os oito hosts, REPORT-INFRA 1578427553805373672 verificado, handoff 1578427548189335633 confirmado. Ares é único executor do pedido 1578420992911474885 (sh2-g001 → sh2-1-g001), com pré-validação sem escrita; aguardar seu readback de origem, HTTP e conteúdo antes de declarar publicação.",
       "objective": "Habilitar somente duplicação e publicação SHEIN sob demanda pelo Ares em hosts próprios confirmados.",
       "source": "discord:1185714635991679006/1578420167635898573/1578425305310175315",
-      "state": "implementation",
+      "state": "active_ares_handoff_verified",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T14:59:25+00:00"
+      "updated_at": "2026-12-04T15:08:02+00:00"
     },
     {
       "agent": "zeus",
@@ -13738,5 +13738,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:59:25+00:00"
+  "updated_at": "2026-12-04T15:08:21+00:00"
 }

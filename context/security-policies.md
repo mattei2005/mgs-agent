@@ -68,7 +68,7 @@ Sem publicação em lote, edição de originais, substituição de rotas existen
 
 ### Regras operacionais:
 
-- Antes de qualquer lookup ou ação sobre domínio-alvo, executar `/root/mgs-agent/scripts/mgs-domain-scope.py check --agent <ares|atena> <domínio-ou-URL>`; para pedidos mistos, usar `filter` e processar somente os alvos retornados como MGS. A verificação pública exata SHEIN acima usa somente sua operação dedicada e não muda o resultado do gate geral.
+- Antes de qualquer lookup ou ação sobre domínio-alvo, executar `/root/mgs-agent/scripts/mgs-domain-scope.py check --agent <ares|atena> <domínio-ou-URL>`; para pedidos mistos, usar `filter` e processar somente os alvos retornados como MGS. Nas exceções SHEIN acima, aplicar apenas o gate de ação dedicado do mesmo checker: `read-shein-lp` para a verificação pública nominal, ou `publish-shein-lp --agent ares --mode check --thread <id> --message <id>` (seguido de `--mode publish` quando permitido) para duplicação e publicação. O resultado do `check` genérico não muda.
 - Pedido genérico de lista, acesso, hospedagem ou inventário retorna somente `list --agent <ares|atena>`; é proibido enumerar conta global de RunCloud, Cloudflare, WordPress, Drive ou fonte equivalente.
 - Domínio ausente, malformado ou ambíguo não dispara consulta externa. O agente não confirma existência, propriedade, relação com Rodolfo, provedor, servidor, caminho, credencial ou motivo do bloqueio.
 - A resposta de recusa deve ser somente: `Só posso tratar de domínios oficialmente registrados como pertencentes à MGS.` Não repetir o domínio bloqueado, não sugerir nomes parecidos e não revelar contagem de itens excluídos.

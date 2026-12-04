@@ -54,6 +54,10 @@ No painel, usar o menu `Landing SHEIN`:
 7. Salvar ainda inativa e validar a configuração por readback.
 8. Ativar somente após conferir URL pública, mobile, CTAs e parâmetros.
 
+## Duplicação/publicação restrita pelo Ares
+
+- Para duplicar e publicar uma LP SHEIN MGS já verificada sob pedido autenticado, use exclusivamente a operação dedicada descrita em `context/ares-asset-scope.md` e `context/security-policies.md`. `check` antes de `publish`, mesma thread/mensagem humana, mesmo host e um destino novo; Ares é o único executor. Não use o painel, SSH direto, cópia HTML fora da configuração, credenciais administrativas ou cache como alternativa à autorização. Confirme que a configuração/arquivo originais não mudaram e que a nova rota entrega o conteúdo equivalente; se só a origem confirmou, não declarar publicação pública e reconciliar o mesmo pedido sem sobrescrever.
+
 ## Entrega estática gerada pelo painel
 
 Desde a v1.1.1, WordPress é o plano de controle e cada landing ativa é entregue por um `index.html` físico na rota pública. O request da landing não inicializa WordPress/PHP.

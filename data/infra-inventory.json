@@ -1193,6 +1193,10 @@
       "id": "disk-audit-1578421974219100382",
       "agent": "zeus",
       "status": "audit_completed_readonly_with_preservation_limits",
+      "result": "/root/.hermes/profiles/zeus/artifacts/disk-audit-1578421974219100382/audit-final.json",
+      "result_sha256": "76c798cc8b71b27b7d30b6daad00060432797a66a5a933f690d09649143cf433",
+      "report_infra_message_id": "1578427442954248264",
+      "report_readback": true,
       "request_message_id": "1578421974219100382",
       "thread_id": "1578246901164150859",
       "hosts": ["srv1767265", "MatteiInc01 finance scope only"],
@@ -75496,11 +75500,22 @@
       "agent": "zeus",
       "candidate_id": "KCI-18777d582c066f8b",
       "checkpoint": "data/agent-checkpoints.json#ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
+      "confirmation_message_id": "1578425305310175315",
       "id": "ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
+      "knowledge_registry_id": "ARES-SHEIN-LP-DUPLICATE-PUBLISH-1578425305310175315",
       "scope_inventory": "context/acquisition.md#propriedade-e-escopo-das-lps-shein",
+      "scope_registry": "data/ares/shein-lp-publication.json",
+      "dedicated_domain_gate": "scripts/mgs-domain-scope.py publish-shein-lp",
+      "entrypoint": "scripts/ares-shein-lp-publication.py",
+      "remote_helpers": [
+        "scripts/shein-lp-scoped-worker.py",
+        "scripts/shein-lp-scoped-wordpress.php"
+      ],
+      "managed_variant_compatibility": "plugins/mgs-direct-quiz/includes/class-mgs-direct-quiz.php",
+      "hosts_verified": 8,
       "source": "discord:1185714635991679006/1578420167635898573/1578424447579201558",
-      "status": "pending_critical_confirmation_not_active",
-      "type": "restricted_publication_authority_candidate"
+      "status": "active_restricted_publication",
+      "type": "restricted_publication_authority"
     },
     {
       "agent": "zeus",

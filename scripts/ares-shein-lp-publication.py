@@ -129,8 +129,8 @@ def main():
     spec=None
     try:
         cfg=load_registry()
+        need(cfg['state']=='active','publication_gate_not_active')
         if args.mode=='publish':
-            need(cfg['state']=='active','publication_gate_not_active')
             groups=Path('/proc/self/cgroup').read_text().splitlines()
             need(any(re.search(r':/system\.slice/ares-gateway\.service(?:/|$)',g) for g in groups),'exclusive_ares_runtime_required')
         spec,urls,profile=authority(cfg,args.thread,args.message,discord_reader())
@@ -139,7 +139,7 @@ def main():
         if base['state']=='ready': need(target[0]==404,'public_destination_not_free')
         else: need(base['state']=='already_published','unknown_remote_state')
         if args.mode=='check':
-            print(json.dumps({'mode':'check','request':spec['request_id'],'source':urls[0],'destination':urls[1],'public_status':[before[0],target[0]],'wordpress':base,'write_performed':False})); return
+            print(json.dumps({'agent':'ares','allowed':True,'mode':'check','request':spec['request_id'],'source':urls[0],'destination':urls[1],'public_status':[before[0],target[0]],'wordpress':base,'write_performed':False})); return
         done=remote('publish',spec,profile) if base['state']=='ready' else base
         state=remote('check',spec,profile)
         need(state['state']=='already_published' and done['id']==state['id'] and base['source_sha256']==state['source_sha256'],'origin_readback_failed_no_replay')
@@ -149,5 +149,5 @@ def main():
     except (Denied, ValueError, KeyError, OSError, subprocess.SubprocessError) as e:
         code=str(e) if isinstance(e,Denied) else type(e).__name__
         if spec and args.mode=='publish': audit({'state':'blocked_reconcile','request':spec['request_id'],'thread_id':args.thread,'request_message_id':args.message,'code':code})
-        print(json.dumps({'state':'blocked','code':code})); raise SystemExit(2)
+        print(json.dumps({'agent':'ares','allowed':False,'state':'blocked','code':code})); raise SystemExit(2)
 if __name__=='__main__': main()
