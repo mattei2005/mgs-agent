@@ -6174,12 +6174,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Zeus conclui a matriz funcional dos conjuntos já inventariados; preparar plano consolidado por host/ação com manifesto verificável, preservações e gates. Usar o censo1578421974219100382 sem tratá-lo como saneamento concluído; lote136 encerrado e140somente qualificado. Não ativar limpeza diária antes do saneamento e aprovação do recorte. Não pedir continue por família; não prometer background sem consumidor.",
-      "objective": "Concluir saneamento funcional integral VPS+Dash, remover resíduos seguros sob gates exatos e depois desenhar/testar/ativar prevenção diária aprovada.",
+      "next_step": "Início confirmado1578450581545156739. Executar censo de leitores/encerramento das43clusters locais,62DBauxiliares,stages e199dumps remotos; consolidar com140copias e demais classes. Sem exclusão até gate exato. Provas em /root/.hermes/profiles/zeus/artifacts/storage-qualification-1578450581545156739/. Prevenção diária permanece fase posterior.",
+      "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_scope_reconciled_functional_qualification_open",
+      "state": "phase1_functional_qualification_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T16:19:33+00:00"
+      "updated_at": "2026-12-04T16:40:37+00:00"
     },
     {
       "agent": "zeus",
@@ -13768,5 +13768,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T16:20:04+00:00"
+  "updated_at": "2026-12-04T16:40:37+00:00"
 }
