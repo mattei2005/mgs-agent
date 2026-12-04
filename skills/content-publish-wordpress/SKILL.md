@@ -120,8 +120,8 @@ The `yoast_json_path` file must contain:
 6. Caller assembles final post JSON (with raw HTML content containing LazyBlock
    comments) and writes to a tempfile
 7. `create-post.sh eggbev /tmp/post.json` → `{id, link, ...}`
-8. `update-yoast.sh eggbev <id> /tmp/yoast.json`
-9. Return post link to the user
+8. Apply only outstanding metadata changes. Use `update-yoast.sh` for a route that actually requires the documented Yoast metadata resend, not as a per-post publication step. When the draft already has verified metadata and scores, reload the same ID, publish with a status-only payload after readiness gates, and reconcile the live native scores without resending content. Use `yoast-wordpress` for genuine score calculation and persistence.
+9. Verify `status=publish` by authenticated GET on the same ID and open the normal canonical URL as an anonymous visitor before reporting a public link. Report a confirmed draft as a draft. For a release that also requires category and sitemap QA, use `content-article-quality-audit` and keep those checks independent of HTTP availability.
 
 ## Non-goals
 
