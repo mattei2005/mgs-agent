@@ -169,7 +169,7 @@ For a focused backup-size question, answer with the current **local occupied tot
 
 ### Answer what can be deleted first
 
-When Rodolfo asks what can be deleted to free disk, lead with the **already validated deletion lot and its reclaim amount**, not the full storage inventory or a reorganization roadmap. State the file class/count, approximate GiB, what recovery remains and whether confirmation or execution is pending. If only one lot passed the gates, say so plainly; directories under review and files merely matched to cloud metadata must not inflate that total.
+When Rodolfo asks what can be deleted to free disk, lead with the **already validated deletion lot and its reclaim amount**, not the full storage inventory or a reorganization roadmap. Before presenting a list as safe for deletion, complete its consumer/task-closure checks, retained-recovery validation and exact manifest/verifier preparation in the same authorized read-only review. A negative runtime-reference scan alone supports only `no current use detected`, not `ready to delete`. Deliver the numbered list with its frozen identifier, irreversible historical loss and exact approval state so a later deletion request does not uncover preparation that should already have been done; retain every confirmation required by `AGENT.md`, and never interpret the list request itself as approval. State the file class/count, approximate GiB, what recovery remains and whether confirmation or execution is pending. If only one lot passed the gates, say so plainly; directories under review and files merely matched to cloud metadata must not inflate that total.
 
 For a follow-up asking which previously listed categories can be deleted without compromising operation:
 

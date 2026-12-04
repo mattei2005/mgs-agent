@@ -14,7 +14,7 @@ Create an immutable manifest containing, for each exact target:
 - explicit retained recovery paths;
 - target-set SHA-256 computed from canonical JSON.
 
-Never use globs. Immediately before the audit start boundary, re-read every target and abort on missing paths, type drift, fingerprint drift, process references, mount crossings, failed units, active-runtime drift, or loss of the explicitly retained recovery artifact. Record the user's confirmation message ID and target-set hash in the audit start event.
+Never use globs. Immediately before the audit start boundary, re-read every target and abort on missing paths, type drift, fingerprint drift, process references, mount crossings, unhealthy production services or new/unattributed failed units against the frozen baseline, active-runtime drift, or loss of the explicitly retained recovery artifact. Record the user's confirmation message ID and target-set hash in the audit start event.
 
 Keep the deletion-time verifier self-contained, or freeze and verify the SHA-256 of every helper it imports before the audit start. The target-set hash authenticates the data being interpreted, not transient code under `/run` or `/tmp`; an unhashed helper can otherwise change the meaning of a valid manifest between preparation and execution.
 
@@ -58,7 +58,7 @@ Before declaring success, verify:
 - active runtime/launcher and upstream relation are unchanged;
 - target services are active and use the expected runtime path;
 - config checks pass and any required availability smoke stays within the owner's validation scope; use section 3.4 to distinguish configuration/process integrity from a permitted model request;
-- failed systemd units remain zero;
+- no new or unattributed failed systemd units exist against the frozen baseline; reconcile and disclose non-running superseded one-shots using `backup-retention-scope-and-redundancy.md`, section **Preflight the closure validator before deletion**, without resetting them or relaxing an already-confirmed gate;
 - rollback launcher/runtime still work;
 - retained recovery paths are resolved from the fresh manifest/inventory, confirmed to exist, and then pass integrity listing/readback; never reconstruct a backup path from a historical label, approximate size, or remembered directory name;
 - each smoke's reported claim matches its actual assertion contract—a diagnostic command that merely logs anomalies and exits zero proves execution or reopen only, not UI/layout correctness; use an assertion-bearing test before claiming the broader property;
