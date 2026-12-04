@@ -75404,6 +75404,32 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1578240314940989586"
+    },
+    {
+      "id": "meta-manual-payments-cron-20261204T0802",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "completed_validated",
+      "scheduled_at": "2026-12-04T08:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T0802/financial-validation.json",
+      "updated_at": "2026-12-04T08:35:32.226629-05:00",
+      "skill_reference": "ops/meta-manual-payments-planning/references/accounts-list-search.md",
+      "skill_sha256": "ae4cbc09f0774f4d0fdb9c80148892cf1ab6b8af4db6d10646548605fe4d4c63",
+      "report_infra_status": "posted_readback_verified",
+      "verification": {
+        "accounts": 52,
+        "fresh_metrics_count": 52,
+        "fresh_h_count": 35,
+        "renewed_d_count": 2,
+        "other_sheet_data_unchanged": true,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments_executed": 0,
+        "meta_writes": 0,
+        "billing_changes": 0,
+        "cron_changed": false
+      },
+      "report_infra_message_id": "1578404521330085889"
     }
   ],
   "profile_skill_references": [

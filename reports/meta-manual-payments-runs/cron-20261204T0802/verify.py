@@ -31,10 +31,13 @@ I=load(B/'invoices.log'); inv=load(Path(I['run_dir'])/'invoice-collection.json')
 P=Path(load(B/'api-final.log')['run_dir']); api=load(P/'receipt.json'); plan=load(P/'plan.json'); assert api['full_grid_exact_readback'] and api['status']=='updated_validated' and not api['pending_ui'] and not plan['pending_ui'] and api['meta_writes']==api['payment_actions']==0
 S=load(B/'structural-validation.log'); assert S['status']=='snapshot_readback_pass' and S['accounts']==F['accounts']==I['accounts']==api['accounts']==len(C['account_ids'])
 HD=Path(load(B/'h_prepare.log')['run_dir']); hp=load(B/'h-publish.log'); hv=load(HD/'visual-verification.json'); assert hp['full_grid_readback'] and not hp['payments_executed'] and hp['target_accounts']==hp['accounts']==len(hv['verified_account_ids']) and set(hv['verified_account_ids'])==set(C['pay_now_account_ids'])
-proof=load(B/'d/visual.json'); repro=load(proof['receipt']); dpub={x['account_id']:x for p in B.glob('d-*-publish.log') if (x:=load(p))}; dids=set(dpub)
-assert dids=={x['account_id'] for x in load(B/'api.log')['pending_ui']}=={proof['account_id']}
+dlogs=[load(p) for p in B.glob('d-*-publish.log')]; dpub={x['account_id']:x for x in dlogs}; dids=set(dpub)
+proofs={p.parent.name:load(p) for p in (B/'d').glob('*/visual.json')}
+pending={x['account_id'] for p in [B/'api.log',*B.glob('api-final-pending-*.log')] for x in load(p).get('pending_ui',[])}
+assert len(dlogs)==len(dids) and dids==pending==set(proofs)
 assert all(x['status']=='pc1_proof_recorded_and_sheet_readback_pass' and x['meta_writes']==x['payments_executed']==0 for x in dpub.values())
-assert repro['account_requested']==proof['account_id']==proof['payment_account_id'] and proof['business_id']==C['business_id']
+for k,proof in proofs.items():
+    repro=load(proof['receipt']); assert repro['account_requested']==k==proof['asset_id']==proof['payment_account_id'] and proof['business_id']==C['business_id']
 orig=tabs(B/'surface-elements.json'); assert orig and orig==tabs(B/'final-surface/surface-elements.json')
 final=load(B/'final-surface/probe.log'); assert final['accounts'] and final['profile_rodolfo'] and not final['passkey_gate'] and not final['native_gate'] and not any(x['save_dialog'] or x['native_credential'] for x in final['windows'])
 lease=load(B/'final-lease.json'); assert lease['ok'] and not lease['locked']
@@ -74,6 +77,7 @@ for r in plan['planned']:
     else:
         assert not d.get('latest_card'),k; blanks.append({'account_id':k,'name':r['name'],'method':r['method'],'status':d.get('status','no_historical_instrument_proof')})
     if k in dids:
+        proof=proofs[k]['latest_paid_card']|{'receipt':proofs[k]['receipt']}
         assert Path(d['receipt']).resolve()==Path(proof['receipt']) and d['latest_card']==dpub[k]['latest_card']
         assert Decimal(proof['amount'])==money(vs[3]) and all(proof[f]==d['latest_card'][f] for f in ('status','method','date'))
     else:assert vs[3]==ovs[3],k

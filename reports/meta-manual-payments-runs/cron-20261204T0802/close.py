@@ -4,7 +4,7 @@ from pathlib import Path
 os.umask(0o077)
 B=Path(__file__).resolve().parent; ROOT=Path('/root/mgs-agent'); DATA=ROOT/'data'; H=DATA/'meta-manual-payments'; CP=H/'digital-trust-workbook-contract.json'; IP=DATA/'infra-inventory.json'
 REF='ops/meta-manual-payments-planning/references/accounts-list-search.md'; LIVE=Path('/root/.hermes/profiles/zeus/skills')/REF; MIRROR=ROOT/'profiles/zeus-skills'/REF
-KEY='meta-manual-payments-cron-20261203T2102'; CK='meta-manual-payments-digital-trust'
+KEY='meta-manual-payments-'+B.name; CK='meta-manual-payments-digital-trust'
 load=lambda p:json.loads(Path(p).read_text()); now=lambda:datetime.now().astimezone().isoformat()
 def new(p,x):
     with Path(p).open('x') as f:json.dump(x,f,ensure_ascii=False,indent=2)
