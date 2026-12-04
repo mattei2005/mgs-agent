@@ -2,7 +2,9 @@
 
 Autoridade preparatória: Rodolfo `1578450581545156739`, thread `1578246901164150859`, direção `context/storage-full-cleanup-daily-prevention-20261204.md`.
 
-**Estado:** primeiro lote multi-host com gates reais aprovados, aguardando confirmação crítica exata. Zero novas exclusões. A iniciativa integral e a prevenção diária NÃO estão concluídas/ativadas. Este lote não cancela as classes independentes ainda sob qualificação.
+**Estado atual:** lote executado e validado sob confirmação `1578484597778292748`; fechamento em `reports/storage-execution-1578484597778292748.md`. Não reaplicar este gate. A iniciativa integral permanece aberta e a prevenção diária não foi ativada.
+
+**Estado histórico desta preparação:** primeiro lote multi-host com gates reais aprovados, antes da confirmação e com zero exclusões naquela etapa. Os testes e hashes abaixo preservam essa preparação; não são uma pendência de execução atual.
 
 Evidências privadas: `/root/.hermes/profiles/zeus/artifacts/storage-qualification-1578450581545156739/`.
 

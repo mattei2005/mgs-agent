@@ -5676,6 +5676,24 @@
       "updated_at": "2026-10-29T00:29:00+00:00"
     },
     {
+      "canonical_key": "policy.ares.shein-lp-publication.variant-batch",
+      "canonical_source": "context/security-policies.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-04T18:51:16+00:00",
+      "id": "ARES-SHEIN-LP-BATCH-1578483847627276319",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei / Zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Ares pode publicar novas variantes SHEIN em lote de gestores em site MGS já elegível",
+      "updated_at": "2026-12-04T19:03:07+00:00"
+    },
+    {
       "canonical_key": "policy.ares.shein-lp-publication.variant-copy",
       "canonical_source": "context/security-policies.md",
       "consumers": [
@@ -19066,5 +19084,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T17:18:44+00:00"
+  "updated_at": "2026-12-04T19:03:07+00:00"
 }

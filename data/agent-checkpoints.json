@@ -3703,12 +3703,12 @@
     {
       "agent": "zeus",
       "id": "ARES-SHEIN-LP-BATCH-1578479940666659029",
-      "next_step": "Confirmação específica para superseder apenas a proibição de lote na Política 3. Caso G002–G006: um pedido futuro, modelo existente G001, copiar só título/pergunta sobre a SH2-base de cada gestor e publicar apenas novos slugs, após prévia do lote e validação item a item. Modelo e cinco bases HTTP 200; cinco destinos HTTP 404. Não reexecutar a mensagem 1578479650256982046 e não publicar durante a habilitação.",
-      "objective": "Habilitar Ares a processar um pedido em lote de novas variantes SHEIN no mesmo site MGS já autorizado, preservando validação por gestor e sem publicar antes de novo pedido.",
-      "source": "discord:1576793090860126259#1578479940666659029; discord:1576793090860126259#1578479650256982046; context/security-policies.md",
-      "state": "blocked_critical_confirmation",
+      "next_step": "Edição protegida aplicada e relida no SOUL vivo/espelho, carregador Ares confirmado. Recarga nativa epoch 4 agendada e relida na sessão 20261204_090640_cd9fc6e5, aguardando próxima interação natural. Não publicar/reexecutar lote antigo. Rodolfo pode reenviar um único pedido ao Ares; o novo turno é a primeira observação real da adoção.",
+      "objective": "Habilitar publicação em lote de variantes SHEIN pelo Ares, sem publicar o pedido antigo.",
+      "source": "discord:1576793090860126259#1578487187580788847; discord:1576793090860126259#1578483847627276319; context/security-policies.md; profiles/ares-soul.md",
+      "state": "publisher_and_ares_instructions_validated_refresh_pending_next_turn",
       "thread_id": "1576793090860126259",
-      "updated_at": "2026-12-04T18:36:52+00:00"
+      "updated_at": "2026-12-04T19:06:26+00:00"
     },
     {
       "agent": "zeus",
@@ -4322,12 +4322,12 @@
     {
       "agent": "zeus",
       "id": "DISK-AUDIT-1578421974219100382",
-      "next_step": "Censo/qualificação parcial preservados. Os140JSON foram incorporados sem duplicação ao novo manifesto9834786b1d698cbff2ae986b20451e0f8c1f3d8196101a0c78b8c0251cb5fd49 em STORAGE-CONSOLIDATED-1578450581545156739; nenhuma confirmação desse lote recebida ainda. Não abrir execução paralela do manifesto140. Iniciativa-pai STORAGE-FULL-CLEANUP-1578445043558129675 permanece aberta para qualificação restante e prevenção posterior.",
+      "next_step": "Marco histórico: os140JSON foram efetivamente removidos dentro do STORAGE-CONSOLIDATED-1578450581545156739, confirmação1578484597778292748 e resultado validado. Não executar seu manifesto antigo novamente. Demais classes pertencem ao pai STORAGE-FULL-CLEANUP-1578445043558129675 ainda aberto; política diária não ativada.",
       "objective": "Nova auditoria somente leitura dos arquivos/resíduos/backups em toda a VPS dos agentes e no escopo da Dash no MatteiInc01, após o lote136 já concluído.",
       "source": "reports/storage-audit-1578421974219100382.md; /root/.hermes/profiles/zeus/artifacts/disk-audit-1578421974219100382/",
       "state": "audit_completed_readonly_with_preservation_limits; censo local1822429files3filesystems+remotodash101945files;zeroerrors;904jsonhashed;140copias/1332633600bytes com14primarios e10closures,recoveryram+gatepass;no deletion;136anterioresausentes",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T17:27:50+00:00"
+      "updated_at": "2026-12-04T19:07:36+00:00"
     },
     {
       "agent": "zeus",
@@ -6214,22 +6214,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-CONSOLIDATED-1578450581545156739",
-      "next_step": "Apresentar um gate crítico para manifesto9834786b1d698cbff2ae986b20451e0f8c1f3d8196101a0c78b8c0251cb5fd49,executor25e19c7391a87b36b7be3a04b0eaaccc7c3fbd9cc3830580766580537a79f53f,selo4af2b9eb09bb5985b35d0eac14b3ce791e9ee5d9634ef7322e787c769a7d28c0. Preparação1578450581545156739 não é confirmação final. Depois de sim nativo à pergunta exata: final-approval.json com hashes/IDs; package.py apply uma vez; post/status independentes e journal por nó; se parcial, nunca reaplicar local. Nenhuma terceira pergunta com mesmo escopo/gate. Fechar somente este lote e continuar pai integral.",
+      "next_step": "Encerrado somente este lote. Confirmação1578484597778292748;19017nós locais+68dumpsremotos ausentes comjournalexato;38hashes,25clusters,52GAM,79outrosdumps,63DBpreservados;mesmosPIDs;HTTP200. ResultadoSHA2567c69a994b2e904d5dda9a0f5b57da4515b2ca153186ac8cb870e9c525ff1c85f;REPORT1578486172517142730 relido. Replay bloqueado; usar somente post/status para conferir. Pai integral segue aberto sem reaproveitar esta autorização.",
       "objective": "Executar somente lote consolidado qualificado:18clusters locais encerrados+140JSONcopiados+68dumpsGAMremotos; preservar produção e recuperação delimitada.",
-      "source": "reports/storage-first-consolidated-lot-1578450581545156739.md",
-      "state": "prepared_waiting_exact_critical_confirmation",
+      "source": "reports/storage-execution-1578484597778292748.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T17:24:44+00:00"
+      "updated_at": "2026-12-04T19:07:36+00:00"
     },
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Primeiro lote independente qualificado sob STORAGE-CONSOLIDATED-1578450581545156739:VPS5.05GiB eMatteiInc01 11.27GiB estimados. Aguardar confirmação crítica desse manifesto para executar; não ampliar. Outros25clusters,51GAM,79dumps,62DBaux/stages,midia/evidencias/runtimes/Git/cache permanecem escopos separados a resolver; não declarar saneamento integral concluído. Prevenção diária segue posterior. Fonte detalhada reports/storage-first-consolidated-lot-1578450581545156739.md.",
+      "next_step": "Lote158alvosprimariosVPS+68remotos executado/validado sob confirmação1578484597778292748; não aguarda mais sim. Continuar somente qualificação não destrutiva restante:25clusters locais;51GAMcondicionados+último necessário;79dumpsoutros;62DBaux/stages;midia/evidencias/runtimes/Git/cache. Próximas exclusões terão manifestos/gates próprios. Prevenção diária ainda não ativada. Não chamar iniciativa completa nem repetir os136ou loteconsolidado; não criar writer/background sem consumidor verificado.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_first_consolidated_lot_at_critical_gate_remaining_qualification_open",
+      "state": "phase1_first_consolidated_lot_completed_remaining_qualification_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T17:24:44+00:00"
+      "updated_at": "2026-12-04T19:07:36+00:00"
     },
     {
       "agent": "zeus",
@@ -13818,5 +13818,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T19:00:20+00:00"
+  "updated_at": "2026-12-04T19:07:37+00:00"
 }
