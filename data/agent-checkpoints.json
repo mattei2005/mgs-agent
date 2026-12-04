@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Frente ativa: somente renovação comprovada da URL page2 de Loans sob autorização explícita de categorias/navegação da gestora, origem primeiro e recheck literal em borda. #1352 e #62001 não podem usar mutators normais com efeitos fora do recorte; PT exige capacidade existente do renderer sem mudança de acesso ou locale global.",
-      "objective": "Concluir pilote 30 e as 212 pautas remanescentes da cota 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/topfeed-loans-page2-readonly-v1/parent-sheet-readback-v1.json",
-      "state": "30 cadastrados, 23 publicados, seis qa integrais, sete drafts. #1352 conserva #1351; tentativa parou antes do upload: wordpress save normal alcança wpfc, yoast compartilhado e ping-o-matic, sem rota circunscrita/reversão; candidato 85/90 sem escrita. loans page 2 tem cache origem/borda velho, 1/7, template e consulta nativos 7/7; página 1 10/10 intacta. planilha relida.",
+      "next_step": "Não repetir cache Loans. Retomar publicação PT somente por capacidade já autorizada e certificada para renderer por ID (canário #61791) com rollback e guard de efeitos separado. Resolver demais dependências por artigo quando existir rota limitada; nenhum novo acesso/locale global/ads nem avançar onda antes do piloto.",
+      "objective": "Concluir os 30 do piloto, então abrir as 212 pautas restantes da cota 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/topfeed-loans-page2-exact-renewal-v1/parent-sheet-readback-v1.json",
+      "state": "30 cadastrados, 23 publicados, sete rascunhos, seis qa integrais. loans página 2 restaurada de 1 para 7 cards em desktop/mobile; origem só um arquivo e duas chaves cf da mesma url. primeira página, seis cards piloto, 199 xml urls e lastmods preservados, contagem de elegibilidade não mudou. planilha relida. pt #61783 sem executor confirmado, #61805 spectra e #1352/#62001 save com efeitos fora do escopo; sem novas escritas nesses alvos.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T08:38:33+00:00"
+      "updated_at": "2026-12-04T08:49:40+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T08:38:33+00:00"
+  "updated_at": "2026-12-04T08:49:40+00:00"
 }
