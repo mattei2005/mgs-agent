@@ -9939,12 +9939,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Reconciliar cotas e IDs com planilha; resolver cache exato já delimitado e primeira combinação piloto habilitada; preservar aceites e não expandir vias bloqueadas.",
-      "objective": "Concluir lote de cobertura SEO conforme regra vigente; publicar e validar piloto de 30 e ondas seguintes",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/recount-secondary-live-v1.json",
-      "state": "regra 1578199332606185473 registrada; recálculo rest completo dos recortes do projeto com 345 planejados na leitura nativa, incluindo seis publicados; compartilhamento writer da gestora confirmado. aplicação à planilha e qa público ainda não encerrados.",
+      "next_step": "Integrar com readback as intervenções em URLs exatas e o diagnóstico do arquivo; liberar apenas combinações com canário verificado. Preservar 30 IDs do piloto. Não repetir writes nem usar purge global.",
+      "objective": "Concluir piloto de 30 e expansão calibrada pela regra SEO de cobertura das secundárias",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/sheets-coverage-live-readback-v1.json",
+      "state": "regra editorial ativa (raquel 1578199332606185473). rest: 345 planejados em 34 categorias, 103 acrescentados e 3 excluídos; 1 enquadramento de vertical em verificação. planilha relida 348 linhas (345 ativas), writer de raquel confirmado. piloto: 30 materiais preparados, seis publicados e ainda nenhum com aceite integral comprovado; 339 faltam publicar. cache seletivo e diagnóstico de arquivo em execução separada sem mutação do acervo pela consolidação.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T00:05:43+00:00"
+      "updated_at": "2026-12-04T00:10:15+00:00"
     },
     {
       "agent": "atena",
@@ -13598,5 +13598,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:05:43+00:00"
+  "updated_at": "2026-12-04T00:10:15+00:00"
 }
