@@ -30,6 +30,16 @@ Resolve the approval with native Discord reads of the exact question and reply p
 
 Delete only the exact confirmed set. Record a durable start and index before the first removal. Journal each removed path and keep post-deletion validation separately invocable so a checking defect never calls the destructive entry point again. On any exception, emit a partial-failure event containing deleted and remaining paths before raising.
 
+### Multi-host exact cleanup
+
+1. Put each host's identity, exact targets, retained boundaries and reclaim estimate in a separately labeled part of the confirmed manifest. Keep filesystem deletion distinct from database retirement; deleting exported dumps is not `DROP DATABASE`.
+2. Preflight every participating host before the first mutation, then recheck the affected host immediately before its phase. Pin the local orchestrator, rendered remote engine and transport helpers; exercise the real read-only collectors and mock every destructive call when testing removal order. A local-only green gate cannot certify the remote phase.
+3. Execute hosts sequentially with exclusive start markers and durable journals on each host. Persist the completed local result before starting the remote phase. Do not describe this sequence as atomic or automatically reversible: a later-host failure can leave an earlier phase correctly completed.
+4. After an SSH timeout or lost response, read the remote marker, journal and result through a separate `status`/`post` path before deciding whether anything remains. Refuse whole-package replay once it started; resume only the same authorized, proven-unexecuted phase. Transport failure is not proof that remote deletion failed to occur.
+5. Independently compare each host's journal against its own immutable target index by exact path, type and unique count. Verify retained payloads and workload health separately, then record immediate before/after free-space measurements per filesystem. Present savings by server; do not credit remote application-host savings to the agents' VPS or treat a later aggregate disk change as this operation's effect.
+
+For reusable pre-import backup paths, join all available run receipts to the exact remote path before qualifying retirement. Require successful business apply/readback and matching archive size/hash; reconcile conflicting or partial retries instead of selecting one green receipt and ignoring the others. Keep the latest validated fallback and unmatched or unresolved recovery cases outside the destructive set. Hash remote candidates in bounded persisted batches, verify the collected path set against the requested set, and distinguish archive catalogue readability from a materialized database restore.
+
 ## 2. Estimate disk recovery correctly
 
 Do not add `st_blocks * 512` naively when hardlinks may exist. That can materially overstate actual recovery.

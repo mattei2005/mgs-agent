@@ -60,8 +60,44 @@ elif sys.argv[1]=='surface':
     raw=handle_computer_use({'action':'capture','pid':x['pid'],'window_id':x['window_id'],'mode':'vision'},session_id=session); v=json.loads(raw) if isinstance(raw,str) else raw; pic=v.get('screenshot_path')
     if pic and Path(pic).is_file():shutil.copy2(pic,B/f"native-{x['pid']}-{x['window_id']}.png")
  finally:release_computer_use_session(session);subprocess.run([sys.executable,lock,'release','--agent','zeus','--session-id',session],capture_output=True,text=True)
+elif sys.argv[1]=='cleanup-timeout':
+ os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
+ from tools.computer_use import tool,cua_backend
+ tool._should_route_through_aux_vision=lambda:False
+ cua_backend._cua_configured_ax_max_elements=lambda:2400
+ session=os.environ['HERMES_SESSION_ID']; lock='/root/mgs-agent/scripts/mgs-pc1-computer-use-lock.py'; lk=[sys.executable,lock]; who=['--agent','zeus','--session-id',session]; binding=json.loads((H/'pc1-browser-surface.json').read_text()); c=json.loads((B/'contract-before.json').read_text())
+ subprocess.run(lk+['acquire']+who+['--thread-id',c['thread_id'],'--ttl','240'],capture_output=True,check=True)
+ try:
+  def call(args):
+   x=tool.handle_computer_use(args|{'pid':binding['pid'],'window_id':binding['window_id']},session_id=session); return json.loads(x) if isinstance(x,str) else x
+  def cap():
+   x=call({'action':'capture','mode':'ax'}); assert not x.get('error'); return json.loads(Path(x['elements_file']).read_text()) if x.get('elements_file') else x
+  def tablist(d):return [x for x in d['elements'] if x.get('role')=='TabItem' and (x.get('bounds') or [0,999])[1]<50]
+  def titles(ts):return [x['label'].split(' - Memory usage')[0] for x in ts]
+  old=titles(tablist(json.loads((B/'surface-elements.json').read_text()))); pre=cap(); recent=tablist(pre); assert len(recent)==len(old)+1 and titles(recent)[:-1]==old and re.search(r'Meta Business Suite|Billing',recent[-1]['label'],re.I)
+  labels='\n'.join(x.get('label','') for x in pre['elements']);assert 'Billing & payments' in labels and not re.search(r'Windows Security|If you don.t have a passkey',labels)
+  last=recent[-1]; bounds=last['bounds']; buttons=[x for x in pre['elements'] if x.get('role')=='Button' and x.get('label')=='Close' and x['index']==last['index']+1 and bounds[0]<x['bounds'][0]<bounds[0]+bounds[2] and x['bounds'][1]<40]; assert len(buttons)==1
+  clicked=call({'action':'click','element':buttons[0]['index']}); assert not clicked.get('error') and not clicked.get('code')
+  import time
+  for i in range(4):
+   time.sleep(1); post=cap()
+   if titles(tablist(post))==old:break
+  assert titles(tablist(post))==old,'timeout_cleanup_not_verified';save('timeout-cleanup-readback.json',{'status':'own_tab_closed','baseline_tabs':len(old),'readback_tabs':len(tablist(post))});print('own_tab_closed_readback')
+ finally:tool.release_computer_use_session(session);subprocess.run(lk+['release']+who,capture_output=True,check=True)
 elif sys.argv[1]=='worker':
  name=sys.argv[2];j=job();bj=json.loads((B/'job-before.json').read_text());assert j['last_dispatch']==bj['last_dispatch'] and j['fire_claim']['by']==bj['fire_claim']['by'],'claim_changed'
+ if name in {'read_pc1_accounts_list.py','read_pc1_billing_history.py'}:
+  from tools.computer_use import tool
+  # Preserve full capture; this worker hands pixels to explicit vision verification, not redundant aux pre-analysis.
+  tool._should_route_through_aux_vision=lambda:False
+  raw_handler=tool.handle_computer_use
+  def capture_metadata(args,*a,**kw):
+   d=raw_handler(args,*a,**kw)
+   if isinstance(d,dict) and d.get('_multimodal'):
+    assert args.get('action')=='capture' and args.get('mode')=='vision'
+    return d['meta']
+   return d
+  tool.handle_computer_use=capture_metadata
  if name=='refresh_september_invoices.py':
   # The legacy invoice worker may supplement the BM index with an exact-account GET outside scope. Do not let it send that request.
   from urllib.parse import urlparse
