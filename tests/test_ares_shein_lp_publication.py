@@ -82,4 +82,11 @@ class ScopedRelease(unittest.TestCase):
             process(41,1,'hermes','/system.slice/ares-gateway.service'); process(77,1,'bash',scope)
             self.assertFalse(pub.ares_runtime_owns(root,88))
 
+    def test_comparison_ignores_only_expected_copy_formatting(self):
+        variant=pub.normalize_public_variant
+        self.assertEqual(variant(b'<!doctype html>\r\n<title>Text</title>'),variant(b'<!doctype html>\n<title>Text</title>'))
+        self.assertEqual(variant(b'<title>Te&#8203;xt</title>'),variant(b'<title>Text</title>'))
+        self.assertNotEqual(variant(b'<a href="https://site.invalid/?x=&#8203;a">Go</a>'),variant(b'<a href="https://site.invalid/?x=a">Go</a>'))
+        self.assertNotEqual(variant(b'<p class="mgs-dq-question">One</p>'),variant(b'<p class="mgs-dq-question">Two</p>'))
+
 if __name__=='__main__': unittest.main()

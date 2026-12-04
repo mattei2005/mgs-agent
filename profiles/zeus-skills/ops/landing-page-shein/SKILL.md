@@ -61,6 +61,8 @@ No painel, usar o menu `Landing SHEIN`:
 3. **Publique uma única vez.** Com `allowed=true`, só o Ares usa `--mode publish` com os mesmos IDs. Vincule pedidos repetidos ao request original somente após validar autor, thread e par literal de URLs, para não criar outra cópia. Não use painel, SSH direto, cópia HTML, credenciais administrativas ou cache para contornar o gate.
 4. **Confirme a entrega.** Faça readback da configuração e do arquivo da original e valide que a nova URL literal retorna HTTP 200 com conteúdo equivalente. Preflight aprovado com origem HTTP 200 e destino HTTP 404 significa rota disponível para publicação, não entrega. Se a escrita puder ter ocorrido, reconcilie o mesmo request antes de novo write; só declare publicação com o destino público validado.
 
+- Se a conversa Discord continuar usando a verificação errada, confirme a chamada real no `state.db` e recupere o mesmo pedido numa sessão nativa nova do próprio Ares, autenticada pelo ticket efêmero do gateway, sem reiniciar ou editar instruções protegidas. O terminal foreground pode estar em um scope transitório: verifique o processo ancestral do gateway Ares, não as variáveis de perfil. Compare a cópia HTTP 200 com a original; tolere somente marcador gerado, fim de linha e formatação invisível comprovada nos campos de texto, nunca alteração de CTA, assets ou tracking. Se o WordPress já mostrar a mesma identidade, não republique.
+
 ## Entrega estática gerada pelo painel
 
 Desde a v1.1.1, WordPress é o plano de controle e cada landing ativa é entregue por um `index.html` físico na rota pública. O request da landing não inicializa WordPress/PHP.

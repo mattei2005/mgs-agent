@@ -75515,8 +75515,14 @@
         "request_message_id": "1578420992911474885",
         "retry_job_id": "bb6e574d6d6f",
         "retry_at": "2026-12-04T15:25:45+00:00",
-        "state": "resent_once_after_human_reset_ares_ingested_retry_paused",
+        "state": "published_once_by_ares_verified_public_and_mobile",
         "handoff_message_id": "1578431321481543901",
+        "confirmed_recovery_message_id": "1578430679912423495",
+        "writer_session_id": "local-65c97ab716b87964e1d8a2c7ffd30b76904d31bc97c012e793943c31f6d236ed",
+        "wordpress_clone_id": "e22c9da1-eb7f-40d6-bb6d-c01fde51c64d",
+        "source": "https://lp-yolo.com/quiz/us/sh2-g001/",
+        "destination": "https://lp-yolo.com/quiz/us/sh2-1-g001/",
+        "original_unchanged": true,
         "skill_reference": "discord-ops#retomar-handoff-sem-acionar-o-anti-loop"
       },
       "entrypoint": "scripts/ares-shein-lp-publication.py",
@@ -75558,6 +75564,12 @@
       "agent": "zeus",
       "id": "ZEUS-ARES-SHEIN-DOCS-1578431623853121722",
       "source": "discord:1185714635991679006/1578425410176286742/1578431623853121722",
+      "future_requests_clarification": {
+        "source": "discord:1185714635991679006/1578425410176286742/1578434295322644667",
+        "path": "context/ares-asset-scope.md#lps-shein-próprias-propriedade-não-é-permissão-operacional",
+        "status": "documented_no_permission_changes",
+        "report_infra": {"channel_id": "1498132022634483894", "message_id": "1578434476449726536", "state": "sent_verified"}
+      },
       "type": "asset_ownership_and_operational_routing",
       "knowledge_registry_id": "MGS-SHEIN-LP-OWNERSHIP-1578431623853121722",
       "hosts_reaffirmed": [

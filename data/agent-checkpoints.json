@@ -2272,6 +2272,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1578434330982621215",
+      "next_step": "Concluir refresh de configuração Meta, materializar e validar os relatórios e publicar com readback.",
+      "objective": "Gerar sete Intradays G006 com resumo nas threads vinculadas; apenas leitura Meta/SB",
+      "source": "Discord 1567162580273729629/1578434330982621215",
+      "state": "live_financial_sources_frozen_7_pairs_refresh_in_progress",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-04T15:41:13+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -3773,12 +3783,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-QUIZ-PUBLICATION-1578420992911474885",
-      "next_step": "Alinhar as instruções de escopo efetivamente carregadas pelo Ares à exceção restrita aprovada. Não incluir publisher fictício, não abrir acesso geral, não acionar escritor paralelo. Depois reconciliar e continuar um único pedido humano.",
+      "next_step": "Concluído no runtime do Ares, request c1d37bc961570346f84b034a. Uma cópia WP e22c9da1-eb7f-40d6-bb6d-c01fde51c64d em https://lp-yolo.com/quiz/us/sh2-1-g001/ HTTP 200, verificada em mobile e no clique real ao REC; original inalterada. Não repetir a publicação. REPORT-INFRA 1578435082136457281.",
       "objective": "Publicar a variante exata solicitada na mensagem original exclusivamente pelo Ares, preservando a fonte.",
-      "source": "discord:1185714635991679006/1578420167635898573/1578431321481543901",
-      "state": "bloqueado_por_escopo: após a mudança reportada em 1578431321481543901, a verificação obrigatória ainda retorna exit 3 para ambas as rotas; o texto novo indica o subcomando separado, sem alterar a decisão. não houve preflight remoto ou publicação pelo ares.",
+      "source": "discord:1185714635991679006/1578420167635898573/1578420992911474885",
+      "state": "completed",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:23:02+00:00"
+      "updated_at": "2026-12-04T15:37:47+00:00"
     },
     {
       "agent": "ares",
@@ -6396,12 +6406,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
-      "next_step": "Rodolfo pediu correção em 1578430679912423495. No runtime, Ares chamava check genérico; agora o resultado aponta a operação correta sem autorizar write genérico. Repetição 1578430395811364874 vinculada ao request c1d37bc961570346f84b034a, handoff 1578431321481543901 comprovado em state.db. Cron bb6e574d6d6f pausado antes de executar para não duplicar. Ares único executor; confirmar recibo + HTTP e original intacta.",
+      "next_step": "Validação ponta a ponta concluída: o Ares publicou a cópia piloto uma vez, HTTP 200, original inalterada, paridade e tracking no mobile. Gate corrige orientação ao comando de ação, reconhece scope terminal Ares por ancestralidade e não amplia administração. Cron bb6e574d6d6f permanece pausado. REPORT-INFRA 1578435082136457281 verificado. Nada pendente para Rodolfo.",
       "objective": "Habilitar somente duplicação e publicação SHEIN sob demanda pelo Ares em hosts próprios confirmados.",
       "source": "discord:1185714635991679006/1578420167635898573/1578430679912423495",
-      "state": "ares_retry_ingested",
+      "state": "completed",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:23:30+00:00"
+      "updated_at": "2026-12-04T15:37:47+00:00"
     },
     {
       "agent": "zeus",
@@ -13748,5 +13758,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T15:29:23+00:00"
+  "updated_at": "2026-12-04T15:41:13+00:00"
 }

@@ -116,16 +116,25 @@ def remote(mode,spec,profile):
     need(p.returncode==0,response.get('code','worker_no_readback'))
     return response
 
+def normalize_public_variant(body):
+    body=body.replace(b'\r\n',b'\n')
+    match=re.search(rb'<!-- MGS Direct Quiz static;[^>]+ -->',body[:600])
+    if match:
+        body=body.replace(match.group(0),b'',1)
+    body=re.sub(rb'<script\b[^>]*\bsrc=[\x22\x27]https://static\.cloudflareinsights\.com/beacon[^\x22\x27]*[\x22\x27][^>]*>\s*</script>\s*',b'',body,flags=re.I)
+    # A legacy static renderer added U+200B to display copy. Normalize only
+    # those four fields; URL, tracking, tags and script bytes remain strict.
+    formatting=rb'&#8203;|&#x200b;|&ZeroWidthSpace;|\xe2\x80\x8b'
+    fields=rb'<title>[^<]*</title>|<meta name="description" content="[^"]*">|<h1 id="mgs-dq-title">[^<]*</h1>|<p class="mgs-dq-question">[^<]*</p>'
+    return re.sub(fields,lambda field:re.sub(formatting,b'',field.group(0),flags=re.I),body).strip()
+
+
 def public(url):
     p=subprocess.run(['curl','--silent','--show-error','--max-time','15','--compressed','--user-agent','Mozilla/5.0','--write-out','\n%{http_code}',url],capture_output=True,timeout=18)
     need(p.returncode==0 and len(p.stdout)<1_000_000,'public_probe_failed')
     body,status=p.stdout.rsplit(b'\n',1)
     marker=b'MGS Direct Quiz static' in body[:600]
-    match=re.search(rb'<!-- MGS Direct Quiz static;[^>]+ -->',body[:600])
-    if match:
-        body=body.replace(match.group(0),b'',1)
-    body=re.sub(rb'<script\b[^>]*\bsrc=[\x22\x27]https://static\.cloudflareinsights\.com/beacon[^\x22\x27]*[\x22\x27][^>]*>\s*</script>\s*',b'',body,flags=re.I)
-    return int(status),marker,hashlib.sha256(body.strip()).hexdigest()
+    return int(status),marker,hashlib.sha256(normalize_public_variant(body)).hexdigest()
 
 def audit(payload):
     payload=dict(payload,event='ares_shein_lp_publication',agent='ares',ts=datetime.datetime.now(datetime.timezone.utc).isoformat())
