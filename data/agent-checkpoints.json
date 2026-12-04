@@ -1053,12 +1053,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578203544811733114",
-      "next_step": "Ares foreground: revalidar lane, reusar preparo após hashes/QA visual, claim/stage por IDs estritos, tratar e completar os mesmos batches, validar preservação/entrega.",
-      "objective": "Concluir a entrega dos 41 vídeos SHEIN US EN da Kelly no READY comum, com RAW same-ID.",
-      "source": "data/ares/creative-ops/30tb-archive/flat-intake-requests.json",
-      "state": "retomada autorizada conforme mensagem nativa 1578245336583901257. espera pela geração antiga supersedida pelo isolamento de staging; geração antiga permanece fora de escopo. 41 fontes congeladas, 0 claims no preflight.",
+      "next_step": "Rotina canônica 528c5710269d já ativa. Reusar plano resume-plan.json e o adaptador de mídia já exercitado no workspace deste pedido (intake-1578203544811733114/resume.py, função treatment, somente para o mesmo manifest/claim/stage e após adaptar guard local para titular confirmado da rotina, sem segundo writer). Validar a preservação dos 4 primeiros via manutenção; continuar os 37 do mesmo request f053fba5e5bbbce58008437b8b75f71f por monitor/claim/stage/complete, não recadastrar nem tocar a geração antiga. Auditoria independente resume_audit.py no mesmo workspace; publicar o resultado verificado na thread Kelly.",
+      "objective": "Concluir a entrega dos 41 vídeos SHEIN US EN da Kelly; READY comum 1SsVMXYGHxFimtN8nSaoYOer0Do-zawfH; preservar RAW mesmo ID, bytes e acesso.",
+      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/resume-progress-audit.json",
+      "state": "primeiro batch fc4910481f4820950d83a8e3d4ba1c68 canonicamente completo: 4/41 ready com auditoria; mesmos 4 originais íntegros no legacy técnico, preservação permanente pendente. outros 37 com qa visual e plano congelado, pendentes de publicação. foreground encerrado voluntariamente na passagem de lane, fire_claim vivo da única rotina ares.",
       "thread_id": "1578203544811733114",
-      "updated_at": "2026-12-04T03:18:25+00:00"
+      "updated_at": "2026-12-04T03:31:10+00:00"
     },
     {
       "agent": "zeus",
@@ -9989,12 +9989,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar apenas recibos reais da nova frente #030 e demais, preservar writer exclusivo, continuar o saldo 19 do piloto. Não repetir cache já atual nem abrir ondas fora do piloto.",
-      "objective": "Concluir piloto 30 em frentes paralelas e só depois 212 em ondas, total 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/infinity-028-cache-followup/parent-two-cache-and-photo-sheet-readback-v1.json",
-      "state": "último consolidado 11 publicados, três rascunhos pt, 0 qa integrais. #62007 agora em loans e no sitemap público infinity após duas renovações exatas só origem, entradas #62001/#62003 preservadas; anúncio transitório segue fora do escopo. foto #030 aprovada localmente, frente infinity es independente aberta; pt #61802 legibilidade e outras frentes em curso. planilha relida sem novas publicações inferidas.",
+      "next_step": "Integrar recibos #005/#018 e outros nativos sem disputa; conferir se #62225 e publicações seguintes precisam de nova geração das MESMAS URLs de categoria e sitemap já aprovadas, não tocar artigo/cache global sem escopo. Manter PT e imagens restantes, sem abrir ondas pós-piloto.",
+      "objective": "Fechar 30 piloto em frentes paralelas e avançar ondas de 212 depois de QA integral; escopo 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/topfeed-followup-after-006-v1/parent-sheet-integration-readback-v1.json",
+      "state": "12 publicados, três rascunhos pt, zero qa integral no último consolidado. #62225 topfeed publicado 81/90, http200 desktop/mobile, card/sitemap novos pendentes. #62221 voltou a http200 desktop por renovação natural; card e xml confirmados após duas renovações de origem conhecidas e duas chaves exatas cloudflare da categoria. #005 projeto textual local 1030 palavras (pós 83/30 sem persistência); revisão/releases ativos. foto #018 de aprovada localmente e frente independente aberta. outros trabalhos preservados, sem limpeza global e planilha relida.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T03:20:16+00:00"
+      "updated_at": "2026-12-04T03:29:17+00:00"
     },
     {
       "agent": "atena",
@@ -13658,5 +13658,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:20:16+00:00"
+  "updated_at": "2026-12-04T03:31:10+00:00"
 }
