@@ -2263,12 +2263,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1578262663950246092",
-      "next_step": "Somente reconciliar com GET e arquivar; não repostar.",
+      "next_step": "Concluído; não reenviar. Atraso GAM/SB: 13–73 min em 6 contas; n/d em Boostingecon. Sem atividade no recorte: Boostingecon, Escalatepower. Campanhas e agendas preservadas.",
       "objective": "Gerar sete Intradays G006 com resumo financeiro nas threads vinculadas; somente leitura Meta/SB",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578262663950246092/delivery-progress.json",
-      "state": "posted;7pairs;part_get_verified;pending_final_reconciliation;zero_meta_writes",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1578262663950246092/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;197campaigns;49integralparts+7summaries;56unique_messages;cutoff2026-12-03_23:13:18-23:13:48_est;usd;zero_meta_writes;273_archive_files_hashes_verified",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-04T04:23:04+00:00"
+      "updated_at": "2026-12-04T04:24:20+00:00"
     },
     {
       "agent": "ares",
@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar próximos recibos nativos após verificação, seguir produção e correções sem concurso de writer. Tratar locale PT por dependência real exata, variáveis publicitárias fora de escopo. Não reexecutar cache já aceito nem abrir ondas antes dos 30.",
-      "objective": "Fechar 30 piloto em frentes independentes e só então ondas de 212; plano 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/infinity-030-known-caches-v1/parent-final-qa-sheet-readback-v1.json",
-      "state": "último consolidado: 16 publicados, 3 rascunhos, 4 qa integrais. #62010 infinity es-us conferido integral (rótulo redundante ausente inclusive ax, data/autor/foto/yoast 81/90, 390px estável durante duas coletas com preenchimento observado, card préstamos e xml). origem renovada apenas nos dois alvos já aprovados, sem cdn/global, e lastmod dos demais ids preservado. planilha relida, outras frentes mantidas.",
+      "next_step": "Integrar cache #62231 e, após rechecagem, fechar QA se completo; avançar #004 com writer TopFeed exclusivo depois do trabalho de caches. Integrar retornos DE/ES e manter a pendência exata PT. Não abrir onda pós-piloto nem publicar link de rascunho.",
+      "objective": "Fechar 30 do piloto em paralelo, depois 212 em ondas; 242 no escopo",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/topfeed-001-release/parent-sheet-readback-v1.json",
+      "state": "última planilha relida: 17 publicados, três rascunhos verificados e 4 qa integrais; faltam 13 no piloto e 225 no projeto. novo #62231 topfeed confirmado em wordpress e desktop/mobile http200, mídia #62230, 81/90 nas duas camadas. categoria e sitemap públicos ainda antigos; duas urls exactas conhecidas em recertificação/renovação por writer exclusivo. foto final #004 aprovada somente localmente, recorte tirou letreiro incidental sem alterar cena; nenhuma mutação wp ou purge nesta projeção.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T04:17:55+00:00"
+      "updated_at": "2026-12-04T04:28:47+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:23:04+00:00"
+  "updated_at": "2026-12-04T04:28:47+00:00"
 }
