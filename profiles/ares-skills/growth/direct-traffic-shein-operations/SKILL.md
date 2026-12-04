@@ -15,7 +15,7 @@ metadata:
 
 SHEIN≠CAR/CPV; headline≠CTA. Preserve IDs/relógio/selos/URL; renumere UTMs. Usados≠`source_account`.
 
-Intake: `references/request-intake.md` (campos exatos; `campN` continua). Quiz: separe propriedade, leitura e publicação. Procedimento: `references/quiz-version-clone-delta.md`.
+Intake: `references/request-intake.md` (vínculo ≠ execução; `campN`). Quiz: propriedade ≠ leitura ≠ publicação; `references/quiz-version-clone-delta.md`.
 
 QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `references/reviewed-genai-sourcing-order.md`.
 

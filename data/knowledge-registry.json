@@ -5499,6 +5499,25 @@
       "updated_at": "2026-10-09T15:11:59+00:00"
     },
     {
+      "canonical_key": "ares.shein-us-direct.thread.1578500744393392303.scope",
+      "canonical_source": "data/ares/discord/thread-scopes/1578500744393392303.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-04T19:58:24.589000+00:00",
+      "id": "ARES-SHEIN-G006-YOLO12-CAMPAIGN-THREAD-1578500744393392303",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Thread exclusiva de campanhas Yolokfx-US-SHEIN-EN-12-G006",
+      "updated_at": "2026-12-04T20:01:33+00:00"
+    },
+    {
       "canonical_key": "ares.shein.channel-authority",
       "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
       "consumers": [
@@ -6668,6 +6687,23 @@
       "superseded_by": null,
       "title": "Membros da thread Yolokfx 11 G003 autorizados a criar duplicar e clonar sem novo OK do CEO",
       "updated_at": "2026-11-30T03:02:06+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.reporting.thread.1578500553405767805",
+      "canonical_source": "data/ares/discord/thread-report-1578500553405767805.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.shein.reporting",
+      "effective_at": "2026-12-04T19:57:39.054000+00:00",
+      "id": "ARES-SHEIN-YOLO12-G006-THREAD-1578500553405767805",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN G006: destino exclusivo Yolokfx Conta 12 e inclusão Intraday solicitada",
+      "updated_at": "2026-12-04T20:00:41+00:00"
     },
     {
       "canonical_key": "ares.discord.thread.1558138059344576593.scope",
@@ -19084,5 +19120,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T19:03:07+00:00"
+  "updated_at": "2026-12-04T20:01:33+00:00"
 }

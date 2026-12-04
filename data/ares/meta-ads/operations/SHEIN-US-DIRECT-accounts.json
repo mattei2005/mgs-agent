@@ -8,14 +8,14 @@
   "authorized_by": "344196393512075265",
   "source_thread_id": "1557274000680288307",
   "catalog_purpose": "exact account name/id lookup and manager/channel binding; not new campaign, permission, credential or onboarding authority",
-  "account_count": 42,
+  "account_count": 43,
   "counts_by_manager": {
     "G001": 7,
     "G002": 7,
     "G003": 7,
     "G004": 8,
     "G005": 6,
-    "G006": 7
+    "G006": 8
   },
   "accounts": [
     {
@@ -966,6 +966,25 @@
       "read_only_onboarding_authority_message_id": "1576796396340650075",
       "readback_at_utc": "2026-11-30T03:08:02.308894+00:00",
       "reporting_enrolled_at": "2026-11-30T03:10:24.079419+00:00"
+    },
+    {
+      "account_id": "1929541528211413",
+      "name": "Yolokfx-US-SHEIN-EN-12-G006",
+      "name_source": "user_declared_not_live_verified",
+      "manager_code": "G006",
+      "manager_name": "Nicolas",
+      "manager_discord_id": "1055570806945620030",
+      "channel_id": "1548150155184701440",
+      "channel_name": "shein-g006",
+      "creation_thread_id": "1578500744393392303",
+      "engine_registered": false,
+      "registered_modes": [],
+      "single_clone_runtime_enabled": false,
+      "account_prerequisite_status": "DOCUMENTED_PENDING_LIVE_PREFLIGHT",
+      "source_message_id": "1578500744393392303",
+      "scope_source": "data/ares/discord/thread-scopes/1578500744393392303.json",
+      "asset_scope_allowed": true,
+      "meta_identity_readback_performed": false
     }
   ],
   "last_scoped_reconciliation": {
