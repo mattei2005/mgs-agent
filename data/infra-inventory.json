@@ -1190,6 +1190,22 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "storage-full-cleanup-daily-direction-1578445043558129675",
+      "type": "strategy_and_parent_initiative",
+      "agent": "zeus",
+      "authority_message_id": "1578445043558129675",
+      "thread_id": "1578246901164150859",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "status": "phase1_functional_qualification_open",
+      "parent_checkpoint": "STORAGE-FULL-CLEANUP-1578445043558129675",
+      "registry_record": "STORAGE-FULL-CLEANUP-DAILY-1578445043558129675",
+      "supersedes_direction": "STORAGE-MINIMAL-LOCAL-1572625943313256503",
+      "execution_order": ["qualify all disclosed storage classes", "confirm exact destructive sets", "delete and validate", "design and test daily prevention", "confirm and validate activation"],
+      "new_deletions": 0,
+      "daily_cleanup_active": false,
+      "critical_confirmations_waived": false
+    },
+    {
       "id": "disk-audit-1578421974219100382",
       "agent": "zeus",
       "status": "audit_completed_readonly_with_preservation_limits",

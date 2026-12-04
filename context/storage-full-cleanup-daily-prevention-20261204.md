@@ -1,0 +1,44 @@
+# Direção vigente — saneamento integral e prevenção diária
+
+## Autoridade e supersessão
+
+Rodolfo Mattei, mensagem `1578445043558129675`, thread `1578246901164150859`. Dono/executor: Zeus. Esta direção sucede `context/storage-minimal-local-direction-20261118.md` na chave institucional `storage.reorganization.1570447435074109502.retention-direction`; preserva seus critérios de produção, recuperação atual, mídias, Git e acesso. O histórico permanece consultável. A intenção de prevenção passa a ser **diária**, a desenhar depois do saneamento; isso não ativa agenda ou exclusão recorrente.
+
+## Objetivo e ordem definidos pelo proprietário
+
+1. Concluir a auditoria funcional de todo o armazenamento da VPS dos agentes e do escopo da Dash financeira em seu host real; identificar tudo que pode ser retirado sem prejudicar a operação, os dados de negócio, as sessões, trabalhos pendentes e a recuperação necessária.
+2. Remover os resíduos comprovados, sob confirmação destrutiva exata, e validar os serviços, dados preservados e espaço efetivamente recuperado.
+3. Depois do saneamento, desenhar, testar e submeter a ativação de prevenção/limpeza automática diária para impedir o reacúmulo. Corrigir produtores que deixam resíduos, não apenas programar uma varredura por nome/idade.
+
+A solicitação é iniciativa de resultado completo, não uma pergunta limitada a140cópias ou a uma nova medição de ocupação. O censo anterior é insumo; não repetir o censo inteiro sem drift que o justifique e não usar sua conclusão para encerrar a qualificação funcional ainda pendente.
+
+## Primeiro passo e responsabilidade
+
+**Primeiro passo: fechar a qualificação funcional consolidada do material já inventariado.** Para cada conjunto, Zeus verifica quem cria, quem consome, se a tarefa encerrou, o que fica preservado e qual é a consequência real do descarte. Material apenas antigo, grande, sem arquivo aberto ou sem conexão não está automaticamente liberado; tampouco é necessário preservar todo estado técnico histórico como se fosse dado produtivo indispensável.
+
+Separar definitivamente:
+- dispensável comprovado: propor exclusão exata;
+- necessário: preservar com razão funcional objetiva;
+- ainda sem prova: Zeus resolve a investigação; não transferir essa checagem técnica a Rodolfo nem chamar o conjunto de inútil.
+
+Apresentar um plano consolidado, por host e ação, com valores não sobrepostos. Confirmar juntos os alvos que comportem um mesmo gate, separando DROP de banco, arquivos e mudanças críticas de sistema quando a natureza exigir. Não pedir `continue` a cada família nem ampliar um manifesto depois da confirmação. Um subconjunto já seguro não cancela nem encerra o restante do objetivo.
+
+## Continuidade dos resultados anteriores
+
+- Lote136: já excluído/validado; não repetir. Fonte `BACKUP-RETIREMENT-1578404835324334152`.
+- Auditoria `DISK-AUDIT-1578421974219100382`: censo/relatório preservados como marco concluído, não como saneamento integral concluído.
+- Subconjunto140cópias/14provedores: qualificado em ponto no tempo; não excluído, sem executor destrutivo. Revalidar antes de qualquer gate.
+- Bancos locais de teste, dumps remotos, bancos PostgreSQL auxiliares, stages, mídias/evidências, runtimes/alternates, Git e caches: resolver o restante da matriz de dependência/retenção, sem descarte genérico.
+- A auditoria é global no host dos agentes e delimitada aos ativos da Dash no MatteiInc01; não inclui apagar sites de terceiros/outros webapps desse host.
+
+## Prevenção futura — requisitos, não implantação
+
+Depois da limpeza validada, projetar regra diária por produtor/classe: prazo e/ou quantidade máxima, orçamento de espaço, registro compacto, descarte só após sucesso/readback e fechamento de consumidores, preservação de execuções falhas/abertas e último recovery válido. Proteger dados vivos, credenciais, browsers/modelos, versões ativas e rollback necessário.
+
+Incluir reserva de disco, monitoramento de ocupação e taxa de crescimento, alertas antecipados e procedimento quando a limpeza falhar ou o crescimento legítimo exceder a capacidade. Não prometer que um disco finito jamais encherá; o resultado verificável é crescimento controlado, reação antes de faltar espaço e ausência de descarte de emergência perigoso. Limpeza automática não pode depender de `rm` genérico em `private`, `backups` ou `cache`.
+
+Executar simulação com alvos reais, testes de recusa e canário; só chamar prevenção ativa depois de aprovação de seu recorte destrutivo e validação de execução real. Preparação, política proposta, canário e cron ativo são estados separados.
+
+## Limites de autorização
+
+A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

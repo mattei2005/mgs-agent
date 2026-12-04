@@ -1,4 +1,6 @@
-# Direção vigente — mínimo local e prevenção de acúmulo
+# Direção histórica — mínimo local e prevenção de acúmulo
+
+> Supersedida pela direção de Rodolfo `1578445043558129675`, em `context/storage-full-cleanup-daily-prevention-20261204.md`: saneamento integral primeiro, prevenção diária depois. Preservada como histórico; a chave institucional tem somente o sucessor ativo.
 
 ## Autoridade e precedência
 
