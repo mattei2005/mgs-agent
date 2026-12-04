@@ -21,7 +21,11 @@ class ReportIsolationTests(unittest.TestCase):
         def queue(**kwargs):
             yield object()
         def read(path, default=None):
-            return {'requests': {}} if pathlib.Path(path) == m.flat.REQUESTS else {'mappings': {}}
+            if pathlib.Path(path) == m.flat.REQUESTS:
+                return {'requests': {}}
+            if pathlib.Path(path).name == 'maintenance-journal.json':
+                return {'intents': {}}
+            return {'mappings': {}}
         report = Mock(side_effect=RuntimeError('unknown_or_public_principal') if report_failure else None)
         tree = Mock(return_value={'receipt_file_id': 'receipt'})
         with contextlib.ExitStack() as s:

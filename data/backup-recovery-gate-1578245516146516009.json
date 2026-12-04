@@ -1,0 +1,65 @@
+{
+  "delete_count": 0,
+  "eligible_consolidated_manifest": false,
+  "free_bytes": 40313745408,
+  "full_remote": {
+    "bytes": 10507022765,
+    "created_at_utc": "2026-12-02T09:45:44.132170+00:00",
+    "exact_provider_metadata_verification": true,
+    "exact_restore_completed": false,
+    "older_restore_generation_utc": "2026-11-29T11:00:57.043311+00:00"
+  },
+  "material_protected_local_recovery_sets": [
+    {
+      "allocated_bytes": 5840474112,
+      "archive_check": null,
+      "class": "rollback_dos_tres_agentes",
+      "path": "/root/.hermes/secure-backups/hermes-update/20261202-1577796936055005336",
+      "protection": "last_validated_Hermes_rollback",
+      "three_profile_state_copies_present": true
+    },
+    {
+      "allocated_bytes": 2466676736,
+      "archive_check": "readable",
+      "archive_check_exit": 0,
+      "class": "safety_operacional",
+      "path": "/root/mgs-agent/backups/safety/mgs-safety-20261130-034102.tar.gz",
+      "protection": "latest_local_safety_archive"
+    },
+    {
+      "allocated_bytes": 2138378240,
+      "archive_check": "readable",
+      "archive_check_exit": 0,
+      "class": "pacote_DR_local",
+      "path": "/root/mgs-agent/tmp/mgs-dr-backup-1g0rkga7/mgs-dr-quick-bundle.zip",
+      "protection": "sole_retained_local_complete_quick_bundle"
+    },
+    {
+      "allocated_bytes": 387588096,
+      "archive_check": "readable",
+      "archive_check_exit": 0,
+      "class": "recuperacao_historica_de_configuracao",
+      "path": "/root/.hermes/secure-backups/hermes-history/20261113-1570876981178929333/historical-snapshots.tar",
+      "protection": "historical_paths_pack_consolidated_after_originals_retired"
+    },
+    {
+      "allocated_bytes": 911974400,
+      "archive_check": "readable",
+      "archive_check_exit": 0,
+      "class": "recuperacao_historica_manutencao",
+      "path": "/root/.hermes/secure-backups/maintenance-history/20261114-1571190519713759264/maintenance-history.tar.xz",
+      "protection": "historical_config_and_maintenance_existing_recovery_source"
+    },
+    {
+      "allocated_bytes": 340340736,
+      "archive_check": "readable",
+      "archive_check_exit": 0,
+      "class": "runtime_historico_node",
+      "path": "/root/.hermes/secure-backups/runtime-retirement/1571249324464148642/historical-installed-node-trees.tar.gz",
+      "protection": "preserves_original_installed_tree_payloads"
+    }
+  ],
+  "parent_request": "1578244020155449437",
+  "source_message_id": "1578245516146516009",
+  "status": "protected_classes_not_eligible_for_blanket_removal"
+}

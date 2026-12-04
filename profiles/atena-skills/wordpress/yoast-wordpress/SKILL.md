@@ -110,7 +110,7 @@ Diagnóstico não equivale a reparo: mantenha hipótese, evidência humana, leit
 
 **Naturalidade antes de densidade:** não acrescente conectivos apenas para satisfazer o assessment de transições. Prefira encadeamento semântico específico, conserve os avisos reais restantes e persista o cálculo genuíno mesmo sem todos os assessments verdes. Mantenha aprovação editorial escopada separada de gate/release global e de prova visual/paridade do editor.
 
-**Key pitfall:** Preserve `<!-- wp:lazyblock/... /-->` blocks exactly — never rewrite their JSON payloads. Only touch `<!-- wp:paragraph -->` and `<!-- wp:heading -->` blocks.
+**Limite do diff:** edite apenas o texto dos parágrafos, títulos ou listas que o diagnóstico justificar, no markup já usado pela revisão. Preserve comentários/blocos, atributos, `<!-- wp:lazyblock/... /-->`, mídia, referências e blocos dinâmicos de autoria/data byte a byte fora dos trechos editados. Se o artigo estiver perto do mínimo, reconte o corpo após a revisão, excluindo citações ou outros elementos apenas quando o contrato os excluir; não use a contagem do Yoast como substituto da contagem editorial.
 
 See `references/content-repair-readability.md` for full Python diagnostic code, thresholds table, and before/after rewrite examples.
 

@@ -6555,6 +6555,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-CREATIVE-ISOLATION-1578245336583901257",
+      "next_step": "Validar isolamento de manutenção e staging por ID, manter locks e escopo antigo bloqueado, validar request original e encaminhar ao Ares sem writer paralelo.",
+      "objective": "Impedir que movimentação ambígua anterior bloqueie requests novos e devolver os 41 vídeos ao Ares.",
+      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/zeus-reconciliation-1578223546243489823.json",
+      "state": "rodolfo autorizou corrigir o acoplamento e encaminhar a entrega; não confirmou movimentação/acl dos 28 antigos. stage, entrada e geração antiga têm os mesmos 12 acessos efetivos; não tocar na geração/journal antigos.",
+      "thread_id": "1578203544811733114",
+      "updated_at": "2026-12-04T03:06:11+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-CREATIVE-RECOVERY-1578223546243489823",
       "next_step": "Obter confirmação de Rodolfo para recuperação isolada do conjunto congelado 31957a295296cffd0f533c27eb6a84db5891a18bd6e583c2a68ddbc5d71053f3: preservar o intent anterior, revalidar escopo/bytes/ACL e conservar só o mesmo editor faltante na árvore movida, sem novos usuários, cópias ou exclusão. Ares retoma request f053fba5e5bbbce58008437b8b75f71f pela lane canônica; auditar preservação do lote antigo, QA e entrega READY do atual.",
       "objective": "Destravar o intake dos 41 vídeos SHEIN_US_EN da Kelly, mantendo Ares executor exclusivo, IDs, QA e READY comum.",
@@ -12999,12 +13009,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Rodolfo 1578244020155449437 pediu excluir backups locais antes de gerar novo. Nenhuma exclusão de backup de recuperação iniciada. Mapear objetos e perdas de cada classe, preservar os provedores externos e dados ativos; propor um manifesto crítico exato e uma decisão única, sem reabrir lote QA.",
-      "objective": "Consolidar backups locais preservando funcionamento e histórico Financeiro",
-      "source": "/root/mgs-agent/context/backup-consolidation-preflight-1578233919604793365.md",
-      "state": "lote_qa_concluido_pedido_backups_pendente_manifesto",
+      "next_step": "Pedido de excluir backups e gerar novo está registrado na mensagem 1578244020155449437; não pedir repetição. Último DR completo foi confirmado no Drive mas é versão diferente da testada. Validar substitutos/escopo e reunir uma única decisão crítica exata; não interpretar catálogo de bloqueios como manifesto executável.",
+      "objective": "Consolidar backups locais sem perder possibilidades de recuperação",
+      "source": "/root/mgs-agent/data/backup-recovery-gate-1578245516146516009.json",
+      "state": "lote_qa_encerrado_seis_conjuntos_protegidos_pendentes_de_reposicao",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T03:01:35+00:00"
+      "updated_at": "2026-12-04T03:07:17+00:00"
     },
     {
       "agent": "ares",
@@ -13648,5 +13658,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:04:34+00:00"
+  "updated_at": "2026-12-04T03:07:17+00:00"
 }
