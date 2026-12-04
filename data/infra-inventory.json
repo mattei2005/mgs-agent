@@ -1193,16 +1193,21 @@
       "id": "ARES-SHEIN-G006-YOLO12-CAMPAIGN-THREAD-1578500744393392303",
       "agent": "ares",
       "type": "campaign_ops_thread_scope",
-      "status": "SCOPE_REGISTERED_META_ACCESS_PENDING",
-      "updated_at": "2026-12-04T15:01:33-05:00",
+      "status": "SCOPE_REGISTERED_META_ACCESS_VERIFIED",
+      "previous_status": "SCOPE_REGISTERED_META_ACCESS_PENDING",
+      "updated_at": "2026-12-04T15:14:09-05:00",
       "authority_message_id": "1578500744393392303",
+      "permission_approval_message_id": "1578503475510120579",
       "parent_channel_id": "1548150155184701440",
       "thread_id": "1578500744393392303",
       "account_id": "1929541528211413",
       "files": [
         "data/ares/discord/thread-scopes/1578500744393392303.json",
         "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
-        "data/knowledge-registry.json"
+        "data/knowledge-registry.json",
+        "data/agent-checkpoints.json",
+        "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/plan.json",
+        "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/permission-journal.json"
       ],
       "verification": {
         "discord_source_parent_title_and_members_readback": true,
@@ -1210,9 +1215,13 @@
         "catalog_lookup_by_name_and_id": true,
         "cross_partition_negative_checks": true,
         "knowledge_registry_validated": true,
-        "meta_corporate_readback_http": 403,
+        "meta_previous_corporate_readback_http": 403,
+        "meta_corporate_readback_http": 200,
+        "meta_assignment_and_original_identity_verified": true,
+        "other_assignments_preserved": true,
         "engine_enabled_for_account": false,
-        "campaign_permissions_or_schedule_changed": false
+        "only_account_delegation_changed": true,
+        "campaign_or_schedule_changed": false
       }
     },
     {
@@ -1223,14 +1232,18 @@
       "path": "data/ares/discord/thread-report-1578500553405767805.json",
       "paths": [
         "data/ares/discord/shein-intraday-report-bindings.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+        "data/ares/meta-ads/policies/shein-intraday-report.json",
+        "data/ares/meta-ads/audit/yolo12-intraday-1578500553405767805/enrollment-readback.json",
         "context/ares-operational-map.md",
         "data/agent-checkpoints.json",
         "data/knowledge-registry.json"
       ],
       "purpose": "Destino exclusivo da Yolokfx Conta 12 G006 e onboarding no Intraday existente, sem ampliar D-1.",
-      "status": "PENDING_CRITICAL_PERMISSION_CONFIRMATION",
-      "validation": "Título e origem conferidos por GET; identidade Meta corporativa válida; conta HTTP 403/código 200. Resolutores Intraday/D-1 e crontab preservados; conta fora dos produtores até validação.",
-      "updated_at": "2026-12-04T14:59:55.909359-05:00"
+      "status": "ACTIVE_INTRADAY_VALIDATED",
+      "validation": "Origem/destino e conta Meta verificados; Meta/SB/DOM, render/validate e negativos aprovados, sem publicação. Ativação no Intraday existente; D-1 e crontab intactos.",
+      "updated_at": "2026-12-04T15:17:41.120198-05:00"
     },
     {
       "agent": "zeus",

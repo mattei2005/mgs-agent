@@ -12,7 +12,7 @@
   "thread_id": "1578500553405767805",
   "channel_id": "1558147364450074734",
   "thread_name": "📈Yolokfx Conta 12 Intraday",
-  "status": "PENDING_META_ACCESS_READBACK_FROM_CAMPAIGN_ONBOARDING",
+  "status": "ACTIVE_INTRADAY_VALIDATED",
   "report_mode": "read_only_sources_discord_reports_only",
   "report_thread_exclusive": true,
   "title_policy": "preserve_human_title",
@@ -49,8 +49,16 @@
     "required_for_reports": "ANALYZE",
     "provisioning_writer": "campaign_onboarding_thread_only"
   },
-  "next_action": "Reconciliar o grant já aprovado na thread de campanhas sem novo pedido ou writer duplicado. Após o GET da conta pela identidade operacional confirmar acesso, validar nome/moeda/fuso, coleta Meta/SB/DOM e ativar somente o membership no produtor Intraday existente, sem publicar teste nem alterar Diário D-1.",
-  "cron_membership": "not_added_pending_meta_readback_and_live_validation",
+  "completion": {
+    "enrollment_readback": "data/ares/meta-ads/audit/yolo12-intraday-1578500553405767805/enrollment-readback.json",
+    "live_meta_readback": "data/ares/meta-ads/audit/yolo12-intraday-1578500553405767805/operational-meta-readback.json",
+    "live_report_validation": "data/ares/meta-ads/audit/yolo12-intraday-1578500553405767805/validation.json",
+    "campaign_permission_receipt": "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/permission-journal.json",
+    "first_scheduled_delivery_observed": false,
+    "test_report_published": false
+  },
+  "next_action": "Acompanhar a primeira rodada natural do Intraday nesta thread; nenhuma publicação antecipada ou catchup foi solicitada.",
+  "cron_membership": "active_existing_intraday_policy",
   "scheduler_changed": false,
   "meta_campaign_writes": 0,
   "dashboard_writes": 0

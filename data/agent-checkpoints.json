@@ -3603,12 +3603,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-G006-YOLO12-META-ACCESS-1578502435029123267",
-      "next_step": "Validar administração e atribuições paginadas da conta exata; aplicar somente a união aprovada e fazer os dois readbacks.",
+      "next_step": "Em pedido de campanha explícito, validar rota da conta e ativos exigidos; não repetir atribuição nem inferir prontidão do Engine.",
       "objective": "Delegar ANALYZE e ADVERTISE somente na Conta 12 ao System User existente, sem mudar token, billing ou campanhas.",
-      "source": "https://discord.com/channels/1185714635991679006/1578500744393392303/1578503475510120579",
-      "state": "confirmed_preflight: confirmação 1578503475510120579 verificada; identidade corporativa válida e get da conta 403; nenhuma mutação remota nesta etapa.",
+      "source": "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/permission-journal.json",
+      "state": "complete: meta confirmou atribuição e get corporativo 200; demais atribuições preservadas. catálogo e escopo reconciliados. nenhum write de campanha ou agenda.",
       "thread_id": "1578500744393392303",
-      "updated_at": "2026-12-04T20:12:45+00:00"
+      "updated_at": "2026-12-04T20:15:18+00:00"
     },
     {
       "agent": "ares",
@@ -10059,12 +10059,12 @@
     {
       "agent": "ares",
       "id": "ares-yolo12-g006-intraday-1578500553405767805",
-      "next_step": "Reconciliar o readback do provisioning da thread de campanhas; validar identidade e relatório; ativar somente membership Intraday.",
+      "next_step": "Primeira entrega natural ainda não observada na ativação; não fazer catchup.",
       "objective": "Incluir Yolokfx Conta 12 G006 no Intraday existente, sem ampliar Diário D-1",
       "source": "data/ares/discord/thread-report-1578500553405767805.json",
-      "state": "destino exclusivo documentado. rodolfo confirmou grant meta no pedido paralelo de campanhas; mesmo system user e conta verificados. esta tarefa não repete a concessão. último get operacional 403.",
+      "state": "active_intraday_validated: aprovação cross-thread reaproveitada, acesso meta http 200, meta/sb/dom e renderer validados, conta/destino únicos no intraday; diário d-1 e crontab inalterados. sem relatório de teste.",
       "thread_id": "1578500553405767805",
-      "updated_at": "2026-12-04T20:12:55+00:00"
+      "updated_at": "2026-12-04T20:18:19+00:00"
     },
     {
       "agent": "atena",
@@ -13838,5 +13838,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:12:55+00:00"
+  "updated_at": "2026-12-04T20:18:19+00:00"
 }

@@ -970,7 +970,7 @@
     {
       "account_id": "1929541528211413",
       "name": "Yolokfx-US-SHEIN-EN-12-G006",
-      "name_source": "user_declared_not_live_verified",
+      "name_source": "live_meta_verified",
       "manager_code": "G006",
       "manager_name": "Nicolas",
       "manager_discord_id": "1055570806945620030",
@@ -980,11 +980,23 @@
       "engine_registered": false,
       "registered_modes": [],
       "single_clone_runtime_enabled": false,
-      "account_prerequisite_status": "DOCUMENTED_PENDING_LIVE_PREFLIGHT",
+      "account_prerequisite_status": "ACCOUNT_ACCESS_VERIFIED_CAMPAIGN_PREREQUISITES_PENDING",
       "source_message_id": "1578500744393392303",
       "scope_source": "data/ares/discord/thread-scopes/1578500744393392303.json",
       "asset_scope_allowed": true,
-      "meta_identity_readback_performed": false
+      "meta_identity_readback_performed": true,
+      "currency": "USD",
+      "timezone_name": "America/New_York",
+      "account_status": 1,
+      "relationship": "owned",
+      "account_delegation_authority_message_id": "1578503475510120579",
+      "readback_at_utc": "2026-12-04T20:14:09.944519+00:00",
+      "live_account_evidence": "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/permission-journal.json",
+      "reporting_identity_verified": true,
+      "reporting_authority_message_id": "1578500553405767805",
+      "reporting_access_approval_message_id": "1578503475510120579",
+      "reporting_readback_at_utc": "2026-12-04T20:14:39.313748+00:00",
+      "reporting_enrolled_at": "2026-12-04T20:15:49.457635+00:00"
     }
   ],
   "last_scoped_reconciliation": {

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "SHEIN six manager report channels; 41 canonical account Intraday threads",
+  "scope": "SHEIN six manager report channels; 42 canonical account Intraday threads",
   "source_thread_id": "1560303769680355525",
   "bindings": [
     {
@@ -548,6 +548,22 @@
       "historical_messages_not_default_model": true,
       "source_message_id": "1576795412851986665",
       "reporting_enrolled_at": "2026-11-30T03:10:24.079419+00:00"
+    },
+    {
+      "account_id": "1929541528211413",
+      "account_name": "Yolokfx-US-SHEIN-EN-12-G006",
+      "thread_id": "1578500553405767805",
+      "channel_id": "1558147364450074734",
+      "thread_name": "📈Yolokfx Conta 12 Intraday",
+      "manager_code": "g006",
+      "mode": "on_demand_read_only",
+      "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
+      "renderer": "/root/.hermes/profiles/ares/scripts/shein-report-layout.py",
+      "require_render_and_validate_before_delivery": true,
+      "historical_messages_not_default_model": true,
+      "source_message_id": "1578500553405767805",
+      "permission_approval_message_id": "1578503475510120579",
+      "reporting_enrolled_at": "2026-12-04T20:15:49.457635+00:00"
     }
   ],
   "pending_bindings": [
@@ -562,21 +578,8 @@
       "status": "PENDING_CRITICAL_PERMISSION_CONFIRMATION",
       "request": "data/ares/discord/thread-report-1575250717093011567.json",
       "schedule_active": false
-    },
-    {
-      "thread_id": "1578500553405767805",
-      "channel_id": "1558147364450074734",
-      "thread_name": "📈Yolokfx Conta 12 Intraday",
-      "manager_code": "g006",
-      "account_id": "1929541528211413",
-      "account_name_declared": "Yolokfx-US-SHEIN-EN-12-G006",
-      "source_message_id": "1578500553405767805",
-      "status": "PENDING_META_ACCESS_READBACK_FROM_CAMPAIGN_ONBOARDING",
-      "permission_approval_message_id": "1578503475510120579",
-      "request": "data/ares/discord/thread-report-1578500553405767805.json",
-      "schedule_active": false
     }
   ],
   "publication_policy": "new reports only after a new explicit authorized human request; audit/cleanup never posts a report",
-  "binding_count": 41
+  "binding_count": 42
 }

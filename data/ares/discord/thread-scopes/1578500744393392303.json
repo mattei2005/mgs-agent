@@ -32,8 +32,8 @@
     "campaign_writes_authorized_by_this_declaration": false,
     "schedule_authorized": false,
     "schedule_changed": false,
-    "meta_identity_readback_performed": false,
-    "account_name_is_user_declared_not_live_verified": true,
+    "meta_identity_readback_performed": true,
+    "account_name_is_user_declared_not_live_verified": false,
     "no_inherited_campaign_parameters": true
   },
   "member_campaign_authorization": {
@@ -52,10 +52,22 @@
   },
   "meta_preflight": {
     "identity": "SHEIN shared corporate Business Integration System User",
-    "http_status": 403,
-    "error_code": 200,
-    "access_confirmed": false,
-    "next_step": "Before the first campaign write, resolve the Meta access denial under its own authorization and verify exact account name, currency, timezone, health and tasks using the same corporate identity. Do not infer the missing grant or readiness."
+    "http_status": 200,
+    "access_confirmed": true,
+    "prior_denial": {"http_status": 403, "error_code": 200},
+    "currency": "USD",
+    "timezone_name": "America/New_York",
+    "account_status": 1,
+    "disable_reason": 0,
+    "approved_tasks": ["ADVERTISE", "ANALYZE"],
+    "verified_tasks": ["ADVERTISE", "ANALYZE", "DRAFT"],
+    "platform_implicit_tasks": ["DRAFT"],
+    "grant_request_message_id": "1578502435029123267",
+    "grant_approval_message_id": "1578503475510120579",
+    "verified_at": "2026-12-04T20:14:09.944519+00:00",
+    "evidence": "data/ares/meta-ads/audit/yolo12-account-delegation-1578502435029123267/permission-journal.json",
+    "campaign_engine_readiness_validated": false,
+    "next_step": "On an explicit campaign request, validate the account-specific campaign route and required assets without inheriting parameters from another account."
   },
-  "status": "SCOPE_REGISTERED_META_ACCESS_PENDING"
+  "status": "SCOPE_REGISTERED_META_ACCESS_VERIFIED"
 }
