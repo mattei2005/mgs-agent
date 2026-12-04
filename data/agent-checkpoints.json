@@ -9949,12 +9949,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar resultados pilot-local da localização #61791 e bundle dos 24 sem disputar writer; QA por objeto. Atualizar Artigos gid2 e Leitura gid5 por binding v4; não usar scripts antigos que escrevem em Sheet1 ou no snapshot de comparativo. Expansão condicionada ao piloto todo, sem purge global.",
-      "objective": "Concluir piloto de 30 na distribuição original e, só após QA integral do piloto, o saldo de cobertura SEO com exclusão exclusiva de REC",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/seo100-projection-readback-v1.json",
-      "state": "decisão 1578207082362970152: p1 elegíveis voltam a contar; total vigente 242 (345-103), 30 ids e distribuição inalterados. planilha mesmo id, acl writer confirmada, 242 ativos agrupados em 14 blocos e 106 históricos preservados; leia artigos gid2 e cobertura gid3. seis publicados, nenhum com qa completo na consolidação; 236 faltam publicar. acréscimos do critério anterior não entram na produção. mudança de estilo e recálculo não tocaram nos posts.",
+      "next_step": "Prosseguir com correção localizada do rodapé em #1349 e #1352 e separar origens/edge nas listagens comprovadas; não renovar novas URLs sem o gate aplicável. Buscar execução local autorizada do renderer só escopada; demais combinações isoladas. Não duplicar ou reescrever #1352 nem abrir próximas ondas antes de fechar piloto.",
+      "objective": "Concluir piloto original de 30 com validação pública integral antes de abrir 212 artigos restantes do projeto",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/next-release-1578199332606185473/writer-state/seo245-016/sheets-v4-integration-readback.json",
+      "state": "242 no plano; 7/30 publicados, 0 integralmente validados, 23 do piloto ainda não publicados, 235 faltam no projeto. #1352 publicado e relido; yoast 85/90 recalculado e confirmado nas duas camadas, sitemap revalidado via nova geração exata sem limpeza global. categoria investitionen ainda sem o card na leitura normal, haver overflow 394px e data em m/d/y. #61791 bloqueio concreto ao php ativo por acl/efeitos amplos; categoria/canônico/sitemap preservados. aba artigos gid2 e acompanhamento relidos.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T00:38:52+00:00"
+      "updated_at": "2026-12-04T00:54:45+00:00"
     },
     {
       "agent": "atena",
@@ -13608,5 +13608,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T00:38:52+00:00"
+  "updated_at": "2026-12-04T00:54:45+00:00"
 }

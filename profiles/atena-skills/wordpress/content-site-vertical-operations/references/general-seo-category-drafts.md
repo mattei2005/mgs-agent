@@ -83,8 +83,9 @@ GET /wp-json/wp/v2/posts?categories=<id>&per_page=100&page=<n>&_fields=id,date,s
 2. Classifique tipos por IDs de tags/categorias resolvidos e confirmados, usando slug/título apenas como alerta de inconsistência. Não deduza que toda página com nome de produto seja REC nem que todo conteúdo da categoria seja SEO.
 3. Calcule por código `new_article_count = max(0, target_eligible_count - eligible_existing_count)` e some as quantidades novas de todos os recortes. Não some a meta final da categoria como se fosse produção adicional.
 4. Reconcilie acervo REST, sitemap e leituras individuais antes de comunicar o total; filtros podem ocultar justamente a classe que o briefing manda excluir.
-5. Antes de publicar, confira novamente os IDs elegíveis e os já criados pelo próprio lote. Se outro editor publicou novos itens, reconcilie a diferença para não ultrapassar a meta nem duplicar posts; não apague conteúdo existente para fazer a conta fechar.
-6. No relatório final, distinga artigos novos publicados, existentes que compõem a meta e excluídos da contagem; a exclusão aritmética não autoriza alterar a visibilidade desses posts.
+5. Antes de publicar ou revisar cotas, releia os IDs do acervo e identifique separadamente os posts do próprio lote por recibo de ID. Produção publicada do lote reduz o saldo **a publicar**, não a cota total original; publicação legítima de outro lote pode fazer cair a cota. Não apague conteúdo para ajustar a conta.
+6. Para explicar uma revisão de critérios, congele o mesmo inventário atual de IDs por domínio, idioma/mercado e termo nativo. Aplique nele a regra anterior e a vigente; a diferença entre esses cálculos isola o efeito da regra de elegibilidade. Compare a aplicação da regra anterior ao manifesto anterior para medir deriva de acervo e reconcilie separadamente recortes que entraram ou saíram do escopo. Confirme os conjuntos de IDs, a soma das parcelas e as cotas resultantes por código. Recorte já auditado que passou de cota zero para positiva não é categoria ou portal descoberto.
+7. Mostre por recorte cota anterior, cota vigente, justificativa e saldo; preserve snapshots, IDs do piloto e linhas supersedidas sem contá-las como ativas. No encerramento, confira novamente os IDs e a presença pública. Excluir um tipo da aritmética não autoriza mover, ocultar ou reclassificar posts publicados.
 
 ### Reconciliar categorias e corrigir menus localizados
 
@@ -285,7 +286,7 @@ Esses diagnósticos sustentam qualidade editorial, mas não são um score Yoast.
 
 A autorização antecipada para produzir e publicar cobre esta etapa; não peça outro OK por artigo ou por retomada do mesmo lote. Respeite nova pausa expressa, mudança de escopo e gates próprios de operações técnicas.
 
-1. Antes do status change, faça novo GET autenticado por ID com `context=edit` e compare o draft atual com o payload aprovado. Se alguém editou o post durante a revisão, valide o objeto atual exato; não reenvie o payload antigo por cima da revisão humana.
+1. Antes da transição de status, faça novo GET autenticado por ID com `context=edit` e compare o draft atual com o payload aprovado. Se alguém editou o post durante a revisão, valide o objeto atual exato; não reenvie o payload antigo por cima da revisão humana. Quando houver restrição de cache, confirme em leitura os efeitos reais da transição e da eventual reversão conforme `targeted-cache-readonly-diagnostics.md`; um POST só com `status` ainda aciona hooks de produção.
 2. Publique um post por vez com o menor payload possível:
 
 ```json
