@@ -10169,12 +10169,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Não repetir cache Loans. Retomar publicação PT somente por capacidade já autorizada e certificada para renderer por ID (canário #61791) com rollback e guard de efeitos separado. Resolver demais dependências por artigo quando existir rota limitada; nenhum novo acesso/locale global/ads nem avançar onda antes do piloto.",
-      "objective": "Concluir os 30 do piloto, então abrir as 212 pautas restantes da cota 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/topfeed-loans-page2-exact-renewal-v1/parent-sheet-readback-v1.json",
-      "state": "30 cadastrados, 23 publicados, sete rascunhos, seis qa integrais. loans página 2 restaurada de 1 para 7 cards em desktop/mobile; origem só um arquivo e duas chaves cf da mesma url. primeira página, seis cards piloto, 199 xml urls e lastmods preservados, contagem de elegibilidade não mudou. planilha relida. pt #61783 sem executor confirmado, #61805 spectra e #1352/#62001 save com efeitos fora do escopo; sem novas escritas nesses alvos.",
+      "next_step": "Integrar somente avanços das frentes sob recibo e readback; seguir canário PT #61791 por rota nativa delimitada, sem modificar Spectra ou configurações; manter no mesmo ID e não repetir cache de Loans p2.",
+      "objective": "Concluir e validar exclusivamente os 30 artigos do piloto; nenhum novo lote durante esta retomada.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/61791-byline-sheet-readback-v1.json",
+      "state": "pedido 1578551119754428519. get autenticado nos 30 ids: 23 publicados, 7 rascunhos; planilha: 6 aceites integrais, 17 publicados com pendências. confirmadas autoria e bio pt-br do #61791 em desktop e 360/390 px; duas células corrigidas na mesma planilha e relidas. idioma e data continuam pendentes. quatro frentes independentes de execução/qa por portal, sem disputa de escrita e sem purge global.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T08:49:40+00:00"
+      "updated_at": "2026-12-04T23:24:23+00:00"
     },
     {
       "agent": "atena",
@@ -13848,5 +13848,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T21:00:51+00:00"
+  "updated_at": "2026-12-04T23:24:23+00:00"
 }
