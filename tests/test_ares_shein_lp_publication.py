@@ -1,5 +1,6 @@
 import importlib.util
 import pathlib
+import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -64,5 +65,21 @@ class ScopedRelease(unittest.TestCase):
         cfg=pub.load_registry()
         self.assertEqual(len(cfg['site_profiles']),8)
         self.assertNotIn('site.invalid',cfg['site_profiles'])
+
+    def test_terminal_foreground_scope_must_belong_to_ares_ancestor(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=pathlib.Path(temp)
+            def process(pid, parent, comm, suffix):
+                p=root/str(pid); p.mkdir(exist_ok=True)
+                (p/'status').write_text(f'PPid:\t{parent}\n'); (p/'comm').write_text(comm+'\n')
+                (p/'cgroup').write_text('0::'+suffix+'\n')
+            scope='/user.slice/user-0.slice/user@0.service/app.slice/hermes-fg-41-abcd0123.scope'
+            process(88,77,'python3',scope); process(77,41,'bash',scope)
+            process(41,1,'hermes','/system.slice/ares-gateway.service')
+            self.assertTrue(pub.ares_runtime_owns(root,88))
+            process(41,1,'hermes','/system.slice/zeus-gateway.service')
+            self.assertFalse(pub.ares_runtime_owns(root,88))
+            process(41,1,'hermes','/system.slice/ares-gateway.service'); process(77,1,'bash',scope)
+            self.assertFalse(pub.ares_runtime_owns(root,88))
 
 if __name__=='__main__': unittest.main()

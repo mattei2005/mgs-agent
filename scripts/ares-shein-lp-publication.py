@@ -133,6 +133,33 @@ def audit(payload):
         fcntl.flock(f,fcntl.LOCK_EX); f.seek(0,os.SEEK_END); pos=f.tell(); f.write(json.dumps(payload,ensure_ascii=False)+'\n'); f.flush(); os.fsync(f.fileno()); f.seek(pos)
         need(json.loads(f.readline())==payload,'audit_readback_mismatch')
 
+def ares_runtime_owns(proc=Path('/proc'), pid=None):
+    """Verify the real gateway owner for terminal foreground scopes, not env labels."""
+    pid=os.getpid() if pid is None else pid
+    try:
+        groups=(proc/str(pid)/'cgroup').read_text().splitlines()
+        if any(re.search(r':/system\.slice/ares-gateway\.service(?:/|$)',g) for g in groups):
+            return True
+        # Hermes moves foreground terminal children to a transient user scope.
+        # Its basename carries the launching gateway PID, which MUST be a live ancestor.
+        pattern=r':/user\.slice/user-0\.slice/user@0\.service/app\.slice/hermes-fg-([1-9][0-9]*)-[0-9a-f]{8}\.scope$'
+        matches=[m for g in groups if (m:=re.search(pattern,g))]
+        if len(matches)!=1:
+            return False
+        expected=int(matches[0].group(1))
+        for _ in range(12):
+            current=proc/str(pid)
+            if pid==expected:
+                return ((current/'comm').read_text().strip()=='hermes' and
+                        any(re.search(r':/system\.slice/ares-gateway\.service$',g) for g in (current/'cgroup').read_text().splitlines()))
+            status=(current/'status').read_text().splitlines()
+            pid=int(next(row.split()[1] for row in status if row.startswith('PPid:')))
+            if pid<2:
+                return False
+    except (OSError, ValueError, StopIteration, IndexError):
+        return False
+    return False
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('mode',choices=('check','publish')); ap.add_argument('--thread',required=True); ap.add_argument('--message',required=True); args=ap.parse_args()
     spec=None
@@ -140,8 +167,7 @@ def main():
         cfg=load_registry()
         need(cfg['state']=='active','publication_gate_not_active')
         if args.mode=='publish':
-            groups=Path('/proc/self/cgroup').read_text().splitlines()
-            need(any(re.search(r':/system\.slice/ares-gateway\.service(?:/|$)',g) for g in groups),'exclusive_ares_runtime_required')
+            need(ares_runtime_owns(),'exclusive_ares_runtime_required')
         spec,urls,profile=authority(cfg,args.thread,args.message,discord_reader())
         before=public(urls[0]); target=public(urls[1]); need(before[:2]==(200,True),'public_source_not_active_quiz')
         base=remote('check',spec,profile)
