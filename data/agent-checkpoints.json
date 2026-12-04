@@ -12818,6 +12818,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1578395391211085889",
+      "next_step": "Sem write pendente. Se solicitado, consultar o estado dos anúncios pelos mesmos IDs; não recriar.",
+      "objective": "Duplicar duas vezes a campanha 330 da conta Yolokfx 04 G004 com início imediato e orçamento herdado.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1578395391211085889/completion-receipt.json",
+      "state": "c334, c335 active com qa e readback; 4 anúncios em análise na meta; sb confirmada pelo serviço.",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-04T13:06:40+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13668,5 +13678,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T08:49:40+00:00"
+  "updated_at": "2026-12-04T13:06:40+00:00"
 }
