@@ -137,7 +137,7 @@ Inspecione também o trecho final de `content.raw` em várias referências. Card
 - Preserve a identidade de categorias consolidadas (especialmente moda), mas não produza traduções ou versões excessivamente próximas entre portais. Esta regra é de diversificação SEO, não substitui modelagem contratual REC/P1.
 - Combine palavra-chave/intenção com benefício, curiosidade ou motivo claro para clicar quando isso melhorar o título, sem clickbait nem prejuízo ao SEO. Título aprovado não exige alteração cosmética.
 - Não reconstrua artigos aprovados quando a revisão pedir ajustes pontuais. Preserve profundidade, naturalidade e mínimo do briefing.
-- Imagens aprovadas podem ser preservadas; resolução, relevância específica, naturalidade editorial, contexto local, iluminação e saturação são refinamentos, não reprovação automática. Mantenha a posição após a abertura exigida e ALT factual/coerente.
+- Preserve imagens aprovadas que atendam ao critério vigente de `content-editorial-image-workflows`, seção **Padrão obrigatório de imagem para SEO**. Se a gestora solicitar revisão sob padrão novo, reconcilie o conjunto exato de imagens locais e publicadas e reavalie somente o gate visual; preserve os textos aprovados e as imagens ainda conformes. Mantenha a posição após a abertura exigida e ALT factual no idioma do artigo.
 
 ## 5. Montar o artigo no formato do site
 
@@ -189,8 +189,8 @@ Para CTA externo padronizado pela categoria, valide separadamente o destino ofic
 
 ## 7. Mídia editorial
 
-1. Gere imagem original no aspecto medido no corpus.
-2. Faça QA visual de realismo, anatomia, crop, texto, placa, logo, watermark e relevância.
+1. Leia o artigo inteiro e identifique a ação ou decisão específica que a imagem deve ilustrar antes de definir a composição. Gere fotografia original horizontal, realista, contextualizada no mercado e sem texto nem infográficos, conforme **Padrão obrigatório de imagem para SEO** de `content-editorial-image-workflows`.
+2. Faça QA visual de realismo, anatomia, crop, texto, placa, logo, watermark e relevância. Compare as imagens entre artigos para detectar conceitos repetidos; o prompt ou o histórico de aprovação não comprovam o conteúdo do arquivo atual.
 3. Confirme assinatura de arquivo, MIME e dimensões antes do upload; a extensão deve concordar com o conteúdo real.
 4. Verifique conflito do slug de mídia.
 5. Faça upload, depois grave `title`, `alt_text`, `caption=""` e `description=""` explicitamente.
@@ -328,7 +328,7 @@ Complemento de Raquel `discord:1560295338257023118#1562828122762649781`: mantenh
 Registre separadamente aprovação editorial, ajustes solicitados e condições de encerramento. Preserve os textos aprovados; uma aprovação condicionada não encerra pendências técnicas, autoriza refação geral ou constitui briefing do próximo lote.
 
 - Nos próximos lotes, varie ritmo, introduções, desenvolvimento e principalmente conclusões; compare ressalvas e construções recorrentes para evitar aparência de escrita padronizada. Não use variação artificial ou reescrita desnecessária como meta.
-- Preserve fontes oficiais contextualizadas, profundidade e linkagem interna estratégica. A direção visual vigente está em `content-editorial-image-workflows`, seção Direção visual vigente.
+- Preserve fontes oficiais contextualizadas, profundidade e linkagem interna estratégica. Para as imagens, aplique **Padrão obrigatório de imagem para SEO** de `content-editorial-image-workflows`.
 - Separe imagem/corpo/featured corretos de divergências na prévia social; confira OG e Twitter no canônico. Trate cache como hipótese até identificar a camada responsável. Não refaça upload ou corpo para contornar a divergência e não execute purge/configuração fora dos gates técnicos. Se `twitter:image` estiver ausente, registre o fallback de OG e calcule a união dos artigos afetados, não a soma dos canais. Use `public-readonly-technical-audit.md` para a receita de coleta.
 - Confira metadados, canonical, schema e indexabilidade efetiva no HTML/headers e sitemap. Indexabilidade não comprova indexação no buscador: sem evidência de Search Console, declare a indexação efetiva não confirmada. Datas e `html lang` do template e erro 403 de arquivo de autoria exigem diagnóstico e encaminhamento técnico quando fora do acesso editorial.
 

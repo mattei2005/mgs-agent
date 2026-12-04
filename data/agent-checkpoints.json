@@ -6535,6 +6535,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-CREATIVE-RECOVERY-1578223546243489823",
+      "next_step": "Obter confirmação de Rodolfo para recuperação isolada do conjunto congelado 31957a295296cffd0f533c27eb6a84db5891a18bd6e583c2a68ddbc5d71053f3: preservar o intent anterior, revalidar escopo/bytes/ACL e conservar só o mesmo editor faltante na árvore movida, sem novos usuários, cópias ou exclusão. Ares retoma request f053fba5e5bbbce58008437b8b75f71f pela lane canônica; auditar preservação do lote antigo, QA e entrega READY do atual.",
+      "objective": "Destravar o intake dos 41 vídeos SHEIN_US_EN da Kelly, mantendo Ares executor exclusivo, IDs, QA e READY comum.",
+      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/zeus-reconciliation-1578223546243489823.json",
+      "state": "bloqueio decisório confirmado pelo drive sa: movimento anterior sem recibo; origem/versão antigas e destino vazio, mas a árvore passou de 12 para 28 objetos (12 raw, 12 tratados, 4 pastas). um acesso de edição existente não é herdado no destino. 41/41 originais novos intactos no upload manual; 0 entregas. sem writes drive.",
+      "thread_id": "1578203544811733114",
+      "updated_at": "2026-12-04T01:43:42+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-DIGITALTRUST-RUNTIME-MIGRATION-1571245557316452364",
       "next_step": "Nenhuma acao pendente desta migracao. Exclusao segue fora de escopo: antes requer provas dos ambientes antigos e lote exato de runtime/atalho/worktree com nova confirmacao. Validar entrega Git dos artefatos sem repetir alteracoes.",
       "objective": "Migracao tecnica2scripts concluida;7testes/13cenarios antes/depois PASS;22estaticos+3configs crons preservados;lote49 bloqueado;REPORT1571247322975834267GET;zero Meta/PC1/delete/restart.",
@@ -10789,12 +10799,12 @@
     {
       "agent": "zeus",
       "id": "finance-test-storage-dry-run-1578145765044265133",
-      "next_step": "Fechar pacote de integração local com compatibilidade dos recibos, proteção do workspace e validação do modo de exclusão apenas em dados de teste; gate crítico antes da ativação.",
+      "next_step": "Validar confinamento por descritor e capacidade de excluir apenas artefatos da própria execução em ambiente isolado, fechar regressão dos produtores atuais e congelar o alvo exato; confirmação crítica antes de ativar qualquer exclusão.",
       "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
-      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/result.json",
-      "state": "dry_run_financeiro_validado_nao_ativado",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/result.json",
+      "state": "compatibilidade_isolada_validada_nao_ativada",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T20:53:49+00:00"
+      "updated_at": "2026-12-04T01:41:52+00:00"
     },
     {
       "agent": "zeus",
@@ -12959,12 +12969,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Fechar pacote de integração local com compatibilidade dos recibos, proteção do workspace e validação do modo de exclusão apenas em dados de teste; gate crítico antes da ativação.",
+      "next_step": "Validar confinamento por descritor e capacidade de excluir apenas artefatos da própria execução em ambiente isolado, fechar regressão dos produtores atuais e congelar o alvo exato; confirmação crítica antes de ativar qualquer exclusão.",
       "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
-      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/result.json",
-      "state": "dry_run_financeiro_validado_nao_ativado",
+      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/result.json",
+      "state": "compatibilidade_isolada_validada_nao_ativada",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-03T20:53:49+00:00"
+      "updated_at": "2026-12-04T01:41:53+00:00"
     },
     {
       "agent": "ares",
@@ -13608,5 +13618,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:23:43+00:00"
+  "updated_at": "2026-12-04T01:43:42+00:00"
 }
