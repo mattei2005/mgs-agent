@@ -3773,12 +3773,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-QUIZ-PUBLICATION-1578420992911474885",
-      "next_step": "Alinhar o escopo de execução efetivamente carregado pelo Ares com a exceção de publicação restrita; não adicionar publisher fictício, liberar acesso geral ou repetir a aprovação do mesmo pedido. Revalidar os gates aplicáveis e reconciliar o pedido original antes de qualquer write.",
+      "next_step": "Alinhar as instruções de escopo efetivamente carregadas pelo Ares à exceção restrita aprovada. Não incluir publisher fictício, não abrir acesso geral, não acionar escritor paralelo. Depois reconciliar e continuar um único pedido humano.",
       "objective": "Publicar a variante exata solicitada na mensagem original exclusivamente pelo Ares, preservando a fonte.",
-      "source": "discord:1185714635991679006/1578420167635898573/1578430395811364874",
-      "state": "bloqueado_por_escopo: a política documenta o subcomando dedicado de publicação, mas o gate de domínio exigido pelo runtime rejeitou a origem e o destino exatos com exit 3 após a reiteração. o ares não alterou o site nem repassou a execução.",
+      "source": "discord:1185714635991679006/1578420167635898573/1578431321481543901",
+      "state": "bloqueado_por_escopo: após a mudança reportada em 1578431321481543901, a verificação obrigatória ainda retorna exit 3 para ambas as rotas; o texto novo indica o subcomando separado, sem alterar a decisão. não houve preflight remoto ou publicação pelo ares.",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:19:20+00:00"
+      "updated_at": "2026-12-04T15:23:02+00:00"
     },
     {
       "agent": "ares",
@@ -6385,13 +6385,23 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-ARES-SHEIN-DOCS-1578431623853121722",
+      "next_step": "Documentação e SOUL lidos integralmente pelo loader Ares; registry MGS-SHEIN-LP-OWNERSHIP-1578431623853121722 ativo; REPORT-INFRA 1578432880361607179 verificado. Clone literal acompanhado em sua thread original pelo Ares e investigação já em sessão separada; nenhum novo write ou handoff paralelo.",
+      "objective": "Documentar a propriedade dos sete hosts confirmados e a precedência do fluxo de LPs no Ares, sem alterar permissões.",
+      "source": "discord:1578425410176286742#1578431623853121722",
+      "state": "completed",
+      "thread_id": "1578425410176286742",
+      "updated_at": "2026-12-04T15:29:23+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
-      "next_step": "Gate dedicado ativo (allowed=true para 1578420992911474885), comprovado sem mutação, com REPORT-INFRA 1578428827862958223. Handoffs corretivos 1578428722183143508 e 1578429294403788881 bloqueados por reply_to_reply e sem ingestão Ares; job único bb6e574d6d6f às 2026-12-04T15:25:45+00:00 reconcilia e, se ainda necessário, retoma o mesmo pedido. Zeus jamais publica a variante. Último HTTP alvo 404.",
+      "next_step": "Rodolfo pediu correção em 1578430679912423495. No runtime, Ares chamava check genérico; agora o resultado aponta a operação correta sem autorizar write genérico. Repetição 1578430395811364874 vinculada ao request c1d37bc961570346f84b034a, handoff 1578431321481543901 comprovado em state.db. Cron bb6e574d6d6f pausado antes de executar para não duplicar. Ares único executor; confirmar recibo + HTTP e original intacta.",
       "objective": "Habilitar somente duplicação e publicação SHEIN sob demanda pelo Ares em hosts próprios confirmados.",
-      "source": "discord:1185714635991679006/1578420167635898573/1578425305310175315",
-      "state": "active_ares_delivery_retry_scheduled",
+      "source": "discord:1185714635991679006/1578420167635898573/1578430679912423495",
+      "state": "ares_retry_ingested",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:17:12+00:00"
+      "updated_at": "2026-12-04T15:23:30+00:00"
     },
     {
       "agent": "zeus",
@@ -13738,5 +13748,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T15:19:20+00:00"
+  "updated_at": "2026-12-04T15:29:23+00:00"
 }

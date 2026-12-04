@@ -220,6 +220,32 @@ def read_public_shein_lp(target: str, data: dict, agent: str) -> dict | None:
     }
 
 
+def shein_publication_route(target: str, agent: str) -> str | None:
+    """Local routing hint only; never authorizes a general check or makes an HTTP request."""
+    if agent != 'ares':
+        return None
+    try:
+        parsed = urlsplit(target)
+        route = re.fullmatch(r'/quiz/[a-z]{2}/sh[123](?:-[1-9][0-9]{0,2})?-g[0-9]{3,6}/', parsed.path)
+        if not route or parsed.scheme != 'https' or target != 'https://' + parsed.netloc + parsed.path:
+            return None
+        cfg = json.loads((BASE / 'data/ares/shein-lp-publication.json').read_text())
+        if cfg['state'] != 'active' or cfg['authority_message_id'] != '1578425305310175315':
+            return None
+        if parsed.netloc not in cfg['site_profiles']:
+            return None
+        doc = (BASE / 'context/acquisition.md').read_text().split('### Propriedade e escopo das LPs SHEIN\n', 1)[1].split('\n### ', 1)[0]
+        if '`' + parsed.netloc + '`' not in doc:
+            return None
+        return ('Para DUPLICAR/PUBLICAR LP SHEIN própria, este resultado é apenas do acesso geral, '
+                'não é a decisão da operação. Rode agora o gate obrigatório dedicado: '
+                'python3 /root/mgs-agent/scripts/mgs-domain-scope.py publish-shein-lp --agent ares '
+                '--mode check --thread <thread-id> --message <pedido humano original>. '
+                'Se allowed=true, use --mode publish no Ares com os mesmos IDs. Não exigir acesso geral ou nova aprovação.')
+    except (OSError, ValueError, KeyError, TypeError, IndexError):
+        return None
+
+
 def emit(payload: dict, as_json: bool) -> None:
     if as_json:
         print(json.dumps(payload, ensure_ascii=False, sort_keys=True))
@@ -234,6 +260,8 @@ def emit(payload: dict, as_json: bool) -> None:
             print(payload["message"])
     else:
         print(payload.get("message", "OK"))
+    if payload.get('operation_route'):
+        print(payload['operation_route'])
 
 
 def parser() -> argparse.ArgumentParser:
@@ -307,10 +335,12 @@ def main(argv: list[str] | None = None) -> int:
         return 4
     if args.command == "check":
         domain = allowed_domain(args.target, data, args.agent)
+        route = shein_publication_route(args.target, args.agent) if args.registry is None else None
+        extra = {'operation_route': route, 'operation_authorized_by_this_check': False} if route else {}
         if domain:
-            emit({"agent": args.agent, "allowed": True, "domain": domain}, args.json)
+            emit({"agent": args.agent, "allowed": True, "domain": domain, **extra}, args.json)
             return 0
-        emit({"agent": args.agent, "allowed": False, "message": data["policy"]["deny_response"]}, args.json)
+        emit({"agent": args.agent, "allowed": False, "message": data["policy"]["deny_response"], **extra}, args.json)
         return 3
 
     allowed: list[str] = []

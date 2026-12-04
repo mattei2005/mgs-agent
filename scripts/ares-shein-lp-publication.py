@@ -82,7 +82,16 @@ def authority(cfg, thread, message, get):
     # No transfer of Meta/Campaign Ops manager authority to WordPress publishing.
     need(m.get('id')==message and m.get('channel_id')==thread and author.get('id')==cfg['owner_discord_id'] and not author.get('bot') and not m.get('webhook_id'), 'requester_not_authorized_for_wordpress')
     spec,urls=exact_pair(m.get('content',''),cfg['site_profiles'])
-    anchor='|'.join((cfg['guild_id'],thread,message,*urls))
+    original = message
+    replay = cfg.get('request_replays', {}).get(message)
+    if replay:
+        original = replay['original_message_id']
+        need(replay['thread_id']==thread and original!=message and SNOWFLAKE.fullmatch(original), 'request_replay_scope_mismatch')
+        saved=get('/channels/'+thread+'/messages/'+original)
+        signer=saved.get('author', {})
+        need(saved.get('id')==original and saved.get('channel_id')==thread and signer.get('id')==cfg['owner_discord_id'] and not signer.get('bot') and not saved.get('webhook_id'), 'original_request_no_longer_valid')
+        need(exact_pair(saved.get('content',''),cfg['site_profiles'])==(spec,urls), 'request_replay_destination_mismatch')
+    anchor='|'.join((cfg['guild_id'],thread,original,*urls))
     spec['request_id']=hashlib.sha256(anchor.encode()).hexdigest()[:24]
     profile=cfg['profiles'][cfg['site_profiles'][spec['host']]]
     need((profile['node'],profile['address']) in {('01','162.55.28.178'),('03','46.4.95.117')} and re.fullmatch(r'[0-9a-f]{64}',profile['sha256']), 'unrecognized_ssh_route')

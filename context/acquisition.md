@@ -75,6 +75,8 @@ Rodolfo Mattei determinou em [04/12/2026](https://discord.com/channels/118571463
 
 Inventário positivo dos hosts já comprovados nesta operação, por correspondência exata:
 
+Rodolfo reafirmou em [04/12/2026](https://discord.com/channels/1185714635991679006/1578425410176286742/1578431623853121722) que os sete domínios da listagem do Ares são **próprios MGS**: `boostingecon.com`, `escalatepower.com`, `growpowerhub.com`, `mavroa.com`, `vizioid.com`, `yolokfx.com` e `lp-yolo.com`. Isso reafirma a propriedade dos sete; não exclui `lp-mav.com`, que já tem comprovação própria abaixo, nem muda as permissões de qualquer agente.
+
 - **Sites com quizzes próprios e já no escopo geral do Ares via catálogo SB:** `boostingecon.com`, `escalatepower.com`, `growpowerhub.com`, `mavroa.com`, `vizioid.com`, `yolokfx.com`. O cadastro existente não autoriza por si só publicar quizzes.
 - **Domínio de entrada do Yolokfx:** `lp-yolo.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares; `public-shein-lp-read` mantém as 18 rotas já autorizadas. A cópia nova segue sua operação dedicada, não a exceção de leitura.
 - **Domínio de entrada do Mavroa:** `lp-mav.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares e sem a exceção `public-shein-lp-read`.
@@ -85,7 +87,7 @@ Rodolfo confirmou em `1578425305310175315` a operação independente de **duplic
 
 ### Domínio de entrada exclusivo — lp-yolo.com
 
-Rodolfo confirmou (`discord:1576793090860126259#1578419757063868529`) que `lp-yolo.com` é parte da operação MGS de landing pages do Yolokfx, não um publisher distinto na Smart Bidding. A confirmação crítica posterior `1578420733250375757` libera ao Ares exclusivamente a verificação pública das rotas SHEIN pelo comando `read-shein-lp`; ver `context/ares-asset-scope.md`. Não libera edição ou administração.
+Rodolfo confirmou (`discord:1576793090860126259#1578419757063868529`) que `lp-yolo.com` é parte da operação MGS de landing pages do Yolokfx, não um publisher distinto na Smart Bidding. A confirmação crítica `1578420733250375757` libera somente a verificação pública pelo comando `read-shein-lp`. A confirmação independente `1578425305310175315` cobre a duplicação/publicação restrita descrita acima. Nenhuma das duas libera edição da original ou administração. Ver `context/ares-asset-scope.md`.
 
 Por instrução de Rodolfo `discord:1569723577178001430#1569743502701494457`, `lp-yolo.com` hospeda somente as quizzes SHEIN em inglês, no **MatteiInc01 (`162.55.28.178`)**, separado da instalação original de `yolokfx.com` no MatteiInc03JBF. A seleção do MatteiInc01 supersede o destino inicialmente proposto `46.4.95.117` para este domínio novo; não migra nem altera o Yolokfx original.
 

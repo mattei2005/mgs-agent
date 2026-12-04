@@ -143,7 +143,7 @@ For Raquel editorial/selective-cache requests, resolve the current `data/atena/e
 
 ## Retomar handoff sem acionar o anti-loop
 
-Quando a primeira entrega substantiva for admitida, mas uma correção em reply à resposta do outro bot for descartada por `reply_to_reply`, confirme a causa no log do gateway e confirme que o pedido não entrou no `state.db` antes de reenviar. Faça uma única retomada ancorada na mensagem humana original ou na confirmação humana exata, preservando request, autor, executor único e limites. Verifique o GET da mensagem e a ingestão no agente; não desative o anti-loop nem use menções repetidas como diagnóstico.
+Para `reply_to_reply`, confirme a causa no log do gateway e a ausência de ingestão no `state.db`. O guard avalia o estado da conversa por remetente (`chain.replied_to`), não a referência visual do reply; trocar a âncora para uma mensagem humana antiga não reseta a cadeia. Uma nova mensagem humana admitida ou a expiração do intervalo real sem novos eventos permite retomar. Consulte a configuração live, não envie durante o cooldown (a tentativa pode atualizar o relógio), preserve dono e request e verifique tanto o GET quanto a ingestão. Não desative o anti-loop.
 
 ## Verificação de mensagens e embeds
 

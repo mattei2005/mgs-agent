@@ -36,6 +36,7 @@ Executor Campaign Ops v3                meta-campaign-engine-v3/SKILL.md
 Acompanhamento landing pós-resposta     landing-followup-operations/SKILL.md; contrato data/ares/meta-ads/policies/direct-traffic-landing-followup.json
 SHEIN: nome/ID por gestor/canal          data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json
 SHEIN: pipeline comum por gestor/conta   direct-traffic-shein-operations/references/general-campaign-fast-route.md
+SHEIN: LP própria, leitura ou novo slug context/ares-asset-scope.md + inventário positivo em context/acquisition.md (não confundir com campanha)
 Meta intraday + governança consolidada    meta-ads-intraday-operations/SKILL.md
 Redirect histórico de guardrails          meta-ads-governance-guardrails/SKILL.md
 Tráfego direto CBO/UTM                  direct-traffic-cbo-operations/SKILL.md

@@ -75506,11 +75506,14 @@
       "scope_inventory": "context/acquisition.md#propriedade-e-escopo-das-lps-shein",
       "scope_registry": "data/ares/shein-lp-publication.json",
       "dedicated_domain_gate": "scripts/mgs-domain-scope.py publish-shein-lp",
+      "generic_check_policy": "Quando a URL exata for de uma LP SHEIN própria, o check genérico orienta para o gate dedicado sem converter o resultado em autorização de publicação.",
+      "pilot_replay_message_id": "1578430395811364874",
       "pilot_delivery": {
         "request_message_id": "1578420992911474885",
         "retry_job_id": "bb6e574d6d6f",
         "retry_at": "2026-12-04T15:25:45+00:00",
-        "state": "gateway_reply_to_reply_cooldown",
+        "state": "resent_once_after_human_reset_ares_ingested_retry_paused",
+        "handoff_message_id": "1578431321481543901",
         "skill_reference": "discord-ops#retomar-handoff-sem-acionar-o-anti-loop"
       },
       "entrypoint": "scripts/ares-shein-lp-publication.py",
@@ -75547,6 +75550,18 @@
       "source": "discord:1185714635991679006/1578420167635898573/1578421332365017249",
       "status": "ownership_documented_no_permission_changes",
       "type": "asset_ownership_decision"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-ARES-SHEIN-DOCS-1578431623853121722",
+      "source": "discord:1185714635991679006/1578425410176286742/1578431623853121722",
+      "type": "asset_ownership_and_operational_routing",
+      "knowledge_registry_id": "MGS-SHEIN-LP-OWNERSHIP-1578431623853121722",
+      "hosts_reaffirmed": ["boostingecon.com", "escalatepower.com", "growpowerhub.com", "mavroa.com", "vizioid.com", "yolokfx.com", "lp-yolo.com"],
+      "paths": ["context/acquisition.md", "context/ares-asset-scope.md", "context/ares-operational-map.md", "/root/.hermes/profiles/ares/SOUL.md", "profiles/ares-soul.md", "/root/.hermes/profiles/zeus/skills/ops/landing-page-shein/SKILL.md", "data/knowledge-registry.json", "data/agent-checkpoints.json"],
+      "production_permissions_changed": false,
+      "publication_executor": "ares",
+      "report_infra": {"channel_id": "1498132022634483894", "message_id": "1578432880361607179", "state": "sent_verified"}
     },
     {
       "agent": "zeus",
