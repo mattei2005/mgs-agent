@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/scripts/mgs_private_backup_transport.py", line 193, in <module>
+    result=activate_handoff() if args.action=='activate-handoff' else prepare_historical() if args.action=='prepare-historical' else tick();print(json.dumps(result));raise SystemExit(2 if result.get('status')=='blocked' else 0)
+                                                                                                                                     ~~~~^^
+  File "/root/mgs-agent/scripts/mgs_private_backup_transport.py", line 161, in tick
+    return tick_claimed()
+  File "/root/mgs-agent/scripts/mgs_private_backup_transport.py", line 167, in tick_claimed
+    owner=Owner();sa=b.Drive(True);state=b.read_json(a.STATE);journal=t.Journal(HOME/'journal.json');done=[];blocked=[]
+  File "/root/mgs-agent/scripts/mgs_private_backup_transport.py", line 35, in __init__
+    def __init__(self):super().__init__();self.move_binding=None
+                       ~~~~~~~~~~~~~~~~^^
+  File "/root/mgs-agent/scripts/mgs_archive_owner_transport.py", line 88, in __init__
+    root=self.meta(b.ARCHIVE_ROOT)
+  File "/root/mgs-agent/scripts/mgs_archive_owner_transport.py", line 127, in meta
+    return self.api('GET','files/'+fid,{'supportsAllDrives':'true','fields':'id,name,mimeType,parents,driveId,size,md5Checksum,sha256Checksum,version,trashed,createdTime,owners(emailAddress,permissionId),lastModifyingUser(emailAddress,permissionId),properties,capabilities(canCopy,canAddChildren,canDownload),permissions(type,emailAddress,role)'})
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/mgs-agent/scripts/mgs_private_backup_transport.py", line 37, in api
+    if method!='PATCH':return super().api(method,path,params,payload)
+                              ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/mgs-agent/scripts/mgs_archive_owner_transport.py", line 120, in api
+    raise TransportError('OWNER_DRIVE_HTTP_'+str(code)) from None
+mgs_archive_owner_transport.TransportError: OWNER_DRIVE_HTTP_403

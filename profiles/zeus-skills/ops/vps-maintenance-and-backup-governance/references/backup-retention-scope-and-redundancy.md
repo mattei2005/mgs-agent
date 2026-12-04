@@ -141,6 +141,13 @@ Includes:
 - archives the user explicitly retained for future reference;
 - snapshots containing unique databases, logs, state, or credentials metadata.
 
+### Replacement preflight for local-backup consolidation
+
+1. Build a coverage map by host and recovery class before choosing what to retire: short-term VM rollback, independently recoverable files and application state, remote production database, and any required historical restore point. Match the local set to the exact replacement that covers it; coverage of the current state does not preserve a unique earlier rollback point.
+2. Read the provider backup/snapshot inventory through `hostinger-vps-operations`. Read `python3 scripts/mgs-offsite-backup.py status` for MGS offsite DR; project only full/quick status, generation, last attempt, restore result and health issues. Compare the restore receipt’s remote file ID with the candidate replacement’s ID. “Last backup uploaded” and “last restore passed” may refer to different generations; neither a healthy quick backup nor a listed provider recovery point proves that the latest full backup can replace local artifacts.
+3. Before a new backup or restore drill, reconcile the active writer, lock and schedule; use free bytes on the actual staging mount and the canonical producer’s simultaneous component/container/ciphertext estimate plus reserve. Budget the restore workspace separately and allow an executor window that covers a previous real run. A small positive margin is not a promise of completion under concurrent disk writes. If a full run missed its historical point, preserve the original outcome; a later healthy full backup restores current protection, not the missed point.
+4. Exercise isolated recovery of the exact retained generation at the layers the local set protects. Schedule an expiring provider snapshot near the actual change, using the approved control-plane route and verifying its timestamp and expiry. Then freeze one consolidated, non-overlapping local deletion manifest for the classes proven covered; leave other classes explicitly pending proof. Do not include provider/offsite objects in guest-space savings.
+
 ### 3.1 Freeze a destructive manifest for whole-VPS sweeps
 
 A request to “scan the whole VPS and remove old/unimportant files” may include backups, caches, temporary test trees, staging clones, state snapshots, and package archives. Discovery authorization is not deletion authorization. Before the Critical Subset double-confirmation:

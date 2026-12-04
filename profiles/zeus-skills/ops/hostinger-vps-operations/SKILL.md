@@ -63,6 +63,8 @@ Metric execution:
 
 Generate timestamps with a tool. Provider metrics can lag `df`; report timestamps and units separately. Backups/actions paginate: inspect meta and fetch pages before asserting totals.
 
+For recovery inventory, query `vps_snapshots_get` and `vps_backups_list` separately. Treat a 404 whose provider response explicitly says the fixed VM has no snapshot as an absent snapshot, not an empty backup list or a generic connectivity fault. Do not infer absence from an unrelated 404. Before planning a snapshot, check the [current provider documentation](https://docs.hostinger.com/vps/snapshots-and-backups) and the exact VM’s control-plane readback for retention and restore behavior; expiry and whole-VM overwrite determine whether it is useful for the change window. Use only the separately approved provider control-plane route for creation; do not widen the inventory adapter.
+
 ## Validation and maintenance
 
 1. Resolve exact item/field IDs through `/root/mgs-agent/scripts/mgs-op-with-service-account.sh`. Inject only into process memory; strip unrelated keys and the service-account bootstrap token before Node starts.
