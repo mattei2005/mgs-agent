@@ -24,6 +24,30 @@ class ScopedRelease(unittest.TestCase):
         spec, pair = pub.exact_pair(f'{A}\ncria a versão dela\n{B}', {H})
         self.assertEqual(pair, [A,B]); self.assertEqual(spec['destination'],'sh2-1-g001')
 
+    def test_optional_copy_must_be_explicit_and_visible(self):
+        header = f'{A}\ncria outra versão\n{B}'
+        copy = '\nTítulo: Product trials & samples\nPergunta: Would you like to try new products?'
+        self.assertNotIn('copy',pub.exact_pair(header,{H})[0])
+        self.assertEqual(pub.exact_pair(header+copy,{H},copy_allowed=True)[0]['copy'],
+                         {'title':'Product trials & samples','question':'Would you like to try new products?'})
+        for suffix in ('\nTítulo: Only one field', copy+'\nCTA: different', copy.replace('trials','tr\u200bials'),
+                       copy.replace('trials','<em>trials</em>'), copy.replace('trials','&#8203;'),
+                       copy.replace('trials','https://elsewhere.invalid'), '\ntroca o texto por qualquer outro'):
+            with self.subTest(suffix=suffix), self.assertRaises(pub.Denied):
+                pub.exact_pair(header+suffix,{H},copy_allowed=True)
+        with self.assertRaises(pub.Denied): pub.exact_pair(header+copy,{H})
+        with self.assertRaises(pub.Denied): pub.exact_pair(header.replace(B,B.replace('sh2-1','sh2'))+copy,{H},copy_allowed=True)
+
+    def test_public_validation_accepts_only_exact_fields_and_preserves_links(self):
+        a = b'<title>Old</title><meta name="description" content="Old Q"><h1 id="mgs-dq-title">Old</h1><p class="mgs-dq-question">Old Q</p><a href="https://site.invalid/?x=1">CTA</a>'
+        b = a.replace(b'Old Q',b'Try now?').replace(b'Old',b'Try &amp; enjoy')
+        copy = {'title':'Try & enjoy','question':'Try now?'}
+        proof = pub.copy_proof
+        self.assertEqual(proof(a, '2')[1],proof(b,'2',copy)[1])
+        self.assertNotEqual(proof(a,'2')[1],proof(b.replace(b'?x=1',b'?x=2'),'2',copy)[1])
+        for altered in (b.replace(b'Try now?',b'Wrong'),b.replace(b'Try &amp;',b'T&#8203;ry &amp;'),b+b'<title>Duplicate</title>'):
+            with self.assertRaises(pub.Denied): proof(altered,'2',copy)
+
     def test_denials(self):
         for source,target,action in [
             (A,B,'não publica'), (A,B,'exemplo de copia'), (A,B+'?x=1','cria'),

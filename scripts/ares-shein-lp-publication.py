@@ -8,6 +8,7 @@ import argparse
 import datetime
 import fcntl
 import hashlib
+import html
 import importlib.util
 import json
 import os
@@ -25,6 +26,15 @@ CONFIG = ROOT/'data/ares/shein-lp-publication.json'
 SNOWFLAKE = re.compile(r'[0-9]{17,20}\Z')
 ROUTE = re.compile(r'/quiz/([a-z]{2})/(sh([123])(?:-[1-9][0-9]{0,2})?-(g[0-9]{3,6}))/\Z')
 URL = re.compile(r'https?://[^\s<>]+', re.I)
+VARIANT_SLUG = re.compile(r'sh[123]-[1-9][0-9]{0,2}-g[0-9]{3,6}\Z')
+COPY_SUFFIX = re.compile(r'\n(?:Título|Titulo|Title): ([^\n]+)\n(?:Pergunta|Question): ([^\n]+)\Z',re.I)
+EDIT_INTENT = re.compile(r'\b(?:titulo|title|pergunta|question|copy|texto[s]?|frase[s]?|troc\w*|alter\w*|mud\w*|substitu\w*|edit\w*|cta|disclaimer|rodape)\b')
+COPY_FIELDS = (
+    ('title', rb'(<title>)([^<]*)(</title>)'),
+    ('question', rb'(<meta name="description" content=")([^"]*)(">)'),
+    ('title', rb'(<h1 id="mgs-dq-title">)([^<]*)(</h1>)'),
+    ('question', rb'(<p class="mgs-dq-question">)([^<]*)(</p>)'),
+)
 
 class Denied(Exception):
     pass
@@ -33,10 +43,25 @@ def need(ok, reason):
     if not ok:
         raise Denied(reason)
 
-def exact_pair(content, allowed):
+def validate_copy(title, question):
+    for text in (title,question):
+        need(0 < len(text) <= 150 and text.strip()==text and '  ' not in text and
+             not re.search(r'[<>]|&(?:#\w+|[a-z][a-z0-9]+);|https?://|%[0-9a-f]{2}',text,re.I) and
+             all(not unicodedata.category(c).startswith('C') and (c==' ' or not c.isspace()) for c in text),
+             'invalid_copy_text')
+    return {'title':title,'question':question}
+
+def exact_pair(content, allowed, *, copy_allowed=False):
+    suffix=COPY_SUFFIX.search(content)
+    copy=None
+    if suffix:
+        need(copy_allowed,'copy_scope_not_active')
+        copy=validate_copy(*suffix.groups())
+        content=content[:suffix.start()]
     instruction = unicodedata.normalize('NFKD', URL.sub('',content).lower()).encode('ascii','ignore').decode()
     need(re.search(r'\b(cria(?:r)?|duplic\w*|copi\w*|public\w*)\b', instruction), 'explicit_duplicate_request_required')
     need(not re.search(r'\b(nao|not|sem\s+executar|exemplo|depois|amanha)\b', instruction), 'conditional_or_negative_request')
+    need(not EDIT_INTENT.search(instruction), 'ambiguous_or_extra_edits')
     urls=URL.findall(content)
     need(len(urls)==2, 'exactly_two_urls_required')
     parsed=[]
@@ -47,7 +72,11 @@ def exact_pair(content, allowed):
         parsed.append((u.netloc,*m.groups()))
     (h,c,a,model,g),(h2,c2,b,m2,g2)=parsed
     need((h,c,model,g)==(h2,c2,m2,g2) and a!=b, 'source_destination_scope_mismatch')
-    return {'host':h,'country':c,'source':a,'destination':b,'model':model,'manager':g}, urls
+    spec={'host':h,'country':c,'source':a,'destination':b,'model':model,'manager':g}
+    if copy is not None:
+        need(VARIANT_SLUG.fullmatch(b),'copy_requires_new_numbered_variant')
+        spec['copy']=copy
+    return spec, urls
 
 def load_registry():
     cfg=json.loads(CONFIG.read_text())
@@ -56,6 +85,11 @@ def load_registry():
     need(cfg['schema_version']==1 and cfg['authority_message_id']=='1578425305310175315' and set(cfg['site_profiles'])==exact, 'ownership_snapshot_mismatch')
     need(cfg['owner_discord_id']=='344196393512075265' and cfg['guild_id']=='1185714635991679006', 'invalid_owner_or_guild')
     need(set(cfg['allowed_parent_channels'])=={'1496267442899521627','1508853425952133180'}, 'invalid_origin_channels')
+    grant=cfg.get('variant_copy')
+    if grant is not None:
+        policy=(ROOT/'context/security-policies.md').read_text()
+        need(grant['fields']==['title','question'] and 'discord:'+grant['authority_thread_id']+'#'+grant['authority_message_id'] in policy,
+             'copy_scope_authority_not_verified')
     return cfg
 
 def discord_reader():
@@ -81,10 +115,20 @@ def authority(cfg, thread, message, get):
     author=m.get('author',{})
     # No transfer of Meta/Campaign Ops manager authority to WordPress publishing.
     need(m.get('id')==message and m.get('channel_id')==thread and author.get('id')==cfg['owner_discord_id'] and not author.get('bot') and not m.get('webhook_id'), 'requester_not_authorized_for_wordpress')
-    spec,urls=exact_pair(m.get('content',''),cfg['site_profiles'])
+    content=m.get('content',''); grant=cfg.get('variant_copy')
+    pinned=(grant or {}).get('recovery',{}).get(message)
+    if pinned:
+        need(thread==grant['authority_thread_id'] and hashlib.sha256(content.encode()).hexdigest()==pinned['original_content_sha256'], 'pinned_copy_request_changed')
+        need(URL.findall(content)==[pinned['destination']] and all(pinned[f] in content.splitlines() for f in ('title','question')),'pinned_copy_literals_mismatch')
+        authorized=get('/channels/'+thread+'/messages/'+grant['authority_message_id'])
+        need(authorized.get('channel_id')==thread and authorized.get('id')==grant['authority_message_id'] and
+             authorized.get('author',{}).get('id')==cfg['owner_discord_id'] and not authorized['author'].get('bot') and not authorized.get('webhook_id'), 'pinned_copy_confirmation_invalid')
+        content=f"Cria nova variante\n{pinned['source']}\n{pinned['destination']}\nTítulo: {pinned['title']}\nPergunta: {pinned['question']}"
+    spec,urls=exact_pair(content,cfg['site_profiles'],copy_allowed=bool(grant))
     original = message
     replay = cfg.get('request_replays', {}).get(message)
     if replay:
+        need('copy' not in spec, 'copy_cannot_use_legacy_clone_replay')
         original = replay['original_message_id']
         need(replay['thread_id']==thread and original!=message and SNOWFLAKE.fullmatch(original), 'request_replay_scope_mismatch')
         saved=get('/channels/'+thread+'/messages/'+original)
@@ -92,6 +136,8 @@ def authority(cfg, thread, message, get):
         need(saved.get('id')==original and saved.get('channel_id')==thread and signer.get('id')==cfg['owner_discord_id'] and not signer.get('bot') and not saved.get('webhook_id'), 'original_request_no_longer_valid')
         need(exact_pair(saved.get('content',''),cfg['site_profiles'])==(spec,urls), 'request_replay_destination_mismatch')
     anchor='|'.join((cfg['guild_id'],thread,original,*urls))
+    if 'copy' in spec:
+        anchor+='|'+json.dumps(spec['copy'],sort_keys=True,ensure_ascii=False,separators=(',',':'))
     spec['request_id']=hashlib.sha256(anchor.encode()).hexdigest()[:24]
     profile=cfg['profiles'][cfg['site_profiles'][spec['host']]]
     need((profile['node'],profile['address']) in {('01','162.55.28.178'),('03','46.4.95.117')} and re.fullmatch(r'[0-9a-f]{64}',profile['sha256']), 'unrecognized_ssh_route')
@@ -129,11 +175,26 @@ def normalize_public_variant(body):
     return re.sub(fields,lambda field:re.sub(formatting,b'',field.group(0),flags=re.I),body).strip()
 
 
-def public(url):
+def copy_proof(body, model, expected=None):
+    raw=body
+    for key, pattern in COPY_FIELDS[:3 if model=='3' else 4]:
+        matches=list(re.finditer(pattern,raw))
+        need(len(matches)==1,'public_copy_fields_missing_or_ambiguous')
+        if expected is not None:
+            actual=html.unescape(matches[0][2].decode('utf-8'))
+            need(actual==expected[key],'public_copy_fields_differ')
+        raw=re.sub(pattern,rb'\1\3',raw)
+    return hashlib.sha256(normalize_public_variant(body)).hexdigest(), hashlib.sha256(normalize_public_variant(raw)).hexdigest()
+
+
+def public(url, model=None, expected=None):
     p=subprocess.run(['curl','--silent','--show-error','--max-time','15','--compressed','--user-agent','Mozilla/5.0','--write-out','\n%{http_code}',url],capture_output=True,timeout=18)
     need(p.returncode==0 and len(p.stdout)<1_000_000,'public_probe_failed')
     body,status=p.stdout.rsplit(b'\n',1)
     marker=b'MGS Direct Quiz static' in body[:600]
+    if marker and status==b'200' and model is not None:
+        full, shape=copy_proof(body,model,expected)
+        return int(status),marker,full,shape
     return int(status),marker,hashlib.sha256(normalize_public_variant(body)).hexdigest()
 
 def audit(payload):
@@ -178,7 +239,8 @@ def main():
         if args.mode=='publish':
             need(ares_runtime_owns(),'exclusive_ares_runtime_required')
         spec,urls,profile=authority(cfg,args.thread,args.message,discord_reader())
-        before=public(urls[0]); target=public(urls[1]); need(before[:2]==(200,True),'public_source_not_active_quiz')
+        overrides=spec.get('copy'); model=spec['model'] if overrides else None
+        before=public(urls[0],model); target=public(urls[1]); need(before[:2]==(200,True),'public_source_not_active_quiz')
         base=remote('check',spec,profile)
         if base['state']=='ready': need(target[0]==404,'public_destination_not_free')
         else: need(base['state']=='already_published','unknown_remote_state')
@@ -187,8 +249,10 @@ def main():
         done=remote('publish',spec,profile) if base['state']=='ready' else base
         state=remote('check',spec,profile)
         need(state['state']=='already_published' and done['id']==state['id'] and base['source_sha256']==state['source_sha256'],'origin_readback_failed_no_replay')
-        after=public(urls[0]); copy=public(urls[1]); valid=after==before and copy[:2]==(200,True) and copy[2]==before[2]
+        after=public(urls[0],model); copy=public(urls[1],model,overrides); parity=copy[3:]==before[3:] if overrides else copy[2]==before[2]
+        valid=after==before and copy[:2]==(200,True) and parity
         out={'state':'published_verified' if valid else 'origin_committed_public_verification_pending','request':spec['request_id'],'thread_id':args.thread,'request_message_id':args.message,'source':urls[0],'destination':urls[1],'public_status':[after[0],copy[0]],'public_content_equal':copy[2]==before[2],'origin':done}
+        if overrides: out.update(public_structure_equal_outside_copy=parity,public_copy_verified=valid)
         audit(out); print(json.dumps(out)); raise SystemExit(0 if valid else 4)
     except (Denied, ValueError, KeyError, OSError, subprocess.SubprocessError) as e:
         code=str(e) if isinstance(e,Denied) else type(e).__name__

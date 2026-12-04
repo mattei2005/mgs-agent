@@ -3693,12 +3693,12 @@
     {
       "agent": "zeus",
       "id": "ARES-SHEIN-LP-VARIANT-1578452040483475517",
-      "next_step": "Pedir confirmação crítica da extensão permanente de dois campos apenas na criação de variantes de LPs SHEIN MGS já elegíveis, por pedido do Rodolfo autenticado. Primeiro uso no pedido 1578452040483475517, com os dois textos literais e os IDs da continuação 1578458119921467404 e handoff 1578458233889104003. Origem /quiz/us/sh2-g001/ e variante anterior /quiz/us/sh2-1-g001/ HTTP 200; /quiz/us/sh2-2-g001/ HTTP 404. Ares único publicador; sem editar existentes, execução em lote, acesso administrativo, credenciais ou campanhas. O parser também exige duas URLs e verbo explícito; após confirmação, vincular origem exata ao pedido humano com autoridade rastreável e sem alterar o texto da mensagem.",
-      "objective": "Corrigir publicador restrito do Ares para aceitar título e pergunta explícitos somente na nova variante SHEIN; publicar sh2-2-g001 a partir da SH2 G001 original.",
-      "source": "discord:1576793090860126259#1578452040483475517; discord:1576793090860126259#1578458119921467404; KCI-9020630e1e113dff; context/security-policies.md",
-      "state": "blocked_critical_confirmation",
+      "next_step": "Autorização 1578459480729850083 aplicada; broker check request 4221f3fcb7cd2ce9d5d379cb retornou ready, preview verificado e 200/404. Ares executa o mesmo pedido humano uma vez; validar HTML, WordPress e integridade das duas LPs existentes.",
+      "objective": "Publicar e validar a nova variante SHEIN SH2-2 G001 com título e pergunta de Rodolfo no runtime exclusivo do Ares.",
+      "source": "discord:1576793090860126259#1578452040483475517; discord:1576793090860126259#1578459480729850083; data/ares/shein-lp-publication.json",
+      "state": "verified_preflight_ready_for_ares",
       "thread_id": "1576793090860126259",
-      "updated_at": "2026-12-04T17:10:49+00:00"
+      "updated_at": "2026-12-04T17:18:44+00:00"
     },
     {
       "agent": "ares",
@@ -13778,5 +13778,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T17:10:49+00:00"
+  "updated_at": "2026-12-04T17:18:44+00:00"
 }
