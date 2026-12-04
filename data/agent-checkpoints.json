@@ -2292,6 +2292,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1578557596011339779",
+      "next_step": "Validar cobertura do refresh; materializar e revisar relatório e resumo nas sete contas",
+      "objective": "Gerar sete Intradays G006 com resumo nas threads vinculadas, sem alterar campanhas",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1578557596011339779/request.json",
+      "state": "7 fontes reconciliadas;206 campanhas;11 paginas dom rps;usd;corte 18h46 est;aguardando refresh read-only",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-04T23:47:35+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -10169,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar somente efeitos comprovados do rodapé DE #1349/#1352 e canário de data #62001; revisar #1349 local. Para #62003 não repetir geração nem reabrir orçamento da rodada; considerar fonte fotográfica legítima só se o vínculo temático for visível. PT ainda requer rota escopada para #61791 antes de publicar os rascunhos.",
+      "next_step": "Integrar canário #52564 se comprovado. PT: requer rota segura por documento para #61791 antes de publicar sem alteração global. #62001 segue sem save por efeitos compartilhados; não repetir cache de Loans, CSS já verificado ou rodadas visuais esgotadas. Nenhum lote novo.",
       "objective": "Concluir e validar exclusivamente os 30 artigos do piloto; nenhum novo lote durante esta retomada.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/62003-visual-decision-v1-sheet-readback.json",
-      "state": "23 publicados, 7 rascunhos, 6 integrais, 17 publicados com pendências; consolidação verificada em consolidated-recheck-readback-v1.json. #62003: rodada visual 3/3 encerrada, variante 5cc0d157577f rejeitada após avaliação cega e confronto com o artigo; duas células ajustadas e lidas, sem upload ou alteração do post.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/de-footer-360/parent-sheet-readback-v1.json",
+      "state": "23 publicados e 7 rascunhos; 6 qa integrais, 17 publicados com pendências. rodapé de #1349/#1352 corrigido a 360 px, revisões css #1376/#1377, dom público 360/390/1280 reconferido. dois arquivos de origem e duas urls literais de borda, 29 respostas de controle preservadas. alargamento transitório do anúncio, datas/sufixos e mídia continuam pendentes. planilha verificada em seis abas, 18 células atualizadas e histórico de 55 renovações de origem.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T23:36:54+00:00"
+      "updated_at": "2026-12-04T23:50:13+00:00"
     },
     {
       "agent": "atena",
@@ -12998,6 +13008,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1578556568025305200",
+      "next_step": "Após aceite autenticado, vincular o review aos mesmos IDs/manifests, preservar QA já coberto, concluir QA e ativação pela rota central sem recriar e então cadastrar as UTMs na SB.",
+      "objective": "Duplicar a C355 em cinco campanhas Yolokfx EN 03, USD 150/dia cada e COST_CAP USD 0,70.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1578556568025305200/paused-feature-readback.json",
+      "state": "c358 a c362 paused na meta, 10 anúncios confirmados, início configurado 05/12 00:00 et, orçamento total configurado usd 750/dia; sete features habilitadas na fonte não retornam em 10/10 cópias; aguarda aceite limitado a este lote. sem ativação e sem cadastro sb.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-04T23:46:10+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13848,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T23:36:54+00:00"
+  "updated_at": "2026-12-04T23:50:13+00:00"
 }
