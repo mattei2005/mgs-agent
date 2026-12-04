@@ -1,0 +1,120 @@
+computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission mode from the configured 'standard' to 'unrestricted' for this session. Runtime approval prompts are disabled and the driver's residual ceilings no longer apply. Drop the bypass flag to keep 'standard', or declare a version-3 computer_use.capability_manifest to keep a ceiling on bypassed runs.
+
+✨ cua-driver v0.73.0 is available (you have v0.21.0).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.73.0
+
+Auxiliary vision (async): connection error on openai-codex and all fallbacks exhausted (fallback_chain + main agent model). Raising the primary error.
+Error analyzing image: Connection error.
+Traceback (most recent call last):
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1080, in request
+    response = self._send_request(
+        request,
+        stream=stream or self._should_stream_response_body(request=request),
+        **kwargs,
+    )
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_client.py", line 491, in _send_request
+    response = self._send_with_auth_retry(request, stream=stream, **kwargs)
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_client.py", line 469, in _send_with_auth_retry
+    response = super()._send_request(request, stream=stream, **kwargs)
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1005, in _send_request
+    return self._client.send(request, stream=stream, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/codex_headers.py", line 197, in send
+    response = super().send(request, **kwargs)
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/httpx/_client.py", line 901, in send
+    raise RuntimeError("Cannot send a request, as the client has been closed.")
+RuntimeError: Cannot send a request, as the client has been closed.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/vision_tools.py", line 864, in _run_analysis
+    analysis, scale_note = await stage(user_prompt, debug_call_data, temp_paths)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/vision_tools.py", line 918, in stage
+    response = await async_call_llm(**call_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 2521, in wrapped
+    return await callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 8095, in async_call_llm
+    return await _async_call_llm_impl(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 8160, in _async_call_llm_impl
+    return await _drive_ladder_async(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+        _start_recovery_ladder(failure, req, retry_kwargs, task=task, async_mode=True, route_info=route_info),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        _perform)
+        ^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 7768, in _drive_ladder_async
+    step = resume(value)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 7747, in _aux_recovery_ladder
+    raise first_err.error
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 7287, in _aoutcome
+    return await awaitable, None
+           ^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 8131, in _primary
+    return await asyncio.to_thread(_validate_llm_response, await _relay_async_completion(
+                                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        client, kwargs, provider=request_provider, api_mode=req.resolved_api_mode, create=_acreate),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 2651, in _relay_async_completion
+    return await arun_with_aux_hooks(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_hooks.py", line 271, in arun_with_aux_hooks
+    response = await call()
+               ^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/relay_llm.py", line 206, in execute_async
+    return await callback(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 2585, in call
+    return _provider_outcome(*await _aoutcome(create(request)), judged)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 2572, in _provider_outcome
+    raise error
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 7287, in _aoutcome
+    return await awaitable, None
+           ^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 8126, in _acreate
+    return await _acreate_with_progress(client, _kwargs, task, force_stream=_force_stream_async,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                        provider=request_provider)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 7093, in _acreate_with_progress
+    response = await client.chat.completions.create(**kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 1575, in create
+    return await asyncio.to_thread(self._sync.create, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/.hermes/runtime/python-3.14.9+20261021-linux-x64/lib/python3.14/asyncio/threads.py", line 26, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/.hermes/runtime/python-3.14.9+20261021-linux-x64/lib/python3.14/concurrent/futures/thread.py", line 86, in run
+    result = ctx.run(self.task)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/.hermes/runtime/python-3.14.9+20261021-linux-x64/lib/python3.14/concurrent/futures/thread.py", line 73, in run
+    return fn(*args, **kwargs)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/auxiliary_client.py", line 1514, in create
+    event_stream = self._client.responses.create(**stream_kwargs)
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/resources/responses/responses.py", line 1016, in create
+    return self._post(
+           ~~~~~~~~~~^
+        "/responses",
+        ^^^^^^^^^^^^^
+    ...<47 lines>...
+        stream_cls=Stream[ResponseStreamEvent],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1375, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/installs/6bbdbb6ce04d6961/environments/3286ea5921374a0d832fa4baf0154bc0/venv/lib/python3.14/site-packages/openai/_base_client.py", line 1115, in request
+    raise APIConnectionError(request=request) from err
+openai.APIConnectionError: Connection error.
