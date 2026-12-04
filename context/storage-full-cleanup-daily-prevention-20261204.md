@@ -27,7 +27,7 @@ Apresentar um plano consolidado, por host e ação, com valores não sobrepostos
 
 - Lote136: já excluído/validado; não repetir. Fonte `BACKUP-RETIREMENT-1578404835324334152`.
 - Auditoria `DISK-AUDIT-1578421974219100382`: censo/relatório preservados como marco concluído, não como saneamento integral concluído.
-- Subconjunto140cópias/14provedores: qualificado em ponto no tempo; não excluído, sem executor destrutivo. Revalidar antes de qualquer gate.
+- Subconjunto140cópias/14provedores: incorporado ao lote `STORAGE-CONSOLIDATED-1578450581545156739` e excluído sob confirmação `1578484597778292748`; os14primários e recibos permanecem. Não executar novamente o manifesto histórico140. Fechamento: `reports/storage-execution-1578484597778292748.md`.
 - Bancos locais de teste, dumps remotos, bancos PostgreSQL auxiliares, stages, mídias/evidências, runtimes/alternates, Git e caches: resolver o restante da matriz de dependência/retenção, sem descarte genérico.
 - A auditoria é global no host dos agentes e delimitada aos ativos da Dash no MatteiInc01; não inclui apagar sites de terceiros/outros webapps desse host.
 
