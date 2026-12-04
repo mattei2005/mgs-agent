@@ -14,7 +14,9 @@ O app `minibot` (`1299247318762949`) permanece autorizado como dependência téc
 
 ### LPs SHEIN próprias: propriedade não é permissão operacional
 
-A decisão de Rodolfo `1578421332365017249` e o inventário por host estão em [`context/acquisition.md`](acquisition.md#propriedade-e-escopo-das-lps-shein). Para um ativo próprio já comprovado, não explicar uma negativa do gate como se o ativo não pertencesse à MGS; identificar a ação que não foi autorizada. A decisão não altera o catálogo SB, o checker, as rotas públicas autorizadas nem a autoridade para publicar ou administrar um site.
+A decisão de propriedade `1578421332365017249` e o inventário por host estão em [`context/acquisition.md`](acquisition.md#propriedade-e-escopo-das-lps-shein). Para um ativo próprio já comprovado, não explicar uma negativa do gate como se o ativo não pertencesse à MGS; identificar a ação que não foi autorizada. Esta decisão de propriedade não altera catálogos/readers. A autoridade posterior para escrita é independente e específica:
+
+- **Duplicar/publicar LP SHEIN própria:** confirmação `1578425305310175315`. Executar `python3 /root/mgs-agent/scripts/ares-shein-lp-publication.py check --thread <thread_id> --message <pedido_humano_id>` e, após aprovação do preflight, repetir o mesmo comando com `publish` em vez de `check`. Usar mensagem humana original, não o ID de confirmação nem o de handoff. A ferramenta autentica a mensagem e o executor; não atribuir ao Zeus nem usar WP/SSH direto. A edição da original, substituição, lotes e administração continuam proibidos. Em erro/retry, readback do mesmo pedido antes de outro write. Fonte e escopo executável: `context/security-policies.md` e `data/ares/shein-lp-publication.json`. A mudança não libera outros quizzes, SMS ou alterações de copy.
 
 ## Exceção de verificação pública — lp-yolo.com
 

@@ -36,6 +36,8 @@ Determine whether a web application, database-admin UI, schema, user, or domain 
 
    A phpMyAdmin Web Application is an interface, not the database itself.
 
+   For PostgreSQL-backed dashboards, inventory `pg_database` with `pg_database_size(oid)` and read `pg_stat_database` without query text; resolve the production database from the live application/socket configuration, then map similarly named test/rehearsal databases to their own task and recovery evidence. Keep logical per-database bytes separate from physical cluster/WAL occupancy. A zero-connection sample or a test-looking name is not proof of disuse. Never propose removing individual PostgreSQL data files as filesystem cleanup: retiring a database requires its own exact DROP/backup/restore/confirmation gate. Audit local orchestration copies and the remote application host separately; deleting local dumps does not retire remote test databases or remote pre-import archives.
+
 2. **Read the live control plane.** For RunCloud, query and sanitize:
    - `GET /api/v3/servers/{serverId}/webapps`;
    - `GET /api/v3/servers/{serverId}/webapps/{webappId}`;

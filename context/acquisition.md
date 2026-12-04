@@ -76,10 +76,12 @@ Rodolfo Mattei determinou em [04/12/2026](https://discord.com/channels/118571463
 Inventário positivo dos hosts já comprovados nesta operação, por correspondência exata:
 
 - **Sites com quizzes próprios e já no escopo geral do Ares via catálogo SB:** `boostingecon.com`, `escalatepower.com`, `growpowerhub.com`, `mavroa.com`, `vizioid.com`, `yolokfx.com`. O cadastro existente não autoriza por si só publicar quizzes.
-- **Domínio de entrada do Yolokfx:** `lp-yolo.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares; permanece somente a exceção `public-shein-lp-read` para as 18 rotas já autorizadas. Não inclui variantes novas nem publicação.
+- **Domínio de entrada do Yolokfx:** `lp-yolo.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares; `public-shein-lp-read` mantém as 18 rotas já autorizadas. A cópia nova segue sua operação dedicada, não a exceção de leitura.
 - **Domínio de entrada do Mavroa:** `lp-mav.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares e sem a exceção `public-shein-lp-read`.
 
 Para novos hosts, comprovar a implantação ou o vínculo de propriedade e reconciliar o host exato neste inventário antes de classificá-lo. Não incluir wildcard, subdomínio implícito, alias novo ou publisher por inferência. O inventário não concede acesso: leitura, publicação, WordPress e infraestrutura continuam sujeitos à autoridade da ação específica e aos gates vigentes em `context/ares-asset-scope.md` e `context/security-policies.md`.
+
+Rodolfo confirmou em `1578425305310175315` a operação independente de **duplicação/publicação de uma nova LP SHEIN própria pelo Ares**. Não concede acesso administrativo, edição da origem, publicação em lote nem inclusão como publisher. Usar somente a operação dedicada da Política 3, com pedido humano autenticado para cada par de URLs. A exceção de leitura pré-existente não mudou.
 
 ### Domínio de entrada exclusivo — lp-yolo.com
 

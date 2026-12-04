@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "state": "active",
+  "operation": "duplicate_publish_mgs_shein_lp",
+  "authority_message_id": "1578425305310175315",
+  "authority_thread_id": "1578420167635898573",
+  "owner_discord_id": "344196393512075265",
+  "guild_id": "1185714635991679006",
+  "allowed_parent_channels": ["1496267442899521627", "1508853425952133180"],
+
+  "ownership_source": "context/acquisition.md#propriedade-e-escopo-das-lps-shein",
+  "site_profiles": {
+    "boostingecon.com": "inc03_v121",
+    "escalatepower.com": "inc03_v121",
+    "growpowerhub.com": "inc03_v121",
+    "lp-mav.com": "inc01_v121",
+    "lp-yolo.com": "inc01_v121",
+    "mavroa.com": "inc03_v121",
+    "vizioid.com": "inc03_v120",
+    "yolokfx.com": "inc03_v120"
+  },
+  "profiles": {
+    "inc01_v121": {"node": "01", "address": "162.55.28.178", "version": "1.2.1", "sha256": "c45c83bab8055696dd8adc661b1f13693a6ef14d4a76ce29648556b8ad76d811"},
+    "inc03_v120": {"node": "03", "address": "46.4.95.117", "version": "1.2.0", "sha256": "f120300a733120cd1569236a761ea6c7dd79e521353dad8e91ee529a082a08b8"},
+    "inc03_v121": {"node": "03", "address": "46.4.95.117", "version": "1.2.1", "sha256": "c45c83bab8055696dd8adc661b1f13693a6ef14d4a76ce29648556b8ad76d811"}
+  }
+}

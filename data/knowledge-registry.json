@@ -5676,6 +5676,24 @@
       "updated_at": "2026-10-29T00:29:00+00:00"
     },
     {
+      "canonical_key": "policy.ares.shein.lp.duplicate-publish",
+      "canonical_source": "context/security-policies.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "acquisition.shein",
+      "effective_at": "2026-12-04T14:58:38+00:00",
+      "id": "ARES-SHEIN-LP-DUPLICATE-PUBLISH-1578425305310175315",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei / Zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Ares duplica e publica uma LP SHEIN própria por pedido autorizado, em host verificado, sem administração geral ou alterações da origem",
+      "updated_at": "2026-12-04T15:06:16+00:00"
+    },
+    {
       "canonical_key": "ares.shein.manual_observation.shein-1570314359530459327.shein-1569456380065222707",
       "canonical_source": "data/ares/meta-ads/state/shein-campaigns/queue/manual-observations/shein-1570314359530459327/shein-1569456380065222707.json",
       "consumers": [
@@ -18995,5 +19013,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:48:59+00:00"
+  "updated_at": "2026-12-04T15:06:16+00:00"
 }

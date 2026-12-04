@@ -63,7 +63,12 @@ final class MGS_Direct_Quiz {
     private static function static_route( $item ) {
         $country = strtolower( sanitize_key( (string) ( $item['country'] ?? '' ) ) );
         $slug    = sanitize_title( (string) ( $item['slug'] ?? '' ) );
-        if ( ! preg_match( '/^[a-z]{2}$/', $country ) || ! preg_match( '/^sh[123]-g[0-9]{3,}$/', $slug ) ) {
+        // MGS audited clone metadata. Native administrative write capability is unchanged.
+        $mgs_variant = isset( $item['mgs_clone_source_id'], $item['mgs_clone_request'] )
+            && (string) $item['mgs_clone_source_id'] !== ''
+            && preg_match( '/^[0-9a-f]{24}$/D', (string) $item['mgs_clone_request'] )
+            && preg_match( '/^sh[123]-[1-9][0-9]{0,2}-g[0-9]{3,6}$/D', $slug );
+        if ( ! preg_match( '/^[a-z]{2}$/', $country ) || ( ! $mgs_variant && ! preg_match( '/^sh[123]-g[0-9]{3,}$/', $slug ) ) ) {
             return new WP_Error( 'mgs_dq_static_route', 'Rota estática inválida.' );
         }
         return array(

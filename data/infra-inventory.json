@@ -1190,6 +1190,25 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "disk-audit-1578421974219100382",
+      "agent": "zeus",
+      "status": "audit_completed_readonly_with_preservation_limits",
+      "request_message_id": "1578421974219100382",
+      "thread_id": "1578246901164150859",
+      "hosts": ["srv1767265", "MatteiInc01 finance scope only"],
+      "public_report": "reports/storage-audit-1578421974219100382.md",
+      "evidence_root": "/root/.hermes/profiles/zeus/artifacts/disk-audit-1578421974219100382",
+      "qualified_candidate_files": 140,
+      "qualified_candidate_bytes": 1332633600,
+      "candidate_manifest_sha256": "3a74bf89b9f47ff4d06817497f5525397f4b344222a6e1d15a59c25216851a09",
+      "retained_dependency_index": "/root/.hermes/profiles/zeus/artifacts/disk-audit-1578421974219100382/json-copy-manifest.json#/rows/provider",
+      "retained_provider_count": 14,
+      "destructive_execution_authorized": false,
+      "deleted_files": 0,
+      "retention_changes": false,
+      "skill_delta": "Own-profile application-database-retirement-governance: PostgreSQL catalog/database sizes vs physical datadir; database retirement separated from local-file deletion."
+    },
+    {
       "agent": "ares",
       "browser_layout_checks": 12,
       "confirmation_message_id": "1578415115861098630",
