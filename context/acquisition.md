@@ -71,6 +71,8 @@ Mavroa e BoostingEcon operam `mgs-direct-quiz` v1.2.1 com idioma espanhol explí
 
 ### Domínio de entrada exclusivo — lp-yolo.com
 
+Rodolfo confirmou nesta thread (`discord:1576793090860126259#1578419757063868529`) que `lp-yolo.com` é parte da operação MGS de landing pages do Yolokfx. É um domínio de entrada da mesma operação, não um publisher distinto na Smart Bidding. Esta confirmação de vínculo não substitui a liberação executável específica do Ares para operar o site.
+
 Por instrução de Rodolfo `discord:1569723577178001430#1569743502701494457`, `lp-yolo.com` hospeda somente as quizzes SHEIN em inglês, no **MatteiInc01 (`162.55.28.178`)**, separado da instalação original de `yolokfx.com` no MatteiInc03JBF. A seleção do MatteiInc01 supersede o destino inicialmente proposto `46.4.95.117` para este domínio novo; não migra nem altera o Yolokfx original.
 
 - V1/V2/V3 ativas para G001–G006: `/quiz/us/sh1-gNNN/`, `/quiz/us/sh2-gNNN/`, `/quiz/us/sh3-gNNN/`; dezoito rotas estáticas geradas pelo painel próprio.

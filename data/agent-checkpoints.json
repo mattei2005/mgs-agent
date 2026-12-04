@@ -2,15 +2,6 @@
   "checkpoints": [
     {
       "agent": "zeus",
-      "id": "BACKUP-RETIREMENT-1578404835324334152",
-      "objective": "Excluir somente os 136 arquivos dos cinco pontos apresentados, preservando Dash, agentes e recuperação recente.",
-      "state": "completed_validated; confirmação1578409468805521420 executada uma vez;136/136 arquivos ausentes e journal exato;10498076672bytes liberados observados;31hashes protegidos iguais;pastas preservadas;Safety tar PASS;Dash/PostgreSQL e3agentes+Router mesmosPIDs;HTTP200;REPORT1578410284912091259 relido;resultadoSHA2565deeb9146f33f92bbb8025a918f7b47342e826cf5a015db56393ee0f3c8e22e1",
-      "next_step": "Nenhuma ação humana nem exclusão pendente deste lote. Gate anterior explicitamente supersedido pela execução validada. Não repetir executor: start marker bloqueia replay. Preservar históricos e recibos; futuras limpezas exigem escopo próprio. Sem alteração de retenção, cron ou runtime.",
-      "source": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/final-result.json",
-      "thread_id": "1578246901164150859"
-    },
-    {
-      "agent": "zeus",
       "id": "ADSPOWER-WARMING-20261008",
       "next_step": "Encerrado o último ciclo autorizado; nenhuma próxima data ou recorrência. Zero pendências operacionais.",
       "objective": "Rotina finita de aquecimento dos quatro perfis autorizados; zero comentários",
@@ -4240,6 +4231,16 @@
     },
     {
       "agent": "zeus",
+      "id": "BACKUP-RETIREMENT-1578404835324334152",
+      "next_step": "Nenhuma ação humana nem exclusão pendente deste lote. Gate anterior explicitamente supersedido pela execução validada. Não repetir executor: start marker bloqueia replay. Preservar históricos e recibos; futuras limpezas exigem escopo próprio. Sem alteração de retenção, cron ou runtime.",
+      "objective": "Excluir somente os 136 arquivos dos cinco pontos apresentados, preservando Dash, agentes e recuperação recente.",
+      "source": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/final-result.json",
+      "state": "completed_validated; confirmação1578409468805521420 executada uma vez;136/136 arquivos ausentes e journal exato;10498076672bytes liberados observados;31hashes protegidos iguais;pastas preservadas;Safety tar PASS;Dash/PostgreSQL e3agentes+Router mesmosPIDs;HTTP200;REPORT1578410284912091259 relido;resultadoSHA2565deeb9146f33f92bbb8025a918f7b47342e826cf5a015db56393ee0f3c8e22e1",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-04T14:39:45+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "CF-PORTFOLIO-COUNTRY-20261123",
       "next_step": "Consumidor instalado :52 exceto06h, às06:02 ET, retoma somente saldo. Primeiro tick real e cinco recibos iniciais GET verificados. Primeiro boletim24/11 ~20:52 Brasília; período até23/12, fechamento exige30/30×38/38 e GET, depois no-op. Bloqueio mantém pendência com Zeus.",
       "objective": "Monitorar países diariamente por 30 dias nos 38 domínios do ranking com mais de1000 requisições estimadas nas24h de referência; mesma lista de subdomínios, grupo fixo, Cloudflare somente leitura.",
@@ -4685,6 +4686,16 @@
       "state": "complete_flow_qa;342testsok;valid_gate_click1;article_and_scroll_verified;observation25.2536s;no_ad;rewarded_creative_not_confirmed;native_closed;originalpass_preserved;first_misdirected_coordinate_attempt_repaired",
       "thread_id": "1559932317861158993",
       "updated_at": "2026-10-17T16:22:26+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "LP-YOLO-ARES-DOMAIN-1578419757063868529",
+      "next_step": "Vínculo canônico validado; SH2 G001 HTTP 200 sem texto inline, inclusive index.html. Candidato KCI-7a5a5058373ed918: aguardar confirmação da exceção restrita para Ares verificar as quizzes, sem SB/WordPress/CDN/DNS/Meta/Atena. Preservar o gate e a produção até decisão aplicável.",
+      "objective": "Registrar vínculo MGS de lp-yolo.com e delimitar o pedido de liberação do Ares.",
+      "source": "discord:1576793090860126259#1578419757063868529; context/acquisition.md",
+      "state": "blocked_critical_scope_confirmation",
+      "thread_id": "1576793090860126259",
+      "updated_at": "2026-12-04T14:39:45+00:00"
     },
     {
       "agent": "zeus",
@@ -13687,5 +13698,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:35:32+00:00"
+  "updated_at": "2026-12-04T14:39:45+00:00"
 }
