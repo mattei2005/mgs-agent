@@ -1,0 +1,2628 @@
+{
+  "scope": "read_only_local_finance_and_backup_audit",
+  "source_message_ids": [
+    "1578231254954934377",
+    "1578231331949912107"
+  ],
+  "observed_at": "2026-12-04T02:10:10.814291+00:00",
+  "roots": [
+    "/root/mgs-agent/apps/finance-system",
+    "/root/.hermes/secure-backups",
+    "/root/mgs-agent/backups",
+    "/root/mgs-agent/tmp",
+    "/root/mgs-agent/reports",
+    "/root/backups",
+    "/var/backups"
+  ],
+  "df": {
+    "total": 206900281344,
+    "used": 170556551168,
+    "available": 36326952960
+  },
+  "groups_bytes": {
+    "finance_code": 5292032,
+    "finance_dependencies": 164077568,
+    "finance_other_evidence": 16832774144,
+    "finance_archives_sql": 9914527744,
+    "finance_clusters": 12758155264,
+    "/root/.hermes/secure-backups": 10340442112,
+    "/root/mgs-agent/backups": 5371891712,
+    "/root/mgs-agent/tmp": 2206814208,
+    "/root/mgs-agent/reports": 10409877504,
+    "/var/backups": 3715072
+  },
+  "cluster_count": 58,
+  "finance_archive_inventory": [
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-1555934054132486275/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-1555934054132486275/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-1555934054132486275/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-1555934054132486275/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-1555934054132486275/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795584559.872524,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795584559.876524,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795584559.8745239,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795584559.893524,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/verified-db-backup-b3e5d7e8-2f76-472a-b77c-14d83eac276f.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795585264.6520956,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795584560.4255245,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/growpowerhub-us-1557017566923325465/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791292510.912743,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/growpowerhub-us-1557017566923325465/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791292510.915743,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/growpowerhub-us-1557017566923325465/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791292510.9137433,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/growpowerhub-us-1557017566923325465/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791292510.9237432,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/growpowerhub-us-1557017566923325465/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791292510.9317431,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/br-car-1564993480487342243/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1793194048.9002852,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/br-car-1564993480487342243/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1793194048.9022853,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/br-car-1564993480487342243/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1793194048.9012854,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/br-car-1564993480487342243/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1793194048.9122853,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/br-car-1564993480487342243/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1793194048.9192853,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gamezone-geizian-1548133712795795506/mgs_finance-before.dump",
+      "bytes": 51789824,
+      "size": 51784198,
+      "mtime": 1789174529.0342903,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zuout-g006-1569051595935850601/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1794161747.9217603,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zuout-g006-1569051595935850601/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1794161747.9237602,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zuout-g006-1569051595935850601/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1794161747.9227602,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zuout-g006-1569051595935850601/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1794161747.9337604,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zuout-g006-1569051595935850601/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1794161747.9467604,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/yolo-close-1562816076503449702/attrib-before.dump",
+      "bytes": 153141248,
+      "size": 153135908,
+      "mtime": 1792675113.463849,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/finance-before.dump",
+      "bytes": 117174272,
+      "size": 117166384,
+      "mtime": 1791673676.8806636,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/code-before.tar.gz",
+      "bytes": 28672,
+      "size": 24665,
+      "mtime": 1791673681.8156695,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791672803.6736197,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791672803.6756196,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791672803.6746197,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791672803.6846197,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-annual-1558613089752977409/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791672803.6916196,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/quotes-location-1562630806940418121/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1792630814.3403542,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/quotes-location-1562630806940418121/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1792630814.3423543,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/quotes-location-1562630806940418121/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1792630814.3403542,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/quotes-location-1562630806940418121/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1792630814.3523543,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/quotes-location-1562630806940418121/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1792630814.3693542,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/m2-october-1575050438892585082/finance-before.dump",
+      "bytes": 231223296,
+      "size": 231217828,
+      "mtime": 1795592066.1295435,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-review-1551931759061631058/mgs_finance-before.dump",
+      "bytes": 120315904,
+      "size": 120308902,
+      "mtime": 1790080311.4005206,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sheet-sync-1555094707556585526/pre-sync.dump",
+      "bytes": 212193280,
+      "size": 212188781,
+      "mtime": 1790834908.4912155,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/rede2-october-1575120915530911765/finance-before.dump",
+      "bytes": 232607744,
+      "size": 232603360,
+      "mtime": 1795608826.7504315,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/prevention-release-1551755722700624003/code-before.tar.gz",
+      "bytes": 16384,
+      "size": 14755,
+      "mtime": 1790039535.2015104,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/august-adjust-1551644766125428847/mgs_finance-before.dump",
+      "bytes": 115863552,
+      "size": 115858893,
+      "mtime": 1790011643.745669,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/history-import-1546884731436671056/finance-before.dump",
+      "bytes": 20611072,
+      "size": 20609072,
+      "mtime": 1788877590.4331589,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/history-import-1546884731436671056/code-before.tar.gz",
+      "bytes": 49152,
+      "size": 45955,
+      "mtime": 1788877584.9031827,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/simple-review-1551798771661275147/code-before.tar.gz",
+      "bytes": 8192,
+      "size": 7923,
+      "mtime": 1790048635.0527353,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/simple-review-1551798771661275147/mgs_finance-before.dump",
+      "bytes": 119279616,
+      "size": 119278223,
+      "mtime": 1790048630.7567308,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/simple-review-1551798771661275147/code-authorized-before.tar.gz",
+      "bytes": 12288,
+      "size": 11497,
+      "mtime": 1790052816.7746384,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/finance-before.dump",
+      "bytes": 117170176,
+      "size": 117163195,
+      "mtime": 1791643250.5050128,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/code-before.tar.gz",
+      "bytes": 8192,
+      "size": 5895,
+      "mtime": 1791643255.11902,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791643144.9258404,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791643144.9278405,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791643144.9268405,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791643144.9378405,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-menu-1558488813536288789/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791643144.9448404,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/rede1-october-1575132030201761953/finance-before.dump",
+      "bytes": 234102784,
+      "size": 234098538,
+      "mtime": 1795611402.4437394,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/meta-binding-1566815743050260602/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1793628573.5574222,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/meta-binding-1566815743050260602/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1793628573.5594223,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/meta-binding-1566815743050260602/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1793628573.5574222,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/meta-binding-1566815743050260602/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1793628573.5684223,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/meta-binding-1566815743050260602/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1793628573.5764222,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-periods-1546184035921829938/finance-before.dump",
+      "bytes": 5894144,
+      "size": 5892329,
+      "mtime": 1788714041.8336139,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-periods-1546184035921829938/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 31231,
+      "mtime": 1788714037.397597,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/finance-before.dump",
+      "bytes": 111788032,
+      "size": 111781076,
+      "mtime": 1791390567.6876032,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791390308.933207,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791390308.9352071,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791390308.9342072,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791390308.943207,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-card-size-1557426794137653248/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791390308.949207,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/navigation-1546682010066489394/finance-before.dump",
+      "bytes": 20594688,
+      "size": 20594079,
+      "mtime": 1788829880.171479,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/navigation-1546682010066489394/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 30901,
+      "mtime": 1788829874.5234742,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-manager-note-1555449010519679079/code-before.tar.gz",
+      "bytes": 24576,
+      "size": 21125,
+      "mtime": 1790918874.5302815,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-layout-1546719646919434370/finance-before.dump",
+      "bytes": 20602880,
+      "size": 20601045,
+      "mtime": 1788838279.4243872,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-layout-1546719646919434370/code-before.tar.gz",
+      "bytes": 12288,
+      "size": 9492,
+      "mtime": 1788838274.0143867,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795765534.2699497,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795765534.2739499,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795765534.2719498,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795765534.2909498,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/verified-db-backup-8d7d25a5-e539-4fc7-a397-98dda5ad75bc.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795765959.876607,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795765534.5709498,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795669084.5431519,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795669084.5461516,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795669084.5441518,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795669084.5601518,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/verified-db-backup-a3d3cfe8-b8c7-4615-9d8e-60314d93b4f1.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795669452.8384876,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795669084.848152,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795734979.66121,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795734979.67321,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795734979.66521,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795734317.0089333,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/private/verified-db-backup-2045755a-de90-4912-a334-a9e89cf6c8f2.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795735572.3107536,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/finc-rede2-1575648329847799909/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795734317.0279334,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usability-1546729477319696405/finance-before.dump",
+      "bytes": 20602880,
+      "size": 20601625,
+      "mtime": 1788840684.1777937,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usability-1546729477319696405/code-before.tar.gz",
+      "bytes": 49152,
+      "size": 46019,
+      "mtime": 1788840678.7617893,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usability-1546729477319696405/prewrite.dump",
+      "bytes": 20602880,
+      "size": 20602541,
+      "mtime": 1788841963.619426,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payroll-1546380179654451281/finance-before.dump",
+      "bytes": 20353024,
+      "size": 20350838,
+      "mtime": 1788758280.0563974,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payroll-1546380179654451281/code-before.tar.gz",
+      "bytes": 28672,
+      "size": 25761,
+      "mtime": 1788758274.656394,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/proxy-addr-1556897466652037131/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791263772.8523161,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/proxy-addr-1556897466652037131/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791263772.8543162,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/proxy-addr-1556897466652037131/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791263772.8533163,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/proxy-addr-1556897466652037131/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791263772.8643162,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/proxy-addr-1556897466652037131/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791263772.8733163,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795620177.4825206,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795620177.4845204,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795620177.4835205,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795620177.4945204,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/private/verified-db-backup-a80089a7-2021-4471-819b-02605c4e09b2.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795621497.2776618,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-usd-1575169245086486671/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795620177.7695208,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/invalid-october-1575192637433188468/finance-before.dump",
+      "bytes": 238075904,
+      "size": 238071377,
+      "mtime": 1795625770.8745153,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-access-1546858367635685396/finance-before.dump",
+      "bytes": 20611072,
+      "size": 20606987,
+      "mtime": 1788870946.2196572,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-access-1546858367635685396/code-before.tar.gz",
+      "bytes": 20480,
+      "size": 18064,
+      "mtime": 1788870940.738651,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manager-access-1546858367635685396/schema-before.sql",
+      "bytes": 4096,
+      "size": 1887,
+      "mtime": 1788871712.2591524,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/account-links-1546752274989191230/finance-before.dump",
+      "bytes": 20606976,
+      "size": 20604480,
+      "mtime": 1788845195.5052762,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/account-links-1546752274989191230/code-before.tar.gz",
+      "bytes": 16384,
+      "size": 12327,
+      "mtime": 1788845190.0542896,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-direct-1555422806940983327/finance-before.dump",
+      "bytes": 217681920,
+      "size": 217674729,
+      "mtime": 1790913590.3121626,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-direct-1555422806940983327/ui-visibility-before.tar.gz",
+      "bytes": 36864,
+      "size": 36355,
+      "mtime": 1790916431.7943065,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-direct-1555422806940983327/code-before.tar.gz",
+      "bytes": 16384,
+      "size": 14222,
+      "mtime": 1790913576.2351446,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/history-ui-1546894693135028234/finance-before.dump",
+      "bytes": 25698304,
+      "size": 25697071,
+      "mtime": 1788881080.9205213,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/history-ui-1546894693135028234/code-before.tar.gz",
+      "bytes": 40960,
+      "size": 39357,
+      "mtime": 1788881075.070512,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/finance-before.dump",
+      "bytes": 117166080,
+      "size": 117160125,
+      "mtime": 1791641348.4774895,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/code-before.tar.gz",
+      "bytes": 36864,
+      "size": 33791,
+      "mtime": 1791641353.0884948,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791639724.696617,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791639724.7006168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791639724.6976168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791639724.709617,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/preview-1558474267975229541/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791639724.7176168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cephyric-us-1566204324680302656/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1793482665.4388118,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cephyric-us-1566204324680302656/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1793482665.4398117,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cephyric-us-1566204324680302656/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1793482665.4388118,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cephyric-us-1566204324680302656/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1793482665.4478118,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cephyric-us-1566204324680302656/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1793482665.456812,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-dashboard-1557763144762269717/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791470386.358317,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-dashboard-1557763144762269717/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791470386.3603168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-dashboard-1557763144762269717/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791470386.3593168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-dashboard-1557763144762269717/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791470386.3663168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-dashboard-1557763144762269717/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791470386.3723168,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/persistent-session-1555570216912560151/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/persistent-session-1555570216912560151/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/persistent-session-1555570216912560151/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/persistent-session-1555570216912560151/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/persistent-session-1555570216912560151/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/vigency-release-1551783001678024736/code-before.tar.gz",
+      "bytes": 8192,
+      "size": 6936,
+      "mtime": 1790045263.9230888,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/vigency-release-1551783001678024736/mgs_finance-before.dump",
+      "bytes": 119296000,
+      "size": 119288496,
+      "mtime": 1790045259.7780852,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gam-sequential-1548113083774541935/mgs_finance-before.dump",
+      "bytes": 50749440,
+      "size": 50748154,
+      "mtime": 1789172832.0946157,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/release-guard-1551985522380111956/fingerprint.sql",
+      "bytes": 4096,
+      "size": 384,
+      "mtime": 1790093746.1333046,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gam-email-runs/20261017T080318-0400/mgs_finance-before.dump",
+      "bytes": 131035136,
+      "size": 131028380,
+      "mtime": 1792239099.102784,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gam-email-runs/20261028T080318-0400/mgs_finance-before.dump",
+      "bytes": 169283584,
+      "size": 169277338,
+      "mtime": 1793189878.3730078,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gam-email-runs/20261203T080318-0500/mgs_finance-before.dump",
+      "bytes": 260636672,
+      "size": 260627137,
+      "mtime": 1796303874.1458135,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/gam-email-runs/20261031T080318-0400/mgs_finance-before.dump",
+      "bytes": 179724288,
+      "size": 179716562,
+      "mtime": 1793449052.248481,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/notice-1569167402279764110/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1794189125.7979107,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/notice-1569167402279764110/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1794189125.8009107,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/notice-1569167402279764110/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1794189125.7989106,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/notice-1569167402279764110/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1794189125.8149107,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/notice-1569167402279764110/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1794189125.8319106,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795800011.4531243,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795800011.4561243,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795800011.4541242,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795800011.4671242,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/verified-db-backup-ebc91c5e-64e1-4ee9-b21b-d54a9ba5d4fe.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795800694.9584491,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795800011.7561245,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/correct-1551324490271695064/before.dump",
+      "bytes": 97460224,
+      "size": 97454093,
+      "mtime": 1789935457.0170786,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/pre-pg-auth-1545934831664242748.tar.gz",
+      "bytes": 61440,
+      "size": 61330,
+      "mtime": 1788650273.5215428,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/finance-before.dump",
+      "bytes": 225746944,
+      "size": 225742480,
+      "mtime": 1791169856.3769095,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791169178.7807815,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791169178.7827816,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791169178.7817814,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791169178.7907815,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/remediation-1556500454291148811/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791169178.7977815,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/adops-1551275920671776839/before.dump",
+      "bytes": 95580160,
+      "size": 95579575,
+      "mtime": 1789924295.6378844,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1794674464.8339734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1794674464.8369732,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1794674464.8349733,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1794674464.8539734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/verified-db-backup-46e32259-786a-4a9d-9372-aa65e690e8a7.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1794675660.2903638,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/verified-db-backup-abab4f4f-5752-4582-bab3-a585f4253908.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1794675120.347304,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1794674465.212974,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/alert-clarity-1557727865750159482/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791461786.3461826,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/alert-clarity-1557727865750159482/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791461786.3481824,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/alert-clarity-1557727865750159482/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791461786.3461826,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/alert-clarity-1557727865750159482/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791461786.3591826,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/alert-clarity-1557727865750159482/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791461786.3681824,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/retry-five-min-1560288130085560351/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1792072205.987949,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/retry-five-min-1560288130085560351/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1792072205.989949,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/retry-five-min-1560288130085560351/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1792072205.987949,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/retry-five-min-1560288130085560351/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1792072205.998949,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/retry-five-min-1560288130085560351/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1792072206.009949,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-edit-1551700964975714437/code-before.tar.gz",
+      "bytes": 24576,
+      "size": 20552,
+      "mtime": 1790026187.1805131,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-edit-1551700964975714437/mgs_finance-before.dump",
+      "bytes": 117587968,
+      "size": 117582550,
+      "mtime": 1790026182.7755089,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-1546642267291394199/finance-before.dump",
+      "bytes": 20582400,
+      "size": 20581893,
+      "mtime": 1788821759.187807,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-1546642267291394199/expense-order-before.tar.gz",
+      "bytes": 20480,
+      "size": 19493,
+      "mtime": 1788827150.8990264,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-1546642267291394199/code-before.tar.gz",
+      "bytes": 28672,
+      "size": 27108,
+      "mtime": 1788821753.7057955,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payments-1546642267291394199/ui-polish-before.tar.gz",
+      "bytes": 8192,
+      "size": 7065,
+      "mtime": 1788824345.7092035,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/qs-6.16.1.tgz",
+      "bytes": 86016,
+      "size": 85495,
+      "mtime": 1793625950.1180806,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1793625278.758186,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1793625278.760186,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1793625278.759186,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1793625278.768186,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/recovery-1566802212548517990/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1793625278.7741861,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-placement-1547012165150711858/api-backup-code.tar.gz",
+      "bytes": 4096,
+      "size": 3845,
+      "mtime": 1788909362.0048726,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-placement-1547012165150711858/api-backup-data.dump",
+      "bytes": 30728192,
+      "size": 30727268,
+      "mtime": 1788909368.1818857,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/wavesbee-1546607083468623912/finance-before.dump",
+      "bytes": 20582400,
+      "size": 20580911,
+      "mtime": 1788811661.8794785,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/wavesbee-1546607083468623912/code-before.tar.gz",
+      "bytes": 12288,
+      "size": 9099,
+      "mtime": 1788811656.4674773,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/autocreditadx-1561373355704320192/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1792330883.2037878,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/autocreditadx-1561373355704320192/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1792330883.2057877,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/autocreditadx-1561373355704320192/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1792330883.2047877,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/autocreditadx-1561373355704320192/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1792330883.2157876,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/autocreditadx-1561373355704320192/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1792330883.2237878,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-agent-full-canary.zip",
+      "bytes": 42983424,
+      "size": 42983041,
+      "mtime": 1789341969.2365034,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-agent-full-canary-v2.zip",
+      "bytes": 42987520,
+      "size": 42987373,
+      "mtime": 1789342007.391573,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/finance-infrastructure-canary.tar.gz",
+      "bytes": 20480,
+      "size": 20079,
+      "mtime": 1789351297.6961596,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/finance-canary.dump",
+      "bytes": 70123520,
+      "size": 70118832,
+      "mtime": 1789341917.1834075,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore-v2/mgs-agent/apps/finance-system/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1789342012.6145825,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore-v2/mgs-agent/apps/finance-system/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1789342012.6205826,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore-v2/mgs-agent/apps/finance-system/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1789342012.6045825,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore-v2/mgs-agent/apps/finance-system/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1789342012.6085825,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/finance-infrastructure-origin-gate-canary.tar.gz",
+      "bytes": 20480,
+      "size": 20221,
+      "mtime": 1789354325.4557238,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore/mgs-agent/apps/finance-system/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1789341974.5885131,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore/mgs-agent/apps/finance-system/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1789341974.5945132,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore/mgs-agent/apps/finance-system/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1789341974.5775132,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/full-audit-1548812376290234451/mgs-canary-restore/mgs-agent/apps/finance-system/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1789341974.583513,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/finance-before.dump",
+      "bytes": 111788032,
+      "size": 111780787,
+      "mtime": 1791387666.3019688,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791387360.3253393,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791387360.3273392,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791387360.3263392,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791387360.3383393,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-personal-card-1557413116793331774/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791387360.3493392,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/deployment-1545928620462313645/node-v22.23.2-linux-x64.tar.xz",
+      "bytes": 31059968,
+      "size": 31058332,
+      "mtime": 1788648896.2193358,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/deployment-1545928620462313645/application.tar.gz",
+      "bytes": 1814528,
+      "size": 1810550,
+      "mtime": 1788648896.900335,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/google-accounts-1546702931384991834/finance-before.dump",
+      "bytes": 20598784,
+      "size": 20595008,
+      "mtime": 1788835436.7019773,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/google-accounts-1546702931384991834/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 28953,
+      "mtime": 1788835431.3419726,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/googleclose-before.dump",
+      "bytes": 146927616,
+      "size": 146922902,
+      "mtime": 1792629181.0717633,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/rede1-before.dump",
+      "bytes": 143015936,
+      "size": 143007985,
+      "mtime": 1792619503.898781,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/m2close-before.dump",
+      "bytes": 148254720,
+      "size": 148248901,
+      "mtime": 1792638797.273055,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/attrib-before.dump",
+      "bytes": 149520384,
+      "size": 149516904,
+      "mtime": 1792644008.3001745,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/fbclose-before.dump",
+      "bytes": 145604608,
+      "size": 145600075,
+      "mtime": 1792625684.8774388,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/september-closing-1562564679400951829/rede2-before.dump",
+      "bytes": 144310272,
+      "size": 144305523,
+      "mtime": 1792624245.62891,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/cutoff-1551913189355028501/mgs_finance-before.dump",
+      "bytes": 119283712,
+      "size": 119279160,
+      "mtime": 1790077097.1432705,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/account-managers-1547052028663169105/backup-code.tar.gz",
+      "bytes": 40960,
+      "size": 38471,
+      "mtime": 1788917085.1662838,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/account-managers-1547052028663169105/backup-data.dump",
+      "bytes": 30744576,
+      "size": 30743473,
+      "mtime": 1788917091.3502903,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/login-redirect-1551937825073790986/mgs_finance-before.dump",
+      "bytes": 120324096,
+      "size": 120321499,
+      "mtime": 1790082104.8704681,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/finance-before.dump",
+      "bytes": 239468544,
+      "size": 239463385,
+      "mtime": 1795630307.5883958,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795628498.7435906,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795628498.7535903,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795628498.7485905,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795628498.77559,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/private/verified-db-backup-5219cf97-d1eb-448e-a126-ea0ef28ffa8e.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795630250.333158,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/joe-exception-1575202919324844063/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795628499.2765803,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zytiva-es-1559930340628242484/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791986851.4567583,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zytiva-es-1559930340628242484/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791986851.4597583,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zytiva-es-1559930340628242484/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791986851.4577582,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zytiva-es-1559930340628242484/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791986851.4707582,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/zytiva-es-1559930340628242484/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791986851.4807582,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/annual-1556874856446951425/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791258405.0285623,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/annual-1556874856446951425/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791258405.0305622,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/annual-1556874856446951425/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791258405.0295622,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/annual-1556874856446951425/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791258405.0385623,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/annual-1556874856446951425/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791258405.0465622,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-usage-prepaid-1555464947394285580/finance-before.dump",
+      "bytes": 220393472,
+      "size": 220387557,
+      "mtime": 1790926147.3439698,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-usage-prepaid-1555464947394285580/code-before.tar.gz",
+      "bytes": 77824,
+      "size": 74478,
+      "mtime": 1790926128.372947,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795634254.9605274,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795634254.9635274,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795634254.9605274,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795634254.9775274,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/private/verified-db-backup-4fb7718a-84b5-4a89-b3b1-bd7039713b01.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795645843.8302164,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd-display-1575226305702797474/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795634255.2915277,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-manager-commission-note-1555455453410885714/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 28866,
+      "mtime": 1790920206.0351982,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/google-square-1546702931384991834/finance-before.dump",
+      "bytes": 20598784,
+      "size": 20594877,
+      "mtime": 1788834370.3793852,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/google-square-1546702931384991834/code-before.tar.gz",
+      "bytes": 147456,
+      "size": 145617,
+      "mtime": 1788834364.9263768,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/pushalert-1553059046360350835/backup/mgs_finance-before.dump",
+      "bytes": 177672192,
+      "size": 177666599,
+      "mtime": 1790348659.930493,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-style-1556369322782232598/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791137918.2888365,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-style-1556369322782232598/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791137918.2918365,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-style-1556369322782232598/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791137918.2898364,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-style-1556369322782232598/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791137918.2998364,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/composition-style-1556369322782232598/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791137918.3068364,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/shein-sites-1557024816031342732/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791294438.5381982,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/shein-sites-1557024816031342732/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791294438.540198,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/shein-sites-1557024816031342732/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791294438.5381982,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/shein-sites-1557024816031342732/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791294438.5491982,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/shein-sites-1557024816031342732/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791294438.5581982,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-1555702482557075539/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-1555702482557075539/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-1555702482557075539/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-1555702482557075539/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-1555702482557075539/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/queue-four-1556332890743115850/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791130677.0627735,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/queue-four-1556332890743115850/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791130677.0637734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/queue-four-1556332890743115850/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791130677.0637734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/queue-four-1556332890743115850/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791130677.0707734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/queue-four-1556332890743115850/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791130677.0767734,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/publish-1551358728870035530/publish-package.tar.gz",
+      "bytes": 1921024,
+      "size": 1919784,
+      "mtime": 1789952498.5331738,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/finance-before.dump",
+      "bytes": 253673472,
+      "size": 253667337,
+      "mtime": 1796050722.2235043,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1796050177.3298676,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1796050177.3318677,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1796050177.3308675,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1796050177.3438675,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/private/verified-db-backup-88b33a46-4e0f-4238-8901-dd3a8726cee2.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1796051245.52911,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/usd17k-1576973117417586710/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1796050177.629868,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/pg-auth-1545934831664242748/release.tar.gz",
+      "bytes": 49152,
+      "size": 47092,
+      "mtime": 1788650797.4360318,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/pg-auth-1545934831664242748/mgs_finance-first.dump",
+      "bytes": 4841472,
+      "size": 4840709,
+      "mtime": 1788651284.7862356,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-import-1546991137171181578/history-backup-data.dump",
+      "bytes": 25780224,
+      "size": 25777658,
+      "mtime": 1788902731.0262897,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-import-1546991137171181578/history-backup-code.tar.gz",
+      "bytes": 4096,
+      "size": 1770,
+      "mtime": 1788902725.2202814,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-import-1546991137171181578/spend-backup-code.tar.gz",
+      "bytes": 28672,
+      "size": 25304,
+      "mtime": 1788903851.8745532,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/spend-import-1546991137171181578/spend-backup-data.dump",
+      "bytes": 30654464,
+      "size": 30652206,
+      "mtime": 1788903858.2315593,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/session-rateio-dicas-1551947602562392085/mgs_finance-before.dump",
+      "bytes": 120336384,
+      "size": 120331334,
+      "mtime": 1790084242.8729424,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-access-1551924862854107256/mgs_finance-before.dump",
+      "bytes": 119201792,
+      "size": 119197352,
+      "mtime": 1790078788.12702,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/origin-1546618148571058266/finance-before.dump",
+      "bytes": 20582400,
+      "size": 20581745,
+      "mtime": 1788815040.9222014,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/origin-1546618148571058266/code-before.tar.gz",
+      "bytes": 40960,
+      "size": 36961,
+      "mtime": 1788815035.4371965,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/prune-closed.sql",
+      "bytes": 81920,
+      "size": 81380,
+      "mtime": 1791264720.9137485,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1791264226.863067,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1791264226.870067,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1791264226.8670669,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1791264226.8870668,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/month-prune-1556898264878419969/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1791264226.9040668,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1795587281.602359,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1795587281.605359,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1795587281.6033592,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1795587281.615359,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/verified-db-backup-3191655e-abaa-4130-8a84-a04c83c5d794.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1795587666.5956419,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1795587281.9143593,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/company-expenses-1547240897752604704/backup-code.tar.gz",
+      "bytes": 24576,
+      "size": 21925,
+      "mtime": 1788962360.2499971,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/company-expenses-1547240897752604704/backup-data.dump",
+      "bytes": 30785536,
+      "size": 30784591,
+      "mtime": 1788962366.4010036,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/finance-before.dump",
+      "bytes": 258367488,
+      "size": 258361833,
+      "mtime": 1796181256.759624,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1796180557.007604,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1796180557.0126038,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1796180557.0096037,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1796180557.033604,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/private/verified-db-backup-8ad91f94-a26c-481b-ad18-26fb230072a5.tar",
+      "bytes": 193290240,
+      "size": 193284608,
+      "mtime": 1796181023.3913188,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/floor-brl-1577519937667342488/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1796180557.5336046,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manual-quotes-1546975305216827412/finance-before.dump",
+      "bytes": 25833472,
+      "size": 25829598,
+      "mtime": 1788898942.5901678,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/manual-quotes-1546975305216827412/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 31341,
+      "mtime": 1788898936.7151625,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/before.dump",
+      "bytes": 222617600,
+      "size": 222610357,
+      "mtime": 1790951257.2687645,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/monthroll-1555579357651537931/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-review-1546147880559968286/finance-before.dump",
+      "bytes": 5894144,
+      "size": 5891557,
+      "mtime": 1788702078.502063,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-review-1546147880559968286/code-before.tar.gz",
+      "bytes": 20480,
+      "size": 19401,
+      "mtime": 1788702082.0030677,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-catalog-1546169687346249728/finance-before.dump",
+      "bytes": 5894144,
+      "size": 5892195,
+      "mtime": 1788708320.6536322,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/ui-catalog-1546169687346249728/code-before.tar.gz",
+      "bytes": 24576,
+      "size": 23891,
+      "mtime": 1788708324.1866355,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/noindex-1555943137128751176/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/noindex-1555943137128751176/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/noindex-1555943137128751176/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/noindex-1555943137128751176/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/noindex-1555943137128751176/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-note-1562583923022766212/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1792620228.4765227,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-note-1562583923022766212/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1792620228.4785225,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-note-1562583923022766212/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1792620228.4775226,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-note-1562583923022766212/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1792620228.4865227,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-note-1562583923022766212/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1792620228.811523,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-default-1555736746409459743/candidate/deploy/history-schema.sql",
+      "bytes": 4096,
+      "size": 1031,
+      "mtime": 1788877387.5200367,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-default-1555736746409459743/candidate/deploy/mfa-all-migration.sql",
+      "bytes": 4096,
+      "size": 1552,
+      "mtime": 1789358419.2292533,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-default-1555736746409459743/candidate/deploy/manager-access-migration.sql",
+      "bytes": 4096,
+      "size": 647,
+      "mtime": 1788871217.983959,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-default-1555736746409459743/candidate/finance-ops-schema.sql",
+      "bytes": 4096,
+      "size": 1989,
+      "mtime": 1788871204.8869445,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/columns-default-1555736746409459743/candidate/schema.sql",
+      "bytes": 4096,
+      "size": 1990,
+      "mtime": 1788642783.2160914,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/networks-1546579646227943506/finance-before.dump",
+      "bytes": 20365312,
+      "size": 20364502,
+      "mtime": 1788805752.1339183,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/networks-1546579646227943506/code-before-network-v2.tar.gz",
+      "bytes": 8192,
+      "size": 5764,
+      "mtime": 1788807819.8722467,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/networks-1546579646227943506/code-before.tar.gz",
+      "bytes": 32768,
+      "size": 30949,
+      "mtime": 1788805746.663917,
+      "group": "finance_archives_sql"
+    },
+    {
+      "path": "/root/mgs-agent/apps/finance-system/private/networks-1546579646227943506/finance-before-network-v2.dump",
+      "bytes": 20398080,
+      "size": 20395836,
+      "mtime": 1788807825.2592535,
+      "group": "finance_archives_sql"
+    }
+  ],
+  "metadata_errors": [],
+  "historical": {
+    "baseline_time": "2026-11-17T19:53:45.591373-05:00",
+    "baseline_df": {
+      "available_bytes": 75919159296,
+      "available_GiB": 70.71,
+      "used_bytes": 130964344832,
+      "used_GiB": 121.97,
+      "df_occupancy_percent": 63.3
+    },
+    "before_cleanup_df": {
+      "used": 189503344640,
+      "available": 17380159488,
+      "total": 206900281344,
+      "pct": 91.6,
+      "reserved": 16777216
+    },
+    "growth_bytes": 58538999808,
+    "census_interval_group_deltas": {
+      "/var": 309891072,
+      "/root/mgs-agent/apps/finance-system/private": 17283584000,
+      "/root/mgs-agent/backups": 409612288,
+      "/root/mgs-agent/reports": 39247872,
+      "/root/mgs-agent/.git": 580157440,
+      "/root/.cache/uv": -150392832,
+      "/root/.hermes/profiles/zeus/cache/scratch": 3650195456,
+      "/root/mgs-agent": 60850176,
+      "/usr": -34140160,
+      "/root/.hermes/secure-backups": 1199288320,
+      "/root/mgs-agent/reports/meta-manual-payments-runs": 5285728256,
+      "/root/.cache": 548864,
+      "/root/.npm": 37416960,
+      "/root/.hermes/tools": 0,
+      "hardlinks entre grupos": 1440387072,
+      "/root/.hermes/secure-backups/hermes-update": 11625746432,
+      "/root/mgs-agent/data": 3776786432,
+      "/root": 360448,
+      "/root/.hermes/profiles": 2031181824,
+      "/root/.hermes": 51773440,
+      "/root/mgs-agent/tmp": 4276772864,
+      "outros": -8085504,
+      "/root/.hermes/installs": 914366464,
+      "checkouts Hermes": 3055734784,
+      "/root/mgs-agent/apps": 86016
+    },
+    "census_to_postclean_bridge_bytes": 2736652288
+  },
+  "finance_evidence": {
+    "json_jsonl_count": 44883,
+    "json_jsonl_GiB": 14.543,
+    "candidate_stage_count": 45,
+    "gam_dumps": 4,
+    "gam_dumps_GiB": 0.69
+  },
+  "deletions": 0,
+  "production_changed": false,
+  "automatic_cleanup_active": false
+}

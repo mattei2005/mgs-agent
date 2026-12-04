@@ -12979,12 +12979,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Manter fechados o lote de 39 alvos e o canário de 2 alvos. Consolidar escopos recorrentes verificáveis, sem ativar exclusão nem pedir continue.",
-      "objective": "Prevenir acúmulo dos testes do Financeiro com contratos de retenção",
-      "source": "/root/.hermes/secure-backups/finance-storage-pilot-1578145765044265133/compatible-v1/verify/canary-execution.json",
-      "state": "limpeza_pontual_e_canario_validados_prevencao_pendente",
+      "next_step": "Preparar um único pacote de prevenção dos produtores reais: testes, evidência de preparação e cópias de backup; validar regressão, rollback e observação, mantendo os lotes antigos concluídos. Uma confirmação crítica somente na ativação do escopo recorrente congelado.",
+      "objective": "Auditar produtores do Financeiro e preparar prevenção automática de acúmulo",
+      "source": "/root/mgs-agent/context/finance-storage-prevention-audit-1578231331949912107.md",
+      "state": "auditoria_produtores_concluida_prevencao_nao_ativada",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T01:54:04+00:00"
+      "updated_at": "2026-12-04T02:12:45+00:00"
     },
     {
       "agent": "ares",
@@ -13628,5 +13628,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:10:07+00:00"
+  "updated_at": "2026-12-04T02:12:45+00:00"
 }
