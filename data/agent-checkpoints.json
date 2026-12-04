@@ -2263,12 +2263,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1578262663950246092",
-      "next_step": "Validar identidades Meta e publishers SB, coletar fontes novas e capturar RPS visível.",
+      "next_step": "Somente reconciliar com GET e arquivar; não repostar.",
       "objective": "Gerar sete Intradays G006 com resumo financeiro nas threads vinculadas; somente leitura Meta/SB",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578262663950246092/request.json",
-      "state": "authorized;7pairs;destinations_get_verified;zero_meta_writes",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578262663950246092/delivery-progress.json",
+      "state": "posted;7pairs;part_get_verified;pending_final_reconciliation;zero_meta_writes",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-04T04:12:59+00:00"
+      "updated_at": "2026-12-04T04:23:04+00:00"
     },
     {
       "agent": "ares",
@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Validar XML e primeira página #52573 sob autorizações literais existentes, manter detalhe mobile honesto. Em seguida usar a frente ES para #010 quando sem disputa com writer de cache. Não bloquear os demais portais, não publicar fora do piloto.",
-      "objective": "Completar piloto 30 em frentes paralelas antes das ondas 212; escopo 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/finanzas-009-release/parent-sheet-readback-v1.json",
-      "state": "16 publicados, três rascunhos, 1 qa público integral. #52573 publicado, 87/90 genuíno nas duas camadas, http200, foto #52572, autoria/data es; card comprovado pagina 2, primeira e sitemap ainda antigos. transitório de anúncio até 16px no celular, sem alteração de monetização. atualização do cache de duas urls exatas aprovadas ativa, sem incluir paginação. #010 foto aprovada, preflight es leitura confirmou categoria e zero colisões, sem upload. planilha relida.",
+      "next_step": "Integrar próximos recibos nativos após verificação, seguir produção e correções sem concurso de writer. Tratar locale PT por dependência real exata, variáveis publicitárias fora de escopo. Não reexecutar cache já aceito nem abrir ondas antes dos 30.",
+      "objective": "Fechar 30 piloto em frentes independentes e só então ondas de 212; plano 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/infinity-030-known-caches-v1/parent-final-qa-sheet-readback-v1.json",
+      "state": "último consolidado: 16 publicados, 3 rascunhos, 4 qa integrais. #62010 infinity es-us conferido integral (rótulo redundante ausente inclusive ax, data/autor/foto/yoast 81/90, 390px estável durante duas coletas com preenchimento observado, card préstamos e xml). origem renovada apenas nos dois alvos já aprovados, sem cdn/global, e lastmod dos demais ids preservado. planilha relida, outras frentes mantidas.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T04:09:16+00:00"
+      "updated_at": "2026-12-04T04:17:55+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T04:12:59+00:00"
+  "updated_at": "2026-12-04T04:23:04+00:00"
 }
