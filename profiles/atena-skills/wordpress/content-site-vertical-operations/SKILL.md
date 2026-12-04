@@ -317,7 +317,7 @@ Quando o pedido envolver nome ou biografia do autor:
 - valide por readback autenticado e pela página pública do autor, confirmando ausência do nome antigo e presença da biografia;
 - em lote, persista resultado por domínio e trate rota de usuários ausente ou identidade ambígua como exceção fail-closed; busca pública não prova ausência, pois o WordPress pode esconder autores sem posts publicados.
 
-Use `references/wordpress-author-profiles.md` para o fluxo REST/WP-CLI e o QA de operações multi-site.
+Use `references/wordpress-author-profiles.md` para o fluxo REST/WP-CLI e o QA de operações multi-site. Para traduzir somente a apresentação de autoria de um post sem tocar no perfil ou template compartilhado, use `references/post-scoped-native-byline-preview.md`.
 
 ## Invalidação localizada e validação de cache
 

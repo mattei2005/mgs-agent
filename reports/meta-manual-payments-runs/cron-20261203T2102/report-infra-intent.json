@@ -1,0 +1,6 @@
+{
+  "channel_id": "1498132022634483894",
+  "path": "ops/meta-manual-payments-planning/references/accounts-list-search.md; data/meta-manual-payments/digital-trust-workbook-contract.json; data/agent-checkpoints.json; data/infra-inventory.json",
+  "reason": "Registrar a rodada da Digital Trust e a recuperação segura de timeout na leitura do PC1: preservar os recibos concluídos, fechar apenas a aba comprovadamente própria e retomar só os IDs faltantes. Cadência e escopo inalterados.",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T2102/financial-validation.json; 52 contas ativas, 35 saldos na lista Accounts, 1 nova prova de cobrança, 3 abas alheias idênticas e reconciliação final sem eventos pendentes. Referência sincronizada e conferida."
+}

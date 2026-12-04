@@ -75333,6 +75333,32 @@
           "sha256": "1ea48fa24d0ff158fd082961e7195c135c887fa5b8d5e4e0d1ef74bb3a6a9a15"
         }
       ]
+    },
+    {
+      "id": "meta-manual-payments-cron-20261203T2102",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "completed_validated",
+      "scheduled_at": "2026-12-03T21:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261203T2102/financial-validation.json",
+      "updated_at": "2026-12-03T21:43:03.474227-05:00",
+      "skill_reference": "ops/meta-manual-payments-planning/references/accounts-list-search.md",
+      "skill_sha256": "ae4cbc09f0774f4d0fdb9c80148892cf1ab6b8af4db6d10646548605fe4d4c63",
+      "report_infra_status": "posted_readback_verified",
+      "verification": {
+        "accounts": 52,
+        "fresh_metrics_count": 52,
+        "fresh_h_count": 35,
+        "renewed_d_count": 1,
+        "other_sheet_data_unchanged": true,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments_executed": 0,
+        "meta_writes": 0,
+        "billing_changes": 0,
+        "cron_changed": false
+      },
+      "report_infra_message_id": "1578240314940989586"
     }
   ],
   "profile_skill_references": [
