@@ -101,7 +101,7 @@ shein-g006                         1548150155184701440   Rodolfo, Nicolas, Geizi
 ### Rota de relatórios — Yolokfx Conta 12 G006
 
 - Rodolfo definiu `📈Yolokfx Conta 12 Intraday` (`1578500553405767805`, pai G006 `1558147364450074734`) como thread exclusiva de relatórios da conta declarada `Yolokfx-US-SHEIN-EN-12-G006` (`1929541528211413`, Nicolas/G006) e pediu inclusão no Intraday existente. Autor, mensagem inicial no pai, destino e título verificados no Discord. Preservar o título humano.
-- Estado: destino documentado; inclusão no cron pendente. A conta passa no escopo Digital Trust; o System User corporativo está autenticado, mas o GET da conta na Meta retorna HTTP 403 (código 200) por falta de acesso ao ativo. Aguardar confirmação específica para conceder somente `ANALYZE`, depois validar a identidade live e o relatório antes de incluir nos horários existentes. Sem alteração no Diário D-1, permissões, credenciais ou campanhas. Fonte canônica: `data/ares/discord/thread-report-1578500553405767805.json`.
+- Estado: destino documentado; inclusão no cron pendente de readback Meta. O GET da conta com o System User corporativo retornou HTTP 403 (código 200) por falta de acesso ao ativo. Rodolfo apontou a rota de campanhas `1578500744393392303` e nela aprovou expressamente `ANALYZE` + `ADVERTISE` na conta (`1578503475510120579`). O provisioning fica na rota de campanhas; o Intraday reutiliza o mesmo acesso, verifica a conta e o relatório antes de incluir nos horários existentes e não altera o Diário D-1. Fonte canônica: `data/ares/discord/thread-report-1578500553405767805.json`.
 
 ### Rota de pedidos de relatórios — Eggbev US-CC-EN
 

@@ -12,7 +12,7 @@
   "thread_id": "1578500553405767805",
   "channel_id": "1558147364450074734",
   "thread_name": "📈Yolokfx Conta 12 Intraday",
-  "status": "PENDING_CRITICAL_PERMISSION_CONFIRMATION",
+  "status": "PENDING_META_ACCESS_READBACK_FROM_CAMPAIGN_ONBOARDING",
   "report_mode": "read_only_sources_discord_reports_only",
   "report_thread_exclusive": true,
   "title_policy": "preserve_human_title",
@@ -39,8 +39,18 @@
     "credential_changed": false,
     "identity_currency_timezone_verified": false
   },
-  "next_action": "Obter na origem a confirmação de Rodolfo para ANALYZE apenas nesta conta ao minibot System User existente. Após confirmação, validar ownership e atribuições atuais; aplicar apenas o grant ausente, validar o readback Meta pela identidade operacional e prosseguir com catálogo, layout, coleta Meta/SB/DOM e inclusão no produtor Intraday existente, sem publicar teste nem alterar Diário D-1.",
-  "cron_membership": "not_added_pending_permission_and_live_validation",
+  "permission_dependency": {
+    "campaign_thread_id": "1578500744393392303",
+    "campaign_question_message_id": "1578502887435272244",
+    "campaign_approval_message_id": "1578503475510120579",
+    "reports_cross_reference_message_id": "1578503449526403145",
+    "approved_by_discord_id": "344196393512075265",
+    "approval_verified_by_get": true,
+    "required_for_reports": "ANALYZE",
+    "provisioning_writer": "campaign_onboarding_thread_only"
+  },
+  "next_action": "Reconciliar o grant já aprovado na thread de campanhas sem novo pedido ou writer duplicado. Após o GET da conta pela identidade operacional confirmar acesso, validar nome/moeda/fuso, coleta Meta/SB/DOM e ativar somente o membership no produtor Intraday existente, sem publicar teste nem alterar Diário D-1.",
+  "cron_membership": "not_added_pending_meta_readback_and_live_validation",
   "scheduler_changed": false,
   "meta_campaign_writes": 0,
   "dashboard_writes": 0

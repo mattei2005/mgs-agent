@@ -3602,6 +3602,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-G006-YOLO12-META-ACCESS-1578502435029123267",
+      "next_step": "Validar administração e atribuições paginadas da conta exata; aplicar somente a união aprovada e fazer os dois readbacks.",
+      "objective": "Delegar ANALYZE e ADVERTISE somente na Conta 12 ao System User existente, sem mudar token, billing ou campanhas.",
+      "source": "https://discord.com/channels/1185714635991679006/1578500744393392303/1578503475510120579",
+      "state": "confirmed_preflight: confirmação 1578503475510120579 verificada; identidade corporativa válida e get da conta 403; nenhuma mutação remota nesta etapa.",
+      "thread_id": "1578500744393392303",
+      "updated_at": "2026-12-04T20:12:45+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-GEIZIAN-AUTHORITY-FIX-1558217596346835120",
       "next_step": "Sem pendência. Zeus validou independentemente a correção, 167 testes, live Meta e refresh Ares-only. prompt_pin do turno real G002 corresponde ao YAML normalizado; autoridade SHEIN e late_recovery_review consumidos; não repetir criação/ativação.",
       "objective": "Corrigir bloqueio de autoridade SHEIN Geizian e validar retomada C007 sem nova copia",
@@ -6224,12 +6234,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lote158alvosprimariosVPS+68remotos executado/validado sob confirmação1578484597778292748; não aguarda mais sim. Continuar somente qualificação não destrutiva restante:25clusters locais;51GAMcondicionados+último necessário;79dumpsoutros;62DBaux/stages;midia/evidencias/runtimes/Git/cache. Próximas exclusões terão manifestos/gates próprios. Prevenção diária ainda não ativada. Não chamar iniciativa completa nem repetir os136ou loteconsolidado; não criar writer/background sem consumidor verificado.",
+      "next_step": "Continuação1578502596207845468. Resolver25clusters remanescentes, tarefas/trabalhos dosagentes e classesremotas sem repetir varredura integral. Reconciliar checkpoint publish antigo com relatório final; preservar leitor latest e conjuntos usados por QA. Revalidar ocupações pois scratch antigo já não existe; não contar remoção alheia/nativa como nossa. Provas em /root/.hermes/profiles/zeus/artifacts/storage-residual-1578502596207845468. Não excluir antes do gate novo.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_first_consolidated_lot_completed_remaining_qualification_open",
+      "state": "phase1_residual_qualification_resumed",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T19:07:36+00:00"
+      "updated_at": "2026-12-04T20:09:36+00:00"
     },
     {
       "agent": "zeus",
@@ -10049,12 +10059,12 @@
     {
       "agent": "ares",
       "id": "ares-yolo12-g006-intraday-1578500553405767805",
-      "next_step": "Confirmar com Rodolfo o grant ANALYZE somente nesta conta ao minibot System User existente; validar ownership e atribuições, aplicar somente o necessário, verificar a leitura e o relatório antes de ativar o membership Intraday.",
-      "objective": "Documentar o destino exclusivo da Yolokfx Conta 12 G006 e inscrever no Intraday SHEIN existente, sem ampliar o Diário D-1",
+      "next_step": "Reconciliar o readback do provisioning da thread de campanhas; validar identidade e relatório; ativar somente membership Intraday.",
+      "objective": "Incluir Yolokfx Conta 12 G006 no Intraday existente, sem ampliar Diário D-1",
       "source": "data/ares/discord/thread-report-1578500553405767805.json",
-      "state": "destino e título verificados. gate da conta autorizado, identidade corporativa autenticada, leitura da meta bloqueada com http 403/código 200 por falta de acesso à conta. cron não alterado.",
+      "state": "destino exclusivo documentado. rodolfo confirmou grant meta no pedido paralelo de campanhas; mesmo system user e conta verificados. esta tarefa não repete a concessão. último get operacional 403.",
       "thread_id": "1578500553405767805",
-      "updated_at": "2026-12-04T20:00:41+00:00"
+      "updated_at": "2026-12-04T20:12:55+00:00"
     },
     {
       "agent": "atena",
@@ -13828,5 +13838,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:00:41+00:00"
+  "updated_at": "2026-12-04T20:12:55+00:00"
 }
