@@ -98,6 +98,8 @@ Em lookup de acesso por portal, resolva primeiro o título ou ID exato já apont
 
 Se a equipe técnica já tiver aplicado uma promoção de função expressamente autorizada por Rodolfo, valide a mensagem humana real, a evidência técnica, o item dedicado e `users/me`/leitura nativa antes de adaptar o client. Restrinja a compatibilidade ao domínio, usuário/ID e função exatos confirmados; mantenha o padrão Editor nos demais alvos. Não rebaixe a conta para satisfazer um assert legado, não repita a promoção nem rotacione credenciais. Disponibilidade de Administrator não autoriza operações fora do escopo e não registra automaticamente metas de resultado no REST: abilities de consulta e schema devem ser validados separadamente da análise/persistência real.
 
+Para publicar um ID quando houver filas nativas do WordPress ou saída renderizada de data dinâmica, consulte [Publicação editorial — efeitos nativos e reconciliação](references/scoped-publish-native-derivatives.md).
+
 Antes de editar páginas ou posts existentes:
 
 1. Resolver o domínio para um `site_key` exato em `data/sites.json` antes de qualquer write.

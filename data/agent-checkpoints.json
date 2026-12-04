@@ -2262,6 +2262,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1578262663950246092",
+      "next_step": "Validar identidades Meta e publishers SB, coletar fontes novas e capturar RPS visível.",
+      "objective": "Gerar sete Intradays G006 com resumo financeiro nas threads vinculadas; somente leitura Meta/SB",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-g006-intraday-1578262663950246092/request.json",
+      "state": "authorized;7pairs;destinations_get_verified;zero_meta_writes",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-04T04:12:59+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -9989,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Validar os dois objetos regra de cache e eventual aceite público individual dos #62225 e #62228; avançar próximo #001 depois do writer existente, integrar DE/ES/Infinity conforme recibos reais; 16 do piloto ainda não publicados naquele corte.",
-      "objective": "Concluir piloto 30 com frentes paralelas e QA público; só então saldo 212, total 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/topfeed-release-005-parent-v2/parent-sheet-readback-v1.json",
-      "state": "14 publicados, 4 rascunhos e 1 aceite integral (#52570). #62228 publicado topfeed, foto #62227, get e público desktop/celular, yoast 83/90, card/xml ainda da geração anterior. renovação agrupada para #62225/#62228 só nas duas urls topfeed já autorizadas em execução independente; preservar #62218/#62221. foto #001 liberada localmente após revisão e planilha relida; não disputar writer topfeed nem iniciar ondas pós-piloto.",
+      "next_step": "Validar XML e primeira página #52573 sob autorizações literais existentes, manter detalhe mobile honesto. Em seguida usar a frente ES para #010 quando sem disputa com writer de cache. Não bloquear os demais portais, não publicar fora do piloto.",
+      "objective": "Completar piloto 30 em frentes paralelas antes das ondas 212; escopo 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/finanzas-009-release/parent-sheet-readback-v1.json",
+      "state": "16 publicados, três rascunhos, 1 qa público integral. #52573 publicado, 87/90 genuíno nas duas camadas, http200, foto #52572, autoria/data es; card comprovado pagina 2, primeira e sitemap ainda antigos. transitório de anúncio até 16px no celular, sem alteração de monetização. atualização do cache de duas urls exatas aprovadas ativa, sem incluir paginação. #010 foto aprovada, preflight es leitura confirmou categoria e zero colisões, sem upload. planilha relida.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T03:52:43+00:00"
+      "updated_at": "2026-12-04T04:09:16+00:00"
     },
     {
       "agent": "atena",
@@ -13658,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:52:43+00:00"
+  "updated_at": "2026-12-04T04:12:59+00:00"
 }
