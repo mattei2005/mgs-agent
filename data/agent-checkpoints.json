@@ -3373,12 +3373,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-CREATION-RECOVERY-1578226111693979782",
-      "next_step": "Recuperar 01 e 02 em mensagens distintas sem repetir 03; auditar e alterar somente o cron Diário, preservando corte e agenda semanal; fechar inventário.",
-      "objective": "Restaurar diário e semanal SHEIN, recuperar dias solicitados e alterar envio diário às 22h Eastern",
-      "source": "data/ares/meta-ads/audit/shein-creation-recovery-1578226111693979782",
-      "state": "seleção 38/38 restaurada; semanal de 23–29/11 e diário 03/12 publicados e confirmados. pedidos adicionais 1578228233151975586 e 1578228309899214860: enviar 01, 02 e 03 separadamente e reagendar diário 22h eastern.",
+      "next_step": "Primeiro relatório novo no horário em 04/12 às 22h Eastern (03/12 já publicado); semanal segunda 07h02, sem alterações. Datas diárias 25–30/11 não solicitadas para reenvio.",
+      "objective": "Restaurar diário e semanal SHEIN e reagendar envio diário para 22h Eastern",
+      "source": "data/ares/meta-ads/audit/shein-creation-recovery-1578226111693979782/inventory.json",
+      "state": "concluído e confirmado por leitura: 01/12 17, 02/12 13 e 03/12 13 campanhas em mensagens distintas; semanal 23–29/11 266; 38/38 em todas. runner e agenda corrigidos; 30 testes, oito dias auditados, sem cron duplicado, report-infra 1578231195462803538 localizado por leitura. planilha independente permanece com falha de validação de escopo, não incluída na recuperação discord.",
       "thread_id": "1565084013763371009",
-      "updated_at": "2026-12-04T01:58:13+00:00"
+      "updated_at": "2026-12-04T02:08:17+00:00"
     },
     {
       "agent": "ares",
@@ -9969,12 +9969,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Validar e integrar foto #61791 e revisões locais; corrigir só componente de data/byline de IDs do piloto por rota técnica autorizada existente ou recortar dependência protegida; manter anúncios fora do escopo. Não repetir renovações nem abrir onda seguinte.",
-      "objective": "Concluir 30 do piloto em produção com QA público antes do saldo de 212; 242 no plano vigente",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/de-footer-execute-1578222853952634982/parent-footer-sheet-readback-v1.json",
-      "state": "7/30 publicados, todos nas respectivas categorias, nenhum com qa integral. rodapé #1349/#1352 corrigido via css #1185 e relido a 390/1280px, duas renovações exatas origem e cloudflare, sem purge global. ampliação transitória de anúncio fora do rodapé registrada e não alterada. cinco fotos originais preservadas após revisão da atena. foto #61791 e refinamentos de substitutas em frentes independentes, ainda sem recibo integrado. tema atual de de usa get_the_modified_time(m/d/y), topfeed tem data sem byline, infinity en tem autor e sem data no template principal; editor real sem edit_themes/wpcode, sem alterar acl.",
+      "next_step": "Concluir só #61791 via executor escopado já em andamento, com efeitos nativos delimitados e sem purge global. Refinar alternativas específicas revisadas sem texto e liberar só após QA visual; manter trabalho local separado de publicação. Não abrir ondas antes do piloto nem repetir renovações/cache.",
+      "objective": "Concluir piloto original de 30 e só então ondas restantes, total vigente 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/photo-020-apply-1578222853952634982/followup-sheet-readback-v1.json",
+      "state": "7 artigos em produção nas categorias; 0 integrais. css #1349/#1352 validado e anúncios fora do recorte. #61791 manteve #61790, yoast 83/90; bloqueio da primeira rota antes do upload e sem writes, seis linhas de pendências relidas. dez novas suítes locais e duas fotos de #016 inspecionadas, sem liberação dessas variantes.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T01:57:29+00:00"
+      "updated_at": "2026-12-04T02:10:07+00:00"
     },
     {
       "agent": "atena",
@@ -13628,5 +13628,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:58:13+00:00"
+  "updated_at": "2026-12-04T02:10:07+00:00"
 }

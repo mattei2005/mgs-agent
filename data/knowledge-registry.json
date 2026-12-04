@@ -4811,15 +4811,34 @@
         "zeus"
       ],
       "domain": "growth.reporting",
-      "effective_at": "2026-11-17T14:47:33+00:00",
-      "id": "ARES-SHEIN-DAILY-CREATION-38-1572259669525659649",
+      "effective_at": "2026-12-04T02:06:38+00:00",
+      "id": "ARES-SHEIN-DAILY-CREATION-22H-1578228309899214860",
       "kind": "policy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "SHEIN: diário 22h Eastern, corte 18h08 e 38 contas aprovadas",
+      "updated_at": "2026-12-04T02:06:38+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.reporting.daily_creation_counts",
+      "canonical_source": "data/ares/meta-ads/policies/shein-campaign-creation-daily.json",
+      "consumers": [
+        "ares",
+        "shein-campaign-creation-daily.py",
+        "zeus"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-11-17T14:47:33+00:00",
+      "id": "ARES-SHEIN-DAILY-CREATION-38-1572259669525659649",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-SHEIN-DAILY-CREATION-22H-1578228309899214860",
       "title": "Contagem diaria SHEIN 18h08:38contas,36originais+Yolo07/G002+08/G006",
-      "updated_at": "2026-11-17T14:47:33+00:00"
+      "updated_at": "2026-12-04T02:06:38+00:00"
     },
     {
       "canonical_key": "ares.shein.reporting.daily-d1-schedule",
@@ -18923,5 +18942,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T01:23:43+00:00"
+  "updated_at": "2026-12-04T02:06:38+00:00"
 }

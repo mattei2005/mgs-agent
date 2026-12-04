@@ -112,7 +112,7 @@ class ReportScopeTests(unittest.TestCase):
     def test_scheduled_scope_drift_has_receipt_and_notice_without_collection(self):
         from argparse import Namespace
         from types import SimpleNamespace
-        at = datetime.fromisoformat('2026-12-03T18:08:25-05:00')
+        at = datetime.fromisoformat('2026-12-03T22:00:25-05:00')
         with tempfile.TemporaryDirectory() as td, patch.object(m, 'STATE', Path(td)), \
              patch.object(m, 'now', return_value=at), patch.object(m, 'signal'), \
              patch.object(m, 'module', return_value=SimpleNamespace(Discord=object)), \
@@ -125,6 +125,43 @@ class ReportScopeTests(unittest.TestCase):
             receipt = m.load(Path(td) / '2026-12-03' / 'failure.json')
             self.assertTrue(receipt['resumable'])
             self.assertEqual(receipt['safe_code'], 'UNAPPROVED_CATALOG_DRIFT')
+
+    def test_collection_can_prepare_before_22_without_changing_cutoff_or_early_post(self):
+        at = datetime.fromisoformat('2026-12-04T21:59:25-05:00')
+        gate = m.clock_slot(at, policy['publication_time'])
+        self.assertEqual(gate.isoformat(), '2026-12-04T22:00:00-05:00')
+        self.assertEqual(m.period(at, True)[1].isoformat(), '2026-12-04T18:08:00-05:00')
+        with patch.object(m, 'now', side_effect=[at, gate]), patch.object(m.time, 'sleep') as sleep:
+            m.await_publication(gate)
+            sleep.assert_called_once_with(35)
+        with patch.object(m, 'now', return_value=at), patch.object(m.time, 'sleep'):
+            with self.assertRaisesRegex(AssertionError, 'PUBLICATION_BEFORE_SCHEDULE'):
+                m.await_publication(gate)
+
+    def test_historical_recovery_does_not_refresh_sheet_or_change_cutoff(self):
+        from argparse import Namespace
+        from types import SimpleNamespace
+        at = datetime.fromisoformat('2026-12-03T21:00:00-05:00')
+        args = Namespace(scheduled=False, publish_test=False, recover_date='2026-12-02')
+        st, cut = m.period(datetime.fromisoformat('2026-12-02T18:00:00-05:00'), True)
+        snap = dict(snapshot(), start=st.isoformat(), cutoff=cut.isoformat())
+        with tempfile.TemporaryDirectory() as td, patch.object(m, 'STATE', Path(td)), \
+             patch.object(m, 'now', return_value=at), patch.object(m, 'signal'), \
+             patch.object(m, 'module', return_value=SimpleNamespace(Discord=object)), \
+             patch.object(m, 'resolve', return_value=self.accounts), \
+             patch.object(m, 'Collector') as collect, patch.object(m, 'deliver') as send, \
+             patch.object(m, 'update_creation_sheet') as sheet:
+            self.assertEqual(m.main(args), 1)
+            collect.assert_not_called()
+            root = Path(td) / '2026-12-02'
+            root.mkdir()
+            collect.return_value.collect.return_value = snap
+            send.return_value = 'confirmed'
+            self.assertEqual(m.main(args), 0)
+            self.assertEqual(collect.call_args.args[-2:], (st, cut))
+            self.assertEqual(send.call_args.args[-1], 'daily-2026-12-02')
+            self.assertIn('Recuperado', send.call_args.args[-2])
+            sheet.assert_not_called()
 
 class CronWrapperTests(unittest.TestCase):
     def setUp(self):
