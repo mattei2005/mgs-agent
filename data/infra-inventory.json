@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "backup-retirement-1578404835324334152",
+      "agent": "zeus",
+      "type": "exact_historical_backup_retirement_gate",
+      "status": "prepared_awaiting_final_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "request_message_id": "1578404835324334152",
+      "manifest": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/manifest.json",
+      "manifest_sha256": "cfa8f8c4629ded47ba9af4c3ed4ee85854c53ac2a6c7cc9e1189bf4931d087c6",
+      "verifier": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/verify.py",
+      "executor": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/execute.py",
+      "target_files": 136,
+      "target_allocated_bytes": 10498101248,
+      "deleted_files": 0,
+      "verification": "preflightPASS;scopeNegatives3;missingApprovalRejected;latestSafetyTarListPASS;31protectedHashes;activeGatewaysRouter;DashHTTP200;remoteFinanceServiceAndPgdataVerified",
+      "residual": "Historical failed cutover unit1577938928885960705 is stopped and superseded by validated activation1578057603550814320; audit and inventory reconciled; no service mutation."
+    },
+    {
       "id": "ares-creative-flat-intake-1578203544811733114",
       "type": "creative_intake_checkpoint",
       "agent": "ares",

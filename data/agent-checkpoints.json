@@ -2,6 +2,15 @@
   "checkpoints": [
     {
       "agent": "zeus",
+      "id": "BACKUP-RETIREMENT-1578404835324334152",
+      "objective": "Excluir somente os 136 arquivos dos cinco pontos apresentados, preservando Dash, agentes e recuperação recente.",
+      "state": "prepared_awaiting_final_critical_confirmation; zero deletions; exact manifest cfa8f8c4629ded47ba9af4c3ed4ee85854c53ac2a6c7cc9e1189bf4931d087c6;136files10498101248bytes;preflightPASS; no process refs;31retainedfileshashed;SafetyarchivePASS;latestHermesactivationverified",
+      "next_step": "Aguardar confirmação crítica da pergunta com o hash do lote. O pedido1578404835324334152 antecedeu essa pergunta e não substitui a confirmação adicional AGENT.md. Depois: ler pergunta+resposta nativas, registrar final-approval.json com hashes atuais selados, rodar executor único execute.py, validar journal/ausência/preservação/serviços/Dash e concluir inventário/audit/REPORT. Não perguntar terceira vez se lote inalterado. Histórico cutover failed1577938928885960705 reconciliado com rollback e sucessor1578057603550814320; não resetar/reiniciar.",
+      "source": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/manifest.json",
+      "thread_id": "1578246901164150859"
+    },
+    {
+      "agent": "zeus",
       "id": "ADSPOWER-WARMING-20261008",
       "next_step": "Encerrado o último ciclo autorizado; nenhuma próxima data ou recorrência. Zero pendências operacionais.",
       "objective": "Rotina finita de aquecimento dos quatro perfis autorizados; zero comentários",
