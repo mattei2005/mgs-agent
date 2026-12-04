@@ -1,1 +1,30 @@
-{"at":"2026-12-04T00:58:26.564448+00:00","delete_source":false,"reason":"FLAT_MAINTENANCE_FAILED:nt/scripts/mgs_flat_layout.py\", line 20, in require\n    if not ok:raise FlatError(reason)\n              ^^^^^^^^^^^^^^^^^^^^^^^\nmgs_flat_layout.FlatError: AMBIGUOUS_MOVE_NO_REPLAY\n","scope":"intake_only","status":"blocked"}
+{
+  "at": "2026-12-04T00:58:26.564448+00:00",
+  "diagnosed_at": "2026-12-04T01:01:04Z",
+  "status": "blocked",
+  "scope": "intake_only",
+  "delete_source": false,
+  "reason": "FLAT_MAINTENANCE_FAILED:AMBIGUOUS_MOVE_NO_REPLAY",
+  "diagnosis": "O journal contém intent sem confirmação para a geração anterior. Readback SA confirma mesmo ID, parent original e versão congelada, sem receipt remoto nem local; não há prova do desfecho terminal da tentativa original. O destino autorizado existe, mas seu acesso herdável não inclui um principal presente na origem.",
+  "reconciliation": {
+    "operation": "SHEIN_US_EN",
+    "generation_id": "1AXSHxSxs1sXc0ezco2Wfc1FGVTBptZYF",
+    "source_parent_id": "1h8wEYDcn2SYLZI-Cp4dMpxfwFUqQXhpa",
+    "destination_parent_id": "1SpKmrYiRJd8Xxg_iU8XexrE4I0I8k-ud",
+    "native_version": "1",
+    "intent_started_at": "2026-12-03T00:09:56.437595+00:00",
+    "intent_binding_verified": true,
+    "snapshot_verified": true,
+    "native_receipt_present": false,
+    "source_access_matches_snapshot": true,
+    "destination_missing_source_principals": 1,
+    "destination_unapproved_principals": 0,
+    "media_metadata_and_native_hashes_verified": 8,
+    "raw_ids_pending_native_preservation": 4,
+    "guard_cases_passed": 3
+  },
+  "previous_request": {"id": "97653ee7b4b1f816c8c0c8fcb77a6cb7", "intake_status": "complete", "sources": 32, "native_preservation_pending_in_generation": 4},
+  "blocked_request": {"id": "f053fba5e5bbbce58008437b8b75f71f", "status": "registered", "sources_pending": 41, "claimed_batches": 0, "completed_sources": 0, "overlap_with_generation": 0, "checkpoint": "ARES-CREATIVE-1578203544811733114"},
+  "next_action": "Reconciliar o desfecho terminal do intent no consumidor privado. Sem prova terminal, exigir autorização específica de recuperação do mesmo ID, incluindo comprovação da preservação dos acessos. Só depois do recibo verificado retomar o request registrado pelo monitor canônico. Não remover intent, repetir PATCH, alterar ACL ou refazer tratamento neste ciclo.",
+  "remote_writes": 0
+}
