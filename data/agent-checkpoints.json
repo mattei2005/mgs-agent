@@ -1053,12 +1053,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578203544811733114",
-      "next_step": "Reconciliar o desfecho terminal do movimento anterior no consumidor privado; se necessário, obter aprovação específica de Rodolfo para recuperar só a geração anterior, preservando IDs, bytes e acessos. Com o guard liberado, retomar o mesmo request f053fba5e5bbbce58008437b8b75f71f, revalidar hashes, concluir QA visual e usar monitor/complete canônicos.",
-      "objective": "Tratar o lote de 41 vídeos US/SHEIN/EN da Kelly e entregar no READY comum, preservando RAW same-ID.",
-      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/hold-readback.json",
-      "state": "bloqueado antes do primeiro batch: 41 registrados, verificados e sanitizados localmente, sem duplicata exata; 0 arquivados, 41 originais com mesmos ids/bytes em upload manual. monitor confirma movimento antigo sem recibo; nenhum replay.",
+      "next_step": "Ares foreground: revalidar lane, reusar preparo após hashes/QA visual, claim/stage por IDs estritos, tratar e completar os mesmos batches, validar preservação/entrega.",
+      "objective": "Concluir a entrega dos 41 vídeos SHEIN US EN da Kelly no READY comum, com RAW same-ID.",
+      "source": "data/ares/creative-ops/30tb-archive/flat-intake-requests.json",
+      "state": "retomada autorizada conforme mensagem nativa 1578245336583901257. espera pela geração antiga supersedida pelo isolamento de staging; geração antiga permanece fora de escopo. 41 fontes congeladas, 0 claims no preflight.",
       "thread_id": "1578203544811733114",
-      "updated_at": "2026-12-04T00:27:18+00:00"
+      "updated_at": "2026-12-04T03:18:25+00:00"
     },
     {
       "agent": "zeus",
@@ -6556,22 +6556,22 @@
     {
       "agent": "zeus",
       "id": "ZEUS-CREATIVE-ISOLATION-1578245336583901257",
-      "next_step": "Validar isolamento de manutenção e staging por ID, manter locks e escopo antigo bloqueado, validar request original e encaminhar ao Ares sem writer paralelo.",
-      "objective": "Impedir que movimentação ambígua anterior bloqueie requests novos e devolver os 41 vídeos ao Ares.",
-      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/zeus-reconciliation-1578223546243489823.json",
-      "state": "rodolfo autorizou corrigir o acoplamento e encaminhar a entrega; não confirmou movimentação/acl dos 28 antigos. stage, entrada e geração antiga têm os mesmos 12 acessos efetivos; não tocar na geração/journal antigos.",
+      "next_step": "Ares, único executor na thread e lane 528c5710269d, continua o mesmo request com staging por ID, QA e entrega de 41/41, com readback de estoque comum e preservação RAW. Movimento antigo permanece isolado em ZEUS-CREATIVE-RECOVERY-1578223546243489823.",
+      "objective": "Separar geração antiga ambígua da entrada criativa e devolver o request da Kelly ao Ares.",
+      "source": "data/ares/creative-ops/executions/intake-1578203544811733114/zeus-isolation-deployed-1578245336583901257.json",
+      "state": "implantado; 88 regressões passaram. smoke somente leitura com drive real redescobriu mesmo request e 41 pendentes, primeiro manifesto de 4; evidência antiga intacta. handoff 1578248918708392006 com conteúdo e menção verificados e confirmado na sessão nativa do ares (ingresso 211903 e atividade posterior). report-infra 1578249037084237920 conferido. zeus não escreveu no drive; entrega não declarada.",
       "thread_id": "1578203544811733114",
-      "updated_at": "2026-12-04T03:06:11+00:00"
+      "updated_at": "2026-12-04T03:19:32+00:00"
     },
     {
       "agent": "zeus",
       "id": "ZEUS-CREATIVE-RECOVERY-1578223546243489823",
-      "next_step": "Obter confirmação de Rodolfo para recuperação isolada do conjunto congelado 31957a295296cffd0f533c27eb6a84db5891a18bd6e583c2a68ddbc5d71053f3: preservar o intent anterior, revalidar escopo/bytes/ACL e conservar só o mesmo editor faltante na árvore movida, sem novos usuários, cópias ou exclusão. Ares retoma request f053fba5e5bbbce58008437b8b75f71f pela lane canônica; auditar preservação do lote antigo, QA e entrega READY do atual.",
-      "objective": "Destravar o intake dos 41 vídeos SHEIN_US_EN da Kelly, mantendo Ares executor exclusivo, IDs, QA e READY comum.",
+      "next_step": "Não reaplicar PATCH, alterar ACL, reescrever snapshot ou mover a geração antiga. Se houver confirmação explícita futura para o escopo 31957a295296c ou resposta terminal nativa, verificar plano, destino, 28 IDs, bytes e ACL e retomar só a preservação antiga pelo consumidor isolado.",
+      "objective": "Preservação nativa da geração anterior SHEIN_US_EN: somente os 28 objetos do escopo congelado.",
       "source": "data/ares/creative-ops/executions/intake-1578203544811733114/zeus-reconciliation-1578223546243489823.json",
-      "state": "bloqueio decisório confirmado pelo drive sa: movimento anterior sem recibo; origem/versão antigas e destino vazio, mas a árvore passou de 12 para 28 objetos (12 raw, 12 tratados, 4 pastas). um acesso de edição existente não é herdado no destino. 41/41 originais novos intactos no upload manual; 0 entregas. sem writes drive.",
+      "state": "continua bloqueada por intent sem resposta terminal e necessidade de validar re-aplicação do mesmo editor. rodolfo autorizou isolar o fluxo novo em 1578245336583901257, não mover esta árvore. o pedido novo da kelly deixou de depender desta recuperação: ver zeus-creative-isolation-1578245336583901257.",
       "thread_id": "1578203544811733114",
-      "updated_at": "2026-12-04T01:43:42+00:00"
+      "updated_at": "2026-12-04T03:18:12+00:00"
     },
     {
       "agent": "zeus",
@@ -9989,12 +9989,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar efeitos dos dois alvos Infinity exatos, FECHA #008 depois de aceites reais e receber TopFeed/PT, sem abrir onda fora do piloto. Resolver pendências técnicas de apresentação por escopo e preservar cache global/monetização.",
-      "objective": "Concluir piloto de 30 em frentes paralelas, depois o saldo de 212 (242 total)",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/infinity-028-release/parent-sheet-integration-readback-v1.json",
-      "state": "11 publicados em wordpress, 19 do piloto e 231 do projeto faltam publicar, 0 aceite público integral. novo #62007 infinity http200 normal desktop/mobile, mídia #62006, date block en-us visível, autor e yoast 85/90 duas camadas. card e sitemap aguardam renovação dos dois alvos exatos previamente aprovados; overflow transitório de anúncio separado. nova foto #008 revisada e aprovada, não upload na atualização; abriu frente es independente. frentes topfeed e pt preservadas. planilha relida.",
+      "next_step": "Integrar apenas recibos reais da nova frente #030 e demais, preservar writer exclusivo, continuar o saldo 19 do piloto. Não repetir cache já atual nem abrir ondas fora do piloto.",
+      "objective": "Concluir piloto 30 em frentes paralelas e só depois 212 em ondas, total 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/infinity-028-cache-followup/parent-two-cache-and-photo-sheet-readback-v1.json",
+      "state": "último consolidado 11 publicados, três rascunhos pt, 0 qa integrais. #62007 agora em loans e no sitemap público infinity após duas renovações exatas só origem, entradas #62001/#62003 preservadas; anúncio transitório segue fora do escopo. foto #030 aprovada localmente, frente infinity es independente aberta; pt #61802 legibilidade e outras frentes em curso. planilha relida sem novas publicações inferidas.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T03:04:33+00:00"
+      "updated_at": "2026-12-04T03:20:16+00:00"
     },
     {
       "agent": "atena",
@@ -13658,5 +13658,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T03:07:17+00:00"
+  "updated_at": "2026-12-04T03:20:16+00:00"
 }
