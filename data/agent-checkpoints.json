@@ -3691,6 +3691,16 @@
       "updated_at": "2026-11-12T14:37:19+00:00"
     },
     {
+      "agent": "zeus",
+      "id": "ARES-SHEIN-LP-VARIANT-1578452040483475517",
+      "next_step": "Pedir confirmação crítica da extensão permanente de dois campos apenas na criação de variantes de LPs SHEIN MGS já elegíveis, por pedido do Rodolfo autenticado. Primeiro uso no pedido 1578452040483475517, com os dois textos literais e os IDs da continuação 1578458119921467404 e handoff 1578458233889104003. Origem /quiz/us/sh2-g001/ e variante anterior /quiz/us/sh2-1-g001/ HTTP 200; /quiz/us/sh2-2-g001/ HTTP 404. Ares único publicador; sem editar existentes, execução em lote, acesso administrativo, credenciais ou campanhas. O parser também exige duas URLs e verbo explícito; após confirmação, vincular origem exata ao pedido humano com autoridade rastreável e sem alterar o texto da mensagem.",
+      "objective": "Corrigir publicador restrito do Ares para aceitar título e pergunta explícitos somente na nova variante SHEIN; publicar sh2-2-g001 a partir da SH2 G001 original.",
+      "source": "discord:1576793090860126259#1578452040483475517; discord:1576793090860126259#1578458119921467404; KCI-9020630e1e113dff; context/security-policies.md",
+      "state": "blocked_critical_confirmation",
+      "thread_id": "1576793090860126259",
+      "updated_at": "2026-12-04T17:10:49+00:00"
+    },
+    {
       "agent": "ares",
       "id": "ARES-SHEIN-NAMING-US-APP-20261015",
       "next_step": "Proximos pedidos US-SHEIN usam formatter central com (US_APP) apos COPY ou tracking e antes do evento; nao renomear existentes nem alterar manifests selados.",
@@ -13768,5 +13778,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T16:40:37+00:00"
+  "updated_at": "2026-12-04T17:10:49+00:00"
 }
