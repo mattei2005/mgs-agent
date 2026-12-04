@@ -1,0 +1,1253 @@
+{
+  "canonical_dr": {
+    "free_bytes": 36203298816,
+    "historical_occurrence": "4e7bbebc14436be93b366e26",
+    "last_full_exact_restore_tested": false,
+    "last_full_utc": "2026-12-02T09:45:44.132170+00:00",
+    "last_restore_test_utc": "2026-11-29T11:00:57.043311+00:00",
+    "margin_over_estimate": 2537401059,
+    "new_backup_started": false,
+    "preflight_estimate_including_reserve": 33665897757
+  },
+  "captured_at": "2026-12-04T02:22:26.330824+00:00",
+  "census_sha256": "a92114461e187dc79ddbe2178592823fdf6c99b2e1eedab4bd3668c281746ef6",
+  "deletions": 0,
+  "evidence_census": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json",
+  "financial_candidate_inventory": [
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 34,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/scope.json"
+        },
+        {
+          "line": 84,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 86,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 161,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/classification-final.json"
+        },
+        {
+          "line": 1429,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/material-review-units.json"
+        },
+        {
+          "line": 1011,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/finance-final/consolidated-disposition-ledger.json"
+        },
+        {
+          "line": 9392,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 9402,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 9406,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 9410,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 9414,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 736,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/operational-units.json"
+        },
+        {
+          "line": 9332,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 9342,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 9346,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 9350,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 9354,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 1011,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/consolidated-disposition-ledger.json"
+        },
+        {
+          "line": 1794,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/review-units.json"
+        },
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 6,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 16,
+          "path": "/root/mgs-agent/data/storage-reorganization-1570447435074109502/generated-tests-1570473727043436596/manifest.json"
+        },
+        {
+          "line": 26,
+          "path": "/root/mgs-agent/data/storage-reorganization-1570447435074109502/generated-tests-1570473727043436596/execution-before.json"
+        },
+        {
+          "line": 51,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 53,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/reference-matrix-collected.json"
+        },
+        {
+          "line": 51,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 53,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/classification-final.json"
+        },
+        {
+          "line": 51,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 53,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 25948,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29044,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29052,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29060,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29068,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29076,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 29084,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 32254,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 935,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/detailed-areas.json"
+        },
+        {
+          "line": 844,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/operational-units.json"
+        },
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 6,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 1197,
+          "path": "/root/mgs-agent/reports/zeus/vps-cleanup-review-1569014414605295618.json"
+        },
+        {
+          "line": 60,
+          "path": "/root/mgs-agent/reports/zeus/deep-storage-1569034405069070377/filesystem-classes.json"
+        },
+        {
+          "line": 1128,
+          "path": "/root/mgs-agent/reports/zeus/deep-storage-1569034405069070377/filesystem-classes.json"
+        },
+        {
+          "line": 99,
+          "path": "/root/mgs-agent/apps/finance-system/private/final-evidence.json"
+        },
+        {
+          "line": 293,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 2691,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4761,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4767,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4773,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4779,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4785,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        },
+        {
+          "line": 4791,
+          "path": "/root/mgs-agent/apps/finance-system/private/audit-1556488447152099339/filesystem.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 792641,
+      "kind": "database",
+      "observed_allocated_bytes": 192765952,
+      "path": "/root/mgs-agent/apps/finance-system/private/test-pg-128e40e8-9de3-40cb-bcec-eeb371283606",
+      "process_refs": [],
+      "task": "test-pg-128e40e8-9de3-40cb-bcec-eeb371283606"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 806544,
+      "kind": "database",
+      "observed_allocated_bytes": 263553024,
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/ui-test-557d4979-25aa-485b-a9a5-4cc9f5bd309b",
+      "process_refs": [],
+      "task": "conference-sms-1575019978305044612"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 802803,
+      "kind": "database",
+      "observed_allocated_bytes": 192942080,
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/test-pg-a87d683b-b297-47eb-9cd4-0a0761701384",
+      "process_refs": [],
+      "task": "conference-sms-1575019978305044612"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 802804,
+      "kind": "database",
+      "observed_allocated_bytes": 220221440,
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/catalog-test-271d933d-4056-4c82-9884-a2f9632bea7e",
+      "process_refs": [],
+      "task": "conference-sms-1575019978305044612"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1092427,
+      "kind": "database",
+      "observed_allocated_bytes": 192942080,
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/test-pg-b39f9742-16cb-4b03-87f4-7f691c321892",
+      "process_refs": [],
+      "task": "geizian-table-1575779090743431260"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1092428,
+      "kind": "database",
+      "observed_allocated_bytes": 220225536,
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/catalog-test-966707c5-2091-47ab-8355-cb7dc3500da2",
+      "process_refs": [],
+      "task": "geizian-table-1575779090743431260"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1093427,
+      "kind": "database",
+      "observed_allocated_bytes": 263557120,
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/ui-test-3d29e1ea-03fa-4b21-ad5a-46278676539b",
+      "process_refs": [],
+      "task": "geizian-table-1575779090743431260"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1079395,
+      "kind": "database",
+      "observed_allocated_bytes": 263553024,
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/ui-test-bcc8285a-6497-4837-85f4-09f61b9a76d9",
+      "process_refs": [],
+      "task": "payment-party-filter-1575374541897601075"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1078403,
+      "kind": "database",
+      "observed_allocated_bytes": 220225536,
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/catalog-test-6a6023f3-aa51-459f-a8c3-2adf04cf425f",
+      "process_refs": [],
+      "task": "payment-party-filter-1575374541897601075"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1078402,
+      "kind": "database",
+      "observed_allocated_bytes": 192942080,
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/test-pg-8e0e31c1-1881-45ee-af33-2d69f61027d0",
+      "process_refs": [],
+      "task": "payment-party-filter-1575374541897601075"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1095996,
+      "kind": "database",
+      "observed_allocated_bytes": 192942080,
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/test-pg-c4b7a09e-3328-45f5-b2f2-6156f613b49c",
+      "process_refs": [],
+      "task": "salary-brl-1575923939899875581"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1077932,
+      "kind": "database",
+      "observed_allocated_bytes": 263553024,
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/ui-test-01b90f58-8db3-458f-9480-a0a94f2db33e",
+      "process_refs": [],
+      "task": "salary-brl-1575923939899875581"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1095997,
+      "kind": "database",
+      "observed_allocated_bytes": 220225536,
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/catalog-test-fbd73f1a-7cff-4386-98fa-768c935ecc7d",
+      "process_refs": [],
+      "task": "salary-brl-1575923939899875581"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 14,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/scope.json"
+        },
+        {
+          "line": 245,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/inherited-reference-matrix.json"
+        },
+        {
+          "line": 104,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/owner-relative-selector-review.json"
+        },
+        {
+          "line": 216,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 218,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 455,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 94,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 96,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 46,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/classification-final.json"
+        },
+        {
+          "line": 592,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/operational-units.json"
+        },
+        {
+          "line": 190,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 193,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 183,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 185,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 473,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 48,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/active-review-final.json"
+        },
+        {
+          "line": 647,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/reference-matrix-collected.json"
+        },
+        {
+          "line": 183,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 185,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 473,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 43,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/review-final.json"
+        },
+        {
+          "line": 31,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/prepare.py"
+        },
+        {
+          "line": 24,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/generator-lineage.json"
+        },
+        {
+          "line": 107,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/classification-final.json"
+        },
+        {
+          "line": 183,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 185,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 473,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 25892,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 27284,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28588,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28596,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28604,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28612,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28620,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28628,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28636,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 32243,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 664,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/operational-units.json"
+        },
+        {
+          "line": 190,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 193,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1124759,
+      "kind": "database",
+      "observed_allocated_bytes": 220184576,
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/catalog-test-b0e0d254-69b9-4920-b47b-34b8c4e36568",
+      "prior_consumer_hold": "preserve_verification_consumer",
+      "process_refs": [],
+      "task": "charge-date-1571201800063680562"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 15,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/scope.json"
+        },
+        {
+          "line": 260,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/inherited-reference-matrix.json"
+        },
+        {
+          "line": 88,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/owner-relative-selector-review.json"
+        },
+        {
+          "line": 228,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 230,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 453,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 107,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 109,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 52,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/classification-final.json"
+        },
+        {
+          "line": 508,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/operational-units.json"
+        },
+        {
+          "line": 207,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 210,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 195,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 197,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 471,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 46,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/active-review-final.json"
+        },
+        {
+          "line": 662,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/reference-matrix-collected.json"
+        },
+        {
+          "line": 195,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 197,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 471,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 41,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/review-final.json"
+        },
+        {
+          "line": 31,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/prepare.py"
+        },
+        {
+          "line": 22,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/generator-lineage.json"
+        },
+        {
+          "line": 116,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/classification-final.json"
+        },
+        {
+          "line": 195,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 197,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 471,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 25804,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 26012,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28524,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28532,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28540,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28548,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28556,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28564,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28572,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28580,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 32242,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 520,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/operational-units.json"
+        },
+        {
+          "line": 207,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 210,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1310749,
+      "kind": "database",
+      "observed_allocated_bytes": 263520256,
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/ui-test-24e515b2-4814-4c6a-8ef6-907660d53ffa",
+      "prior_consumer_hold": "preserve_verification_consumer",
+      "process_refs": [],
+      "task": "charge-date-1571201800063680562"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 16,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/scope.json"
+        },
+        {
+          "line": 275,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/inherited-reference-matrix.json"
+        },
+        {
+          "line": 96,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/owner-relative-selector-review.json"
+        },
+        {
+          "line": 240,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 242,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 454,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/manifest.json"
+        },
+        {
+          "line": 120,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 122,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/metadata-recheck.json"
+        },
+        {
+          "line": 58,
+          "path": "/root/mgs-agent/data/storage-pending25-1572091759247368262/classification-final.json"
+        },
+        {
+          "line": 724,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/operational-units.json"
+        },
+        {
+          "line": 224,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 227,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/postgres-clusters.json"
+        },
+        {
+          "line": 207,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 209,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 472,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/target-consumer-census-v2/manifest.json"
+        },
+        {
+          "line": 47,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/active-review-final.json"
+        },
+        {
+          "line": 684,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/reference-matrix-collected.json"
+        },
+        {
+          "line": 207,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 209,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 472,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/manifest.json"
+        },
+        {
+          "line": 42,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/review-final.json"
+        },
+        {
+          "line": 31,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/prepare.py"
+        },
+        {
+          "line": 23,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/generator-lineage.json"
+        },
+        {
+          "line": 132,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/classification-final.json"
+        },
+        {
+          "line": 207,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 209,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 472,
+          "path": "/root/mgs-agent/data/storage-local-tests-1571996311308214363/revalidated-code-baseline-1/manifest.json"
+        },
+        {
+          "line": 25788,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28420,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28428,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28436,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28444,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28452,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 28460,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 32240,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 820,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/operational-units.json"
+        },
+        {
+          "line": 241,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 244,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/postgres-clusters.json"
+        },
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1124751,
+      "kind": "database",
+      "observed_allocated_bytes": 192909312,
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/test-pg-5e82b4bf-9e73-4bc1-b01e-240dd0b82408",
+      "prior_consumer_hold": "preserve_verification_consumer",
+      "process_refs": [],
+      "task": "charge-date-1571201800063680562"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/ui-redesign-1546005809845243944/api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 810475,
+      "kind": "database",
+      "observed_allocated_bytes": 263557120,
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/ui-test-b986aeec-8927-4e10-b705-847acbe4cff7",
+      "process_refs": [],
+      "task": "sms-recharges-1575031561391439952"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1,
+          "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/ui-catalog-1546169687346249728/catalog-api-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 809484,
+      "kind": "database",
+      "observed_allocated_bytes": 220221440,
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/catalog-test-d5d4ae67-95f7-40b9-9880-5bf39dd9a11b",
+      "process_refs": [],
+      "task": "sms-recharges-1575031561391439952"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 3,
+          "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 809461,
+      "kind": "database",
+      "observed_allocated_bytes": 192937984,
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/test-pg-6e562c5a-a55a-4662-b9f5-c8b8482de1db",
+      "process_refs": [],
+      "task": "sms-recharges-1575031561391439952"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 100,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 806551,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/conference-sms-1575019978305044612/candidate/private/verified-db-backup-b3e5d7e8-2f76-472a-b77c-14d83eac276f.tar",
+      "process_refs": [],
+      "task": "conference-sms-1575019978305044612"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 604,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1093434,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/geizian-table-1575779090743431260/candidate/private/verified-db-backup-8d7d25a5-e539-4fc7-a397-98dda5ad75bc.tar",
+      "process_refs": [],
+      "task": "geizian-table-1575779090743431260"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 646,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1079402,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/payment-party-filter-1575374541897601075/candidate/private/verified-db-backup-a3d3cfe8-b8c7-4615-9d8e-60314d93b4f1.tar",
+      "process_refs": [],
+      "task": "payment-party-filter-1575374541897601075"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1164,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 1095986,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/salary-brl-1575923939899875581/candidate/private/verified-db-backup-ebc91c5e-64e1-4ee9-b21b-d54a9ba5d4fe.tar",
+      "process_refs": [],
+      "task": "salary-brl-1575923939899875581"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1269,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4782,
+          "path": "/root/mgs-agent/data/storage-rollback-dumps-1572270579850153987/manifest.json"
+        },
+        {
+          "line": 9637,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/finance-final/manifest.json"
+        },
+        {
+          "line": 334,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/large-files.json"
+        },
+        {
+          "line": 1560,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 18155,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/manifest.json"
+        },
+        {
+          "line": 1557,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 3077,
+          "path": "/root/mgs-agent/data/storage-finance-archives-1572257170626580601/manifest.json"
+        },
+        {
+          "line": 25092,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 1239,
+          "path": "/root/mgs-agent/data/storage-system-review-1571271327648587799/metadata-inventory.json"
+        },
+        {
+          "line": 424,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/large-files.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 849002,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/verified-db-backup-46e32259-786a-4a9d-9372-aa65e690e8a7.tar",
+      "process_refs": [],
+      "task": "charge-date-1571201800063680562"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 1276,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4801,
+          "path": "/root/mgs-agent/data/storage-rollback-dumps-1572270579850153987/manifest.json"
+        },
+        {
+          "line": 9653,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/finance-final/manifest.json"
+        },
+        {
+          "line": 329,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/large-files.json"
+        },
+        {
+          "line": 1564,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles-v2.json"
+        },
+        {
+          "line": 18171,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/manifest.json"
+        },
+        {
+          "line": 1561,
+          "path": "/root/mgs-agent/data/storage-consolidated-review-1572313312987979957/unit-content-roles.json"
+        },
+        {
+          "line": 3096,
+          "path": "/root/mgs-agent/data/storage-finance-archives-1572257170626580601/manifest.json"
+        },
+        {
+          "line": 25084,
+          "path": "/root/mgs-agent/data/storage-remainder-review-1571661469475672075/metadata-inventory.json"
+        },
+        {
+          "line": 1231,
+          "path": "/root/mgs-agent/data/storage-system-review-1571271327648587799/metadata-inventory.json"
+        },
+        {
+          "line": 419,
+          "path": "/root/mgs-agent/data/storage-reaudit-1571983565292441731/large-files.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 848506,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/charge-date-1571201800063680562/candidate/private/verified-db-backup-abab4f4f-5752-4582-bab3-a585f4253908.tar",
+      "process_refs": [],
+      "task": "charge-date-1571201800063680562"
+    },
+    {
+      "device": 2049,
+      "facts": [
+        {
+          "line": 2277,
+          "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json"
+        },
+        {
+          "line": 4,
+          "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/integration-evidence.json"
+        }
+      ],
+      "gates_ok_for_deletion": false,
+      "inode": 811577,
+      "kind": "restore_archive",
+      "observed_allocated_bytes": 193290240,
+      "path": "/root/mgs-agent/apps/finance-system/private/sms-recharges-1575031561391439952/candidate/private/verified-db-backup-3191655e-abaa-4130-8a84-a04c83c5d794.tar",
+      "process_refs": [],
+      "task": "sms-recharges-1575031561391439952"
+    }
+  ],
+  "financial_candidate_inventory_note": "Subset of producer-named roots with prior held paths excluded; no members authorized or qualified for deletion solely by this receipt; retain three older verification-consumer overlaps and any remaining provenance/dependencies.",
+  "hostinger": {
+    "listed_provider_backups": [
+      62391069,
+      61283117
+    ],
+    "snapshot_present": false,
+    "snapshot_write_in_current_catalog": false,
+    "vm": 1767265
+  },
+  "literal_search_max_file_bytes": 3145728,
+  "previous_completed_lots_not_reopened": [
+    "three_local_test_roots_1571996311308214363",
+    "storage-consolidated-1578125391762170008",
+    "isolated_delete_canary_1578227265899335800"
+  ],
+  "process_read_errors": [],
+  "recurring_changes": 0,
+  "source_message_id": "1578233919604793365",
+  "status": "qualification_only_no_destructive_manifest"
+}

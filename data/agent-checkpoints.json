@@ -9969,12 +9969,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Concluir só #61791 via executor escopado já em andamento, com efeitos nativos delimitados e sem purge global. Refinar alternativas específicas revisadas sem texto e liberar só após QA visual; manter trabalho local separado de publicação. Não abrir ondas antes do piloto nem repetir renovações/cache.",
-      "objective": "Concluir piloto original de 30 e só então ondas restantes, total vigente 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/photo-020-apply-1578222853952634982/followup-sheet-readback-v1.json",
-      "state": "7 artigos em produção nas categorias; 0 integrais. css #1349/#1352 validado e anúncios fora do recorte. #61791 manteve #61790, yoast 83/90; bloqueio da primeira rota antes do upload e sem writes, seis linhas de pendências relidas. dez novas suítes locais e duas fotos de #016 inspecionadas, sem liberação dessas variantes.",
+      "next_step": "Integrar somente efeitos confirmados dos escritores ativos; manter #003 sem disputa com o escritor atual Finance TopFeed, continuar revisão das imagens em falta e QA. Não reproduzir os primeiros ensaios bloqueados, não abrir onda após piloto enquanto QA incompleto.",
+      "objective": "Concluir as três frentes ativas de publicação do piloto e correções em paralelo; 30 piloto antes do saldo 212",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/photo-020-apply-guarded-1578222853952634982/editorial-receipts-sheet-readback-v2.json",
+      "state": "último baseline integrado 7 publicados, 0 integrais. frentes novas #006/#005, #015 e #011 em execução independente; pt #022/#023/#026 preflights somente leitura. nova foto #003 aprovada com verificação de bytes, sem upload e pronta após writer topfeed corrente. #61791 permanece com imagem #61790 e notas 83/90 na segunda tentativa; nenhum upload. timestamp orgânico de analytics do batch save isolado por prova, sem alteração de configuração ou cleanup global, terceira execução estreita enfileirada. planilha relida.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T02:10:07+00:00"
+      "updated_at": "2026-12-04T02:23:08+00:00"
     },
     {
       "agent": "atena",
@@ -12979,12 +12979,12 @@
     {
       "agent": "zeus",
       "id": "storage-recovery-plan-1578113916091891743",
-      "next_step": "Preparar um único pacote de prevenção dos produtores reais: testes, evidência de preparação e cópias de backup; validar regressão, rollback e observação, mantendo os lotes antigos concluídos. Uma confirmação crítica somente na ativação do escopo recorrente congelado.",
-      "objective": "Auditar produtores do Financeiro e preparar prevenção automática de acúmulo",
-      "source": "/root/mgs-agent/context/finance-storage-prevention-audit-1578231331949912107.md",
-      "state": "auditoria_produtores_concluida_prevencao_nao_ativada",
+      "next_step": "Validar geração externa exata e cobertura por classe; não repetir os lotes já apagados. Congelar manifesto único de alvos locais e pedir confirmação crítica; snapshot pontual no hPanel somente junto da janela. Nenhuma exclusão recorrente nem novo agendamento autorizados por este checkpoint.",
+      "objective": "Consolidar backups locais e preparar descarte seguro do Financeiro sem comprometer funcionamento ou histórico",
+      "source": "/root/mgs-agent/context/backup-consolidation-preflight-1578233919604793365.md",
+      "state": "substituto_a_validar_antes_do_manifesto_consolidado",
       "thread_id": "1577695660730486892",
-      "updated_at": "2026-12-04T02:12:45+00:00"
+      "updated_at": "2026-12-04T02:24:12+00:00"
     },
     {
       "agent": "ares",
@@ -13628,5 +13628,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T02:12:45+00:00"
+  "updated_at": "2026-12-04T02:24:12+00:00"
 }
