@@ -1,6 +1,6 @@
 # Cross-agent session policy cutover
 
-Use this procedure when a runtime/config change is already deployed, but a gate requires proof that a **new Atena/Ares Discord session** loaded the current policy. This is validation-only coordination, not production work.
+Use this procedure to verify policy adoption in an Atena/Ares Discord session after deployment. For a continuing thread, start with **Preserve-history refresh gate**; use a new session only when the validation requires one. A validation turn does not authorize production work.
 
 ## Preconditions
 
@@ -42,6 +42,8 @@ If either agent is false or missing, leave the gate open, report the exact missi
 Before recommending a controlled context reload without restart or reset, prove that the installed owner exposes that exact operation and that it rebuilds the live session's stable prompt.
 
 When the installed Hermes provides `sessions refresh-prompts`, prefer its session-scoped native path over `/new`: run `hermes -p <profile> sessions refresh-prompts --session <exact_session_id> --json` after the authorized source/SOUL update. Inspect the deployed help and `agent/prompt_refresh.py` first. It records an epoch and rebuilds on the next turn; the successful command alone does not prove adoption. Preserve a hash of existing transcript rows, deliver only the already-authorized correction/validation turn, then require the same session ID, unchanged prior transcript rows, `model_config.prompt_refresh_epoch` at least the requested epoch, the exact new policy in the resolved stored prompt, and the expected agent response. Do not omit `--session` unless a profile-wide refresh was explicitly authorized. No gateway restart, SQL prompt rewrite, route reset or context deletion is required for this native path. Do not promise it from the existence of cache eviction, `/compress`, `/reload-mcp`, or a fresh-session loader. A detached gateway `/compress` may deliberately preserve the seeded old prompt, and a gateway restart alone may restore that snapshot. Asking the model to reread SOUL adds conversational evidence but does not prove replacement of the frozen stable prompt. If only a fresh-session boundary is validated and the approved scope excludes reset/rotation, preserve the session and report the exact capability gap before proposing a different cutover. Never emulate refresh by toggling model/workspace, rewriting session SQL directly, or resetting routes behind the user's back.
+
+Once the requested epoch and policy text are present, stop diagnosing refresh. For any remaining refusal, inspect the action-specific command and its actual return in that session. A fresh prompt proves policy adoption, not that the tool accepts the shape of the request (for example, a batch instead of a single item). Report separately what the session loaded, what the tool accepted, and what it executed; do not recommend a restart to fix a tool contract.
 
 ## Fleet-wide Discord route cutover
 

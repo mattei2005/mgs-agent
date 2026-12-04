@@ -3702,6 +3702,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ARES-SHEIN-LP-BATCH-1578479940666659029",
+      "next_step": "Confirmação específica para superseder apenas a proibição de lote na Política 3. Caso G002–G006: um pedido futuro, modelo existente G001, copiar só título/pergunta sobre a SH2-base de cada gestor e publicar apenas novos slugs, após prévia do lote e validação item a item. Modelo e cinco bases HTTP 200; cinco destinos HTTP 404. Não reexecutar a mensagem 1578479650256982046 e não publicar durante a habilitação.",
+      "objective": "Habilitar Ares a processar um pedido em lote de novas variantes SHEIN no mesmo site MGS já autorizado, preservando validação por gestor e sem publicar antes de novo pedido.",
+      "source": "discord:1576793090860126259#1578479940666659029; discord:1576793090860126259#1578479650256982046; context/security-policies.md",
+      "state": "blocked_critical_confirmation",
+      "thread_id": "1576793090860126259",
+      "updated_at": "2026-12-04T18:36:52+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ARES-SHEIN-LP-VARIANT-1578452040483475517",
       "next_step": "Nenhuma ação humana ou novo write. Publicação única pelo runtime Ares, request 4221f3fcb7cd2ce9d5d379cb, WP ID 72362d45-01b5-40a4-9546-c4f60227cf78, HTTP 200. DOM mobile, texto literal, CTAs e parâmetro de teste validados; os bytes públicos de sh2-g001 e sh2-1-g001 foram preservados. Check geral distingue decisão da publicação e não exige SB. Novos pedidos autorizados seguem com Ares sem aprovação Zeus por variante.",
       "objective": "Habilitar cópia com título e pergunta no publicador restrito do Ares e entregar sh2-2-g001.",
@@ -13798,5 +13808,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T18:19:57+00:00"
+  "updated_at": "2026-12-04T18:36:52+00:00"
 }
