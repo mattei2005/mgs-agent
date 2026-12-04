@@ -4,9 +4,9 @@
       "agent": "zeus",
       "id": "BACKUP-RETIREMENT-1578404835324334152",
       "objective": "Excluir somente os 136 arquivos dos cinco pontos apresentados, preservando Dash, agentes e recuperação recente.",
-      "state": "prepared_awaiting_final_critical_confirmation; zero deletions; exact manifest cfa8f8c4629ded47ba9af4c3ed4ee85854c53ac2a6c7cc9e1189bf4931d087c6;136files10498101248bytes;preflightPASS; no process refs;31retainedfileshashed;SafetyarchivePASS;latestHermesactivationverified",
-      "next_step": "Aguardar confirmação crítica da pergunta com o hash do lote. O pedido1578404835324334152 antecedeu essa pergunta e não substitui a confirmação adicional AGENT.md. Depois: ler pergunta+resposta nativas, registrar final-approval.json com hashes atuais selados, rodar executor único execute.py, validar journal/ausência/preservação/serviços/Dash e concluir inventário/audit/REPORT. Não perguntar terceira vez se lote inalterado. Histórico cutover failed1577938928885960705 reconciliado com rollback e sucessor1578057603550814320; não resetar/reiniciar.",
-      "source": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/manifest.json",
+      "state": "completed_validated; confirmação1578409468805521420 executada uma vez;136/136 arquivos ausentes e journal exato;10498076672bytes liberados observados;31hashes protegidos iguais;pastas preservadas;Safety tar PASS;Dash/PostgreSQL e3agentes+Router mesmosPIDs;HTTP200;REPORT1578410284912091259 relido;resultadoSHA2565deeb9146f33f92bbb8025a918f7b47342e826cf5a015db56393ee0f3c8e22e1",
+      "next_step": "Nenhuma ação humana nem exclusão pendente deste lote. Gate anterior explicitamente supersedido pela execução validada. Não repetir executor: start marker bloqueia replay. Preservar históricos e recibos; futuras limpezas exigem escopo próprio. Sem alteração de retenção, cron ou runtime.",
+      "source": "/root/.hermes/profiles/zeus/artifacts/backup-retirement-1578404835324334152/final-result.json",
       "thread_id": "1578246901164150859"
     },
     {
