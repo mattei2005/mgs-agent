@@ -48,6 +48,17 @@ class ScopedRelease(unittest.TestCase):
         for altered in (b.replace(b'Try now?',b'Wrong'),b.replace(b'Try &amp;',b'T&#8203;ry &amp;'),b+b'<title>Duplicate</title>'):
             with self.assertRaises(pub.Denied): proof(altered,'2',copy)
 
+    def test_batch_parses_natural_range_and_preserves_each_manager(self):
+        text = f'<@1508864261504630925>\n\n{B}\n\nfaca essa pra todos os gestores, g002 ate o g006'
+        request = pub.batch_request(text, {H})
+        self.assertEqual(request['managers'], ['g002','g003','g004','g005','g006'])
+        self.assertEqual(request['items'][0], (f'https://{H}/quiz/us/sh2-g002/',f'https://{H}/quiz/us/sh2-1-g002/'))
+        self.assertEqual(request['items'][-1][1],f'https://{H}/quiz/us/sh2-1-g006/')
+        for bad in (text+' e edita as anteriores', text.replace('g002 ate o g006','g001 ate g006'),
+                    text.replace('g006','g007'), text.replace('g002 ate o g006','g006 ate g002'),
+                    text.replace(B,B+'?x=1'), text.replace(B,B.replace(H,'elsewhere.invalid'))):
+            with self.subTest(bad=bad), self.assertRaises(pub.Denied): pub.batch_request(bad,{H})
+
     def test_denials(self):
         for source,target,action in [
             (A,B,'não publica'), (A,B,'exemplo de copia'), (A,B+'?x=1','cria'),
