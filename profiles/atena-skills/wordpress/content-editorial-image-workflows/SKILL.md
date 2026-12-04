@@ -79,6 +79,7 @@ Use este fluxo somente quando o contrato do produto permitir branding e pedir o 
 - **Estado da imagem lido em clone:** use a cópia do corpo apenas para excluir widgets e extrair texto. Leia `currentSrc`, `complete`, `naturalWidth` e geometria no nó real conectado à página; uma imagem clonada pode estar sem recurso selecionado ou ainda carregando, produzindo falsa reprovação. Preserve o diagnóstico e refaça a observação sem reupload, alteração de `src` ou eventos artificiais.
 - **Imagem impactante mas suja:** contraste e golden hour não compensam artefatos grandes ou texto estranho.
 - **Comparação sem critério:** avaliar impacto visual e segurança de publicação separadamente.
+- **Restrição do prompt não é, por si só, critério editorial:** quando um revisor barrar um arquivo por desvio de uma tática interna de composição, compare o desvio com o briefing literal. Só superseda a decisão com revisão responsável do JPEG exato (visão cega, zoom nativo e comparação do lote), ausência comprovada do defeito que a tática buscava evitar e vínculo inequívoco com a cena do artigo. Preserve o recibo anterior e registre o novo hash, motivo e ALT factual; isso nunca dispensa uma exigência que veio do briefing.
 
 ## QA de lotes e regeneração
 
