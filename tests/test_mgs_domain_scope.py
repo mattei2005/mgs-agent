@@ -157,5 +157,55 @@ class DomainScopeTests(unittest.TestCase):
         self.assertEqual(result.stdout.strip(), "MGS domain scope is unavailable; operation denied.")
 
 
+class PublicSheinLpExceptionTests(unittest.TestCase):
+    def test_exception_denies_other_routes_agents_and_authorities_before_http(self):
+        from unittest.mock import patch
+        s = importlib.util.spec_from_file_location("domain_scope_lp_test", SCRIPT)
+        assert s is not None and s.loader is not None
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        d = m.load_registry(PRODUCTION)
+        url = "https://lp-yolo.com/quiz/us/sh2-g001/"
+        with patch.object(m, "build_opener") as opener:
+            for agent, target in [("atena", url), ("ares", url + "?action=update"),
+                                  ("ares", "https://lp-yolo.com/wp-admin/"),
+                                  ("ares", url.replace("lp-yolo.com", "www.lp-yolo.com")),
+                                  ("ares", url.replace("lp-yolo.com", "user@lp-yolo.com")),
+                                  ("ares", url.replace("lp-yolo.com", "lp-yolo.com:443")),
+                                  ("ares", url.replace("g001", "g007")),
+                                  ("ares", url.replace("https://", "http://"))]:
+                with self.subTest(agent=agent, target=target):
+                    self.assertIsNone(m.read_public_shein_lp(target, d, agent))
+            opener.assert_not_called()
+        for agent in ("ares", "atena"):
+            self.assertIsNone(m.allowed_domain(url, d, agent))
+        self.assertNotIn("lp-yolo.com", m.domains_for_agent(d, "ares"))
+        self.assertEqual(m.public_shein_lp_host(url, d, "ares"), "lp-yolo.com")
+
+    def test_exception_uses_get_and_reports_disclaimer_location_without_raw_html(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from urllib.request import Request
+        s = importlib.util.spec_from_file_location("domain_scope_lp_fetch_test", SCRIPT)
+        assert s is not None and s.loader is not None
+        m = importlib.util.module_from_spec(s)
+        s.loader.exec_module(m)
+        url = "https://lp-yolo.com/quiz/us/sh2-g001/"
+        with patch.object(m, "build_opener") as opener:
+            client = opener.return_value
+            response = client.open.return_value.__enter__.return_value
+            response.status = 200
+            response.headers = {"Content-Type": "text/html; charset=UTF-8"}
+            response.read.return_value = b'<footer class="mgs-dq-footer"><a>Disclaimer</a><p class="mgs-dq-footer-disclaimer">Example notice</p></footer>'
+            result = m.read_public_shein_lp(url, m.load_registry(PRODUCTION), "ares")
+            request = client.open.call_args.args[0]
+            self.assertEqual((request.full_url, request.get_method()), (url, "GET"))
+            redirect = opener.call_args.args[0]
+            self.assertIsNone(redirect.redirect_request(Request(url), BytesIO(), 302, "Found", {}, "https://outside.invalid/"))
+        self.assertEqual(result['http_status'], 200)
+        self.assertTrue(result['footer_disclaimer_text_present'])
+        self.assertNotIn('Example notice', json.dumps(result))
+
+
 if __name__ == "__main__":
     unittest.main()

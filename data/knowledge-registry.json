@@ -3954,6 +3954,24 @@
       "updated_at": "2026-11-15T00:17:51+00:00"
     },
     {
+      "canonical_key": "policy.ares.lp-yolo.public-shein-lp-read",
+      "canonical_source": "context/security-policies.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "security",
+      "effective_at": "2026-12-04T14:40:28+00:00",
+      "id": "ARES-LP-YOLO-PUBLIC-READ-1578420733250375757",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei / Zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Ares pode verificar somente rotas SHEIN públicas de lp-yolo.com via GET restrito; sem edição ou administração",
+      "updated_at": "2026-12-04T14:46:05+00:00"
+    },
+    {
       "canonical_key": "ares.creative.manager-folder-delivery",
       "canonical_source": "data/ares/creative-ops/manager-delivery-policy.json",
       "consumers": [
@@ -14696,6 +14714,24 @@
       "updated_at": "2026-10-22T13:18:38+00:00"
     },
     {
+      "canonical_key": "acquisition.shein.landing-pages.ownership",
+      "canonical_source": "context/acquisition.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "acquisition.shein",
+      "effective_at": "2026-12-04T14:42:51+00:00",
+      "id": "MGS-SHEIN-LP-OWNERSHIP-1578421332365017249",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei / Zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "LPs SHEIN criadas pela MGS são ativos próprios; inventário exato não concede leitura nem publicação",
+      "updated_at": "2026-12-04T14:48:59+00:00"
+    },
+    {
       "canonical_key": "sites.portfolio.classification",
       "canonical_source": "context/sites.md",
       "consumers": [
@@ -18959,5 +18995,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:39:09+00:00"
+  "updated_at": "2026-12-04T14:48:59+00:00"
 }

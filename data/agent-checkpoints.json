@@ -4271,6 +4271,16 @@
     },
     {
       "agent": "zeus",
+      "id": "DISK-AUDIT-1578421974219100382",
+      "next_step": "Censo fresco inode-aware por filesystem na VPS; censo remoto separado da Dash/backups/testes; resolver consumidores, geração e recuperação; separar elegível, condicionado e protegido. Não reutilizar os136 removidos nem autorização anterior. Entregar auditoria consolidada sem pedir continua; qualquer novo descarte requer manifesto e confirmação próprios.",
+      "objective": "Nova auditoria somente leitura dos arquivos/resíduos/backups em toda a VPS dos agentes e no escopo da Dash no MatteiInc01, após o lote136 já concluído.",
+      "source": "discord:1578246901164150859/1578421974219100382",
+      "state": "in_progress; read-only inventory and semantic qualification; no new deletion authorized",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-04T14:47:40+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "DR-ACK-RECOVERY-1568739342510325877",
       "next_step": "Aguardar autorização explícita para recuperação única somente do ACK; reler mesmo ID/key/intent antes de executar; preservar agenda/credenciais e não refazer backup. Evidência reports/dr-ack-investigation-1568739342510325877.json",
       "objective": "Reconciliar backup horário e recuperar somente ACK do arquivo 1F8xXQYo22kP5ptjt451V3uJTqvSj-voc sem upload duplicado",
@@ -4690,12 +4700,12 @@
     {
       "agent": "zeus",
       "id": "LP-YOLO-ARES-DOMAIN-1578419757063868529",
-      "next_step": "Vínculo canônico validado; SH2 G001 HTTP 200 sem texto inline, inclusive index.html. Candidato KCI-7a5a5058373ed918: aguardar confirmação da exceção restrita para Ares verificar as quizzes, sem SB/WordPress/CDN/DNS/Meta/Atena. Preservar o gate e a produção até decisão aplicável.",
-      "objective": "Registrar vínculo MGS de lp-yolo.com e delimitar o pedido de liberação do Ares.",
-      "source": "discord:1576793090860126259#1578419757063868529; context/acquisition.md",
-      "state": "blocked_critical_scope_confirmation",
+      "next_step": "Sem ação humana pendente. 18/18 GET públicos HTTP 200; V2 0/6 com texto no rodapé, 6/6 com link Disclaimer; sem alterações no site ou cache. No próximo turno da sessão de origem, o Hermes aplica a recarga de prompt epoch 2 preservando a sessão. Candidato KCI-7a5a5058373ed918 resolvido pela política ativa ARES-LP-YOLO-PUBLIC-READ-1578420733250375757.",
+      "objective": "Autorizar apenas a verificação pública pelo Ares das LPs SHEIN de lp-yolo.com, domínio de entrada do Yolokfx.",
+      "source": "discord:1576793090860126259#1578420733250375757; context/security-policies.md; data/mgs-domain-scope.json#/public_shein_lp_read",
+      "state": "enabled_read_only_validated",
       "thread_id": "1576793090860126259",
-      "updated_at": "2026-12-04T14:39:45+00:00"
+      "updated_at": "2026-12-04T14:47:40+00:00"
     },
     {
       "agent": "zeus",
@@ -8365,6 +8375,16 @@
       "state": "completed",
       "thread_id": "1558159785843499109",
       "updated_at": "2026-10-09T21:52:08+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-SHEIN-LP-OWNERSHIP-1578421332365017249",
+      "next_step": "Documentação concluída e auditada: MGS-SHEIN-LP-OWNERSHIP-1578421332365017249; REPORT-INFRA 1578423209638756576 verificado. Publicação sh2-1-g001 (pedido 1578420992911474885) não integra este handoff e não foi executada; leitura pública retornou 404.",
+      "objective": "Documentar a decisão de propriedade das LPs SHEIN criadas pela MGS e reconciliar os hosts confirmados sem alterar permissões.",
+      "source": "discord:1185714635991679006/1578420167635898573/1578421332365017249",
+      "state": "completed",
+      "thread_id": "1578420167635898573",
+      "updated_at": "2026-12-04T14:50:31+00:00"
     },
     {
       "agent": "zeus",
@@ -13698,5 +13718,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T14:39:45+00:00"
+  "updated_at": "2026-12-04T14:50:31+00:00"
 }

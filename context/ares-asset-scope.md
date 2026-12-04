@@ -12,6 +12,14 @@ A operação MGS do Ares é exclusivamente sobre contas de anúncio da BM Digita
 
 O app `minibot` (`1299247318762949`) permanece autorizado como dependência técnica, inclusive quando seu proprietário é outro portfólio. Ownership, aprovação, credencial ou capacidade técnica desse app não autorizam leitura/operação de contas, sites ou inventários do portfólio proprietário. Não revogar app, tokens ou permissões Meta neste cutover.
 
+### LPs SHEIN próprias: propriedade não é permissão operacional
+
+A decisão de Rodolfo `1578421332365017249` e o inventário por host estão em [`context/acquisition.md`](acquisition.md#propriedade-e-escopo-das-lps-shein). Para um ativo próprio já comprovado, não explicar uma negativa do gate como se o ativo não pertencesse à MGS; identificar a ação que não foi autorizada. A decisão não altera o catálogo SB, o checker, as rotas públicas autorizadas nem a autoridade para publicar ou administrar um site.
+
+## Exceção de verificação pública — lp-yolo.com
+
+Autoridade `discord:1576793090860126259#1578420733250375757`. A operação `public-shein-lp-read` permite ao Ares verificar, para solicitante já autorizado, somente as 18 rotas públicas V1–V3 G001–G006 do domínio de entrada do Yolokfx. Executar `/root/mgs-agent/scripts/mgs-domain-scope.py read-shein-lp --agent ares https://lp-yolo.com/quiz/us/sh2-g001/` (usar a rota exata solicitada). GET HTTPS sem seguir redirects; domínio, rotas e método confinados ao helper. É uma exceção à exigência do catálogo SB somente para essa leitura; não autoriza edição, cache, acesso administrativo, navegação fora das rotas, alterações DNS/CDN, Atena, Meta ou cadastro de publisher. `check`, `list`, `filter` e catálogos mantêm o escopo anterior.
+
 ## URL de destino como dado de campanha Meta
 
 Decisão vigente de Rodolfo Mattei: pedido `1571217766256742420`, confirmação crítica `1571230350749859881`, thread `1571217766256742420`. Supersede a leitura anterior que equiparava automaticamente URL de anúncio a operação sobre domínio; não amplia cadastro de sites, contas Meta nem escopo da Atena. Regra de segurança correspondente: `context/security-policies.md`, Política 3, exceção Ares.

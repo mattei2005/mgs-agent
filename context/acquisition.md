@@ -69,9 +69,21 @@ O readback desta expansão substitui a descrição antiga limitada a V1/V2 G002 
 
 Mavroa e BoostingEcon operam `mgs-direct-quiz` v1.2.1 com idioma espanhol explícito e treze rotas físicas validadas em cada site. WordPress é mantido apenas como plano de controle para edição, duplicação e publicação.
 
+### Propriedade e escopo das LPs SHEIN
+
+Rodolfo Mattei determinou em [04/12/2026](https://discord.com/channels/1185714635991679006/1578420167635898573/1578421332365017249): **toda landing page SHEIN criada pela MGS é um ativo próprio da MGS**. A propriedade da página não depende de cadastro como publisher na Smart Bidding e não equivale à propriedade do domínio que a hospeda sem evidência independente. Não inferir propriedade a partir de marca SHEIN, URL em anúncio, nome parecido ou hospedagem compartilhada.
+
+Inventário positivo dos hosts já comprovados nesta operação, por correspondência exata:
+
+- **Sites com quizzes próprios e já no escopo geral do Ares via catálogo SB:** `boostingecon.com`, `escalatepower.com`, `growpowerhub.com`, `mavroa.com`, `vizioid.com`, `yolokfx.com`. O cadastro existente não autoriza por si só publicar quizzes.
+- **Domínio de entrada do Yolokfx:** `lp-yolo.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares; permanece somente a exceção `public-shein-lp-read` para as 18 rotas já autorizadas. Não inclui variantes novas nem publicação.
+- **Domínio de entrada do Mavroa:** `lp-mav.com`, próprio MGS; não é um novo publisher SB. Fora do gate geral do Ares e sem a exceção `public-shein-lp-read`.
+
+Para novos hosts, comprovar a implantação ou o vínculo de propriedade e reconciliar o host exato neste inventário antes de classificá-lo. Não incluir wildcard, subdomínio implícito, alias novo ou publisher por inferência. O inventário não concede acesso: leitura, publicação, WordPress e infraestrutura continuam sujeitos à autoridade da ação específica e aos gates vigentes em `context/ares-asset-scope.md` e `context/security-policies.md`.
+
 ### Domínio de entrada exclusivo — lp-yolo.com
 
-Rodolfo confirmou nesta thread (`discord:1576793090860126259#1578419757063868529`) que `lp-yolo.com` é parte da operação MGS de landing pages do Yolokfx. É um domínio de entrada da mesma operação, não um publisher distinto na Smart Bidding. Esta confirmação de vínculo não substitui a liberação executável específica do Ares para operar o site.
+Rodolfo confirmou (`discord:1576793090860126259#1578419757063868529`) que `lp-yolo.com` é parte da operação MGS de landing pages do Yolokfx, não um publisher distinto na Smart Bidding. A confirmação crítica posterior `1578420733250375757` libera ao Ares exclusivamente a verificação pública das rotas SHEIN pelo comando `read-shein-lp`; ver `context/ares-asset-scope.md`. Não libera edição ou administração.
 
 Por instrução de Rodolfo `discord:1569723577178001430#1569743502701494457`, `lp-yolo.com` hospeda somente as quizzes SHEIN em inglês, no **MatteiInc01 (`162.55.28.178`)**, separado da instalação original de `yolokfx.com` no MatteiInc03JBF. A seleção do MatteiInc01 supersede o destino inicialmente proposto `46.4.95.117` para este domínio novo; não migra nem altera o Yolokfx original.
 

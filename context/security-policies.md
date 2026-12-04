@@ -56,9 +56,13 @@ Autoridade: Rodolfo Mattei, pedido `1571217766256742420`, confirmação crítica
 - Esta exceção não autoriza consultar ou alterar site, quiz, DNS, hospedagem, WordPress, Cloudflare, Router ou qualquer infraestrutura do destino, nem enumerar ativos externos. Se houver pedido dessas ações, aplicar os gates específicos de domínio e autoridade separadamente.
 - Permanecem identidade/permissão do solicitante, conta e partição autorizadas, gates de orçamento/estratégia/início, credenciais, billing e Critical Subset. Aceitar o campo não cria autorização de execução: exemplo ou pedido marcado como não executar permanece sem write Meta.
 
+### Exceção restrita — Ares verifica as LPs SHEIN públicas de lp-yolo.com
+
+Rodolfo confirmou a exceção em `discord:1576793090860126259#1578420733250375757`, após reconhecer o vínculo do domínio com Yolokfx em `1578419757063868529`. Esta decisão excepciona as Políticas 3 e 4 somente para leitura pública das 18 rotas SHEIN V1–V3 G001–G006 do host exato `lp-yolo.com`, por pedido de solicitante já autorizado ao Ares. Usar exclusivamente `mgs-domain-scope.py read-shein-lp --agent ares <URL-HTTPS-exata>` (GET sem redirects, autenticação ou browser). Escopo executável: `data/mgs-domain-scope.json#/public_shein_lp_read`. O `check`, `list` e `filter` gerais não dão acesso a esse host. Não inclui cache, edição, credenciais, WordPress, CDN, DNS, outros caminhos/hosts, Atena, cadastro SB nem ações de campanha.
+
 ### Regras operacionais:
 
-- Antes de qualquer lookup ou ação sobre domínio-alvo, executar `/root/mgs-agent/scripts/mgs-domain-scope.py check --agent <ares|atena> <domínio-ou-URL>`; para pedidos mistos, usar `filter` e processar somente os alvos retornados como MGS.
+- Antes de qualquer lookup ou ação sobre domínio-alvo, executar `/root/mgs-agent/scripts/mgs-domain-scope.py check --agent <ares|atena> <domínio-ou-URL>`; para pedidos mistos, usar `filter` e processar somente os alvos retornados como MGS. A verificação pública exata SHEIN acima usa somente sua operação dedicada e não muda o resultado do gate geral.
 - Pedido genérico de lista, acesso, hospedagem ou inventário retorna somente `list --agent <ares|atena>`; é proibido enumerar conta global de RunCloud, Cloudflare, WordPress, Drive ou fonte equivalente.
 - Domínio ausente, malformado ou ambíguo não dispara consulta externa. O agente não confirma existência, propriedade, relação com Rodolfo, provedor, servidor, caminho, credencial ou motivo do bloqueio.
 - A resposta de recusa deve ser somente: `Só posso tratar de domínios oficialmente registrados como pertencentes à MGS.` Não repetir o domínio bloqueado, não sugerir nomes parecidos e não revelar contagem de itens excluídos.
@@ -83,6 +87,6 @@ Autoridade: Rodolfo Mattei, confirmação `1562127427151339701`. Fonte e snapsho
 
 Ares opera somente contas de anúncio da BM Digital Trust (`155263197283282`) e, para operações sobre sites, hosts corporativos cadastrados no catálogo Smart Bidding. Executar `mgs-ares-asset-scope.py check-account` antes de consultas/escritas Meta e `mgs-domain-scope.py check --agent ares` antes de consultar/administrar domínio-alvo. URL recebida apenas como dado de destino de campanha segue a exceção da Política 3, confirmação `1571230350749859881`, sem inclusão do host no escopo de sites. Pedidos globais de produto não excepcionam os demais limites. O override positivo de Ares no registro de domínios prevalece sobre a lista geral; Atena não muda.
 
-O app minibot (`1299247318762949`) continua autorizado como dependência técnica; seu ownership em outro portfólio não autoriza contas ou domínios desse proprietário. Preservar app, credenciais, permissões, campanhas e budgets. Nenhuma alteração de permissão Meta foi autorizada neste cutover; exige confirmação separada com alvos exatos.
+A verificação pública SHEIN de `lp-yolo.com` é a exceção nominal da Política 3, sem inclusão no catálogo SB ou em permissões gerais de site. O app minibot (`1299247318762949`) continua autorizado como dependência técnica; seu ownership em outro portfólio não autoriza contas ou domínios desse proprietário. Preservar app, credenciais, permissões, campanhas e budgets. Nenhuma alteração de permissão Meta foi autorizada neste cutover; exige confirmação separada com alvos exatos.
 
 Identificadores privados não são armazenados em denylist compartilhada. Evidência completa da auditoria fica no profile Zeus. O limite documental não é isolamento de sistema operacional nem redução do alcance técnico do token.

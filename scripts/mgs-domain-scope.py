@@ -10,7 +10,9 @@ import os
 import re
 import sys
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 BASE = Path("/root/mgs-agent")
 DEFAULT_REGISTRY = BASE / "data/mgs-domain-scope.json"
@@ -18,6 +20,15 @@ VALID_AGENTS = {"ares", "atena"}
 HOST_RE = re.compile(
     r"^(?=.{1,253}\.?$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
 )
+
+
+SHEIN_LP_GRANT = {
+    "agent": "ares", "host": "lp-yolo.com", "operation": "public-shein-lp-read",
+    "authority": "discord:1576793090860126259#1578420733250375757",
+    "source": "context/ares-asset-scope.md",
+}
+SHEIN_LP_PATH = re.compile(r"/quiz/us/sh[123]-g00[1-6]/")
+MAX_LP_BYTES = 524_288
 
 
 class ScopeError(ValueError):
@@ -134,6 +145,17 @@ def validate_registry(data: dict, path: Path) -> None:
             source_text = (BASE / source).read_text(encoding="utf-8").lower()
             if any(not re.search(rf"(?<![a-z0-9.-]){re.escape(v)}(?![a-z0-9.-])", source_text) for v in values):
                 raise ScopeError("agent domain lacks affirmative scope source")
+    if "public_shein_lp_read" in data:
+        grant = data["public_shein_lp_read"]
+        if grant != SHEIN_LP_GRANT or grant["source"] not in sources:
+            raise ScopeError("invalid public SHEIN LP grant")
+        if path.resolve() == DEFAULT_REGISTRY.resolve():
+            try:
+                text = (BASE / grant["source"]).read_text(encoding="utf-8")
+            except OSError as exc:
+                raise ScopeError("public SHEIN LP scope source unavailable") from exc
+            if not all(grant[k] in text for k in ("host", "authority", "operation")):
+                raise ScopeError("public SHEIN LP grant lacks provenance")
 
 
 def domains_for_agent(data: dict, agent: str | None = None) -> list[str]:
@@ -151,6 +173,51 @@ def allowed_domain(target: str, data: dict, agent: str | None = None) -> str | N
     if data["policy"].get("allow_www_alias") and host.startswith("www.") and host[4:] in allowed:
         return host[4:]
     return None
+
+
+def public_shein_lp_host(target: str, data: dict, agent: str) -> str | None:
+    grant = data.get("public_shein_lp_read")
+    if grant is None or grant != SHEIN_LP_GRANT or agent != grant["agent"]:
+        return None
+    host = grant["host"]
+    prefix = f"https://{host}"
+    return host if target.startswith(prefix) and SHEIN_LP_PATH.fullmatch(target[len(prefix):]) else None
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def read_public_shein_lp(target: str, data: dict, agent: str) -> dict | None:
+    host = public_shein_lp_host(target, data, agent)
+    if not host:
+        return None
+    result = {"agent": agent, "allowed": True, "domain": host, "url": target}
+    request = Request(target, method="GET", headers={"User-Agent": "Mozilla/5.0", "Accept": "text/html"})
+    try:
+        with build_opener(NoRedirect()).open(request, timeout=15) as response:
+            result["http_status"] = response.status
+            if response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "text/html":
+                return {**result, "error": "unexpected_content_type"}
+            raw = response.read(MAX_LP_BYTES + 1)
+    except HTTPError as exc:
+        exc.close()
+        return {**result, "http_status": exc.code, "error": "http_status_not_ok"}
+    except (URLError, OSError):
+        return {**result, "error": "transport_failure"}
+    if len(raw) > MAX_LP_BYTES:
+        return {**result, "error": "body_over_limit"}
+    html = re.sub(r"<!--.*?-->|<script\b[^>]*>.*?</script>", "", raw.decode("utf-8", errors="replace"), flags=re.S | re.I)
+    footer = re.search(r'<footer\b[^>]*class=["\']mgs-dq-footer["\'][^>]*>(.*?)</footer>', html, re.S | re.I)
+    notice = re.search(r'<p\b[^>]*class=["\']mgs-dq-footer-disclaimer["\'][^>]*>(.*?)</p>', footer[1] if footer else "", re.S | re.I)
+    return {
+        **result,
+        "footer_markup_present": bool(footer),
+        "footer_disclaimer_text_present": bool(notice and re.sub(r"<[^>]+>", "", notice[1]).strip()),
+        "disclaimer_link_present": bool(re.search(r'href=["\'][^"\']*/disclaimer/["\']', html, re.I)),
+        "collapsible_disclaimer_present": bool(re.search(r'<div\b[^>]*\bdata-mgs-dq-disclaimer-box\b', html, re.I)),
+    }
 
 
 def emit(payload: dict, as_json: bool) -> None:
@@ -186,6 +253,10 @@ def parser() -> argparse.ArgumentParser:
     check.add_argument("target")
     check.add_argument("--json", action="store_true")
 
+    read_lp = commands.add_parser("read-shein-lp", help="Restricted public GET of a SHEIN LP; JSON only.")
+    read_lp.add_argument("--agent", required=True, choices=sorted(VALID_AGENTS))
+    read_lp.add_argument("target")
+
     filter_cmd = commands.add_parser("filter")
     filter_cmd.add_argument("--agent", required=True, choices=sorted(VALID_AGENTS))
     filter_cmd.add_argument("targets", nargs="+")
@@ -214,6 +285,13 @@ def main(argv: list[str] | None = None) -> int:
         emit({"agent": args.agent, "domains": domains_for_agent(data, args.agent)}, args.json)
         return 0
 
+    if args.command == "read-shein-lp":
+        result = read_public_shein_lp(args.target, data, args.agent)
+        if result is None:
+            emit({"agent": args.agent, "allowed": False, "message": data["policy"]["deny_response"]}, True)
+            return 3
+        emit(result, True)
+        return 5 if "error" in result else 0
     if args.command == "check":
         domain = allowed_domain(args.target, data, args.agent)
         if domain:

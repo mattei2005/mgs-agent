@@ -46,7 +46,7 @@ class AresScopeTests(unittest.TestCase):
   d=domains.load_registry(BASE/'data/mgs-domain-scope.json');a=scope.load_scope()
   self.assertEqual(domains.domains_for_agent(d,'ares'),a['domains']);self.assertEqual(len(a['domains']),60)
  def test_atena_unchanged(self):
-  d=domains.load_registry(BASE/'data/mgs-domain-scope.json');self.assertEqual(domains.domains_for_agent(d,'atena'),d['domains']);self.assertEqual(len(d['domains']),58)
+  d=domains.load_registry(BASE/'data/mgs-domain-scope.json');self.assertEqual(domains.domains_for_agent(d,'atena'),d['domains']);self.assertEqual(len(d['domains']),59)
  def test_synthetic_agent_domain_override(self):
   d={'domains':['global.test'],'agent_scopes':{'ares':{'domains':['sb-only.test']}},'policy':{'allow_www_alias':True}}
   self.assertIsNone(domains.allowed_domain('global.test',d,'ares'));self.assertEqual(domains.allowed_domain('www.sb-only.test',d,'ares'),'sb-only.test');self.assertIsNone(domains.allowed_domain('child.sb-only.test',d,'ares'));self.assertEqual(domains.allowed_domain('global.test',d,'atena'),'global.test')
