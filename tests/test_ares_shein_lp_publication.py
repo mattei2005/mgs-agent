@@ -59,6 +59,48 @@ class ScopedRelease(unittest.TestCase):
                     text.replace(B,B+'?x=1'), text.replace(B,B.replace(H,'elsewhere.invalid'))):
             with self.subTest(bad=bad), self.assertRaises(pub.Denied): pub.batch_request(bad,{H})
 
+    def test_batch_publish_previews_all_and_never_replays_verified_items(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        batch=pub.batch_request(f'{B}\nFaça essa para os gestores G002 até G004',{H})
+        batch.update(request_id='batch',historical_read_only=False)
+        profile={'version':'1.2.1','sha256':'0'*64}
+        args=SimpleNamespace(mode='publish',thread=THREAD,message=MESSAGE)
+        fields={'title':'Try samples','question':'Interested?'}
+        published={}; calls=[]; collision={'active':True}
+        def public(url,model=None,expected=None):
+            slug=url.split('/')[-2]
+            if slug.startswith('sh2-1-') and slug not in published:
+                return (404,False,'none')
+            return (200,True,'copy' if slug in published else 'base','shape')
+        def remote(mode,spec,_):
+            dest=spec['destination'];calls.append((mode,dest)); info={'source_sha256':'base','source_config_sha256':'config','copy_preview_verified':True}
+            if collision['active'] and dest.endswith('g004'):
+                raise pub.Denied('destination_owned_by_another_operation')
+            if mode=='publish':
+                assert dest not in published
+                published[dest]=spec['request_id']
+                return info | {'id':published[dest],'write_performed':True}
+            if dest in published:
+                assert spec['request_id']==published[dest]
+                return info | {'state':'already_published','id':published[dest]}
+            return info | {'state':'ready'}
+        with patch.object(pub,'reference_copy',return_value=(fields,'ref')),patch.object(pub,'public',side_effect=public),patch.object(pub,'remote',side_effect=remote),patch.object(pub,'audit'):
+            with self.assertRaisesRegex(pub.Denied,'destination_owned'): pub.run_batch(batch,profile,args)
+            self.assertFalse(any(mode=='publish' for mode,_ in calls))
+            collision['active']=False; calls.clear()
+            result,code=pub.run_batch(batch,profile,args)
+            self.assertEqual((result['state'],code),('batch_verified',0))
+            self.assertEqual(len(published),3)
+            self.assertEqual([mode for mode,_ in calls[:3]],['check']*3)
+            calls.clear()
+            result,code=pub.run_batch(batch,profile,args)
+            self.assertEqual([x['state'] for x in result['items']],['already_published_verified']*3)
+            self.assertFalse(any(mode=='publish' for mode,_ in calls))
+            batch['historical_read_only']=True; calls.clear()
+            with self.assertRaisesRegex(pub.Denied,'requires_new_human_request'):pub.run_batch(batch,profile,args)
+            self.assertEqual(calls,[])
+
     def test_denials(self):
         for source,target,action in [
             (A,B,'não publica'), (A,B,'exemplo de copia'), (A,B+'?x=1','cria'),

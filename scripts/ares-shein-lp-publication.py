@@ -78,6 +78,34 @@ def exact_pair(content, allowed, *, copy_allowed=False):
         spec['copy']=copy
     return spec, urls
 
+def batch_request(content, allowed):
+    clean=re.sub(r'^\s*<@!?1508864261504630925>\s*','',content).strip()
+    urls=URL.findall(clean)
+    if len(urls)!=1 or not re.search(r'\bg00[1-6]\b',URL.sub('',clean),re.I):
+        return None
+    exemplar=urls[0]; u=urlsplit(exemplar); route=ROUTE.fullmatch(u.path)
+    if route is None or u.netloc not in allowed or exemplar!='https://'+u.netloc+u.path:
+        raise Denied('invalid_batch_reference')
+    country,slug,model,manager=route.groups()
+    need(VARIANT_SLUG.fullmatch(slug) and re.fullmatch(r'g00[1-6]',manager),'batch_requires_numbered_reference')
+    words=unicodedata.normalize('NFKD',URL.sub('',clean).lower()).encode('ascii','ignore').decode()
+    words=' '.join(words.split())
+    phrase=r'(?:faz|faca|cria|crie|criar|replica|replique|duplica|duplique|publica|publique)(?: (?:essa|esta|a mesma|uma variante|uma versao|a variante|as variantes|em lote))* (?:para|pra) (?:todos os gestores[, :]*|os gestores[, :]*|gestores[, :]*|o intervalo[, :]*)?\s*'
+    interval=re.fullmatch(phrase+r'(g00[1-6])\s*(?:ate\s+(?:o\s+)?|a\s+|-\s*)(g00[1-6])[.!]?',words)
+    group=re.fullmatch(phrase+r'(g00[1-6](?:(?:,\s*|\s+e\s+)g00[1-6])+)[.!]?',words)
+    if interval:
+        lo,hi=(int(x[1:]) for x in interval.groups())
+        managers=[f'g{i:03d}' for i in range(lo,hi+1)]
+    elif group:
+        managers=re.findall(r'g00[1-6]',group[1])
+    else:
+        raise Denied('invalid_batch_manager_instruction')
+    need(2<=len(managers)<=5 and len(set(managers))==len(managers) and manager not in managers,'invalid_batch_manager_set')
+    base=f'https://{u.netloc}/quiz/{country}/'
+    items=[(f'{base}sh{model}-{g}/',f'{base}{slug.rsplit("-",1)[0]}-{g}/') for g in managers]
+    return {'reference':exemplar,'model':model,'managers':managers,'items':items}
+
+
 def load_registry():
     cfg=json.loads(CONFIG.read_text())
     doc=(ROOT/'context/acquisition.md').read_text().split('### Propriedade e escopo das LPs SHEIN\n',1)[1].split('\n### ',1)[0]
@@ -90,6 +118,10 @@ def load_registry():
         policy=(ROOT/'context/security-policies.md').read_text()
         need(grant['fields']==['title','question'] and 'discord:'+grant['authority_thread_id']+'#'+grant['authority_message_id'] in policy,
              'copy_scope_authority_not_verified')
+    batch=cfg.get('variant_batch')
+    if batch is not None:
+        policy=(ROOT/'context/security-policies.md').read_text()
+        need(grant and batch=={'authority_thread_id':'1576793090860126259','authority_message_id':'1578483847627276319','mode':'copy_reference_title_question'} and 'discord:'+batch['authority_thread_id']+'#'+batch['authority_message_id'] in policy,'batch_scope_authority_not_verified')
     return cfg
 
 def discord_reader():
@@ -107,7 +139,7 @@ def discord_reader():
             return json.load(response)
     return get
 
-def authority(cfg, thread, message, get):
+def authority(cfg, thread, message, get, *, publish=False):
     need(SNOWFLAKE.fullmatch(thread) and SNOWFLAKE.fullmatch(message), 'invalid_discord_ids')
     channel=get('/channels/'+thread)
     need(channel.get('guild_id')==cfg['guild_id'] and channel.get('id')==thread and channel.get('parent_id') in cfg['allowed_parent_channels'] and channel.get('type') in (11,12), 'unapproved_thread')
@@ -116,6 +148,14 @@ def authority(cfg, thread, message, get):
     # No transfer of Meta/Campaign Ops manager authority to WordPress publishing.
     need(m.get('id')==message and m.get('channel_id')==thread and author.get('id')==cfg['owner_discord_id'] and not author.get('bot') and not m.get('webhook_id'), 'requester_not_authorized_for_wordpress')
     content=m.get('content',''); grant=cfg.get('variant_copy')
+    batch=batch_request(content,cfg['site_profiles']) if cfg.get('variant_batch') else None
+    if batch is not None:
+        gate=cfg['variant_batch']
+        batch['historical_read_only']=int(message)<=int(gate['authority_message_id'])
+        need(not publish or not batch['historical_read_only'],'batch_requires_new_human_request')
+        anchor='|'.join((cfg['guild_id'],thread,message,batch['reference'],*batch['managers']))
+        batch['request_id']=hashlib.sha256(anchor.encode()).hexdigest()[:24]
+        return batch,None,profile_for(cfg,urlsplit(batch['reference']).netloc)
     pinned=(grant or {}).get('recovery',{}).get(message)
     if pinned:
         need(thread==grant['authority_thread_id'] and hashlib.sha256(content.encode()).hexdigest()==pinned['original_content_sha256'], 'pinned_copy_request_changed')
@@ -139,10 +179,15 @@ def authority(cfg, thread, message, get):
     if 'copy' in spec:
         anchor+='|'+json.dumps(spec['copy'],sort_keys=True,ensure_ascii=False,separators=(',',':'))
     spec['request_id']=hashlib.sha256(anchor.encode()).hexdigest()[:24]
-    profile=cfg['profiles'][cfg['site_profiles'][spec['host']]]
-    need((profile['node'],profile['address']) in {('01','162.55.28.178'),('03','46.4.95.117')} and re.fullmatch(r'[0-9a-f]{64}',profile['sha256']), 'unrecognized_ssh_route')
+    profile=profile_for(cfg,spec['host'])
     spec.update(version=profile['version'],baseline_class_sha256=profile['sha256'])
     return spec,urls,profile
+
+
+def profile_for(cfg,host):
+    profile=cfg['profiles'][cfg['site_profiles'][host]]
+    need((profile['node'],profile['address']) in {('01','162.55.28.178'),('03','46.4.95.117')} and re.fullmatch(r'[0-9a-f]{64}',profile['sha256']), 'unrecognized_ssh_route')
+    return profile
 
 def remote(mode,spec,profile):
     ip,node=profile['address'],profile['node']
@@ -187,11 +232,27 @@ def copy_proof(body, model, expected=None):
     return hashlib.sha256(normalize_public_variant(body)).hexdigest(), hashlib.sha256(normalize_public_variant(raw)).hexdigest()
 
 
-def public(url, model=None, expected=None):
+def public_response(url):
     p=subprocess.run(['curl','--silent','--show-error','--max-time','15','--compressed','--user-agent','Mozilla/5.0','--write-out','\n%{http_code}',url],capture_output=True,timeout=18)
     need(p.returncode==0 and len(p.stdout)<1_000_000,'public_probe_failed')
     body,status=p.stdout.rsplit(b'\n',1)
-    marker=b'MGS Direct Quiz static' in body[:600]
+    return status, body, b'MGS Direct Quiz static' in body[:600]
+
+
+def reference_copy(url,model):
+    status,body,marker=public_response(url)
+    need(status==b'200' and marker,'batch_reference_not_active_quiz')
+    observed={}
+    for key, pattern in COPY_FIELDS[:3 if model=='3' else 4]:
+        values=re.findall(pattern,body)
+        need(len(values)==1,'batch_reference_fields_missing_or_ambiguous')
+        value=html.unescape(values[0][1].decode('utf-8'))
+        need(observed.setdefault(key,value)==value,'batch_reference_fields_disagree')
+    return validate_copy(observed['title'],observed['question']),hashlib.sha256(normalize_public_variant(body)).hexdigest()
+
+
+def public(url, model=None, expected=None):
+    status,body,marker=public_response(url)
     if marker and status==b'200' and model is not None:
         full, shape=copy_proof(body,model,expected)
         return int(status),marker,full,shape
@@ -230,6 +291,58 @@ def ares_runtime_owns(proc=Path('/proc'), pid=None):
         return False
     return False
 
+def inspect_batch(batch,profile):
+    fields,fingerprint=reference_copy(batch['reference'],batch['model'])
+    rows=[]
+    for manager,(source,target) in zip(batch['managers'],batch['items'],strict=True):
+        spec,_=exact_pair(f"Cria nova variante\n{source}\n{target}\nTítulo: {fields['title']}\nPergunta: {fields['question']}",{urlsplit(source).netloc},copy_allowed=True)
+        anchor='|'.join((batch['request_id'],manager,source,target,json.dumps(fields,sort_keys=True,ensure_ascii=False)))
+        spec.update(request_id=hashlib.sha256(anchor.encode()).hexdigest()[:24],version=profile['version'],baseline_class_sha256=profile['sha256'])
+        before=public(source,batch['model']); status=public(target)[0]
+        need(before[:2]==(200,True),'batch_source_not_active_quiz:'+manager)
+        origin=remote('check',spec,profile)
+        if origin['state']=='ready':
+            need(status==404 and origin.get('copy_preview_verified'),'batch_preview_not_ready:'+manager)
+        else:
+            need(origin['state']=='already_published' and status==200 and public(target,batch['model'],fields)[3:]==before[3:],'batch_existing_variant_differs:'+manager)
+        rows.append({'manager':manager,'source':source,'destination':target,'wordpress':origin,'public_status':[200,status],'before':before,'spec':spec})
+    return fields,fingerprint,rows
+
+
+def run_batch(batch,profile,args):
+    need(args.mode=='check' or not batch['historical_read_only'],'batch_requires_new_human_request')
+    fields,fingerprint,rows=inspect_batch(batch,profile)
+    results=[{k:v for k,v in row.items() if k not in ('before','spec')} for row in rows]
+    out={'agent':'ares','allowed':True,'batch':True,'mode':args.mode,'request':batch['request_id'],'reference':batch['reference'],'thread_id':args.thread,'request_message_id':args.message,'historical_read_only':batch['historical_read_only'],'count':len(results),'items':results,'write_performed':False}
+    if args.mode=='check':
+        return out | {'state':'ready' if any(r['wordpress']['state']=='ready' for r in results) else 'already_published'},0
+    for row,result in zip(rows,results,strict=True):
+        try:
+            need(reference_copy(batch['reference'],batch['model'])==(fields,fingerprint),'batch_reference_changed')
+            base=row['wordpress']; spec=row['spec']
+            if base['state']=='ready':
+                fresh=remote('check',spec,profile)
+                need(fresh['state']=='ready' and fresh.get('copy_preview_verified') and fresh['source_sha256']==base['source_sha256'] and fresh['source_config_sha256']==base['source_config_sha256'] and public(row['destination'])[0]==404,'batch_item_changed_since_preview')
+                result['write_attempted']=True
+                done=remote('publish',spec,profile)
+                out['write_performed']|=bool(done.get('write_performed'))
+            else:
+                done=base
+            state=remote('check',spec,profile)
+            after=public(row['source'],batch['model']); target=public(row['destination'],batch['model'],fields)
+            need(state['state']=='already_published' and done['id']==state['id'] and base['source_sha256']==state['source_sha256'] and after==row['before'] and target[:2]==(200,True) and target[3:]==after[3:],'batch_item_readback_failed')
+            result.update(state='published_verified' if done.get('write_performed') else 'already_published_verified',wordpress=state,public_status=[200,200])
+            audit({'state':result['state'],'request':spec['request_id'],'batch_request':batch['request_id'],'thread_id':args.thread,'request_message_id':args.message,'destination':row['destination'],'origin':done})
+        except (Denied,ValueError,KeyError,IndexError,OSError,subprocess.SubprocessError) as e:
+            result.update(state='needs_reconciliation' if result.get('write_attempted') else 'blocked',code=str(e) if isinstance(e,Denied) else type(e).__name__)
+            for pending in results:
+                pending.setdefault('state','not_attempted')
+            out['state']='batch_incomplete_reconcile_before_retry'
+            out['write_outcome_uncertain']=any(r['state']=='needs_reconciliation' for r in results)
+            audit(out); return out,4
+    out['state']='batch_verified'; audit(out); return out,0
+
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('mode',choices=('check','publish')); ap.add_argument('--thread',required=True); ap.add_argument('--message',required=True); args=ap.parse_args()
     spec=None
@@ -238,7 +351,10 @@ def main():
         need(cfg['state']=='active','publication_gate_not_active')
         if args.mode=='publish':
             need(ares_runtime_owns(),'exclusive_ares_runtime_required')
-        spec,urls,profile=authority(cfg,args.thread,args.message,discord_reader())
+        spec,urls,profile=authority(cfg,args.thread,args.message,discord_reader(),publish=args.mode=='publish')
+        if urls is None:
+            result,code=run_batch(spec,profile,args)
+            print(json.dumps(result)); raise SystemExit(code)
         overrides=spec.get('copy'); model=spec['model'] if overrides else None
         before=public(urls[0],model); target=public(urls[1]); need(before[:2]==(200,True),'public_source_not_active_quiz')
         base=remote('check',spec,profile)

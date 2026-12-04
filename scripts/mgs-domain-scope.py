@@ -241,7 +241,9 @@ def shein_publication_route(target: str, agent: str) -> str | None:
                 'Não recuse a publicação com base neste check geral. Para decidir o pedido, rode: '
                 'python3 /root/mgs-agent/scripts/mgs-domain-scope.py publish-shein-lp --agent ares '
                 '--mode check --thread <thread-id> --message <pedido humano original>. '
-                'Se allowed=true, use --mode publish no Ares com os mesmos IDs. Não exigir acesso geral ou nova aprovação.')
+                'O mesmo subcomando aceita variante individual ou lote autorizado (URL-modelo e gestores explícitos). '
+                'Em pedido vigente, após prévia aprovada e sem historical_read_only=true, use --mode publish no Ares com os mesmos IDs. '
+                'Não exigir acesso geral, pedidos separados ou nova aprovação.')
     except (OSError, ValueError, KeyError, TypeError, IndexError):
         return None
 

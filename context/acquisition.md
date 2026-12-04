@@ -83,7 +83,7 @@ Rodolfo reafirmou em [04/12/2026](https://discord.com/channels/11857146359916790
 
 Para novos hosts, comprovar a implantação ou o vínculo de propriedade e reconciliar o host exato neste inventário antes de classificá-lo. Não incluir wildcard, subdomínio implícito, alias novo ou publisher por inferência. O inventário não concede acesso: leitura, publicação, WordPress e infraestrutura continuam sujeitos à autoridade da ação específica e aos gates vigentes em `context/ares-asset-scope.md` e `context/security-policies.md`.
 
-Rodolfo confirmou em `1578425305310175315` a operação independente de **duplicação/publicação de uma nova LP SHEIN própria pelo Ares**. Não concede acesso administrativo, edição da origem, publicação em lote nem inclusão como publisher. Usar somente a operação dedicada da Política 3, com pedido humano autenticado para cada par de URLs. A exceção de leitura pré-existente não mudou.
+Rodolfo confirmou em `1578425305310175315` a operação independente de **duplicação/publicação de LP SHEIN própria pelo Ares**. O fluxo individual exige um par por pedido; a confirmação posterior `1578483847627276319` acrescenta novas variantes em lote a partir de um modelo e de gestores explícitos em um único pedido humano. Usar somente a operação dedicada da Política 3. Não concede acesso administrativo, edição da origem ou inclusão como publisher. A exceção de leitura pré-existente não mudou.
 
 ### Domínio de entrada exclusivo — lp-yolo.com
 
