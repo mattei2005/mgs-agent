@@ -55,7 +55,7 @@ When the operator asks only to certify an existing credential route, keep the ha
 
 For a direct cache-purge request from Rodolfo, loading this skill completes the procedural lookup. Execute from this documented procedure immediately; do **not** search the repository for Cloudflare scripts, reopen `AGENT.md`, or run broad confirmation-rule searches when the request and zone scope are already clear.
 
-Limit prerequisite work to the required live checks: validate the token, resolve the requested hostname to its Cloudflare zone, purge, append the audit event, and validate the audit readback. Search other files only when this skill is missing or broken, the hostname-to-parent-zone scope is ambiguous, the API path fails, or Rodolfo explicitly asks for an audit/investigation. This keeps routine purges fast and avoids unnecessary visible `Searching...` churn in Discord.
+Decide the scope from the literal target before further discovery: a full URL with a specific path means purge that URL only, including its trailing slash and any supplied query. Resolving the parent zone is credential/endpoint routing, not permission to purge the entire zone. Then verify the token and exact zone, purge, check the public URL, and append and read back the audit event. Search other files only when scope is unclear, this procedure is insufficient, the API fails, or Rodolfo requests an investigation.
 
 ## Credential Source
 
@@ -129,16 +129,11 @@ finance.topfeed.fun  -> topfeed.fun
 finanzas.topfeed.fun -> topfeed.fun
 ```
 
-For either subdomain, `purge_everything` clears the complete `topfeed.fun` zone, including cache for sibling hostnames. State that actual scope explicitly in the final report even when the user asked only for one subdomain.
+For either subdomain, `purge_everything` clears the complete `topfeed.fun` zone, including sibling hostnames. Use it only when the complete zone is authorized. If only a subdomain was requested and the required scope would reach its siblings, pause and resolve that exact scope before writing.
 
 ## Cache Purge Procedure
 
-Use Cloudflare endpoint:
-
-```text
-POST /client/v4/zones/{zone_id}/purge_cache
-Body: {"purge_everything": true}
-```
+Use `POST /client/v4/zones/{zone_id}/purge_cache`. For specific URLs, send `{"files":["<exact URL>"]}`. Use `{"purge_everything":true}` only for an authorized whole-zone purge.
 
 Operational steps:
 
@@ -153,26 +148,19 @@ Operational steps:
    - matched Cloudflare zone;
    - zone status;
    - warning for parent-zone purge.
-4. After confirmation, call purge endpoint once per zone.
+4. Once authorized, call the purge endpoint once per zone with the selected payload; use the exact URLs for an address-specific request.
    - Completion: every call returns HTTP 200 and `success=true`.
 5. Append audit event to `/root/mgs-agent/logs/events-audit.jsonl`.
    - Include timestamp, actor, agent, mode, requested sites, zones, HTTP statuses, success flags, Cloudflare result IDs/prefixes, and token item name.
    - Exclude secrets and full token values.
 6. Report concise final status in Discord.
 
-## Purge seletivo por arquivo e cache keys com query
+## Verificação do purge seletivo de páginas e assets
 
-Para purgar somente arquivos autorizados, use o mesmo endpoint com:
-
-```text
-POST /client/v4/zones/{zone_id}/purge_cache
-Body: {"files":["https://example.com/path/file.css?ver=123", "..."]}
-```
-
-- Trate a query string como parte da cache key. Purgar `file.css` não prova que `file.css?ver=123` saiu do edge.
-- Derive as URLs exatas do HTML público que o navegador realmente carrega; não adivinhe `?ver=` nem amplie para `purge_everything`.
-- Quando bare path e variante com query existirem, purge a variante efetivamente usada. Um retry sobre a mesma folha com a query correta continua sendo purge seletivo do mesmo arquivo, mas registre ambas as chamadas.
-- Após o purge, valide cada URL exata: HTTP `200`, `CF-Cache-Status` compatível com revalidação (`MISS`/`DYNAMIC` no primeiro fetch), conteúdo sem o valor antigo e hash igual ao da origem. Depois execute o canário em navegador, porque `curl` no bare path pode passar enquanto o browser continua recebendo uma variante query-string antiga.
+1. Preserve a URL pedida. Para assets que o navegador precisa atualizar, extraia do HTML a variante realmente carregada: o bare path não comprova a invalidação de `?ver=...`. Não adivinhe parâmetros ou amplie para a zona toda.
+2. Faça GET da mesma URL e registre HTTP e `CF-Cache-Status`. `DYNAMIC` não é `MISS`: a API pode ter aceitado a invalidação sem que a página estivesse em cache na borda. Não repita o purge para forçar `MISS`.
+3. Quando houver origem conhecida e acessível, compare o conteúdo entregue com a mesma URL usando `curl --compressed` nas duas leituras, acrescentando `--resolve <host>:443:<ip-da-origem>` só no GET de origem. Preserve host, caminho, User-Agent e validação TLS. Compare os corpos descomprimidos: codecs diferentes no edge e na origem podem produzir hashes brutos diferentes sem que exista conteúdo antigo. Se houver transformação comprovada no edge, isole-a em vez de declarar igualdade bruta.
+4. Faça canário em navegador quando o resultado depender de assets com cache keys distintas ou da experiência renderizada. No pedido de uma única URL, responda em uma ou duas frases: o endereço limpo, o que o GET confirmou e qualquer limitação material. Não confunda sucesso da API com prova do conteúdo entregue.
 
 ## Minimal Python Pattern
 

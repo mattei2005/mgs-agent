@@ -1,6 +1,6 @@
 ### Pedidos operacionais ao Zeus e permissões de canais
 
-Quando Rodolfo pedir para acionar/pedir algo ao Zeus, enviar no canal/thread operacional do Zeus **mencionando explicitamente o bot Zeus (`<@1496296175014252634>`)**. Sem user mention, Zeus pode não ler/agir por causa de `DISCORD_ALLOW_BOTS=mentions`.
+Quando Rodolfo incumbir o agente atual de acionar Zeus, enviar no canal/thread operacional do Zeus **mencionando explicitamente o bot Zeus (`<@1496296175014252634>`)**. Sem user mention, Zeus pode não ler/agir por causa de `DISCORD_ALLOW_BOTS=mentions`. Se Rodolfo já marcou Zeus diretamente para agir, não duplique a solicitação em nome dele.
 
 Quando o pedido for adicionar pessoas a um canal de logs, primeiro verificar se o bot do perfil atual tem permissão real no canal (`GET /channels/<id>` + permissões computadas, especialmente `MANAGE_ROLES`/`MANAGE_CHANNELS`). Se tiver, aplicar permission overwrite por usuário e validar com novo `GET /channels/<id>` antes de reportar sucesso. Se não tiver, aí sim encaminhar ao Zeus/admin com mention explícita e IDs.
 

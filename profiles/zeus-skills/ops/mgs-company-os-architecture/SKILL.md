@@ -19,7 +19,7 @@ Completion criterion: only the procedure and evidence required for the current a
 
 ## Audit execution and reporting
 
-- Resolve the requested asset boundary before searching: distinguish ad accounts, operational domains, app ownership and credentials. Removing an asset from an agent's remit does not implicitly authorize revoking a shared app or deleting unrelated evidence.
+- Resolve the requested asset boundary before searching: distinguish ad accounts, operational domains, app ownership and credentials. Record proven ownership separately from permission to read, publish or administer; a denied action is not evidence the asset is not MGS. Document ownership without widening any gate, and keep the original operational request separate from a documentation-only handoff. Removing an asset from an agent's remit does not implicitly authorize revoking a shared app or deleting unrelated evidence.
 - For a whole-agent audit, load `references/shared-domain-scope-guardrails.md` and freeze a machine-readable coverage manifest before reporting. Keep documented scope, actual credential reach and operating-system isolation as separate findings.
 - Report to Rodolfo with the verdict first, followed by numbered **Problema / Causa / Solução** items. Label unproved causes, give verified coverage and exclusions, and distinguish completed audit from unapplied remediation. Ask only for the exact critical transition that remains blocked, not a blanket approval for loosely specified cleanup and credential changes.
 
