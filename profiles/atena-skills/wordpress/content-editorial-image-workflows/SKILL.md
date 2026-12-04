@@ -125,6 +125,8 @@ Aplique a todas as produções e lotes SEO, inclusive a imagens anteriormente ap
 
 - Quando duas pautas próximas exigirem decisões diferentes, torne visível o gesto que as separa, não o dado: duas folhas apresentadas lado a lado diante de um só carro ilustram comparação de ofertas; uma folha em conferência e a versão anterior fechada, com dois carros em planos diferentes, ilustram a revisão quando muda a unidade. Aprove a pertinência sem fingir que papéis neutros provam a oferta, o estado cadastral ou a decisão. Na prancha final, compare esses pares usando apenas a variante selecionada; reabra o original nas áreas onde aparecerem números, texto simulado, reflexo que pareça interface ou anatomia inconclusiva.
 
+- Para ilustrar uma pausa antes de usar um carro, mantenha a chave visível e retida junto ao corpo de quem está ao alcance da porta fechada, com um gesto de espera dirigido ao interlocutor. A ligação entre gesto, chave e porta dá contexto sem encenar entrega, oferta, exame de peça ou proibição. Na leitura cega, teste se a pausa é plausível sem título e, no ALT, descreva o gesto, não o motivo nem a situação cadastral.
+
 ### Direção visual para outros produtos editoriais
 
 Fora de SEO, use a seguinte direção somente quando o contrato do produto permitir. Comunique especificidade pela cena, ação e enquadramento; infográficos úteis não são proibidos por esta seção, mas não amplie essa possibilidade para SEO.
