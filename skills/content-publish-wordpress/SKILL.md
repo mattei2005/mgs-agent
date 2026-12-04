@@ -112,6 +112,8 @@ The `yoast_json_path` file must contain:
 
 ## Workflow a caller should follow
 
+**Before the first mutation of each stage**, bind the approved revision, media, native term, post ID or exact candidate slug, and the acting identity. Verify the route for that operation separately from the permission to do it. In read-only preflight, trace the installed save callbacks for the exact transition (`new → draft`, `draft → draft`, `draft → publish`, or `publish → publish`) and check which existing cache objects, options, and jobs can actually change. A one-field payload or a successful earlier stage does not bound later plugin effects. If a save reaches unapproved objects, stop that mutation before the intent; keep the verified draft or the local rendered candidate and do not transfer its scores to the live post. See the `yoast-wordpress` bounded native repair and canary references for score and draft-date controls.
+
 1. `resolve-credentials.sh eggbev` → cache in memory
 2. `upload-image.sh eggbev /tmp/card.png card-aib-visa-gold.png` → card media
 3. `upload-image.sh eggbev /tmp/featured.png featured-aib-visa-gold.png` → featured media
@@ -120,7 +122,7 @@ The `yoast_json_path` file must contain:
 6. Caller assembles final post JSON (with raw HTML content containing LazyBlock
    comments) and writes to a tempfile
 7. `create-post.sh eggbev /tmp/post.json` → `{id, link, ...}`
-8. Apply only outstanding metadata changes. Use `update-yoast.sh` for a route that actually requires the documented Yoast metadata resend, not as a per-post publication step. When the draft already has verified metadata and scores, reload the same ID, publish with a status-only payload after readiness gates, and reconcile the live native scores without resending content. Use `yoast-wordpress` for genuine score calculation and persistence.
+8. Apply only outstanding metadata changes. Use `update-yoast.sh` only if the route demonstrably needs the documented resend and both writes pass the save preflight. For a validated draft, use `yoast-wordpress` to verify genuine scores on the saved revision and in both native layers. Check the exact draft's rendered presentation independently: analyzer locale and language tags do not prove `html[lang]`, Open Graph, Article/WebPage schema, dates, or byline. If a required surface remains in the wrong language, keep the draft and its verified scores; do not change site-wide locale to pass a per-post gate. Once all readiness checks pass, reload the same ID, publish with a status-only payload, and reconcile the live native scores without resending content.
 9. Verify `status=publish` by authenticated GET on the same ID and open the normal canonical URL as an anonymous visitor before reporting a public link. Report a confirmed draft as a draft. For a release that also requires category and sitemap QA, use `content-article-quality-audit` and keep those checks independent of HTTP availability.
 
 ## Non-goals

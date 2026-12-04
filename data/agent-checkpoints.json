@@ -9999,12 +9999,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Em andamento: etapa WordPress #024 com gate de apresentação PT-BR e revisão independente de data/QA em #62001. Manter #1369 sem repetir cache, resolver somente via escopada o bloqueio PT e manter condição de fechar os 30 antes da onda.",
-      "objective": "Concluir 30 piloto antes das 212 pautas restantes, total 242",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/de-014-footer-canary-v1/parent-sheet-readback-v1.json",
-      "state": "23 publicados, seis qa integrais, quatro rascunhos verificados. rodapé #1369 corrigido 360/390 e desktop intacto, css #1372; anúncio/carregador transitório e data/localização pendentes. somente uma origem e url de borda no artigo, sem global e listagens preservadas. foto #024 aprovada exata, sem publicação ou cadastro confirmado nesta integração. pt route genérica sem login canônico, transporte editor nativo exato funciona para draft, mas não edita renderer #61783 nem garante save scoped com spectra; sem inferir acesso privilegiado.",
+      "next_step": "Em paralelo: canário rodapé DE #1363 sem ampliar cache, e foto #025. PT publicação depende de renderização per-post certificada; #62001 depende de write path que preserve homepage e outros efeitos. Não recorrer a configurações, accessos novos ou global.",
+      "objective": "Concluir 30 piloto e depois 212, cota total 242",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/pilot-local/parallel-pilot-1578232642883690527/pt-024-release-v1/parent-sheet-readback-v1.json",
+      "state": "23 publicados, seis qa integrais, cinco rascunhos verificados. #61807 pt-br rascunho com mídia #61806, two-layer yoast genuíno 85/90, 404 esperado e preview en-us sem rota per-post para editor; não publicado. #62001 segue publicado, artigo/categoria/sitemap/imagem/yoast e largura confirmados; só data visível faltante. prévia core/post-date correta, save normal invalidaria homepage e causaria derivados de fila; nenhum write nesse artigo. planilha relida.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T07:02:18+00:00"
+      "updated_at": "2026-12-04T07:11:22+00:00"
     },
     {
       "agent": "atena",
@@ -13668,5 +13668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:02:18+00:00"
+  "updated_at": "2026-12-04T07:11:22+00:00"
 }

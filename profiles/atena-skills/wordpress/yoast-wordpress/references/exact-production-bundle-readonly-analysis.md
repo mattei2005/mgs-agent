@@ -11,6 +11,10 @@ Use quando o portal permite leitura WordPress/SFTP/JS, mas não oferece transpor
 7. Registre o limite de contexto: bundle exato e Researcher correto não provam paridade com collector de blocos, modificadores, feature flags ou configuração do editor autenticado. Flags vazias/defaults e mensagens de assessment em inglês devem ficar explícitos, mesmo quando o Researcher seja ES. Não confunda tradução das mensagens com algoritmo linguístico.
 8. Releia os mesmos IDs após o cálculo; exija input renderizado ainda atual e campos protegidos intactos. Separe `computed_not_persisted`, leitura nativa disponível e validação numérica das duas camadas.
 
+## Projeção antes do primeiro upload
+
+Se a revisão aprovada ainda não tem ID, use o controller REST instalado sob sessão SQL somente leitura, com um rascunho existente do mesmo site como controle imutável. Exija igualdade entre o render do controle e seu GET autenticado; renderize a revisão exata apenas num clone em memória, com figura/ALT provisórios sem apropriar o attachment do controle. Restrinja a adaptação local do scorer à identidade/hash exatos da projeção, sem alterar os assessors nem criar um recibo de produção fictício. Registre `post_id=null`, locale e notas como projeção. Depois do primeiro insert real, recalcule com o ID, anexo, corpo renderizado e permalink lidos do próprio registro. Confirme separadamente a apresentação nativa: verde em `pt_BR` não demonstra HTML, OG, schema ou data em português.
+
 ## Abilities nativas: prova parcial, não persistência
 
 Inspecione o contrato e use GET com `input[number_of_posts]=10` para `yoast-seo/get-seo-scores/run` e `get-readability-scores/run`. Na28.3, `src/abilities/application/score-retriever.php` lê os indexables já armazenados; não recalcula. A resposta tem título e categoria, SEO também keyphrase, mas não ID nem valor numérico. Faça binding único por título/keyphrase, mantendo a limitação: `na` não distingue NULL de zero, não lê postmeta e não comprova unicidade do indexable.
