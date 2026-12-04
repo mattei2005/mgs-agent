@@ -141,6 +141,10 @@ For Raquel editorial/selective-cache requests, resolve the current `data/atena/e
 - **Quando usar → Solução implantada em produção — cópia periódica via cron** → `references/route-pack-14.md`
 - **Diagnóstico rápido: symlink vs arquivo real no git → Política de extensão de skills** → `references/route-pack-15.md`
 
+## Retomar handoff sem acionar o anti-loop
+
+Quando a primeira entrega substantiva for admitida, mas uma correção em reply à resposta do outro bot for descartada por `reply_to_reply`, confirme a causa no log do gateway e confirme que o pedido não entrou no `state.db` antes de reenviar. Faça uma única retomada ancorada na mensagem humana original ou na confirmação humana exata, preservando request, autor, executor único e limites. Verifique o GET da mensagem e a ingestão no agente; não desative o anti-loop nem use menções repetidas como diagnóstico.
+
 ## Verificação de mensagens e embeds
 
 Prefira o transporte canônico para publicar e faça readback do ID exato antes de declarar entrega. Para REPORT-INFRA, uma listagem com `content` vazio não comprova nem falha nem sucesso do embed: valide `embeds`, campos esperados e ausência de mentions. Em GET direto, use a mesma identidade e os headers do transporte canônico; não conclua perda de permissão a partir de um probe com transporte diferente. Receita: `references/report-infra-delivery-verification-2026-07-02.md`.

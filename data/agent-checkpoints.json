@@ -3773,12 +3773,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-QUIZ-PUBLICATION-1578420992911474885",
-      "next_step": "Reconciliar a exceção restrita com o escopo obrigatório do runtime Ares sem inventar cadastro SB nem conceder acesso geral. Ares continua único executor. Retomar o mesmo pedido original com validação e readback, sem nova confirmação humana do mesmo escopo.",
+      "next_step": "Alinhar o escopo de execução efetivamente carregado pelo Ares com a exceção de publicação restrita; não adicionar publisher fictício, liberar acesso geral ou repetir a aprovação do mesmo pedido. Revalidar os gates aplicáveis e reconciliar o pedido original antes de qualquer write.",
       "objective": "Publicar a variante exata solicitada na mensagem original exclusivamente pelo Ares, preservando a fonte.",
-      "source": "discord:1185714635991679006/1578420167635898573/1578427548189335633",
-      "state": "bloqueado_por_escopo: autorização restrita 1578425305310175315 consta na política canônica e foi entregue em 1578427548189335633; o gate obrigatório do runtime segue negando o alvo (exit 3), pois a exceção foi implantada separadamente. ares não chamou o helper e não escreveu no site.",
+      "source": "discord:1185714635991679006/1578420167635898573/1578430395811364874",
+      "state": "bloqueado_por_escopo: a política documenta o subcomando dedicado de publicação, mas o gate de domínio exigido pelo runtime rejeitou a origem e o destino exatos com exit 3 após a reiteração. o ares não alterou o site nem repassou a execução.",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:08:21+00:00"
+      "updated_at": "2026-12-04T15:19:20+00:00"
     },
     {
       "agent": "ares",
@@ -6386,12 +6386,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-ARES-SHEIN-LP-ACCESS-1578424447579201558",
-      "next_step": "Autorização ativa para os oito hosts, REPORT-INFRA 1578427553805373672 verificado, handoff 1578427548189335633 confirmado. Ares é único executor do pedido 1578420992911474885 (sh2-g001 → sh2-1-g001), com pré-validação sem escrita; aguardar seu readback de origem, HTTP e conteúdo antes de declarar publicação.",
+      "next_step": "Gate dedicado ativo (allowed=true para 1578420992911474885), comprovado sem mutação, com REPORT-INFRA 1578428827862958223. Handoffs corretivos 1578428722183143508 e 1578429294403788881 bloqueados por reply_to_reply e sem ingestão Ares; job único bb6e574d6d6f às 2026-12-04T15:25:45+00:00 reconcilia e, se ainda necessário, retoma o mesmo pedido. Zeus jamais publica a variante. Último HTTP alvo 404.",
       "objective": "Habilitar somente duplicação e publicação SHEIN sob demanda pelo Ares em hosts próprios confirmados.",
       "source": "discord:1185714635991679006/1578420167635898573/1578425305310175315",
-      "state": "active_ares_handoff_verified",
+      "state": "active_ares_delivery_retry_scheduled",
       "thread_id": "1578420167635898573",
-      "updated_at": "2026-12-04T15:08:02+00:00"
+      "updated_at": "2026-12-04T15:17:12+00:00"
     },
     {
       "agent": "zeus",
@@ -13738,5 +13738,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T15:08:21+00:00"
+  "updated_at": "2026-12-04T15:19:20+00:00"
 }

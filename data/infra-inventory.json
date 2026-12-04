@@ -75506,6 +75506,13 @@
       "scope_inventory": "context/acquisition.md#propriedade-e-escopo-das-lps-shein",
       "scope_registry": "data/ares/shein-lp-publication.json",
       "dedicated_domain_gate": "scripts/mgs-domain-scope.py publish-shein-lp",
+      "pilot_delivery": {
+        "request_message_id": "1578420992911474885",
+        "retry_job_id": "bb6e574d6d6f",
+        "retry_at": "2026-12-04T15:25:45+00:00",
+        "state": "gateway_reply_to_reply_cooldown",
+        "skill_reference": "discord-ops#retomar-handoff-sem-acionar-o-anti-loop"
+      },
       "entrypoint": "scripts/ares-shein-lp-publication.py",
       "remote_helpers": [
         "scripts/shein-lp-scoped-worker.py",
