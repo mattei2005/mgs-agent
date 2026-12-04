@@ -1,0 +1,12 @@
+{
+  "canonical_key": "content.seo.finance.secondary-category-coverage",
+  "status": "active",
+  "owner": "Content Operations / Raquel Oliveira",
+  "effective_at": "2026-12-04T00:31:30.105000+00:00",
+  "source": {"channel": "1578087044838850662", "message": "1578207082362970152", "author": "1496254952501280974", "attachment": "message.txt"},
+  "supersedes": "ATENA-SEO-FINANCE-SECONDARY-COVERAGE-1578199332606185473",
+  "historical_source": "data/atena/seo-finance-secondary-coverage.json",
+  "decision": "Em todos os portais de Finanças, Cartão de Crédito é a categoria editorial principal, qualquer que seja o idioma. Produzir somente para categorias secundárias públicas até o mínimo de 15 artigos elegíveis por categoria e recorte. Desconsiderar exclusivamente REC no cômputo de tipos: P1 existentes publicados e elegíveis contam como acervo, sem se tornarem novos artigos SEO.",
+  "eligibility": {"target_per_public_secondary_category": 15, "excluded_article_types": ["REC"], "include_eligible_existing_p1": true, "production_scope": "public_secondary_only", "primary_finance_category_semantics": "credit_card_all_languages"},
+  "application": "Resolver termo, tipo, publicação e idioma/mercado pelos registros reais, deduplicar IDs e conferir a categoria pública. Não contabilizar o próprio lote duas vezes nem usar category.count isoladamente. Não mover, apagar ou alterar REC/P1 preexistentes por causa de uma mudança de critério. Preservar IDs, histórico e piloto autorizado no reajuste. Não abrir onda seguinte antes da validação pública do piloto quando assim determinado pela gestora."
+}
