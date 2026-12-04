@@ -122,7 +122,13 @@ def finish_with_archive(state,batch,owner):
     # proofs or replace the first real completion timestamps.
     if entry.get('status')=='complete':return entry
     if entry.get('status')!='treated_waiting_archive':
-        proofs=verify_completed(bridge.Drive(),batch,entry['inventory_before'])
+        if entry.get('staging_isolation'):
+            stage=entry.get('staging_folders',{})
+            if stage.get('batch_id')!=batch['batch_id'] or stage.get('request_id')!=batch.get('flat_request_id') or not stage.get('buckets'):
+                raise IntakeError('EXACT_STAGE_REQUIRED')
+            proofs=verify_completed(bridge.Drive(),batch,entry['inventory_before'],staging=stage)
+        else:
+            proofs=verify_completed(bridge.Drive(),batch,entry['inventory_before'])
         rows=[json.loads(l) for l in (bridge.BASE/'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines() if l.strip()]
         sources={p['source_id'] for p in proofs};new=[r for r in rows if r.get('source_drive_id') in sources and r['asset_id'] not in entry['inventory_before']]
         entry.update(status='treated_waiting_archive',proofs=proofs,archive_source_ids=[r[k] for r in new for k in ['source_drive_id','asset_drive_id']],treated_at=bridge.now_iso())
@@ -198,6 +204,7 @@ def monitor(polls=3,interval=20):
     if test.get('status')=='pending':return {'status':'selftest','manifest':str(DATA/'intake-selftest-1562188030205362227.json'),'run_id':'1562188030205362227'}
     if cfg.get('live_treatment_enabled') is not True:return {'status':'live_treatment_disabled','pending':0}
     import ares_flat_intake as flat
+    blocked_generations=[]
     if flat.policy() is not None:
         # Existing scheduler, private bounded subprocess; never owner auth in the
         # agent process, no campaign or deletion action, no extra recurring job.
@@ -205,6 +212,7 @@ def monitor(polls=3,interval=20):
         # Creative intake must not mutate or wait on unrelated corporate reports.
         housekeeping=subprocess.run([sys.executable,str(bridge.BASE/'scripts/mgs_flat_maintenance.py'),'--apply','--creative-only'],capture_output=True,text=True,timeout=540)
         if housekeeping.returncode:raise IntakeError('FLAT_MAINTENANCE_FAILED:'+housekeeping.stderr[-180:])
+        blocked_generations=json.loads(housekeeping.stdout).get('blocked_generations',[])
     manifest=bridge.read_json(DATA/'upload-context-layout.json');assert isinstance(manifest,dict)
     import ares_archive_locations as locations
     d=bridge.Drive();scope=bridge.config_load();layout.check_folder(d,manifest,manifest['upload_root_id'],locations.upload_parent(),'UPLOAD MANUAL')
@@ -227,18 +235,25 @@ def monitor(polls=3,interval=20):
                     return {'status':'resume','mechanical_only':True,'batch_id':entry['batch']['batch_id'],'manifest':str(DATA/'intake-batches'/('batch-'+entry['batch']['batch_id']+'.json'))}
                 ready=batch_archive_ready(entry,bridge.read_json(DATA/'archive-index.json',{'mappings':{}}));status='archive_ready' if ready else 'waiting_archive'
                 if not ready and (bridge.timestamp(bridge.now_iso())-bridge.timestamp(entry['treated_at'])).total_seconds()>2700:status='blocked'
-            return {'status':status,'batch_id':entry['batch']['batch_id'],'manifest':str(DATA/'intake-batches'/('batch-'+entry['batch']['batch_id']+'.json'))}
+            result={'status':status,'batch_id':entry['batch']['batch_id'],'manifest':str(DATA/'intake-batches'/('batch-'+entry['batch']['batch_id']+'.json'))}
+            if entry.get('staging_isolation'):
+                result.update(staging_isolation_required=True,staging_ready=bool(entry.get('staging_folders')))
+            return result
         rows=[json.loads(x) for x in (bridge.BASE/'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines() if x.strip()];excluded=inventory_source_ids(rows)|set(state['completed'])
         for index in range(polls):
             descriptors=[r for r in discover(d,manifest,scope['effective_after']) if r['source_id'] not in excluded]
-            if not descriptors:return {'status':'idle','pending':0}
+            if not descriptors:return {'status':'idle','pending':0,**({'maintenance_blocked':blocked_generations} if blocked_generations else {})}
             observation=observe(state,descriptors,time.time())
             if observation['stable']:
                 batch=make_batch(descriptors,excluded,limit=cfg.get('batch_limit',4));assert batch is not None
                 path=DATA/'intake-batches'/('batch-'+batch['batch_id']+'.json');existing=bridge.read_json(path)
                 if existing and existing!=batch:raise IntakeError('IMMUTABLE_BATCH_CHANGED')
                 if not existing:bridge.atomic_json(path,batch)
-                return {'status':'pending','batch_id':batch['batch_id'],'manifest':str(path),'pending':batch['pending_total']}
+                result={'status':'pending','batch_id':batch['batch_id'],'manifest':str(path),'pending':batch['pending_total']}
+                if blocked_generations:
+                    result['maintenance_blocked']=blocked_generations
+                    result['staging_isolation_required']=any(x['operation']==batch['operation'] for x in blocked_generations)
+                return result
             if index+1<polls:time.sleep(interval)
         return {'status':'uploading','pending':0}
 
@@ -271,7 +286,11 @@ def verify_duplicate_export(d,source,row,raw_hashes):
         if result.returncode or json.loads(result.stdout).get('clean') is not True:raise IntakeError('DUPLICATE_EXPORT_NOT_CLEAN')
     return True
 
-def verify_completed(d,batch,baseline):
+def verify_completed(d,batch,baseline,*,staging=None):
+    if staging is not None:
+        import ares_intake_stage
+        from mgs_flat_layout import identities,permissions
+        stage_acl=ares_intake_stage.verify_treatment(d,batch,staging)
     rows=[json.loads(line) for line in (bridge.BASE/'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines() if line.strip()];proofs=[]
     for source in batch['sources']:
         matches=[r for r in rows if r.get('source_drive_id')==source['source_id'] or source['source_id'] in (r.get('duplicate_source_drive_ids') or [])]
@@ -294,6 +313,9 @@ def verify_completed(d,batch,baseline):
             expected_clean=parts[2:-1]
         if raw.get('name')!=source['name'] or d.relative_parent(raw['parents'][0],bridge.SOURCE_ROOT)!=[op,kind,'99_LEGACY']:raise IntakeError('FINAL_PARENT_SCOPE')
         if not archived_duplicate and d.relative_parent(clean['parents'][0],bridge.SOURCE_ROOT)!=expected_clean:raise IntakeError('FINAL_PARENT_SCOPE')
+        if staging is not None:
+            ares_intake_stage.require_media_parents(staging['buckets'],kind,raw,clean,archived_duplicate)
+            if identities(permissions(d,raw['id']))!=stage_acl or (not archived_duplicate and identities(permissions(d,clean['id']))!=stage_acl):raise IntakeError('STAGE_MEDIA_ACCESS_CHANGED')
         if raw.get('driveId')!=bridge.SOURCE_DRIVE or (not archived_duplicate and clean.get('driveId')!=bridge.SOURCE_DRIVE) or raw.get('trashed') or clean.get('trashed') or clean.get('name')!=row.get('canonical_filename'):raise IntakeError('FINAL_IDENTITY')
         hashes=d.hashes(source['source_id']);ch=d.hashes(clean['id'])
         allowed_raw={row['original_checksum'],row['clean_checksum']} if row['asset_id'] in baseline else {row['original_checksum']}
@@ -308,7 +330,7 @@ def verify_completed(d,batch,baseline):
 
 def main():
     import argparse
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('action',choices=['monitor','claim','complete','selftest-complete']);ap.add_argument('--batch-id');ap.add_argument('--owner');ap.add_argument('--clean-id');args=ap.parse_args()
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('action',choices=['monitor','claim','stage','complete','selftest-complete']);ap.add_argument('--batch-id');ap.add_argument('--owner');ap.add_argument('--clean-id');args=ap.parse_args()
     try:
         if args.action=='monitor':result=monitor()
         elif args.action=='selftest-complete':
@@ -327,14 +349,31 @@ def main():
                 print(json.dumps(result,ensure_ascii=False));return 0
             with locked_state() as state:
                 if args.action=='claim':
-                    if args.batch_id not in state['claims']:validate_new_batch(bridge.Drive(),batch,bridge.read_json(DATA/'upload-context-layout.json'))
+                    fresh=args.batch_id not in state['claims'];isolate=False
+                    if fresh:
+                        d=bridge.Drive()
+                        validate_new_batch(d,batch,bridge.read_json(DATA/'upload-context-layout.json'))
+                        if batch.get('scope_type')=='flat_request':
+                            import mgs_flat_maintenance as maintenance
+                            # Claim holds the same intake lock as maintenance.
+                            roots={x['id']:d.meta(x['id']) for x in d.listing(bridge.SOURCE_ROOT) if x['mimeType']==bridge.FOLDER and x['name']==batch['operation']}
+                            isolate=bool(maintenance.blocked_moves(roots))
                     result=claim(state,batch,args.owner)
+                    if fresh and isolate:result['staging_isolation']=True
                     if 'inventory_before' not in result:
                         baseline={}
                         for line in (bridge.BASE/'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines():
                             if line.strip():
                                 row=json.loads(line);baseline.setdefault(row['asset_id'],[]).append(protected_fingerprint(row))
                         result['inventory_before']=baseline
+                elif args.action=='stage':
+                    import ares_intake_stage as staging
+                    from mgs_archive_owner_transport import Journal
+                    entry=state['claims'].get(args.batch_id)
+                    if not entry or entry['owner']!=args.owner or entry.get('staging_isolation') is not True:raise IntakeError('ISOLATED_CLAIM_REQUIRED')
+                    if any(other!=args.batch_id and rival.get('status')!='complete' for other,rival in state['claims'].items()):raise IntakeError('PARALLEL_INTAKE_STAGE_BLOCKED')
+                    result=staging.allocate(bridge.Drive(True),entry,Journal(DATA/'flat-intake-stage-journal.json'))
+                    entry['staging_folders']=result
                 else:
                     entry=state['claims'].get(args.batch_id)
                     if not entry or entry['owner']!=args.owner or not isinstance(entry.get('inventory_before'),dict):raise IntakeError('FROZEN_INVENTORY_BASELINE_REQUIRED')

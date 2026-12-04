@@ -12,6 +12,25 @@ import mgs_archive_owner_transport as t
 HOME=f.HOME
 REPORT_MIMES={'application/vnd.google-apps.spreadsheet','application/zip','text/plain','text/csv','application/pdf'}
 
+def blocked_moves(nodes):
+ """Only defer a native staging root with a valid existing move intent/plan.
+ Unknown failures still abort. Never edit the deferred root, intent or snapshot.
+ """
+ saved=b.read_json(HOME/'maintenance-journal.json',{'intents':{}})
+ f.require(isinstance(saved.get('intents'),dict),'MAINTENANCE_JOURNAL_SCHEMA')
+ operations=set(flat.registered_operations());blocked=[]
+ for key,intent in sorted(saved['intents'].items()):
+  if not key.startswith('move:'):continue
+  root=key.split(':',1)[1];m=nodes.get(root)
+  if not m or m.get('parents')!=[b.SOURCE_ROOT] or m.get('mimeType')!=b.FOLDER or m.get('name') not in operations:continue
+  home=HOME/'maintenance'/root; binding=intent.get('binding',{})
+  plan=b.read_json(home/'plan.json',{})
+  item=f.validate_move(plan,root)
+  f.require(item['source_parent']==b.SOURCE_ROOT and binding=={'source_parent':b.SOURCE_ROOT,'destination_parent':item['destination_parent'],'metadata_before':item['metadata_before'],'plan_sha256':plan['plan_sha256']} and m.get('name')==item['metadata_before'].get('name') and m.get('driveId')==b.SOURCE_DRIVE and m.get('trashed') is False,'MAINTENANCE_INTENT_BINDING')
+  f.require(not intent.get('id') and not b.read_json(home/'receipt-state.json'), 'MAINTENANCE_RECEIPTED_MOVE_AT_SOURCE')
+  blocked.append({'root_id':root,'operation':m['name'],'reason':'AMBIGUOUS_MOVE_NO_REPLAY'})
+ return blocked
+
 def eligible_file(m,index,completed,canary=False):
  if canary:
   fixture=b.read_json(HOME/'maintenance-canary-state.json',{})
@@ -34,11 +53,12 @@ def transfer_tree(sa,owner,root,nodes,journal):
  subset={i:nodes[i] for i in sorted(members)};identity=root;folder=HOME/'maintenance'/identity;folder.mkdir(parents=True,exist_ok=True)
  existing=b.read_json(folder/'receipt-state.json')
  if existing and existing.get('status')=='verified':return existing
+ snapshot=b.read_json(folder/'snapshot.json');plan=b.read_json(folder/'plan.json')
+ if snapshot is not None:f.require(set(subset)==set(snapshot['objects']),'GENERATION_SNAPSHOT_MEMBERSHIP_CHANGED')
  groups=b.read_json(HOME/'groups.json');f.require(groups is not None,'FLAT_GROUPS_NOT_ACCEPTED')
  # One confined container per retired staging generation; no permanent source
  # operation tree is recreated after a completed batch.
  dest=cut.create_group(owner,sa,groups['processing_destination_id'],'LOTE_'+root,'flat-generation:'+root,journal)
- snapshot=b.read_json(folder/'snapshot.json');plan=b.read_json(folder/'plan.json')
  if snapshot is None:
   with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:acl=dict(zip(subset,pool.map(lambda i:f.permissions(sa,i),subset)))
   hashes=cut.full_hashes(sa,subset);jobs={}
@@ -49,6 +69,10 @@ def transfer_tree(sa,owner,root,nodes,journal):
  pub=b.read_json(folder/'publication.json')
  if pub is None:
   sid,ssha=cut.publish(sa,'flat-generation-snapshot-'+root+'.json','flat-generation-snapshot:'+root,snapshot);pub={'snapshot_file_id':sid,'snapshot_sha256':ssha};b.atomic_json(folder/'publication.json',pub)
+ # Parent versions need not change when descendants are added. Native direct
+ # listings close the gap between the frozen census and the actual move.
+ for i in subset:
+  if subset[i]['mimeType']==b.FOLDER:f.require({x['id'] for x in sa.listing(i)}==set(kid[i]),'GENERATION_LIVE_MEMBERSHIP_CHANGED')
  f.move(owner,sa,plan,root,journal)
  after={};acls={}
  for attempt in range(10):
@@ -111,8 +135,11 @@ def run(apply=False,canary=False,creative_only=False):
      out={'status':'ok','apply':apply,'consolidated_generation':result['generation'],'files_consolidated':result['files'],'delete_writes':0}
      b.atomic_json(HOME/'maintenance-last-tick.json',{'at':b.now_iso(),**out});return out
    nodes=cut.inventory(sa);index=b.read_json(b.DATA/'archive-index.json',{}).get('mappings',{});roots=[]
+   blocked=blocked_moves(nodes) if creative_only and not canary else []
+   blocked_ids={row['root_id'] for row in blocked}
    for m in nodes.values():
     if m['mimeType']!=b.FOLDER or m.get('parents')!=[b.SOURCE_ROOT] or m['name'] not in flat.registered_operations():continue
+    if m['id'] in blocked_ids:continue
     subtree={m['id']};front=[m['id']]
     while front:
      current=front.pop()
@@ -125,7 +152,7 @@ def run(apply=False,canary=False,creative_only=False):
    # media maintenance; reports retain their independent full-maintenance lane.
    deferred_reports=sorted(x['id'] for x in reports) if creative_only else []
    if creative_only:reports=[]
-   out={'status':'ok','completed_generations':[],'reports_archived':[],'reports_deferred':deferred_reports,'maintenance_scope':'creative' if creative_only else 'all','pending_input_files':sum(x.get('parents')==[f.UPLOAD] and str(x.get('mimeType','')).startswith(('image/','video/')) for x in nodes.values()),'eligible_generations':len(roots),'eligible_reports':len(reports),'delete_writes':0,'apply':apply}
+   out={'status':'ok','blocked_generations':blocked,'completed_generations':[],'reports_archived':[],'reports_deferred':deferred_reports,'maintenance_scope':'creative' if creative_only else 'all','pending_input_files':sum(x.get('parents')==[f.UPLOAD] and str(x.get('mimeType','')).startswith(('image/','video/')) for x in nodes.values()),'eligible_generations':len(roots),'eligible_reports':len(reports),'delete_writes':0,'apply':apply}
    if apply and (roots or reports):
     owner=t.OwnerDrive();journal=t.Journal(HOME/'maintenance-journal.json')
     for root in roots[:1]:out['completed_generations'].append({'root_id':root,'receipt':transfer_tree(sa,owner,root,nodes,journal)['receipt_file_id']})

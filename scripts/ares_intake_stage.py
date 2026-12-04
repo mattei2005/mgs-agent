@@ -94,12 +94,13 @@ def allocate(d, entry, journal):
         require(f.identities(f.permissions(d, sid)) == acls, 'STAGE_SOURCE_ACCESS')
     prefix = 'stage:' + batch['batch_id']
     root = bound_folder(d, journal, b.SOURCE_ROOT, batch['operation'], prefix, acls)
-    buckets = {}
+    buckets = {}; formats = {}
     for kind in sorted(kinds):
         group = bound_folder(d, journal, root, kind, prefix + ':' + kind, acls)
+        formats[kind] = group
         buckets[kind] = {name: bound_folder(d, journal, group, name, prefix + ':' + kind + ':' + name, acls)
                          for name in ('01_READY', '99_LEGACY')}
-    result = {'root_id': root, 'buckets': buckets, 'request_id': rid, 'batch_id': batch['batch_id']}
+    result = {'root_id': root, 'formats': formats, 'buckets': buckets, 'request_id': rid, 'batch_id': batch['batch_id'], 'acl_sha256':f.sha(acls)}
     require(not stage or stage == result, 'STAGE_IDENTITY_CHANGED')
     return result
 
@@ -108,3 +109,15 @@ def require_media_parents(buckets, kind, raw, clean, archived_duplicate):
     dst = buckets.get(kind, {})
     require(bool(dst.get('99_LEGACY')) and bool(dst.get('01_READY')) and raw.get('parents') == [dst['99_LEGACY']]
             and (archived_duplicate or clean.get('parents') == [dst['01_READY']]), 'STAGE_MEDIA_PARENT')
+
+
+def verify_treatment(d, batch, stage):
+    acl = f.identities(f.permissions(d, f.UPLOAD))
+    require(f.sha(acl)==stage.get('acl_sha256'), 'STAGE_UPLOAD_ACCESS_DRIFT')
+    prefix = 'stage:' + batch['batch_id']
+    root = verify_folder(d, stage['root_id'], b.SOURCE_ROOT, batch['operation'], prefix, acl)
+    for kind, group in stage['formats'].items():
+        verify_folder(d, group, root, kind, prefix + ':' + kind, acl)
+        for name in ('01_READY', '99_LEGACY'):
+            verify_folder(d, stage['buckets'][kind][name], group, name, prefix + ':' + kind + ':' + name, acl)
+    return acl
