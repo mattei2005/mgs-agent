@@ -12,7 +12,7 @@ policy = m.load(m.POLICY)
 
 def snapshot():
     s = {'start': '2026-10-29T00:00:00-04:00', 'cutoff': '2026-10-29T18:08:00-04:00', 'accounts': []}
-    for a in m.load(m.BASE / policy['catalog'])['accounts']:
+    for a in m.load(m.BASE / policy['approved_selection'])['accounts']:
         s['accounts'].append({'account_id': a['account_id'], 'name': a['name'], 'manager_code': a['manager_code'], 'manager': a['manager_name'], 'brand': a['name'].split('-')[0], 'complete': True, 'campaigns': []})
     return s
 
@@ -74,6 +74,57 @@ class CountsTests(unittest.TestCase):
             p=Path(temp);content='test report';sha=m.hashlib.sha256(content.encode()).hexdigest()
             m.save(p/'outbox.json',{'sha256':sha,'content':content,'status':'IN_FLIGHT'})
             with self.assertRaisesRegex(AssertionError,'AMBIGUOUS_POST'):m.deliver(Discord(),p,policy,content,'key')
+
+
+class ReportScopeTests(unittest.TestCase):
+    def setUp(self):
+        self.approved = m.load(m.BASE / policy['approved_selection'])
+        self.accounts = [dict(a) for a in self.approved['accounts']]
+
+    def run_resolve(self, accounts, gate):
+        docs = {m.BASE / policy['catalog']: {'accounts': accounts},
+                m.BASE / policy['approved_selection']: self.approved}
+        with patch.object(m, 'load', side_effect=docs.__getitem__), patch.object(m.subprocess, 'run', gate):
+            return m.resolve(policy)
+
+    def test_global_addition_does_not_expand_report_or_account_gate(self):
+        from unittest.mock import Mock
+        from types import SimpleNamespace
+        extra = dict(self.accounts[0], account_id='999999999999', name='outside-approved-report')
+        gate = Mock(return_value=SimpleNamespace(returncode=0, stdout='{"allowed":true}'))
+        selected = self.run_resolve([extra, *self.accounts], gate)
+        approved = {a['account_id'] for a in self.accounts}
+        self.assertEqual({a['account_id'] for a in selected}, approved)
+        checked = [c.args[0][3] for c in gate.call_args_list if c.args[0][2] == 'check-account']
+        self.assertCountEqual(checked, approved)
+
+    def test_missing_duplicate_or_drift_in_approved_scope_fails_before_gates(self):
+        from unittest.mock import Mock
+        gate = Mock()
+        changed = dict(self.accounts[0], manager_name='drifted')
+        for rows, code in ((self.accounts[1:], 'CATALOG_CARDINALITY_DRIFT'),
+                           ([*self.accounts, self.accounts[0]], 'CATALOG_CARDINALITY_DRIFT'),
+                           ([changed, *self.accounts[1:]], 'UNAPPROVED_CATALOG_DRIFT')):
+            with self.subTest(code=code), self.assertRaisesRegex(AssertionError, code):
+                self.run_resolve(rows, gate)
+        gate.assert_not_called()
+
+    def test_scheduled_scope_drift_has_receipt_and_notice_without_collection(self):
+        from argparse import Namespace
+        from types import SimpleNamespace
+        at = datetime.fromisoformat('2026-12-03T18:08:25-05:00')
+        with tempfile.TemporaryDirectory() as td, patch.object(m, 'STATE', Path(td)), \
+             patch.object(m, 'now', return_value=at), patch.object(m, 'signal'), \
+             patch.object(m, 'module', return_value=SimpleNamespace(Discord=object)), \
+             patch.object(m, 'resolve', side_effect=AssertionError('UNAPPROVED_CATALOG_DRIFT')), \
+             patch.object(m, 'Collector') as collect, patch.object(m, 'deliver') as send:
+            self.assertEqual(m.main(Namespace(scheduled=True, publish_test=False)), 1)
+            collect.assert_not_called()
+            send.assert_called_once()
+            self.assertEqual(send.call_args.args[-1], 'failure-2026-12-03')
+            receipt = m.load(Path(td) / '2026-12-03' / 'failure.json')
+            self.assertTrue(receipt['resumable'])
+            self.assertEqual(receipt['safe_code'], 'UNAPPROVED_CATALOG_DRIFT')
 
 class CronWrapperTests(unittest.TestCase):
     def setUp(self):

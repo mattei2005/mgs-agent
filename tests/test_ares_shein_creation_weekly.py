@@ -85,5 +85,22 @@ class WeeklyTests(unittest.TestCase):
                 self.assertEqual(w.main(argparse.Namespace(scheduled=True,validate_live=False)),0)
                 send.assert_called_once()
 
+    def test_recovery_requires_receipt_and_replays_original_week(self):
+        at = datetime.fromisoformat('2026-12-03T20:49:00-05:00')
+        args = argparse.Namespace(scheduled=False, recover_previous=True)
+        with tempfile.TemporaryDirectory(dir='/root/.hermes/profiles/ares/cache/scratch') as td:
+            state = Path(td)
+            with patch.object(w, 'STATE', state), patch.object(w.d, 'now', return_value=at), \
+                 patch.object(w.d, 'resolve', side_effect=AssertionError('no discovery')), \
+                 patch.object(w.d, 'module'), patch.object(w.d, 'deliver', return_value='verified') as send:
+                self.assertEqual(w.main(args), 1)
+                send.assert_not_called()
+                root = state / '2026-11-23'
+                root.mkdir()
+                (root / 'outbox.json').write_text(json.dumps({'content':'persisted','key':'weekly-2026-11-23'}))
+                self.assertEqual(w.main(args), 0)
+                self.assertEqual(send.call_args.args[1], root)
+                self.assertEqual(send.call_args.args[-1], 'weekly-2026-11-23')
+
 
 if __name__=='__main__':unittest.main()

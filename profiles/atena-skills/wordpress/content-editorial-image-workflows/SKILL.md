@@ -39,7 +39,7 @@ Sempre preservar:
 
 ## Workflow para featured image com logo do site
 
-Quando a imagem precisa conter o logo oficial do site:
+Use este fluxo somente quando o contrato do produto permitir branding e pedir o logo oficial. Não o aplique à fotografia SEO sem texto.
 
 1. **Não pedir ao modelo para desenhar o logo final.**
    - Modelos de imagem costumam deformar texto, logotipo e símbolo.
@@ -108,9 +108,9 @@ Fonte: Raquel, `discord:1560295338257023118#1562828122762649781`.
 
 ### Padrão obrigatório de imagem para SEO
 
-Fonte vigente: Raquel Oliveira, `discord:1578087044838850662#1578219438887534643`. Aplique a todas as produções e lotes SEO. Este padrão supersede a tolerância anterior a infográficos e texto nas imagens SEO, inclusive no piloto que a gestora mandou rever; não altera por inferência outros produtos editoriais.
+Aplique a todas as produções e lotes SEO, inclusive a imagens anteriormente aprovadas quando a gestora pedir revisão retroativa. Não estenda a outros produtos por inferência.
 
-1. Leia o artigo inteiro e vincule a direção visual à revisão exata. Registre a decisão concreta do leitor, a ação ou situação correspondente e como a cena traduz aquele assunto específico, sem representar um produto, evento ou documento real sem prova. Reprove a imagem se ela servir igualmente a várias pautas só por remeter a finanças ou automóveis.
+1. Leia o artigo inteiro e vincule a direção visual à revisão exata. Escolha uma ação, consequência ou exemplo concreto do texto que se reconheça na foto sem título, ALT ou prompt. Reprove a cena se só sugerir orçamento, papelada ou outro tema amplo e servir igualmente a pautas diferentes. A foto deve tornar a situação reconhecível, não provar taxas, valores, decisões ou características invisíveis do produto; deixe essas informações no artigo. Não crie documentos ou telas fictícias para preencher a lacuna.
 2. Exija fotografia horizontal, natural e de alto realismo, contextualizada no país/mercado e humanizada quando pertinente. Varie personagens, ambientes, objetos, perspectivas, enquadramentos e composições. Compare as variantes lado a lado em todo o lote e reabra os originais para decidir detalhes; reprove imagem genérica, repetitiva, artificial ou com artefatos evidentes de IA.
 3. Não use títulos, frases, legendas, números ou elementos tipográficos inseridos, infográficos, painéis ou pseudo-screens. Confira no arquivo final a ausência de texto visível, marcas incidentais e tipografia simulada; reformule a cena em vez de desfocar ou apagar o sentido de uma apresentação fabricada. A exceção de diagrama da seção seguinte não se aplica a SEO.
 4. Escreva ALT factual e descritivo no idioma do artigo, a partir da cena realmente observada, não do prompt. Preserve o mesmo attachment como destacada e primeira imagem interna quando o briefing exigir. Guarde `local_id`, revisão, caminho, hash, motivo da decisão, evidência visual e ALT.
@@ -133,7 +133,7 @@ Fora de SEO, use a seguinte direção somente quando o contrato do produto permi
 1. Congele o manifesto dos posts existentes e leia a mídia atual; compare destacada e primeira imagem por ID, incluindo as variantes realmente enumeradas no attachment.
 2. Inspecione o conjunto antes de gerar. Registre por artigo cena observada, preservar/trocar e motivo concreto; planeje cenas novas somente para o subconjunto que precisa de troca. Reutilize uma foto-base sem painel apenas se o arquivo original tiver resolução suficiente e passar no QA; não amplie automaticamente um recorte de miniatura.
 3. Gere ou prepare somente as substitutas justificadas. Separe plano de cena, arquivo gerado e aprovação visual; nenhum desses estados comprova upload ou aplicação no WordPress. Redija o ALT da imagem final observada, não do prompt.
-4. Antes do write autorizado, faça novo `GET` com `context=edit` e preserve o baseline. Substitua apenas o bloco de imagem identificado e `featured_media`; compare byte a byte todo o raw restante para proteger texto, fontes, links, CTAs e posição aprovados. Pare diante de múltiplos blocos ambíguos ou edição concorrente, em vez de usar regex amplo.
+4. Antes do primeiro upload, confira se a rota autorizada consegue concluir a troca sem efeitos amplos. Inspecione em leitura os hooks reais de criação de attachment, atualização de título/ALT e salvamento do post publicado: plugins de cache e assets podem agir até em `publish→publish` ou ao editar só mídia. Não envie um anexo para descobrir esse efeito nem presuma que uma opção rotulada “por post” isola a execução. Se a rota passar, faça novo `GET` com `context=edit`, preserve o baseline e altere somente o bloco de imagem identificado e `featured_media`; compare byte a byte todo o raw restante para proteger texto, fontes, links, CTAs e posição. Pare se o bloco estiver ambíguo ou houver edição concorrente, em vez de usar regex amplo.
 5. Após aplicar, releia mídia e post exatos e confira arquivo original, variante interna, ALT, destacada e corpo público. No navegador, registre `currentSrc`, classe/ID do attachment, `complete` e `naturalWidth > 0`; confira a variante entre as URLs enumeradas pela mídia. Não exija que `naturalWidth` seja igual à largura do original ou do atributo HTML: `srcset` e otimização responsiva podem entregar outra resolução legítima. Preserve IDs/URLs dos artigos; não substitua o artigo inteiro por um fragmento sem os demais blocos.
 6. Confira OG e a imagem efetiva do schema separadamente. Uma imagem correta no corpo não comprova prévia atual; registre divergência técnica sem repetir upload, regravar texto ou declarar cache como causa não demonstrada.
 
