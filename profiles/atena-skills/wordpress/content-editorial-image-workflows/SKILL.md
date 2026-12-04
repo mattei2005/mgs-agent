@@ -106,9 +106,19 @@ Fonte: Raquel, `discord:1560295338257023118#1562828122762649781`.
 - Compare diversidade ENTRE artigos; neste lote SEO preserve a destacada igual à primeira imagem interna do próprio artigo e a posição aprovada. Substitua só assets realmente inadequados e reinspecione cada final antes do upload.
 - Não aprove uma foto financeira só porque passou a ter pessoas: casal com notebook, atendimento e papéis podem continuar intercambiáveis. Avalie a substituta contra a intenção do artigo e contra as variantes aceitas do lote, inclusive de outra categoria. Reprove uma cena que sugira um recorte ausente no texto — por exemplo, um carro como protagonista em crédito pessoal geral — ou que apenas leve a repetição para outro grupo. Redefina ação e ambiente em vez de tentar salvar o conceito com ALT ou objetos recorrentes.
 
-### Direção visual vigente: naturalidade e preferência por ausência de texto
+### Padrão obrigatório de imagem para SEO
 
-Use esta direção em produção e revisão de lotes. Comunique especificidade pela cena, ação e enquadramento, não acrescentando painéis por padrão; infográficos úteis continuam permitidos, sem exigir refação geral.
+Fonte vigente: Raquel Oliveira, `discord:1578087044838850662#1578219438887534643`. Aplique a todas as produções e lotes SEO. Este padrão supersede a tolerância anterior a infográficos e texto nas imagens SEO, inclusive no piloto que a gestora mandou rever; não altera por inferência outros produtos editoriais.
+
+1. Leia o artigo inteiro e vincule a direção visual à revisão exata. Registre a decisão concreta do leitor, a ação ou situação correspondente e como a cena traduz aquele assunto específico, sem representar um produto, evento ou documento real sem prova. Reprove a imagem se ela servir igualmente a várias pautas só por remeter a finanças ou automóveis.
+2. Exija fotografia horizontal, natural e de alto realismo, contextualizada no país/mercado e humanizada quando pertinente. Varie personagens, ambientes, objetos, perspectivas, enquadramentos e composições. Compare as variantes lado a lado em todo o lote e reabra os originais para decidir detalhes; reprove imagem genérica, repetitiva, artificial ou com artefatos evidentes de IA.
+3. Não use títulos, frases, legendas, números ou elementos tipográficos inseridos, infográficos, painéis ou pseudo-screens. Confira no arquivo final a ausência de texto visível, marcas incidentais e tipografia simulada; reformule a cena em vez de desfocar ou apagar o sentido de uma apresentação fabricada. A exceção de diagrama da seção seguinte não se aplica a SEO.
+4. Escreva ALT factual e descritivo no idioma do artigo, a partir da cena realmente observada, não do prompt. Preserve o mesmo attachment como destacada e primeira imagem interna quando o briefing exigir. Guarde `local_id`, revisão, caminho, hash, motivo da decisão, evidência visual e ALT.
+5. Em revisão retroativa explicitamente solicitada, inventarie todas as imagens, inclusive as públicas. Preserve as aderentes e substitua somente as reprovadas. Em artigo publicado, mantenha ID, slug, texto, fontes, datas e termos; troque só bloco de imagem e destacada e valide attachment, ALT, navegação, carregamento, OG e schema em visitas normais. Se a alteração mudar a revisão relevante do artigo, recalcule e comprove a nota Yoast, sem recriar o post ou limpar cache globalmente.
+
+### Direção visual para outros produtos editoriais
+
+Fora de SEO, use a seguinte direção somente quando o contrato do produto permitir. Comunique especificidade pela cena, ação e enquadramento; infográficos úteis não são proibidos por esta seção, mas não amplie essa possibilidade para SEO.
 
 - Priorize imagens realistas, humanizadas e contextualizadas, com pessoas, ambientes, ações e situações cotidianas quando pertinentes. Prefira não utilizar textos: o assunto deve ser comunicado visualmente, sem criar falsa interface ou evidência documental.
 - Compare o conjunto por portal, especialmente financeiro: tabelas, gráficos, números, textos e painéis técnicos não devem predominar. Mescle fotografias, composições criativas e infográficos; use gráficos/tabelas somente se agregarem valor demonstrável, sem impor quota artificial.
