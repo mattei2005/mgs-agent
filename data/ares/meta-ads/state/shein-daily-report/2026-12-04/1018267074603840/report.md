@@ -4,9 +4,9 @@
 Diário D-1: data financeira SB 04/12/2026, ajuste de calendário já aplicado pela SB; coleta em 05/12 07:47 EST.
 Financeiro: investimento e receitas da mesma fonte SB, com ajuste de calendário já aplicado; sem novo deslocamento de horas.
 Financeiro: 05/12 07:47 EST. Bid: Meta 05/12 07:47 EST.
-B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 05/12 08:11 EST.
+B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 05/12 08:22 EST.
 RPS: coluna da dash SB, consultada em 05/12 07:50 EST.
-Status dos blocos: Meta 05/12 08:11 EST.
+Status dos blocos: Meta 05/12 08:22 EST.
 Blocos por status configurado: ativas primeiro, pausadas separadas; demais estados sem mistura. Ordenação dentro de cada bloco.
 Gasto **4,86** · Rev **1,59** · Saldo **-3,27** · ROI **-67,28%** · ROI E. **-67,28%**.
 Padrão salvo nesta conta: ROI E. do maior para o menor; sem base ao final.
