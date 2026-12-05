@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Único writer PT ensaia e, se seguro, executa publicação do #61798, depois resto um por vez. Ensaio de cabeçalho #61791 paralelo apenas local; sem outro writer PT até coordenar. Nenhum lote novo.",
+      "next_step": "Verificar recibo de publicação seguro do #61798 e, se aplicável, expandir aos seis. Integrar candidato de cabeçalho de #61791 sem disputar writer, com canário/inverso e sem estender escopo a ads/outros IDs. Não abrir novo lote.",
       "objective": "Concluir integralmente apenas os 30 artigos do piloto, sem purge global e sem dano a outras páginas/funções.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-wpfc-contained/parent-61791-canary-live-sheet-readback-v1.json",
-      "state": "pt #61791 idioma/data publicados em pt-br; 2 registros do renderer + 1 cache origem, callbacks restaurados e quatro controles intactos. planilha 30 células relidas, inventário e report-infra verificados. novo pendente do #61791: cabeçalho/busca extrapola 767 px numa visita 390 px antes de iframe; card, sitemap e yoast 83/90 confirmados. sete rascunhos genuínos 85/90 exceto #61805 83/90, ainda sem publicação pela necessidade de provar a rota de status separada. outras frentes de e topfeed estruturais corrigidas.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-61791-head-local/parent-61791-header-range-sheet-readback-v1.json",
+      "state": "pt #61791 idioma/data públicos validados. cabeçalho <=640 passou em 40 replays; leitura pública adicional confirma 770 px após carga a 641/700/768 sem iframe. planilha relida, nenhum novo write em produção nessa fase. em paralelo, writer único pt preparando canário de publicação e outra frente só local prepara cobertura do intervalo responsivo.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-05T02:52:45+00:00"
+      "updated_at": "2026-12-05T03:02:36+00:00"
     },
     {
       "agent": "atena",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:52:45+00:00"
+  "updated_at": "2026-12-05T03:02:36+00:00"
 }
