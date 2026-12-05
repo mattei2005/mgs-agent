@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Concluir primeiro frentes com canário real; não tentar mascarar efeito de anúncio por CSS/clipping. Dep. AdOps merece rota própria sem parar trabalho editorial. Não avançar outro lote.",
+      "next_step": "Executar novo ensaio somente da contenção WPFC process-local com controles e inversa, depois canário real #61791 se tudo seguro. Não voltar à receita de dois callbacks. Publicação dos sete fica condicionada a validação pública. Sem novo lote.",
       "objective": "Concluir integralmente apenas os 30 artigos do piloto, sem purge global e sem dano a outras páginas/funções.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/finanzas-mobile/parent-finanzas-mobile-sheet-readback-v1.json",
-      "state": "nova autorização localizada de raquel efetiva 1578597173397037057. finanças: evidência de iframe a +16 px nos quatro ids, sem causa independente de tema comprovada; remoção local do preloader não reduz o problema. quatro linhas lidas na planilha; sem write wp/ads/cache. continuam em execução os canários pt, de e topfeed. último saldo verificado 6 integrais, 17 publicados com pendências, 7 rascunhos.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt/parent-pt-cache-isolation-sheet-readback-v1.json",
+      "state": "pt testado com erro wpcode equivalente e backup do arquivo que serve #61791: dois callbacks spectra preservados; mas save #61783 publish→publish com opções reais acionou wpfc fora do canário, incluindo home/feeds/autor, não reversível por sql. nenhum write pt de produção; sete drafts intactos. oito células atualizadas e lidas. a autorização atual permite contenção process-local exata do wpfc, sem config/deativação/cache amplo. frentes de/topfeed independentes ainda em execução.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-05T02:29:37+00:00"
+      "updated_at": "2026-12-05T02:33:40+00:00"
     },
     {
       "agent": "atena",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:29:37+00:00"
+  "updated_at": "2026-12-05T02:33:40+00:00"
 }
