@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-04T22:16:02-05:00",
+    "updated_at": "2026-12-05T03:29:20.595393+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -76108,6 +76108,32 @@
       },
       "report_infra_status": "readback_verified",
       "report_infra_message_id": "1578602916653301943"
+    },
+    {
+      "id": "zeus-seo245-pt-61798-1578612568681877647",
+      "agent": "zeus",
+      "type": "contentops_scoped_renderer_and_native_post_attempt",
+      "status": "native_post_transaction_rolled_back_renderer_restored_no_cache_writes",
+      "updated_at": "2026-12-05T03:29:18.998632+00:00",
+      "thread_id": "1578579216738287688",
+      "authority_message_id": "1578597173397037057",
+      "trigger_message_id": "1578612568681877647",
+      "post_id": 61798,
+      "renderer_id": 61783,
+      "backup": "/home/runcloud2/mgs-backups/seo245-pt-61798-1578609263935225950",
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/publish-61798-1578609263935225950/resume-1578612568681877647/final.json",
+      "evidence_sha256": "7f15701507290afe442a3d958f1f3b86befb2ee798add705e254f8eeb9dc515a",
+      "revision_preimage": {
+        "most_likely": "initial WP revision INSERT in wp_after_insert_post; core code and preimage match, query text not captured",
+        "fixture_preexisting_revisions": 2,
+        "production_preexisting_revisions": 0,
+        "native_revisions_enabled": true,
+        "next_gate": "Rehearse zero-existing-revision preimage for both directions, allow only the exact reversible first-revision derivative or certify a request-local exact-ID containment. Keep pre-execution SQL denial and redacted diagnostic metadata."
+      },
+      "skill_sha256": "4cf0ea2b6e908c3e31715935487164acfc1e916a447fd62b67b0bba126c84cba",
+      "skill_mirror_sha256": "4cf0ea2b6e908c3e31715935487164acfc1e916a447fd62b67b0bba126c84cba",
+      "report_infra_status": "readback_verified",
+      "report_infra_message_id": "1578614222999261270"
     }
   ],
   "profile_skill_references": [
