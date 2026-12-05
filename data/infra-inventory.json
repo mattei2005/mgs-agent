@@ -1190,6 +1190,27 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-61798-renderer-release-1578622496146460784",
+      "agent": "atena",
+      "type": "wordpress-scoped-wpcode-renderer",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "financiarveiculo.com",
+      "authority_message_id": "1578597173397037057",
+      "renderer_id": 61783,
+      "scope": "Inclusão exata do post #61798 no renderizador, seguida de publicação nativa com primeira revisão privada #61814. Preservados o #61791, CSS, controles e erros do WPCode. Somente duas cópias de origem relacionadas.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-61798-final-release/receipt.json",
+      "verification": {
+        "renderer_after_sha256": "4b62e7d95c6e215e690ff44c8a7f5d9db0a633b29abcd662cda88f7c657d64a3",
+        "native_post_status": "publish",
+        "private_revision_id": 61814,
+        "origin_cache_files_changed": 2,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578625341151256610",
+      "updated_at": "2026-12-05T04:13:30.771000+00:00"
+    },
+    {
       "id": "atena-seo245-pt-61791-critical-css-1578597173397037057",
       "agent": "atena",
       "type": "wordpress-theme-scoped-css",
