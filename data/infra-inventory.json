@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-04T22:35:13-05:00",
+    "updated_at": "2026-12-05T03:50:49.645904+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1202,8 +1202,22 @@
       "verification": {
         "source_before_sha256": "78a3039c534507c6402b5246bdb06e5ba1529b38f81796948f8d3bfef65a28be",
         "source_after_sha256": "35b41108dbaeb6c4ab549603fb4502b50f84779c67f4d6b680007b8c8d6cfa74",
-        "public_viewports_px": [360, 390, 641, 700, 768, 787, 788, 1366],
-        "unchanged_control_post_ids": [61772, 61775, 61778, 61781],
+        "public_viewports_px": [
+          360,
+          390,
+          641,
+          700,
+          768,
+          787,
+          788,
+          1366
+        ],
+        "unchanged_control_post_ids": [
+          61772,
+          61775,
+          61778,
+          61781
+        ],
         "origin_cache_files_changed": 1,
         "global_purge": false
       },
@@ -76179,6 +76193,26 @@
       "skill_mirror_sha256": "4cf0ea2b6e908c3e31715935487164acfc1e916a447fd62b67b0bba126c84cba",
       "report_infra_status": "readback_verified",
       "report_infra_message_id": "1578614222999261270"
+    },
+    {
+      "id": "zeus-seo245-pt-61798-v9-1578618138851934470",
+      "agent": "zeus",
+      "type": "contentops_native_canary_v9_scoped",
+      "status": "rolled_back_in_precommit_yoast_projection_guard",
+      "authority_message_id": "1578597173397037057",
+      "trigger_message_id": "1578618138851934470",
+      "thread_id": "1578579216738287688",
+      "target_id": 61798,
+      "renderer_id": 61783,
+      "backup": "/home/runcloud2/mgs-backups/seo245-pt-61798-v9-1578618138851934470",
+      "final": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/publish-61798-1578609263935225950/v9-1578618138851934470/final.json",
+      "final_sha": "f3544693a564bacac45730c4fdbbf06e691a2609fba4caad25808a8a354bf1b8",
+      "read_only_path_parity": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/publish-61798-1578609263935225950/v9-1578618138851934470/read-only-path-parity-alternative.json",
+      "skill_sha": "c1e725c9ec491e2d5bccb88987dce62d102824ab53be339c462b715f4df7d8ca",
+      "skill_mirror_sha": "c1e725c9ec491e2d5bccb88987dce62d102824ab53be339c462b715f4df7d8ca",
+      "updated_at": "2026-12-05T03:50:48.258210+00:00",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1578619629914427399"
     }
   ],
   "profile_skill_references": [
