@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Quando houver decisão humana registrada, aplicar somente o escopo protegido admitido, com backup e readback público. Para AdOps, confirmar destino/operador autorizado para as quatro URLs antes de qualquer envio/intervenção. Não repetir writes ou QA já verificados, nem publicar draft antes do canário.",
-      "objective": "Concluir integralmente os 30 artigos do piloto antes de iniciar novo lote, sem purge global.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578582306753482925/pilot-status-sheet-readback-v1.json",
-      "state": "30 ids autenticados e mesma planilha relida nas seis abas: 23 publicados (6 integrais, 17 pendentes) e 7 rascunhos. correções de fotos, autorias, datas, rodapés, tabela, cards e xml aplicadas e integradas. pt #61791 renderer/spectra e de tema aguardam decisão específica com pedidos internos identificados. adops: evidência verificada de quatro urls e pacote pronto, não transmitido por falta de destino autorizado comprovado. sem novo lote.",
+      "next_step": "Concluir primeiro frentes com canário real; não tentar mascarar efeito de anúncio por CSS/clipping. Dep. AdOps merece rota própria sem parar trabalho editorial. Não avançar outro lote.",
+      "objective": "Concluir integralmente apenas os 30 artigos do piloto, sem purge global e sem dano a outras páginas/funções.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/finanzas-mobile/parent-finanzas-mobile-sheet-readback-v1.json",
+      "state": "nova autorização localizada de raquel efetiva 1578597173397037057. finanças: evidência de iframe a +16 px nos quatro ids, sem causa independente de tema comprovada; remoção local do preloader não reduz o problema. quatro linhas lidas na planilha; sem write wp/ads/cache. continuam em execução os canários pt, de e topfeed. último saldo verificado 6 integrais, 17 publicados com pendências, 7 rascunhos.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-05T02:10:23+00:00"
+      "updated_at": "2026-12-05T02:29:37+00:00"
     },
     {
       "agent": "atena",
@@ -11739,12 +11739,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Próximo tick no mesmo job: 2026-12-04T21:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-05T08:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T1402/financial-validation.json",
-      "state": "rodada agendada 2026-12-04t14:02:00-05:00 validada: 52 contas ativas, 35 h, 1 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T2102/financial-validation.json",
+      "state": "rodada agendada 2026-12-04t21:02:00-05:00 validada: 52 contas ativas, 35 h, 0 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-04T19:53:04+00:00"
+      "updated_at": "2026-12-05T02:26:08+00:00"
     },
     {
       "agent": "zeus",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T02:10:23+00:00"
+  "updated_at": "2026-12-05T02:29:37+00:00"
 }
