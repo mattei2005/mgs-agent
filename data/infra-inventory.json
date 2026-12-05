@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-04T21:25:40-05:00",
+    "updated_at": "2026-12-05T02:44:24.722396+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1225,7 +1225,11 @@
       "verification": {
         "source_before_sha256": "78a3039c534507c6402b5246bdb06e5ba1529b38f81796948f8d3bfef65a28be",
         "source_after_sha256": "b3b337ed97562320f45e777040a95751ea5df7bf6039da4684e589672e68c5b9",
-        "public_viewports_px": [360, 390, 1440],
+        "public_viewports_px": [
+          360,
+          390,
+          1440
+        ],
         "unchanged_control_post_id": 62225,
         "origin_cache_files_changed": 2,
         "global_purge": false
@@ -76031,6 +76035,48 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1578598460289064981"
+    },
+    {
+      "id": "zeus-seo245-pt-61791-1578600902149935239",
+      "agent": "zeus",
+      "type": "contentops_scoped_wpcode_and_exact_url_cache",
+      "status": "validated",
+      "updated_at": "2026-12-05T02:44:23.577612+00:00",
+      "thread_id": "1578579216738287688",
+      "authority_message_id": "1578597173397037057",
+      "source_thread_id": "1578087044838850662",
+      "post_id": 61791,
+      "renderer_id": 61783,
+      "domain": "financiarveiculo.com",
+      "scope": "Only one WPCode allowlist entry and its compiled registry row; replace one cache file without purge. No drafts, global settings or Sheets.",
+      "verification": {
+        "public_viewports": [
+          1280,
+          360,
+          390
+        ],
+        "control_ids": [
+          61772,
+          61775,
+          61778,
+          61781
+        ],
+        "writer_released": true,
+        "protected_equal": true,
+        "lab_inverse_pass": true,
+        "production_inverse_not_invoked": true
+      },
+      "backup": "/home/runcloud2/mgs-backups/seo245-pt-61791-1578600902149935239",
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/apply-1578600902149935239/final.json",
+      "evidence_sha256": "40891e8f0e2e6fbc94a4cbaa571461c1b4b6f657550715797ae98b7b659ed420",
+      "skill": {
+        "path": "/root/.hermes/profiles/zeus/skills/ops/wp-plugin-mass-operation/references/contentops-existing-renderer-scoped-support.md",
+        "sha256": "35975125cb1533293bb03bccb366b8d23d202da1a5e1c9313f75692790e12148",
+        "mirror": "/root/mgs-agent/profiles/zeus-skills/ops/wp-plugin-mass-operation/references/contentops-existing-renderer-scoped-support.md",
+        "mirror_sha256": "35975125cb1533293bb03bccb366b8d23d202da1a5e1c9313f75692790e12148"
+      },
+      "report_infra_status": "readback_verified",
+      "report_infra_message_id": "1578602916653301943"
     }
   ],
   "profile_skill_references": [
