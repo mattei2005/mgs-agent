@@ -27,6 +27,23 @@ class ReportingQuizHosts(unittest.TestCase):
     def test_original_host_unchanged(self):
         self.assertEqual(self.quiz('https://yolokfx.com/quiz/us/sh3-g002/'), 'v3')
 
+    def test_numbered_copy_reports_model_not_variant(self):
+        self.assertEqual(self.quiz('https://lp-yolo.com/quiz/us/sh2-2-g004/?utm_campaign=b01fb04c338'), 'v2')
+        self.assertEqual(self.quiz('https://lp-yolo.com/quiz/us/sh2-2-g004/',
+                                   'https://lp-yolo.com/quiz/us/sh2-g004/'), 'v2')
+        self.assertEqual(self.quiz('https://lp-yolo.com/quiz/us/sh2-2-g004/',
+                                   'https://lp-yolo.com/quiz/us/sh3-2-g004/'), 'misto')
+
+    def test_numbered_copy_requires_exact_yolokfx_entry_and_route(self):
+        for url in ('https://lp-yolo.com/quiz/us/sh2-0-g004/',
+                    'https://lp-yolo.com/quiz/us/sh2-02-g004/',
+                    'https://lp-yolo.com/quiz/us/sh2-2-g004/extra/',
+                    'https://lp-yolo.com.evil.test/quiz/us/sh2-2-g004/',
+                    'https://yolokfx.com/quiz/us/sh2-2-g004/'):
+            with self.subTest(url=url):
+                self.assertEqual(self.quiz(url), 'n/d')
+        self.assertEqual(self.quiz('https://lp-yolo.com/quiz/us/sh2-2-g004/', domain='mavroa.com'), 'n/d')
+
     def test_alias_is_not_shared_with_other_revenue_domains(self):
         self.assertEqual(self.quiz('https://lp-yolo.com/quiz/us/sh2-g002/', domain='mavroa.com'), 'n/d')
 
