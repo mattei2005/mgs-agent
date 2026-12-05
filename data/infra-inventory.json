@@ -76578,6 +76578,48 @@
           "sha256": "b2ec26185c355949e4df1cc210b16bef5ace0e179e17f14350d55cbd7ea72693"
         }
       ]
+    },
+    {
+      "id": "shein-status-1578883901357694988",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "status": "SCHEDULED",
+      "account_id": "1663268201836138",
+      "source_thread_id": "1570857869790945455",
+      "source_message_id": "1578883901357694988",
+      "paused_count": 29,
+      "pause_writes": 29,
+      "scheduled_count": 29,
+      "blocked_numbers": [],
+      "business_target": "2026-12-06T00:00:00-05:00",
+      "physical_start": "2026-12-05T23:53:15-05:00",
+      "scheduler_job_id": "ab6eda280c82",
+      "tests_passed": 33,
+      "predecessor_request": "shein-status-1578883884739862770",
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1578883901357694988/activation.json",
+      "updated_at": "2026-12-05T16:56:01.486400-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1578883901357694988.py",
+          "size_bytes": 31297,
+          "sha256": "0cc232229430096fde45eaedbb97b51772a2ba0681b6e2c5ec29297e92d2ad25"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1578883901357694988-audit.py",
+          "size_bytes": 6481,
+          "sha256": "a39d6157cc047898775be69ac797ef37636787c7fec9d32b7e37439c68bef23b"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1578883901357694988-tests.py",
+          "size_bytes": 13629,
+          "sha256": "260a9a6717983fc26700a73a5a3be050c94d68b82040abb58b1252ad78a340f9"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1578883901357694988-finalize.py",
+          "size_bytes": 5750,
+          "sha256": "8ec2ce7655d593a4a90e7216b6a70c7e00edd996dc8f548f26863d1600d4b9dd"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
