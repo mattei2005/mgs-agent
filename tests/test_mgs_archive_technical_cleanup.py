@@ -97,6 +97,53 @@ class CleanupTests(unittest.TestCase):
         with self.assertRaises(c.CleanupError):
             c.retired_canary_proof(None,{'jobId':c.CANARY_JOB,'kind':'canary'},{},None)
 
+    def retired_fixture(self):
+        job=c.b.read_json(c.b.DATA/'jobs'/f'job-{c.CANARY_JOB}.json')
+        proof=c.b.read_json(c.HOME/'pilot-duplicate-and-reference-proof.json')
+        hashes=proof['pilot_and_permanent_full_hashes']
+        asset={'archiveId':proof['pilot_id'],**hashes}
+        ack={'jobId':c.CANARY_JOB,'status':'verified','kind':'canary','deleteSource':False,'assets':[asset]}
+        d=Mock();d.hashes.return_value=hashes
+        record={'provider_id':proof['permanent_provider_id'],'size':hashes['size'],'md5Checksum':hashes['md5'],'sha256Checksum':hashes['sha256']}
+        return d,job,{'assets':[asset]},ack,proof,record
+
+    def test_retired_exact_404_after_30_days_checks_permanent_stream(self):
+        d,job,receipt,ack,proof,record=self.retired_fixture()
+        with patch.object(c.b,'now_iso',return_value='2026-12-02T13:09:50+00:00'),patch.object(c.b,'validate_receipt'),patch.object(c,'native_meta',side_effect=c.b.ArchiveError('DRIVE_HTTP_404')) as meta,patch('ares_archive_storage.resolve_media',return_value=record):
+            result=c.retired_canary_proof(d,job,receipt,ack)
+        meta.assert_called_once_with(d,proof['pilot_id'])
+        d.hashes.assert_called_once_with(proof['permanent_provider_id'])
+        self.assertEqual(result['pilot_native_state'],'not_found_after_trash_window')
+        self.assertFalse(result['permanent_delete'])
+        self.assertFalse(result['active_production_media'])
+
+    def test_retired_early_404_or_other_status_fails_closed(self):
+        for now,reason in [('2026-12-02T13:09:49+00:00','DRIVE_HTTP_404'),('2026-12-05T10:11:00+00:00','DRIVE_HTTP_403'),('2026-12-05T10:11:00+00:00','DRIVE_HTTP_500')]:
+            with self.subTest(reason=reason,now=now):
+                d,job,receipt,ack,_,record=self.retired_fixture()
+                with patch.object(c.b,'now_iso',return_value=now),patch.object(c.b,'validate_receipt'),patch.object(c,'native_meta',side_effect=c.b.ArchiveError(reason)),patch('ares_archive_storage.resolve_media',return_value=record) as resolve:
+                    with self.assertRaisesRegex(c.b.ArchiveError,reason):c.retired_canary_proof(d,job,receipt,ack)
+                resolve.assert_not_called();d.hashes.assert_not_called()
+
+    def test_retired_404_cannot_use_unverified_journal_or_corrupt_permanent_bytes(self):
+        d,job,receipt,ack,proof,record=self.retired_fixture()
+        d.hashes.return_value={}
+        state=c.b.read_json(c.HOME/'execution-state.json',{})
+        intent=state['intents'][proof['pilot_id']]
+        original_read=c.b.read_json
+        with patch.object(c.b,'now_iso',return_value='2026-12-05T10:11:00+00:00'),patch.object(c.b,'validate_receipt'),patch.object(c,'native_meta',side_effect=c.b.ArchiveError('DRIVE_HTTP_404')),patch('ares_archive_storage.resolve_media',return_value=record),patch.object(c.b,'read_json',side_effect=lambda path,*args: state if path.name=='execution-state.json' else original_read(path,*args)):
+            with self.assertRaisesRegex(c.CleanupError,'RETIRED_CANARY_PERMANENT_STREAM'):c.retired_canary_proof(d,job,receipt,ack)
+            intent['metadata_after']['trashed']=False
+            with self.assertRaisesRegex(c.CleanupError,'TRASH_STATE'):c.retired_canary_proof(d,job,receipt,ack)
+        d.hashes.assert_called_once_with(proof['permanent_provider_id'])
+
+    def test_retired_visible_pilot_keeps_native_metadata_gate(self):
+        d,job,receipt,ack,proof,record=self.retired_fixture()
+        intent=c.b.read_json(c.HOME/'execution-state.json')['intents'][proof['pilot_id']]
+        with patch.object(c.b,'validate_receipt'),patch.object(c,'native_meta',return_value=intent['metadata_after']),patch('ares_archive_storage.resolve_media',return_value=record):
+            self.assertEqual(c.retired_canary_proof(d,job,receipt,ack)['pilot_native_state'],'trashed')
+        d.hashes.assert_not_called()
+
     def test_disposed_canary_not_cached_or_reverified(self):
         import ares_archive_automation as a
         proof={'record_kind':'mgs.retired.validation.v1'}

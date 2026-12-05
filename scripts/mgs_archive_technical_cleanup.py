@@ -8,8 +8,10 @@ import hashlib
 import json
 import urllib.request
 import urllib.parse
+from datetime import timedelta
 from pathlib import Path
 from typing import Any, cast
+from urllib.error import HTTPError, URLError
 import ares_archive_bridge as b
 import mgs_archive_owner_transport as t
 
@@ -105,7 +107,7 @@ def retired_canary_proof(d,job,receipt,ack):
     """
     if job.get('kind')!='canary' or job.get('jobId')!=CANARY_JOB:return None
     require(isinstance(ack,dict) and ack.get('jobId')==CANARY_JOB and ack.get('status')=='verified' and ack.get('kind')=='canary' and ack.get('deleteSource') is False,'RETIRED_CANARY_NATIVE_ACK')
-    plan=load_plan();validate_confirmation(b.read_json(HOME/'confirmation.json',{}))
+    plan=cast(dict[str, Any],load_plan());validate_confirmation(b.read_json(HOME/'confirmation.json',{}))
     final=b.read_json(HOME/'final-verification.json',{});state=b.read_json(HOME/'execution-state.json',{});proof=b.read_json(HOME/'pilot-duplicate-and-reference-proof.json',{})
     require(final.get('status')=='completed_verified' and final.get('plan_sha256')==DIGEST and final.get('confirmation_message_id')==CONFIRM and set(final.get('trashed_ids',[]))=={x['id'] for x in plan['targets']},'RETIRED_CANARY_COMPLETED_DISPOSITION')
     require(sha({k:v for k,v in job.items() if k not in ['jobId','createdAt']})[:32]==CANARY_JOB and len(job.get('assets',[]))==1 and job['assets'][0]['sourceId']==proof['logical_source_id'],'RETIRED_CANARY_REQUEST_BINDING')
@@ -114,12 +116,33 @@ def retired_canary_proof(d,job,receipt,ack):
     require(copied['archiveId']==proof['pilot_id'] and all(str(job['assets'][0][k])==str(v) for k,v in expected_hashes.items()),'RETIRED_CANARY_MEDIA_BINDING')
     require(len(ack.get('assets',[]))==1 and ack['assets'][0].get('archiveId')==proof['pilot_id'] and all(str(ack['assets'][0].get(k))==str(v) for k,v in expected_hashes.items()),'RETIRED_CANARY_ACK_BYTES')
     intent=state.get('intents',{}).get(proof['pilot_id'],{})
-    require(intent.get('status')=='verified' and intent.get('confirmation_message_id')==CONFIRM,'RETIRED_CANARY_DISPOSITION_INTENT')
-    actual=native_meta(d,proof['pilot_id']);check_metadata(actual,intent['metadata_before'],after=True)
+    require(intent.get('status')=='verified' and intent.get('plan_sha256')==DIGEST and intent.get('confirmation_message_id')==CONFIRM,'RETIRED_CANARY_DISPOSITION_INTENT')
+    targets=[x for x in plan['targets'] if x['id']==proof['pilot_id'] and x['mimeType']!=b.FOLDER]
+    require(len(targets)==1 and proof['pilot_id']!=proof['permanent_provider_id'],'RETIRED_CANARY_EXACT_TARGET')
+    pilot_state='trashed'
+    try:
+        actual=native_meta(d,proof['pilot_id'])
+    except b.ArchiveError as exc:
+        # Google Drive can remove a trashed object after 30 days. Accept only
+        # the exact proven disposition; a 404 alone is never proof of a purge.
+        if str(exc)!='DRIVE_HTTP_404' or b.timestamp(b.now_iso())-b.timestamp(intent['verified_at'])<timedelta(days=30):raise
+        require(final.get('permanent_delete') is False,'RETIRED_CANARY_TRASH_ONLY')
+        check_metadata(intent['metadata_after'],targets[0],after=True)
+        check_metadata(final['metadata_after'][proof['pilot_id']],targets[0],after=True)
+        pilot_state='not_found_after_trash_window'
+    else:
+        check_metadata(actual,intent['metadata_before'],after=True)
     import ares_archive_storage as storage
     record=storage.resolve_media(proof['logical_source_id'],d.token)
     require(record is not None and record['provider_id']==proof['permanent_provider_id'] and record['md5Checksum']==expected_hashes['md5'] and record['sha256Checksum']==expected_hashes['sha256'] and record['size']==expected_hashes['size'],'RETIRED_CANARY_PERMANENT_READER')
-    return {'record_kind':'mgs.retired.validation.v1','job_id':CANARY_JOB,'pilot_id':proof['pilot_id'],'plan_sha256':DIGEST,'confirmation_message_id':CONFIRM,'permanent_provider_id':proof['permanent_provider_id'],'pilot_trashed':True,'permanent_delete':False,'active_production_media':False}
+    if pilot_state=='not_found_after_trash_window':
+        try:actual_hashes=d.hashes(proof['permanent_provider_id'])
+        except HTTPError as exc:raise CleanupError('RETIRED_CANARY_PERMANENT_STREAM_HTTP_'+str(exc.code)) from None
+        except (URLError,TimeoutError):raise CleanupError('RETIRED_CANARY_PERMANENT_STREAM_NETWORK') from None
+        require(actual_hashes==expected_hashes,'RETIRED_CANARY_PERMANENT_STREAM')
+    # pilot_trashed and permanent_delete describe the confirmed cleanup action,
+    # not Google's current visibility or how the pilot became unavailable.
+    return {'record_kind':'mgs.retired.validation.v1','job_id':CANARY_JOB,'pilot_id':proof['pilot_id'],'plan_sha256':DIGEST,'confirmation_message_id':CONFIRM,'permanent_provider_id':proof['permanent_provider_id'],'pilot_trashed':True,'pilot_native_state':pilot_state,'permanent_delete':False,'active_production_media':False}
 
 def trash_once(owner,fid,expected,plan,state):
     # Dedicated owner operation, patterned after private backup retention. Generic
