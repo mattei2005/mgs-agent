@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Dependência específica para os 7: comprovar capacidade autorizada do renderer #61783 ou equivalente por ID, com contenção de efeitos e reversão demonstradas no canário #61791 antes de qualquer liberação. #61805 também exige rota nativa confinada para conteúdo e notas. Demais saves bloqueados quando atingem caches, notificações ou registros compartilhados. Não repetir correções/rodadas comprovadas nem abrir novo lote.",
-      "objective": "Concluir e validar exclusivamente os 30 artigos do piloto; nenhum lote novo durante a retomada.",
+      "next_step": "Canário #61791 → sete IDs, apenas se passar; saves nativos pendentes em paralelo por instalação. Reavaliar bytes existentes das imagens antes de nova geração. Confirmar produção e planilha por ID.",
+      "objective": "Concluir integralmente os 30 artigos do piloto, sem abrir lote novo.",
       "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/current-pilot-closeout-evidence-v1.json",
-      "state": "releitura autenticada e planilha: 23 publicados, 7 rascunhos e 6 aceites integrais; 17 publicados com pendências. #61791 autoria/bio conferidas; #1349/#1352 rodapé 360 px corrigido e validado, duas renovações de origem e duas urls literais de borda, sem limpeza global. #52564 e #62001 passaram só em ensaio e não foram salvos. fotos e demais gates mantidos na matriz. nenhum executor ativo após as frentes concluídas.",
+      "state": "mensagem humana 1578577242634723461 autenticada. baseline verificado: 6 integrais, 17 publicados pendentes, 7 rascunhos. a gestora permite edição/save/publicação normal e derivação necessária se não comprometer outro conteúdo ou limpar cache global; pertinência visual contextual, sem literalidade técnica, texto ou infográfico.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T23:52:33+00:00"
+      "updated_at": "2026-12-05T01:03:48+00:00"
     },
     {
       "agent": "atena",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T23:56:52+00:00"
+  "updated_at": "2026-12-05T01:03:48+00:00"
 }
