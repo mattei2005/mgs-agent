@@ -63331,6 +63331,36 @@
     },
     {
       "agent": "zeus",
+      "authority_message_id": "1562141828449439838",
+      "focused_tests": 91,
+      "id": "creative-archive-retired-pilot-404-recovery-20261205",
+      "job_id": "526d7a2a007c1fed4b2a9147f92d62b4",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_archive_technical_cleanup.py",
+        "/root/mgs-agent/tests/test_mgs_archive_technical_cleanup.py",
+        "/root/.hermes/profiles/zeus/skills/ops/google-drive-agent-automation/references/private-vps-owner-connector.md",
+        "/root/mgs-agent/profiles/zeus-skills/ops/google-drive-agent-automation/references/private-vps-owner-connector.md",
+        "/root/mgs-agent/data/ares/creative-ops/30tb-archive/legacy-cleanup-1566643959458168864/pilot-trash-expiry-recovery-20261205.json"
+      ],
+      "remote_media_mutations": false,
+      "report_infra_channel_id": "1498132022634483894",
+      "report_infra_message_id": "1578716707139354655",
+      "report_infra_readback": true,
+      "report_infra_status": "sent_verified",
+      "sha256": {
+        "/root/.hermes/profiles/zeus/skills/ops/google-drive-agent-automation/references/private-vps-owner-connector.md": "fc1fcb5c127a48e88b5cf06c3684c9a586777e79eb4cba98c873b91c922d29a7",
+        "/root/mgs-agent/data/ares/creative-ops/30tb-archive/legacy-cleanup-1566643959458168864/pilot-trash-expiry-recovery-20261205.json": "7cf5634dcdddeef9ef602ad51089f0877be919090b3074cda924903630370617",
+        "/root/mgs-agent/profiles/zeus-skills/ops/google-drive-agent-automation/references/private-vps-owner-connector.md": "fc1fcb5c127a48e88b5cf06c3684c9a586777e79eb4cba98c873b91c922d29a7",
+        "/root/mgs-agent/scripts/mgs_archive_technical_cleanup.py": "d61c2f9ec24292927b03abc7ff2e8746f714275ffd61de3ec76a09cfe1aff8c0",
+        "/root/mgs-agent/tests/test_mgs_archive_technical_cleanup.py": "aded6f16cd9aaeab4d9c1344a0125c53f64efb0bbd9fe4080dfaf51af46ba2f9"
+      },
+      "source_thread_id": "1562078493498540042",
+      "status": "validated_read_only",
+      "type": "archive_monitor_scoped_recovery",
+      "updated_at": "2026-12-05T10:15:27.133304+00:00"
+    },
+    {
+      "agent": "zeus",
       "backup": "waived_explicitly",
       "id": "discord-channel-retirement-1566813238560039093",
       "preserved_channel_id": "1522487422510694450",
