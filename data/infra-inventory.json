@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-05T04:09:29.430859+00:00",
+    "updated_at": "2026-12-05T04:30:37.658936+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -76263,6 +76263,67 @@
       "skill_mirror_sha256": "97ab07321c71b7a3bf4abfc6bf579128dbe90ada7fad1b77d38b74d5d71dc188",
       "report_infra_status": "verified",
       "report_infra_message_id": "1578624326733926561"
+    },
+    {
+      "id": "zeus-seo245-pt-61807-published-1578625207508406284",
+      "agent": "zeus",
+      "type": "contentops_scoped_renderer_native_publication_and_two_exact_cache_copies",
+      "status": "published_verified_with_responsive_followup",
+      "updated_at": "2026-12-05T04:23:57.024030+00:00",
+      "thread_id": "1578579216738287688",
+      "trigger_message_id": "1578625207508406284",
+      "authority_message_ids": [
+        "1578597173397037057",
+        "1578577242634723461"
+      ],
+      "post_id": 61807,
+      "renderer_id": 61783,
+      "private_revision_id": 61815,
+      "yoast_202": [
+        85,
+        90
+      ],
+      "public_url": "https://financiarveiculo.com/restricao-no-veiculo-o-que-o-indicador-pode-dizer/",
+      "published_at": "2026-12-05T04:16:21+00:00",
+      "physical_backup_path": "/home/runcloud2/mgs-backups/seo245-pt-61807-1578625207508406284",
+      "artifacts": [
+        "category/noticias/index.html",
+        "post-sitemap.xml/index.xml"
+      ],
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/six-1578625207508406284/61807-final.json",
+      "evidence_sha256": "87ddd3cd654932809c952fd1441f37d0c747fc316b79212c713ac92aaf30785a",
+      "skill_reference_sha256": "44ad2e7d7d05c2eec581e49fcf8f4278e43e70be83399acf4f0fe4a6ff1d3a64",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1578627971130990777"
+    },
+    {
+      "id": "zeus-seo245-pt-61809-published-1578628274345480345",
+      "agent": "zeus",
+      "type": "contentops_status_only_and_exact_derivative_cache",
+      "status": "published_verified_with_known_responsive_followup",
+      "updated_at": "2026-12-05T04:30:36.261842+00:00",
+      "thread_id": "1578579216738287688",
+      "trigger_message_id": "1578628274345480345",
+      "authority_message_id": "1578597173397037057",
+      "post_id": 61809,
+      "renderer_modified": false,
+      "private_revision_id": 61816,
+      "yoast_205": [
+        85,
+        90
+      ],
+      "public_url": "https://financiarveiculo.com/recall-na-compra-de-usado-antes-do-sinal/",
+      "published_at": "2026-12-05T04:27:21+00:00",
+      "physical_backup_path": "/home/runcloud2/mgs-backups/seo245-pt-61809-1578628274345480345",
+      "artifacts": [
+        "category/noticias/index.html",
+        "post-sitemap.xml/index.xml"
+      ],
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/serial-61809-1578628274345480345/61809-final.json",
+      "evidence_sha256": "3d317e40e03ea08758ef8fcc03df4e56a21de5ffff228835c770e08742b68b4a",
+      "skill_reference_sha256": "c47b0643b3259ca756e0bc1917e61760d1a64ba28d5bba8f6e862d9e485e00cf",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1578629645723766835"
     }
   ],
   "profile_skill_references": [
