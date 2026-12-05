@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-05T04:30:37.658936+00:00",
+    "updated_at": "2026-12-05T04:48:35.608536+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1201,8 +1201,14 @@
       "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-six-release/receipt.json",
       "verification": {
         "renderer_after_sha256": "405d7caab05c61713923552687d6acb3f431c3d5ac81d318b9eefd2340d8a0a1",
-        "published_ids": [61807, 61809],
-        "private_revision_ids": [61815, 61816],
+        "published_ids": [
+          61807,
+          61809
+        ],
+        "private_revision_ids": [
+          61815,
+          61816
+        ],
         "origin_cache_events": 4,
         "global_purge": false
       },
@@ -76345,6 +76351,47 @@
       "skill_reference_sha256": "c47b0643b3259ca756e0bc1917e61760d1a64ba28d5bba8f6e862d9e485e00cf",
       "report_infra_status": "verified",
       "report_infra_message_id": "1578629645723766835"
+    },
+    {
+      "id": "zeus-seo245-pt-four-serial-1578630881952661625",
+      "agent": "zeus",
+      "type": "contentops_four_serial_status_only_and_exact_derived_cache",
+      "status": "published_all_four_verified_writer_free",
+      "updated_at": "2026-12-05T04:48:34.633210+00:00",
+      "thread_id": "1578579216738287688",
+      "trigger_message_id": "1578630881952661625",
+      "authority_message_id": "1578597173397037057",
+      "posts": [
+        61800,
+        61802,
+        61805,
+        61811
+      ],
+      "renderer_modified": false,
+      "historical_revisions_preserved": [
+        61803,
+        61812
+      ],
+      "generated_private_revisions": [
+        61817,
+        61818
+      ],
+      "physical_backup_paths": [
+        "/home/runcloud2/mgs-backups/seo245-pt-61800-1578630881952661625",
+        "/home/runcloud2/mgs-backups/seo245-pt-61802-1578630881952661625",
+        "/home/runcloud2/mgs-backups/seo245-pt-61805-1578630881952661625",
+        "/home/runcloud2/mgs-backups/seo245-pt-61811-1578630881952661625"
+      ],
+      "affected_cache_paths": [
+        "category/noticias/index.html",
+        "category/bancos-e-financeiras/index.html",
+        "post-sitemap.xml/index.xml"
+      ],
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/four-1578630881952661625/final.json",
+      "evidence_sha256": "b095128218b339ac1066da0d6d89bb7463854a576d5b9dcd7bdfa5795a3fad35",
+      "skill_reference_sha256": "57a82bbe06eacb4a5323871050773c6cf5aa0569dd10340ddc1036ce36b3298c",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1578634168160620697"
     }
   ],
   "profile_skill_references": [
