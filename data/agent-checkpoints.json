@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Aplicar e verificar #61791 cabeçalho/busca na rota já testada e serializar canário de publicação após certificar zero revisões. Não repetir intenção antiga, iniciar outro lote ou mexer em ads.",
+      "next_step": "Após liberação do writer #61791, recertificar os novos pins pós-CSS e executar novo canário #61798 com a revisão privada exata, não reusar a intenção rejeitada; prosseguir aos demais só se seguro. Nenhum lote novo.",
       "objective": "Concluir integralmente apenas os 30 artigos do piloto, sem purge global e sem dano a outras páginas/funções.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-seven-live-61798/parent-61798-rollback-sheet-readback-v1.json",
-      "state": "tentativa real #61798 revertida por guard antes de dml não reconhecida; corpo/mídia/yoast 85/90 e caches preservados; código renderer restaurado, só timestamps internos técnicos avançaram. ensaio tinha revisões, produção não: primeira revisão é hipótese ainda não capturada. planilha 2 células, report-infra e inventário relidos. seis rascunhos restantes não tocados. writer pt liberado e reassumido por frente exclusiva css #61791; laboratório de publicação em paralelo sem writes remotos.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-zero-revision-lab/parent-61798-zero-revision-lab-sheet-readback-v1.json",
+      "state": "laboratório reproduziu recusa do primeiro insert de revisão de #61798 e efeito spectra aninhado; rota exata e inversa com uma única revisão privada, sem dependentes, passaram. dml de recusa real anterior não foi capturada. contrato de recuperação local mantém histórico privado verificável, nunca usa deleção física. planilha relida sem novo write em produção. atual writer pt ainda exclusivo na correção #61791.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-05T03:32:07+00:00"
+      "updated_at": "2026-12-05T03:43:16+00:00"
     },
     {
       "agent": "atena",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T03:32:07+00:00"
+  "updated_at": "2026-12-05T03:43:16+00:00"
 }
