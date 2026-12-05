@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-05T03:50:49.645904+00:00",
+    "updated_at": "2026-12-05T04:09:29.430859+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -76213,6 +76213,35 @@
       "updated_at": "2026-12-05T03:50:48.258210+00:00",
       "report_infra_status": "verified",
       "report_infra_message_id": "1578619629914427399"
+    },
+    {
+      "id": "zeus-seo245-pt-61798-published-1578622496146460784",
+      "agent": "zeus",
+      "type": "contentops_exact_post_publication_with_scoped_renderer_and_derived_cache",
+      "status": "published_and_publicly_verified",
+      "updated_at": "2026-12-05T04:09:28.104388+00:00",
+      "trigger_message_id": "1578622496146460784",
+      "authority_message_id": "1578597173397037057",
+      "thread_id": "1578579216738287688",
+      "post_id": 61798,
+      "private_revision_id": 61814,
+      "renderer_id": 61783,
+      "yoast_190": [
+        85,
+        90
+      ],
+      "date_gmt": "2026-12-05T04:04:39+00:00",
+      "native_cache_replacements": [
+        "category/noticias/",
+        "post-sitemap.xml"
+      ],
+      "physical_backup_path": "/home/runcloud2/mgs-backups/seo245-pt-61798-og-1578622496146460784",
+      "evidence": "/root/.hermes/profiles/zeus/work/seo245-canary-1578579216738287688/publish-61798-1578609263935225950/og-1578622496146460784/final.json",
+      "evidence_sha256": "43c89a65122bb046050ffeb74b8ca659b4f282faf064ac88700e5f6115612b17",
+      "skill_reference_sha256": "97ab07321c71b7a3bf4abfc6bf579128dbe90ada7fad1b77d38b74d5d71dc188",
+      "skill_mirror_sha256": "97ab07321c71b7a3bf4abfc6bf579128dbe90ada7fad1b77d38b74d5d71dc188",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1578624326733926561"
     }
   ],
   "profile_skill_references": [
