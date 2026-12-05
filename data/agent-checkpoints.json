@@ -2293,12 +2293,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1578557596011339779",
-      "next_step": "Validar cobertura do refresh; materializar e revisar relatório e resumo nas sete contas",
+      "next_step": "Concluído; não reenviar. Boostingecon e Escalatepower sem atividade; Mavroa com dados SB incompletos em 024. Campanhas e agendas preservadas.",
       "objective": "Gerar sete Intradays G006 com resumo nas threads vinculadas, sem alterar campanhas",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/g006-intraday-1578557596011339779/request.json",
-      "state": "7 fontes reconciliadas;206 campanhas;11 paginas dom rps;usd;corte 18h46 est;aguardando refresh read-only",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1578557596011339779/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled;7pairs;206campaigns;52integral_parts+7summaries;2026-12-04_18:46_est_usd;zero_meta_writes;280_archive_files_hashes_verified",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-04T23:47:35+00:00"
+      "updated_at": "2026-12-04T23:56:52+00:00"
     },
     {
       "agent": "ares",
@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar canário #52564 se comprovado. PT: requer rota segura por documento para #61791 antes de publicar sem alteração global. #62001 segue sem save por efeitos compartilhados; não repetir cache de Loans, CSS já verificado ou rodadas visuais esgotadas. Nenhum lote novo.",
-      "objective": "Concluir e validar exclusivamente os 30 artigos do piloto; nenhum novo lote durante esta retomada.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/de-footer-360/parent-sheet-readback-v1.json",
-      "state": "23 publicados e 7 rascunhos; 6 qa integrais, 17 publicados com pendências. rodapé de #1349/#1352 corrigido a 360 px, revisões css #1376/#1377, dom público 360/390/1280 reconferido. dois arquivos de origem e duas urls literais de borda, 29 respostas de controle preservadas. alargamento transitório do anúncio, datas/sufixos e mídia continuam pendentes. planilha verificada em seis abas, 18 células atualizadas e histórico de 55 renovações de origem.",
+      "next_step": "Dependência específica para os 7: comprovar capacidade autorizada do renderer #61783 ou equivalente por ID, com contenção de efeitos e reversão demonstradas no canário #61791 antes de qualquer liberação. #61805 também exige rota nativa confinada para conteúdo e notas. Demais saves bloqueados quando atingem caches, notificações ou registros compartilhados. Não repetir correções/rodadas comprovadas nem abrir novo lote.",
+      "objective": "Concluir e validar exclusivamente os 30 artigos do piloto; nenhum lote novo durante a retomada.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578551119754428519/current-pilot-closeout-evidence-v1.json",
+      "state": "releitura autenticada e planilha: 23 publicados, 7 rascunhos e 6 aceites integrais; 17 publicados com pendências. #61791 autoria/bio conferidas; #1349/#1352 rodapé 360 px corrigido e validado, duas renovações de origem e duas urls literais de borda, sem limpeza global. #52564 e #62001 passaram só em ensaio e não foram salvos. fotos e demais gates mantidos na matriz. nenhum executor ativo após as frentes concluídas.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-04T23:50:13+00:00"
+      "updated_at": "2026-12-04T23:52:33+00:00"
     },
     {
       "agent": "atena",
@@ -13009,12 +13009,12 @@
     {
       "agent": "ares",
       "id": "shein-1578556568025305200",
-      "next_step": "Após aceite autenticado, vincular o review aos mesmos IDs/manifests, preservar QA já coberto, concluir QA e ativação pela rota central sem recriar e então cadastrar as UTMs na SB.",
+      "next_step": "Nenhum write pendente neste pedido. Status ACTIVE e programação não comprovam entrega.",
       "objective": "Duplicar a C355 em cinco campanhas Yolokfx EN 03, USD 150/dia cada e COST_CAP USD 0,70.",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1578556568025305200/paused-feature-readback.json",
-      "state": "c358 a c362 paused na meta, 10 anúncios confirmados, início configurado 05/12 00:00 et, orçamento total configurado usd 750/dia; sete features habilitadas na fonte não retornam em 10/10 cópias; aguarda aceite limitado a este lote. sem ativação e sem cadastro sb.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1578556568025305200/meta-terminal-readback.json",
+      "state": "concluído: c358 a c362 active para 05/12 às 00:00 et, mesmos ids, mídia qa 5/5 e 10 anúncios efetivamente active no readback; usd 750/dia no lote; aceite 1578558147864297614 vinculado. sb: utm_campaign e utm_adgroup com http 201, valores literais e confirmação gam do serviço; sem leitura independente documentada.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-04T23:46:10+00:00"
+      "updated_at": "2026-12-04T23:55:15+00:00"
     },
     {
       "agent": "ares",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-04T23:50:13+00:00"
+  "updated_at": "2026-12-04T23:56:52+00:00"
 }
