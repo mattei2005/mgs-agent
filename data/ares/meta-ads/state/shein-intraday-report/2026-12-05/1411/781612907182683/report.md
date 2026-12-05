@@ -1,0 +1,128 @@
+## SHEIN · Yolokfx-US-SHEIN-EN-04-G004
+**05/12/2026 · até 14:13 EST · USD**
+**⏱️ ATRASO GAM/SB: 1h 12min**
+Financeiro: investimento e receitas da mesma fonte SB, com ajuste de calendário já aplicado; sem novo deslocamento de horas.
+Financeiro: 05/12 14:13 EST. Bid: Meta 05/12 14:13 EST.
+B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 05/12 14:32 EST.
+RPS: coluna da dash SB, consultada em 05/12 14:15 EST.
+Status dos blocos: Meta 05/12 14:32 EST.
+Blocos por status configurado: ativas primeiro, pausadas separadas; demais estados sem mistura. Ordenação dentro de cada bloco.
+Gasto **1653,94** · Rev **1928,70** · Saldo **+274,76** · ROI **16,61%** · ROI E. **23,97%**.
+Padrão salvo nesta conta: ROI E. do maior para o menor; sem base ao final.
+Histórico de 7 dias: número da campanha em ordem crescente.
+
+**SHEIN — principal · Campanhas ativas (21) · 1/3**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🟢🟢 | 14/11  | 296 CC CP289 v2 | Recliner Cha | 728,78  | 0,90 | 140,04 | 56,60%  |  203,99  | +63,95  | 98,31%  |  45,67%  |  51,94%  | 1,46x
+🟢🟢 | 04/11  | 248 CC CP243 v2 | Diamond pain | 565,15  | 0,80 | 29,17  | 17,61%  |  34,58   |  +5,41  | 98,09%  |  18,55%  |  45,63%  | 1,38x
+🟢🟢 | 23/11  |    311 CC v2    | tablet       | 627,97  | 0,90 | 108,66 | 51,79%  |  150,33  | +41,67  | 95,57%  |  38,35%  |  43,59%  | 1,38x
+🟢🟢 | 24/11  | 315 CC CP311 v2 | tablet       | 556,25  | 0,90 | 79,57  | 45,60%  |  108,14  | +28,57  | 97,94%  |  35,91%  |  42,92%  | 1,43x
+🟢🟡 | 04/12  |    335 CC v2    | Knife Set    | 744,02  | 0,90 | 46,49  | 47,91%  |  58,26   | +11,77  | 97,81%  |  25,32%  |  36,01%  | 1,29x
+🟢🟡 | 24/11  | 314 CC CP311 v2 | tablet       | 656,36  | 0,90 | 82,44  | 47,25%  |  108,69  | +26,25  | 94,69%  |  31,84%  |  34,89%  | 1,32x
+```
+
+**SHEIN — principal · Campanhas ativas (21) · 2/3**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🟢🟡 | 05/11  | 255 CC CP248 v2 | Diamond pain | 564,86  | 0,90 | 110,67 | 52,77%  |  146,41  | +35,74  | 96,27%  |  32,29%  |  32,51%  | 1,57x
+🟢🟡 | 14/11  | 292 CC CP290 v2 | Turbo Blower | 700,54  | 0,90 | 134,62 | 58,35%  |  162,66  | +28,04  | 97,03%  |  20,83%  |  27,59%  | 1,20x
+🟢🟡 | 19/11  |    302 CC v2    | Shapewear    | 720,38  | 0,90 | 47,34  | 44,46%  |  51,87   |  +4,53  | 93,94%  |  9,57%   |  27,12%  | 1,01x
+🟢🟡 | 04/12  | 338 CC CP293 v2 | Turbo Blower | 612,51  | 0,90 | 90,07  | 50,83%  |  107,50  | +17,43  | 96,60%  |  19,35%  |  26,87%  | 1,24x
+🟢🟡 | 04/12  |    339 CC v2    | Cookware Set | 725,89  | 0,90 | 59,49  | 61,36%  |  69,90   | +10,41  | 96,00%  |  17,50%  |  25,82%  | 1,03x
+🟢🟡 | 16/11  | 299 CC CP295 v2 | Turbo Blower | 660,40  | 0,90 | 51,88  | 44,32%  |  59,43   |  +7,55  | 96,86%  |  14,55%  |  22,88%  | 1,42x
+🟢🟡 | 27/11  | 325 CC CP291 v2 | Vegetable Sl | 588,01  | 0,90 | 114,49 | 72,73%  |  116,96  |  +2,47  | 96,08%  |  2,16%   |  16,30%  | 1,33x
+🟢🟡 | 20/11  |    306 CC v2    | Animated San | 547,33  | 0,90 | 51,01  | 44,55%  |  57,14   |  +6,13  | 93,24%  |  12,02%  |  14,02%  | 1,18x
+🔴🟡 | 03/11  |    243 CC v2    | Diamond pain | 486,70  | 0,90 | 80,50  | 51,54%  |  79,72   |  -0,78  | 94,61%  |  -0,97%  |  12,47%  | 1,22x
+🔴🟡 | 01/12  |    331 CC v2    | Robotic Wind | 505,00  | 0,90 |  4,96  |  5,86%  |   4,55   |  -0,41  | 89,47%  |  -8,27%  |  11,49%  | 1,54x
+🔴🔴 | 20/11  | 307 CC CP305 v2 | Complete Art | 566,03  | 0,90 | 134,43 | 70,52%  |  133,47  |  -0,96  | 96,90%  |  -0,71%  |  5,08%   | 1,13x
+🔴🔴 | 25/11  |    318 CC v2    | Knife Set 2  | 659,53  | 0,90 | 142,00 | 53,80%  |  139,49  |  -2,51  | 94,63%  |  -1,77%  |  4,32%   | 1,17x
+```
+
+**SHEIN — principal · Campanhas ativas (21) · 3/3**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🔴🔴 | 27/11  |    319 CC v2    | Robotic Pool | 561,35  | 0,90 | 19,03  | 21,20%  |  18,69   |  -0,34  | 73,74%  |  -1,79%  |  -1,79%  | 1,17x
+🔴🔴 | 19/11  |    303 CC v2    | Shapewear 2  | 629,12  | 0,90 | 79,35  | 65,51%  |  70,78   |  -8,57  | 94,24%  | -10,80%  |  -7,76%  | 1,05x
+🔴🔴 | 27/11  | 324 CC CP291 v2 | Vegetable Sl | 587,91  | 0,90 | 45,54  | 31,76%  |  35,45   | -10,09  | 99,26%  | -22,16%  | -11,99%  | 1,05x
+```
+
+**SHEIN — principal · Campanhas pausadas (5) · 1/1**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🟢🟢 | 13/11  |    291 CC v2    | Vegetable Sl | 732,50  | 0,90 |  0,05  |  0,00%  |   2,64   |  +2,59  | 90,91%  | 999,99%  | 999,99%  |  n/d 
+🟢🟢 | 24/11  | 316 CC CP311 v2 | tablet       | 418,18  | 0,90 |  0,30  |  0,00%  |   4,14   |  +3,84  | 86,36%  | 999,99%  | 999,99%  |  n/d 
+🟢🟢 | 20/11  | 310 CC CP304 v2 | Complete Art | 380,00  | 0,90 |  0,48  |  0,00%  |   1,37   |  +0,89  | 100,00% | 185,42%  | 185,42%  |  n/d 
+🟢🟢 | 27/11  | 326 CC CP291 v2 | Vegetable Sl | 294,00  | 0,90 |  0,70  |  0,00%  |   1,32   |  +0,62  | 100,00% |  88,57%  |  88,57%  |  n/d 
+🟢🟢 | 16/11  | 298 CC CP295 v2 | Turbo Blower | 453,33  | 0,90 |  0,66  |  0,00%  |   1,22   |  +0,56  | 100,00% |  84,85%  |  84,85%  |  n/d 
+```
+
+**Histórico ROI real — 7 dias · Campanhas ativas (21) · 1/2**
+```text
+Início |       Nº        | Dia | 29/11  | 30/11  | 01/12  | 02/12  | 03/12  | 04/12  |  05/12*   |   Média 7d   
+03/11  |    243 CC v2    | D33 | +12,5% | +25,3% | +66,4% | +37,5% | +48,0% | +59,6% |  -1,0%*   |    +35,5%*   
+04/11  | 248 CC CP243 v2 | D32 | +22,4% | +15,4% | +5,3%  | +14,4% | +20,1% | +0,4%  |  +18,5%*  |    +13,8%*   
+05/11  | 255 CC CP248 v2 | D31 | +24,4% | +44,4% | +39,6% | +58,0% | +40,6% | +33,8% |  +32,3%*  |    +39,0%*   
+14/11  | 292 CC CP290 v2 | D22 | +2,8%  | +11,7% | +13,5% | +21,2% | +11,7% | +40,8% |  +20,8%*  |    +17,5%*   
+14/11  | 296 CC CP289 v2 | D22 | +46,9% | +37,9% | +13,5% | +61,1% | +26,6% | +40,9% |  +45,7%*  |    +38,9%*   
+16/11  | 299 CC CP295 v2 | D20 | +15,1% | +8,5%  | +13,3% | +11,8% | +52,0% | +7,5%  |  +14,6%*  |    +17,5%*   
+19/11  |    302 CC v2    | D17 | +19,1% | +11,9% | -23,0% | +9,5%  | +8,0%  | -3,4%  |  +9,6%*   |    +4,5%*    
+19/11  |    303 CC v2    | D17 | +7,8%  | +0,5%  | +13,5% | -1,5%  | -2,1%  | +7,3%  |  -10,8%*  |    +2,1%*    
+20/11  |    306 CC v2    | D16 | +20,8% | +36,8% | +23,7% | +40,8% | +26,9% | +29,1% |  +12,0%*  |    +27,2%*   
+20/11  | 307 CC CP305 v2 | D16 | -1,0%  | +4,4%  | +8,6%  | +1,8%  | -8,0%  | -6,4%  |  -0,7%*   |    -0,2%*    
+23/11  |    311 CC v2    | D13 | +31,0% | +45,6% | +39,6% | +14,8% | +21,4% | +31,0% |  +38,3%*  |    +31,7%*   
+24/11  | 314 CC CP311 v2 | D12 | +49,4% | +42,7% | +28,6% | +27,9% | +19,9% | +9,8%  |  +31,8%*  |    +30,0%*   
+24/11  | 315 CC CP311 v2 | D12 | +39,4% | +20,1% | +16,7% | +9,6%  | +26,0% | +7,4%  |  +35,9%*  |    +22,2%*   
+25/11  |    318 CC v2    | D11 | +21,4% | +4,4%  | +13,8% | +13,6% | +21,5% | +31,2% |  -1,8%*   |    +14,9%*   
+27/11  |    319 CC v2    | D9  | +4,9%  | +29,8% | +3,0%  | -3,1%  | -10,8% | +56,1% |  -1,8%*   |    +11,2%*   
+27/11  | 324 CC CP291 v2 | D9  | +27,7% | +14,7% | +10,7% | -0,2%  | +4,6%  | +8,8%  |  -22,2%*  |    +6,3%*    
+```
+
+**Histórico ROI real — 7 dias · Campanhas ativas (21) · 2/2**
+```text
+Início |       Nº        | Dia | 29/11  | 30/11  | 01/12  | 02/12  | 03/12  | 04/12  |  05/12*   |   Média 7d   
+27/11  | 325 CC CP291 v2 | D9  | +7,9%  | +19,0% | +9,4%  | +27,3% | +3,3%  | -2,0%  |  +2,2%*   |    +9,6%*    
+01/12  |    331 CC v2    | D5  |  n/d   |  n/d   | -46,5% | +7,7%  | +13,1% | -51,3% |  -8,3%*   | -17,1%* (5/7)
+04/12  |    335 CC v2    | D2  |  n/d   |  n/d   |  n/d   |  n/d   |  n/d   | +53,5% |  +25,3%*  | +39,4%* (2/7)
+04/12  | 338 CC CP293 v2 | D2  |  n/d   |  n/d   |  n/d   |  n/d   |  n/d   | +17,1% |  +19,4%*  | +18,2%* (2/7)
+04/12  |    339 CC v2    | D2  |  n/d   |  n/d   |  n/d   |  n/d   |  n/d   | -15,4% |  +17,5%*  | +1,1%* (2/7) 
+```
+
+**Histórico ROI real — 7 dias · Campanhas pausadas (5) · 1/1**
+```text
+Início |       Nº        | Dia | 29/11  | 30/11  | 01/12  | 02/12  | 03/12  | 04/12  |  05/12*   |   Média 7d   
+13/11  |    291 CC v2    | D23 | +8,5%  | +19,5% | +19,4% | +10,8% | +1,3%  | -6,6%  | +5180,0%* |   +747,6%*   
+16/11  | 298 CC CP295 v2 | D20 | +26,4% | +16,5% | +20,5% | +21,0% | +15,4% | -7,1%  |  +84,8%*  |    +25,4%*   
+20/11  | 310 CC CP304 v2 | D16 | +7,0%  | +13,4% | -11,1% | +18,7% | +1,9%  | +1,8%  | +185,4%*  |    +31,0%*   
+24/11  | 316 CC CP311 v2 | D12 | +37,2% | +29,4% | +12,2% | +0,3%  | +0,7%  | -7,7%  | +1280,0%* |   +193,1%*   
+27/11  | 326 CC CP291 v2 | D9  | +19,7% | +9,2%  | +11,4% | +8,9%  | +7,3%  | -6,6%  |  +88,6%*  |    +19,8%*   
+```
+
+**📘 Legenda do Nº e blocos**
+- **Exemplo — 090 CC CP89 v3**: campanha 090 · COCAP · cópia da 89 · quiz v3.
+- **Lance**: CC = COCAP · MV = MAXVOL · BC = BIDCAP · MX = misto.
+- **CP** indica a origem direta da cópia; **v1/v2/v3** identifica o quiz.
+- **Blocos**: o título identifica o status configurado das campanhas na Meta; ativas e pausadas ficam separadas.
+
+**📊 Métricas**
+- **Bid**: meta de custo/resultado em COCAP; — nas demais estratégias.
+- **B.U.% operacional**: gasto bruto Meta no dia ÷ budget diário atual × 100; fonte distinta do Gasto financeiro SB.
+- **Leitura do B.U.%**: para o mesmo gasto, um aumento do budget reduz a razão; uma redução do budget pode levá-la acima de 100%. A flexibilidade de gasto diário da Meta também pode superar a referência.
+- **Rev / Saldo**: receita líquida SB / receita líquida menos investimento SB já ajustado.
+- **ROI / ROI E.**: 100 × (receita ÷ investimento SB já ajustado − 1), usando receita líquida / estimada, respectivamente.
+- **ROAS**: valor de compras Meta ÷ gasto Meta.
+- **RPS**: coluna da dash SB, em USD por mil sessões.
+- **Média 7d**: média dos ROIs diários válidos; n/d não vira zero. (n/7) mostra a cobertura.
+
+**⏱️ Fontes e leitura**
+- **Fontes**: Meta Insights × Smart Bidding/Adgroup. Valores monetários em USD.
+- **Parcial**: 05/12 até 14:13 EST; * identifica o dia e a média parcial.
+- **Atraso GAM/SB**: informado pelo Smart Bidding nesta coleta; Receita e ROI podem estar defasados.
+- **Tetos visuais**: ROI/ROI E. 999,99% · ROAS 9,99x · Rev 9.999,99. Dados, cálculos, ranking e histórico usam valores reais.
+- **Layout**: Gasto, B.U.% e Saldo se adaptam aos números, sem cortar sinais ou casas decimais.
+- **Gasto financeiro**: INVESTIMENT da SB, no mesmo recorte das receitas e com ajuste de calendário já aplicado. Sem novo deslocamento de horas; Meta é referência operacional separada.
+
+**⚠️ Observações**
+- Rodada intraday 14:11 America/New_York: acumulado do dia atual até os horários reais de coleta de cada fonte; não é fechamento nem corte simultâneo entre fontes/contas. Atraso GAM/SB é a leitura atual do publisher.
+
+**Fim do relatório — 26 campanhas e histórico de 7 dias.**
