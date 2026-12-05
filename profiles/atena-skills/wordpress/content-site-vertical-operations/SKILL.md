@@ -326,6 +326,8 @@ Antes de corrigir idioma, datas ou rótulos em lote, confronte o `content.raw`, 
 
 Se a mesma causa estrutural atingir vários artigos, agrupe os IDs pela instalação e pelo renderizador. Avalie uma única correção delimitada: ensaie save e inversa separadamente quando houver estado compartilhado, certifique a rota instalada e verifique um canário público com controles fora do recorte antes de ampliar. Não troque o locale global nem comprometa outras páginas. Em paralelo, conclua e valide no mesmo ID as correções editoriais independentes já autorizadas, como texto, mídia e Yoast; mantenha o status de publicação exigido. Na planilha, encerre só o critério comprovado e vincule os demais à dependência comum. Se o acesso já foi confirmado, nomeie o próximo gate real (save, reversão ou resultado público), em vez de repetir o preflight ou pedir outra aprovação.
 
+Quando um ajuste aprovado precisar de um mesmo formatador em dois pontos do tema ativo, use [Datas localizadas no tema ativo](references/localized-theme-date-canary.md) para ativação por canário, inversa sem remoção, verificação real de PHP-FPM e renovação seletiva sem alterar dados editoriais.
+
 Quando um print destacar comentários, busca, related posts ou outro bloco supostamente inserido no artigo:
 
 1. Identifique o bloco no print e confira sua ancestralidade no DOM publicado, usando o seletor editorial real; em WordPress, `.wp-block-latest-comments`, `.widget_recent_comments` e `#recentcomments` ajudam a localizar comentários recentes.

@@ -1190,6 +1190,51 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-de-theme-dates-1578597173397037057",
+      "agent": "atena",
+      "type": "wordpress-theme-scoped-template",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "de.newsoun.com",
+      "path": "/home/runcloud/webapps/newsoun-de/wp-content/themes/tema-clean1.5.0-no-preloader/",
+      "authority_message_id": "1578597173397037057",
+      "scope": "Três arquivos existentes (functions.php, single.php e category.php); somente datas/rótulos dos sete posts do piloto nas URLs canônicas e em Bildung/Investitionen. Sem mudanças de locale global, ads, configuração, WordPress, exclusões ou restart.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/de/result.json",
+      "verification": {
+        "original_git": "8361f2a6d2519fbef5a6ad56a1dd5f348554f9b1",
+        "production_git": "26d07317d6affeb272d547f2174fbedfb6b89cdb",
+        "public_canonical_urls_per_profile": 9,
+        "unaffected_cards": 13,
+        "unique_renewed_urls": 9,
+        "renewals_per_cache_layer": 10,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578602102056427551",
+      "updated_at": "2026-12-05T02:41:10.139000+00:00"
+    },
+    {
+      "id": "atena-seo245-topfeed-critical-css-1578597173397037057",
+      "agent": "atena",
+      "type": "wordpress-theme-scoped-css",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "finance.topfeed.fun",
+      "path": "/home/runcloud/webapps/finance-topfeed/wp-content/themes/companybrs-theme/critical.css",
+      "authority_message_id": "1578597173397037057",
+      "scope": "CSS móvel restrito aos posts 62218 e 62221; navegação de cabeçalho antes do carregamento de anúncios. Backup e inversa exatos; nenhuma alteração de plugin, Ads, ACL ou configuração do tema.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/topfeed/final-result.json",
+      "verification": {
+        "source_before_sha256": "78a3039c534507c6402b5246bdb06e5ba1529b38f81796948f8d3bfef65a28be",
+        "source_after_sha256": "b3b337ed97562320f45e777040a95751ea5df7bf6039da4684e589672e68c5b9",
+        "public_viewports_px": [360, 390, 1440],
+        "unchanged_control_post_id": 62225,
+        "origin_cache_files_changed": 2,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578601393411989566",
+      "updated_at": "2026-12-05T02:38:21.185000+00:00"
+    },
+    {
       "id": "storage-residual-gate-1578502596207845468",
       "agent": "zeus",
       "type": "multi_host_exact_residual_cleanup_gate",
