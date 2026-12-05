@@ -1190,6 +1190,28 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-61791-critical-css-1578597173397037057",
+      "agent": "atena",
+      "type": "wordpress-theme-scoped-css",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "financiarveiculo.com",
+      "path": "/home/runcloud2/webapps/financiarveiculo/wp-content/themes/companybrs-theme/critical.css",
+      "authority_message_id": "1578597173397037057",
+      "scope": "Somente cabeçalho/busca do post #61791. Botão compacto até 787 px e campo de busca até 390 px; desktop preservado a partir de 788 px, sem alterar anúncios, WordPress, tema global, outros posts ou rascunhos.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-61791-head-live/receipt.json",
+      "verification": {
+        "source_before_sha256": "78a3039c534507c6402b5246bdb06e5ba1529b38f81796948f8d3bfef65a28be",
+        "source_after_sha256": "35b41108dbaeb6c4ab549603fb4502b50f84779c67f4d6b680007b8c8d6cfa74",
+        "public_viewports_px": [360, 390, 641, 700, 768, 787, 788, 1366],
+        "unchanged_control_post_ids": [61772, 61775, 61778, 61781],
+        "origin_cache_files_changed": 1,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578618874562355285",
+      "updated_at": "2026-12-05T03:47:49.016000+00:00"
+    },
+    {
       "id": "atena-seo245-pt-61798-controlled-rollback-1578612568681877647",
       "agent": "atena",
       "type": "wordpress-scoped-wpcode-renderer",
