@@ -1190,6 +1190,27 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-renderer-six-1578625207508406284",
+      "agent": "atena",
+      "type": "wordpress-scoped-wpcode-renderer",
+      "status": "applied_publicly_verified_for_published_subset",
+      "domain": "financiarveiculo.com",
+      "authority_message_id": "1578597173397037057",
+      "renderer_id": 61783,
+      "scope": "Vinculação literal de seis IDs piloto ao renderer existente; publicação neste ciclo apenas dos IDs 61807 e 61809; os outros quatro rascunhos, #61791 e CSS preservados.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-six-release/receipt.json",
+      "verification": {
+        "renderer_after_sha256": "405d7caab05c61713923552687d6acb3f431c3d5ac81d318b9eefd2340d8a0a1",
+        "published_ids": [61807, 61809],
+        "private_revision_ids": [61815, 61816],
+        "origin_cache_events": 4,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578630621926793217",
+      "updated_at": "2026-12-05T04:34:29.806000+00:00"
+    },
+    {
       "id": "atena-seo245-pt-61798-renderer-release-1578622496146460784",
       "agent": "atena",
       "type": "wordpress-scoped-wpcode-renderer",
