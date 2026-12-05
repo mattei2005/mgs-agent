@@ -7996,18 +7996,20 @@
   "retention": {
     "consecutive_failures": 0,
     "failure_alert_sent_for": 0,
-    "last_check": "2026-12-04T00:05:03-05:00",
+    "last_check": "2026-12-05T00:05:03-05:00",
     "last_error": null,
     "last_result": {
       "already_missing": 0,
-      "cutoff": "2026-12-03T00:00:00-05:00",
-      "deleted": 0,
-      "eligible": 0,
-      "message_ids": [],
+      "cutoff": "2026-12-04T00:00:00-05:00",
+      "deleted": 1,
+      "eligible": 1,
+      "message_ids": [
+        "1578141944151019613"
+      ],
       "remaining": 0,
       "scanned": 1,
       "would_delete": 0
     },
-    "last_success_date": "2026-12-04"
+    "last_success_date": "2026-12-05"
   }
 }

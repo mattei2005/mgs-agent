@@ -1190,6 +1190,29 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-seven-critical-css-1578597173397037057",
+      "agent": "atena",
+      "type": "wordpress-theme-scoped-css",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "financiarveiculo.com",
+      "path": "/home/runcloud2/webapps/financiarveiculo/wp-content/themes/companybrs-theme/critical.css",
+      "authority_message_id": "1578597173397037057",
+      "scope": "Ajuste localizado de cabeçalho e busca para 61798, 61800, 61802, 61805, 61807, 61809 e 61811, mantendo código e apresentação do #61791 e dos controles. Sem alterações de WordPress, configuração, JS, anúncios ou locale.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-seven-head-live/receipt.json",
+      "verification": {
+        "source_before_sha256": "35b41108dbaeb6c4ab549603fb4502b50f84779c67f4d6b680007b8c8d6cfa74",
+        "source_after_sha256": "03eb6d6c431a9b34ed124204a3f0b6f1f12a5c2e097a7b5366946c73af10892b",
+        "verified_cold_loads": 56,
+        "verified_interactions": 35,
+        "unchanged_control_post_ids": [61791, 61772, 61775, 61778, 61781],
+        "origin_cache_files_changed": 7,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578639174356045895",
+      "updated_at": "2026-12-05T05:08:28.864000+00:00"
+    },
+    {
       "id": "atena-seo245-pt-renderer-six-1578625207508406284",
       "agent": "atena",
       "type": "wordpress-scoped-wpcode-renderer",
