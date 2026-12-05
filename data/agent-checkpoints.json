@@ -10179,12 +10179,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Testar via API nativa documentada uma rota alternativa que preserve logs e entradas compartilhadas em ambiente isolado (sem repetir save convencional), canário público #61791 somente com prova. Integrar efeitos independentes de #61805, #52567, Infinity, TopFeed e miniaturas DE por recibo e readback. Sem novo lote.",
-      "objective": "Concluir integralmente somente os 30 artigos do piloto, sem purge global.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578577242634723461/pt-isolated/receipt.json",
-      "state": "de #1349/#1352 fotos e rodapés validados; #52564 data/autor corrigidos, yoast 90/90, planilha relida. pt: teste wp/wpcode/mariadb real e isolado prova que o save convencional apaga a meta de erro do renderer e recria a opção compartilhada, o inverso restaura os bytes mas não o estado original. fence reverteu integralmente sem completar save. não houve escrita pt de produção. totais registrados: 6 integrais, 17 pendentes publicados, 7 rascunhos.",
+      "next_step": "Rota alternativa em avaliação/aplicação pelo executor existente para o canário literal #61791; exigir equivalência e readback público. Só após efeito verificado publicar os sete IDs em sequência. Integrar Infinity ou demais efeitos comprovados sem repetir diagnóstico, não iniciar novo lote.",
+      "objective": "Concluir integralmente somente os 30 artigos do piloto com frentes independentes e sem purge global.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578577242634723461/pt-isolated/v2/receipt.json",
+      "state": "pt wpcode rota alternativa passa save/inverso real wordpress+mariadb isolados: 2 linhas por direção, erros/opção/irmãos preservados; sem write público e sem inferência de equivalência de produção. #61805 texto e yoast gravados 83/90. es #52564/#52567 data e #52564 autoria corrigidas, de #1349/#1352 fotos/rodapés/cards, tudo planilha relida. 6 integrais, 17 publicados pendentes, 7 rascunhos.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-05T01:29:25+00:00"
+      "updated_at": "2026-12-05T01:40:20+00:00"
     },
     {
       "agent": "atena",
@@ -13868,5 +13868,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:29:25+00:00"
+  "updated_at": "2026-12-05T01:40:20+00:00"
 }
