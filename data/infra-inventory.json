@@ -1190,6 +1190,28 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-61791-wpcode-1578597173397037057",
+      "agent": "atena",
+      "type": "wordpress-scoped-wpcode-renderer",
+      "status": "applied_publicly_verified_scoped",
+      "domain": "financiarveiculo.com",
+      "renderer_id": 61783,
+      "authority_message_id": "1578597173397037057",
+      "scope": "Somente o canário público #61791: atributos de idioma, OG, schema do artigo e data visível em PT-BR. Sem locale global, não inclui publicação dos sete rascunhos. Contenção apenas na requisição e restauração dos três callbacks.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-wpfc-contained/receipt.json",
+      "verification": {
+        "renderer_sha256": "9c8e32a28e28f658943f4ef41a205e3cfeb9e88ec3250ede8e6b6d6c0ace9ca1",
+        "expected_native_rows_changed": 2,
+        "origin_cache_files_changed": 1,
+        "public_outside_controls": [61772, 61775, 61778, 61781],
+        "public_viewports_px": [360, 390, 1366],
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578604877087645707",
+      "updated_at": "2026-12-05T02:52:11.758000+00:00"
+    },
+    {
       "id": "atena-seo245-de-theme-dates-1578597173397037057",
       "agent": "atena",
       "type": "wordpress-theme-scoped-template",
