@@ -1190,6 +1190,26 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "atena-seo245-pt-61798-controlled-rollback-1578612568681877647",
+      "agent": "atena",
+      "type": "wordpress-scoped-wpcode-renderer",
+      "status": "post_transaction_rolled_back_renderer_restored",
+      "domain": "financiarveiculo.com",
+      "authority_message_id": "1578597173397037057",
+      "scope": "Tentativa de publicação do rascunho 61798. Transação abortada no guard antes da mutação não reconhecida; renderer 61783 regressou ao código funcional do canário 61791. Permaneceram apenas timestamps técnicos da edição e da entrada compilada.",
+      "evidence": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/resume-1578597173397037057/pt-seven-live-61798/receipt.json",
+      "verification": {
+        "restored_renderer_sha256": "9c8e32a28e28f658943f4ef41a205e3cfeb9e88ec3250ede8e6b6d6c0ace9ca1",
+        "post_native_status": "draft",
+        "post_yoast_scores": [85, 90],
+        "cache_swaps": 0,
+        "global_purge": false
+      },
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1578614796532588586",
+      "updated_at": "2026-12-05T03:31:36.738000+00:00"
+    },
+    {
       "id": "atena-seo245-pt-61791-wpcode-1578597173397037057",
       "agent": "atena",
       "type": "wordpress-scoped-wpcode-renderer",
