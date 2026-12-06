@@ -34,6 +34,10 @@ Apresentar um plano consolidado, por host e ação, com valores não sobrepostos
 
 ## Prevenção futura — requisitos, não implantação
 
+### Continuação da qualificação em 06/12
+
+Pedido `1579211755291148539`: novo lote preparado de31dumps históricos no MatteiInc01 (~3,94GiB), com49dumps protegidos e zero novas exclusões; confirmação crítica própria pendente. Fonte `reports/storage-final-review-gate-1579211755291148539.md`. São arquivos já inventariados, agora vinculados a18importações completas/idempotentes e13outras tarefas publicadas/validadas. O nome da pasta GAM não determinava sozinho a origem. Permanecem abertas as verificações dos14clusters locais,62DBs auxiliares/stages e acervos dos agentes; não declarar toda essa preservação operacionalmente necessária nem autorizar DROP/arquivo remoto por inferência. A rotina diária continua inativa.
+
 Depois da limpeza validada, projetar regra diária por produtor/classe: prazo e/ou quantidade máxima, orçamento de espaço, registro compacto, descarte só após sucesso/readback e fechamento de consumidores, preservação de execuções falhas/abertas e último recovery válido. Proteger dados vivos, credenciais, browsers/modelos, versões ativas e rollback necessário.
 
 Incluir reserva de disco, monitoramento de ocupação e taxa de crescimento, alertas antecipados e procedimento quando a limpeza falhar ou o crescimento legítimo exceder a capacidade. Não prometer que um disco finito jamais encherá; o resultado verificável é crescimento controlado, reação antes de faltar espaço e ausência de descarte de emergência perigoso. Limpeza automática não pode depender de `rm` genérico em `private`, `backups` ou `cache`.

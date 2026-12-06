@@ -6262,6 +6262,16 @@
       "updated_at": "2026-12-06T05:14:42+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1579212435343282379",
+      "next_step": "Concluir pausa nominal e preparar reativação pontual do mesmo pedido",
+      "objective": "Pausar 83 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1579212435343282379/activation.json",
+      "state": "pause_pending",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-06T19:11:37+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SNAP-CORE22-AUTO-1566497067512369283",
       "next_step": "Nenhum:2987 ativa;2955 retida para rollback; Livepatch saudável; PIDs dos agentes iguais; sem reboot; Snap sem candidatos. Observadores d476a2649595 e f17da87f7d57 concluídos/desabilitados sem próximo disparo; histórico automático supersedido pela execução manual.",
@@ -6303,13 +6313,23 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-FINAL-REVIEW-1579211755291148539",
+      "next_step": "Apresentar manifesto4f1ea6760859636f306fd880cde9412288d66b79bef0def908546951457be0f4;31dumps/3.94GiB MatteiInc01;49retidos+123provas.18importações idempotentes completas+13backups deoutras tarefas comprovadas.Preflight real193fontes,80hashes/catálogos,4negativos,mock31unlink;zeroexclusões.Sim1579211755291148539 autoriza preparação,nãoapply.Após confirmação nativa exata:final-approval.json+package.py apply uma vez;status/post apósqualquerfalha.Pai permanece aberto.",
+      "objective": "Qualificar restantes e preparar lote exato de31dumps históricos remotos; manter produção/recuperação e iniciativa integral.",
+      "source": "reports/storage-final-review-gate-1579211755291148539.md",
+      "state": "prepared_waiting_exact_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-06T19:17:52+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Retomada1579211755291148539:resolver14clusters locais,DBs/stages remotos eacervos pendentes por consumidores/lifecycle/recuperação.Reutilizar censo e recibos;nenhuma exclusão nova autorizada.Semreplay doslotesconcluídos;semcron.Preservarprodução,recuperação,caches pausados.Entregar qualificação consolidada e gate exato ou bloqueio comprovado.",
+      "next_step": "Lotes anteriores fechados.Novo gate31dumpsremotos/3.94GiB no manifesto4f1ea6760859636f306fd880cde9412288d66b79bef0def908546951457be0f4:18idempotentes+13cross-task;49backups retidos.14clusters locais:12leitores/2lifecycleaberto.62DBaux atuais:8nomes em7CLIs são allowlists,não default;5contadoresavançaram semprova dewrite ouconsumer humano;57iguais.42raízes agentes existem;arquivo remoto porbytes ainda não recertificado.Não declarar integral concluído;semcron/backupnovo/DROP.Nova confirmação somente loteexato;investigação restante já autorizada.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_remaining_qualification_in_progress",
+      "state": "phase1_third_qualified_lot_at_critical_gate",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-06T19:04:06+00:00"
+      "updated_at": "2026-12-06T19:17:52+00:00"
     },
     {
       "agent": "zeus",
@@ -13098,6 +13118,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1579214181855662173",
+      "next_step": "Preflight read-only rejeitou host da fonte versus referência única legada. Conta viva e anúncios-fonte confirmados por GET. Requer autorização de manutenção estrutural para o executor aceitar destino alternativo aprovado por conta/partição e fonte, sem substituir perfil legado nem abrir acesso ao site. Depois, reaplicar dry-run ao mesmo pedido a partir da mensagem original, validar horário conforme política e executar rota central com QA e readback, cadastrando UTMs na SB. Sem write Meta, agendamento ou cadastro SB.",
+      "objective": "Duplicar 1x a campanha 088 da Mavroa Conta 06 G006 com USD 45 por campanha e início em 06/12/2026 14:30 EST, status final ACTIVE, mantendo lance, mídia e destino da fonte.",
+      "source": "https://discord.com/channels/1185714635991679006/1558134703565967394/1579214181855662173",
+      "state": "blocked_runtime_destination_binding",
+      "thread_id": "1558134703565967394",
+      "updated_at": "2026-12-06T19:16:22+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -13948,5 +13978,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T19:04:06+00:00"
+  "updated_at": "2026-12-06T19:17:52+00:00"
 }
