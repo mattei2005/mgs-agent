@@ -5488,15 +5488,34 @@
         "zeus"
       ],
       "domain": "campaign-ops",
-      "effective_at": "2026-10-09T15:11:59+00:00",
-      "id": "ARES-SHEIN-G006-MAVROA06-CREATION-SCOPE-1558134703565967394",
+      "effective_at": "2026-12-06T23:16:07.397000+00:00",
+      "id": "ARES-SHEIN-G006-MAVROA06-CAMPAIGN-SCOPE-1579275276347506861",
       "kind": "policy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Mavroa Conta 06 G006: criação, clone, duplicação e pedidos de pausa e reativação do Nicolas",
+      "updated_at": "2026-12-06T23:17:32+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.thread.1558134703565967394.scope",
+      "canonical_source": "data/ares/discord/thread-scopes/1558134703565967394.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations",
+        "zeus"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-10-09T15:11:59+00:00",
+      "id": "ARES-SHEIN-G006-MAVROA06-CREATION-SCOPE-1558134703565967394",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-SHEIN-G006-MAVROA06-CAMPAIGN-SCOPE-1579275276347506861",
       "title": "Conversa exclusiva de criação Mavroa-US-SHEIN-ES-06-G006",
-      "updated_at": "2026-10-09T15:11:59+00:00"
+      "updated_at": "2026-12-06T23:17:32+00:00"
     },
     {
       "canonical_key": "ares.shein-us-direct.thread.1578500744393392303.scope",
@@ -19172,5 +19191,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T19:01:51+00:00"
+  "updated_at": "2026-12-06T23:17:32+00:00"
 }

@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "thread_id": "1558134703565967394",
+  "parent_channel_id": "1548150155184701440",
   "route": "shein-g006",
   "operation_id": "SHEIN-US-DIRECT",
   "account_name": "Mavroa-US-SHEIN-ES-06-G006",
@@ -8,11 +9,42 @@
   "account_id_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
   "manager_code": "G006",
   "manager_name": "Nicolas",
-  "scope": "campaign_creation_only",
+  "scope": "exclusive_account_campaign_requests",
   "exclusive_account": true,
   "authorized_by": "Rodolfo Mattei",
-  "source": "Discord thread 1558134703565967394: esse canal eh exclusivo para criacao de campanhas da conta Mavroa-US-SHEIN-ES-06-G006",
-  "execution_hold": "Esta definicao de escopo nao solicita criar ou alterar campanhas; aguardar pedido explicito.",
+  "source": "https://discord.com/channels/1185714635991679006/1558134703565967394/1579275276347506861",
+  "authority": {
+    "name": "Rodolfo Mattei",
+    "user_id": "344196393512075265",
+    "message_id": "1579275276347506861",
+    "message_timestamp": "2026-12-06T23:16:07.397000+00:00",
+    "source_url": "https://discord.com/channels/1185714635991679006/1558134703565967394/1579275276347506861",
+    "message_readback_verified": true,
+    "confirmation_question_message_id": "1579268905250324561",
+    "requested_change_message_id": "1579268470250545243",
+    "candidate_id": "KCI-1c9920fc26b74e60",
+    "literal": "sim aqui tanto como criar, clonar, duplicar e etc, ele tb pode pedir pra desativar, pausar e etc....."
+  },
+  "member_campaign_authorization": {
+    "authority_message_id": "1579275276347506861",
+    "authority_user_id": "344196393512075265",
+    "canonical_policy_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/channel_authorization_policy",
+    "account_id": "937846586033361",
+    "eligible_requester_discord_id_for_status_extension": "1055570806945620030",
+    "authorized_actions": ["create", "clone", "duplicate", "pause", "reactivate"],
+    "status_extension": "Nicolas pode pedir pausa (inclusive desativar, no sentido de PAUSED) e reativação imediata ou pontual no horário expresso. Exigir permissão efetiva live no pai e na thread e pedido explícito para cada ação.",
+    "repeat_ceo_approval_required_within_scope": false,
+    "preserve_existing_creation_authority": true,
+    "preserved_gates": ["live requester authority", "exact origin and account partition", "exact budget and currency when applicable", "canonical runner, QA and platform readback", "Critical Subset"],
+    "excluded_from_extension": ["deletion or archiving by inference", "billing", "credentials", "app or Discord permissions", "ownership", "critical pixel/CAPI", "other accounts or threads", "recurring automation"]
+  },
+  "supersedes": {
+    "registry_id": "ARES-SHEIN-G006-MAVROA06-CREATION-SCOPE-1558134703565967394",
+    "scope": "campaign_creation_only",
+    "source": "https://discord.com/channels/1185714635991679006/1548150155184701440/1558134703565967394",
+    "preserves": "Conta exclusiva, título, canal pai, membros, cargos, permissões Discord e autoridades existentes; somente a restrição operacional de criação exclusiva é ampliada no recorte aprovado."
+  },
+  "execution_hold": "Esta definição vale para pedidos explícitos futuros. Não cria, altera, pausa, reativa nem agenda nenhuma campanha e não retoma o pedido anterior das nove campanhas.",
   "account_live_validation": "not_performed",
   "applies_to": "current_thread_only",
   "parent_channel_scope_changed": false
