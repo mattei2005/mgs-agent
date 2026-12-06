@@ -1,6 +1,6 @@
 # Continuação do saneamento — sete estados locais de teste qualificados
 
-Autoridade preparatória: Rodolfo `344196393512075265`, mensagem `1579274039300726887`, thread `1578246901164150859`, identidade e contexto lidos no Discord. Dono único: Zeus. Estado: **preparado, aguardando confirmação destrutiva exata; nada excluído**. Lotes anteriores encerrados não foram reaplicados. A iniciativa integral permanece aberta.
+Autoridade preparatória: Rodolfo `344196393512075265`, mensagem `1579274039300726887`, thread `1578246901164150859`, identidade e contexto lidos no Discord. Dono único: Zeus. **Estado atual: lote executado e validado sob confirmação `1579280138602938479`; fechamento em `reports/storage-seven-execution-1579280138602938479.md`. Não reaplicar.** A iniciativa integral permanece aberta. O conteúdo abaixo preserva a preparação histórica, quando nada havia sido excluído; seus estados de aprovação pendente foram supersedidos pelo fechamento.
 
 ## Novo lote qualificado, já presente no levantamento anterior
 
