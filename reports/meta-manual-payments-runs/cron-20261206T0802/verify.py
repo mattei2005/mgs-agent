@@ -33,7 +33,7 @@ S=load(B/'structural-validation.log'); assert S['status']=='snapshot_readback_pa
 HD=Path(load(B/'h_prepare.log')['run_dir']); hp=load(B/'h-publish.log'); hv=load(HD/'visual-verification.json'); assert hp['full_grid_readback'] and not hp['payments_executed'] and hp['target_accounts']==hp['accounts']==len(hv['verified_account_ids']) and set(hv['verified_account_ids'])==set(C['pay_now_account_ids'])
 dlogs=[load(p) for p in B.glob('d-*-publish.log')]; dpub={x['account_id']:x for x in dlogs}; dids=set(dpub)
 proofs={p.parent.name:load(p) for p in (B/'d').glob('*/visual.json')}
-pending={x['account_id'] for p in [B/'api.log',*B.glob('api-final-pending-*.log')] for x in load(p).get('pending_ui',[])}
+pending={x['account_id'] for p in [B/'api.log',*B.glob('api-final-pending-*.log')] for x in (load(p).get('pending_ui') or load(p).get('pending_ui_accounts') or [])}
 assert len(dlogs)==len(dids) and dids==pending==set(proofs)
 assert all(x['status']=='pc1_proof_recorded_and_sheet_readback_pass' and x['meta_writes']==x['payments_executed']==0 for x in dpub.values())
 for k,proof in proofs.items():

@@ -257,10 +257,16 @@
       "account_id": "1543098427832443",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-03T21:37:55.469317-05:00",
-      "screenshot": "reports/meta-manual-payments-runs/cron-20261203T2102/d/verified-1543098427832443.png",
-      "receipt": "reports/meta-manual-payments-runs/cron-20261203T2102/d/verified-source.json",
+      "read_at": "2026-12-06T08:29:07.761913-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/1543098427832443/scroll/verified-1543098427832443.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/1543098427832443/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 6, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 3, 2026",
           "method": "American Express ···· 4173",
@@ -272,16 +278,10 @@
           "method": "MasterCard ···· 3493",
           "amount": "1906.00",
           "status": "Paid"
-        },
-        {
-          "date": "Dec 2, 2026",
-          "method": "Visa ···· 8188",
-          "amount": "1906.00",
-          "status": "Failed"
         }
       ],
       "latest_card": {
-        "date": "Dec 3, 2026",
+        "date": "Dec 6, 2026",
         "method": "American Express ···· 4173",
         "amount": "2000.00",
         "status": "Paid"
@@ -469,10 +469,16 @@
       "account_id": "2323706575049143",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-03T16:03:53.344504-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1578146776534356150/d-scroll/verified-2323706575049143.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1578146776534356150/d-scroll/2323706575049143-receipt.json",
+      "read_at": "2026-12-06T08:27:58.914319-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/2323706575049143/scroll/verified-2323706575049143.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/2323706575049143/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 5, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "147.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 2, 2026",
           "method": "American Express ···· 4173",
@@ -484,16 +490,10 @@
           "method": "Visa ···· 8188",
           "amount": "51.50",
           "status": "Paid"
-        },
-        {
-          "date": "Nov 28, 2026",
-          "method": "American Express ···· 4173",
-          "amount": "51.50",
-          "status": "Failed"
         }
       ],
       "latest_card": {
-        "date": "Dec 2, 2026",
+        "date": "Dec 5, 2026",
         "method": "American Express ···· 4173",
         "amount": "147.00",
         "status": "Paid"
@@ -505,10 +505,16 @@
       "account_id": "1547524853816263",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-04T08:32:41.199270-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T0802/d/1547524853816263/verified-1547524853816263.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T0802/d/1547524853816263/receipt.json",
+      "read_at": "2026-12-06T08:31:58.335742-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/1547524853816263/scroll/verified-1547524853816263.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/1547524853816263/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 6, 2026",
+          "method": "American Express ···· 1003",
+          "amount": "356.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 4, 2026",
           "method": "American Express ···· 1003",
@@ -520,18 +526,12 @@
           "method": "Visa ···· 6312",
           "amount": "118.18",
           "status": "Paid"
-        },
-        {
-          "date": "Dec 3, 2026",
-          "method": "American Express ···· 1003",
-          "amount": "118.18",
-          "status": "Failed"
         }
       ],
       "latest_card": {
-        "date": "Dec 4, 2026",
+        "date": "Dec 6, 2026",
         "method": "American Express ···· 1003",
-        "amount": "122.03",
+        "amount": "356.00",
         "status": "Paid"
       },
       "status": "verified_card",

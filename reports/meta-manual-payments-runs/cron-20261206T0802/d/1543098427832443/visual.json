@@ -1,0 +1,34 @@
+{
+  "business_id": "155263197283282",
+  "asset_id": "1543098427832443",
+  "payment_account_id": "1543098427832443",
+  "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T0802/d/1543098427832443/scroll/receipt.json",
+  "transactions": [
+    {
+      "date": "Dec 6, 2026",
+      "method": "American Express ···· 4173",
+      "amount": "2000.00",
+      "status": "Paid"
+    },
+    {
+      "date": "Dec 3, 2026",
+      "method": "American Express ···· 4173",
+      "amount": "2000.00",
+      "status": "Paid"
+    },
+    {
+      "date": "Dec 2, 2026",
+      "method": "MasterCard ···· 3493",
+      "amount": "1906.00",
+      "status": "Paid"
+    }
+  ],
+  "latest_paid_card": {
+    "date": "Dec 6, 2026",
+    "method": "American Express ···· 4173",
+    "amount": "2000.00",
+    "status": "Paid"
+  },
+  "authentication_gate": false,
+  "page_error": false
+}
