@@ -100,6 +100,27 @@ elif sys.argv[1]=='worker':
     return d['meta']
    return d
   tool.handle_computer_use=capture_metadata
+ if name=='read_pc1_accounts_list.py':
+  # Occurrence-local recovery: the new UI turns a completed search into a chip.
+  # Only clear the exact query already issued in the tab owned by this worker.
+  src=(S/name).read_text()
+  anchor=' for aid in a.account_ids:\n  t=lookup[aid];cap();gate();ss=search()'
+  replacement=''' prior_query=None
+ for aid in a.account_ids:
+  cap();gate()
+  chips=[e for e in es if e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ')]
+  if chips:
+   assert created and prior_query and len(chips)==1 and chips[0]['label']=='Clear Name contains '+prior_query,'unknown_filter_do_not_clear'
+   result=call({'action':'click','element':chips[0]['index']});assert result.get('ok') is True and not result.get('code') and not result.get('error'),'filter_clear_failed'
+   for _ in range(4):
+    time.sleep(1);cap();gate()
+    if len(search())==1 and not any(e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ') for e in es):break
+   else:raise RuntimeError('owned_filter_clear_unconfirmed')
+  t=lookup[aid];prior_query=t['name'];ss=search()'''
+  assert src.count(anchor)==1;src=src.replace(anchor,replacement)
+  ax='  pic=snap(aid);matches='
+  assert src.count(ax)==1;src=src.replace(ax,"  full=json.loads(Path(last['elements_file']).read_text()) if last.get('elements_file') else last; (B/(aid+'-elements.json')).write_text(json.dumps(full,ensure_ascii=False));pic=snap(aid);matches=")
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
  if name=='refresh_september_invoices.py':
   # The legacy invoice worker may supplement the BM index with an exact-account GET outside scope. Do not let it send that request.
   from urllib.parse import urlparse
