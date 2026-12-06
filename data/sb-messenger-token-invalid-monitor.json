@@ -7934,7 +7934,7 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-05T23:42:09-05:00",
+  "last_check": "2026-12-05T23:57:08-05:00",
   "last_delivery": {
     "at": "2026-12-05T15:12:09-05:00",
     "cursor_ids": [
@@ -7955,20 +7955,18 @@
   "retention": {
     "consecutive_failures": 0,
     "failure_alert_sent_for": 0,
-    "last_check": "2026-12-05T00:05:03-05:00",
+    "last_check": "2026-12-06T00:05:02-05:00",
     "last_error": null,
     "last_result": {
       "already_missing": 0,
-      "cutoff": "2026-12-04T00:00:00-05:00",
-      "deleted": 1,
-      "eligible": 1,
-      "message_ids": [
-        "1578141944151019613"
-      ],
+      "cutoff": "2026-12-05T00:00:00-05:00",
+      "deleted": 0,
+      "eligible": 0,
+      "message_ids": [],
       "remaining": 0,
-      "scanned": 1,
+      "scanned": 0,
       "would_delete": 0
     },
-    "last_success_date": "2026-12-05"
+    "last_success_date": "2026-12-06"
   }
 }
