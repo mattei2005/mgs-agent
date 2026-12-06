@@ -1063,12 +1063,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578949123883929652",
-      "next_step": "Janela do turno atingida após os blocos concluídos. Antes de qualquer write, confirmar liveness/resultado do monitor chamado após o último complete e reconciliar a manutenção/intent; não repetir complete dos lotes fechados nem acionar writer paralelo. Consumir apenas o próximo manifesto do mesmo request, preservando plano, QA, hashes e nomes. Auditar a preservação nativa e o mapa integral em separado.",
-      "objective": "Tratar e arquivar os criativos SHEIN US EN da Kelly em VID/01_READY comum, preservando RAW e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/cron-verified-map.json",
-      "state": "request dcc7efed4dfba537b367530185722c34: 56 fontes congeladas; 16 tratadas; 16 com ack, estoque e fechamento canônico; 8 originais com recibo nativo; 8 auditados de ponta a ponta; 40 pendentes do fechamento canônico. fase monitor, batch bc8c739d0d3ba966a8f631b9a8c7f37d; nenhum mapa publicado por este cron.",
+      "next_step": "Na thread original, reconciliar qualquer publicação anterior e entregar somente o saldo do mapa integral auditado. Não retomar tratamento, manutenção ou campanha para este pedido.",
+      "objective": "Tratar e arquivar os vídeos SHEIN US EN do pedido comum de Kelly, preservando originais e reservas, sem ações de campanha.",
+      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/cron-final-verified-map.json",
+      "state": "request dcc7efed4dfba537b367530185722c34 tecnicamente concluído: 56 fontes, 56 vídeos únicos em 01_ready permanente, 56 originais preservados por mesmo id, 56 verificações independentes de bytes, estoque, metadata e reserva; zero pendências técnicas. dois últimos batches concluídos neste cron; nenhum mapa publicado por ele.",
       "thread_id": "1578949123883929652",
-      "updated_at": "2026-12-06T02:29:02+00:00"
+      "updated_at": "2026-12-06T04:51:07+00:00"
     },
     {
       "agent": "zeus",
@@ -13908,5 +13908,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:29:02+00:00"
+  "updated_at": "2026-12-06T04:51:07+00:00"
 }
