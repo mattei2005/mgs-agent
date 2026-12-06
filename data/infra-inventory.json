@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-06T23:38:39.010050+00:00",
+    "updated_at": "2026-12-06T23:44:19.282213+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -76985,6 +76985,56 @@
       "deleted_files": 7162,
       "deleted_directories": 189,
       "deleted_roots": 7
+    },
+    {
+      "id": "zeus-ares-raw-dedup-1579280416001495243",
+      "agent": "zeus",
+      "type": "creative_intake_same_batch_raw_dedup",
+      "status": "live_code_verified_ares_media_handoff",
+      "started_at": "2026-12-06T23:42:04.119655+00:00",
+      "updated_at": "2026-12-06T23:44:19.282213+00:00",
+      "authority_message_id": "1579280099780591657",
+      "handoff_message_id": "1579280416001495243",
+      "thread_id": "1579222885011165326",
+      "request_id": "b86b0d31c0c06b877a42d946eb45c5d4",
+      "batch_id": "bbebae95e8bb47e29018802784245d18",
+      "owner": "528c5710269d",
+      "paths": [
+        "/root/mgs-agent/scripts/ares_flat_intake.py",
+        "/root/mgs-agent/scripts/ares_intake_archive_pipeline.py",
+        "/root/mgs-agent/tests/test_ares_same_batch_raw_dedup.py"
+      ],
+      "files": [
+        {
+          "path": "/root/mgs-agent/scripts/ares_flat_intake.py",
+          "sha256": "d57c03d552520c64beb46f5b036e57b12e3ee35e9b72b01f7a0ec8b4afd2016d",
+          "size_bytes": 16606
+        },
+        {
+          "path": "/root/mgs-agent/scripts/ares_intake_archive_pipeline.py",
+          "sha256": "05f69dff229179222271dcc08d1fe16dd217a07932a182afd3a289082328e579",
+          "size_bytes": 10945
+        },
+        {
+          "path": "/root/mgs-agent/tests/test_ares_same_batch_raw_dedup.py",
+          "sha256": "e3a5954100f42e9819f33d2cd158e318191490e7cb6e9e37d92f45ba972bc3e9",
+          "size_bytes": 10237
+        }
+      ],
+      "evidence": "/root/.hermes/profiles/zeus/artifacts/ares-raw-dedup-1579280416001495243/deployment.json",
+      "real_manifest_evidence": "/root/.hermes/profiles/zeus/artifacts/ares-raw-dedup-1579280416001495243/live-real-manifest-offline.json",
+      "raw_readback": "/root/.hermes/profiles/zeus/artifacts/ares-raw-dedup-1579280416001495243/raw-readback.json",
+      "rollback": "/root/.hermes/profiles/zeus/artifacts/ares-raw-dedup-1579280416001495243/rollback",
+      "previous_sha256": {
+        "scripts/ares_flat_intake.py": "02deeb43c42b7bc0e531f87df3abcfba0a590097e4fda4e5b4b2d95dde1149d4",
+        "scripts/ares_intake_archive_pipeline.py": "04d4dd546d5ffa236384fcc4fa110f274a16ed9c7263c9f0abfb5450ae09b36f"
+      },
+      "offline_tests": 135,
+      "original_receipts_preserved": 24,
+      "pending_sources_at_deploy": 16,
+      "media_write_count": 0,
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1579282371239215225"
     }
   ],
   "profile_skill_references": [
@@ -80345,13 +80395,13 @@
     },
     {
       "path": "/root/mgs-agent/scripts/ares_flat_intake.py",
-      "size_bytes": 16402,
-      "modified_at": "2026-11-13T14:40:28-05:00"
+      "size_bytes": 16606,
+      "modified_at": "2026-12-06T18:42:03-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/ares_intake_archive_pipeline.py",
-      "size_bytes": 9943,
-      "modified_at": "2026-11-03T20:51:48-05:00"
+      "size_bytes": 10945,
+      "modified_at": "2026-12-06T18:42:03-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/ares_intake_selftest.py",

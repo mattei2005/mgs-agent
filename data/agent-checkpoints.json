@@ -6866,12 +6866,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-CREATIVE-RAW-DEDUP-1579280416001495243",
-      "next_step": "Reproduzir baseline, verificar ambos RAW independentemente, gates e replay; publicar e reportar antes do handoff no thread original.",
+      "next_step": "Ares, único writer, reconcilia o mesmo claim bbebae95e8bb47e29018802784245d18, aloca staging isolado se ainda ausente e valida os dois RAW mais a entrega do saldo. Aceite de mídia não faz parte do cutover de Zeus.",
       "objective": "Corrigir somente o executor Creative Ops para dois RAW idênticos da mesma linhagem nova no mesmo bloco; Ares mantém request e lote",
-      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579280099780591657",
-      "state": "autorização discord de rodolfo e handoff ares confirmados; request b86b0d31c0c06b877a42d946eb45c5d4 com 24 recibos e 16 fontes pendentes; claim bbebae95e8bb47e29018802784245d18 intacto. revisão em curso; sem escrita de mídia.",
+      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579282479070707736",
+      "state": "completed: código canônico publicado, rollback preservado, 135 testes offline e manifesto real 4 raw / 3 pares / 3 chamadas / 0 no replay. dois originais confirmados separadamente no drive. mesmo claim/owner, 24 recibos e limites intactos; 16 pendentes no corte; nenhuma escrita zeus em mídia. inventário e report-infra 1579282371239215225 verificados. handoff 1579282479070707736 entregue e ingerido na sessão ares 20261206_144805_d5502f41.",
       "thread_id": "1579280416001495243",
-      "updated_at": "2026-12-06T23:38:16+00:00"
+      "updated_at": "2026-12-06T23:45:38+00:00"
     },
     {
       "agent": "zeus",
@@ -9539,12 +9539,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Ler readback do deploy Zeus/Tech e testes contra o executor live; reconciliar estado, lease, manifesto e prova/recibos antes de retomar pelo único writer. Processar somente o saldo, auditar IDs RAW e os cleans, conferir Exclusivos e publicar o mapa verificável na thread de origem. Não reprocessar as 24 entregas, reiniciar gateway, remover arquivos nem alterar campanhas/ACL.",
+      "next_step": "Consumir o processo da rotina sem segundo writer; concluir o mesmo complete, passar pelo monitor de manutenção, continuar apenas o mesmo request. Auditar estoque e cada ID RAW (inclusive a duplicata) antes de entregar somente o mapa ainda não publicado na origem.",
       "objective": "Entregar as 40 fontes de Nicolas SHEIN-US-EN em Exclusivos, preservando originais por ID e uma peça por conteúdo idêntico",
-      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579280099780591657",
-      "state": "rodolfo confirmou na fonte nativa 1579280099780591657 tanto o reparo delimitado de produção como a autorização de nicolas para pedidos equivalentes futuros. a autorização criativa permanente já consta da política ares-manager-delivery-1565546229914411133, sem ampliação de acesso. 24 entregues, 16 pendentes; batch bbebae95e8bb47e29018802784245d18 reclamado, ainda sem tratamento confirmado. handoff técnico restrito zeus/tech validado por get, mensagem 1579280416001495243; ares mantém a execução do lote. candidato offline preservado; não confundir encaminhamento com implantação.",
+      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579282479070707736; same-batch-deploy-verified.json; native-progress.json",
+      "state": "deploy canônico de deduplicação atestado por tech/report-infra e validado pelo cron nos arquivos ativos: 4 raw nativos, 3 pares, correspondência exata no pipeline. o antigo gate de aprovação/implantação foi supersedido. mesmo request, manifesto e claim; staging isolado alocado com readback, executor único da rotina está tratando o saldo. último fechamento anterior: 24 fontes auditadas, 16 ainda não fechadas.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T23:36:47+00:00"
+      "updated_at": "2026-12-06T23:49:00+00:00"
     },
     {
       "agent": "ares",
@@ -14048,5 +14048,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:38:40+00:00"
+  "updated_at": "2026-12-06T23:49:00+00:00"
 }

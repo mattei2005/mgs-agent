@@ -187,14 +187,17 @@ def finalize_batch(batch):
  prior=c.get('completed_batches',{}).get(batch['batch_id'])
  if prior:return {'status':'complete','deliveries':prior['deliveries'],'campaign_writes':0,'replay':True}
  rows=[json.loads(x) for x in (b.BASE/'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines() if x.strip()];out=[]
- baseline=entry.get('inventory_before',{})
+ baseline=entry.get('inventory_before',{});delivered={}
  for source in batch['sources']:
   found=[r for r in rows if r.get('source_drive_id')==source['source_id'] or source['source_id'] in (r.get('duplicate_source_drive_ids') or [])];require(len(found)==1,'FLAT_FINAL_UNIQUE_LINEAGE');row=found[0]
   if row['asset_id'] in baseline:out.append({'asset_id':row['asset_id'],'status':'existing_lineage_preserved'});continue
   if c['destination_mode']=='exclusive':
    target=standard.destination(c['operation'],row['format'],c['manager_name'],'exclusive')
    request={'requester_id':c['requested_by_discord_id'],'thread_id':c['request_channel_id'],'message_id':c['request_message_id']}
-   out.append(delivery.deliver(row['asset_id'],target,request,apply=True))
+   # Keep one result per RAW source, but execute delivery only once per clean lineage.
+   if row['asset_id'] not in delivered:
+    delivered[row['asset_id']]=delivery.deliver(row['asset_id'],target,request,apply=True)
+   out.append(dict(delivered[row['asset_id']]))
   else:out.append({'asset_id':row['asset_id'],'status':'common_ready_preserving_inventory_eligibility'})
  with intake.locked_state() as current:
   registry=b.read_json(REQUESTS,{});c=registry['requests'][batch['flat_request_id']]

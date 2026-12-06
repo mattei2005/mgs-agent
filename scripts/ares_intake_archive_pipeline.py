@@ -6,7 +6,7 @@ bounded subprocesses; all publishers use the original queue lease and identity.
 No treatment, campaign, deletion, ACL, schedule or reservation changes.
 """
 from __future__ import annotations
-import json, subprocess, sys, time
+import json, re, subprocess, sys, time
 import ares_archive_bridge as b
 
 AUTHORITY = '1567021305822314609'
@@ -40,19 +40,34 @@ def scoped_rows(entry):
     import ares_autonomous_intake as intake
     import ares_flat_intake as flat
     flat.validate_batch_identity(batch)
-    sources = {s['source_id'] for s in batch['sources']}
+    sources = {s['source_id']: s for s in batch['sources']}
     rows = [json.loads(line) for line in (b.BASE / 'data/ares/creative-ops/inventory/assets.jsonl').read_text().splitlines() if line.strip()]
     selected = []
-    for source in sources:
+    for source, descriptor in sources.items():
         matches = [r for r in rows if r.get('source_drive_id') == source or source in (r.get('duplicate_source_drive_ids') or [])]
         require(len(matches) == 1, 'INTAKE_PIPELINE_UNIQUE_LINEAGE')
         row = matches[0]
         require(row.get('operation') == batch['operation'], 'INTAKE_PIPELINE_OPERATION')
         intake.verify_reservation(row, entry['inventory_before'], batch)
         if row['asset_id'] not in entry['inventory_before']:
-            selected.append(row)
+            primary = sources.get(row['source_drive_id'])
+            require(primary is not None, 'INTAKE_PIPELINE_NEW_PRIMARY_OUTSIDE_BATCH')
+            if source != row['source_drive_id']:
+                # Both native RAW IDs are verified independently by intake.
+                # Only the primary participates in this RAW/clean archive pair.
+                sha = descriptor.get('sha256')
+                require(isinstance(sha, str) and re.fullmatch('[a-f0-9]{64}', sha)
+                        and sha == primary.get('sha256') == row.get('original_checksum')
+                        and descriptor.get('md5') == primary.get('md5')
+                        and descriptor.get('size') == primary.get('size'),
+                        'INTAKE_PIPELINE_NEW_ALIAS_RAW_MISMATCH')
+            else:
+                selected.append(row)
+    require(len({r['asset_id'] for r in selected}) == len(selected), 'INTAKE_PIPELINE_NEW_LINEAGE_COLLISION')
     expected = {r[k] for r in selected for k in ('source_drive_id', 'asset_drive_id')}
-    require(len(expected) == 2 * len(selected) and expected == set(entry.get('archive_source_ids', [])), 'INTAKE_PIPELINE_EXACT_PAIR_MEMBERSHIP')
+    archive_ids = entry.get('archive_source_ids', [])
+    require(len(expected) == 2 * len(selected) == len(archive_ids) and expected == set(archive_ids),
+            'INTAKE_PIPELINE_EXACT_PAIR_MEMBERSHIP')
     return selected
 
 
