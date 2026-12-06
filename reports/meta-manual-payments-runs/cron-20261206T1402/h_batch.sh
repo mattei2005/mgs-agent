@@ -17,7 +17,7 @@ import json,sys
 from pathlib import Path
 h,p,*ids=sys.argv[1:];h=Path(h);p=Path(p)
 try:
- d=json.loads(p.read_text()); print({k:v for k,v in d.items() if k!='results'})
+ d=json.loads(p.read_text().splitlines()[-1]); print({k:v for k,v in d.items() if k!='results'})
 except (OSError,ValueError): print('no_worker_receipt')
 for aid in ids:
  r=h/(aid+'-receipt.json')

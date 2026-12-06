@@ -40,6 +40,8 @@ Delete only the exact confirmed set. Record a durable start and index before the
 
 For reusable pre-import backup paths, join all available run receipts to the exact remote path before qualifying retirement. Require successful business apply/readback and matching archive size/hash; reconcile conflicting or partial retries instead of selecting one green receipt and ignoring the others. Keep the latest validated fallback and unmatched or unresolved recovery cases outside the destructive set. Hash remote candidates in bounded persisted batches, verify the collected path set against the requested set, and distinguish archive catalogue readability from a materialized database restore.
 
+Treat `already_applied` as a possible successful idempotent completion, not an automatic unresolved failure: require the native apply and verify passes, matching source bundle/audit, no blockers, complete plan and matching archive hash/size across every receipt for that exact path. Keep partial receipts unresolved unless their completion is separately proven. Search cross-task backup manifests before calling a dump unmatched: finance changes can reuse the GAM backup helper and store their recovery under `gam-email/` without a GAM run receipt. Join the real owning task's publication/application and production readback; neither the directory label nor a generic `pass` establishes closure. Preserve historical manifests and never replay an import/deploy to repair classification.
+
 ## 2. Estimate disk recovery correctly
 
 Do not add `st_blocks * 512` naively when hardlinks may exist. That can materially overstate actual recovery.

@@ -1,14 +1,15 @@
 {
-  "status": "api_published",
+  "status": "h_published",
   "owner": "zeus",
   "scheduled_at": "2026-12-06T14:02:00-05:00",
   "source_thread": "1563926766286803004",
-  "next": "PC1 Outstanding balance batch 1",
+  "next": "verify pending card transactions on PC1 then final API reconciliation",
   "baseline": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/workbook-before.json",
   "pc1_surface_confirmed": true,
   "api_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/20261206T140445859569/receipt.json",
   "pending_D": [
     "1046241194533786",
     "1150399088163771"
-  ]
+  ],
+  "h_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/h-publish.log"
 }
