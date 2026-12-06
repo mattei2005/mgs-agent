@@ -9509,12 +9509,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Após autorização para corrigir o executor canônico, validar em teste isolado o fechamento de duas fontes RAW idênticas no mesmo batch com uma só linhagem e um só par de arquivo. Exigir provas independentes dos dois originais, recibo da entrega e mesmos IDs, reservas e limites. Retomar o mesmo manifesto apenas após o preflight passar; não dividir, pular ou reprocessar o lote.",
-      "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
-      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/cron-dedupe-recheck-2026-12-06T21-31-04.118853+00-00.json",
-      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 24/40 fontes com provas permanentes auditadas; 16 originais pendentes confirmados em upload manual. o mesmo batch permanece bloqueado antes do claim: duas fontes exatas de uma nova linhagem não passam no gate intake_pipeline_exact_pair_membership.",
+      "next_step": "Aguardar decisão do Rodolfo/equipe técnica sobre a implantação delimitada. Revisar candidato offline-dedupe-candidate.diff com offline-dedupe-spike.py, validar preservação dos dois RAW nativos e o caminho de replay. Após implantação e gate live, Ares retoma o mesmo batch/request, sem segundo writer nem tocar nas primeiras 24 entregas e audita as 16 fontes, 15 novas linhagens e mapa final.",
+      "objective": "Entregar 40 fontes SHEIN-US-EN de Nicolas em Exclusivos, preservando os originais por ID e sem novo clean para duplicatas exatas",
+      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579271407735537747",
+      "state": "24 entregas verificadas; 16 originais intactos em upload manual. nicolas confirmou recuperação em 1579270715067343010. regressão offline reproduziu dupla contagem de uma linhagem em bbebae95e8bb47e29018802784245d18; candidato no diretório de evidências passou com 4 fontes, 3 pares, 3 entregas, replay sem entrega e seis negativas. nenhuma alteração no executor de produção nem nos arquivos. rodolfo recebeu pedido de decisão técnica na própria thread, mensagem validada 1579271407735537747.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T21:31:04+00:00"
+      "updated_at": "2026-12-06T23:01:12+00:00"
     },
     {
       "agent": "ares",
@@ -14018,5 +14018,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:50:49+00:00"
+  "updated_at": "2026-12-06T23:01:12+00:00"
 }
