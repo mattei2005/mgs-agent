@@ -6363,6 +6363,16 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-QUALIFICATION-1579274039300726887",
+      "next_step": "Reconciliar lineage e fechamento por alvo; refresh remoto read-only; separar dependências comprovadas, recuperação não comprovada e lote qualificado; manter pai aberto.",
+      "objective": "Qualificar saldo14clusters/62DBaux/42raízes com dependências e recuperação; sem exclusão, export ou cron.",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "in_progress_readonly",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-06T23:12:09+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-RESIDUAL-1578502596207845468",
       "next_step": "Lote fechado.Confirmação1579206873494593720;11476nós locais+52dumpsremotos ausentes comjournals exatos;52arquivos protegidos,14clusters e79backups preservados;PIDs iguais/HTTP200.Replay recusado.REPORT1579208230553518193 relido;closureSHA2565724e6c64fe0c793148a54c8a482f7f7f1a4b93d3adc7c4a7b2b7b660049c3a3.Pai integral aberto.Sem nova limpeza diária;somente post/status,nuncaapply.",
       "objective": "Executar lote exato confirmado:11 árvores locais e52 dumps remotos; preservar produção e recuperação.",
@@ -14018,5 +14028,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:01:12+00:00"
+  "updated_at": "2026-12-06T23:12:09+00:00"
 }
