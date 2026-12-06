@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "A execução canônica detém o batch: tratar e rodar complete no mesmo claim, seguir os próximos blocos elegíveis, preservar fonte e reservas, auditar RAW e entrega por IDs/recibos e publicar mapa só das fontes verificadas na thread do usuário. Evidência visual por ID em raw-visual-preflight.json e raw-visual-marks.json. Antes de mutar o bloco que reunir a duplicata, testar scoped_rows conforme same-batch-dedupe-preflight.json e preservar o request/guard se rejeitar.",
+      "next_step": "Aguardar a passagem canônica complete já ativa e consumir o manifesto seguinte somente deste request. Reconciliar os recibos/provas por source ID, não repetir o tratamento. Preservar a duplicata 27/28 sem emitir segunda variante.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
-      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/final-approval.json",
-      "state": "confirmação de versões finais por nicolas 1579224418465489028 vinculada aos 40 ids e hashes. request b86b0d31c0c06b877a42d946eb45c5d4 registrado e assumido pela execução canônica; batch 6b23ac7bce48fa838abecddb24cd5dd0 com staging isolado pronto. última conferência: 40 originais intactos em upload manual, nenhum tratado/entregue confirmado, 39 conteúdos raw distintos. bloqueio anterior de aprovação supersedido; sem segunda execução ou campanha.",
+      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/native-progress.json",
+      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 4 fontes com preservação raw por mesmo id, estoque raw/clean e pasta nicolas - exclusivos confirmados por auditoria independente. segundo batch 5fb562eecce53c2e268c51d13894a66e: 4 fontes tratadas, hashes e inventário verificados, complete mecânico em execução. restam 36 fontes sem entrega integral nesta leitura, das quais 4 já tratadas. qa local 40 mídias, 39 conteúdos únicos.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T20:05:42+00:00"
+      "updated_at": "2026-12-06T20:19:14+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T20:05:42+00:00"
+  "updated_at": "2026-12-06T20:19:14+00:00"
 }
