@@ -76686,6 +76686,33 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1579128879141101709"
+    },
+    {
+      "id": "meta-manual-payments-manual-1579207862499155989",
+      "agent": "zeus",
+      "type": "manual_financial_inventory_reconciliation",
+      "status": "verified",
+      "authority": "1579207862499155989",
+      "source_thread_id": "1563926766286803004",
+      "job_id": "2ee720363d7d",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/sheet-verification.json",
+      "skill_reference": "ops/meta-manual-payments-planning/references/collection-and-workbook.md",
+      "skill_sha256": "ef760ed3e47cc6f838bf5a1fe109465b9b41a0e55f546298426ec082d7ff0f3a",
+      "report_infra_status": "posted_readback_verified",
+      "summary": {
+        "business_accounts": 351,
+        "same_ids_as_2026_10_25": true,
+        "new_business_ids": [],
+        "active_tab": 56,
+        "zero_tab": 146,
+        "added_operating": 4,
+        "other_missing_zero": 149,
+        "other_with_api_funding": 3,
+        "outstanding_sum_new": "631.59",
+        "notes_total": 148,
+        "date": "2026-12-06T14:03:05.169758-05:00"
+      },
+      "report_infra_message_id": "1579211600974446621"
     }
   ],
   "profile_skill_references": [

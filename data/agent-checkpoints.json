@@ -6304,12 +6304,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Segundo lote fechado sob1579206873494593720:11árvores+52dumps,2.20GiB VPS/5.80GiB MatteiInc01 observados.REPORT1579208230553518193 relido.Não repetir lotes136,18árvores+140JSON+68dumps nem11árvores+52dumps.Zeus mantém qualificação restante:14clusters,stages/DBs remotos,acervos/evidências sem cadeia de descarte;dois sync-browser sem lifecycle conclusivo.Preservar trabalhos ativos,recuperação e caches pausados.Nenhuma nova exclusão autorizada;prevenção diária somente após saneamento e gate próprio.Pai aberto.",
+      "next_step": "Retomada1579211755291148539:resolver14clusters locais,DBs/stages remotos eacervos pendentes por consumidores/lifecycle/recuperação.Reutilizar censo e recibos;nenhuma exclusão nova autorizada.Semreplay doslotesconcluídos;semcron.Preservarprodução,recuperação,caches pausados.Entregar qualificação consolidada e gate exato ou bloqueio comprovado.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_second_residual_lot_completed_remaining_qualification_open",
+      "state": "phase1_remaining_qualification_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-06T18:50:17+00:00"
+      "updated_at": "2026-12-06T19:04:06+00:00"
     },
     {
       "agent": "zeus",
@@ -11828,6 +11828,16 @@
     },
     {
       "agent": "zeus",
+      "id": "meta-manual-payments-manual-1579207862499155989",
+      "next_step": "Preservar a recorrência na aba ativa; aguardar apenas o próximo ciclo normal. Sem redescoberta automatizada.",
+      "objective": "Conferir todas as contas Meta nas duas abas e identificar responsáveis pelas linhas",
+      "source": "reports/meta-manual-payments-runs/manual-1579207862499155989/sheet-verification.json",
+      "state": "351 contas conciliadas; zero id novo na bm contra censo prévio; quatro contas operacionais ausentes incluídas na aba ativa (56); 148 notas verificadas; nenhum pagamento/billing",
+      "thread_id": "1563926766286803004",
+      "updated_at": "2026-12-06T19:01:51+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "mgs-honcho-all-agents-rollout-20260717",
       "next_step": "Operação normal: Zeus monitora provider + copilot; sessões Discord já abertas adotam Honcho somente em sessão nova/reset.",
       "objective": "Integrar o memory provider nativo Honcho managed nos agentes operacionais MGS com isolamento, contexto limitado e persistência autorizada",
@@ -13938,5 +13948,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T18:50:17+00:00"
+  "updated_at": "2026-12-06T19:04:06+00:00"
 }

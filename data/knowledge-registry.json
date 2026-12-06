@@ -17907,10 +17907,28 @@
       "kind": "decision",
       "owner": "zeus",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "finance-meta-account-scope-active56-1579207862499155989",
+      "title": "Digital Trust: adicionar Mavroa07 na aba ativa mesmo com saldo zero;52contas",
+      "updated_at": "2026-12-06T19:01:51+00:00"
+    },
+    {
+      "canonical_key": "finance.meta.manual-payments.account-scope",
+      "canonical_source": "data/meta-manual-payments/digital-trust-workbook-contract.json",
+      "consumers": [
+        "cron:zeus:2ee720363d7d",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-06T19:01:51+00:00",
+      "id": "finance-meta-account-scope-active56-1579207862499155989",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Digital Trust: adicionar Mavroa07 na aba ativa mesmo com saldo zero;52contas",
-      "updated_at": "2026-11-25T20:53:49+00:00"
+      "title": "Contas Meta: quatro Yolokfx na aba ativa; inclusão pontual sem descoberta recorrente",
+      "updated_at": "2026-12-06T19:01:51+00:00"
     },
     {
       "canonical_key": "finance.meta.manual-payments.pay-now-column",
@@ -17964,6 +17982,23 @@
       "superseded_by": null,
       "title": "Contas com saldo vira aba canônica;zeros e base antiga congeladossemretornoautomático",
       "updated_at": "2026-11-25T05:39:59+00:00"
+    },
+    {
+      "canonical_key": "finance.meta.manual-payments.credit-line-liability",
+      "canonical_source": "profiles/zeus-skills/ops/meta-manual-payments-planning/references/collection-and-workbook.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-06T19:01:51+00:00",
+      "id": "finance-meta-credit-liability-1579207862499155989",
+      "kind": "procedure",
+      "owner": "Zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Empresa responsável por linha de crédito Meta em nota de Forma de pagamento",
+      "updated_at": "2026-12-06T19:01:51+00:00"
     },
     {
       "canonical_key": "finance.meta.manual-payments.live-funding-regroup",
@@ -19137,5 +19172,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-05T01:04:16+00:00"
+  "updated_at": "2026-12-06T19:01:51+00:00"
 }
