@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Verificar estado vivo do terceiro batch antes de retomar. Se estabilidade já validada ou mechanical_only/archive_ready, usar o mesmo complete; se completo, consumir somente o próximo manifesto do mesmo request após a transição monitor. Não reclassificar ou repetir upload; sem segunda variante para o reupload 27/28.",
+      "next_step": "Revalidar liveness e consumir manifesto 053f2e4859b3ab58880648e6bf813c5c com claim canônico, somente os mesmos IDs. Reaproveitar o QA e os mapas já verificados. Não criar variante adicional para 27/28; se ambos caírem no mesmo batch novo, diagnosticar incompatibilidade da ramificação de arquivo sem mutar o acervo.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
-      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/native-progress.json",
-      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 8/40 com auditoria independente de preservação raw por mesmo id e estoque raw/clean, destino final no mesmo atalho em nicolas - exclusivos. 32 sem entrega definitiva. o terceiro batch ed2cee328348ef970e22712a743c1e52 já tem 4 pares tratados e mapa de staging confirmado; fechamento mecânico e preservação nativa devem ser confirmados separadamente. qa local: 40 fontes, 39 conteúdos únicos.",
+      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/cron-checkpoint-2026-12-06.json",
+      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 12/40 fontes auditadas com raw nativo mesmo id, stock raw/clean, ack e destino nicolas - exclusivos. 28 pendentes. três batches concluídos e auditados; monitor já indicou o quarto bloco do mesmo request antes de encerrar a janela do executor. nenhuma entrega integral declarada.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T20:27:22+00:00"
+      "updated_at": "2026-12-06T20:36:39+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T20:27:22+00:00"
+  "updated_at": "2026-12-06T20:36:39+00:00"
 }
