@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "O executor canônico detém a lane nesta janela; observar em leitura, sem reiniciar claim, tratamento, complete ou monitor em paralelo.",
+      "next_step": "Reconciliar no executor canônico a ramificação de duas fontes da mesma linhagem nova no mesmo batch. Preservar manifesto, IDs, RAW, reserva e limites; não materializar uma segunda linhagem nem presumir baseline existente.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
-      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/cron-continuation-2026-12-06T21-05-43.285933+00-00.json",
-      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 20/40 fontes auditadas com raw nativo mesmo id, stock raw/clean, ack e destino exato. 20 com finalizador registrado, 20 pendentes de fechamento auditado. fase resume.",
+      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/cron-continuation-2026-12-06T21-17-39.917495+00-00.json",
+      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 24/40 fontes auditadas com raw nativo mesmo id, stock raw/clean, ack e destino exato. 24 com finalizador registrado, 16 pendentes de fechamento auditado. fase blocked_next_preflight. causa: intake_pipeline_exact_pair_membership",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T21:05:43+00:00"
+      "updated_at": "2026-12-06T21:17:40+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T21:05:43+00:00"
+  "updated_at": "2026-12-06T21:17:40+00:00"
 }
