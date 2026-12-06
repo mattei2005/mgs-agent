@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Consumir manifestação do monitor canônico do mesmo request, respeitar fire_claim/locks, tratar e prosseguir em blocos de até quatro com complete, depois auditar preservação RAW e entrega final.",
+      "next_step": "Writer canônico usa stage isolado, suas provas e complete; foreground só audita/readback. Reusar raw-visual-preflight.json e raw-visual-marks.json quando compatíveis. Antes de tratar o bloco que reunir as duplicatas SHA exatas, preflight de scoped_rows; regressão offline INTAKE_PIPELINE_EXACT_PAIR_MEMBERSHIP registrada em same-batch-dedupe-preflight.json. Não fabricar lote/repetir mídia nem criar segundo writer; auditar RAW, stock e Exclusivos de cada fonte antes de publicar mapa.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
       "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/final-approval.json",
-      "state": "nicolas confirmou versões finais na mensagem 1579224418465489028; aprovação vinculada aos 40 ids/hashes. registro canônico b86b0d31c0c06b877a42d946eb45c5d4 verificado com 40 fontes e destino exclusivo. 39 sha raw distintos; 40 originais preservados na entrada na última leitura, sem entrega confirmada. bloqueio anterior de aprovação supersedido.",
+      "state": "confirmação de nicolas na mensagem 1579224418465489028 vinculada aos 40 ids/hashes. request canônico b86b0d31c0c06b877a42d946eb45c5d4 registrado; primeiro batch 6b23ac7bce48fa838abecddb24cd5dd0 reclamado pela execução canônica com staging isolado. 0 fontes com entrega verificada na última leitura. qa visual raw e ressalvas registradas por id; nenhuma campanha.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T19:56:30+00:00"
+      "updated_at": "2026-12-06T20:01:22+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T19:56:31+00:00"
+  "updated_at": "2026-12-06T20:01:22+00:00"
 }
