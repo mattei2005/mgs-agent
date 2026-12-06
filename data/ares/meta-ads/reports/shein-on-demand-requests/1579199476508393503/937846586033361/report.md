@@ -1,0 +1,95 @@
+## SHEIN · Mavroa-US-SHEIN-ES-06-G006
+**06/12/2026 · até 13:16 EST · USD**
+**⏱️ ATRASO GAM/SB: 1h 16min**
+Financeiro: investimento e receitas da mesma fonte SB, com ajuste de calendário já aplicado; sem novo deslocamento de horas.
+Financeiro: 06/12 13:16 EST. Bid: Meta 06/12 13:16 EST.
+B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 06/12 13:17 EST.
+RPS: coluna da dash SB, consultada em 06/12 13:17 EST.
+Status dos blocos: Meta 06/12 13:17 EST.
+Blocos por status configurado: ativas primeiro, pausadas separadas; demais estados sem mistura. Ordenação dentro de cada bloco.
+Gasto **101,89** · Rev **90,54** · Saldo **-11,35** · ROI **-11,14%** · ROI E. **-7,38%**.
+Padrão salvo nesta conta: ROI E. do maior para o menor; sem base ao final.
+Histórico de 7 dias: número da campanha em ordem crescente.
+
+**SHEIN — principal · Campanhas ativas (14) · 1/2**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🟢🟢 | 06/11  | 061 CC CP19 v3  | CHAQUETAS GR | 775,00  | 0,90 |  0,16  |  0,33%  |   1,40   |  +1,24  | 100,00% | 775,00%  | 775,00%  | 5,75x
+🟢🟢 | 19/11  | 244 CC CP185 v3 | OLLAS Y SART | 522,50  | 0,90 |  2,78  |  6,00%  |   3,76   |  +0,98  | 100,00% |  35,25%  |  55,04%  | 2,17x
+🟢🟢 | 08/11  | 088 CC CP41 n/d | CHAQUETAS GR | 1270,00 | 1,10 |  0,82  |  1,84%  |   1,15   |  +0,33  | 100,00% |  40,24%  |  40,24%  |  n/d 
+🟢🟡 | 19/11  | 242 CC CP185 v3 | KITS DE ARTE | 705,45  | 0,90 |  5,47  | 19,92%  |   6,99   |  +1,52  | 78,57%  |  27,79%  |  27,79%  | 1,53x
+🟢🟡 | 05/11  | 046 CC CP17 v3  | CHAQUETAS GR | 990,00  | 0,95 |  6,52  | 23,48%  |   8,02   |  +1,50  | 100,00% |  23,01%  |  23,01%  | 0,99x
+🔴🔴 | 18/11  | 224 CC CP186 v3 | CEPILLOS ELÉ | 577,50  | 0,90 |  2,54  |  8,60%  |   2,08   |  -0,46  | 90,91%  | -18,11%  |  -3,94%  | 0,79x
+```
+
+**SHEIN — principal · Campanhas ativas (14) · 2/2**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+🔴🔴 | 30/10  |  011 CC CP2 v3  | CHAQUETAS GR | 688,37  | 1,24 | 57,68  | 60,61%  |  53,28   |  -4,40  | 92,13%  |  -7,63%  |  -7,63%  | 0,92x
+🔴🔴 | 03/11  | 023 CC CP10 v3  | CHAQUETAS GR | 533,08  | 1,24 | 19,52  | 71,92%  |  12,48   |  -7,04  | 91,18%  | -36,07%  | -21,11%  | 0,80x
+🔴🔴 | 10/11  | 114 CC CP49 v3  | CHAQUETAS GR |  0,00   | 0,90 |  0,73  |  2,20%  |   0,57   |  -0,16  |  0,00%  | -21,92%  | -21,92%  | 1,67x
+🔴🔴 | 03/11  | 018 CC CP11 v3  | CHAQUETAS GR | 630,00  | 1,24 |  1,19  |  3,68%  |   0,57   |  -0,62  | 100,00% | -52,10%  | -52,10%  | 0,85x
+🔴🔴 | 03/11  | 017 CC CP11 v3  | CHAQUETAS GR | 170,00  | 0,92 |  0,66  |  1,92%  |   0,15   |  -0,51  | 100,00% | -77,27%  | -77,27%  | 0,63x
+🔴🔴 | 30/10  |  010 CC CP2 v3  | CHAQUETAS GR |  50,00  | 1,24 |  3,10  |  3,16%  |   0,09   |  -3,01  | 60,00%  | -97,10%  | -97,10%  |  n/d 
+🔴🔴 | 03/11  | 024 CC CP10 v3  | CHAQUETAS GR |  0,00   | 0,95 |  0,02  |  0,08%  |   0,00   |  -0,02  |   n/d   | -100,00% | -100,00% |  n/d 
+🔴🔴 | 03/11  | 025 CC CP10 v3  | CHAQUETAS GR |  0,00   | 0,95 |  0,70  |  2,80%  |   0,00   |  -0,70  |   n/d   | -100,00% | -100,00% |  n/d 
+```
+
+**SHEIN — principal · Campanhas pausadas (0) · 1/1**
+```text
+R/E  | Início |       Nº        | Produto      |   RPS   | Bid  | Gasto  |  B.U.%  |   Rev    |  Saldo  | Health  |   ROI    |  ROI E.  | ROAS 
+```
+
+**Histórico ROI real — 7 dias · Campanhas ativas (14) · 1/1**
+```text
+Início |       Nº        | Dia |  30/11  |  01/12  |  02/12  |  03/12  |  04/12   |  05/12  |  06/12*  |    Média 7d   
+30/10  |  010 CC CP2 v3  | D38 | -35,4%  | -14,3%  | -52,7%  | -100,0% |  -79,1%  | -37,7%  | -97,1%*  |    -59,5%*    
+30/10  |  011 CC CP2 v3  | D38 | +11,2%  |  +2,0%  | -24,6%  | -34,7%  |  -14,3%  | -13,1%  |  -7,6%*  |    -11,6%*    
+03/11  | 017 CC CP11 v3  | D34 | -100,0% | -100,0% | -100,0% | -100,0% | -100,0%  | -100,0% | -77,3%*  |    -96,8%*    
+03/11  | 018 CC CP11 v3  | D34 |  +4,7%  | -57,2%  | -49,2%  |  +2,9%  |  -53,4%  | -79,2%  | -52,1%*  |    -40,5%*    
+03/11  | 023 CC CP10 v3  | D34 | -10,2%  | -15,9%  | -67,6%  | -50,3%  |  -39,4%  | -22,6%  | -36,1%*  |    -34,6%*    
+03/11  | 024 CC CP10 v3  | D34 | -100,0% | -100,0% | -100,0% |   n/d   |   n/d    | -100,0% | -100,0%* | -100,0%* (5/7)
+03/11  | 025 CC CP10 v3  | D34 | +764,3% | +125,9% | -100,0% | -100,0% | -100,0%  | -100,0% | -100,0%* |    +55,7%*    
+05/11  | 046 CC CP17 v3  | D32 | -100,0% | +58,4%  | -67,7%  | -100,0% | +457,1%  | +49,8%  | +23,0%*  |    +45,8%*    
+06/11  | 061 CC CP19 v3  | D31 | +950,0% | +575,0% | -100,0% | -100,0% | +1800,0% | -100,0% | +775,0%* |    +542,9%*   
+08/11  | 088 CC CP41 n/d | D29 | -42,0%  | -100,0% | +13,4%  | -17,6%  |  -87,2%  | -55,7%  | +40,2%*  |    -35,5%*    
+10/11  | 114 CC CP49 v3  | D27 | -100,0% | -10,3%  | -100,0% | -100,0% | -100,0%  | -40,7%  | -21,9%*  |    -67,6%*    
+18/11  | 224 CC CP186 v3 | D19 | +70,1%  |  +4,2%  | -39,9%  | -100,0% |  +77,3%  | -41,3%  | -18,1%*  |     -6,8%*    
+19/11  | 242 CC CP185 v3 | D18 | +36,5%  | -100,0% | -100,0% | -100,0% | +113,1%  | +88,4%  | +27,8%*  |     -4,9%*    
+19/11  | 244 CC CP185 v3 | D18 | -73,5%  | +10,8%  | -57,2%  | -60,7%  |  -9,1%   | +119,2% | +35,3%*  |     -5,0%*    
+```
+
+**Histórico ROI real — 7 dias · Campanhas pausadas (0) · 1/1**
+```text
+Início |       Nº        | Dia |  30/11  |  01/12  |  02/12  |  03/12  |  04/12   |  05/12  |  06/12*  |    Média 7d   
+```
+
+**📘 Legenda do Nº e blocos**
+- **Exemplo — 090 CC CP89 v3**: campanha 090 · COCAP · cópia da 89 · quiz v3.
+- **Lance**: CC = COCAP · MV = MAXVOL · BC = BIDCAP · MX = misto.
+- **CP** indica a origem direta da cópia; **v1/v2/v3** identifica o quiz.
+- **Blocos**: o título identifica o status configurado das campanhas na Meta; ativas e pausadas ficam separadas.
+
+**📊 Métricas**
+- **Bid**: meta de custo/resultado em COCAP; — nas demais estratégias.
+- **B.U.% operacional**: gasto bruto Meta no dia ÷ budget diário atual × 100; fonte distinta do Gasto financeiro SB.
+- **Leitura do B.U.%**: para o mesmo gasto, um aumento do budget reduz a razão; uma redução do budget pode levá-la acima de 100%. A flexibilidade de gasto diário da Meta também pode superar a referência.
+- **Rev / Saldo**: receita líquida SB / receita líquida menos investimento SB já ajustado.
+- **ROI / ROI E.**: 100 × (receita ÷ investimento SB já ajustado − 1), usando receita líquida / estimada, respectivamente.
+- **ROAS**: valor de compras Meta ÷ gasto Meta.
+- **RPS**: coluna da dash SB, em USD por mil sessões.
+- **Média 7d**: média dos ROIs diários válidos; n/d não vira zero. (n/7) mostra a cobertura.
+
+**⏱️ Fontes e leitura**
+- **Fontes**: Meta Insights × Smart Bidding/Adgroup. Valores monetários em USD.
+- **Parcial**: 06/12 até 13:16 EST; * identifica o dia e a média parcial.
+- **Atraso GAM/SB**: informado pelo Smart Bidding nesta coleta; Receita e ROI podem estar defasados.
+- **Tetos visuais**: ROI/ROI E. 999,99% · ROAS 9,99x · Rev 9.999,99. Dados, cálculos, ranking e histórico usam valores reais.
+- **Layout**: Gasto, B.U.% e Saldo se adaptam aos números, sem cortar sinais ou casas decimais.
+- **Gasto financeiro**: INVESTIMENT da SB, no mesmo recorte das receitas e com ajuste de calendário já aplicado. Sem novo deslocamento de horas; Meta é referência operacional separada.
+
+**⚠️ Observações**
+- Intraday parcial acumulado do dia; fontes com horários próprios; financeiro com investimento já ajustado SB, sem novo deslocamento; B.U.% e ROAS Meta. Atraso GAM/SB é a leitura atual do publisher.
+- Quiz não confirmado em 088.
+
+**Fim do relatório — 14 campanhas e histórico de 7 dias.**
