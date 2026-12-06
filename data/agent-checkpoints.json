@@ -1063,12 +1063,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578949123883929652",
-      "next_step": "Verificar bytes/ffprobe dos 56; registrar no mesmo intake flat; tratamento visual e continuação canônica em batches",
+      "next_step": "Consumir o monitor vivo somente do mesmo request e continuar blocos de até quatro com mesmo plano integral. Reusar plan.json/reviews.json e adaptador intake_task.py; lock/claim/stage/complete existentes. Adapter lane() é guarda do foreground: rotina atualmente titular deve confirmar sua própria autoria antes de usar tratamento, sem outro writer. Não duplicar QA/assets. Foreground audita originais permanentes e publica somente o subconjunto provado; repetir apenas saldo após fechar.",
       "objective": "Tratar e arquivar os criativos SHEIN US EN da Kelly em VID/01_READY comum, preservando RAW e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/frozen-discovery.json",
-      "state": "descoberta nativa validada; 56 ids congelados e estáveis; nenhum registro ou movimento; foreground preparando qa",
+      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/plan.json",
+      "state": "request dcc7efed4dfba537b367530185722c34: 56 fontes com plano e qa. primeiro batch e0e738da5549faa4ffa5e2da97fb8425 complete, 8/8 mappings com transferência e validação canônica; preservação same-id aguardava manutenção. rotina canônica já tomou a lane para manutenção/descoberta (fire_claim e lock confirmados); foreground não concorre.",
       "thread_id": "1578949123883929652",
-      "updated_at": "2026-12-06T01:43:30+00:00"
+      "updated_at": "2026-12-06T01:58:59+00:00"
     },
     {
       "agent": "zeus",
@@ -13908,5 +13908,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T01:43:30+00:00"
+  "updated_at": "2026-12-06T01:58:59+00:00"
 }
