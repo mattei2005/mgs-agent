@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Aguardar versões finais aprovadas para SHEIN-US-EN ou confirmação explícita e verificável da condição final dos arquivos; se forem referências, solicitar autorização para adaptação ou arquivo separado. Reconciliar origem por ID/checksum antes de executar.",
+      "next_step": "Consumir manifestação do monitor canônico do mesmo request, respeitar fire_claim/locks, tratar e prosseguir em blocos de até quatro com complete, depois auditar preservação RAW e entrega final.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
-      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/preflight.json",
-      "state": "40 fontes intactas em upload manual (39 sha-256 únicos); zero registadas, renomeadas ou movidas. nomes adlibnote seguem padrão de exportação da biblioteca de anúncios; sem linhagem final comprovada. amostras das 40 fontes têm texto promocional em inglês, sem marca shein visível. destino vid de nicolas validado por leitura.",
+      "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/final-approval.json",
+      "state": "nicolas confirmou versões finais na mensagem 1579224418465489028; aprovação vinculada aos 40 ids/hashes. registro canônico b86b0d31c0c06b877a42d946eb45c5d4 verificado com 40 fontes e destino exclusivo. 39 sha raw distintos; 40 originais preservados na entrada na última leitura, sem entrega confirmada. bloqueio anterior de aprovação supersedido.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T19:51:48+00:00"
+      "updated_at": "2026-12-06T19:56:30+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T19:51:48+00:00"
+  "updated_at": "2026-12-06T19:56:31+00:00"
 }
