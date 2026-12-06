@@ -20,7 +20,7 @@ Use quando um participante autorizado pedir para finalizar a thread atual; não 
 3. Envie `POST /channels/{thread_id}/messages` com confirmação breve, `allowed_mentions: {"parse": []}` e referência à mensagem do pedido. Leia `GET /channels/{thread_id}/messages/{sent_message_id}` e confira o conteúdo exato. Evite afirmar que já está arquivada antes do PATCH.
 4. Faça `PATCH /channels/{thread_id}` com apenas `{"archived": true}`. Preserve título, `locked`, membros e duração de autoarchive.
 5. Faça `GET /channels/{thread_id}` e exija `thread_metadata.archived == true`. Se houver erro ou timeout, releia o alvo antes de repetir a escrita; não reenvie automaticamente a confirmação já entregue.
-6. Termine sem outra mensagem pública: uma resposta automática posterior pode reabrir a thread. Se o transporte exigir uma resposta final, resolva essa entrega antes do arquivamento; não declare o estado final com base em um GET anterior a uma nova publicação.
+6. Antes do primeiro envio, confirme como o turno humano terminará. `NO_REPLY` e `[SILENT]` não encerram silenciosamente um turno humano endereçado ao Zeus: o gateway os converte no aviso público `unexpected_silence`, mesmo se a confirmação já saiu por REST. Não faça POST manual + PATCH no turno usando esses marcadores como saída. Se não houver supressão nativa comprovada, use a resposta final normal como única confirmação e só arquive em um finalizador pós-turno comprovado, com readback dessa resposta e guarda contra mensagens humanas novas. Sem finalizador comprovado, não declare arquivamento. O último GET precisa vir depois da última publicação relevante.
 
 Arquivar preserva o histórico. Não use DELETE nem bloqueio de thread como substitutos de encerramento.
 
