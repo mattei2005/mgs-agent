@@ -30,6 +30,7 @@ Apresentar um plano consolidado, por host e ação, com valores não sobrepostos
 - Subconjunto140cópias/14provedores: incorporado ao lote `STORAGE-CONSOLIDATED-1578450581545156739` e excluído sob confirmação `1578484597778292748`; os14primários e recibos permanecem. Não executar novamente o manifesto histórico140. Fechamento: `reports/storage-execution-1578484597778292748.md`.
 - Bancos locais de teste, dumps remotos, bancos PostgreSQL auxiliares, stages, mídias/evidências, runtimes/alternates, Git e caches: resolver o restante da matriz de dependência/retenção, sem descarte genérico.
 - A auditoria é global no host dos agentes e delimitada aos ativos da Dash no MatteiInc01; não inclui apagar sites de terceiros/outros webapps desse host.
+- Segundo lote `STORAGE-RESIDUAL-1578502596207845468`: confirmado por `1579206873494593720` e executado/validado; 11 árvores locais e 52 dumps remotos ausentes, journals exatos, recuperação retida e serviços preservados. Fechamento `reports/storage-residual-execution-1579206873494593720.md`, REPORT-INFRA `1579208230553518193` relido. Supersede a pendência de confirmação desse lote, não o restante da iniciativa; não reaplicar.
 
 ## Prevenção futura — requisitos, não implantação
 

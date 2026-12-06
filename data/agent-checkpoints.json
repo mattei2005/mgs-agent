@@ -6304,22 +6304,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lotes anteriores concluídos. Segundo lote STORAGE-RESIDUAL-1578502596207845468 pronto:11árvores locais/2.20GiBestimados+52dumpsremotos/5.80GiB;aguarda confirmação crítica própria.25clusters reconciliados11candidatos/14retidos,79outrosdumps52candidatos/27retidos. Checkpoint publish corrigido de pendente para publicado com fonte final.42raízes de agentes remedidas/vinculadas;acervos e trabalhos ativos não são lixo por idade. Scratch de port já ausente, sem crédito de limpeza. Prosseguir qualificação restante e sódepois prevenção diária; não declarar pai concluído.",
+      "next_step": "Segundo lote fechado sob1579206873494593720:11árvores+52dumps,2.20GiB VPS/5.80GiB MatteiInc01 observados.REPORT1579208230553518193 relido.Não repetir lotes136,18árvores+140JSON+68dumps nem11árvores+52dumps.Zeus mantém qualificação restante:14clusters,stages/DBs remotos,acervos/evidências sem cadeia de descarte;dois sync-browser sem lifecycle conclusivo.Preservar trabalhos ativos,recuperação e caches pausados.Nenhuma nova exclusão autorizada;prevenção diária somente após saneamento e gate próprio.Pai aberto.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_second_residual_lot_at_critical_gate",
+      "state": "phase1_second_residual_lot_completed_remaining_qualification_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T21:00:51+00:00"
+      "updated_at": "2026-12-06T18:50:17+00:00"
     },
     {
       "agent": "zeus",
       "id": "STORAGE-RESIDUAL-1578502596207845468",
-      "next_step": "Apresentar gate do manifesto ded955fae65487461c5c0a0e67555c401ceadad3ef0623eb032d96280b054516; executor309b167ad5ca4f2210b29fd7ea7ae4dc2da49e28a662c47d9c7c4cbd2910b0dd;selo9bcd117c357108518c41e1cb49e3ee9d4e2cc2f15862d824b724687a40de28d2. Continue1578502596207845468 é preparação, não confirmação destrutiva. Após sim nativo ao lote exato:final-approval.json comIDs/hashes;package.py apply uma vez;post/status semreplay;journals porhost eclosure independente.14clusters e79dumps protegidos;semDROP/cron/config. Pai permanece aberto.",
-      "objective": "Segundo lote qualificado:11árvores locais de testes históricos e52dumpsremotos de mudanças concluídas; preservar leitores e recuperação.",
-      "source": "reports/storage-residual-gate-1578502596207845468.md",
-      "state": "prepared_waiting_exact_critical_confirmation",
+      "next_step": "Lote fechado.Confirmação1579206873494593720;11476nós locais+52dumpsremotos ausentes comjournals exatos;52arquivos protegidos,14clusters e79backups preservados;PIDs iguais/HTTP200.Replay recusado.REPORT1579208230553518193 relido;closureSHA2565724e6c64fe0c793148a54c8a482f7f7f1a4b93d3adc7c4a7b2b7b660049c3a3.Pai integral aberto.Sem nova limpeza diária;somente post/status,nuncaapply.",
+      "objective": "Executar lote exato confirmado:11 árvores locais e52 dumps remotos; preservar produção e recuperação.",
+      "source": "reports/storage-residual-execution-1579206873494593720.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-04T21:00:51+00:00"
+      "updated_at": "2026-12-06T18:50:16+00:00"
     },
     {
       "agent": "zeus",
@@ -13938,5 +13938,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T18:20:27+00:00"
+  "updated_at": "2026-12-06T18:50:17+00:00"
 }
