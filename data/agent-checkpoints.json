@@ -1063,12 +1063,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578949123883929652",
-      "next_step": "Consumir o monitor vivo somente do mesmo request e continuar blocos de até quatro com mesmo plano integral. Reusar plan.json/reviews.json e adaptador intake_task.py; lock/claim/stage/complete existentes. Adapter lane() é guarda do foreground: rotina atualmente titular deve confirmar sua própria autoria antes de usar tratamento, sem outro writer. Não duplicar QA/assets. Foreground audita originais permanentes e publica somente o subconjunto provado; repetir apenas saldo após fechar.",
+      "next_step": "Rotina titular: continuar imediatamente os blocos do mesmo request, reaproveitar plan.json/reviews.json e artefatos de preparação por source ID; media adapter é task-local e lane() impede concorrência do foreground. Usar claim/stage/complete canônicos e manutenção; nunca repetir tratamento já comprovado. Auditar os permanentes e publicar saldo com publish_map.py vinculado ao snapshot; só completar com todos os 56 e mapa verificado.",
       "objective": "Tratar e arquivar os criativos SHEIN US EN da Kelly em VID/01_READY comum, preservando RAW e reservas",
       "source": "data/ares/creative-ops/executions/intake-1578949123883929652/plan.json",
-      "state": "request dcc7efed4dfba537b367530185722c34: 56 fontes com plano e qa. primeiro batch e0e738da5549faa4ffa5e2da97fb8425 complete, 8/8 mappings com transferência e validação canônica; preservação same-id aguardava manutenção. rotina canônica já tomou a lane para manutenção/descoberta (fire_claim e lock confirmados); foreground não concorre.",
+      "state": "mesmo request dcc7efed4dfba537b367530185722c34: 56 fontes, qa e plano completos; 4 cleans em ready permanente com ack e readback; 4 raw intactos no legacy temporário aguardam manutenção; 52 raw ainda na entrada. monitor canônico tomou a lane e emitou o batch fc960a189c8bde88d716281a35bd0537 do mesmo request; foreground read-only. nenhum mapa entregue.",
       "thread_id": "1578949123883929652",
-      "updated_at": "2026-12-06T01:58:59+00:00"
+      "updated_at": "2026-12-06T02:00:10+00:00"
     },
     {
       "agent": "zeus",
@@ -13908,5 +13908,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T01:58:59+00:00"
+  "updated_at": "2026-12-06T02:00:10+00:00"
 }
