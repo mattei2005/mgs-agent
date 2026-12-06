@@ -6364,22 +6364,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Terceiro lote31dumps concluído sob1579219255298367491:3.94GiB remotos observados;49dumps/63DB preservados;REPORT1579220162287247554relido.Não repetir136,18árvores+140JSON+68dumps,11árvores+52dumps,nem31dumps.Pendentequalificação14clusters/62DBaux/stages/acervos.8referênciasCLI são allowlists;não default;57DBcontadoresiguais/5avançaram semorigem comprovada;42raízesagentes semrecertificação de arquivo remoto completo. Investigação continua autorizada;nenhuma exclusãonova confirmada.Semcron;prevenção diária depois saneamento/gatepróprio.",
+      "next_step": "Lotes anteriores encerrados;NAOREPETIR. Novo lote7states/1.36GiBestimados ainda PRESENTE;manifesto062d7b5edf1b0b9cf798bdab24eb04b20cf5081a50c5e6f4a98ee61081b467dc aguardaconfirmacao. Restam7clusters fora(5QA+2unmatched),62DBaux/42raízes. Investigacao autorizada;semcron. Fonte nova reports/storage-qualification-1579274039300726887.md",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_third_lot_completed_remaining_qualification_open",
+      "state": "phase1_new_local_seven_gate_other_qualification_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-06T19:37:55+00:00"
+      "updated_at": "2026-12-06T23:27:21+00:00"
     },
     {
       "agent": "zeus",
       "id": "STORAGE-QUALIFICATION-1579274039300726887",
-      "next_step": "Reconciliar lineage e fechamento por alvo; refresh remoto read-only; separar dependências comprovadas, recuperação não comprovada e lote qualificado; manter pai aberto.",
-      "objective": "Qualificar saldo14clusters/62DBaux/42raízes com dependências e recuperação; sem exclusão, export ou cron.",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "in_progress_readonly",
+      "next_step": "Seteestados locais/7351nós/1457991680bytes estimados;manifesto062d7b5edf1b0b9cf798bdab24eb04b20cf5081a50c5e6f4a98ee61081b467dc;21provas/185hashes/1041fontes/6negativos;applysemOKrecusado.Nadaapagado;seteQAretidos,62DB/42raízesfora. Confirmacao exata antes deapply;post/status emfalha.",
+      "objective": "Qualificar saldo de armazenamento e preparar lote exato sem mutação destrutiva.",
+      "source": "reports/storage-qualification-1579274039300726887.md",
+      "state": "awaiting_exact_critical_confirmation_local_seven",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-06T23:12:09+00:00"
+      "updated_at": "2026-12-06T23:27:21+00:00"
     },
     {
       "agent": "zeus",
@@ -7126,12 +7126,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-CHARGES-1553040522287784077",
-      "next_step": "TDD/API/UI, ensaio/backup, publicação coordenada, exclusões e readback integral",
-      "objective": "Cobranças com datas/valores desde setembro, remover legenda extra e cinco despesas desde agosto",
-      "source": "docs/finance-company-expenses-order.md",
-      "state": "autorizado; candidato isolado preparado, produção ainda preservada",
+      "next_step": "Pendência inicial de publicação supersedida pelo fechamento ZEUS-FINANCE-EXPENSE-CHARGES-1553040522287784077 e published.json pass/committed. Somente reconciliação documental;nenhum replay/deploy/escrita financeira. Descarte de banco/teste permanece gate separado.",
+      "objective": "Concluir publicação de cobranças de despesas gerais conforme pedido original.",
+      "source": "reports/finance-expense-charges-1553040522287784077.md",
+      "state": "completed_verified_historical_checkpoint_reconciled",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-09-25T13:49:41+00:00"
+      "updated_at": "2026-12-06T23:27:21+00:00"
     },
     {
       "agent": "zeus",
@@ -7926,12 +7926,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-SIMPLE-1551798771661275147",
-      "next_step": "Aguardar decisão sobre ampliar escopo para alinhar cutoff de gestores; preservar candidatos/backups/banco isolado e não alterar regra financeira por inferência",
-      "objective": "Publicar conferência de seis itens e correção de primeiro preenchimento autorizada1551811440418095186",
-      "source": "reports/finance-simple-review-cutoff-blocked-1551811440418095186.md",
-      "state": "correção d5 green; simulação setembro/outubro passa e restaura; gates node/python passam. não publicado: apis atuais dos cinco gestores500 por rateio21/09 no row12 versus corte20/09 na tela, recálculo automático reconciliado na auditoria1798",
+      "next_step": "Bloqueio histórico supersedido explicitamente pelo relatório de publicação1551913189355028501. Readback histórico de publicação/recálculo preservado;nenhum replay. Evoluções financeiras e descarte de stage são escopos separados.",
+      "objective": "Conferência simples e correção de primeiro preenchimento, preservando corte financeiro.",
+      "source": "reports/finance-simple-review-release-1551913189355028501.md",
+      "state": "completed_verified_superseded_by_release_1551913189355028501",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-09-22T04:55:10+00:00"
+      "updated_at": "2026-12-06T23:27:21+00:00"
     },
     {
       "agent": "zeus",
@@ -14038,5 +14038,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:25:10+00:00"
+  "updated_at": "2026-12-06T23:27:21+00:00"
 }

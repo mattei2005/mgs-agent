@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-06T17:29:41-05:00",
+    "updated_at": "2026-12-06T23:27:21.227477+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -76950,6 +76950,35 @@
           "sha256": "5909fcfeb425229872b1518c4f7927dfd025b073fc286958549c98ed97eab9b1"
         }
       ]
+    },
+    {
+      "id": "storage-qualification-1579274039300726887",
+      "agent": "zeus",
+      "type": "seven_historical_local_test_states_exact_retirement_gate",
+      "status": "awaiting_exact_critical_confirmation",
+      "request_message_id": "1579274039300726887",
+      "thread_id": "1578246901164150859",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-qualification-1579274039300726887",
+      "report": "reports/storage-qualification-1579274039300726887.md",
+      "manifest_sha256": "062d7b5edf1b0b9cf798bdab24eb04b20cf5081a50c5e6f4a98ee61081b467dc",
+      "executor_sha256": "f49b6d84cdaa4208d43509afcbc74daa1e6efe3e94d60f69caa54765128147c4",
+      "target_roots": 7,
+      "target_files": 7162,
+      "target_directories": 189,
+      "estimated_reclaim_bytes": 1457991680,
+      "observed_reclaim_bytes": 0,
+      "actual_deletions": 0,
+      "protected_local_files": 185,
+      "retained_local_clusters": 7,
+      "remote_database_mutations": 0,
+      "cron_changed": false,
+      "report_infra_message_id": "1579278106836082762",
+      "report_readback": true,
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-qualification-1579274039300726887/preparation-final.json",
+      "result_sha256": "49fd5513c138e0ee63561f6ea8e39b54457002fb60c5eafb1f3ea2fa0443d22e",
+      "parent_closed": false,
+      "learning": "vps-maintenance-and-backup-governance/references/full-vps-cleanup-inventory.md: closed one-off vs current QA",
+      "updated_at": "2026-12-06T23:27:21.227477+00:00"
     }
   ],
   "profile_skill_references": [
