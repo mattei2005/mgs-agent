@@ -9479,12 +9479,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Aguardar a passagem canônica complete já ativa e consumir o manifesto seguinte somente deste request. Reconciliar os recibos/provas por source ID, não repetir o tratamento. Preservar a duplicata 27/28 sem emitir segunda variante.",
+      "next_step": "Verificar estado vivo do terceiro batch antes de retomar. Se estabilidade já validada ou mechanical_only/archive_ready, usar o mesmo complete; se completo, consumir somente o próximo manifesto do mesmo request após a transição monitor. Não reclassificar ou repetir upload; sem segunda variante para o reupload 27/28.",
       "objective": "Tratar e entregar lote de 40 vídeos SHEIN-US-EN a NICOLAS - Exclusivos, preservando originais e linhagem",
       "source": "/root/.hermes/profiles/ares/artifacts/creative-intake/1579222885011165326/native-progress.json",
-      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 4 fontes com preservação raw por mesmo id, estoque raw/clean e pasta nicolas - exclusivos confirmados por auditoria independente. segundo batch 5fb562eecce53c2e268c51d13894a66e: 4 fontes tratadas, hashes e inventário verificados, complete mecânico em execução. restam 36 fontes sem entrega integral nesta leitura, das quais 4 já tratadas. qa local 40 mídias, 39 conteúdos únicos.",
+      "state": "request b86b0d31c0c06b877a42d946eb45c5d4: 8/40 com auditoria independente de preservação raw por mesmo id e estoque raw/clean, destino final no mesmo atalho em nicolas - exclusivos. 32 sem entrega definitiva. o terceiro batch ed2cee328348ef970e22712a743c1e52 já tem 4 pares tratados e mapa de staging confirmado; fechamento mecânico e preservação nativa devem ser confirmados separadamente. qa local: 40 fontes, 39 conteúdos únicos.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T20:19:14+00:00"
+      "updated_at": "2026-12-06T20:27:22+00:00"
     },
     {
       "agent": "ares",
@@ -13988,5 +13988,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T20:19:14+00:00"
+  "updated_at": "2026-12-06T20:27:22+00:00"
 }
