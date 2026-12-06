@@ -293,10 +293,16 @@
       "account_id": "1062446663435585",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-03T16:02:36.001724-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1578146776534356150/d-scroll/verified-1062446663435585.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1578146776534356150/d-scroll/1062446663435585-receipt.json",
+      "read_at": "2026-12-05T21:26:37.215061-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261205T2102/d/1062446663435585/scroll/verified-1062446663435585.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261205T2102/d/1062446663435585/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 5, 2026",
+          "method": "American Express ···· 1003",
+          "amount": "263.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 2, 2026",
           "method": "American Express ···· 1003",
@@ -308,16 +314,10 @@
           "method": "American Express ···· 1003",
           "amount": "263.00",
           "status": "Paid"
-        },
-        {
-          "date": "Nov 28, 2026",
-          "method": "Discover ···· 8397",
-          "amount": "159.00",
-          "status": "Paid"
         }
       ],
       "latest_card": {
-        "date": "Dec 2, 2026",
+        "date": "Dec 5, 2026",
         "method": "American Express ···· 1003",
         "amount": "263.00",
         "status": "Paid"

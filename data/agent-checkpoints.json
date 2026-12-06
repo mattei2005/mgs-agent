@@ -1063,12 +1063,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1578949123883929652",
-      "next_step": "Rotina titular: continuar imediatamente os blocos do mesmo request, reaproveitar plan.json/reviews.json e artefatos de preparação por source ID; media adapter é task-local e lane() impede concorrência do foreground. Usar claim/stage/complete canônicos e manutenção; nunca repetir tratamento já comprovado. Auditar os permanentes e publicar saldo com publish_map.py vinculado ao snapshot; só completar com todos os 56 e mapa verificado.",
+      "next_step": "Janela do turno atingida após os blocos concluídos. Antes de qualquer write, confirmar liveness/resultado do monitor chamado após o último complete e reconciliar a manutenção/intent; não repetir complete dos lotes fechados nem acionar writer paralelo. Consumir apenas o próximo manifesto do mesmo request, preservando plano, QA, hashes e nomes. Auditar a preservação nativa e o mapa integral em separado.",
       "objective": "Tratar e arquivar os criativos SHEIN US EN da Kelly em VID/01_READY comum, preservando RAW e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/plan.json",
-      "state": "mesmo request dcc7efed4dfba537b367530185722c34: 56 fontes, qa e plano completos; 4 cleans em ready permanente com ack e readback; 4 raw intactos no legacy temporário aguardam manutenção; 52 raw ainda na entrada. monitor canônico tomou a lane e emitou o batch fc960a189c8bde88d716281a35bd0537 do mesmo request; foreground read-only. nenhum mapa entregue.",
+      "source": "data/ares/creative-ops/executions/intake-1578949123883929652/cron-verified-map.json",
+      "state": "request dcc7efed4dfba537b367530185722c34: 56 fontes congeladas; 16 tratadas; 16 com ack, estoque e fechamento canônico; 8 originais com recibo nativo; 8 auditados de ponta a ponta; 40 pendentes do fechamento canônico. fase monitor, batch bc8c739d0d3ba966a8f631b9a8c7f37d; nenhum mapa publicado por este cron.",
       "thread_id": "1578949123883929652",
-      "updated_at": "2026-12-06T02:00:10+00:00"
+      "updated_at": "2026-12-06T02:29:02+00:00"
     },
     {
       "agent": "zeus",
@@ -11779,12 +11779,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Próximo tick no mesmo job: 2026-12-05T21:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-06T08:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261205T1402/financial-validation.json",
-      "state": "rodada agendada 2026-12-05t14:02:00-05:00 validada: 52 contas ativas, 35 h, 1 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261205T2102/financial-validation.json",
+      "state": "rodada agendada 2026-12-05t21:02:00-05:00 validada: 52 contas ativas, 35 h, 1 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-05T19:28:36+00:00"
+      "updated_at": "2026-12-06T02:28:38+00:00"
     },
     {
       "agent": "zeus",
@@ -13908,5 +13908,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T02:00:10+00:00"
+  "updated_at": "2026-12-06T02:29:02+00:00"
 }
