@@ -1,6 +1,6 @@
 # Retomada do refresh Meta por conta (read-only)
 
-Use quando o Graph Batch de atualização de status/configuração de um relatório SHEIN expirar sem resposta. Confirme que o processo anterior encerrou e reconcilie batches já persistidos; preserve as leituras aproveitáveis.
+Use quando o Graph Batch de atualização de status/configuração de um relatório SHEIN expirar sem resposta. Para um novo lote da mesma coorte cujo antecedente validado já demonstrou timeout do Batch e completou por conta, prefira o adaptador de GET por conta revisado, reutilizando só o código. Não faça um Batch novo apenas para repetir o diagnóstico. Se já houve tentativa neste pedido, confirme que encerrou e reconcilie as respostas válidas persistidas antes dos novos GETs; nunca reutilize respostas do antecedente.
 
 - Mantenha o mesmo request, datas e conjunto congelado de IDs. Para a parcela faltante, releia `act_<conta>/campaigns` via GET paginado, com projeção de status/configuração e concorrência limitada entre contas. Retenha só os IDs selecionados; pare ao atingir cobertura e use GET individual somente para ausências ao fim da paginação. Contas com seleção vazia validada não precisam de leitura de campanha.
 - Exija coincidência ID/conta/nome e cobertura exata, sem duplicatas, antes de materializar. Persista respostas projetadas e timestamp por conta em evidência recuperável. Atualize só status/configuração e seu timestamp; preserve Insights, SB, RPS, histórico e corte financeiro.
