@@ -1,6 +1,6 @@
 # Continuação da qualificação — 31 backups históricos remotos
 
-Autoridade preparatória: Rodolfo `1579211755291148539`, thread `1578246901164150859`, leitura nativa validada. **Nenhuma exclusão neste turno. Lote aguardando confirmação crítica própria; iniciativa integral permanece aberta.** Lotes anteriores encerrados não foram reaplicados.
+Autoridade preparatória: Rodolfo `1579211755291148539`, thread `1578246901164150859`, leitura nativa validada. **Estado atual: lote executado e validado sob confirmação `1579219255298367491`; fechamento em `reports/storage-final-review-execution-1579219255298367491.md`. Não reaplicar. A iniciativa integral permanece aberta.** O restante deste documento preserva a preparação histórica, quando ainda não havia exclusão ou confirmação; não representa pendência atual deste lote. Lotes anteriores encerrados não foram reaplicados.
 
 ## Progresso real e causa das classificações anteriores
 

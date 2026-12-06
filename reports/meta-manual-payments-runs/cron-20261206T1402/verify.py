@@ -50,12 +50,15 @@ with (H/'writer.lock').open('a') as lock:
 old={x['properties']['sheetId']:x for x in load(B/'workbook-before.json')['sheets']}; new={x['properties']['sheetId']:x for x in w['sheets']}; sid=C['sheet_id']; assert set(old)==set(new)
 other=[k for k in old if k!=sid]; assert all(old[k]==new[k] for k in other),('other_sheet_data_changed',[k for k in other if old[k]!=new[k]])
 assert set(C['recurring_scope']['frozen_sheet_ids'])<=set(other) and any(new[k]['properties']['title']=='Sheet1' for k in other)
+arc=C['recurring_scope']['archive_sheet_id']; assert set(index(new[arc]))==set(C['archived_account_ids'])
 a=index(new[sid]); b=index(old[sid]); assert set(a)==set(b)==set(C['account_ids'])=={r['id'] for r in plan['planned']}
 assert val(new[sid]['data'][0]['rowData'][0]['values'][7])=={'stringValue':C['pay_now_column']}
 blanks=[]; ht=[]; metrics=(('average_daily',6),('balance',8),('month_spend',9))
 assert datetime.fromisoformat(plan['collected_at'])>datetime.fromisoformat(slot) and datetime.fromisoformat(inv['collected_at'])>datetime.fromisoformat(slot)
 for r in plan['planned']:
     k=r['id']; row,vs=a[k]; ovs=b[k][1]; assert [val(vs[i]).get('stringValue','') for i in range(3)]==[r['name'],r['method'],r['default']],k
+    if val(vs[1])==val(ovs[1]): assert vs[1].get('note')==ovs[1].get('note'),('funding_company_note_changed',k)
+    else: assert val(ovs[1])=={'stringValue':'Linha de crédito'} and r['method']=='Cartão de crédito',('unapproved_funding_transition',k)
     for f,i in metrics:assert money(vs[i])==Decimal(r[f]) and plan['collected_at'] in vs[i]['note'] and r['timezone'] in vs[i]['note'],(k,f)
     today=datetime.fromisoformat(plan['collected_at']).astimezone(zone(r['timezone'])).date()
     assert r['average_period']=={'since':str(today-timedelta(days=3)),'until':str(today-timedelta(days=1))}

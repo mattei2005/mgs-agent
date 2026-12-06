@@ -5,33 +5,27 @@
       "account_id": "1046241194533786",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-11-30T09:44:26.190238-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1576965960101920891/card-history/verified-1046241194533786.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1576965960101920891/card-history/1046241194533786-receipt.json",
+      "read_at": "2026-12-06T14:30:40.139656-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/d/1046241194533786/scroll/verified-1046241194533786.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/d/1046241194533786/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 6, 2026",
+          "method": "American Express ···· 4802",
+          "amount": "900.00",
+          "status": "Paid"
+        },
         {
           "date": "Nov 29, 2026",
           "method": "American Express ···· 4802",
           "amount": "1303.00",
           "status": "Paid"
-        },
-        {
-          "date": "Nov 20, 2026",
-          "method": "American Express ···· 4802",
-          "amount": "70.74",
-          "status": "Paid"
-        },
-        {
-          "date": "Nov 18, 2026",
-          "method": "MasterCard ···· 5132",
-          "amount": "1303.00",
-          "status": "Paid"
         }
       ],
       "latest_card": {
-        "date": "Nov 29, 2026",
+        "date": "Dec 6, 2026",
         "method": "American Express ···· 4802",
-        "amount": "1303.00",
+        "amount": "900.00",
         "status": "Paid"
       },
       "status": "verified_card",
@@ -41,10 +35,16 @@
       "account_id": "1150399088163771",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-04T08:30:48.000173-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T0802/d/1150399088163771/verified-1150399088163771.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261204T0802/d/1150399088163771/receipt.json",
+      "read_at": "2026-12-06T14:31:46.978518-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/d/1150399088163771/scroll/verified-1150399088163771.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261206T1402/d/1150399088163771/scroll/receipt.json",
       "rows": [
+        {
+          "date": "Dec 6, 2026",
+          "method": "MasterCard ···· 5413",
+          "amount": "900.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 4, 2026",
           "method": "MasterCard ···· 5413",
@@ -56,16 +56,10 @@
           "method": "MasterCard ···· 5413",
           "amount": "900.00",
           "status": "Paid"
-        },
-        {
-          "date": "Nov 29, 2026",
-          "method": "MasterCard ···· 5413",
-          "amount": "900.00",
-          "status": "Paid"
         }
       ],
       "latest_card": {
-        "date": "Dec 4, 2026",
+        "date": "Dec 6, 2026",
         "method": "MasterCard ···· 5413",
         "amount": "900.00",
         "status": "Paid"
