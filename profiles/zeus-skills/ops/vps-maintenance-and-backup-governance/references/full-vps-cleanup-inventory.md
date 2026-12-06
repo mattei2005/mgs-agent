@@ -114,7 +114,7 @@ A final fetch may show that an application upstream advanced after the destructi
 
 ### 3.3 Final-result checksum ordering
 
-Treat the cleanup result as mutable until transport and governance closure have finished. REPORT-INFRA message IDs/readback, `governance_errors`, final status, and closure timestamps are part of the canonical result, so hashing an earlier version creates a stale inventory receipt.
+Separate the executor's operation receipt from the final governance closure. Preserve an immutable operation receipt unchanged and create a distinct closure JSON that references its external SHA-256, independent verification, approval and REPORT-INFRA readback; do not rewrite the executor's historical `governance_pending` value merely to make every artifact say completed. If one mutable document serves both roles, finish transport and governance before sealing it. REPORT-INFRA message IDs/readback, `governance_errors`, final status and closure timestamps belong in the canonical closure, so hashing an earlier version creates a stale inventory receipt.
 
 Use this order:
 
@@ -122,8 +122,8 @@ Use this order:
 2. Send REPORT-INFRA and obtain exact Discord readback.
 3. Add transport IDs/readback, final status, governance errors, and closure timestamp to the result.
 4. Compute the canonical result checksum with the external checksum tool, write its checksum file, and verify it immediately.
-5. Persist that final checksum in inventory and append the dedicated audit receipt.
-6. Read back the result, checksum file, inventory record, and audit event before reporting closure.
+5. Persist that final checksum in inventory and append the dedicated audit receipt. Reconcile the entire owned inventory row, not only its status: replace preparation-time current-state counters such as `deleted_nodes: 0`, retain estimates under explicitly estimated fields, add observed bytes per host, and distinguish preparation REPORT-INFRA IDs from execution REPORT-INFRA IDs. Derive counts from the exact journals and assert any aggregate equals its host-level components; stale sibling fields otherwise contradict a completed status.
+6. Read back the result, checksum file, inventory record, and audit event before reporting closure. Point the lot checkpoint to the final closure, explicitly supersede its old pending gate, and update the parent checkpoint independently so completing a disposal lot neither reopens that lot nor closes unfinished qualification or prevention work.
 
 If anything writes the result after step 4, recompute the checksum and replace the inventory/audit receipt before closure. Never leave an intermediate checksum labeled as final.
 

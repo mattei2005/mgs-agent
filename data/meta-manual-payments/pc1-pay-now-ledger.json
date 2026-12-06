@@ -421,10 +421,76 @@
       "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261206T080430428814/2429758060563333-receipt.json",
       "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261206T080430428814/2429758060563333.png",
       "visual_account_verified": true
+    },
+    "2392553118185242": {
+      "account_id": "2392553118185242",
+      "name": "Yolokfx-US-SHEIN-EN-09-G004",
+      "business_id": "155263197283282",
+      "amount": "355.13",
+      "read_at": "2026-12-06T13:57:04.677430-05:00",
+      "source": "accounts_list_outstanding_balance",
+      "currency": "USD",
+      "period_label": "Outstanding balance da linha Accounts; autorizado1570815017794674749; não é valor de modal Pay now",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/2392553118185242-receipt.json",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/2392553118185242.png",
+      "balance_label": "Outstanding balance",
+      "authority_message_id": "1570815017794674749",
+      "visual_account_verified": true
+    },
+    "1193600879907304": {
+      "account_id": "1193600879907304",
+      "name": "Yolokfx-US-SHEIN-EN-10-G001",
+      "business_id": "155263197283282",
+      "amount": "18.83",
+      "read_at": "2026-12-06T13:56:04.095488-05:00",
+      "source": "accounts_list_outstanding_balance",
+      "currency": "USD",
+      "period_label": "Outstanding balance da linha Accounts; autorizado1570815017794674749; não é valor de modal Pay now",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1193600879907304-receipt.json",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1193600879907304.png",
+      "balance_label": "Outstanding balance",
+      "authority_message_id": "1570815017794674749",
+      "visual_account_verified": true
+    },
+    "1667350644977659": {
+      "account_id": "1667350644977659",
+      "name": "Yolokfx-US-SHEIN-EN-11-G003",
+      "business_id": "155263197283282",
+      "amount": "257.63",
+      "read_at": "2026-12-06T13:56:24.860943-05:00",
+      "source": "accounts_list_outstanding_balance",
+      "currency": "USD",
+      "period_label": "Outstanding balance da linha Accounts; autorizado1570815017794674749; não é valor de modal Pay now",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1667350644977659-receipt.json",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1667350644977659.png",
+      "balance_label": "Outstanding balance",
+      "authority_message_id": "1570815017794674749",
+      "visual_account_verified": true
+    },
+    "1929541528211413": {
+      "account_id": "1929541528211413",
+      "name": "Yolokfx-US-SHEIN-EN-12-G006",
+      "business_id": "155263197283282",
+      "amount": "0.00",
+      "read_at": "2026-12-06T13:56:44.570799-05:00",
+      "source": "accounts_list_outstanding_balance",
+      "currency": "USD",
+      "period_label": "Outstanding balance da linha Accounts; autorizado1570815017794674749; não é valor de modal Pay now",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1929541528211413-receipt.json",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h/1929541528211413.png",
+      "balance_label": "Outstanding balance",
+      "authority_message_id": "1570815017794674749",
+      "visual_account_verified": true
     }
   },
-  "total_usd": "562728.47",
+  "total_usd": "563360.06",
   "fresh_account_ids": [
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "preserved_account_ids": [
     "1001115192056600",
     "1018267074603840",
     "1034081997659047",
@@ -461,8 +527,7 @@
     "908704754163659",
     "937846586033361"
   ],
-  "preserved_account_ids": [],
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261206T080430428814",
-  "published_at": "2026-12-06T08:26:41.789044-05:00",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/manual-1579207862499155989/new-account-h",
+  "published_at": "2026-12-06T14:00:07.168315-05:00",
   "payments_executed": 0
 }
