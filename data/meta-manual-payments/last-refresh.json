@@ -1,7 +1,18 @@
 {
-  "status": "updated_validated",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261205T212737343858",
-  "collected_at": "2026-12-05T21:27:33.455791-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261206T080422026380",
+  "collected_at": "2026-12-06T08:04:18.265445-05:00",
   "accounts": 52,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "2323706575049143",
+      "name": "Growpowerhub-US-SHEIN-EN-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1543098427832443",
+      "name": "Mavroa-US-SHEIN-ES-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }
