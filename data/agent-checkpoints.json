@@ -13409,12 +13409,12 @@
     {
       "agent": "ares",
       "id": "shein-intraday-g006-1579565537795510374",
-      "next_step": "Confirmar identidade, fuso e moeda; coletar Meta/SB, revisar, publicar e reconciliar.",
+      "next_step": "Não reenviar. Boostingecon e Escalatepower sem atividade; atraso GAM/SB 31 min em quatro contas, 92 min nas duas Yolokfx, n/d em Boostingecon.",
       "objective": "Entregar sete Intradays SHEIN G006 nas threads vinculadas com resumo financeiro por conta; somente leitura Meta/SB",
-      "source": "discord:1185714635991679006/1567162580273729629/1579565537795510374",
-      "state": "pedido autenticado e sete destinos conferidos; coleta atual em preparação",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1579565537795510374/final-reconciliation.json",
+      "state": "concluído e conferido por get: 7 relatórios, 182 campanhas, 7 resumos, 07/12/2026 13:31 est usd; zero writes meta; agenda preservada; 277 evidências com hash",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-07T18:30:44+00:00"
+      "updated_at": "2026-12-07T18:36:42+00:00"
     },
     {
       "agent": "zeus",
@@ -14188,5 +14188,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T18:30:44+00:00"
+  "updated_at": "2026-12-07T18:36:42+00:00"
 }
