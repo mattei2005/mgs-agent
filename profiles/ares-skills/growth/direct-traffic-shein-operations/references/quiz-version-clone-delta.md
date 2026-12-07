@@ -17,6 +17,11 @@ Verificação: `tests/test_shein_quiz_delta.py` e regressões do compiler, bids,
 2. Reconcilie V1–V3 × G001–G006 com o HTTPS público sem seguir redirecionamentos. Para hosts no gate geral, confirme `200` e `data-model=lpN`; isso distingue LP de soft 404 ou HTML genérico. Para `lp-yolo.com`, use exclusivamente `read-shein-lp`: `200` com `disclaimer_link_present` e o marcador de V1/V2 (`footer_markup_present`) ou de V3 (`collapsible_disclaimer_present`). Não exija o mesmo rodapé nas três versões nem confunda a identificação da página com QA do disclaimer.
 3. Remova URLs duplicadas, compare totais por host/versão/gestor e liste somente as LPs confirmadas. Informe o recorte de rotas públicas canônicas; ausência no inventário público não prova inexistência de rascunho. Para divergência com snapshot documental, reporte o runtime verificado, sem alterar o site nem promover o resultado a regra de publicação.
 
+## Inventário histórico de quizzes criadas
+
+- Não use a matriz pública V1–V3 como inventário histórico completo. Quando o pedido for de todas as quizzes criadas, reconcilie a matriz com as evidências de implantação da fonte canônica e os recibos/checkpoints terminais do publicador. Inclua variantes com sufixo e configurações inativas comprovadas na classe correta. Uma tentativa ou publicação sem readback não comprova publicação pública; um checkpoint posterior com verificação exata pode resolver essa lacuna.
+- Remova duplicatas pela URL exata e confira os subtotais por host e por classe. Separe o que foi confirmado agora, o que tem apenas validação histórica e o que está inativo. Use registros internos apenas como evidência histórica, nunca como permissão para GET fora do gate ou como exceção ao filtro de alvos explícitos. Não invente URLs ou estado atual para completar a matriz.
+
 ## Correção de cadastro ou documentação de LPs
 
 1. Autentique a mensagem de origem e classifique se o pedido troca o destino de anúncio, verifica uma página pública ou publica uma rota. Consulte `data/knowledge-registry.json` e a fonte indicada para propriedade/inventário; confira separadamente a autoridade da ação em `context/ares-asset-scope.md`. Não trate um gate de publicação negado como diagnóstico de propriedade nem use leitura bem-sucedida como prova de autorização de publicação.

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-07T07:04:37-05:00",
+    "updated_at": "2026-12-07T13:55:09.184340+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77134,7 +77134,7 @@
       "consumer": "completed; no process remains",
       "report_infra_status": "exact_readback_verified",
       "retention": "all dumps/restores/plaintext/encrypted/recovered and crypto material retained privately until separately authorized exact disposal",
-      "updated_at": "2026-12-07T03:54:13.156308+00:00",
+      "updated_at": "2026-12-07T13:55:09.184340+00:00",
       "worker_handles_consumed": [
         "proc_6bb4b2ebb013",
         "proc_17203dbfdf52"
@@ -77147,7 +77147,12 @@
       "remote_dump_bytes": 6194766264,
       "encrypted_bytes": 5770401781,
       "local_recovery_allocated_bytes": 18160791552,
-      "materialized_restores": 47
+      "materialized_restores": 47,
+      "restores_retired_by": "1579477534310006846",
+      "restore_count_is_historical": true,
+      "retained_remote_dumps": 47,
+      "retained_local_ciphertexts": 47,
+      "retirement_readback": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-execution/independent-final-readback.json"
     },
     {
       "id": "meta-manual-payments-cron-20261206T2102",
@@ -77179,7 +77184,7 @@
       "id": "storage-retirement-1579309749172707339",
       "agent": "zeus",
       "type": "exact_retirement_manifest_database_and_redundant_local_plaintext",
-      "status": "awaiting_new_exact_critical_confirmation",
+      "status": "completed_validated",
       "thread_id": "1578246901164150859",
       "source_protection_approval": "1579309749172707339",
       "path": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-manifest.json",
@@ -77189,12 +77194,34 @@
       "protected_databases": 16,
       "protected_remote_dumps": 47,
       "protected_local_ciphertexts": 47,
-      "actual_deletions": 0,
-      "report": "reports/storage-db-protection-1579309749172707339.md",
-      "report_infra_message_id": "1579345263825526875",
+      "actual_deletions": 188,
+      "report": "reports/storage-retirement-execution-1579477534310006846.md",
+      "report_infra_message_id": "1579496493784498219",
       "report_readback": true,
       "retention": "until separate explicit exact disposal; no scheduled purge",
-      "updated_at": "2026-12-07T03:54:13.156308+00:00"
+      "updated_at": "2026-12-07T13:55:09.184340+00:00",
+      "confirmation_message_id": "1579477534310006846",
+      "question_message_id": "1579346059333996706",
+      "database_deletions": 94,
+      "local_file_deletions": 94,
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-execution/final-verification.json",
+      "result_sha256": "d882ecd2e485679bb8c2ed127c43808d8240276ffce15aab408c4adc495928eb",
+      "independent_result": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-execution/independent-final-readback.json",
+      "independent_result_sha256": "136b1884a210899ca286f644294ae9078c41f9bb3ddf7edb6be75c2a6997905a",
+      "executor_root": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440",
+      "executor_seal": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-execution/execution-seal-v3.json",
+      "remote_observed_free_delta_bytes": 25654108160,
+      "local_observed_free_delta_bytes": 11989237760,
+      "space_delta_is_net_live_filesystem_observation": true,
+      "skill_reference": "/root/.hermes/profiles/zeus/skills/ops/application-database-retirement-governance/references/runcloud-retirement-execution.md",
+      "skill_sha256": "813e9a7c1d9a9b8baff07481298dd74b2a82375784c6b9e63451060972ff2268",
+      "skill_live_mirror_parity": true,
+      "recovered_guard_pauses": 2,
+      "recovered_preunlink_timeout": 1,
+      "diagnostic_gap": "timeout internal phase/holder not captured",
+      "unresolved_operation_failure": false,
+      "new_cron": false,
+      "worker_handle": null
     },
     {
       "id": "meta-manual-payments-cron-20261207T0802",
@@ -77206,7 +77233,7 @@
       "updated_at": "2026-12-07T08:47:23.021235-05:00",
       "skill_reference": "ops/meta-manual-payments-planning/references/accounts-list-search.md",
       "skill_sha256": "12cc0514e8df4293516b75177bf97e94d199d377332a48c253d17f69cc920d2f",
-      "report_infra_status": "pending",
+      "report_infra_status": "posted_readback_verified",
       "verification": {
         "accounts": 56,
         "fresh_metrics_count": 56,
@@ -77219,7 +77246,8 @@
         "meta_writes": 0,
         "billing_changes": 0,
         "cron_changed": false
-      }
+      },
+      "report_infra_message_id": "1579494632344260669"
     }
   ],
   "profile_skill_references": [
