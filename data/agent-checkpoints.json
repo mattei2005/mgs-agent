@@ -1073,12 +1073,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1579586243271073815",
-      "next_step": "Continuar os 43 IDs IMG somente quando o monitor canônico selecionar o mesmo flat_request_id; usar o plano/QA e as primeiras provas persistidas. Não reassumir o primeiro batch. QA VID e retomada do outro request pertencem à própria execução canônica. Na convergência IMG, provar a rota de alias distinta sem duplicar candidato, alterar limites ou recompor o batch. Fechar com auditoria pelo conjunto exato e mapa na origem pelo executor humano.",
+      "next_step": "Retomar somente a manutenção canônica dos quatro RAWs do batch 516e0134793e4c20c3ddffc2d1458b30 e reler o destino nativo/recibos. Não repetir tratamento, arquivo, nomes, claim ou alias IMG. O request VID tem execução própria. Fechar na thread de origem somente após conferência integral do pedido humano; manter separados os quatro PDFs e a pendência de proveniência já registrada em VID.",
       "objective": "Tratar e arquivar o lote US/SHEIN/EN da Kelly no READY comum preservando originais e reserva.",
-      "source": "data/ares/creative-ops/executions/intake-1579586243271073815/frozen-discovery.json",
-      "state": "img 6b35a69fc544829f7dd24787375d8c89: 4/47 fontes com complete, ack/estoque, preservação do raw pelo mesmo id e auditoria independente; 43 ids pendentes no checkpoint cron-intake-progress-img.json. batch 9e922617fbfc94e62731984b74154e90 tem mapa e auditoria próprios, sem entrega publicada pelo cron. após a manutenção, o monitor retornou outro flat_request_id; o novo batch não foi reivindicado ou tratado neste run. pedido humano: 47 img e 64 vid em registros técnicos distintos; 4 pdf fora do intake. a convergência dos raw img distintos com clean idêntico foi reconfirmada offline e o gate do bloco afetado permanece.",
+      "source": "data/ares/creative-ops/executions/intake-1579586243271073815/request-IMG-archive-evidence.json",
+      "state": "img 6b35a69fc544829f7dd24787375d8c89: 47/47 complete com ack e estoque, 46 cleans únicos (uma convergência de raws distintos reconciliada), 43 originais com preservação same-id e auditoria independente. quatro originais íntegros no legacy técnico isolado, sem intent ambíguo dessa geração e elegíveis à manutenção. sem saldo de tratamento img. o manifesto seguinte pertence ao request vid separado e não foi reivindicado por este run; quatro pdfs seguem fora do intake. nenhum mapa foi publicado pelo cron.",
       "thread_id": "1579586243271073815",
-      "updated_at": "2026-12-07T20:17:12+00:00"
+      "updated_at": "2026-12-07T22:49:21+00:00"
     },
     {
       "agent": "zeus",
@@ -14248,5 +14248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T22:37:07+00:00"
+  "updated_at": "2026-12-07T22:49:21+00:00"
 }
