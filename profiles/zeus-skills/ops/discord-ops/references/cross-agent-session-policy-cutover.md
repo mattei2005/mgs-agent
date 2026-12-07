@@ -9,6 +9,14 @@ Use this procedure to verify policy adoption in an Atena/Ares Discord session af
 3. Keep production, MEMORY/USER compaction and unrelated agent work blocked until the cutover gate passes.
 4. Preserve any prior failed rollout/finalizer event. Later recovery never rewrites a failure into success.
 
+## Verify policy retrieval without changing a live thread
+
+Use a fresh session on the destination profile for this narrower check. It proves that the agent can retrieve and apply a canonical rule when directed to its source; it does not prove automatic injection, a refresh of existing sessions, Discord ingress, or production execution.
+
+1. Use one hypothetical in-scope action and one protected variant. Give the source paths, not the policy answer. Ask which action the agent would take and why; forbid executing either scenario, editing files/skills, or saving memory.
+2. Run locally with the target profile, for example `hermes -p <profile> chat -Q --source tool --toolsets file --max-turns 4 --run-budget 90 -q '<read-only scenario>'`. Specify `read_file` as the only permitted call, scoped to the named sources; the `file` toolset alone does not enforce read-only behavior.
+3. Read back the exact session in the profile's `state.db`: `source=tool`, tool records only for the intended source reads, and a final answer that both allows the delegated repair and refuses the protected variant without additional authority. Keep this evidence separate from an always-loaded SOUL cutover; only run the Discord or refresh procedure below if that separate verification is needed and authorized.
+
 ## Create the validation sessions
 
 1. Resolve each agent's current parent channel and bot ID from canonical config/Discord, rather than relying on remembered IDs.
