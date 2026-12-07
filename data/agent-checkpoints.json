@@ -1081,6 +1081,16 @@
       "updated_at": "2026-10-23T20:37:15+00:00"
     },
     {
+      "agent": "zeus",
+      "id": "ARES-CREATIVE-AUTONOMY-1579292165610147911",
+      "next_step": "Atualizar rota, matriz e instrução sempre carregada; comprovar leitura no Ares, inventariar, auditar e reportar",
+      "objective": "Ares assume recuperação técnica não crítica de Creative Ops já autorizado, inclusive script canônico do próprio intake, sem gate rotineiro Zeus/Tech",
+      "source": "https://discord.com/channels/1185714635991679006/1579280416001495243/1579292165610147911",
+      "state": "pedido autenticado; causa localizada na linha genérica de script produtivo da matriz; nenhum grant, skill protegida ou lote será alterado",
+      "thread_id": "1579280416001495243",
+      "updated_at": "2026-12-07T00:24:33+00:00"
+    },
+    {
       "agent": "ares",
       "id": "ARES-CREATIVE-NICOLAS-1567715846263013520",
       "next_step": "Nao reprocessar os34concluidos. Entrega humana na origem com mapa34fontes e link definitivo; unica pendencia humana e nova exportacao14.mp4. Ao receber nova fonte, validar ID/versionamento e novo material, preservando historico. Sem limpeza/DELETE autorizados. Nao reenviar REPORT-INFRA nem reabrir erro transitorio encerrado.",
@@ -5524,12 +5534,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-CAMPAIGN-1579286051665481769",
-      "next_step": "Confirmar uso dos mesmos 18 vídeos em NICOLAS - Exclusivos. Zero uploads, reservas e cópias neste pedido. Sem mover mídia por conta própria. Preservar request e hora e aplicar emenda autenticada.",
-      "objective": "Duplicar campanha 137 em 9 na Yolokfx Conta 08 G006; US$35 por campanha; COCAP US$0,90; início 07/12 00:30 EST",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/request.json",
-      "state": "awaiting_media_folder_confirmation",
+      "next_step": "Origem Exclusivos aprovada sem mover. Fluxo obrigatório moveria os atalhos após QA e antes da ativação. Não despachar nem reservar; se o operador permitir só a movimentação padrão dos atalhos para Usados, continuar com pedido original e mesmo início; se não, manter intacto até rota autorizada que preserve a pasta.",
+      "objective": "Duplicar campanha 137 em 9, Conta 08 G006; 18 vídeos de Exclusivos; USD35, COCAP USD0,90; início 07/12 00:30 EST",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/media-folder-amendment.json",
+      "state": "awaiting_confirmation_on_automatic_stock_move",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-07T00:06:14+00:00"
+      "updated_at": "2026-12-07T00:18:48+00:00"
     },
     {
       "agent": "ares",
@@ -6360,6 +6370,16 @@
       "state": "completed_validated",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-04T19:07:36+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-DB-QUALIFICATION-1579292079840825440",
+      "next_step": "Reusar lineage já coletado, completar donos/recibos, inspecionar estrutura e consumidores live; congelar somente gate comprovado, manter saldo independente.",
+      "objective": "Qualificar62DB auxiliares e recuperação, sem export/restore/DROP; preservar produção e não repetir limpezas.",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "in_progress_readonly",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-07T00:23:26+00:00"
     },
     {
       "agent": "zeus",
@@ -9549,12 +9569,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Acompanhar o próprio executor até o complete e a manutenção; consumir apenas os blocos do mesmo request. Consolidar mapa por ID após auditoria, sem publicar nesta sessão cron. A origem decide a publicação humana e não repete parte já validada.",
+      "next_step": "Consumir somente o manifesto do último bloco do mesmo request, completar a manutenção same-ID, auditar e congelar o mapa integral. Não enviar mensagens a partir desta sessão cron.",
       "objective": "Entregar 40 fontes de Nicolas SHEIN-US-EN em Exclusivos, preservando originais por ID e uma peça por conteúdo idêntico",
       "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579282479070707736; request-progress-map-verified.json; native-progress.json",
-      "state": "32/40 fontes auditadas permanentemente, 31 versões tratadas únicas. timeout de arquivo recuperado pelo mesmo complete, sem retratamento: quatro pares completados, entregues e auditados no segundo bloco. terceiro bloco do saldo já reclamado e em execução pela mesma rotina; faltam 8 fontes para o fechamento integral.",
+      "state": "36/40 fontes com auditoria permanente, 35 versões tratadas únicas. três blocos do saldo fechados; faltam os quatro ids listados no mapa de progresso. o monitor da mesma execução já validou a preservação do terceiro bloco.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-07T00:18:23+00:00"
+      "updated_at": "2026-12-07T00:26:46+00:00"
     },
     {
       "agent": "ares",
@@ -14058,5 +14078,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:18:23+00:00"
+  "updated_at": "2026-12-07T00:26:46+00:00"
 }

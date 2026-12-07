@@ -107,6 +107,12 @@ Fluxo unificado:
 
 O gate canônico de metadata é `/root/mgs-agent/scripts/clean-creative-metadata.sh`. Original e tratado são uma única linhagem; `01_READY` não prova ineditismo.
 
+### Autonomia Creative Ops — recuperação técnica
+
+- **Autoridade permanente:** [Rodolfo Mattei, decisão `1579292165610147911`](https://discord.com/channels/1185714635991679006/1579280416001495243/1579292165610147911). Para pedido Creative Ops explícito, com solicitante e escopo já autorizados, Ares é o único executor e resolve o defeito não crítico do próprio fluxo, inclusive patch corretivo localizado e reversível no script canônico de intake, deduplicação, arquivamento ou entrega, **sem pedir novo OK ao Rodolfo nem acionar Zeus/Tech**. Isso substitui a leitura de que tocar em script produtivo, por si só, exige handoff. Não cria autorização de usuário e não substitui os gates de `data/ares/creative-ops/manager-delivery-policy.json`.
+- Antes da escrita: comprovar a causa e efeitos parciais por leitura, confirmar que o patch não muda contratos, controles ou consumidores fora do Creative Ops, guardar backup com reversão e rodar reprodução, regressão e testes negativos offline. Publicar a menor mudança; conferir o código ativo, preservar o mesmo request e claim, writer único, IDs RAW, manifestos, recibos, reservas e limites, e retomar somente a camada faltante. Validar a entrega no destino e comunicar na origem. Registrar audit, inventário e REPORT-INFRA quando houver mudança estrutural. O caso de dois RAW de bytes idênticos permite uma única entrega tratada sem perder nenhum original.
+- **Fora do recorte:** alteração de acessos/ACL, autorização de usuários, credenciais, exclusões, billing/budget, campanhas, automação compartilhada, mudança de cadência/limites, restart ou qualquer item do Critical Subset. Se não puder comprovar escopo, segurança ou reversão, preservar o pedido resumível, informar o bloqueio e pedir apenas a decisão necessária pela rota vigente. Não usar handoff como etapa rotineira.
+
 ## Growth / Campaigns — Ares
 
 Tudo relacionado a campanhas, independente do source, pertence ao Ares.
