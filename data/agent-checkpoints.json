@@ -6384,12 +6384,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-DB-QUALIFICATION-1579292079840825440",
-      "next_step": "62/62estruturas lidas;47candidatos10.92GiBlogicos/15QAretidos,producaoexcluida.Plano47backup+47restoresnovosSHA2562e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1 aguardautorizacao;ZEROexport/restore/DROP/DELETE.295hasheslocais/247IDsprovedoresFULLSTREAM/SA/guardsPASS;nenhumamidia pronta porhashisolado.8negativos+finalreadbackPASS.SomenteaposOKexecutaretapareversivel;descarteoutrogate.",
-      "objective": "Classificar62DBaux e preparar proteção antes de retirement;recertificar coorte de mídia sem escrever.",
+      "next_step": "Rodolfo1579309749172707339 aprovou pergunta1579300076050972696 e plano2e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1. Execução única em STORAGE-DB-PROTECTION-1579309749172707339,processo silencioso proc_6bb4b2ebb013 consumido nesta sessão. Canário01 e verifyPASS;seguir todos47semreplay,dados/backup/provasporfase. Não é autorização de DROP ou purga.",
+      "objective": "Classificar62DB e proteger47candidatos sob gate aprovado,sem exclusão.",
       "source": "reports/storage-db-qualification-1579292079840825440.md",
-      "state": "awaiting_reversible_backup_restore_authorization",
+      "state": "backup_restore_authorized_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T00:48:31+00:00"
+      "updated_at": "2026-12-07T01:53:56+00:00"
     },
     {
       "agent": "zeus",
@@ -6404,12 +6404,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lotes excluidos anteriores fechados;NAOREPETIR.62DBclassificados:47candidatos aguardamautorizacaobackup/restoreplano2e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1;15QAprotegidos.295midias/247IDsarquivo recertificadosSAFULLSTREAM,masfaltaencerramentotarefa/consumidoresantesdescarte.7clusterslocaisretidos(5QA+2syncsemrecibo).SemnovoDROP/export/restore/exclusao/cron. Paiaberto.",
-      "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
+      "next_step": "Backup/restore47aprovado1579309749172707339;executorúnicoSTORAGE-DB-PROTECTION-1579309749172707339/PID1237936/proc_6bb4b2ebb013. CanárioPASS;seguir sequência47e validar,semDROP.15QA/producao/7clusterslocaispreservados;295midiasrecertificadasaindasemtaskclosure. Não repetirlotefechado;semcron.",
+      "objective": "Concluir saneamento integral VPS+Dash,seguido de prevenção sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_db_recovery_gate_and_media_task_closure_open",
+      "state": "phase1_authorized_database_protection_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T00:48:31+00:00"
+      "updated_at": "2026-12-07T01:53:57+00:00"
     },
     {
       "agent": "zeus",
@@ -14088,5 +14088,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T01:44:08+00:00"
+  "updated_at": "2026-12-07T01:53:57+00:00"
 }
