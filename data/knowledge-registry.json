@@ -5428,6 +5428,25 @@
       "updated_at": "2026-10-09T14:38:44+00:00"
     },
     {
+      "canonical_key": "ares.shein-us-direct.thread.1579504932736868435.scope",
+      "canonical_source": "data/ares/discord/thread-scopes/1579504932736868435.json",
+      "consumers": [
+        "ares",
+        "direct-traffic-shein-operations",
+        "discord-ops"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-07T14:28:41.747000+00:00",
+      "id": "ARES-SHEIN-G005-YOLO13-CAMPAIGN-THREAD-1579504932736868435",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Thread exclusiva de campanhas Yolokfx Conta 13 G005",
+      "updated_at": "2026-12-07T14:31:51+00:00"
+    },
+    {
       "canonical_key": "ares.shein-us-direct.reporting.account-1583000095650153.columns",
       "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
       "consumers": [
@@ -6741,6 +6760,23 @@
       "superseded_by": null,
       "title": "SHEIN G006: destino exclusivo Yolokfx Conta 12 e inclusão Intraday solicitada",
       "updated_at": "2026-12-04T20:00:41+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.reporting.thread.1579504990626521152",
+      "canonical_source": "data/ares/discord/thread-report-1579504990626521152.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "growth.shein.reporting",
+      "effective_at": "2026-12-07T14:28:55.549000+00:00",
+      "id": "ARES-SHEIN-YOLO13-G005-THREAD-1579504990626521152",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN G005: destino exclusivo Yolokfx Conta 13 e inclusão Intraday solicitada",
+      "updated_at": "2026-12-07T14:32:03+00:00"
     },
     {
       "canonical_key": "ares.discord.thread.1558138059344576593.scope",
@@ -19227,5 +19263,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T11:56:06+00:00"
+  "updated_at": "2026-12-07T14:32:03+00:00"
 }

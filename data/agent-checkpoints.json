@@ -3632,6 +3632,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-G005-YOLO13-OPERATIONAL-1579506368094670930",
+      "next_step": "Obter identificação da Página anunciante desta conta, validar acesso/identidade e pixel de campanhas, e reconciliar perfil e Engine somente com provas da conta exata. Em conta sem campanha, aplicar referência compatível apenas quando explicitamente indicada ou usar o primeiro pedido completo. Não repetir grant nem interferir no enrollment Intraday.",
+      "objective": "Preparar Yolokfx-US-SHEIN-EN-13-G005 (1619565326512341) para pedidos de campanhas, sem criar campanha nem canário",
+      "source": "data/ares/discord/thread-scopes/1579504932736868435.json",
+      "state": "advertise autorizado em 1579507203298304131, aplicado uma única vez e confirmado por atribuição administrativa e get da meta (http 200), preservando analyze do intraday e todas as outras atribuições. conta ativa, usd, america/new_york, sem campanhas no edge. perfil e engine da conta ainda sem cadastro; não há page aprovada para esta conta.",
+      "thread_id": "1579504932736868435",
+      "updated_at": "2026-12-07T14:41:13+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-G006-ALL-HISTORY-1564645424672022590",
       "next_step": "Nenhuma execucao pendente. Eventual revisao/reativacao exige novo pedido explicito; nao reativar pelo ranking.",
       "objective": "Intraday pontual de todas as campanhas com entrega historica; pausadas com algum dia fechado de ROI real >40%, sem alterar formato ou campanhas.",
@@ -8086,12 +8096,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-SORT-ALPHA-1579503142863773706",
-      "next_step": "Pedidos1579503142863773706 e1579503238686842881 incorporados; testar padrão/reload/troca de mês e desempates asc/desc, publicar e validar",
+      "next_step": "Consumir proc_0665d84760bf; após gates finais PASS publicar via publish.py, production.py verify, close.py e REPORT-INFRA. Pedidos1579503142863773706 e1579503238686842881.",
       "objective": "Despesas Gerais: padrão cobrança crescente e desempate permanente Despesa Tipo A-Z",
-      "source": "apps/finance-system/private/expense-sort-alpha-1579503142863773706/manifest.py",
-      "state": "candidate_prepared",
+      "source": "apps/finance-system/private/expense-sort-alpha-1579503142863773706/manifest.json",
+      "state": "stage_pass_gates_running",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-07T14:23:33+00:00"
+      "updated_at": "2026-12-07T14:34:55+00:00"
     },
     {
       "agent": "zeus",
@@ -10315,6 +10325,16 @@
       "state": "active_intraday_validated: aprovação cross-thread reaproveitada, acesso meta http 200, meta/sb/dom e renderer validados, conta/destino únicos no intraday; diário d-1 e crontab inalterados. sem relatório de teste.",
       "thread_id": "1578500553405767805",
       "updated_at": "2026-12-04T20:18:19+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-yolo13-g005-intraday-1579504990626521152",
+      "next_step": "Smoke Meta/SB/DOM e resolver em staging; habilitar apenas Intraday após QA.",
+      "objective": "Incluir Yolokfx Conta 13 G005 no Intraday existente, sem ampliar Diário D-1",
+      "source": "data/ares/discord/thread-report-1579504990626521152.json",
+      "state": "grant mínimo analyze verificado na meta e leitura http 200 com identidade original, usd e america/new_york. não repetir post.",
+      "thread_id": "1579504990626521152",
+      "updated_at": "2026-12-07T14:36:55+00:00"
     },
     {
       "agent": "ares",
@@ -14128,5 +14148,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:23:33+00:00"
+  "updated_at": "2026-12-07T14:41:13+00:00"
 }

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "thread_id": "1579504932736868435",
+  "parent_channel_id": "1548150015275438220",
+  "thread_name": "🎯Yolokfx Conta 13 Criar Camp",
+  "scope": "exclusive_account_campaign_requests",
+  "fixed_by_owner": true,
+  "account_id": "1619565326512341",
+  "account_name_declared": "Yolokfx-US-SHEIN-EN-13-G005",
+  "account_alias": "Yolokfx Conta 13",
+  "manager_code": "G005",
+  "authority": {
+    "name": "Rodolfo Mattei",
+    "user_id": "344196393512075265",
+    "message_id": "1579504932736868435",
+    "message_timestamp": "2026-12-07T14:28:41.747000+00:00",
+    "source_url": "https://discord.com/channels/1185714635991679006/1548150015275438220/1579504932736868435",
+    "message_readback_verified": true,
+    "title_message_id": "1579505197749899285"
+  },
+  "asset_scope": {"allowed": true, "business_id": "155263197283282"},
+  "discord_readback": {"title_verified": true, "parent_verified": true},
+  "constraints": {
+    "applies_to_current_thread_only": true,
+    "preserve_manual_title": true,
+    "other_accounts_not_allowed_here": true,
+    "campaign_requested_now": false,
+    "campaign_writes_authorized_by_this_declaration": false,
+    "schedule_authorized": false,
+    "schedule_changed": false,
+    "meta_identity_readback_performed": true,
+    "account_name_is_user_declared_not_live_verified": false,
+    "no_inherited_campaign_parameters": true
+  },
+  "member_campaign_authorization": {
+    "canonical_policy_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/channel_authorization_policy",
+    "scope": "Future explicit requests for this account in this thread are subject to live requester authority and the standard SHEIN policy. This declaration is not a campaign order or a new grant."
+  },
+  "meta_preflight": {
+    "identity": "SHEIN shared corporate Business Integration System User",
+    "http_status": 200,
+    "access_confirmed": true,
+    "account_identity_verified": true,
+    "currency": "USD",
+    "timezone_name": "America/New_York",
+    "account_status": 1,
+    "disable_reason": 0,
+    "verified_tasks": ["ADVERTISE", "ANALYZE", "DRAFT"],
+    "platform_implicit_tasks": ["DRAFT"],
+    "prior_denial": {"http_status": 403, "error_code": 200, "observed_at": "2026-12-07T14:30:43.598827+00:00"},
+    "observed_at": "2026-12-07T14:39:33.226637+00:00",
+    "campaign_permission_approval_message_id": "1579507203298304131",
+    "report_permission_approval_message_id": "1579506402878034072",
+    "evidence": "data/ares/meta-ads/audit/yolo13-campaign-access-1579507203298304131/permission-journal.json",
+    "campaign_list_readback": {"http_status": 200, "returned_count": 0, "pagination_exhausted": true},
+    "campaign_engine_readiness_validated": false,
+    "next_step": "Resolve the approved advertiser Page for this exact account and validate account-specific campaign prerequisites. For an empty target, use an explicit compatible reference or first campaign specification; do not inherit another account's configuration automatically."
+  },
+  "status": "ACCOUNT_ACCESS_VERIFIED_CAMPAIGN_PREREQUISITES_PENDING"
+}
