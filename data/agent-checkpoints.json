@@ -1073,12 +1073,12 @@
     {
       "agent": "ares",
       "id": "ARES-CREATIVE-1579586243271073815",
-      "next_step": "Acompanhar primeiro claim sem writer concorrente; retomar somente camada faltante. Completar QA VID, reconciliar a convergência no batch afetado sem duplicar asset nem mudar limite/manifesto; complete, manutenção e auditoria por ID antes de reportar entrega.",
+      "next_step": "Continuar os 43 IDs IMG somente quando o monitor canônico selecionar o mesmo flat_request_id; usar o plano/QA e as primeiras provas persistidas. Não reassumir o primeiro batch. QA VID e retomada do outro request pertencem à própria execução canônica. Na convergência IMG, provar a rota de alias distinta sem duplicar candidato, alterar limites ou recompor o batch. Fechar com auditoria pelo conjunto exato e mapa na origem pelo executor humano.",
       "objective": "Tratar e arquivar o lote US/SHEIN/EN da Kelly no READY comum preservando originais e reserva.",
       "source": "data/ares/creative-ops/executions/intake-1579586243271073815/frozen-discovery.json",
-      "state": "47 img e 64 vid registrados e relidos nos grupos 6b35a69fc544829f7dd24787375d8c89 e eb15381c86ba18c0aa8ef3ba33898d59, mesma mensagem; 4 pdf preservados fora do intake. writer canônico assumiu o primeiro bloco img 9e922617fbfc94e62731984b74154e90 com staging isolado. qa img e plano persistidos; duas raw img distintas (índices 21/22) convergem para o mesmo clean, gate posterior permanece fail-closed.",
+      "state": "img 6b35a69fc544829f7dd24787375d8c89: 4/47 fontes com complete, ack/estoque, preservação do raw pelo mesmo id e auditoria independente; 43 ids pendentes no checkpoint cron-intake-progress-img.json. batch 9e922617fbfc94e62731984b74154e90 tem mapa e auditoria próprios, sem entrega publicada pelo cron. após a manutenção, o monitor retornou outro flat_request_id; o novo batch não foi reivindicado ou tratado neste run. pedido humano: 47 img e 64 vid em registros técnicos distintos; 4 pdf fora do intake. a convergência dos raw img distintos com clean idêntico foi reconfirmada offline e o gate do bloco afetado permanece.",
       "thread_id": "1579586243271073815",
-      "updated_at": "2026-12-07T20:03:41+00:00"
+      "updated_at": "2026-12-07T20:17:12+00:00"
     },
     {
       "agent": "zeus",
@@ -14208,5 +14208,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T20:05:45+00:00"
+  "updated_at": "2026-12-07T20:17:12+00:00"
 }

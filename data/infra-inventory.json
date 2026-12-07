@@ -77571,6 +77571,24 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1579580737076600864"
+    },
+    {
+      "id": "ares-flat-intake-dispatch-repair-1579586243271073815",
+      "agent": "ares",
+      "type": "creative_intake_local_recovery",
+      "status": "active_validated_offline_and_live_readback",
+      "scope": "Two exact SHEIN_US_EN request contexts; request IDs, source snapshots, single writer, batch limit, media archive guards and scheduler unchanged. Holds only one provenance member and defers the separately verified duplicate export until the primary archives.",
+      "source_thread_id": "1579586243271073815",
+      "authority_message_id": "1579292165610147911",
+      "scripts": [
+        "/root/mgs-agent/scripts/ares_flat_intake.py"
+      ],
+      "sha256": "911c999daa918b279073d317cc3f5a313e74cb878ad3f38bd769ddde67e0ed6f",
+      "tests_after_deployment": 43,
+      "updated_at": "2026-12-07T20:16:17.566623+00:00",
+      "evidence": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1579586243271073815/dispatch-repair/deployed.json",
+      "report_infra_message_id": "1579592288336740465",
+      "report_infra_readback": true
     }
   ],
   "profile_skill_references": [
