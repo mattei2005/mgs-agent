@@ -5534,12 +5534,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-CAMPAIGN-1579286051665481769",
-      "next_step": "Revalidar writer da conta, preparar 18 vídeos, validar plano, criar PAUSED, conferir QA e ativar os mesmos IDs, cadastrar UTMs na SB.",
+      "next_step": "Conferir IDs por bundle, QA e status final. Se houver deferimento, retomar só o saldo. Cadastrar UTMs na SB após readback.",
       "objective": "9 cópias da campanha 137 na conta 08 G006, 18 vídeos, US$35 por campanha, COCAP US$0,90",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/activation-and-shortcut-amendment-1579361637251551324.json",
-      "state": "emenda autorizada: mover só atalhos, ativar após qa sem aguardar 00:30; pendente de preparação",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1579286051665481769/state.json",
+      "state": "dry-run aprovado; execução central disparada, criação e ativação ainda sem confirmação",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-07T05:01:11+00:00"
+      "updated_at": "2026-12-07T05:23:02+00:00"
     },
     {
       "agent": "ares",
@@ -14098,5 +14098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:15:05+00:00"
+  "updated_at": "2026-12-07T05:23:02+00:00"
 }
