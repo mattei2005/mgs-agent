@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-07T11:31:03-05:00",
+    "updated_at": "2026-12-07T18:55:08.602611+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77450,7 +77450,10 @@
       "skill_live_mirror_equal": true,
       "report_infra_message_id": "1579509761047789702",
       "report_readback": true,
-      "updated_at": "2026-12-07T14:47:52.304440+00:00"
+      "updated_at": "2026-12-07T14:47:52.304440+00:00",
+      "subsequent_execution": "storage-media-execution-1579568835646849147",
+      "media_gate_superseded_by_confirmation": "1579568835646849147",
+      "historical_preparation_retained": true
     },
     {
       "id": "zeus-finance-sort-1579503142863773706",
@@ -77516,6 +77519,32 @@
       "retention": "Candidate, fixtures, test outputs, evidence, dump and rollback retained; no cleanup authorized",
       "report_infra_status": "readback_verified",
       "report_infra_message_id": "1579513588542869667"
+    },
+    {
+      "id": "storage-media-execution-1579568835646849147",
+      "agent": "zeus",
+      "type": "exact_local_media_retirement",
+      "status": "completed_validated",
+      "authority": "1579568835646849147",
+      "question": "1579509900424511620",
+      "thread_id": "1578246901164150859",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/execution-1579568835646849147",
+      "report": "reports/storage-media-execution-1579568835646849147.md",
+      "manifest_sha256": "04370fafeb82f54aca050ac5fe13950b68fd2bddc15aba709cda74c6cae62bb8",
+      "removed_files": 86,
+      "protected_media": 209,
+      "retained_complement_nodes": 368,
+      "remote_providers_post_verified": 84,
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/execution-1579568835646849147/final-result.json",
+      "result_sha256": "93122fddcbd06f0a0104ee20fa7a4c6ab8a055066ac4ab899f171caacb830a1a",
+      "independent_verification": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/execution-1579568835646849147/independent-verification.json",
+      "observed_available_delta_bytes": 743469056,
+      "recurring_cleanup_enabled": false,
+      "financial_importer_changed": false,
+      "parent_closed": false,
+      "report_infra_message_id": "1579571988647776257",
+      "report_readback": true,
+      "updated_at": "2026-12-07T18:55:08.602611+00:00"
     }
   ],
   "profile_skill_references": [
