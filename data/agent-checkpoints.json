@@ -8085,6 +8085,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-SORT-ALPHA-1579503142863773706",
+      "next_step": "Pedidos1579503142863773706 e1579503238686842881 incorporados; testar padrão/reload/troca de mês e desempates asc/desc, publicar e validar",
+      "objective": "Despesas Gerais: padrão cobrança crescente e desempate permanente Despesa Tipo A-Z",
+      "source": "apps/finance-system/private/expense-sort-alpha-1579503142863773706/manifest.py",
+      "state": "candidate_prepared",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-07T14:23:33+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-SPEND-1553386505639165953",
       "next_step": "Operacao diaria normal; nenhuma pendencia deste reparo",
       "objective": "Corrigir falha gastos 25/09 e concluir cadeia GAM sem duplicacao",
@@ -14118,5 +14128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:17:36+00:00"
+  "updated_at": "2026-12-07T14:23:33+00:00"
 }
