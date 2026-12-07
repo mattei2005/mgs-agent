@@ -1,6 +1,6 @@
 # Saldo de armazenamento — 62 bancos classificados e arquivo de mídia recertificado
 
-Autoridade de investigação: Rodolfo `344196393512075265`, mensagem `1579292079840825440`, thread `1578246901164150859`; leitura nativa validada. Estado: **investigação estrutural concluída para os62bancos; proposta de backup/restore de47 aguarda autorização própria**. Não é um manifesto de DROP. Lotes anteriores encerrados não foram repetidos. Dono únicoZeus; iniciativa integral aberta.
+Autoridade de investigação: Rodolfo `344196393512075265`, mensagem `1579292079840825440`, thread `1578246901164150859`; leitura nativa validada. Estado atual: **proteção47/47concluída sob confirmação `1579309749172707339`; fechamento em `reports/storage-db-protection-1579309749172707339.md`**. Não repetir exports/restores. A análise e a proposta abaixo preservam o histórico anterior à confirmação; somente sua pendência de autorização foi supersedida. O novo gate destrutivo está no relatório de fechamento e exige outra confirmação. Lotes anteriores encerrados não foram repetidos. Dono únicoZeus; iniciativa integral aberta.
 
 ## 1. Bancos auxiliares — fato, causa e ação
 
