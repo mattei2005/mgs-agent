@@ -3403,12 +3403,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1579576315332530280",
-      "next_step": "Validar patch offline e dry-run real antes da retomada da mesma solicitacao e do fechamento em Meta/SB.",
-      "objective": "Duplicar C372 cinco vezes na Yolokfx 03 G005, USD 150/dia por copia e COCAP USD 0.70.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1579576315332530280/preflight.json",
-      "state": "correcao restrita e dispensa de nova autorizacao por ocorrencia aprovadas por rodolfo no get autenticado da mensagem 1579579418383229082. manutencao separada, sem writes meta.",
+      "next_step": "Obter aceitacao especifica das sete omissoes na origem; vincular receipt aos IDs e manifests e retomar somente QA e ativacao no mesmo request. Depois cadastrar as duas chaves SB e validar readback, sem recriar copias.",
+      "objective": "Concluir as cinco duplicacoes da 372 na Yolokfx 03 G005: USD 150/dia por copia, COCAP USD 0.70, inicio configurado 08/12 00:00 Nova York.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1579576315332530280/paused-live-readback.json",
+      "state": "regra permanente de destino herdado instalada, testada e reportada. c380-c384 criadas paused; readback meta confirma 5 conjuntos e 10 anuncios, ids preservados, links e utms literais conforme manifesto, fonte intacta. meta omitiu sete aprimoramentos em 10/10 anuncios; gate semantico mantem ativacao e cadastro sb pendentes.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-07T19:26:59+00:00"
+      "updated_at": "2026-12-07T19:41:02+00:00"
     },
     {
       "agent": "ares",
@@ -14198,5 +14198,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T19:29:23+00:00"
+  "updated_at": "2026-12-07T19:41:02+00:00"
 }
