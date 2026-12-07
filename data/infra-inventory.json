@@ -77248,6 +77248,84 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1579494632344260669"
+    },
+    {
+      "id": "zeus-finance-sort-1579488095294853160",
+      "agent": "zeus",
+      "type": "finance_company_expense_header_sort",
+      "status": "published_verified",
+      "source_message_id": "1579488095294853160",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-12-07T14:15:41.518128+00:00",
+      "report": "reports/finance-expense-sort-1579488095294853160.md",
+      "evidence": "apps/finance-system/private/expense-sort-1579488095294853160",
+      "targets": [
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/app.js",
+          "sha256": "ebf0365aabb7874f40f98c98e6d883bff224089bc65b7c376cf253a9ab53a5f7"
+        },
+        {
+          "host": "remote",
+          "path": "public/app.js",
+          "sha256": "ebf0365aabb7874f40f98c98e6d883bff224089bc65b7c376cf253a9ab53a5f7"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/app.css",
+          "sha256": "2d3d123b67ab8cf1e5927f16e9f59ca7583262343f16fd8cb7567816ceb6381c"
+        },
+        {
+          "host": "remote",
+          "path": "public/app.css",
+          "sha256": "2d3d123b67ab8cf1e5927f16e9f59ca7583262343f16fd8cb7567816ceb6381c"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/expense-sort.test.mjs",
+          "sha256": "659bcbe7d0efe58e862edfb1c19a53e47801a7f5ca9758595cb3e8ae4d3ff231"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/google-account.test.mjs",
+          "sha256": "da7b110a9617693b9871482cf91e6024e1a9730b213726034ae6fbd98f4c05e5"
+        }
+      ],
+      "backup_journal": "apps/finance-system/private/releases/expense-sort-1579488095294853160",
+      "database_backup": "/root/mgs-agent/apps/finance-system/private/expense-sort-1579488095294853160/finance-before.dump",
+      "database_backup_sha256": "7d894d421ef8bbe1f1a2387bd114b75feece4106249b197109ea116f52f707ae",
+      "preserved": "Financial engine, APIs, scenarios, ledger, history, permissions, source order before click, prepaid panel, row IDs, filters and editors",
+      "financial_writes": 0,
+      "verification": {
+        "node": {
+          "tests": 330,
+          "pass": 330,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "python": {
+          "tests": 261
+        },
+        "isolated_views": 15,
+        "production_views": 15,
+        "historical_views": 21,
+        "sort_checks": 432,
+        "roles": 12,
+        "session_revocation": 401,
+        "services": [
+          "active",
+          "active",
+          "active"
+        ]
+      },
+      "governance_paths": [
+        "data/agent-checkpoints.json",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/current-security-performance-and-dr.md"
+      ],
+      "retention": "Candidate, fixtures, test outputs, evidence, dump and rollback retained; no cleanup authorized",
+      "report_infra_status": "pending"
     }
   ],
   "profile_skill_references": [
