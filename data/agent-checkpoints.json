@@ -5524,12 +5524,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-CAMPAIGN-1579286051665481769",
-      "next_step": "Conferir mídia e admissão pelo runner canônico; dry-run, Engine, QA e cadastro SB do mesmo request",
-      "objective": "Duplicar campanha 137 em 9, Conta 08 G006; 18 vídeos de Usados; USD35 e COCAP USD0,90; início 07/12 00:30 EST",
+      "next_step": "Confirmar uso dos mesmos 18 vídeos em NICOLAS - Exclusivos. Zero uploads, reservas e cópias neste pedido. Sem mover mídia por conta própria. Preservar request e hora e aplicar emenda autenticada.",
+      "objective": "Duplicar campanha 137 em 9 na Yolokfx Conta 08 G006; US$35 por campanha; COCAP US$0,90; início 07/12 00:30 EST",
       "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/request.json",
-      "state": "intake_authenticated_preparing_media",
+      "state": "awaiting_media_folder_confirmation",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-07T00:00:11+00:00"
+      "updated_at": "2026-12-07T00:06:14+00:00"
     },
     {
       "agent": "ares",
@@ -14058,5 +14058,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:00:11+00:00"
+  "updated_at": "2026-12-07T00:06:14+00:00"
 }
