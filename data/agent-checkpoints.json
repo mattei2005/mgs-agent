@@ -6374,12 +6374,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-DB-PROTECTION-1579309749172707339",
-      "next_step": "15/47PASS. Pausa15antescreate porbackendtransitório;3amostrasposterioresvazias,origemtipo não atribuída;backoffdiagnosticosemrelaxarzeroconexões,não matoubackends.15retomou somente restore+verifyPASS,semnovoexport. Versãov2seal;workerproc_17203dbfdf52/PID1258750 executa16..47;consumerZeusforeground. Aguardar/validartodos47,readbackindependente/governança;nenhumDROP.",
-      "objective": "Concluir47backup+decifragem+restoresemdelete,umexecutor,producao preservada.",
+      "next_step": "Observado38/47PASS;workerproc_17203dbfdf52/PID1258750comexecutorv2eumconsumidorZeusforeground. Pausa15recuperada+verify;zeroerrosnãoresolvidos. Aguardar47,readbackindependente,governança;semDROP/arquivoapagado.",
+      "objective": "Concluirproteção47bancos eprovaindependente sem exclusão.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "recovered_transient_quiescence_guard_running_remaining",
+      "state": "running_single_executor",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T02:12:16+00:00"
+      "updated_at": "2026-12-07T03:17:01+00:00"
     },
     {
       "agent": "zeus",
@@ -6404,12 +6404,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Backup/restore47aprovado1579309749172707339;executorúnicoSTORAGE-DB-PROTECTION-1579309749172707339/PID1237936/proc_6bb4b2ebb013. CanárioPASS;seguir sequência47e validar,semDROP.15QA/producao/7clusterslocaispreservados;295midiasrecertificadasaindasemtaskclosure. Não repetirlotefechado;semcron.",
-      "objective": "Concluir saneamento integral VPS+Dash,seguido de prevenção sob gates exatos.",
+      "next_step": "Proteção47aprovada1579309749172707339 emexecução;estado/handleatualsomenteSTORAGE-DB-PROTECTION-1579309749172707339,evitarPIDhistórico. Lotesanterioresfechadosnão repetir.15QA/producao/7clusterslocaispreservados;295mídiascomarquivoíntegroaindapendenteclosure. SemDROP/cron.",
+      "objective": "ConcluirsaneamentoVPS+Dash eprevenção sobgatesexatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_authorized_database_protection_in_progress",
+      "state": "running_single_executor",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T01:53:57+00:00"
+      "updated_at": "2026-12-07T03:17:02+00:00"
     },
     {
       "agent": "zeus",
@@ -14088,5 +14088,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T02:31:43+00:00"
+  "updated_at": "2026-12-07T03:17:02+00:00"
 }
