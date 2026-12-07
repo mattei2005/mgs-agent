@@ -6364,12 +6364,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1579621517921222679",
-      "next_step": "Preparar reativação pontual dos mesmos IDs",
+      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
       "objective": "Pausar 63 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1579621517921222679/activation.json",
-      "state": "paused_activation_pending",
+      "state": "scheduled:63/63 paused por get integral; 61 aptas; reativação 2026-12-08t00:00:00-05:00; one-shot e auditoria pos-write validados",
       "thread_id": "1579621517921222679",
-      "updated_at": "2026-12-07T22:26:42+00:00"
+      "updated_at": "2026-12-07T22:37:07+00:00"
     },
     {
       "agent": "zeus",
@@ -14248,5 +14248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T22:26:42+00:00"
+  "updated_at": "2026-12-07T22:37:07+00:00"
 }
