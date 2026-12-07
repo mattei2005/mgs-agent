@@ -3413,12 +3413,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1579576315332530280",
-      "next_step": "Obter aceitacao especifica das sete omissoes na origem; vincular receipt aos IDs e manifests e retomar somente QA e ativacao no mesmo request. Depois cadastrar as duas chaves SB e validar readback, sem recriar copias.",
-      "objective": "Concluir as cinco duplicacoes da 372 na Yolokfx 03 G005: USD 150/dia por copia, COCAP USD 0.70, inicio configurado 08/12 00:00 Nova York.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1579576315332530280/paused-live-readback.json",
-      "state": "regra permanente de destino herdado instalada, testada e reportada. c380-c384 criadas paused; readback meta confirma 5 conjuntos e 10 anuncios, ids preservados, links e utms literais conforme manifesto, fonte intacta. meta omitiu sete aprimoramentos em 10/10 anuncios; gate semantico mantem ativacao e cadastro sb pendentes.",
+      "next_step": "Nenhuma recriacao ou nova ativacao. Se Kelly pedir recurso de revisao, usar Business Support Home na conta exata para os mesmos nove anuncios; reportar apenas resultado real.",
+      "objective": "Duplicar C372 cinco vezes na Yolokfx 03 G005 com USD 150/dia por copia e COCAP USD 0.70.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1579576315332530280/completion-receipt.json",
+      "state": "c380-c384 active na meta com inicio 08/12 00h et. ids e tracking preservados. nove anuncios reprovados pela meta e pausados; um anuncio active na c382; quatro campanhas sem anuncio ativo. codigo 2490468 sem motivo editorial retornado. duas chaves sb com http 201 e gam ok.",
       "thread_id": "1558126286826774711",
-      "updated_at": "2026-12-07T19:41:02+00:00"
+      "updated_at": "2026-12-07T20:05:45+00:00"
     },
     {
       "agent": "ares",
@@ -14208,5 +14208,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T20:03:41+00:00"
+  "updated_at": "2026-12-07T20:05:45+00:00"
 }

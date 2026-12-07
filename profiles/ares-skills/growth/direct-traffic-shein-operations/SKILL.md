@@ -14,7 +14,7 @@ metadata:
 # Direct Traffic SHEIN Operations — MGS/Ares
 
 SHEIN≠CAR; headline≠CTA; Usados≠`source_account`. Preserve IDs/relógio/selos/URL; renumere UTMs.
-Imediato exige QA. Separe ativação, anúncios aptos e entrega.
+QA antes de ativar; ativação≠aptidão≠entrega. Não reconfirme destino coberto.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 

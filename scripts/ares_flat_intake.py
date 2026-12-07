@@ -73,16 +73,43 @@ def validate_batch_identity(batch):
  require(len({s['source_id'] for s in batch.get('sources',[])})==len(batch.get('sources',[]))>0,'FLAT_BATCH_SOURCE_SET')
  return True
 
+
+def source_gates(ctx,state):
+ """Read exact, audited per-request holds; never alter registry, bounds or claims."""
+ control=ctx.get('scoped_dispatch_gates')
+ if control is None:return set()
+ require(isinstance(control,dict) and set(control)=={'schema','request_id','scope_digest','entries'} and control['schema']=='mgs.flat.dispatch.gates.v1' and control['request_id']==ctx['request_id'],'FLAT_DISPATCH_GATE_SCHEMA')
+ registered={x['id']:x for x in ctx['sources']}
+ require(control['scope_digest']==digest({'request_id':ctx['request_id'],'sources':ctx['sources']}),'FLAT_DISPATCH_GATE_SCOPE')
+ entries=control['entries']; require(isinstance(entries,list) and len(entries)>0,'FLAT_DISPATCH_GATE_ENTRIES')
+ gated=set(); seen=set();
+ for e in entries:
+  require(isinstance(e,dict) and e.get('source_id') in registered and e['source_id'] not in seen,'FLAT_DISPATCH_GATE_SOURCE')
+  sid=e['source_id']; seen.add(sid); native=registered[sid]; require(e.get('raw_sha256')==native.get('sha256Checksum') and re.fullmatch('[a-f0-9]{64}',e.get('raw_sha256') or ''),'FLAT_DISPATCH_GATE_RAW')
+  if e.get('kind')=='provenance_pending':
+   require(set(e)=={'kind','source_id','raw_sha256'} and native.get('mimeType','').startswith('video/'),'FLAT_DISPATCH_GATE_PROVENANCE')
+   gated.add(sid); continue
+  require(e.get('kind')=='archived_primary_before_duplicate_export' and set(e)=={'kind','source_id','raw_sha256','primary_id','primary_raw_sha256','clean_sha256'},'FLAT_DISPATCH_GATE_KIND')
+  pid=e['primary_id']; primary=registered.get(pid); require(primary and pid!=sid and primary['createdTime']<=native['createdTime'] and primary.get('mimeType')==native.get('mimeType') and native.get('mimeType','').startswith('image/') and primary.get('sha256Checksum')==e['primary_raw_sha256']!=e['raw_sha256'] and re.fullmatch('[a-f0-9]{64}',e['primary_raw_sha256']) and re.fullmatch('[a-f0-9]{64}',e['clean_sha256']),'FLAT_DISPATCH_GATE_PRIMARY')
+  bid=state.get('completed',{}).get(pid); claim=state.get('claims',{}).get(bid,{})
+  proof=[p for p in claim.get('proofs',[]) if p.get('source_id')==pid]
+  done=(claim.get('status')=='complete' and claim.get('batch',{}).get('flat_request_id')==ctx['request_id'] and bid in ctx.get('completed_batches',{}) and len(proof)==1 and proof[0].get('raw_sha256')==e['primary_raw_sha256'] and proof[0].get('clean_sha256')==e['clean_sha256'] and proof[0].get('reservation_preserved') is True)
+  if not done:gated.add(sid)
+ for e in entries:
+  require(not e.get('primary_id') or e['primary_id'] not in seen,'FLAT_DISPATCH_GATE_CHAIN')
+ return gated
+
 def discover(d):
  p=policy();require(p is not None,'FLAT_BINDING_NOT_ACTIVE')
  root=d.meta(UPLOAD);require(root.get('driveId')==b.SOURCE_DRIVE and root.get('trashed') is False and root.get('parents')==[b.SOURCE_DRIVE],'FLAT_UPLOAD_IDENTITY')
  registry=b.read_json(REQUESTS,{'requests':{}});out=[]
- completed=set(b.read_json(b.DATA/'intake-state.json',{}).get('completed',{}))
+ state=b.read_json(b.DATA/'intake-state.json',{}); completed=set(state.get('completed',{}))
  for rid,c in registry.get('requests',{}).items():
   validate_context(c);require(rid==c['request_id'],'FLAT_REGISTRY_IDENTITY')
   if c.get('status')!='registered':continue
+  gated=source_gates(c,state)
   for before in c['sources']:
-   if before['id'] in completed:continue
+   if before['id'] in completed or before['id'] in gated:continue
    native=d.meta(before['id'])
    # After treatment, a registered original lives in staging. Its durable claim
    # owns that transition; discovery must not reclaim it or infer a new context.
@@ -122,6 +149,8 @@ def verify_version_advance(d,batch,source,registered,native):
 def validate_new_batch(d,batch):
  validate_batch_identity(batch);c=b.read_json(REQUESTS,{}).get('requests',{}).get(batch.get('flat_request_id'))
  require(c is not None,'FLAT_REQUEST_MISSING');validate_context(c)
+ require(c.get('status')!='provenance_hold','FLAT_REQUEST_NOT_DISPATCHABLE')
+ gated=source_gates(c,b.read_json(b.DATA/'intake-state.json',{}));require(not gated.intersection(s['source_id'] for s in batch['sources']),'FLAT_SOURCE_DISPATCH_GATED')
  current_human=human_source(c['request_channel_id'],c['request_message_id'],c['requested_by_discord_id'])
  require(current_human['body_sha256']==c.get('native_human_source',{}).get('body_sha256'),'FLAT_HUMAN_REQUEST_CHANGED')
  for k in ['operation','manager_code','manager_name','destination_mode','requested_by_discord_id','request_message_id','request_channel_id']:
