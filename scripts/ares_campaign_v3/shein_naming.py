@@ -6,7 +6,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 BIDS={'LOWEST_COST_WITHOUT_CAP':'MAXVOL','COST_CAP':'COCAP','LOWEST_COST_WITH_BID_CAP':'BIDCAP'}
-NEW_NAME=re.compile(r'^([0-9]+) - ([0-9]{2}/[0-9]{2}) - (v[123]) - (.+?) - (MAXVOL|COCAP|BIDCAP) - \(([^()]+)\)(?: - COPY C([0-9]+))?(?: - \(US_APP\))? - (?:event_)?add_to_wishlist$')
+NEW_NAME=re.compile(r'^([0-9]+) - ([0-9]{2}/[0-9]{2}) - (v[123]|LINK) - (.+?) - (MAXVOL|COCAP|BIDCAP) - \(([^()]+)\)(?: - COPY C([0-9]+))?(?: - \(US_APP\))? - (?:event_)?add_to_wishlist$')
 
 
 def product_label(source_name):
@@ -34,10 +34,16 @@ def quiz_version(destination,policy):
     return version
 
 
-def campaign_name(number,start_time,timezone,destination,product,bid_strategy,tracking,policy,*,copy_source_number=None):
+def campaign_name(number,start_time,timezone,destination,product,bid_strategy,tracking,policy,*,copy_source_number=None,verified_inherited_link=False):
     alias=BIDS.get(bid_strategy)
     if not alias:raise ValueError('SHEIN bid strategy not one of approved MAXVOL/COCAP/BIDCAP')
-    version=quiz_version(destination,policy)
+    if verified_inherited_link:
+        from .shein_reference import validate_destination
+        validate_destination(destination)
+        if copy_source_number is None:raise ValueError('LINK label requires a live-source copy')
+        version='LINK'
+    else:
+        version=quiz_version(destination,policy)
     date=datetime.fromisoformat(start_time).astimezone(ZoneInfo(timezone)).strftime('%d/%m')
     if not product.strip() or '(' in product or ')' in product:raise ValueError('ambiguous product label')
     addon = ''

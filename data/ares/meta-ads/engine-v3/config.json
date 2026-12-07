@@ -764,6 +764,7 @@
         "name_regex": "[0-9]{3} - [0-9]{2}/[0-9]{2} - v[123] - .+ - (?:MAXVOL|COCAP|BIDCAP) - \\(b[0-9]+fb[0-9]+c[0-9]+\\)(?: - COPY C[0-9]+)?(?: - \\(US_APP\\))? - event_add_to_wishlist",
         "by_mode": {
           "pure_clone": {
+            "name_regex": "[0-9]{3} - [0-9]{2}/[0-9]{2} - (?:v[123] - .+ - (?:MAXVOL|COCAP|BIDCAP) - \\(b[0-9]+fb[0-9]+c[0-9]+\\)(?: - COPY C[0-9]+)?(?: - \\(US_APP\\))?|LINK - .+ - (?:MAXVOL|COCAP|BIDCAP) - \\(b01fb03c[0-9]{3}\\) - COPY C[1-9][0-9]* - \\(US_APP\\)) - event_add_to_wishlist",
             "budget_update_required": true,
             "budget_source": "campaign_updates",
             "allowed_ad_counts": [

@@ -50,6 +50,80 @@ class ReadTransport:
 
 
 class InheritedTests(unittest.TestCase):
+    def alternate(self):
+        r, s, a, _ = fixture('pure_clone'); p = a['shein_profile']
+        p['inherited_destination_pure_clone_policy'] = {
+            'enabled': True, 'approved_by': ref.RODOLFO, 'source_message_id': '1570000000000000001',
+            'account_id': p['account_id'], 'thread_id': r['source_thread_id'],
+            'parent_channel_id': r['source_channel_id'], 'non_verified_quiz_naming_label': 'LINK'}
+        a['shein_naming'] = {'enabled': True, 'route_regex': r'/quiz/us/sh([123])-g[0-9]{3}/',
+                             'layout_version_map': {'1':'v1', '2':'v2', '3':'v3'}}
+        a['pure_clone_setup_policy'] = 'PRESERVE_SOURCE_DEFINITION'
+        cr = s['ads'][0]['creative']
+        link = cr['object_story_spec']['video_data']['call_to_action']['value']
+        link['link'] = link['link'].replace(p['destination_base'], 'https://alternate.example/%2fkeep')
+        link['link'] += '&x=%2f+y&x=2&flag#original%20anchor'
+        return r, s, a, link
+
+    def test_alternate_destination_end_to_end_read_only_and_manifest_build(self):
+        from ares_campaign_v3.shein_naming import product_label
+        r, s, a, link = self.alternate(); p = a['shein_profile']; before = copy.deepcopy((s, p))
+        cr = s['ads'][0]['creative']
+        s['ads'].append(copy.deepcopy(s['ads'][0])); s['ads'][1]['id'] = '11005'
+        newer = s['ads'][1]['creative']; newer['id'] = '11006'
+        src_token = p['tracking_prefix'] + 'c110'; prefix = p['tracking_prefix']
+        new_link = newer['object_story_spec']['video_data']['call_to_action']['value']
+        new_link['link'] = new_link['link'].replace('&utm_adgroup='+src_token+'g01','')
+        newer['url_tags'] = 'utm_adgroup='+src_token+'g01&&third=%2F+'
+        before = copy.deepcopy((s, p)); r.update(quantity=5, budget_usd='150', bid_strategy='COCAP', bid_usd='0.70')
+        common = ReadTransport(p, s)
+        with patch('subprocess.run', side_effect=AssertionError('no site lookup')):
+            prepared = driver.preflight_inherited_destination(r, p, {'accounts': {p['account_id']:a}}, common, 'OFFLINE')
+        self.assertTrue(prepared['compiler_config']['shein_verified_inherited_link'])
+        self.assertEqual(prepared['compiler_config']['shein_profile']['destination_base'], 'https://alternate.example/%2fkeep')
+        shells = general.build(prepared['resolved_request'], s, 114, prepared['compiler_config'])['campaigns']
+        self.assertEqual(len(shells), 5)
+        for i, shell in enumerate(shells,114):
+            self.assertIn(f'{i} - 08/10 - LINK - PRODUCT - COCAP -', shell['name'])
+            self.assertEqual(product_label(shell['name']), 'PRODUCT')
+            self.assertEqual(shell['campaign_updates'], {'daily_budget':'15000','bid_strategy':'COST_CAP'})
+            self.assertEqual(shell['adset_updates']['bid_amount'], '70')
+            self.assertEqual(shell['creative_materialization_route'], 'source_definition_two_phase')
+            for target, src in zip(shell['ads'], s['ads'], strict=True):
+                self.assertEqual(target['source_ad_id'], src['id'])
+                expected = src['creative']['object_story_spec']['video_data']['call_to_action']['value']['link']
+                cp = target['creative_payload']; rotated = prefix+f'c{i:03d}'
+                self.assertEqual(cp['object_story_spec']['video_data']['call_to_action']['value']['link'],expected.replace(src_token,rotated))
+                self.assertEqual(cp['url_tags'], (src['creative'].get('url_tags') or '').replace(src_token,rotated))
+        self.assertEqual((s,p),before)
+        self.assertEqual(prepared['campaign_writes'], 0)
+
+    def test_alternate_destination_scope_and_ambiguity_fail_closed(self):
+        for delta in ('thread','mode','account','parent','authority','credentials','two_bases','url_override','quiz','post'):
+            r, s, a, link = self.alternate(); p = a['shein_profile']
+            if delta=='thread': r['source_thread_id']='1570000000000000002'
+            if delta=='mode': r['mode']='clone_prestaged'
+            if delta=='account': r['account']='act_000000'
+            if delta=='parent': r['source_channel_id']='0000000000000000000'
+            if delta=='authority': p['inherited_destination_pure_clone_policy']['approved_by']='0000000000000000000'
+            if delta=='credentials': link['link']=link['link'].replace('https://','https://user:pass@')
+            if delta=='two_bases':
+                s['ads'][0]['creative']['asset_feed_spec']={'link_urls':[{'website_url':link['link'].replace('%2fkeep','other')}]}
+            if delta=='url_override': r['website_url']='https://override.example/'
+            if delta=='quiz': r['target_quiz_version']='v2'
+            if delta=='post': r['preserve_posts']=True
+            with self.subTest(delta=delta), self.assertRaises(ValueError):
+                driver.validate_inherited_source(r,p,s)
+
+    def test_literal_rotation_rejects_conflicting_tracker_and_extra_cta_destination(self):
+        for delta in ('conflict','extra'):
+            r,s,a,link=self.alternate(); p=a['shein_profile']; a['shein_verified_inherited_link']=True
+            p['destination_base']=link['link'].split('?')[0]
+            if delta=='conflict': link['link']=link['link'].replace('utm_campaign=','utm_campaign=WRONG&utm_campaign=')
+            if delta=='extra': s['ads'][0]['creative']['object_story_spec']['video_data']['link']='https://different.example/'
+            with self.subTest(delta=delta), self.assertRaisesRegex(ValueError,'conflicting source number|additional unresolved link'):
+                general.build(r,s,114,a)
+
     def test_selected_same_account_field_avoids_domain_gate_without_mutation(self):
         for mode in ('pure_clone', 'clone_prestaged'):
             r, s, a, _ = fixture(mode); p = a['shein_profile']; before = copy.deepcopy((r, s, p))

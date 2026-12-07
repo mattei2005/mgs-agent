@@ -701,13 +701,17 @@ def _prepare(request, config, common, token, *, reference_only=False, source_onl
         compiler_profile = copy.deepcopy(profile)
         compiler_profile['page_id'] = page_id
         links = []
+        alternate_host = False
+        allow_inherited_link = inherited_link_policy(request, profile)
         for ad in ads:
             for link in source_links(ad.get('creative') or {}, _story(ad)):
                 from .shein_reference import validate_destination
                 validate_destination(link)
                 approved_source = reference or compiler_profile
                 if urlparse(link).hostname != urlparse(approved_source['destination_base']).hostname:
-                    raise RouteBlocked('source destination does not match approved account site')
+                    if not allow_inherited_link or reference:
+                        raise RouteBlocked('source destination does not match approved account site')
+                    alternate_host = True
                 links.append(link.split('?')[0])
         if len(set(links)) != 1:
             raise RouteBlocked('source uses multiple unresolved destination bases')
@@ -721,6 +725,14 @@ def _prepare(request, config, common, token, *, reference_only=False, source_onl
                 raise RouteBlocked('literal target tracking does not match next free slot')
         else:
             compiler_profile['destination_base'] = links[0]
+            if allow_inherited_link:
+                from .shein_naming import quiz_version
+                inherited_link_fallback = alternate_host
+                try:
+                    quiz_version(links[0], compiler_config.get('shein_naming') or {})
+                except ValueError:
+                    inherited_link_fallback = True
+                compiler_config['shein_verified_inherited_link'] = inherited_link_fallback
         compiler_config['shein_profile'] = compiler_profile
     gate_queries = [
         {'name': 'page', 'path': page_id, 'params': {'fields': 'id,name,access_token'}},
@@ -856,6 +868,7 @@ def _run_request_scoped(request: dict[str, Any], *, confirm_execute: bool = Fals
         from .shein_general import authorize
         operation = json.loads((BASE / 'data/ares/meta-ads/operations/SHEIN-US-DIRECT.json').read_text())
         profile['channel_authorization_policy'] = operation.get('channel_authorization_policy') or {}
+        profile['inherited_destination_pure_clone_policy'] = operation.get('inherited_destination_pure_clone_policy') or {}
         profile['expired_schedule_policy'] = (operation.get('request_defaults') or {}).get('expired_explicit_start_policy') or {}
         authorize(request, profile)
         request = apply_request_defaults(request, operation)
@@ -886,6 +899,22 @@ def inherited_destination_request(request):
     return (not request.get('source_account') and not request.get('website_url')
             and request.get('mode', 'pure_clone') in {'pure_clone', 'clone_prestaged'}
             and re.fullmatch(r'[1-9][0-9]*', str(request.get('source_number') or '')) is not None)
+
+
+def inherited_link_policy(request, profile):
+    """Narrow standing authority for the exact intake; not a site grant."""
+    p = profile.get('inherited_destination_pure_clone_policy') or {}
+    thread = request.get('source_thread_id')
+    parent = request.get('source_channel_id')
+    return (p.get('enabled') is True and p.get('approved_by') == RODOLFO_ID
+            and p.get('non_verified_quiz_naming_label') == 'LINK'
+            and bool(p.get('source_message_id') and thread and parent and profile.get('account_id'))
+            and p.get('account_id') == profile['account_id']
+            and p.get('parent_channel_id') == parent == profile.get('channel_id')
+            and p.get('thread_id') == thread
+            and inherited_destination_request(request)
+            and request.get('mode', 'pure_clone') == 'pure_clone'
+            and 'target_quiz_version' not in request and request.get('preserve_posts') is not True)
 
 
 def validate_inherited_source(request, profile, source):
@@ -919,7 +948,7 @@ def validate_inherited_source(request, profile, source):
             raise RouteBlocked('source campaign destination unavailable')
         for link in links:
             parsed = validate_destination(link)
-            if parsed.hostname != host:
+            if parsed.hostname != host and not inherited_link_policy(request, profile):
                 raise RouteBlocked('source destination does not match account reference')
             params = dict(parse_qsl(parsed.query)); params.update(dict(parse_qsl(creative.get('url_tags') or '')))
             if (params.get('utm_medium') != profile['utm_medium'] or params.get('utm_campaign') != token[1]

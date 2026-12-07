@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import json
 from typing import Any
-from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+from urllib.parse import parse_qsl, quote_plus, unquote_plus, urlencode, urlparse, urlunparse
 
 TWO_PHASE_ROUTES = {'existing_post_two_phase', 'full_media_two_phase'}
 
@@ -117,7 +117,22 @@ def video_slots(creative):
     return {('direct',):str(v['video_id'])} if v.get('video_id') else {}
 
 
-def definition_creative(creative, story, tags, name):
+def rotate_literal_number_tokens(raw, old, new):
+    """Move only the two number-dependent values; no re-encoding unrelated data."""
+    for_source = {'utm_campaign': (old, new), 'utm_adgroup': (old + 'g01', new + 'g01')}
+    chunks = []
+    for chunk in raw.split('&'):
+        key, sep, value = chunk.partition('=')
+        change = for_source.get(unquote_plus(key))
+        if change:
+            if not sep or unquote_plus(value) != change[0]:
+                raise ValueError('inherited destination tracking has conflicting source number')
+            chunk = key + sep + quote_plus(change[1])
+        chunks.append(chunk)
+    return '&'.join(chunks)
+
+
+def definition_creative(creative, story, tags, name, *, link_rotation=None):
     """Preserve Create ad and the source tracking location; never freeze its post."""
     oss=strip_output(copy.deepcopy(story))
     ig=creative.get('instagram_user_id') or oss.get('instagram_user_id')
@@ -127,7 +142,16 @@ def definition_creative(creative, story, tags, name):
     def destinations(value):
         if isinstance(value,dict):
             for k,v in value.items():
-                if k in {'link','website_url'} and isinstance(v,str) and urlparse(v).scheme in {'https','http'}:
+                if link_rotation and k in {'link','website_url'} and isinstance(v,str) and v:
+                    from .shein_reference import validate_destination
+                    validate_destination(v)
+                    old, new, approved = link_rotation
+                    head, mark, tail = v.partition('?')
+                    if head != approved:
+                        raise ValueError('inherited destination has an additional unresolved link')
+                    query, frag_mark, frag = tail.partition('#')
+                    value[k] = head + mark + rotate_literal_number_tokens(query, old, new) + frag_mark + frag
+                elif k in {'link','website_url'} and isinstance(v,str) and urlparse(v).scheme in {'https','http'}:
                     parsed=urlparse(v);q=dict(parse_qsl(parsed.query,keep_blank_values=True))
                     if not source_tags:q.update(wanted)
                     else:q.update({key:val for key,val in wanted.items() if key in q})
@@ -141,7 +165,8 @@ def definition_creative(creative, story, tags, name):
     feed=strip_output(copy.deepcopy(creative.get('asset_feed_spec') or {}));destinations(feed)
     degrees=copy.deepcopy(creative.get('degrees_of_freedom_spec') or {})
     degrees.get('creative_features_spec',{}).pop('standard_enhancements',None)
-    result={'name':name,'object_story_spec':oss,'url_tags':tags if source_tags else ''}
+    final_tags = rotate_literal_number_tokens(source_tags, *link_rotation[:2]) if link_rotation else tags if source_tags else ''
+    result={'name':name,'object_story_spec':oss,'url_tags':final_tags}
     if feed:result['asset_feed_spec']=feed
     if degrees:result['degrees_of_freedom_spec']=degrees
     if creative.get('media_sourcing_spec'):result['media_sourcing_spec']=strip_output(copy.deepcopy(creative['media_sourcing_spec']))

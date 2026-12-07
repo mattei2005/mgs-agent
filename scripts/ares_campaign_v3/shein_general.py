@@ -141,6 +141,10 @@ def _build_one(request, source, number, account_config):
     mode = request.get('mode', 'pure_clone')
     if mode not in {'pure_clone', 'clone_prestaged', 'from_zero_prestaged'}:
         raise ValueError('unsupported SHEIN mode')
+    inherited_link = account_config.get('shein_verified_inherited_link') is True
+    if inherited_link and (mode != 'pure_clone' or reference or request.get('preserve_posts') is True
+                           or 'target_quiz_version' in request):
+        raise ValueError('inherited LINK requires an unchanged same-account pure clone')
     if source['campaign'].get('objective') != 'OUTCOME_SALES' or source['adset'].get('optimization_goal') != 'OFFSITE_CONVERSIONS' or source['adset'].get('promoted_object', {}).get('custom_event_type') != 'ADD_TO_WISHLIST':
         raise ValueError('source fixed SHEIN event mismatch')
     if request.get('status') not in {'PAUSED', 'ACTIVE'}:
@@ -183,7 +187,7 @@ def _build_one(request, source, number, account_config):
         from .shein_naming import product_label, campaign_name
         chosen_product = request.get('product_label') if mode != 'pure_clone' and request.get('product_label') else product_label(campaign['name'])
         from .shein_quiz_delta import target_base
-        name = campaign_name(number, start.isoformat(), p['timezone'], target_base(request, p), chosen_product, campaign['bid_strategy'], new, naming, copy_source_number=sn if mode in {'pure_clone','clone_prestaged'} else None)
+        name = campaign_name(number, start.isoformat(), p['timezone'], target_base(request, p), chosen_product, campaign['bid_strategy'], new, naming, copy_source_number=sn if mode in {'pure_clone','clone_prestaged'} else None, verified_inherited_link=inherited_link)
     source_ads = sorted(source['ads'], key=lambda a: str(a.get('name', '')))
     if not 1 <= len(source_ads) <= 5:
         raise ValueError('source requires 1..5 ads')
@@ -226,10 +230,13 @@ def _build_one(request, source, number, account_config):
                 raise ValueError('flexible media needs new posts; explicit post-preservation request cannot be silently changed')
             cname = f'SHEIN {p["manager_code"]} C{number} {ad["name"]} COPY C{sn}'
             preserve_definition = account_config.get('pure_clone_setup_policy') == 'PRESERVE_SOURCE_DEFINITION'
-            if preserve_definition and cr.get('object_story_spec') and not cr.get('object_story_id'):
+            can_preserve_definition = preserve_definition and cr.get('object_story_spec') and not cr.get('object_story_id')
+            if inherited_link and not can_preserve_definition:
+                raise ValueError('inherited LINK requires a complete editable ad definition')
+            if can_preserve_definition:
                 if request.get('preserve_posts') is True:
                     raise ValueError('Create ad with new website tracking cannot silently preserve an immutable post')
-                cp = definition_creative(cr, story, tags, cname)
+                cp = definition_creative(cr, story, tags, cname, link_rotation=(old, new, p['destination_base']) if inherited_link else None)
             else:
                 cp = full_creative(cr, story, tags, cname, _individual_dof(cr)) if cr.get('asset_feed_spec') else {
                 'name': cname, 'object_story_id': cr['effective_object_story_id'], 'url_tags': tags,

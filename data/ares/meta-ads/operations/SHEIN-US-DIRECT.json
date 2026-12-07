@@ -872,6 +872,18 @@
       "implementation": "ares_campaign_v3.reviewed_ad_schedule.immediate_plan + lane_context; shein_single_clone schedule preflight"
     }
   },
+  "inherited_destination_pure_clone_policy": {
+    "enabled": true,
+    "approved_by": "344196393512075265",
+    "source_message_id": "1579579418383229082",
+    "account_id": "2429758060563333",
+    "parent_channel_id": "1548150015275438220",
+    "thread_id": "1558126286826774711",
+    "scope": "Authorized same-account pure clones in the Yolokfx 03 creation thread. Preserve a single verified Meta destination from the live source, including an alternate host or non-quiz route; no per-request Rodolfo reconfirmation for this destination handling.",
+    "non_verified_quiz_naming_label": "LINK",
+    "tracking": "Rotate only utm_campaign and utm_adgroup in their original fields. Preserve all other literal link data.",
+    "preserves": "Source, main account reference, existing manifests, human authorization, account/Page/pixel checks, creative QA, activation and SB gates. No site access or asset-scope promotion."
+  },
   "campaign_naming_policy": {
     "status": "ACTIVE_RUNTIME_IMPLEMENTED",
     "format": "NNN - DATA - QUIZ - PRODUTO - LANCE - (TRACKING) - [COPY C<FONTE> -] (US_APP) - event_add_to_wishlist",

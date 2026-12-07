@@ -7,6 +7,12 @@
 
 ---
 
+## SHEIN — destino herdado na Yolokfx 03 G005
+
+- Autoridade permanente: Rodolfo, mensagem `1579579418383229082` na thread de criação `1558126286826774711`; fonte única `data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/inherited_destination_pure_clone_policy`. Válida para a duplicação pura autorizada desta conta e origem, sem reconfirmação pelo mesmo motivo.
+- O intake central valida a fonte viva, preserva o destino literal e roda somente as duas UTMs numéricas em seus campos originais. `LINK` no nome indica que a rota não comprova um quiz v1/v2/v3; somente `pure_clone` nessa conta ganha esse padrão no Engine v3. Não altera a campanha-fonte, profile/default, site, permissões, outras contas/modos ou QA.
+- Backup, hashes, testes e decisão de implantação em `data/ares/meta-ads/audit/shein/inherited-destination-1579579418383229082/`. Regressão offline e dry-run Meta aprovados; ativação do pedido comercial requer readback separado.
+
 ## Eggbev — threads no canal de relatórios
 
 ### Naming prospectivo de duplicacoes com substituicoes — conta01
