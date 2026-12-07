@@ -5534,12 +5534,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-CAMPAIGN-1579286051665481769",
-      "next_step": "Refazer leitura dos mesmos IDs; exigir QA renderizado, readback ACTIVE e cadastro UTMs na SB. Sem repetir criação.",
+      "next_step": "Manter os IDs. Nenhum recurso ou alteração adicional sem instrução do gestor; jamais recriar o lote para contornar a rejeição.",
       "objective": "9 cópias da campanha 137 na conta 08 G006, 18 vídeos, US$35 por campanha, COCAP US$0,90",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/qa-readback-before-resume.json",
-      "state": "9 campanhas e 18 anúncios criados em paused; snapshot inicial não trouxe ids dos posts; retomada apenas de qa/pós-processamento",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/final-reconciliation.json",
+      "state": "9 campanhas active e utms sb confirmadas; 5 anúncios active e 13 reprovados; insights sem impressões na conferência",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-07T05:30:17+00:00"
+      "updated_at": "2026-12-07T05:43:38+00:00"
     },
     {
       "agent": "ares",
@@ -14098,5 +14098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:30:17+00:00"
+  "updated_at": "2026-12-07T05:43:38+00:00"
 }
