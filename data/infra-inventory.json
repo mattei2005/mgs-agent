@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-07T02:08:08.452788+00:00",
+    "updated_at": "2026-12-07T03:54:13.156308+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77080,7 +77080,7 @@
       "id": "storage-db-qualification-1579292079840825440",
       "agent": "zeus",
       "type": "readonly_database_disposition_and_recovery_proposal_media_recertification",
-      "status": "awaiting_reversible_backup_restore_authorization",
+      "status": "qualification_completed_protection_validated",
       "authority_message_id": "1579292079840825440",
       "thread_id": "1578246901164150859",
       "path": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440",
@@ -77106,13 +77106,16 @@
       "result": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/closure.json",
       "result_sha256": "62fb23cd158f7531e9ef7c04b304520df09e950a083af2698150f3545cd153a4",
       "parent_closed": false,
-      "updated_at": "2026-12-07T00:48:31.052888+00:00"
+      "updated_at": "2026-12-07T03:54:13.156308+00:00",
+      "protection_receipt": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/protection-closure.json",
+      "protection_approval": "1579309749172707339",
+      "retirement_gate": "storage-retirement-1579309749172707339"
     },
     {
       "id": "storage-db-protection-1579309749172707339",
       "agent": "zeus",
       "type": "authorized_reversible_database_backup_crypto_restore_proof",
-      "status": "running_single_executor",
+      "status": "completed_validated",
       "approval_message_id": "1579309749172707339",
       "question_message_id": "1579300076050972696",
       "thread_id": "1578246901164150859",
@@ -77121,17 +77124,30 @@
       "executor_seal": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/protection-executor-seal.json",
       "expected_sources": 47,
       "expected_restores": 47,
-      "observed_completed": 14,
-      "completion_observed_at": "2026-12-07T02:08:08.452788+00:00",
+      "observed_completed": 47,
+      "completion_observed_at": "2026-12-07T03:54:13.156308+00:00",
       "original_deletions": 0,
       "new_grants": 0,
       "production_financial_writes": 0,
-      "worker_handle": "proc_6bb4b2ebb013",
-      "worker_pid": 1237936,
-      "consumer": "Zeus foreground session manually waits/polls before closure",
-      "report_infra_status": "required_at_validated_closure_or_blocker",
+      "worker_handle": null,
+      "worker_pid": null,
+      "consumer": "completed; no process remains",
+      "report_infra_status": "exact_readback_verified",
       "retention": "all dumps/restores/plaintext/encrypted/recovered and crypto material retained privately until separately authorized exact disposal",
-      "updated_at": "2026-12-07T02:08:08.452788+00:00"
+      "updated_at": "2026-12-07T03:54:13.156308+00:00",
+      "worker_handles_consumed": [
+        "proc_6bb4b2ebb013",
+        "proc_17203dbfdf52"
+      ],
+      "report_infra_message_id": "1579345263825526875",
+      "report_readback": true,
+      "report": "reports/storage-db-protection-1579309749172707339.md",
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/protection-closure.json",
+      "result_sha256": "4405661b9cc6652a796f37e19526cb0cdec5cf98d1fbf978b4bb32fd4758f053",
+      "remote_dump_bytes": 6194766264,
+      "encrypted_bytes": 5770401781,
+      "local_recovery_allocated_bytes": 18160791552,
+      "materialized_restores": 47
     },
     {
       "id": "meta-manual-payments-cron-20261206T2102",
@@ -77158,6 +77174,27 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1579324573621420245"
+    },
+    {
+      "id": "storage-retirement-1579309749172707339",
+      "agent": "zeus",
+      "type": "exact_retirement_manifest_database_and_redundant_local_plaintext",
+      "status": "awaiting_new_exact_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "source_protection_approval": "1579309749172707339",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/retirement-manifest.json",
+      "manifest_sha256": "e3f663adc0e51716b1c302f954d05183ad31b2259834f040bf784aa16824d2b0",
+      "database_targets": 94,
+      "local_file_targets": 94,
+      "protected_databases": 16,
+      "protected_remote_dumps": 47,
+      "protected_local_ciphertexts": 47,
+      "actual_deletions": 0,
+      "report": "reports/storage-db-protection-1579309749172707339.md",
+      "report_infra_message_id": "1579345263825526875",
+      "report_readback": true,
+      "retention": "until separate explicit exact disposal; no scheduled purge",
+      "updated_at": "2026-12-07T03:54:13.156308+00:00"
     }
   ],
   "profile_skill_references": [
