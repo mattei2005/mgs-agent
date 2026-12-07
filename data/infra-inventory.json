@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-06T19:56:03-05:00",
+    "updated_at": "2026-12-07T02:08:08.452788+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77107,6 +77107,31 @@
       "result_sha256": "62fb23cd158f7531e9ef7c04b304520df09e950a083af2698150f3545cd153a4",
       "parent_closed": false,
       "updated_at": "2026-12-07T00:48:31.052888+00:00"
+    },
+    {
+      "id": "storage-db-protection-1579309749172707339",
+      "agent": "zeus",
+      "type": "authorized_reversible_database_backup_crypto_restore_proof",
+      "status": "running_single_executor",
+      "approval_message_id": "1579309749172707339",
+      "question_message_id": "1579300076050972696",
+      "thread_id": "1578246901164150859",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/protection-execution",
+      "plan_sha256": "2e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1",
+      "executor_seal": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/protection-executor-seal.json",
+      "expected_sources": 47,
+      "expected_restores": 47,
+      "observed_completed": 14,
+      "completion_observed_at": "2026-12-07T02:08:08.452788+00:00",
+      "original_deletions": 0,
+      "new_grants": 0,
+      "production_financial_writes": 0,
+      "worker_handle": "proc_6bb4b2ebb013",
+      "worker_pid": 1237936,
+      "consumer": "Zeus foreground session manually waits/polls before closure",
+      "report_infra_status": "required_at_validated_closure_or_blocker",
+      "retention": "all dumps/restores/plaintext/encrypted/recovered and crypto material retained privately until separately authorized exact disposal",
+      "updated_at": "2026-12-07T02:08:08.452788+00:00"
     }
   ],
   "profile_skill_references": [
