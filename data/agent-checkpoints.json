@@ -3402,6 +3402,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-1579576315332530280",
+      "next_step": "Validar patch offline e dry-run real antes da retomada da mesma solicitacao e do fechamento em Meta/SB.",
+      "objective": "Duplicar C372 cinco vezes na Yolokfx 03 G005, USD 150/dia por copia e COCAP USD 0.70.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1579576315332530280/preflight.json",
+      "state": "correcao restrita e dispensa de nova autorizacao por ocorrencia aprovadas por rodolfo no get autenticado da mensagem 1579579418383229082. manutencao separada, sem writes meta.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-07T19:26:59+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-ALL36-BU-CONFIRMATION-1561845294080204821",
       "next_step": "Proximos relatorios com novos snapshots usam B.U.%; manter demais colunas e preferencias existentes. Nenhum envio em lote solicitado",
       "objective": "Aplicar B.U.% como padrao nas36contas SHEIN apos OK de Rodolfo",
@@ -14188,5 +14198,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T18:55:09+00:00"
+  "updated_at": "2026-12-07T19:26:59+00:00"
 }
