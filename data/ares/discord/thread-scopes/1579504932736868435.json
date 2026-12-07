@@ -53,6 +53,8 @@
     "report_permission_approval_message_id": "1579506402878034072",
     "evidence": "data/ares/meta-ads/audit/yolo13-campaign-access-1579507203298304131/permission-journal.json",
     "campaign_list_readback": {"http_status": 200, "returned_count": 0, "pagination_exhausted": true},
+    "pixel_list_readback": {"http_status": 200, "pagination_exhausted": true, "visible_pixel": {"id": "1049581090103163", "name": "US-SHEIN-EN"}},
+    "advertiser_page_verified": false,
     "campaign_engine_readiness_validated": false,
     "next_step": "Resolve the approved advertiser Page for this exact account and validate account-specific campaign prerequisites. For an empty target, use an explicit compatible reference or first campaign specification; do not inherit another account's configuration automatically."
   },

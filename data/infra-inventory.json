@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-07T09:36:01-05:00",
+    "updated_at": "2026-12-07T14:47:52.304440+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1483,6 +1483,42 @@
       "report_source": "reports/storage-residual-gate-1578502596207845468.md",
       "operational_reconciliation": "publish1551358728870035530 stale initial checkpoint corrected against explicit final report and positive publication/readback receipts; no deploy or financial write",
       "skill_delta": "Own application-database-retirement-governance: reconcile explicit final publication supersession before perpetuating initial pending checkpoint."
+    },
+    {
+      "id": "ARES-SHEIN-G005-YOLO13-CAMPAIGN-GRANT-1579507203298304131",
+      "agent": "ares",
+      "type": "campaign_ops_account_access",
+      "status": "ACCOUNT_ACCESS_VERIFIED_CAMPAIGN_PREREQUISITES_PENDING",
+      "updated_at": "2026-12-07T09:39:33-05:00",
+      "authority_message_id": "1579507203298304131",
+      "thread_id": "1579504932736868435",
+      "account_id": "1619565326512341",
+      "files": [
+        "data/ares/discord/thread-scopes/1579504932736868435.json",
+        "data/ares/meta-ads/audit/yolo13-campaign-access-1579507203298304131/plan.json",
+        "data/ares/meta-ads/audit/yolo13-campaign-access-1579507203298304131/permission-journal.json",
+        "context/ares-operational-map.md",
+        "data/agent-checkpoints.json"
+      ],
+      "verification": {
+        "permission_posts": 1,
+        "approved_delta": [
+          "ADVERTISE"
+        ],
+        "prior_report_grant_preserved": [
+          "ANALYZE"
+        ],
+        "platform_implicit_tasks": [
+          "DRAFT"
+        ],
+        "other_assignments_preserved": true,
+        "corporate_account_get_http": 200,
+        "account_campaigns_returned": 0,
+        "associated_pixel_readback": "1049581090103163",
+        "campaign_engine_account_enabled_by_this_request": false,
+        "campaign_or_schedule_changed": false,
+        "credential_or_billing_changed": false
+      }
     },
     {
       "id": "ARES-SHEIN-G005-YOLO13-CAMPAIGN-THREAD-1579504932736868435",
@@ -77377,6 +77413,39 @@
       "retention": "Candidate, fixtures, test outputs, evidence, dump and rollback retained; no cleanup authorized",
       "report_infra_status": "readback_verified",
       "report_infra_message_id": "1579501901945249807"
+    },
+    {
+      "id": "storage-media-prevention-1579499689802338305",
+      "agent": "zeus",
+      "type": "bounded_archive_media_retirement_preparation_and_inactive_prevention_candidate",
+      "status": "preparation_validated_awaiting_exact_media_confirmation",
+      "authority": "1579499689802338305",
+      "thread_id": "1578246901164150859",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305",
+      "report": "reports/storage-media-prevention-review-1579499689802338305.md",
+      "manifest": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/media-retirement-manifest.json",
+      "manifest_sha256": "04370fafeb82f54aca050ac5fe13950b68fd2bddc15aba709cda74c6cae62bb8",
+      "qualified_files": 86,
+      "protected_mapped_media": 209,
+      "retained_complement_nodes": 368,
+      "native_provider_streams": 84,
+      "estimated_reclaim_bytes": 743518208,
+      "deletions": 0,
+      "candidate_deployed": false,
+      "new_scheduler": false,
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/preparation-final.json",
+      "result_sha256": "bd12910c25c5a3b33ebeb7a10230ef8b2948da15e08f9a4bdcfe0c1b29c2cd6c",
+      "candidate_binding": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/gam-candidate-binding.json",
+      "policy_draft": "/root/.hermes/profiles/zeus/artifacts/storage-media-1579499689802338305/prevention-policy-draft.json",
+      "distinct_tests": 34,
+      "scope_full_review_completed": false,
+      "analysis_created_allocated_bytes": 45793280,
+      "skill_path": "/root/.hermes/profiles/zeus/skills/ops/vps-maintenance-and-backup-governance/references/backup-retention-scope-and-redundancy.md",
+      "skill_sha256": "23a528ef17064822d2d27288a77e9c55ff4f870cac9d4a2c21f0f8a4ad64e7e6",
+      "skill_live_mirror_equal": true,
+      "report_infra_message_id": "1579509761047789702",
+      "report_readback": true,
+      "updated_at": "2026-12-07T14:47:52.304440+00:00"
     }
   ],
   "profile_skill_references": [
