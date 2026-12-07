@@ -13,9 +13,10 @@ metadata:
 
 # Direct Traffic SHEIN Operations — MGS/Ares
 
-SHEIN≠CAR/CPV; headline≠CTA. Preserve IDs/relógio/selos/URL; renumere UTMs. Usados≠`source_account`.
+SHEIN≠CAR; headline≠CTA; Usados≠`source_account`. Preserve IDs/relógio/selos/URL; renumere UTMs.
+Imediato exige QA. Separe ativação, anúncios aptos e entrega.
 
-Intake: `references/request-intake.md` (vínculo ≠ execução; `campN`). Quiz: propriedade ≠ leitura ≠ publicação; `references/quiz-version-clone-delta.md`.
+Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 
 QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `references/reviewed-genai-sourcing-order.md`.
 
