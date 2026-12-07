@@ -1,0 +1,27 @@
+{
+  "business_id": "155263197283282",
+  "asset_id": "1481815942722118",
+  "payment_account_id": "1481815942722118",
+  "transactions": [
+    {
+      "date": "Dec 7, 2026",
+      "method": "MasterCard ···· 2311",
+      "amount": "29.11",
+      "status": "Paid"
+    }
+  ],
+  "latest_paid_card": {
+    "date": "Dec 7, 2026",
+    "method": "MasterCard ···· 2311",
+    "amount": "29.11",
+    "status": "Paid"
+  },
+  "authentication_gate": false,
+  "page_error": false,
+  "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261207T0802/d/1481815942722118/scroll/receipt.json",
+  "identity_source": "address_bar_pixels",
+  "transaction_sources": [
+    "pixels",
+    "AX"
+  ]
+}
