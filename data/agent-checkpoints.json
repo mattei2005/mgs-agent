@@ -9549,12 +9549,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Continuar os blocos pelo mesmo escritor existente enquanto elegível. Usar audit-new-batches.py para os blocos do saldo sem duplicatas e exigir RAW/ACK/Exclusivos permanente. Depois rodar o publicador validado em modo final (artefato publish-validated-rename-map.py) para emitir apenas os 12 IDs ainda não publicados, reconciliando os GETs do mapa parcial por ID. Não repetir mídia, renomeação nem mensagens já verificadas.",
-      "objective": "Entregar o lote SHEIN-US-EN de Nicolas em Exclusivos, mantendo os 40 originais e uma única peça para os dois RAW idênticos",
-      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579285987106754643",
-      "state": "deploy técnico validado; primeiro bloco corrigido finalizou 4 fontes/3 peças, com preservação permanente comprovada por dois ids raw. na última leitura, 28 fontes auditadas e 27 peças em exclusivos; 12 fontes pendentes. mapa parcial de 28 fontes publicado e relido em 1579285987106754643, 1579285989954945189 e 1579285993511592198. próximo bloco do mesmo request f38e55eaec3ffa0b5d1f582600052bf4 tratado, em continuação mecânica pelo escritor canônico.",
+      "next_step": "Acompanhar o próprio executor até o complete e a manutenção; consumir apenas os blocos do mesmo request. Consolidar mapa por ID após auditoria, sem publicar nesta sessão cron. A origem decide a publicação humana e não repete parte já validada.",
+      "objective": "Entregar 40 fontes de Nicolas SHEIN-US-EN em Exclusivos, preservando originais por ID e uma peça por conteúdo idêntico",
+      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579282479070707736; request-progress-map-verified.json; native-progress.json",
+      "state": "32/40 fontes auditadas permanentemente, 31 versões tratadas únicas. timeout de arquivo recuperado pelo mesmo complete, sem retratamento: quatro pares completados, entregues e auditados no segundo bloco. terceiro bloco do saldo já reclamado e em execução pela mesma rotina; faltam 8 fontes para o fechamento integral.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T23:59:20+00:00"
+      "updated_at": "2026-12-07T00:18:23+00:00"
     },
     {
       "agent": "ares",
@@ -14058,5 +14058,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:06:14+00:00"
+  "updated_at": "2026-12-07T00:18:23+00:00"
 }
