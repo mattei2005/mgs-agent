@@ -6434,12 +6434,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "86MP4járetirados/readbackPASSsob1579568835646849147;nãorepetir. Próximo:Zeusresolvefechamento/consumidores209mídias+demaisraízes,consolidaeventualloteexato.5cachespausados,7clusters,15QA+produção,47remotos+47ciphertextsprotegidos. Depoisconcluirprevençãoporprodutor/ativaçãodelimitada;GAMcandidatoinativo,nãolimita versõesdistintas. SemnovoOKgenéricopararevisão;novodescarte/ativaçãoexigemgatepróprio.Semworker/agendamentonovo.",
-      "objective": "SaneamentointegralVPS+Dash e prevenção com gatesexatos.",
+      "next_step": "Lote86jáexecutado/ausente;novolote95qualificado/820,36MiBaguardaconfirmação própriahash e138b7777debf386ce6f0733561b788a0dea29f0b78b41a8074b6ba2cd8ae1e6.114mídias preservadas104referências+10semcoorteterminal. Demaisraízes seguem sem descarteintegralcertificado;5cachespausados,7clusters,15QA+produção,47backupsremotos+47ciphertextsprotegidos. Depoisconcluirprevenção,testes/canário/ativaçãodelimitada;nenhumworker/agendamentonovo. Zeus édonodachecagem residual; não pedirOKgenérico.",
+      "objective": "Saneamento integralVPS+Dash e prevenção diária comgatesexatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "media_lot_completed_remaining_qualification_and_prevention_open",
+      "state": "remaining_media95_gate_pending_other_archives_and_prevention_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T18:55:09+00:00"
+      "updated_at": "2026-12-07T20:42:15+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-MEDIA-95-1579594176733905060",
+      "next_step": "Aguardar confirmação crítica95MP4locais/860205056bytes,manifestoe138b7777debf386ce6f0733561b788a0dea29f0b78b41a8074b6ba2cd8ae1e6;Continue1579594176733905060 nãoéaprovação.58providerstreams+720nós+33fontes+3noops+8negativosPASS. ApósSim,revalidarbytesremotos/fontes/projeções,executarcanário/journal epost;semterceiraaprovação seinalterado.114mídias fora.Semcron/deploy. REPORT1579598939085078721relido.",
+      "objective": "Retirar somente95cópiasMP4locais após confirmação exata.",
+      "source": "reports/storage-remaining-1579594176733905060.md",
+      "state": "awaiting_exact_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-07T20:42:15+00:00"
     },
     {
       "agent": "zeus",
@@ -6484,12 +6494,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-REMAINING-1579594176733905060",
-      "next_step": "Continue1579594176733905060. Reutilizar censo42 e recibo86jáconcluído; resolver linhagem por arquivo e consumidores reais, consolidar lote qualificável e motivos de preservação. Sem reativar campanhas,cachepausado,cron,deploy ou novo descarte.",
-      "objective": "Resolver qualificação funcional restante209mídias+raízes e consolidar prevenção sem exclusão/ativação",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "foreground_investigation",
+      "next_step": "Aguardar confirmação crítica95MP4locais/860205056bytes,manifestoe138b7777debf386ce6f0733561b788a0dea29f0b78b41a8074b6ba2cd8ae1e6;Continue1579594176733905060 nãoéaprovação.58providerstreams+720nós+33fontes+3noops+8negativosPASS. ApósSim,revalidarbytesremotos/fontes/projeções,executarcanário/journal epost;semterceiraaprovação seinalterado.114mídias fora.Semcron/deploy. REPORT1579598939085078721relido.",
+      "objective": "Resolver qualificação restante209mídias+raízes sem exclusão implícita.",
+      "source": "reports/storage-remaining-1579594176733905060.md",
+      "state": "media95_prepared_114_preserved_parent_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T20:24:22+00:00"
+      "updated_at": "2026-12-07T20:42:15+00:00"
     },
     {
       "agent": "zeus",
@@ -14218,5 +14228,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T20:24:22+00:00"
+  "updated_at": "2026-12-07T20:42:15+00:00"
 }

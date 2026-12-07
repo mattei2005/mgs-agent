@@ -80,6 +80,14 @@ Incluir reserva de disco, monitoramento de ocupação e taxa de crescimento, ale
 
 Executar simulação com alvos reais, testes de recusa e canário; só chamar prevenção ativa depois de aprovação de seu recorte destrutivo e validação de execução real. Preparação, política proposta, canário e cron ativo são estados separados.
 
+### Continuação sob `1579594176733905060` — novo gate95
+
+Prosseguimento preparatório de Rodolfo:209mídias re-hashadas e vinculadas aos recibos próprios;95qualificadas (30legado+30canceladasCPV40+13CPV13+10CPV05+9moto+3Eggbev),114preservadas (104referências+4geração+5fora da coorte cancelada+1prestage).58providers nativos lidos integralmente pelaSA,720nóscomplementares,33fontesdeprova;1108fontescódigo/17referências classificadas;3ramosnativosnoop reais e8negativosPASS. Nenhuma exclusão,deployment ouativação.
+
+Manifesto95 `e138b7777debf386ce6f0733561b788a0dea29f0b78b41a8074b6ba2cd8ae1e6`,860205056bytes/820,36MiB estimados, **aguardando nova confirmação crítica**. Fonte`reports/storage-remaining-1579594176733905060.md`;artefatos privados`storage-remaining-1579594176733905060/`. Supersede a classificação genérica anterior dos209como todos semfechamento:95agora têm prova,114continuamfora. Não reabrir lote86jáexecutado. Sem autorização implícita para95nas mensagensanteriores. Recuperar bytes locais exigirá download canônico;nenhum diretório/Drive/campanha/backups no alvo.
+
+Acompanhamento42raízes atualizado sem certificação de descarte integral. Demais acervos eprevenção continuam comZeus;5cachespausados,7clusters,15QA+produção,47remotos+47ciphertexts protegidos. Semworker/agendamento novo nem promessa de background. SkillZeus+espelho atualizados para versãoefetivamenteexecutada/fechamentoporarquivo e testeisolado de ramo nativoderecovery.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
