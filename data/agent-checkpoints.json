@@ -8116,12 +8116,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-SORT-ALPHA-1579503142863773706",
-      "next_step": "Consumir proc_0665d84760bf; após gates finais PASS publicar via publish.py, production.py verify, close.py e REPORT-INFRA. Pedidos1579503142863773706 e1579503238686842881.",
+      "next_step": "Sem pendência. Padrão cobrança ASC + nome ASC validado na entrada/reload/troca de mês; outra coluna preserva prioridade/direção e desempata nome A-Z. Autoridades1579503142863773706 e1579503238686842881. Zero escrita financeira.",
       "objective": "Despesas Gerais: padrão cobrança crescente e desempate permanente Despesa Tipo A-Z",
-      "source": "apps/finance-system/private/expense-sort-alpha-1579503142863773706/manifest.json",
-      "state": "stage_pass_gates_running",
+      "source": "reports/finance-expense-sort-alpha-1579503142863773706.md",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-07T14:34:55+00:00"
+      "updated_at": "2026-12-07T15:03:33+00:00"
     },
     {
       "agent": "zeus",
@@ -14168,5 +14168,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:55:43+00:00"
+  "updated_at": "2026-12-07T15:03:33+00:00"
 }

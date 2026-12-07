@@ -77451,6 +77451,71 @@
       "report_infra_message_id": "1579509761047789702",
       "report_readback": true,
       "updated_at": "2026-12-07T14:47:52.304440+00:00"
+    },
+    {
+      "id": "zeus-finance-sort-1579503142863773706",
+      "agent": "zeus",
+      "type": "finance_company_expense_default_and_alpha_tiebreak",
+      "status": "published_verified",
+      "source_message_id": "1579503142863773706",
+      "additional_authority": "1579503238686842881",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-12-07T15:03:29.204195+00:00",
+      "report": "reports/finance-expense-sort-alpha-1579503142863773706.md",
+      "evidence": "apps/finance-system/private/expense-sort-alpha-1579503142863773706",
+      "targets": [
+        {
+          "host": "local",
+          "path": "apps/finance-system/public/app.js",
+          "sha256": "914c2f8706a6b4374dcd2f0b2a20f0245071d03daa53223cba7c898c4f147a6e"
+        },
+        {
+          "host": "remote",
+          "path": "public/app.js",
+          "sha256": "914c2f8706a6b4374dcd2f0b2a20f0245071d03daa53223cba7c898c4f147a6e"
+        },
+        {
+          "host": "local",
+          "path": "apps/finance-system/tests/expense-sort.test.mjs",
+          "sha256": "848eeb2b9de8feb6f2cc08894d403d9426599c27bf64802927880b4b137a2c05"
+        }
+      ],
+      "backup_journal": "apps/finance-system/private/releases/expense-sort-alpha-1579503142863773706",
+      "database_backup": "/root/mgs-agent/apps/finance-system/private/expense-sort-alpha-1579503142863773706/finance-before.dump",
+      "database_backup_sha256": "3fd293b228f010490cc18b6f6674809f1e958ffa5992f119f953bc1873a936b8",
+      "preserved": "Financial engine, APIs, scenarios, ledger, history, permissions, original stored order, prepaid panel, row IDs, filters and editors",
+      "financial_writes": 0,
+      "verification": {
+        "node": {
+          "tests": 332,
+          "pass": 332,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "python": {
+          "tests": 261
+        },
+        "isolated_views": 15,
+        "production_views": 15,
+        "historical_views": 21,
+        "sort_checks": 432,
+        "roles": 12,
+        "session_revocation": 401,
+        "services": [
+          "active",
+          "active",
+          "active"
+        ]
+      },
+      "governance_paths": [
+        "data/agent-checkpoints.json",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/current-security-performance-and-dr.md"
+      ],
+      "retention": "Candidate, fixtures, test outputs, evidence, dump and rollback retained; no cleanup authorized",
+      "report_infra_status": "readback_verified",
+      "report_infra_message_id": "1579513588542869667"
     }
   ],
   "profile_skill_references": [
