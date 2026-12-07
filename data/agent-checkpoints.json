@@ -5534,12 +5534,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-CAMPAIGN-1579286051665481769",
-      "next_step": "Origem Exclusivos aprovada sem mover. Fluxo obrigatório moveria os atalhos após QA e antes da ativação. Não despachar nem reservar; se o operador permitir só a movimentação padrão dos atalhos para Usados, continuar com pedido original e mesmo início; se não, manter intacto até rota autorizada que preserve a pasta.",
-      "objective": "Duplicar campanha 137 em 9, Conta 08 G006; 18 vídeos de Exclusivos; USD35, COCAP USD0,90; início 07/12 00:30 EST",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/media-folder-amendment.json",
-      "state": "awaiting_confirmation_on_automatic_stock_move",
+      "next_step": "Revalidar writer da conta, preparar 18 vídeos, validar plano, criar PAUSED, conferir QA e ativar os mesmos IDs, cadastrar UTMs na SB.",
+      "objective": "9 cópias da campanha 137 na conta 08 G006, 18 vídeos, US$35 por campanha, COCAP US$0,90",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/activation-and-shortcut-amendment-1579361637251551324.json",
+      "state": "emenda autorizada: mover só atalhos, ativar após qa sem aguardar 00:30; pendente de preparação",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-07T00:18:48+00:00"
+      "updated_at": "2026-12-07T05:01:11+00:00"
     },
     {
       "agent": "ares",
@@ -6314,22 +6314,22 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1579266899513188353",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "Reconciliar somente exceções, sem repetir ativações.",
       "objective": "Pausar 16 campanhas nominais Yolokfx02 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1579266899513188353/activation.json",
-      "state": "scheduled:16/16 paused por get integral; 15 aptas; reativação 2026-12-07t00:00:00-05:00; one-shot e auditoria pos-write validados",
+      "state": "partial_activated:15/16 com status configurado active por get integral",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-06T22:50:49+00:00"
+      "updated_at": "2026-12-07T05:02:45+00:00"
     },
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1579267222109556790",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "Concluído; nenhuma recorrência.",
       "objective": "Pausar 9 campanhas nominais Mavroa06 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1579267222109556790/activation.json",
-      "state": "scheduled:9/9 paused por get integral; 9 aptas; reativação 2026-12-07t00:00:00-05:00; one-shot e auditoria pos-write validados",
+      "state": "complete_activated:9/9 com status configurado active por get integral",
       "thread_id": "1558134703565967394",
-      "updated_at": "2026-12-06T23:25:10+00:00"
+      "updated_at": "2026-12-07T05:01:45+00:00"
     },
     {
       "agent": "zeus",
@@ -14098,5 +14098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T03:54:14+00:00"
+  "updated_at": "2026-12-07T05:02:45+00:00"
 }
