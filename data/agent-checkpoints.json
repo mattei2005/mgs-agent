@@ -5523,6 +5523,16 @@
     },
     {
       "agent": "ares",
+      "id": "SHEIN-CAMPAIGN-1579286051665481769",
+      "next_step": "Conferir mídia e admissão pelo runner canônico; dry-run, Engine, QA e cadastro SB do mesmo request",
+      "objective": "Duplicar campanha 137 em 9, Conta 08 G006; 18 vídeos de Usados; USD35 e COCAP USD0,90; início 07/12 00:30 EST",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1579286051665481769/request.json",
+      "state": "intake_authenticated_preparing_media",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-07T00:00:11+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "SHEIN-CAMPAIGN-shein-1577358096647454771",
       "next_step": "Concluído, sem recorrência; cadastro SB confirmado pelo serviço, reconferência independente indisponível",
       "objective": "Duplicar quatro vezes a campanha 243 Yolokfx04 G004 com início imediato e orçamento herdado",
@@ -9539,12 +9549,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-flat-1579222885011165326",
-      "next_step": "Consumir o processo da rotina sem segundo writer; concluir o mesmo complete, passar pelo monitor de manutenção, continuar apenas o mesmo request. Auditar estoque e cada ID RAW (inclusive a duplicata) antes de entregar somente o mapa ainda não publicado na origem.",
-      "objective": "Entregar as 40 fontes de Nicolas SHEIN-US-EN em Exclusivos, preservando originais por ID e uma peça por conteúdo idêntico",
-      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579282479070707736; same-batch-deploy-verified.json; native-progress.json",
-      "state": "deploy canônico de deduplicação atestado por tech/report-infra e validado pelo cron nos arquivos ativos: 4 raw nativos, 3 pares, correspondência exata no pipeline. o antigo gate de aprovação/implantação foi supersedido. mesmo request, manifesto e claim; staging isolado alocado com readback, executor único da rotina está tratando o saldo. último fechamento anterior: 24 fontes auditadas, 16 ainda não fechadas.",
+      "next_step": "Continuar os blocos pelo mesmo escritor existente enquanto elegível. Usar audit-new-batches.py para os blocos do saldo sem duplicatas e exigir RAW/ACK/Exclusivos permanente. Depois rodar o publicador validado em modo final (artefato publish-validated-rename-map.py) para emitir apenas os 12 IDs ainda não publicados, reconciliando os GETs do mapa parcial por ID. Não repetir mídia, renomeação nem mensagens já verificadas.",
+      "objective": "Entregar o lote SHEIN-US-EN de Nicolas em Exclusivos, mantendo os 40 originais e uma única peça para os dois RAW idênticos",
+      "source": "https://discord.com/channels/1185714635991679006/1579222885011165326/1579285987106754643",
+      "state": "deploy técnico validado; primeiro bloco corrigido finalizou 4 fontes/3 peças, com preservação permanente comprovada por dois ids raw. na última leitura, 28 fontes auditadas e 27 peças em exclusivos; 12 fontes pendentes. mapa parcial de 28 fontes publicado e relido em 1579285987106754643, 1579285989954945189 e 1579285993511592198. próximo bloco do mesmo request f38e55eaec3ffa0b5d1f582600052bf4 tratado, em continuação mecânica pelo escritor canônico.",
       "thread_id": "1579222885011165326",
-      "updated_at": "2026-12-06T23:49:00+00:00"
+      "updated_at": "2026-12-06T23:59:20+00:00"
     },
     {
       "agent": "ares",
@@ -14048,5 +14058,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-06T23:49:00+00:00"
+  "updated_at": "2026-12-07T00:00:11+00:00"
 }
