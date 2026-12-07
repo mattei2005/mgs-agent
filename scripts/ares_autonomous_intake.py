@@ -72,6 +72,19 @@ def make_batch(descriptors,excluded,limit=4):
     identity={'schema':'mgs.intake.batch.v1','operation':first['operation'],'manager_code':first['manager_code'],'manager_name':first['manager_name'],'sources':selected}
     identity['batch_id']=hashlib.sha256(bridge.canonical(identity)).hexdigest()[:32];identity['pending_total']=len(pending);return identity
 
+def reconcile_discovered_batch(existing,batch):
+    if not (isinstance(existing,dict) and existing.get('scope_type')==batch.get('scope_type')=='flat_request'):
+        if existing!=batch:raise IntakeError('IMMUTABLE_BATCH_CHANGED')
+        return
+    # pending_total measures the whole live queue, not the frozen flat sources.
+    if any(not isinstance(x.get('sources'),list) or type(x.get('pending_total')) is not int or x['pending_total']<len(x['sources']) for x in (existing,batch)):
+        raise IntakeError('IMMUTABLE_BATCH_CHANGED')
+    if {k:v for k,v in existing.items() if k!='pending_total'}!={k:v for k,v in batch.items() if k!='pending_total'}:
+        raise IntakeError('IMMUTABLE_BATCH_CHANGED')
+    import ares_flat_intake as flat
+    flat.validate_batch_identity(existing)
+
+
 def claim(state,batch,owner):
     if not isinstance(owner,str) or not owner:raise IntakeError('OWNER_REQUIRED')
     claims=state.setdefault('claims',{});ids={d['source_id'] for d in batch['sources']}
@@ -246,9 +259,9 @@ def monitor(polls=3,interval=20):
             observation=observe(state,descriptors,time.time())
             if observation['stable']:
                 batch=make_batch(descriptors,excluded,limit=cfg.get('batch_limit',4));assert batch is not None
-                path=DATA/'intake-batches'/('batch-'+batch['batch_id']+'.json');existing=bridge.read_json(path)
-                if existing and existing!=batch:raise IntakeError('IMMUTABLE_BATCH_CHANGED')
-                if not existing:bridge.atomic_json(path,batch)
+                path=DATA/'intake-batches'/('batch-'+batch['batch_id']+'.json')
+                if path.exists():reconcile_discovered_batch(bridge.read_json(path),batch)
+                else:bridge.atomic_json(path,batch)
                 result={'status':'pending','batch_id':batch['batch_id'],'manifest':str(path),'pending':batch['pending_total']}
                 if blocked_generations:
                     result['maintenance_blocked']=blocked_generations
