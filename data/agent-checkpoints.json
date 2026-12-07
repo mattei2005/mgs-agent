@@ -8076,12 +8076,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-SORT-1579488095294853160",
-      "next_step": "Consumir proc_76e2e86ea679; gates finais em candidate/private/expense-sort-final-gates. Controlador publish.py após PASS, produção production.py verify; inventário e REPORT-INFRA antes de encerrar",
+      "next_step": "Nenhuma pendência técnica. Publicação validada; controles de ordenação disponíveis após atualizar a página. Zero escrita financeira; sem executor/agendamento pendente.",
       "objective": "Ordenação por cabeçalho em Despesas Gerais, somente apresentação",
-      "source": "apps/finance-system/private/expense-sort-1579488095294853160/manifest.json",
-      "state": "stage_pass_final_gates_running",
+      "source": "reports/finance-expense-sort-1579488095294853160.md",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-07T13:49:01+00:00"
+      "updated_at": "2026-12-07T14:17:36+00:00"
     },
     {
       "agent": "zeus",
@@ -14118,5 +14118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:08:29+00:00"
+  "updated_at": "2026-12-07T14:17:36+00:00"
 }
