@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-07T00:36:48.321439+00:00",
+    "updated_at": "2026-12-07T00:48:31.052888+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77075,6 +77075,38 @@
       "soul_validation_session_id": "local-201d2c5ac1d8fd2c5835a6853dbc44cc6d81c6b100fc9ea3ad848bde351643ff",
       "soul_report_infra_status": "sent_verified",
       "soul_report_infra_message_id": "1579295579081801839"
+    },
+    {
+      "id": "storage-db-qualification-1579292079840825440",
+      "agent": "zeus",
+      "type": "readonly_database_disposition_and_recovery_proposal_media_recertification",
+      "status": "awaiting_reversible_backup_restore_authorization",
+      "authority_message_id": "1579292079840825440",
+      "thread_id": "1578246901164150859",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440",
+      "report": "reports/storage-db-qualification-1579292079840825440.md",
+      "databases_reviewed": 62,
+      "candidate_databases": 47,
+      "candidate_logical_bytes": 11728914481,
+      "preserved_auxiliary_databases": 15,
+      "production_excluded": true,
+      "plan_sha256": "2e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1",
+      "new_restore_names_checked_absent": 47,
+      "exports_executed": 0,
+      "restores_executed": 0,
+      "database_deletions": 0,
+      "files_deleted": 0,
+      "observed_reclaim_bytes": 0,
+      "native_media_source_ids_full_stream_verified": 247,
+      "native_media_provider_ids": 247,
+      "local_media_paths_hash_verified": 295,
+      "local_media_task_closure_not_claimed": true,
+      "report_infra_message_id": "1579298531355926729",
+      "report_readback": true,
+      "result": "/root/.hermes/profiles/zeus/artifacts/storage-db-1579292079840825440/closure.json",
+      "result_sha256": "62fb23cd158f7531e9ef7c04b304520df09e950a083af2698150f3545cd153a4",
+      "parent_closed": false,
+      "updated_at": "2026-12-07T00:48:31.052888+00:00"
     }
   ],
   "profile_skill_references": [

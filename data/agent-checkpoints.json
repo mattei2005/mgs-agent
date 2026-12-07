@@ -6374,12 +6374,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-DB-QUALIFICATION-1579292079840825440",
-      "next_step": "Reusar lineage já coletado, completar donos/recibos, inspecionar estrutura e consumidores live; congelar somente gate comprovado, manter saldo independente.",
-      "objective": "Qualificar62DB auxiliares e recuperação, sem export/restore/DROP; preservar produção e não repetir limpezas.",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "in_progress_readonly",
+      "next_step": "62/62estruturas lidas;47candidatos10.92GiBlogicos/15QAretidos,producaoexcluida.Plano47backup+47restoresnovosSHA2562e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1 aguardautorizacao;ZEROexport/restore/DROP/DELETE.295hasheslocais/247IDsprovedoresFULLSTREAM/SA/guardsPASS;nenhumamidia pronta porhashisolado.8negativos+finalreadbackPASS.SomenteaposOKexecutaretapareversivel;descarteoutrogate.",
+      "objective": "Classificar62DBaux e preparar proteção antes de retirement;recertificar coorte de mídia sem escrever.",
+      "source": "reports/storage-db-qualification-1579292079840825440.md",
+      "state": "awaiting_reversible_backup_restore_authorization",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T00:23:26+00:00"
+      "updated_at": "2026-12-07T00:48:31+00:00"
     },
     {
       "agent": "zeus",
@@ -6394,12 +6394,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Novo lote7estados locais concluído sob1579280138602938479:1.36GiBobservados;REPORT1579280947545903269relido.Não repetir este ou lotes anteriores. Restam7clusters locais(5QA+2unmatched),62DBaux/42raízes emqualificação;295bindings históricos não recertificados nem autorizados para exclusão.Investigação autorizada;semcron/prevenção ativa.",
+      "next_step": "Lotes excluidos anteriores fechados;NAOREPETIR.62DBclassificados:47candidatos aguardamautorizacaobackup/restoreplano2e11269cd7a7828a9cec6a36f4f98b3aeb13002dcd77e5692c1406ebd20918b1;15QAprotegidos.295midias/247IDsarquivo recertificadosSAFULLSTREAM,masfaltaencerramentotarefa/consumidoresantesdescarte.7clusterslocaisretidos(5QA+2syncsemrecibo).SemnovoDROP/export/restore/exclusao/cron. Paiaberto.",
       "objective": "Concluir saneamento funcional integral VPS+Dash e depois prevenção diária sob gates exatos.",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "phase1_local_seven_completed_remaining_qualification_open",
+      "state": "phase1_db_recovery_gate_and_media_task_closure_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-06T23:38:40+00:00"
+      "updated_at": "2026-12-07T00:48:31+00:00"
     },
     {
       "agent": "zeus",
@@ -14078,5 +14078,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T00:38:39+00:00"
+  "updated_at": "2026-12-07T00:48:31+00:00"
 }
