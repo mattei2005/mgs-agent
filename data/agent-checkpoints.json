@@ -10349,12 +10349,12 @@
     {
       "agent": "ares",
       "id": "ares-yolo13-g005-intraday-1579504990626521152",
-      "next_step": "Smoke Meta/SB/DOM e resolver em staging; habilitar apenas Intraday após QA.",
+      "next_step": "Primeira rodada natural a partir das 14:11 America/New_York; não executar catchup nem reenviar teste.",
       "objective": "Incluir Yolokfx Conta 13 G005 no Intraday existente, sem ampliar Diário D-1",
       "source": "data/ares/discord/thread-report-1579504990626521152.json",
-      "state": "grant mínimo analyze verificado na meta e leitura http 200 com identidade original, usd e america/new_york. não repetir post.",
+      "state": "analyze verificado; meta/sb/dom e render validados; conta exclusiva ativa no intraday existente. d-1 e crontab inalterados, sem publicação de teste.",
       "thread_id": "1579504990626521152",
-      "updated_at": "2026-12-07T14:36:55+00:00"
+      "updated_at": "2026-12-07T14:55:42+00:00"
     },
     {
       "agent": "ares",
@@ -14168,5 +14168,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-07T14:47:53+00:00"
+  "updated_at": "2026-12-07T14:55:43+00:00"
 }

@@ -8,13 +8,13 @@
   "authorized_by": "344196393512075265",
   "source_thread_id": "1557274000680288307",
   "catalog_purpose": "exact account name/id lookup and manager/channel binding; not new campaign, permission, credential or onboarding authority",
-  "account_count": 43,
+  "account_count": 44,
   "counts_by_manager": {
     "G001": 7,
     "G002": 7,
     "G003": 7,
     "G004": 8,
-    "G005": 6,
+    "G005": 7,
     "G006": 8
   },
   "accounts": [
@@ -997,6 +997,29 @@
       "reporting_access_approval_message_id": "1578503475510120579",
       "reporting_readback_at_utc": "2026-12-04T20:14:39.313748+00:00",
       "reporting_enrolled_at": "2026-12-04T20:15:49.457635+00:00"
+    },
+    {
+      "account_id": "1619565326512341",
+      "name": "Yolokfx-US-SHEIN-EN-13-G005",
+      "name_source": "live_meta_verified",
+      "manager_code": "G005",
+      "manager_name": "Kelly",
+      "manager_discord_id": "1291113428982693940",
+      "channel_id": "1548150015275438220",
+      "channel_name": "shein-g005",
+      "currency": "USD",
+      "timezone_name": "America/New_York",
+      "account_status": 1,
+      "relationship": "owned",
+      "engine_registered": false,
+      "registered_modes": [],
+      "single_clone_runtime_enabled": false,
+      "account_prerequisite_status": "REPORT_ONLY_ANALYZE_VERIFIED",
+      "reporting_identity_verified": true,
+      "reporting_authority_message_id": "1579504990626521152",
+      "reporting_access_approval_message_id": "1579506402878034072",
+      "reporting_readback_at_utc": "2026-12-07T14:36:34.819378+00:00",
+      "reporting_enrolled_at": "2026-12-07T14:36:34.819378+00:00"
     }
   ],
   "pending_documentation_by_account_id": {

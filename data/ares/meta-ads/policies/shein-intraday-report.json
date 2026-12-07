@@ -55,7 +55,8 @@
     "2392553118185242",
     "1193600879907304",
     "1667350644977659",
-    "1929541528211413"
+    "1929541528211413",
+    "1619565326512341"
   ],
   "thread_ids": [
     "1558146396320698428",
@@ -87,9 +88,10 @@
     "1576794693788762193",
     "1576793766269026326",
     "1576794257233154060",
-    "1578500553405767805"
+    "1578500553405767805",
+    "1579504990626521152"
   ],
-  "expected_reports": 30,
+  "expected_reports": 31,
   "source_BINDINGS": "data/ares/discord/shein-intraday-report-bindings.json",
   "layout_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout",
   "budget_reference": "current_Meta_daily_budget_with_actual_observed_timestamp",
@@ -165,6 +167,14 @@
       "source_message_id": "1578500553405767805",
       "permission_approval_message_id": "1578503475510120579",
       "daily_d1_change_authorized": false
+    },
+    {
+      "account_id": "1619565326512341",
+      "thread_id": "1579504990626521152",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1579504990626521152",
+      "permission_approval_message_id": "1579506402878034072",
+      "daily_d1_change_authorized": false
     }
   ],
   "expected_reports_by_manager": {
@@ -172,7 +182,7 @@
     "g002": 5,
     "g003": 5,
     "g004": 5,
-    "g005": 4,
+    "g005": 5,
     "g006": 6
   },
   "account08_enrollment": {
@@ -230,6 +240,16 @@
       "evidence": "data/ares/meta-ads/audit/yolo12-intraday-1578500553405767805/validation.json",
       "reporting_enrolled_at": "2026-12-04T20:15:49.457635+00:00",
       "activated_at": "2026-12-04T15:17:38.365405-05:00"
+    },
+    "1619565326512341": {
+      "thread_id": "1579504990626521152",
+      "authorized_by_discord_id": "344196393512075265",
+      "source_message_id": "1579504990626521152",
+      "permission_approval_message_id": "1579506402878034072",
+      "manager_code": "g005",
+      "evidence": "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/live-smoke/validation.json",
+      "reporting_enrolled_at": "2026-12-07T14:36:34.819378+00:00",
+      "activated_at": "2026-12-07T14:54:38.115097+00:00"
     }
   }
 }

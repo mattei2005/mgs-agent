@@ -14,7 +14,7 @@
   "thread_id": "1579504990626521152",
   "channel_id": "1558147229460729887",
   "thread_name": "📈Yolokfx Conta 13 Intraday",
-  "status": "META_READ_VERIFIED_INTRADAY_ENROLLMENT_PENDING",
+  "status": "ACTIVE_INTRADAY_VALIDATED",
   "report_mode": "read_only_sources_discord_reports_only",
   "report_thread_exclusive": true,
   "title_policy": "preserve_human_title",
@@ -56,9 +56,16 @@
     "operational_account_http": 200,
     "permission_journal": "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/permission-journal.json"
   },
-  "next_action": "Validar coleta Meta/SB/DOM e renderização no destino exato, sem publicar teste; habilitar exclusivamente a conta no Intraday existente após o smoke e a conferência dos resolutores.",
-  "cron_membership": "not_added_pending_live_report_validation",
-  "schedule_active": false,
+  "completion": {
+    "enrollment_readback": "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/enrollment-readback.json",
+    "live_meta_readback": "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/corporate-account-readback.json",
+    "live_report_validation": "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/live-smoke/validation.json",
+    "first_scheduled_delivery_observed": false,
+    "next_scheduled_start_at_activation": "2026-12-07T14:11:25-05:00"
+  },
+  "next_action": "Primeira entrega natural no cron existente; sem relatório de teste, publicação antecipada ou catchup.",
+  "cron_membership": "active_existing_intraday_policy",
+  "schedule_active": true,
   "scheduler_changed": false,
   "meta_campaign_writes": 0,
   "dashboard_writes": 0,

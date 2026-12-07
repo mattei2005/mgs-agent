@@ -1616,15 +1616,20 @@
       "path": "data/ares/discord/thread-report-1579504990626521152.json",
       "paths": [
         "data/ares/discord/shein-intraday-report-bindings.json",
-        "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/pending-readback.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+        "data/ares/meta-ads/policies/shein-intraday-report.json",
+        "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/enrollment-readback.json",
+        "data/ares/meta-ads/audit/yolo13-intraday-1579504990626521152/permission-journal.json",
         "context/ares-operational-map.md",
         "data/agent-checkpoints.json",
         "data/knowledge-registry.json"
       ],
-      "purpose": "Destino exclusivo da Yolokfx Conta 13 G005 e pedido de inclusão no Intraday existente, sem ampliar D-1.",
-      "status": "PENDING_CRITICAL_PERMISSION_CONFIRMATION",
-      "validation": "Origem, pai, título manual e binding pendente verificados. Identidade Meta válida, leitura do ativo negada. Resolutores Intraday e D-1, auditoria de oito datas e hashes confirmam conta fora das duas agendas e crontab intacto. Nenhum grant ou publicação.",
-      "source_decision_at": "2026-12-07T14:28:55.549000+00:00"
+      "purpose": "Destino exclusivo da Yolokfx Conta 13 G005 e inclusão no Intraday existente, sem ampliar D-1.",
+      "status": "ACTIVE_INTRADAY_VALIDATED",
+      "validation": "Aprovação específica e grant Meta ANALYZE verificados. Coleta Meta/SB/DOM, render, negativos e resolutores validados; primeira entrega natural ainda não observada. D-1 e crontab intactos. Sem write em campanhas ou publicação de teste.",
+      "source_decision_at": "2026-12-07T14:28:55.549000+00:00",
+      "updated_at": "2026-12-07T09:54:41.065908-05:00"
     },
     {
       "agent": "zeus",
