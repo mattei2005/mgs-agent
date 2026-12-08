@@ -15712,6 +15712,23 @@
       "updated_at": "2026-07-15T22:51:09+00:00"
     },
     {
+      "canonical_key": "storage.recovery.consolidated-captures.1579859579070718086",
+      "canonical_source": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-1579859579070718086/recovery-map.json",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-08T14:14:34+00:00",
+      "id": "STORAGE-CAPTURES-RECOVERY-1579859579070718086",
+      "kind": "source",
+      "owner": "zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Recuperação obrigatória das1252capturas históricas propostas para compactação",
+      "updated_at": "2026-12-08T14:14:34+00:00"
+    },
+    {
       "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
       "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
       "consumers": [
@@ -19316,5 +19333,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T12:50:19+00:00"
+  "updated_at": "2026-12-08T14:14:34+00:00"
 }

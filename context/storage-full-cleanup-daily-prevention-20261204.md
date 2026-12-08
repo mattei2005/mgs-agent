@@ -100,6 +100,16 @@ Rodolfo respondeu literalmente `confirmo.` à pergunta1579842552591425609, autor
 
 Fechamento`reports/storage-media95-execution-1579842732573196392.md`;resultadoSHA256`bce951c1dbdc7bb547a1e649765e36ce6c71cff2e2662d3df1efc049757777ba`. **Supersede todas as pendências históricas de confirmação/execução95 acima**, preservando a aprovação original não executada e seu diagnóstico. Não repetirapply; somente ler recibos/validar. Iniciativa maior continua aberta: demais acervos eprevenção comZeus,semnovoOKgenérico para investigação,sem novos descartes implícitos,semworker/agendamento criado.
 
+### Consolidação exigida pelo proprietário — `1579859579070718086`
+
+Rodolfo autorizou continuar e pediu parar os passinhos/propostas seriadas. A direção já exigia consolidação; esta correção **supersede a condução uma-família-por-vez**,não os resultados nem limites anteriores. Zeus deve juntar os alvos compatíveis em uma decisão única,com motivos de preservação e exceções;nenhum Continue por família,nem exclusão implícita.
+
+Revisão delimitada42raízes:37observadas/118474arquivos/17,51GiB inodeúnicos;5cachespausados excluídos. Matriz42linhas:11raízes com lote parcial,26preservadas por dependência/recuperação ou prova insuficiente,5excluídas. Landings corrigidas como desligadas,preservando histórico. Não afirma auditoria funcional global concluída nem que todo material mantido é necessário.
+
+**Uma proposta consolidada preparada:**1252capturas históricas expandidas,4069453824bytes/3,79GiB;preservação privada completa emarquivo1663672320bytes/1,55GiB,1252recuperaçõesRAM reais+metadados+hash. Considerando todos os novos artefatos,ganho líquido projetado2,19GiB contra antes da preparação;zeroexclusões até confirmação.1993nós+10fontes retidos,17negativos/preflightPASS,zero consumidores de execução/jobs/processos no recorte inspecionado. Manifesto `fd45eecfd0c393475520ada6611e1e09f32a35caaf55b3d263e045c8fa239073`;fonte`reports/storage-consolidated-1579859579070718086.md`;pasta privada`storage-consolidated-1579859579070718086/`. Efeito: arquivos individuais saem,mesmos bytes ficam noarquivo preservado;reabrir histórico exige extração,não delete depasta/remoto/backup existente/DB/cron. Exige confirmação própria do lote1252;nenhum Sim anterior transfere.
+
+Pai aberto paraqualificação ainda não demonstrada eprevenção;manter exceções juntas,não reabrir prompts seriados nem chamar toda preservação de indispensável. Semworker/agendamento criado.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
