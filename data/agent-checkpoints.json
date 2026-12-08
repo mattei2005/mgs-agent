@@ -2373,12 +2373,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1579694558332198945",
-      "next_step": "Validar modelos e resumos; publicar somente destinos vinculados e fazer GET de cada parte",
+      "next_step": "Nenhuma pendência do pedido; não reenviar; nova solicitação exige novo snapshot",
       "objective": "Sete Intradays G006 avulsos, com resumo financeiro na thread de cada conta, sem write Meta",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1579694558332198945/request.json",
-      "state": "pedido autenticado; sete contas e destinos conciliados; fontes meta/sb e captura rps coletadas para 07/12/2026 est",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1579694558332198945/final-reconciliation.json",
+      "state": "concluído e relido no discord: 7 contas, 183 campanhas, 49 partes e 7 resumos; 07/12/2026 com corte sb às 22h04 est; nenhum write meta",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-08T03:06:31+00:00"
+      "updated_at": "2026-12-08T03:09:17+00:00"
     },
     {
       "agent": "ares",
@@ -14258,5 +14258,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T03:06:31+00:00"
+  "updated_at": "2026-12-08T03:09:17+00:00"
 }
