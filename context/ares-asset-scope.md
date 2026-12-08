@@ -12,6 +12,10 @@ A operação MGS do Ares é exclusivamente sobre contas de anúncio da BM Digita
 
 O app `minibot` (`1299247318762949`) permanece autorizado como dependência técnica, inclusive quando seu proprietário é outro portfólio. Ownership, aprovação, credencial ou capacidade técnica desse app não autorizam leitura/operação de contas, sites ou inventários do portfólio proprietário. Não revogar app, tokens ou permissões Meta neste cutover.
 
+### Wantabrand: domínio raiz e publisher SB são alvos distintos
+
+`wantabrand.com` é site próprio MGS, conforme a confirmação registrada em [`context/sites.md`](sites.md). O publisher `digital-trust-2_wantabrandfinance` corresponde somente a `finance.wantabrand.com`, não ao domínio raiz. O reconhecimento de propriedade não coloca o domínio raiz no catálogo SB, não altera o checker do Ares e não libera consulta de quizzes, publicação ou administração. Uma recusa operacional não é uma conclusão sobre a propriedade do site.
+
 ### LPs SHEIN próprias: propriedade não é permissão operacional
 
 A decisão de propriedade `1578421332365017249` e o inventário por host estão em [`context/acquisition.md`](acquisition.md#propriedade-e-escopo-das-lps-shein). Para um ativo próprio já comprovado, não explicar uma negativa do gate como se o ativo não pertencesse à MGS; identificar a ação que não foi autorizada. Esta decisão de propriedade não altera catálogos/readers. A autoridade posterior para escrita é independente e específica:

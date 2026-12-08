@@ -88,6 +88,12 @@ Manifesto95 `e138b7777debf386ce6f0733561b788a0dea29f0b78b41a8074b6ba2cd8ae1e6`,8
 
 Acompanhamento42raízes atualizado sem certificação de descarte integral. Demais acervos eprevenção continuam comZeus;5cachespausados,7clusters,15QA+produção,47remotos+47ciphertexts protegidos. Semworker/agendamento novo nem promessa de background. SkillZeus+espelho atualizados para versãoefetivamenteexecutada/fechamentoporarquivo e testeisolado de ramo nativoderecovery.
 
+### Aprovação95 recebida em `1579839896477241446` — gate sucessor
+
+Rodolfo confirmou a pergunta1579599067711803404 com `sim`. Aprovação do manifesto original recebida, porém **nenhuma exclusão executada**: preflight retornouREMOTE_STALE, pois a preparação deZeus vinculou porhash a prova remota histórica e simultaneamente exigiu idade inferior a7200segundos.95alvos eproteções permanecem iguais; não alterar relógio/prova/verificador histórico para contornar o bloqueio.
+
+**Supersede somente o gate95 anterior:** sucessor `a74302623602b40ae44baf4886c4712f9dc82df8c49990efee55155d179283ea`,mesmos95MP4/860205056bytes/114mídiasretidas/720nós/33fontes. Prova histórica imutável separada de journalspré/pós frescos por execução;58providers lidos integralmente,preflight+dryrun+11negativosPASS,3funçõeslocaisASTiguais,1112fontes/17referências/2jobspausados. Rejeita confirmação antiga e prova expirada. Precisa confirmação nova somente pela substituição do verificador selado,não por alteração dos arquivos. Original recebido-nãoexecutado preservado. Fonte`reports/storage-media95-successor-1579839896477241446.md`;artefatos no filho`successor-fresh-proof-1579839896477241446/`. Zeroexclusões/cron/deploy; revisão maior aberta. Não ressuscitar a pendência de confirmação do original.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

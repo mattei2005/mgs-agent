@@ -18847,6 +18847,25 @@
       "updated_at": "2026-12-02T16:26:31+00:00"
     },
     {
+      "canonical_key": "mgs.site.ownership.wantabrand.com",
+      "canonical_source": "context/sites.md",
+      "consumers": [
+        "ares",
+        "atena",
+        "zeus"
+      ],
+      "domain": "sites",
+      "effective_at": "2026-12-08",
+      "id": "mgs-wantabrand-ownership-1579841628007301120",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "wantabrand.com é site próprio MGS; propriedade distinta de escopo operacional",
+      "updated_at": "2026-12-08T12:50:19+00:00"
+    },
+    {
       "canonical_key": "smart-routing.legacy-group-a-vizioid.openzed-us-cc-en",
       "canonical_source": "reports/openzed-routing-cutover-1559931178050527265.md",
       "consumers": [
@@ -19297,5 +19316,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T12:43:42+00:00"
+  "updated_at": "2026-12-08T12:50:19+00:00"
 }

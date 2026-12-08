@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-08T05:00:01-05:00",
+    "updated_at": "2026-12-08T12:49:36.602039+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1194,10 +1194,18 @@
       "agent": "zeus",
       "type": "continuity-observer-correction",
       "status": "observer_canary_validated_original_queue_owner_preserved",
-      "authority_message_ids": ["1569193434189668453", "1575049871080030280"],
+      "authority_message_ids": [
+        "1569193434189668453",
+        "1575049871080030280"
+      ],
       "thread_id": "1565084013763371009",
       "producer": "ares/shein-campaign-creation-weekly-cron.py",
-      "paths": ["/root/mgs-agent/scripts/mgs_report_scheduler_health.py", "/root/mgs-agent/scripts/mgs_automation_supervisor.py", "/root/mgs-agent/tests/test_shein_weekly_observer.py", "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/shein-daily-and-intraday-reports.md"],
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_report_scheduler_health.py",
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_shein_weekly_observer.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/shein-daily-and-intraday-reports.md"
+      ],
       "evidence": "/root/.hermes/shared/automation-continuity/runs/480c917afcf5f7a0c6d0550b/recovery-evidence.json",
       "rollback": "/root/.hermes/shared/automation-continuity/runs/480c917afcf5f7a0c6d0550b/observer-backup",
       "validation": {
@@ -1542,6 +1550,32 @@
         "campaign_engine_account_enabled_by_this_request": false,
         "campaign_or_schedule_changed": false,
         "credential_or_billing_changed": false
+      }
+    },
+    {
+      "id": "ARES-SHEIN-YOLO08-CAMPAIGN-SCOPE-1579840507968749630",
+      "agent": "ares",
+      "type": "campaign_ops_thread_scope",
+      "status": "SCOPE_REGISTERED",
+      "updated_at": "2026-12-08T07:44:06-05:00",
+      "authority_message_id": "1579840507968749630",
+      "parent_channel_id": "1548150155184701440",
+      "thread_id": "1570857869790945455",
+      "account_id": "1663268201836138",
+      "unchanged_report_thread_id": "1570858183700910221",
+      "superseded_knowledge_id": "ARES-SHEIN-CREATION-SCOPE-1570857869790945455",
+      "files": [
+        "data/ares/discord/thread-scopes/1570857869790945455.json",
+        "context/ares-operational-map.md",
+        "data/knowledge-registry.json"
+      ],
+      "skill_delta": "direct-traffic-shein-operations/references/request-intake.md: resolve thread purpose from current authenticated policy, not the title",
+      "verification": {
+        "discord_source_parent_and_title_verified": true,
+        "digital_trust_account_scope_allowed": true,
+        "knowledge_registry_validated": true,
+        "meta_or_operational_discord_write_performed": false,
+        "schedule_or_permissions_changed": false
       }
     },
     {
@@ -6728,6 +6762,30 @@
         "mobile_facebook_top_container_after_subtitle": true,
         "other_sites_changed": false,
         "theme_file_changes": 0
+      }
+    },
+    {
+      "agent": "zeus",
+      "canonical_source": "context/sites.md",
+      "id": "mgs-wantabrand-ownership-1579841628007301120",
+      "paths": [
+        "context/sites.md",
+        "context/ares-asset-scope.md",
+        "data/knowledge-registry.json",
+        "data/agent-checkpoints.json"
+      ],
+      "report_infra_pending": true,
+      "source_message_id": "1579841628007301120",
+      "source_thread_id": "1579566940211388467",
+      "status": "ownership_documented_scope_unchanged",
+      "type": "mgs_domain_ownership_documentation",
+      "validation": {
+        "ares_root_allowed": false,
+        "ares_finance_subdomain_allowed": true,
+        "atena_root_allowed": true,
+        "sb_catalog_companies_checked": 3,
+        "sb_root_publisher_found": false,
+        "scope_tests_passed": 12
       }
     },
     {
@@ -77657,7 +77715,10 @@
       "production_deploy": false,
       "parent_closed": false,
       "report_message_id": "1579598939085078721",
-      "report_readback": true
+      "report_readback": true,
+      "gate_superseded_by": "storage-media95-successor-1579839896477241446",
+      "original_confirmation_received_not_executed": "1579839896477241446",
+      "historical_preparation_retained": true
     },
     {
       "id": "shein-status-1579621517921222679",
@@ -77728,6 +77789,33 @@
         "cron_changed": false
       },
       "report_infra_message_id": "1579686412406624291"
+    },
+    {
+      "id": "storage-media95-successor-1579839896477241446",
+      "agent": "zeus",
+      "type": "immutable_proof_freshness_gate_repair",
+      "status": "prepared_successor_awaiting_confirmation",
+      "original_authority": "1579839896477241446",
+      "question": "1579599067711803404",
+      "thread_id": "1578246901164150859",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-remaining-1579594176733905060/successor-fresh-proof-1579839896477241446",
+      "report": "reports/storage-media95-successor-1579839896477241446.md",
+      "manifest_sha256": "a74302623602b40ae44baf4886c4712f9dc82df8c49990efee55155d179283ea",
+      "original_approval_executed": false,
+      "targets_unchanged": 95,
+      "actual_deletions": 0,
+      "protected_media": 114,
+      "retained_complement_nodes": 720,
+      "remote_providers_verified": 58,
+      "negative_tests": 11,
+      "skill_sha256": "50b02bb360d2fed36e32db8de5752116a57ee52696b0fb48c3bc03537a53d705",
+      "skill_mirror_equal": true,
+      "recurring_cleanup_enabled": false,
+      "financial_importer_changed": false,
+      "parent_closed": false,
+      "report_infra_message_id": "1579842381182668962",
+      "report_readback": true,
+      "updated_at": "2026-12-08T12:49:36.602039+00:00"
     }
   ],
   "profile_skill_references": [

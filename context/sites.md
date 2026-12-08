@@ -111,6 +111,8 @@ portalrelevante.com             US-CC-EN
 finanzas.portalrelevante.com    US-CC-ES
 ```
 
+**Propriedade — Wantabrand.** Rodolfo Mattei confirmou que o domínio exato `wantabrand.com` é site próprio MGS ([decisão de 08/12/2026](https://discord.com/channels/1185714635991679006/1579566940211388467/1579841628007301120)). O domínio raiz é distinto de `finance.wantabrand.com` para fins de autorização. Este registro confirma propriedade; não cadastra publisher na Smart Bidding nem concede acesso ao Ares ou permissão sobre quizzes. O escopo operacional do Ares é definido em [`context/ares-asset-scope.md`](ares-asset-scope.md).
+
 ### Games — GAME
 
 ```text
