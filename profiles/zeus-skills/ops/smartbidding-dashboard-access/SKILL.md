@@ -22,7 +22,7 @@ Use for SB dashboard access, Auth0/BotGuard troubleshooting, Messenger Page/Broa
 - Treat `/campaigns/Messenger` as credential-bearing too: Page rows can contain `PASSWORD`. Project explicit operational fields before saving backups, checkpoints or diagnostics; never serialize whole rows or print response samples.
 - For bounded `/report/performance_per_campaigns` readbacks, preserve the approved ISO request dates/currency and check every returned `PUBLISHER`, `DOMAIN` and `DATE` before saving. This endpoint can return the preceding calendar day despite the requested start: exclude and count date spillover, retain the approved window, and do not invent a timezone root cause. Reject unrelated publisher identities rather than leaking them into the report.
 - Preserve native report fields such as `INVESTIMENT` (provider spelling), campaign/account names, `UTM_ADGROUP`, impressions and clicks in a scalar allowlist projection. Do not sum revenue/session fields without establishing row grain. `VERTICAL=app/game` alone does not establish SHEIN; explicit name/tracking evidence and positive delivery are separate findings, while empty reports or no SHEIN string do not prove historical absence.
-- For screenshot-only publisher reconciliation, resolve the exact company heading and every visible label against live SB identity fields; a company group is not a site alias. If Rodolfo has explicitly authorized those targets, reconcile the exact finite set across the positive publisher snapshot, Ares asset/domain overrides and executable company guard, then test local projection and negative cases. Never add unseen siblings or other companies, infer SHEIN from registration, widen Atena/Meta, or claim that documentation alone recovered the blocked lookup.
+- For publisher reconciliation, including screenshots and domain refusals, match the exact host in the live publisher `url` and tie it to `companyId` and `publisherId` before changing any scope. A root host, subdomain, publisher label and company heading are not interchangeable. Check coverage of the authorized companies; the Ares `/company` projection is a local guard, not live catalog evidence. An unmatched host is absent only from the verified catalog scope, not necessarily from MGS ownership. Reconcile only the exact set covered by current authority across the positive publisher snapshot, Ares asset/domain overrides and executable company guard, then test the local projection and negative cases. Never enroll siblings, widen Atena/Meta, or claim that documentation recovered the blocked action.
 
 ## Audit delivery and acceptance
 
@@ -66,7 +66,7 @@ Completion criterion: only the procedure and evidence required for the current a
 - **Purpose → Messenger Navigation Route** → `references/route-pack-02.md`
 - **Page tab → Cadastrar página Bot/DTR ausente na Smart Bidding** → `references/route-pack-03.md`
 - **Page tab → Page restriction workflow for purple/template-error cleanup** → `references/route-pack-04.md`
-- **Broadcast Template tab → Internal API Notes** → `references/route-pack-05.md`
+- **Broadcast Template tab / live publisher catalog by exact host** → `references/route-pack-05.md`
 - **Runtime Caveats → DTR page lead scan for Bot pages missing in SB** → `references/route-pack-06.md`
 - **Runtime Caveats** → `references/route-pack-07.md`
 - **Do / Don't → Broadcast Template Import/Replacement Pattern** → `references/route-pack-08.md`
