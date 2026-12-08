@@ -3,17 +3,128 @@ from __future__ import annotations
 import json
 import hashlib
 from pathlib import Path
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 SHEIN_ROOT = Path('/root/mgs-agent/data/ares/meta-ads/state')
 POLICY_ROOT = SHEIN_ROOT.parent / 'policies'
+WEEKLY = 'shein-campaign-creation-weekly'
+WEEKLY_SCRIPT = f'ares/{WEEKLY}-cron.py'
+WEEKLY_THREAD = '1565084013763371009'
+WEEKLY_BOT = '1508864261504630925'
+NY = ZoneInfo('America/New_York')
 REPORTS = {
     'ares/shein-daily-cron.py': ('shein-daily-report', None, 36 * 3600),
     # 23:31 -> 09:32 is a deliberate overnight gap, including DST variation.
     'ares/shein-intraday-cron.py': ('shein-intraday-report', None, 12 * 3600),
     'ares/shein-campaign-creation-cron.py': ('shein-campaign-creation-daily', 36, 36 * 3600),
 }
+
+
+def weekly_slot(now):
+    """Return the report week and most recent scheduled Monday fire in Eastern."""
+    local = datetime.fromtimestamp(now, NY)
+    fire = local.replace(hour=7, minute=2, second=0, microsecond=0) - timedelta(days=local.weekday())
+    if local < fire:
+        fire -= timedelta(days=7)
+    return (fire.date() - timedelta(days=7)).isoformat(), fire
+
+
+def weekly_receipt(home, policy_root, week, now):
+    """Check the canonical frozen weekly inputs, counts and exact Discord intent."""
+    def read(path):
+        value = json.loads(path.read_text())
+        if not isinstance(value, dict):
+            raise ValueError('invalid weekly receipt object')
+        return value
+
+    def require(condition):
+        if not condition:
+            raise ValueError('incomplete or mismatched weekly receipt')
+
+    def ts(value):
+        value = datetime.fromisoformat(value)
+        require(value.tzinfo is not None)
+        return value.timestamp()
+
+    def snowflake(value):
+        return isinstance(value, str) and value.isascii() and value.isdecimal()
+
+    policy = read(policy_root / f'{WEEKLY}.json')
+    require(policy.get('enabled') is True and policy.get('authorized_by_discord_id') == '344196393512075265'
+            and policy.get('authorization_message_id') == '1575049871080030280'
+            and policy.get('source_thread_id') == policy.get('destination_thread_id') == WEEKLY_THREAD
+            and policy.get('mode') == 'read_only_meta_discord_reports_only'
+            and policy.get('schedule') == '2 7 * * 1' and policy.get('publication_time') == [7, 2]
+            and policy.get('timezone') == NY.key and policy.get('meta_writes') is False and policy.get('sheet_writes') is False)
+    expected = policy['expected_account_count']
+    selection = read(policy_root / Path(policy['approved_selection']).name)
+    require(selection.get('authorization_message_id') == policy['scope_expansion_authorization_message_id'])
+    approved = selection['accounts']
+    ids = {a['account_id'] for a in approved}
+    require(type(expected) is int and len(approved) == len(ids) == expected and expected > 0 and all(map(snowflake, ids)))
+
+    day = date.fromisoformat(week)
+    require(day.isoformat() == week and day.weekday() == 0)
+    start = datetime(day.year, day.month, day.day, tzinfo=NY)
+    end = start + timedelta(days=7)
+    fire = end.replace(hour=7, minute=2).timestamp()
+    directory = home / week
+    path = directory / 'run.json'
+    run, snapshot, counts, delivery, intent = (
+        read(directory / name) for name in ('run.json', 'snapshot.json', 'counts.json', 'delivery.json', 'outbox.json')
+    )
+    require(snapshot.get('start') == start.isoformat()
+            and snapshot.get('cutoff') == (end - timedelta(microseconds=1)).isoformat())
+    signature = [{'id': a['account_id'], 'name': a['name'], 'manager': a['manager_code']}
+                 for a in sorted(approved, key=lambda a: (a['manager_code'], a['name']))]
+    require(snapshot.get('selection_signature') == hashlib.sha256(json.dumps(signature, sort_keys=True).encode()).hexdigest())
+    accounts = snapshot['accounts']
+    require(len(accounts) == expected and all(a.get('complete') is True and a.get('identity_verified') is True for a in accounts))
+    require({(a['account_id'], a['name'], a['manager_code'], a['manager']) for a in accounts}
+            == {(a['account_id'], a['name'], a['manager_code'], a['manager_name']) for a in approved})
+    campaigns = [c for a in accounts for c in a['campaigns']]
+    require(all(c['account_id'] == a['account_id'] for a in accounts for c in a['campaigns']))
+    require(len(campaigns) == len({c['id'] for c in campaigns}) == run.get('observed_total') == counts.get('observed_total')
+            and all(snowflake(c['id']) and start.timestamp() <= ts(c['created_time']) < end.timestamp() for c in campaigns))
+    require(run.get('status') == 'complete' and counts.get('complete') is True
+            and run.get('complete_accounts') == counts.get('complete_accounts') == expected
+            and run.get('meta_writes') == run.get('sheet_writes') == 0)
+    complete = ts(run['completed_at'])
+    require(fire <= ts(snapshot['completed_at']) <= ts(intent['started_at']) <= ts(intent['verified_at']) <= complete <= now)
+    for name in ('failure.json', 'recovery-failure.json'):
+        failure = directory / name
+        if failure.exists():
+            require(ts(read(failure)['at']) < complete)
+
+    content = intent['content']
+    digest = hashlib.sha256(content.encode()).hexdigest()
+    key = 'weekly-' + week
+    nonce = str(int(hashlib.sha256((key + digest).encode()).hexdigest()[:15], 16))
+    mid = intent.get('message_id')
+    require(intent.get('key') == key and intent.get('nonce') == nonce and intent.get('sha256') == digest
+            and content == (directory / 'report.md').read_text().removesuffix('\n')
+            and intent.get('status') == delivery.get('status') == 'GET_VERIFIED'
+            and intent.get('thread_id') == delivery.get('thread_id') == WEEKLY_THREAD
+            and snowflake(mid) and mid == delivery.get('message_id'))
+    return path, {'period_start': week, 'thread_id': WEEKLY_THREAD, 'message_id': mid,
+                  'sha256': digest, 'content': content, 'completed_at': complete, 'accounts': expected,
+                  'campaigns': len(campaigns)}
+
+
+def weekly_health(now, log_mtime, root, policy_root):
+    week, fire = weekly_slot(now)
+    try:
+        _, receipt = weekly_receipt(root / WEEKLY, policy_root, week, now)
+        if receipt['completed_at'] + 5 < log_mtime:
+            return ('ERROR', f'weekly period={week}; producer log newer than the verified receipt')
+    except (OSError, ValueError, TypeError, KeyError, AttributeError):
+        directory = root / WEEKLY / week
+        if (now < fire.timestamp() + 900 and log_mtime < fire.timestamp()
+                and not any((directory / name).exists() for name in ('failure.json', 'recovery-failure.json', 'run.json'))):
+            return ('WARMUP', f'weekly period={week}; awaiting its original scheduled delivery')
+        return ('ERROR', f'weekly period={week}; exact complete/GET_VERIFIED receipt absent or invalid')
+    return ('OK', f"verified weekly receipt period={week} accounts={receipt['accounts']} message={receipt['message_id']}; cadence unchanged")
 
 
 def policy_report_count(directory, policy_root):
@@ -100,6 +211,8 @@ def daily_recovery_receipt(home, attempt, expected):
 
 
 def report_health(script, now, log_mtime=0, root=None, policy_root=None):
+    if script == WEEKLY_SCRIPT:
+        return weekly_health(now, log_mtime, Path(root or SHEIN_ROOT), Path(policy_root or POLICY_ROOT))
     if script not in REPORTS:
         return None
     root = Path(root or SHEIN_ROOT)

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
 import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
+from mgs_report_scheduler_health import WEEKLY, WEEKLY_SCRIPT, WEEKLY_BOT, weekly_receipt, weekly_slot
 
 
 class ScopeBlocked(RuntimeError):pass
@@ -32,6 +33,11 @@ FULL_DR_MISSING_OPERATION='4e7bbebc14436be93b366e26'
 FULL_DR_MISSING_ALERT='1577984018836754493'
 FULL_DR_MISSING_SLOT='2026-12-03T04:15:00-05:00'
 FULL_DR_MISSING_CONTRACT='c6127586210aaa2a260e37101c838afc2177211756b2f35b7b9ace9c074a3498'
+WEEKLY_SOURCE='producer:'+WEEKLY_SCRIPT
+WEEKLY_RECOVERY='480c917afcf5f7a0c6d0550b'
+WEEKLY_RECOVERY_PERIOD='2026-11-23'
+WEEKLY_RECOVERY_MESSAGE='1578227707597033473'
+WEEKLY_FAILURE_AT='2026-11-30T07:02:26.808127-05:00'
 
 
 def completion_scope_matches(source, observation, *, operation=None, alert_id=None):
@@ -40,6 +46,13 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
         return False
     if operation==dr_sla.KEY or (alert_id or source.get('alert_id'))==dr_sla.ALERT:
         return dr_sla.qualifies(observation)
+    if operation==WEEKLY_RECOVERY or source.get('script')==WEEKLY_SCRIPT:
+        receipt=observation.get('receipt')
+        return bool(observation.get('target')==WEEKLY_SOURCE and operation
+                    and isinstance(receipt,dict) and receipt.get('kind')=='shein_weekly_exact_delivery'
+                    and receipt.get('operation')==operation and receipt.get('get_verified') is True
+                    and (operation!=WEEKLY_RECOVERY or
+                         (receipt.get('period_start'),receipt.get('message_id'))==(WEEKLY_RECOVERY_PERIOD,WEEKLY_RECOVERY_MESSAGE)))
     if operation in watchdog.SCOPE or (alert_id or source.get('alert_id'))==watchdog.ALERT:
         receipt=observation.get('receipt')
         return bool(observation.get('target')==watchdog.SCOPE.get(operation or '',watchdog.ALERT_SOURCE)
@@ -266,6 +279,8 @@ def original_active(source):
     if source.get('kind')=='producer':
         name=Path(str(source.get('script',''))).name
         names={name,name[:-3]+'.py' if name.endswith('.sh') else name}
+        if source.get('script')==WEEKLY_SCRIPT:
+            names.add(WEEKLY+'.py')  # The wrapper execs the runner in-place.
         # A resolver observing itself runs below its own cron flock. That
         # ancestor is its lock owner, not a second producer. Exempt only
         # proven flock ancestors when this process executes the same target;
@@ -381,6 +396,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
             q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now));continue
         matching_scope=completion_scope_matches(source,obs,operation=row['key'])
+        if row['source_key']==WEEKLY_SOURCE and source.get('script')!=WEEKLY_SCRIPT:matching_scope=False
         if matching_scope and verified_observation(obs) and float(obs.get('at',0))>=row['created']:
             # Confirmed producer readback, never just the worker's final wording.
             q.complete(row['key'],obs,now=now)
@@ -409,6 +425,9 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         elif previous=='verifying':mode='verify_only'
         if row['key']==dr_sla.KEY and source.get('alert_id')==dr_sla.ALERT and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # SLA diagnosis does not authorize another full backup.
+        if row['source_key']==WEEKLY_SOURCE and mode in ('resume_safe','reconcile_first'):
+            if row['key']==WEEKLY_RECOVERY or weekly_slot(row['created'])[0]!=weekly_slot(clock())[0]:
+                mode='verify_only'  # Never rerun a relative-date wrapper for a different week.
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
@@ -560,6 +579,50 @@ def reconcile_dr_sla(q, observations, original_message, get_notice, *, active=or
                 observation='Pendente: aguardar execução nativa do backup completo, recibo no Drive e aviso canônico de recuperação SLA. Não repetir o backup histórico.')
 
 
+def reconcile_shein_weekly(q, observations, get_message, *, active=original_active, base=BASE, now=None):
+    """Upgrade local producer telemetry to an exact-occurrence live GET for an open row only."""
+    now=time.time() if now is None else now
+    row=next((r for r in q.open() if r['source_key']==WEEKLY_SOURCE),None)
+    if not row or row['owner'] or row['state'] in ('running','blocked_decision','waiting_human') or row['due']>now:
+        return
+    source=json.loads(row['source'])
+    if source.get('kind')!='producer' or source.get('script')!=WEEKLY_SCRIPT:
+        return
+    source['continuity_key']=row['key']
+    if active(source):return
+    historical=row['key']==WEEKLY_RECOVERY
+    week,fire=weekly_slot(row['created'])
+    state=base/'data/ares/meta-ads/state'/WEEKLY
+    try:
+        if historical:
+            week=WEEKLY_RECOVERY_PERIOD
+            failure=json.loads((state/week/'failure.json').read_text())
+            if failure.get('at')!=WEEKLY_FAILURE_AT or failure.get('status')!='FAILED_RESUMABLE':return
+            earliest=epoch(WEEKLY_FAILURE_AT)
+        else:
+            # A later green week cannot certify this occurrence, and a fresh
+            # failure marker for the same week outranks an older receipt.
+            earliest=max(fire.timestamp(),row['created'])
+        _,receipt=weekly_receipt(state,state.parent.parent/'policies',week,now)
+        if receipt['completed_at']<earliest:return
+        if historical and receipt['message_id']!=WEEKLY_RECOVERY_MESSAGE:return
+        # For the latest week, transport success must not conceal a newer
+        # error detected by the monitor (including a wrapper-level failure).
+        if week==weekly_slot(now)[0] and not verified_observation(observations.get(WEEKLY_SOURCE)):return
+        message=get_message(receipt['thread_id'],receipt['message_id'])
+        if (message.get('id')!=receipt['message_id'] or message.get('channel_id')!=receipt['thread_id']
+                or message.get('author',{}).get('id')!=WEEKLY_BOT or message.get('content')!=receipt['content']):return
+        # Re-read the journal after the network boundary; author and payload
+        # must still describe the same canonical occurrence.
+        if active(source) or weekly_receipt(state,state.parent.parent/'policies',week,now)[1]!=receipt:return
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError):
+        return
+    receipt.pop('content')
+    receipt.update(kind='shein_weekly_exact_delivery',operation=row['key'],get_verified=True)
+    observations[WEEKLY_SOURCE]={'status':'OK','verified':True,'target':WEEKLY_SOURCE,'at':now,
+                                 'source':source,'receipt':receipt}
+
+
 def main(resolver):
     parser=argparse.ArgumentParser();parser.add_argument('--dry-run',action='store_true');parser.add_argument('--init',action='store_true');parser.add_argument('--limit',type=int,default=50);args=parser.parse_args()
     observations,inventory=collect()
@@ -638,6 +701,10 @@ def main(resolver):
         reconcile_watchdog(q,observations,watchdog_receipt,active=original_active,
                            failure_message=indexed.get(watchdog.ALERT))
         reconcile_dr_sla(q,observations,indexed.get(dr_sla.ALERT),watchdog_receipt,active=original_active)
+        def weekly_message(channel,mid):
+            status,message=resolver.discord_api(token,'GET',f'/channels/{channel}/messages/{mid}')
+            return message if status==200 else {}
+        reconcile_shein_weekly(q,observations,weekly_message)
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)
