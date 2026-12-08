@@ -1190,6 +1190,30 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "shein-weekly-observer-recovery-480c917afcf5f7a0c6d0550b",
+      "agent": "zeus",
+      "type": "continuity-observer-correction",
+      "status": "observer_canary_validated_original_queue_owner_preserved",
+      "authority_message_ids": ["1569193434189668453", "1575049871080030280"],
+      "thread_id": "1565084013763371009",
+      "producer": "ares/shein-campaign-creation-weekly-cron.py",
+      "paths": ["/root/mgs-agent/scripts/mgs_report_scheduler_health.py", "/root/mgs-agent/scripts/mgs_automation_supervisor.py", "/root/mgs-agent/tests/test_shein_weekly_observer.py", "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/shein-daily-and-intraday-reports.md"],
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/480c917afcf5f7a0c6d0550b/recovery-evidence.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/480c917afcf5f7a0c6d0550b/observer-backup",
+      "validation": {
+        "original_period": "2026-11-23",
+        "original_report_get_verified": "1578227707597033473",
+        "latest_period": "2026-11-30",
+        "latest_report_get_verified": "1579468673372913748",
+        "accounts_per_period": 38,
+        "regression_tests_passed": 58,
+        "report_infra_get_verified": "1579834200650162239",
+        "business_writes": 0,
+        "cron_changed": false,
+        "independent_production_queue_close": "Existing natural supervisor; no manual transition"
+      }
+    },
+    {
       "id": "atena-seo245-pt-seven-critical-css-1578597173397037057",
       "agent": "atena",
       "type": "wordpress-theme-scoped-css",
@@ -81809,8 +81833,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 45772,
-      "modified_at": "2026-12-03T17:09:07-05:00"
+      "size_bytes": 50233,
+      "modified_at": "2026-12-08T07:15:21-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -81964,8 +81988,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_report_scheduler_health.py",
-      "size_bytes": 8205,
-      "modified_at": "2026-11-14T08:17:12-05:00"
+      "size_bytes": 14875,
+      "modified_at": "2026-12-08T07:15:33-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_restart_attribution.py",

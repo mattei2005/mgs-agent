@@ -583,7 +583,9 @@ def reconcile_shein_weekly(q, observations, get_message, *, active=original_acti
     """Upgrade local producer telemetry to an exact-occurrence live GET for an open row only."""
     now=time.time() if now is None else now
     row=next((r for r in q.open() if r['source_key']==WEEKLY_SOURCE),None)
-    if not row or row['owner'] or row['state'] in ('running','blocked_decision','waiting_human') or row['due']>now:
+    if not row or row['owner'] or row['state'] in ('running','blocked_decision','waiting_human'):
+        return
+    if row['due']>now and not (row['state']=='verifying' and row['cause']=='verifying'):
         return
     source=json.loads(row['source'])
     if source.get('kind')!='producer' or source.get('script')!=WEEKLY_SCRIPT:

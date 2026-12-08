@@ -210,7 +210,7 @@ def daily_recovery_receipt(home, attempt, expected):
     return path, completion
 
 
-def report_health(script, now, log_mtime=0, root=None, policy_root=None):
+def report_health(script, now, log_mtime: float=0, root=None, policy_root=None):
     if script == WEEKLY_SCRIPT:
         return weekly_health(now, log_mtime, Path(root or SHEIN_ROOT), Path(policy_root or POLICY_ROOT))
     if script not in REPORTS:

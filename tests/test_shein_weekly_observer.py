@@ -8,9 +8,9 @@ from unittest.mock import Mock, patch
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-import mgs_automation_supervisor as supervisor
-from mgs_automation_continuity import Queue
-from mgs_report_scheduler_health import NY, WEEKLY, WEEKLY_BOT, WEEKLY_SCRIPT, WEEKLY_THREAD, report_health, weekly_slot
+from scripts import mgs_automation_supervisor as supervisor
+from scripts.mgs_automation_continuity import Queue
+from scripts.mgs_report_scheduler_health import NY, WEEKLY, WEEKLY_BOT, WEEKLY_SCRIPT, WEEKLY_THREAD, report_health, weekly_slot
 
 
 def stamp(value):
@@ -76,8 +76,10 @@ class WeeklyObserverTests(TestCase):
                                                'verified_at': (complete - timedelta(seconds=1)).isoformat()})
         (directory / 'report.md').write_text(text + '\n')
 
-    def health(self, now=None, log=0):
-        return report_health(WEEKLY_SCRIPT, self.now if now is None else now, log, self.root, self.policies)
+    def health(self, now=None, log=0.0):
+        result = report_health(WEEKLY_SCRIPT, self.now if now is None else now, log, self.root, self.policies)
+        assert result is not None
+        return result
 
     def get(self, channel, mid):
         week = {self.old_id: self.old, self.latest_id: self.latest}[mid]
@@ -85,10 +87,12 @@ class WeeklyObserverTests(TestCase):
 
     def row(self, q, *, historical=True, created=None):
         row = q.enqueue(supervisor.WEEKLY_SOURCE, self.source, 'unhealthy_observation', now=created or self.now - 1)
+        assert row is not None
         if historical:
             # The production key was derived by Queue at the actual admission time.
             q.db.execute('UPDATE requests SET key=? WHERE key=?', (supervisor.WEEKLY_RECOVERY, row['key']))
-            return q.get(supervisor.WEEKLY_RECOVERY)
+            row = q.get(supervisor.WEEKLY_RECOVERY)
+            assert row is not None
         return row
 
     def observations(self):
@@ -160,7 +164,9 @@ class WeeklyObserverTests(TestCase):
         runner = Mock(return_value='Pendente: recibo da semana original ausente.')
         supervisor.drive(q, obs, runner, Mock(), lambda _: False, Mock(), now=self.now)
         self.assertEqual(runner.call_args.args[1], 'verify_only')
-        self.assertNotEqual(q.get(row['key'])['state'], 'completed_validated')
+        saved = q.get(row['key'])
+        assert saved is not None
+        self.assertNotEqual(saved['state'], 'completed_validated')
 
     def test_supervisor_main_closes_exact_historical_request_without_a_runner(self):
         path = self.base / 'q.sqlite3'
@@ -185,6 +191,7 @@ class WeeklyObserverTests(TestCase):
         q = Queue(path)
         self.addCleanup(q.close)
         row = q.get(supervisor.WEEKLY_RECOVERY)
+        assert row is not None
         self.assertEqual(row['state'], 'completed_validated')
         self.assertTrue(json.loads(row['evidence'])['receipt']['get_verified'])
         self.assertEqual(json.loads(row['evidence'])['receipt']['period_start'], self.old)
