@@ -15780,6 +15780,23 @@
       "updated_at": "2026-11-18T14:57:43+00:00"
     },
     {
+      "canonical_key": "storage.review47.1579977370226528267.recovery",
+      "canonical_source": "/root/.hermes/profiles/zeus/artifacts/storage-review-1579977370226528267/retirement-manifest.json",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-08T22:13:56+00:00",
+      "id": "STORAGE-REVIEW47-RECOVERY-1579977370226528267",
+      "kind": "source",
+      "owner": "zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Recuperação lossless do lote47 preparado;arquivo e30provedores protegidos",
+      "updated_at": "2026-12-08T22:13:56+00:00"
+    },
+    {
       "canonical_key": "team.icaro.identity",
       "canonical_source": "context/team.md",
       "consumers": [
@@ -19333,5 +19350,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T14:14:34+00:00"
+  "updated_at": "2026-12-08T22:13:56+00:00"
 }

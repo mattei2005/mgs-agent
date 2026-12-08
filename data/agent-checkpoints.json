@@ -2392,6 +2392,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1579982949015625819",
+      "next_step": "Nenhuma ação pendente; não reenviar. Campanhas e agendas preservadas.",
+      "objective": "Sete Intradays SHEIN G006 com resumo financeiro individual; somente leitura",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1579982949015625819/final-reconciliation.json",
+      "state": "concluído: 7 relatórios, 169 campanhas, 47 partes e 7 resumos conferidos no discord; arquivo validado, zero writes meta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-08T22:13:50+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -6474,12 +6484,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lote1252 confirmado1579876166427476081 eexecutado uma vez;1252ausentes,1993nós/10fontespreservados,1252RAMpós/GNUtarindependente/antirreplayPASS.3PIDs+GAMiguais. Deltaimediato3,7894GiB;líquidocontabilizado2,1924GiB. REPORT1579878384627089439relido. Gate1252superado;NUNCArepetirapply. Arquivo/map/reader são recuperação obrigatória. Continuarqualificaçãofuncionaldasexceções eprevenção jáautorizadas;26raízes não certificadas comoinúteis/indispensáveis e5cachespausados fora. SemnovoContinuegenérico porfamília,semnovo descarte/cronimplícito,semworkerbackground.",
-      "objective": "Saneamento consolidado e prevenção,sem propostas seriadas porfamília.",
+      "next_step": "Confirmação crítica47 ainda não recebida. Manifesto6c958718ea6ca5fda85c78a21766ccef3e2542a5bc071f24670e5c5ee9982112;42duplicatas+3snapshot+2JSONL,~0.53GiBlíquidos,47RAM/21testesPASS. Preservararquivo/30provedores/441nós. 26famílias classificadas,20raízes retidas com razões,5caches fora; não pedirContinue porfamília. Após confirmação nativa e preflight inalterado executar gate47 uma vez;nenhuma ativação automática inferida. 1252/95/86fechados. Prevenção27testesnovos/9dumpsreais;7remotoscomprova/2aposentadosautorizados,9preservados;falta integração/ativação posteriorseparada. Semworkerbackground.",
+      "objective": "Saneamento consolidado eprevenção porprodutor",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "consolidated1252_completed_remaining_functional_review_prevention_open",
+      "state": "review26_classified_lossless47_gate_pending_prevention_candidate_inactive",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-08T15:12:40+00:00"
+      "updated_at": "2026-12-08T22:13:56+00:00"
     },
     {
       "agent": "zeus",
@@ -6514,12 +6524,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-PREVENTION-1579499689802338305",
-      "next_step": "CandidatoGAMcacheporSHA256+hardlinks10testes sintéticos;evitarepetiçõesiguais,nãodumpsdiáriosdistintos(8/8). Avaliador16testes reaisemleitura/fixtures;reusarmonitores5min/2h,nãocria cron. Revisão7diaslocal/30remoto/min2sets são proposta,não retençãoativa. Deploy/canárioprodutivo/recorrência e qualquernovadestruição exigem escopo/autoridade próprios;preservarfluxoGAMatual.",
-      "objective": "Preparar prevenção porprodutor semconfundir simulaçãocomimplantação.",
-      "source": "reports/storage-media-prevention-review-1579499689802338305.md",
-      "state": "candidate_tested_not_deployed",
+      "next_step": "27testesv2PASS,9hashesdistintoslocais/7remotoshash+catálogo/2retiradosautorizados. Proposta7dias+2completosdistintos preserva9/9. Funçãobackupcandidata mockada:1fetch/2runs+hardlink,ASTremotoigual. Nãoimplantado;semcron/deploy/canárioprodutivo. Integrar/ativar sóapós saneamento e gatepróprio;não confundir dedupe de iguais com limites deversõesdistintas.",
+      "objective": "Prepararprevenção porprodutor preservandohistórico/recuperação",
+      "source": "reports/storage-review-1579977370226528267.md",
+      "state": "candidate_real_inputs_and_function_tested_not_deployed",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-07T14:47:53+00:00"
+      "updated_at": "2026-12-08T22:13:56+00:00"
     },
     {
       "agent": "zeus",
@@ -6564,12 +6574,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-REVIEW-1579977370226528267",
-      "next_step": "Resolver consumidores/fechamento/recuperação por família; exercitar candidato GAM em isolamento e dados reais somenteleitura; entregar decisão única.5caches fora,1252encerrado,semworker.",
-      "objective": "Concluir qualificação consolidada das26exceções e testes de prevenção sem exclusão ou ativação.",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "foreground_review_in_progress",
+      "next_step": "Confirmação crítica47 ainda não recebida. Manifesto6c958718ea6ca5fda85c78a21766ccef3e2542a5bc071f24670e5c5ee9982112;42duplicatas+3snapshot+2JSONL,~0.53GiBlíquidos,47RAM/21testesPASS. Preservararquivo/30provedores/441nós. 26famílias classificadas,20raízes retidas com razões,5caches fora; não pedirContinue porfamília. Após confirmação nativa e preflight inalterado executar gate47 uma vez;nenhuma ativação automática inferida. 1252/95/86fechados.",
+      "objective": "Revisão26 e preparo consolidado47; prevenção testada semativação",
+      "source": "reports/storage-review-1579977370226528267.md",
+      "state": "prepared_validated_awaiting_exact47_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-08T21:47:11+00:00"
+      "updated_at": "2026-12-08T22:13:56+00:00"
     },
     {
       "agent": "zeus",
@@ -14308,5 +14318,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-08T21:47:11+00:00"
+  "updated_at": "2026-12-08T22:13:56+00:00"
 }
