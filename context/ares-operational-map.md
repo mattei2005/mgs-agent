@@ -163,12 +163,12 @@ shein-g006                         1548150155184701440   Rodolfo, Nicolas, Geizi
 - Esta declaração registra conta, gestor e destino: não solicita campanha imediata, ativação, budget, cron, permissão, credencial ou migração de rotinas. Cada execução futura exige pedido e gates próprios. O alcance de gestão de campanhas vale somente para esta thread; não altera outras rotas.
 - Evidência Discord: GET da thread e leitura das mensagens `1569763937120026715` (título informado por Rodolfo) e `1569764042715955253` (confirmação anterior do Ares). A nova decisão acima explicita o ID da conta e prevalece sobre a confirmação anterior sem ID.
 
-### Escopo exclusivo — Yolokfx Conta 08 G006 Criação
+### Escopo exclusivo — Yolokfx Conta 08 G006 Campanhas
 
-- Por decisão explícita de Rodolfo Mattei na mensagem `1570858078738583674`, reafirmada na Diretoria `1570858581945876672`, a thread `1570857869790945455`, pai `1548150155184701440` (G006/Nicolas), é exclusiva para criação de campanhas da conta `Yolokfx-US-SHEIN-EN-08-G006`, ID literal `1663268201836138`.
+- Por decisão explícita de Rodolfo Mattei em `1579840507968749630`, a thread `1570857869790945455`, pai `1548150155184701440` (G006/Nicolas), é o destino para assuntos e pedidos de Campaign Ops da conta `Yolokfx-US-SHEIN-EN-08-G006`, ID literal `1663268201836138`, exceto relatórios. A decisão substitui a restrição a criação de `1570858078738583674` (reafirmada em `1570858581945876672`), sem alterar as demais threads ou a autoridade vigente da operação.
 - Fonte canônica: `data/ares/discord/thread-scopes/1570857869790945455.json`. Mensagem e pai autenticados por leitura Discord; checker corporativo confirmou `allowed=true` na BM Digital Trust. Nome informado pelo usuário, não identidade live confirmada pela Meta.
 - Preservar título manual `🎯Yolokfx Conta 08 Criar Camp`; o vínculo é pelo ID da thread, não pela referência anterior incorreta à Conta 02. Não herdar configuração, fontes ou parâmetros da conta 02, misturar outras contas nem usar esta conversa como rota de relatórios.
-- A declaração registra destino e escopo; não solicita campanha imediata, budget, cron, permissão ou credencial. Execução futura exige pedido próprio e preflight/readback da conta exata. A rota de relatórios da mesma conta é a thread `1570858183700910221`, definida separadamente abaixo; nenhum cron foi ativado por esta declaração.
+- Criação, duplicação, clone, otimização, pausa, reativação, orçamento e programação desta conta podem ser tratados nesta thread, sob os gates do contrato SHEIN. A correção de escopo não executa nem retoma pedidos anteriores. Relatórios permanecem na thread `1570858183700910221`, sem mudança de cron ou destino.
 
 ### Escopo exclusivo — Yolokfx Conta 08 G006 Relatórios
 
