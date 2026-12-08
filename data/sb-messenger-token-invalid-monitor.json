@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    747655,
     747676,
     747697,
     748289,
@@ -1029,7 +1028,8 @@
     801635,
     801659,
     801683,
-    801708
+    801708,
+    802000
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -3723,9 +3723,9 @@
     "digital-trust|infinitynexx|26|1604": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-07T20:03:13.000Z",
+        "created_at": "2026-12-08T20:04:53.000Z",
         "domain": "infinitynexx",
-        "notification_id": 799642,
+        "notification_id": 802000,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 14,
@@ -3754,7 +3754,8 @@
         792080,
         794737,
         797295,
-        799642
+        799642,
+        802000
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -8088,54 +8089,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-08T14:57:10-05:00",
+  "last_check": "2026-12-08T15:12:11-05:00",
   "last_delivery": {
-    "at": "2026-12-08T07:12:45-05:00",
+    "at": "2026-12-08T15:12:11-05:00",
     "cursor_ids": [
-      800688,
-      800844,
-      800868,
-      800892,
-      800915,
-      800939,
-      800963,
-      800988,
-      801011,
-      801035,
-      801059,
-      801083,
-      801107,
-      801131,
-      801155,
-      801180,
-      801203,
-      801227,
-      801253,
-      801277,
-      801299,
-      801323,
-      801349,
-      801372,
-      801395,
-      801420,
-      801445,
-      801467,
-      801491,
-      801519,
-      801553,
-      801562,
-      801586,
-      801611,
-      801635,
-      801659,
-      801683,
-      801708
+      802000
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 801708,
+  "last_seen_id": 802000,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
