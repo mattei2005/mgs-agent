@@ -46,6 +46,11 @@
 - Exercite o wrapper real em `--validate-live` com zero publicação antecipada e zero hook de planilha. O modo de validação não pode chamar `update_creation_sheet`; confirme também a ausência de outbox, delivery e sheet-refresh no run real. Uma consulta das 38 contas valida seleção/coleta/renderização, não a entrega agendada nem a recuperação de um slot histórico.
 - Preserve horário, destino, nonce e outbox existentes; não amplie a planilha independente nem faça catch-up de datas antigas pela simples aprovação de novas contas. Registre separadamente a correção do produtor e o saldo histórico da fila, sem fechar o incidente antigo por um teste atual.
 
+## Semanal de campanhas novas — distinguir log velho de entrega faltante
+
+- O cron semanal do Ares pode concluir silenciosamente. Para saúde atual, use `mgs_report_scheduler_health.weekly_receipt` na semana de referência do último fire das 07h02 Eastern, não a idade de um log que só registra erros. Exija o período fechado, as identidades do manifesto aprovado, snapshot completo, contagens e outbox/delivery GET_VERIFIED com ID, nonce e hash. Um erro mais recente continua valendo; o recibo da semana anterior não cobre um novo slot. Não tocar nem acrescentar uma linha sintética de sucesso ao log para limpar o alarme.
+- Para fechar uma fila do semanal, o supervisor precisa fazer GET do ID exato de Ares na thread original e comparar o conteúdo com o intent congelado. Vincule alertas históricos de observador ao `failure.json` e ao recibo específicos, separando a saúde da semana recente da entrega histórica. Não repita coleta nem publicação já verificadas; após mudar a semana, o wrapper de data relativa não pode retomar o período anterior. Exercite o verificador e uma fila isolada e preserve a baixa e a comunicação com os executores originais.
+
 ## Expansão da planilha mensal de criações
 
 - Após aprovação específica da planilha, mantenha o mesmo spreadsheet ID,14abas,36células gestor/site e o gate00h15; 38contas não significam38células. Congele IDs/nomes/gestores da seleção e mantenha as36contas da baseline histórica separadas das duas inclusões.
