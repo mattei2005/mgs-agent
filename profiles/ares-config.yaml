@@ -1471,3 +1471,9 @@ mcp_servers:
     env:
       MGS_ADSPOWER_OPERATOR: ares
       MGS_ADSPOWER_THREAD_ID: '1517183244297179251'
+plugins:
+  enabled:
+    - hermes-mobile-app-connector
+  disabled: []
+_default_plugins_installed:
+  - hermes-mobile-app-connector

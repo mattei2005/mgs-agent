@@ -803,3 +803,9 @@ mcp_servers:
         - multi-execute
       resources: false
       prompts: false
+plugins:
+  enabled:
+    - hermes-mobile-app-connector
+  disabled: []
+_default_plugins_installed:
+  - hermes-mobile-app-connector
