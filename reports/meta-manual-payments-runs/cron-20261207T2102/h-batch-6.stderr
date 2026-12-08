@@ -4,3 +4,100 @@ computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission 
    Update with: cua-driver update
    Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.73.3
 
+computer_use capture failed
+Traceback (most recent call last):
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 332, in handle_computer_use
+    result = _dispatch(backend, action, args, fence=_fence, session_id=session_id or None)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 474, in _dispatch
+    res = spec.handler(backend, action, args, **(dict(delivery_mode=args.get("delivery_mode"), bring_to_front=bool(args.get("bring_to_front")))
+                                                 if spec.input else dict(fence=fence, session_id=session_id)))
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 402, in _do_capture
+    cap = backend.capture(mode=mode, app=args.get("app"), **{k: args[k] for k in ("pid", "window_id") if args.get(k) is not None})
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 338, in capture
+    self._capture_vision() if mode == "vision" else self._capture_window_state())
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 296, in _capture_window_state
+    gws_out = self._fetch_or_refetch(
+        "get_window_state", self._gws_args(), 30.0, "get_window_state", _gws_is_empty,
+        "cua-driver get_window_state returned an empty result over MCP (pid=%s window_id=%s); re-fetching via CLI "
+        "transport", self._active_pid, self._active_window_id)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 171, in _fetch_or_refetch
+    out = self._call_capture_tool(name, args)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 146, in _call_capture_tool
+    raise RuntimeError(f"cua-driver {name} failed"
+                       + (f": {message}" if isinstance(message, str) and message else ""))
+RuntimeError: cua-driver get_window_state failed: Error: get_window_state timed out after 4s (UIA provider unresponsive on hwnd 0xb04ea, class 'Chrome_WidgetWin_1'). Fallback options: (a) re-call this tool with a depth-limited scan (`max_elements` / `max_depth`) — if the tree stays unusable, act by pixel `click(x, y)` off the screenshot in the response; (b) if the target is a transient VCL / message-box dialog, send `press_key` with `delivery_mode:"foreground"` (SendInput) to fire the default accelerator (Esc / Enter / Y / N) without needing the tree.
+computer_use capture failed
+Traceback (most recent call last):
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 76, in <module>
+    print(json.dumps({'status':'blocked','reason':str(exc)[:180],'completed':len(results),'screenshot':pic,'run_dir':str(B)}),flush=True);sys.exit(2)
+      ^^^^^
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 28, in cap
+    last=call({'action':'capture','mode':'ax','pid':pid,'window_id':wid});assert not last.get('error'),str(last.get('error'))[:150]
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: capture failed: cua-driver get_window_state failed: Error: get_window_state timed out after 4s (UIA provider unresponsive on hwnd 0xb04ea, class 'Chro
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 332, in handle_computer_use
+    result = _dispatch(backend, action, args, fence=_fence, session_id=session_id or None)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 474, in _dispatch
+    res = spec.handler(backend, action, args, **(dict(delivery_mode=args.get("delivery_mode"), bring_to_front=bool(args.get("bring_to_front")))
+                                                 if spec.input else dict(fence=fence, session_id=session_id)))
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 402, in _do_capture
+    cap = backend.capture(mode=mode, app=args.get("app"), **{k: args[k] for k in ("pid", "window_id") if args.get(k) is not None})
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 338, in capture
+    self._capture_vision() if mode == "vision" else self._capture_window_state())
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 296, in _capture_window_state
+    gws_out = self._fetch_or_refetch(
+        "get_window_state", self._gws_args(), 30.0, "get_window_state", _gws_is_empty,
+        "cua-driver get_window_state returned an empty result over MCP (pid=%s window_id=%s); re-fetching via CLI "
+        "transport", self._active_pid, self._active_window_id)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 171, in _fetch_or_refetch
+    out = self._call_capture_tool(name, args)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 146, in _call_capture_tool
+    raise RuntimeError(f"cua-driver {name} failed"
+                       + (f": {message}" if isinstance(message, str) and message else ""))
+RuntimeError: cua-driver get_window_state failed: Error: get_window_state timed out after 4s (UIA provider unresponsive on hwnd 0xb04ea, class 'Chrome_WidgetWin_1'). Fallback options: (a) re-call this tool with a depth-limited scan (`max_elements` / `max_depth`) — if the tree stays unusable, act by pixel `click(x, y)` off the screenshot in the response; (b) if the target is a transient VCL / message-box dialog, send `press_key` with `delivery_mode:"foreground"` (SendInput) to fire the default accelerator (Esc / Enter / Y / N) without needing the tree.
+computer_use capture failed
+Traceback (most recent call last):
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 76, in <module>
+    print(json.dumps({'status':'blocked','reason':str(exc)[:180],'completed':len(results),'screenshot':pic,'run_dir':str(B)}),flush=True);sys.exit(2)
+      ^^^^^
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 28, in cap
+    last=call({'action':'capture','mode':'ax','pid':pid,'window_id':wid});assert not last.get('error'),str(last.get('error'))[:150]
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: capture failed: cua-driver get_window_state failed: Error: get_window_state timed out after 4s (UIA provider unresponsive on hwnd 0xb04ea, class 'Chro
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 86, in <module>
+SystemExit: 2
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 332, in handle_computer_use
+    result = _dispatch(backend, action, args, fence=_fence, session_id=session_id or None)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 474, in _dispatch
+    res = spec.handler(backend, action, args, **(dict(delivery_mode=args.get("delivery_mode"), bring_to_front=bool(args.get("bring_to_front")))
+                                                 if spec.input else dict(fence=fence, session_id=session_id)))
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/tool.py", line 402, in _do_capture
+    cap = backend.capture(mode=mode, app=args.get("app"), **{k: args[k] for k in ("pid", "window_id") if args.get(k) is not None})
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 338, in capture
+    self._capture_vision() if mode == "vision" else self._capture_window_state())
+                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 296, in _capture_window_state
+    gws_out = self._fetch_or_refetch(
+        "get_window_state", self._gws_args(), 30.0, "get_window_state", _gws_is_empty,
+        "cua-driver get_window_state returned an empty result over MCP (pid=%s window_id=%s); re-fetching via CLI "
+        "transport", self._active_pid, self._active_window_id)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 171, in _fetch_or_refetch
+    out = self._call_capture_tool(name, args)
+  File "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tools/computer_use/cua_backend_capture.py", line 146, in _call_capture_tool
+    raise RuntimeError(f"cua-driver {name} failed"
+                       + (f": {message}" if isinstance(message, str) and message else ""))
+RuntimeError: cua-driver get_window_state failed: Error: get_window_state timed out after 4s (UIA provider unresponsive on hwnd 0xb04ea, class 'Chrome_WidgetWin_1'). Fallback options: (a) re-call this tool with a depth-limited scan (`max_elements` / `max_depth`) — if the tree stays unusable, act by pixel `click(x, y)` off the screenshot in the response; (b) if the target is a transient VCL / message-box dialog, send `press_key` with `delivery_mode:"foreground"` (SendInput) to fire the default accelerator (Esc / Enter / Y / N) without needing the tree.
