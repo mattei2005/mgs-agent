@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-08T09:17:39-05:00",
+    "updated_at": "2026-12-08T15:12:40.606016+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -77887,7 +77887,7 @@
       "id": "storage-consolidated-1579859579070718086",
       "agent": "zeus",
       "type": "consolidated_historical_capture_preservation_and_exact_retirement_gate",
-      "status": "prepared_awaiting_exact_confirmation",
+      "status": "executed_validated_see_successor_receipt",
       "authority": "1579859579070718086",
       "thread_id": "1578246901164150859",
       "root": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-1579859579070718086",
@@ -77914,7 +77914,41 @@
       "recurring_cleanup_enabled": false,
       "report_infra_message_id": "1579863764025475196",
       "report_readback": true,
-      "updated_at": "2026-12-08T14:14:34.739062+00:00"
+      "updated_at": "2026-12-08T14:14:34.739062+00:00",
+      "preparation_status_historical": "prepared_awaiting_exact_confirmation",
+      "subsequent_execution": "storage-consolidated-execution-1579876166427476081",
+      "gate_closed": true
+    },
+    {
+      "id": "storage-consolidated-execution-1579876166427476081",
+      "agent": "zeus",
+      "type": "exact_preserved_capture_retirement",
+      "status": "completed_validated",
+      "authority": "1579876166427476081",
+      "question": "1579864094327046227",
+      "thread_id": "1578246901164150859",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-1579859579070718086",
+      "report": "reports/storage-consolidated-execution-1579876166427476081.md",
+      "manifest_sha256": "fd45eecfd0c393475520ada6611e1e09f32a35caaf55b3d263e045c8fa239073",
+      "removed_files": 1252,
+      "retained_nodes": 1993,
+      "protected_source_files": 10,
+      "archive": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-1579859579070718086/historical-captures.pax.tar.gz",
+      "archive_sha256": "64f687010a52c5b75c686e17c738d33c22ad3823f4f0e7ac5ea8a0d13c1e104e",
+      "mandatory_retained_recovery": true,
+      "recovery_map": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-1579859579070718086/recovery-map.json",
+      "retained_only_post_RAM_files": 1252,
+      "native_tar_independent": true,
+      "replay_blocked": true,
+      "observed_unlink_delta_bytes": 4068810752,
+      "net_accounted_reduction_bytes": 2354089984,
+      "package_bytes_observed": 1715363840,
+      "result_sha256": "38f9e4dcea15c54423eb9136d1b4b8df047f81b4036c08128f558e79fb43f5f8",
+      "recurring_cleanup_enabled": false,
+      "parent_complete": false,
+      "report_infra_message_id": "1579878384627089439",
+      "report_readback": true,
+      "updated_at": "2026-12-08T15:12:40.606016+00:00"
     }
   ],
   "profile_skill_references": [

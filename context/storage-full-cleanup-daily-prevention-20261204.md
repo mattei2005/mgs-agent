@@ -110,6 +110,12 @@ Revisão delimitada42raízes:37observadas/118474arquivos/17,51GiB inodeúnicos;5
 
 Pai aberto paraqualificação ainda não demonstrada eprevenção;manter exceções juntas,não reabrir prompts seriados nem chamar toda preservação de indispensável. Semworker/agendamento criado.
 
+### Lote consolidado1252 encerrado — `1579876166427476081`
+
+Rodolfo confirmou literalmente `confirmo` à proposta1579864094327046227. Manifesto `fd45eecfd0c393475520ada6611e1e09f32a35caaf55b3d263e045c8fa239073` eexecutor inalterados;**1252/1252arquivos locais removidos,nenhuma pasta**,canário/intents/journalexatos.1993nós+10fontes preservados;arquivo privado íntegro;1252recuperaçõesRAM reais sódoarquivo depois daausência;GNUtar independente pré/pós eantirreplayPASS.3gateways mesmosPIDs,GAMinalterado,zero remoto/cron/deploy.5cachespausados e26raízes restantes fora do descarte.
+
+Delta imediato observado4068810752bytes/3,7894GiB;ganho líquido contabilizado2354089984bytes/2,1924GiB descontando pacote de preservação/artefatos.46,49GiB livres naaceitação. Fonte`reports/storage-consolidated-execution-1579876166427476081.md`;resultadoSHA256`38f9e4dcea15c54423eb9136d1b4b8df047f81b4036c08128f558e79fb43f5f8`. **Supersede o gate1252 preparatório acima; não pedir confirmação nem executar novamente.** Preservação compactada/reader/map continuam obrigatórios. Pai permanece aberto paraqualificação funcional ainda não demonstrada eprevenção;sem novos prompts genéricos porfamília,semworkerbackground.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
