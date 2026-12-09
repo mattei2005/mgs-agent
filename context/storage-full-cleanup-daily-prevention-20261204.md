@@ -132,6 +132,18 @@ Rodolfo confirmou a pergunta1579984802998657069,semativar limpezaautomática,e p
 
 Fonte atual `reports/storage-review47-execution-1580008330045423747.md`;recibos no mesmopacote. **Supersede confirmação/execução47pendentes acima: lote47 encerrado,nunca repetirapply.** Revisãodelimitada26classificada,20preservados não viram20pedidosdeContinue;5cachesfora e recuperaçõesnovasprotegidas. Próximafase éintegração eaceite produtivo daprevenção7dias+2completosdistintos,seguida do gateprópriodeativação;esta confirmação nãoaautoriza. Candidato27testes nãoérotinaemprodução. Pai permaneceaberto sópara fasesaindanãovalidadas. Nenhumworkerbackgroundcriado.
 
+### PrevençãoGAM integrada e testada — `1580016964485775543`
+
+Fonte atual `reports/storage-prevention-integration-1580016964485775543.md`. Continue autoriza preparo, nãoativação recorrente. **Pacote final pronto para confirmação própria**,com66testes finais eentrypointcandidato real sobre9dumps:9preservados/0elegíveis/0exclusões.6contrapartes completaschecadas(4hash+catálogopassam,2ausentesautorizadas);3parciais protegidas antes deconsulta. Código financeiro,estados ecron permaneceminalterados. Nenhuma rotinaativada.
+
+Integraçãofinal ésidecar fora doimportador:seisarquivos+corpo deduasentradasexistentes,mesmos horários/args/stagger/flock/timeoutsfinanceiros;auxiliarlimitado210s,separado dodeadlinefinanceiro,retornofinanceiropreservado. Watchdogexistente mantémaliasparaestadodoprodutor eganhapredicado daretensão;logsseparados,diagnósticoúltimociclo,estado/históricobounded,journal ereconciliaçãodeintents. Semnovoagendamento,cronduplicado,SQL/pg_dump/escrita financeiraouremota. Admissãoshared+GAMlock,nãoautorrecoverderelease.
+
+Regra proposta:7dias+2recuperaçõeslocais completasdistintas;removerapenas dump localcompletoantigo,contraparteremotaatualcomprovada,semdependência/leitor/falha;preservar parciais/ambíguos/provasausentes. Reserva20GiBaovivo no watchdog,exceçõesprotegidas>2GiB,aviso deprojeção<72h somente comamostras suficientes;falha/stale ealertasnaagendareutilizada. Estaqueatual efuturo sujeitos aomesmofiltro,hoje0alvos. Nemoutrosprodutores nem5cachesreabertos.
+
+Manifesto ativo **`activation-manifest-v2.json` SHA256 `aae9822f1f58578dc24056815249205ee29e34f9163d2b786d529e9cf7a370ff`**,pacote`/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/`. `check_activation.py` passou erejeita Sim47/Continue/autoridadeausente. Manifestoinicial ealternativahookinterno sãohistóricossupersedidos,**nunca implantar `candidate/finance_gam_revenue_sync.py`**. Cacheporhash/hardlinks tambémexcluído daativação.
+
+Supersede pendênciagenéricadeconstruir integração:nãopedir outroContinueparaessepreparo. Falta confirmaçãoexplícita dapolíticarecorrente/pacote;depoisrevalidarfontes ecron,instalarsomenteescopocongelado,canárioreal semimportação financeira,readbackestado/monitor/cron/backuprollback. Lote47 permaneceencerrado. Semworkerbackground.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

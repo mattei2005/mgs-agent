@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-08T18:56:02-05:00",
+    "updated_at": "2026-12-09T00:59:15.027273+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -78104,6 +78104,97 @@
       "report_id": "1580009429074710733",
       "report_readback": true,
       "updated_at": "2026-12-08T23:53:23.871521+00:00"
+    },
+    {
+      "id": "storage-prevention-integration-1580016964485775543",
+      "agent": "zeus",
+      "type": "GAM_local_retention_sidecar_staged",
+      "status": "prepared_validated_not_installed_awaiting_recurring_confirmation",
+      "authority_for_preparation": "1580016964485775543",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-prevention-integration-1580016964485775543.md",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543",
+      "manifest": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/activation-manifest-v2.json",
+      "manifest_sha256": "aae9822f1f58578dc24056815249205ee29e34f9163d2b786d529e9cf7a370ff",
+      "test_count": 66,
+      "test_receipts": [
+        "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/core-activation-tests.json",
+        "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/state-tests-final.json",
+        "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/wrapper-release-tests.json"
+      ],
+      "real_entrypoint_preview": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/frozen-entrypoint-preview.json",
+      "real_dumps": 9,
+      "real_preserved": 9,
+      "real_candidates": 0,
+      "deletions": 0,
+      "production_financial_writes": 0,
+      "production_deployed": false,
+      "recurring_deletion_active": false,
+      "new_schedules": 0,
+      "candidate_cron_body_changes": 2,
+      "candidate_files": [
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/finance_gam_storage.py",
+          "target": "/root/mgs-agent/scripts/finance_gam_storage.py",
+          "after_sha256": "ac71ac6c6d986401036bda8f157014671500d9d111a4622d49712d6f5e2b489a",
+          "before": null,
+          "mode": 420
+        },
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/finance-gam-storage-run.py",
+          "target": "/root/mgs-agent/scripts/finance-gam-storage-run.py",
+          "after_sha256": "4391b8be3ca2d415d8c391deab5d7ce9375170e54088e217b6d518c968059b58",
+          "before": null,
+          "mode": 420
+        },
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/finance-gam-with-storage.sh",
+          "target": "/root/mgs-agent/scripts/finance-gam-with-storage.sh",
+          "after_sha256": "cf5c407cb0825d24a5d832a8d1fb5c3dd9b5d3e4a50b17c29805e2404e187894",
+          "before": null,
+          "mode": 493
+        },
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/mgs_gam_storage_health.py",
+          "target": "/root/mgs-agent/scripts/mgs_gam_storage_health.py",
+          "after_sha256": "d6426a2b858160a832051bd3a8e4b0f00d043f7bd33ed59fd90873674be9225d",
+          "before": null,
+          "mode": 420
+        },
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/monitor-cron-stale-logs.sh",
+          "target": "/root/mgs-agent/scripts/monitor-cron-stale-logs.sh",
+          "after_sha256": "aa05ff8107f6e604984d0e06846fe05416c973c64b7806714dbdd2f8a80bc2b8",
+          "before": {
+            "sha256": "309f6a026db98ae054f8bc9bd961234be55c83cdbb88e08c2d9aec274d397216",
+            "mode": 493,
+            "uid": 0,
+            "gid": 0
+          },
+          "mode": 493
+        },
+        {
+          "candidate": "/root/.hermes/profiles/zeus/artifacts/storage-prevention-1580016964485775543/candidate/gam-storage-policy.json",
+          "target": "/root/mgs-agent/data/finance-gam-storage-policy.json",
+          "after_sha256": "b85a8a295369087191d34f68ce81cd84958f59871c2afe669296d3c96731600f",
+          "before": null,
+          "mode": 384
+        }
+      ],
+      "protected_producer": {
+        "path": "/root/mgs-agent/apps/finance-system/finance_gam_revenue_sync.py",
+        "sha256": "458f13ab29bf4561d5766caf3672b663ac044e126a7a5be2102a001dcedd8309"
+      },
+      "mandatory_existing_GAM_recoveries_unchanged": true,
+      "skill_live_mirror_hashes": {
+        "SKILL.md": "de1b8a34735b03e6e75cbe1caf2728da68f7647aae2226b371e01ba8f433281b",
+        "references/producer-retention-sidecar.md": "1b2e559dfbe629d79685dfee97385d531e4e42aac938a9c4c2384e8cd44574b7"
+      },
+      "superseded_unpublished_manifest": "activation-manifest.json",
+      "excluded_internal_hook": "candidate/finance_gam_revenue_sync.py",
+      "updated_at": "2026-12-09T00:59:15.027273+00:00",
+      "report_id": "1580026007958720583",
+      "report_readback": true
     }
   ],
   "profile_skill_references": [
