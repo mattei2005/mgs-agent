@@ -9779,12 +9779,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Prosseguir pelo mesmo cron writer e pelo manifesto exato do mesmo request. Em falha mecânica, conferir o diário, os jobs e ACK/atalhos, retomar apenas o mesmo complete e depois o monitor; não lançar outro writer nem postar externamente. Fechar somente após auditar todo RAW nativo e estoque.",
+      "next_step": "O mesmo cron continua pelo monitor após c38475f066acf30777644594bf961fa8. Acompanhar apenas em leitura fora do executor; consumir somente o próximo manifesto do mesmo request. Fechar só com auditoria integral de RAW nativo, estoque e mapa; entrega humana permanece na origem.",
       "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "request 6326b756f32e7341d437d3df653a933d, 89 fontes: 20 finalizadas canonicamente, 69 pendentes canônicas. dessas 20, 16 já auditadas para estoque e preservação nativa; ver partial-audit-16-569650.json. falha transitória de saída do transporte no quinto batch foi reconciliada por 4 jobs/recibos nativos e resolvida pelo mesmo complete: 8 registros de provider verificados, primeiras provas/horários preservados e sem novo tratamento. o cron retomou o monitor do mesmo pedido; saldo/ids em cron-progress.json e run.json no diretório do pedido.",
+      "state": "request 6326b756f32e7341d437d3df653a933d: 36 de 89 finalizadas canonicamente e 53 pendentes nesse snapshot. auditoria permanente independente de 24 com preservação nativa e estoque verificados, em partial-audit-24-585000.json. provas e mapas técnicos por batch escritos e saldo exato em cron-progress.json. recuperação do quinto lote mantém os recibos e o intent histórico segue isolado.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-09T21:51:17+00:00"
+      "updated_at": "2026-12-09T22:32:44+00:00"
     },
     {
       "agent": "ares",
@@ -14368,5 +14368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T21:51:18+00:00"
+  "updated_at": "2026-12-09T22:32:44+00:00"
 }
