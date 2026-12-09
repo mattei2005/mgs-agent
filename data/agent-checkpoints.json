@@ -9779,12 +9779,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Estabilizar a lista, validar proveniência e hashes, registrar o conjunto exato e continuar pelo intake canônico.",
-      "objective": "Tratar e arquivar o lote SHEIN_US_EN solicitado por Kelly em READY comum preservando originais",
+      "next_step": "Enquanto o worker canônico estiver vivo, somente leitura. Usar o plano congelado existente, claims e IDs remotos; ao liberar, recuperar saldo pelo mesmo complete/monitor. Conferir provider/atalhos/ACK, RAW nativo same-ID e publicar na thread somente mapa auditado.",
+      "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "pedido humano autenticado no canal pai. descoberta nativa: 89 jpegs do envio atual; itens anteriores excluídos. sem sobreposição por id ou hash raw no registry e inventário.",
+      "state": "o request 6326b756f32e7341d437d3df653a933d tem 89 jpegs com qa visual, clean=true, hashes, dimensões e plano imutável verificados. primeiro manifesto canônico 8a3c55ea551026f2551bb55a2b43ed4e materializado, plano do batch guardado; foreground liberou o lock ao identificar fire_claim vivo do worker recorrente. último readback deste checkpoint: 89 na entrada, zero arquivadas; nenhuma mídia reprocessada.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-09T20:49:37+00:00"
+      "updated_at": "2026-12-09T20:58:36+00:00"
     },
     {
       "agent": "ares",
@@ -14368,5 +14368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T20:49:37+00:00"
+  "updated_at": "2026-12-09T20:58:36+00:00"
 }
