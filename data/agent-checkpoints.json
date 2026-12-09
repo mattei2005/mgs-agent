@@ -9779,12 +9779,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Revalidar o worker e a fase por request/claim/recibos; retomar somente a etapa faltante sob o mesmo owner. Auditar os RAW nativos preservados, os pares/ACK e publicar apenas mapa das fontes comprovadas, preservando o saldo.",
-      "objective": "Tratar e arquivar as 89 imagens SHEIN_US_EN de Kelly em READY comum, sem excluir mídia",
-      "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "request 6326b756f32e7341d437d3df653a933d. qa visual e sanitização de 89, sem duplicatas exatas. o executor do job canônico assumiu batch 8a3c55ea551026f2551bb55a2b43ed4e com plano e staging isolado; 4 linhas tratadas verificadas, estado treated_waiting_archive e 85 originais ainda na entrada. nenhuma entrega permanente constatada nesse readback. execução e auditoria separadas; nenhum segundo writer.",
+      "next_step": "Somente leitura enquanto o mesmo executor estiver ativo. Após cada complete, continuar a rota do mesmo request sem writer paralelo; reconciliar manutenção, auditar o saldo, conferir a outbox existente e publicar apenas os novos mapas e o fechamento na thread original.",
+      "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum preservando RAW",
+      "source": "https://discord.com/channels/1185714635991679006/1580324967181058160/1580330657991753889",
+      "state": "request 6326b756f32e7341d437d3df653a933d: 89 imagens sanitizadas/revisadas; 4 entregas permanentes auditadas com raw same-id e mapa verificado em 1580330657991753889; saldo 85. o segundo batch d1390b74f5b0eede24ef452f8abc017c está em tratamento pelo mesmo coordenador canônico com lock confirmado; 84 originais na entrada no último readback.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-09T21:04:34+00:00"
+      "updated_at": "2026-12-09T21:12:48+00:00"
     },
     {
       "agent": "ares",
@@ -14368,5 +14368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T21:04:34+00:00"
+  "updated_at": "2026-12-09T21:12:48+00:00"
 }
