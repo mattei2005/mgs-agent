@@ -15,7 +15,7 @@ metadata:
 
 SHEIN≠CAR; headline≠CTA; Usados≠`source_account`. Preserve IDs/relógio/selos/URL; renumere UTMs.
 QA antes de ativar; ativação≠aptidão≠entrega. Não reconfirme destino coberto.
-Intraday com resumo por conta: entregue-o também no recorte vazio validado.
+Intraday por conta: resumo solicitado por último, mesmo no recorte vazio; confirme com links verificados.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 
