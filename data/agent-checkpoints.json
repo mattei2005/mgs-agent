@@ -4698,6 +4698,16 @@
     },
     {
       "agent": "zeus",
+      "id": "HOST-SECURITY-1580309466195165326",
+      "next_step": "Prioridade Inc02: atribuir sessões SSH root com senha a responsáveis ou automações autorizadas; preservar evidência, provar acesso alternativo e preparar contenção exata se houver sessão não reconhecida. Varredura integral pendente em cópia isolada sem quarentena. Nenhuma mudança em produção.",
+      "objective": "Auditoria defensiva somente leitura dos três servidores MatteiInc e WordPress comprovadamente MGS.",
+      "source": "/root/.hermes/profiles/zeus/workspace/host-security-1580309466195165326/verified-summary.json",
+      "state": "partial_pending_ssh_attribution_and_offline_scan",
+      "thread_id": "1580309466195165326",
+      "updated_at": "2026-12-09T20:06:41+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "INC03-PERIPHERALS-1574921787630821377",
       "next_step": "Decisão1575098784659144846: semticketHetzner ouintervenção periférica;foco web. Preservar preexistência comprovada e journalestritofalso,semalegarreparo;Hestia nãoexecutadonestepedido.",
       "objective": "Varredura em leitura concluída; FullTech dispensa investigação adicional de periféricos",
@@ -14348,5 +14358,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T19:22:45+00:00"
+  "updated_at": "2026-12-09T20:06:41+00:00"
 }

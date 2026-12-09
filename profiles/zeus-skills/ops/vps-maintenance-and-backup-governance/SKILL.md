@@ -45,7 +45,7 @@ Load this skill when Rodolfo asks:
 - for every backup class, disk usage, retention status, or deletion candidates;
 - why housekeeping reports no candidates while disk usage remains high;
 - whether an old pre-update archive, staging checkout, worktree, or retired-agent snapshot is redundant;
-- whether public SSH can be restricted without breaking legitimate access or outbound MGS workloads;
+- whether public SSH can be restricted without breaking legitimate access or outbound MGS workloads, or whether suspicious SSH activity is an authenticated session;
 - for a combined maintenance recommendation before authorizing update, restart, retention change, deletion, or SSH hardening.
 
 ## Progressive routing
@@ -56,7 +56,7 @@ Load this skill when Rodolfo asks:
 2. For backup inventory, retention-scope gaps, archive redundancy, or cleanup classification, load `references/backup-retention-scope-and-redundancy.md`. For a tested retention candidate being integrated with a business runner, also load `references/producer-retention-sidecar.md`; it defines post-run isolation, native locks, independent receipt monitoring and the recurring-activation boundary.
 3. For an authorized exact APT/vendor package plus npm/Corepack maintenance window, required reboot closure, or confirmed retirement of an invalid quarantined backup, load `references/controlled-package-and-node-tooling-update.md` before touching `/usr` or deleting the quarantine; it defines literal candidate versions, rollback, gate separation, durable post-boot validation, exact-target cleanup, and inventory closure.
 4. For inventory generators that assemble large JSON, atomic-write design, `jq` argument-size failures, or Git auto-push races involving temporary artifacts, load `references/inventory-generation-and-autopush-safety.md`.
-5. For public SSH exposure, missing key-based access, dynamic administrator IPs, provider firewalls, or lockout-safe sequencing, load `references/lockout-safe-ssh-hardening.md` before recommending any authentication or firewall mutation.
+5. For suspicious SSH logins, public SSH exposure, missing key-based access, dynamic administrator IPs, or provider firewalls, load `references/lockout-safe-ssh-hardening.md`. Separate attempts, opened sessions, and attribution before proposing lockout-safe containment.
 6. Route Hermes deployment/restart to `hermes-agent-operations` and monitor implementation to `log-monitor-discord-alert`. Do not duplicate those procedures here.
 7. For an authorized host reboot that must outlive the active gateway turn, load `references/durable-post-reboot-validator-pattern.md`; it defines the pre-state freeze, one-shot systemd validator, fresh Discord-readiness evidence, governance closure, transport dry-runs, and binary-first completion contract.
 8. When an audit surfaces Ubuntu Pro, ESM Apps/Infra, Livepatch, a device-code attach flow, or the boundary between subscription attachment and package installation, load `references/ubuntu-pro-esm-classification-and-owner-consent.md`; it defines coverage classification, supervised PTY attachment, local readback, separate authorization gates, and post-install closure.

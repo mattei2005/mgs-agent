@@ -1,6 +1,6 @@
 # Lockout-safe SSH hardening
 
-Use when a VPS exposes public SSH and the owner wants to reduce exposure without breaking administrative or automation access.
+Use when investigating suspicious SSH activity or reducing public SSH exposure without breaking administrative or automation access.
 
 ## 1. Classify the real dependency surface
 
@@ -14,6 +14,13 @@ Before recommending a firewall change, inspect metadata only:
 - known jobs and agents that use SSH.
 
 Separate **inbound-to-this-host** from **outbound-from-this-host**. Blocking public inbound `22/tcp` normally does not affect local gateways, outbound APIs, Discord connections, or SSH initiated from the VPS toward another server. It can break administrators, bastions, CI, backup systems, or other automation that logs into the VPS, so reconcile those consumers first.
+
+### Verify authentication evidence before containment
+
+1. Freeze one absolute UTC start/end for all hosts. Read the actual SSH unit's journal with `journalctl -u <ssh-unit> --since "$START_UTC" --until "$END_UTC" -o json --no-pager`. Filter on the host and count failed attempts, accepted authentications by method, opened sessions, and distinct source IPs separately; a capped tail or a retry with a moving window is not a comparable count.
+2. For privileged password logins, corroborate the `Accepted password` message with trusted journald process metadata (`_EXE`, `_UID`, `_SYSTEMD_UNIT`) and the corresponding PAM session-open event by PID and a short timestamp window on the same host. Keep unmatched events separate. No `last`/wtmp row does not disprove a noninteractive SSH session; an opened session does not establish the operator, authorization, or commands run.
+3. Reconcile source addresses and timing with the approved bastions, operator egress, and job owners. Keep raw source and session evidence private, publish counts by host and window, and label unrecognized sources as unattributed pending corroboration—not as proven intrusions. Distinguish a successful connection from the auditor from unrestricted public exposure because the auditor may be allowlisted.
+4. When real privileged sessions remain unattributed, preserve logs before routine updates or reboot and escalate the highest-risk host first. Name what the owner can confirm without credentials, and test the alternate access path before proposing exact containment.
 
 ## 2. Never remove the only working access path
 
