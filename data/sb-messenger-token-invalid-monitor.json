@@ -30,22 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    747676,
-    747697,
-    748289,
-    748308,
-    748328,
-    748346,
-    748367,
-    748389,
-    748409,
-    748433,
-    748455,
-    748472,
-    748496,
-    748516,
-    748539,
-    749032,
     749056,
     749074,
     749097,
@@ -1029,7 +1013,23 @@
     801659,
     801683,
     801708,
-    802000
+    802000,
+    802909,
+    803050,
+    803077,
+    803096,
+    803119,
+    803142,
+    803165,
+    803188,
+    803211,
+    803235,
+    803263,
+    803287,
+    803303,
+    803327,
+    803351,
+    803373
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -1067,9 +1067,9 @@
     "digital-trust-2|wantabrand|71|340": {
       "alert": {
         "company": "digital-trust-2",
-        "created_at": "2026-12-08T12:02:41.000Z",
+        "created_at": "2026-12-09T12:02:41.000Z",
         "domain": "wantabrand",
-        "notification_id": 800688,
+        "notification_id": 802909,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 2,
@@ -1104,7 +1104,8 @@
         793288,
         795979,
         798368,
-        800688
+        800688,
+        802909
       ],
       "opened_at": "2026-11-19T19:12:10-05:00",
       "repeat_count": 0,
@@ -1313,9 +1314,9 @@
     "digital-trust|boostingecon|30|1758": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-03T20:04:51.000Z",
+        "created_at": "2026-12-09T12:04:01.000Z",
         "domain": "boostingecon",
-        "notification_id": 790937,
+        "notification_id": 803327,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 6,
@@ -1339,7 +1340,8 @@
         743410,
         760815,
         776945,
-        790937
+        790937,
+        803327
       ],
       "opened_at": "2026-11-10T19:12:14-05:00",
       "repeat_count": 0,
@@ -1755,9 +1757,9 @@
     "digital-trust|cliquet|13|312": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-07T12:03:31.000Z",
+        "created_at": "2026-12-09T12:04:01.000Z",
         "domain": "cliquet",
-        "notification_id": 799038,
+        "notification_id": 803303,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 9,
@@ -1783,7 +1785,8 @@
         788934,
         794137,
         796730,
-        799038
+        799038,
+        803303
       ],
       "opened_at": "2026-11-30T11:12:40-05:00",
       "repeat_count": 0,
@@ -1829,9 +1832,9 @@
     "digital-trust|ducapesfinance|73|530": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-08T00:03:01.000Z",
+        "created_at": "2026-12-09T12:04:07.000Z",
         "domain": "ducapesfinance",
-        "notification_id": 800004,
+        "notification_id": 803373,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 1,
@@ -1866,7 +1869,8 @@
         792218,
         794847,
         797410,
-        800004
+        800004,
+        803373
       ],
       "opened_at": "2026-11-11T07:12:16-05:00",
       "repeat_count": 0,
@@ -2038,9 +2042,9 @@
     "digital-trust|eggbev|12|1825": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-08T12:03:26.000Z",
+        "created_at": "2026-12-09T12:03:28.000Z",
         "domain": "eggbev",
-        "notification_id": 800892,
+        "notification_id": 803096,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 13,
@@ -2075,7 +2079,8 @@
         793517,
         796179,
         798561,
-        800892
+        800892,
+        803096
       ],
       "opened_at": "2026-11-20T07:12:11-05:00",
       "repeat_count": 0,
@@ -2575,6 +2580,40 @@
       "resolved_at": null,
       "status": "active"
     },
+    "digital-trust|financeadx|24|1769": {
+      "alert": {
+        "company": "digital-trust",
+        "created_at": "2026-12-09T12:03:34.000Z",
+        "domain": "financeadx",
+        "notification_id": 803119,
+        "page_count_scope": "mapped-sb-user-id",
+        "page_statuses": {
+          "Blocked": 3,
+          "Broadcast": 11,
+          "Campaign": 1,
+          "On-hold": 183,
+          "Ready": 2
+        },
+        "pages": 200,
+        "segurador_id": "1769",
+        "segurador_name": "Antonia Souza",
+        "source": "page_token",
+        "user_email": "disparosfinanceadx@gmail.com",
+        "user_id": "24",
+        "user_name": "Disparos Financeadx US-CC-EN"
+      },
+      "last_sent_at": "2026-12-09T07:12:21-05:00",
+      "message_ids": [
+        "1580195380941819915"
+      ],
+      "notification_ids": [
+        803119
+      ],
+      "opened_at": "2026-12-09T07:12:17-05:00",
+      "repeat_count": 0,
+      "resolved_at": null,
+      "status": "active"
+    },
     "digital-trust|financeadx|24|265": {
       "alert": {
         "company": "digital-trust",
@@ -2889,9 +2928,9 @@
     "digital-trust|financeadx|59|323": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-08T12:03:24.000Z",
+        "created_at": "2026-12-09T12:03:26.000Z",
         "domain": "financeadx",
-        "notification_id": 800844,
+        "notification_id": 803050,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 4,
@@ -2936,7 +2975,8 @@
         793469,
         796127,
         798510,
-        800844
+        800844,
+        803050
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -3606,9 +3646,9 @@
     "digital-trust|helixenit|89|1716": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-08T12:03:25.000Z",
+        "created_at": "2026-12-09T12:03:27.000Z",
         "domain": "helixenit",
-        "notification_id": 800868,
+        "notification_id": 803077,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 10,
@@ -3650,7 +3690,8 @@
         793490,
         796156,
         798537,
-        800868
+        800868,
+        803077
       ],
       "opened_at": "2026-10-05T08:12:18-04:00",
       "repeat_count": 0,
@@ -4261,9 +4302,9 @@
     "digital-trust|lyzmo|4|1814": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-11-18T12:05:19.000Z",
+        "created_at": "2026-12-09T12:03:51.000Z",
         "domain": "lyzmo",
-        "notification_id": 756137,
+        "notification_id": 803263,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 11,
@@ -4284,7 +4325,8 @@
         "1572585255070728225"
       ],
       "notification_ids": [
-        756137
+        756137,
+        803263
       ],
       "opened_at": "2026-11-18T07:12:19-05:00",
       "repeat_count": 0,
@@ -4764,6 +4806,38 @@
         801491
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
+      "repeat_count": 0,
+      "resolved_at": null,
+      "status": "active"
+    },
+    "digital-trust|newsoun|14|1584": {
+      "alert": {
+        "company": "digital-trust",
+        "created_at": "2026-12-09T12:03:44.000Z",
+        "domain": "newsoun",
+        "notification_id": 803211,
+        "page_count_scope": "mapped-sb-user-id",
+        "page_statuses": {
+          "Broadcast": 33,
+          "On-hold": 146,
+          "Ready": 1
+        },
+        "pages": 180,
+        "segurador_id": "1584",
+        "segurador_name": "Anh Tran",
+        "source": "page_token",
+        "user_email": "disparosnewsoun@gmail.com",
+        "user_id": "14",
+        "user_name": "Disparos Newsoun US-CC-EN"
+      },
+      "last_sent_at": "2026-12-09T07:12:21-05:00",
+      "message_ids": [
+        "1580195386637820046"
+      ],
+      "notification_ids": [
+        803211
+      ],
+      "opened_at": "2026-12-09T07:12:17-05:00",
       "repeat_count": 0,
       "resolved_at": null,
       "status": "active"
@@ -5510,9 +5584,9 @@
     "digital-trust|openzed|16|1821": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-11-23T12:03:06.000Z",
+        "created_at": "2026-12-09T12:03:36.000Z",
         "domain": "openzed",
-        "notification_id": 767801,
+        "notification_id": 803142,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 15,
@@ -5534,7 +5608,8 @@
       ],
       "notification_ids": [
         760765,
-        767801
+        767801,
+        803142
       ],
       "opened_at": "2026-11-19T19:12:10-05:00",
       "repeat_count": 0,
@@ -5857,9 +5932,9 @@
     "digital-trust|openzed|95|1303": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-08T12:03:46.000Z",
+        "created_at": "2026-12-09T12:03:49.000Z",
         "domain": "openzed",
-        "notification_id": 801227,
+        "notification_id": 803235,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 2,
@@ -5903,7 +5978,8 @@
         793949,
         796535,
         798894,
-        801227
+        801227,
+        803235
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -6649,6 +6725,39 @@
       "resolved_at": "2026-09-03T17:30:07-04:00",
       "status": "resolved"
     },
+    "digital-trust|topfeed|6|918": {
+      "alert": {
+        "company": "digital-trust",
+        "created_at": "2026-12-09T12:04:03.000Z",
+        "domain": "topfeed",
+        "notification_id": 803351,
+        "page_count_scope": "mapped-sb-user-id",
+        "page_statuses": {
+          "Blocked": 16,
+          "Broadcast": 8,
+          "On-hold": 70,
+          "Ready": 1
+        },
+        "pages": 95,
+        "segurador_id": "918",
+        "segurador_name": "Beatriz Thomaz",
+        "source": "page_token",
+        "user_email": "disparosfinancetopfeed@gmail.com",
+        "user_id": "6",
+        "user_name": "Disparos FTF US-CC-EN"
+      },
+      "last_sent_at": "2026-12-09T07:12:21-05:00",
+      "message_ids": [
+        "1580195390886645771"
+      ],
+      "notification_ids": [
+        803351
+      ],
+      "opened_at": "2026-12-09T07:12:17-05:00",
+      "repeat_count": 0,
+      "resolved_at": null,
+      "status": "active"
+    },
     "digital-trust|vizioid|28|221": {
       "alert": {
         "company": "digital-trust",
@@ -6904,6 +7013,39 @@
         801372
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
+      "repeat_count": 0,
+      "resolved_at": null,
+      "status": "active"
+    },
+    "digital-trust|wavesbee|9|22": {
+      "alert": {
+        "company": "digital-trust",
+        "created_at": "2026-12-09T12:03:59.000Z",
+        "domain": "wavesbee",
+        "notification_id": 803287,
+        "page_count_scope": "mapped-sb-user-id",
+        "page_statuses": {
+          "Blocked": 36,
+          "Broadcast": 3,
+          "On-hold": 87,
+          "Ready": 9
+        },
+        "pages": 135,
+        "segurador_id": "22",
+        "segurador_name": "Alessandra Furtado",
+        "source": "canary",
+        "user_email": "disparoswavesbeeen@gmail.com",
+        "user_id": "9",
+        "user_name": "Disparos Wavesbee US-CC-EN"
+      },
+      "last_sent_at": "2026-12-09T07:12:21-05:00",
+      "message_ids": [
+        "1580195394925891637"
+      ],
+      "notification_ids": [
+        803287
+      ],
+      "opened_at": "2026-12-09T07:12:17-05:00",
       "repeat_count": 0,
       "resolved_at": null,
       "status": "active"
@@ -7320,9 +7462,9 @@
     "digital-trust|zuout|11|326": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-11-28T12:04:27.000Z",
+        "created_at": "2026-12-09T12:03:41.000Z",
         "domain": "zuout",
-        "notification_id": 778383,
+        "notification_id": 803188,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 27,
@@ -7346,7 +7488,8 @@
         741626,
         749372,
         762219,
-        778383
+        778383,
+        803188
       ],
       "opened_at": "2026-11-10T07:12:11-05:00",
       "repeat_count": 0,
@@ -7772,14 +7915,14 @@
     "digital-trust|zytiva|17|1753": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-11-05T20:06:14.000Z",
+        "created_at": "2026-12-09T12:03:40.000Z",
         "domain": "zytiva",
-        "notification_id": 736869,
+        "notification_id": 803165,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 7,
-          "Broadcast": 41,
-          "On-hold": 128,
+          "Broadcast": 31,
+          "On-hold": 138,
           "Ready": 10
         },
         "pages": 186,
@@ -7795,7 +7938,8 @@
         "1567994985704595517"
       ],
       "notification_ids": [
-        736869
+        736869,
+        803165
       ],
       "opened_at": "2026-11-05T15:12:15-05:00",
       "repeat_count": 0,
@@ -8090,17 +8234,42 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-09T06:57:10-05:00",
+  "last_check": "2026-12-09T07:12:21-05:00",
   "last_delivery": {
-    "at": "2026-12-08T15:12:11-05:00",
+    "at": "2026-12-09T07:12:21-05:00",
     "cursor_ids": [
-      802000
+      802909,
+      803050,
+      803077,
+      803096,
+      803119,
+      803142,
+      803165,
+      803188,
+      803211,
+      803235,
+      803263,
+      803287,
+      803303,
+      803327,
+      803351,
+      803373
     ],
-    "message_ids": [],
-    "notification_ids": []
+    "message_ids": [
+      "1580195380941819915",
+      "1580195386637820046",
+      "1580195390886645771",
+      "1580195394925891637"
+    ],
+    "notification_ids": [
+      803119,
+      803211,
+      803287,
+      803351
+    ]
   },
   "last_error": null,
-  "last_seen_id": 802000,
+  "last_seen_id": 803373,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
