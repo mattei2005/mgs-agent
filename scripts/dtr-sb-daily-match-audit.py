@@ -6,17 +6,23 @@ executive Discord report for pages that should exist/match across both systems,
 and posts to the dedicated operations channel.
 """
 import argparse
+import asyncio
 import csv
 import importlib.util
 import json
 import os
+import random
 import re
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
 from datetime import datetime
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+from mgs_dtr_continuity import ROOT, Progress, atomic
 
 BASE = Path('/root/mgs-agent')
 AUDIT_MOD_PATH = BASE / 'work/dtr-sb-id-audit-20260705.py'
@@ -26,6 +32,7 @@ STATE_PATH = BASE / 'data/dtr-sb-daily-match-audit-state.json'
 CHANNEL_ID = '1524631647151198218'
 INFRA_CHANNEL_ID = '1498132022634483894'
 NY = ZoneInfo('America/New_York')
+SB_COOLDOWN = ROOT / 'dtr-collection' / 'daily-sb-cooldown.json'
 
 
 def norm(v):
@@ -237,13 +244,76 @@ def chunk_discord(text, limit=1900):
     return chunks
 
 
+def sb_retry_after(raw, now):
+    raw = raw.strip()
+    if raw.isascii() and raw.isdecimal():
+        return int(raw)
+    if raw:
+        try:
+            stamp = parsedate_to_datetime(raw)
+            if stamp.tzinfo is not None:
+                return max(0, stamp.timestamp() - now)
+        except (ValueError, TypeError, OverflowError):
+            pass
+    return None
+
+
+def check_sb_cooldown():
+    try:
+        saved = json.loads(SB_COOLDOWN.read_text())
+    except FileNotFoundError:
+        return
+    if saved['retry_at'] > time.time():
+        retry_at = datetime.fromtimestamp(saved['retry_at'], NY).isoformat()
+        raise RuntimeError(f"SB Messenger GET HTTP {saved['http']}; Retry-After persisted until {retry_at}")
+
+
+async def read_sb_messenger(ctx, url, headers):
+    from playwright.async_api import Error, TimeoutError
+    check_sb_cooldown()
+    # Retry the exact authenticated GET in the same leased browser context.
+    # Do not include Playwright call logs (they can contain headers) in errors.
+    for attempt in range(3):
+        retry_after = None
+        try:
+            response = await ctx.request.get(url, headers=headers, timeout=120000)
+        except Error as exc:
+            timeout = isinstance(exc, TimeoutError)
+            if not timeout and not any(code in str(exc) for code in (
+                'ECONNRESET', 'ETIMEDOUT', 'EPIPE', 'EAI_AGAIN', 'socket hang up'
+            )):
+                raise RuntimeError('SB Messenger GET failed (non-retryable Playwright error)') from None
+            failure = 'timeout (120 s)' if timeout else 'transient transport error'
+        else:
+            status = response.status
+            if status not in (429, 500, 502, 503, 504):
+                return response
+            now = time.time()
+            retry_after = sb_retry_after(response.headers.get('retry-after', ''), now)
+            if retry_after is not None and retry_after > 0:
+                atomic(SB_COOLDOWN, {'http': status, 'retry_at': now + retry_after})
+            failure = f'HTTP {status}'
+        if retry_after is not None and retry_after > 30:
+            raise RuntimeError(f'SB Messenger GET {failure}; Retry-After {retry_after:.0f}s persisted')
+        if attempt == 2:
+            raise RuntimeError(f'SB Messenger GET {failure} after 3 attempts')
+        delay = max(retry_after or 0, 2 ** (attempt + 1) + random.uniform(0, 1))
+        print(f'PROGRESS SB Messenger GET {failure}; retry {attempt + 2}/3 in {delay:.1f}s', flush=True)
+        await asyncio.sleep(delay)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     ap.add_argument('--no-post', action='store_true')
     ap.add_argument('--limit-users', type=int, default=0, help='smoke-test only')
     ap.add_argument('--limit-accounts', type=int, default=0, help='smoke-test only')
+    ap.add_argument('--resume-sb-date', help='resume only SB and delivery from a complete DTR cache for this ET date')
     args = ap.parse_args()
+    today = datetime.now(NY).strftime('%Y-%m-%d')
+    if args.resume_sb_date and (args.resume_sb_date != today or args.dry_run or args.limit_users or args.limit_accounts):
+        ap.error('--resume-sb-date requires the current ET date and full collection scope')
+    check_sb_cooldown()
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(NY).strftime('%Y%m%d-%H%M%S')
@@ -251,7 +321,6 @@ def main():
     fb_ignore, bot_pg_ignore = load_ignore_keys()
 
     # Reuse validated collector. It is read-only for DTR and SB.
-    import asyncio
     rows = mod.sync.sheet_rows()
     active = set(mod.sync.active_users_from_sheet(rows))
     matched, missing, op_errors = mod.sync.discover_dtr_items(active)
@@ -259,9 +328,8 @@ def main():
     if args.limit_users:
         users = users[:args.limit_users]
 
-    from mgs_dtr_continuity import Progress, ROOT
     progress = None if args.dry_run else Progress(
-        ROOT / 'dtr-collection' / datetime.now(NY).strftime('%Y-%m-%d') / str(args.limit_accounts), users)
+        ROOT / 'dtr-collection' / today / str(args.limit_accounts), users, require_existing=bool(args.resume_sb_date))
     dtr_scans = []
     all_dtr_pages = []
     errors = []
@@ -270,12 +338,16 @@ def main():
         try:
             scan = progress.read(u) if progress is not None else None
             if scan is None:
+                if args.resume_sb_date:
+                    raise ValueError('Missing fresh DTR cached scan; SB-only resume stopped')
                 scan = asyncio.run(mod.dtr_collect_user(u, matched[u], args.limit_accounts))
                 if progress is not None:
                     progress.save(u, scan)
             else:
                 print(f'PROGRESS CACHE DTR {i}/{len(users)}', flush=True)
         except Exception as exc:
+            if args.resume_sb_date:
+                raise
             errors.append({'user': u, 'errors': [f'{type(exc).__name__}: {exc}']})
             continue
         dtr_scans.append(scan)
@@ -287,6 +359,8 @@ def main():
     login_ok = sum(1 for s in dtr_scans if s.get('login_ok'))
     collection_complete = not missing and not op_errors and not errors and login_ok == len(users)
     if not collection_complete:
+        if args.resume_sb_date:
+            raise ValueError('DTR cached coverage or active scope gate failed; SB-only resume stopped')
         summary = {
             'started_at_et': datetime.now(NY).isoformat(timespec='seconds'),
             'mode': 'dry-run' if args.dry_run else 'incomplete',
@@ -315,7 +389,12 @@ def main():
         raise SystemExit(2)
 
     print('PROGRESS SB fetch', flush=True)
-    pubs, sb_rows_raw = asyncio.run(mod.get_sb())
+    from playwright.async_api import Error as PlaywrightError
+    try:
+        pubs, sb_rows_raw = asyncio.run(mod.get_sb(read_messenger=read_sb_messenger))
+    except PlaywrightError as exc:
+        # Other SB browser steps can also emit request headers in tracebacks.
+        raise RuntimeError(f'SB browser/scope read failed ({type(exc).__name__})') from None
     sb_rows = [sb_public_from_raw(r) for r in sb_rows_raw if low(r.get('USER_LOGIN') or r.get('LOGIN')) in active]
 
     dtr_ignored = [p for p in all_dtr_pages if ignored_page(p, fb_ignore, bot_pg_ignore)]

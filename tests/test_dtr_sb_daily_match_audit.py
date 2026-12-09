@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
 import importlib.util
+import json
+import tempfile
 import unittest
 from unittest.mock import AsyncMock, patch
 from pathlib import Path
+from types import SimpleNamespace
+
+from playwright.async_api import Error, TimeoutError
 
 
 DAILY_SCRIPT = Path('/root/mgs-agent/scripts/dtr-sb-daily-match-audit.py')
@@ -150,6 +155,60 @@ class DailyAuditRestrictionMetricTest(unittest.TestCase):
         self.assertTrue(all(len(chunk) <= 1900 for chunk in chunks))
         self.assertEqual(sum(chunk.count('Broadcast restritas') for chunk in chunks), 1)
         self.assertEqual(sum(chunk.count('missing_in_sb') for chunk in chunks), 25)
+
+
+class DailyAuditSBReadTest(unittest.IsolatedAsyncioTestCase):
+    def setUp(self):
+        temp = self.enterContext(tempfile.TemporaryDirectory())
+        self.cooldown = Path(temp) / 'cooldown.json'
+        self.enterContext(patch.object(daily, 'SB_COOLDOWN', self.cooldown))
+
+    async def test_timeout_then_success_reuses_exact_request(self):
+        ok = SimpleNamespace(status=200, headers={})
+        get = AsyncMock(side_effect=[TimeoutError('Authorization: synthetic-secret'), ok])
+        ctx = SimpleNamespace(request=SimpleNamespace(get=get))
+        with patch.object(daily.asyncio, 'sleep', AsyncMock()) as sleep:
+            self.assertIs(await daily.read_sb_messenger(ctx, 'url', {'accept': 'json'}), ok)
+        self.assertEqual(get.await_count, 2)
+        self.assertEqual(get.await_args_list[0], get.await_args_list[1])
+        sleep.assert_awaited_once()
+
+    async def test_repeated_transport_failure_is_bounded_and_sanitized(self):
+        get = AsyncMock(side_effect=Error('ECONNRESET Authorization: synthetic-secret'))
+        ctx = SimpleNamespace(request=SimpleNamespace(get=get))
+        with patch.object(daily.asyncio, 'sleep', AsyncMock()):
+            with self.assertRaisesRegex(RuntimeError, '^SB Messenger GET transient transport error after 3 attempts$'):
+                await daily.read_sb_messenger(ctx, 'url', {})
+        self.assertEqual(get.await_count, 3)
+
+    async def test_long_retry_after_is_durable_and_prevents_requests(self):
+        get = AsyncMock(return_value=SimpleNamespace(status=429, headers={'retry-after': '90'}))
+        ctx = SimpleNamespace(request=SimpleNamespace(get=get))
+        with patch.object(daily.time, 'time', return_value=1000):
+            with self.assertRaisesRegex(RuntimeError, 'Retry-After 90s persisted'):
+                await daily.read_sb_messenger(ctx, 'url', {})
+            with self.assertRaisesRegex(RuntimeError, 'Retry-After persisted until'):
+                await daily.read_sb_messenger(ctx, 'url', {})
+        self.assertEqual(json.loads(self.cooldown.read_text()), {'http': 429, 'retry_at': 1090})
+        get.assert_awaited_once()
+
+    async def test_auth_response_is_not_retried(self):
+        denied = SimpleNamespace(status=401, headers={})
+        get = AsyncMock(return_value=denied)
+        ctx = SimpleNamespace(request=SimpleNamespace(get=get))
+        self.assertIs(await daily.read_sb_messenger(ctx, 'url', {}), denied)
+        get.assert_awaited_once()
+
+    async def test_short_retry_after_and_http_date(self):
+        now = 784111777  # RFC HTTP-date example: 1994-11-06 08:49:37 GMT
+        rate = SimpleNamespace(status=503, headers={'retry-after': 'Sun, 06 Nov 1994 08:49:47 GMT'})
+        ok = SimpleNamespace(status=200, headers={})
+        get = AsyncMock(side_effect=[rate, ok])
+        ctx = SimpleNamespace(request=SimpleNamespace(get=get))
+        with patch.object(daily.time, 'time', return_value=now), \
+                patch.object(daily.asyncio, 'sleep', AsyncMock()) as sleep:
+            self.assertIs(await daily.read_sb_messenger(ctx, 'url', {}), ok)
+        sleep.assert_awaited_once_with(10)
 
 
 if __name__ == '__main__':

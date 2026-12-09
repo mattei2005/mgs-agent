@@ -21,7 +21,7 @@ def atomic(path,data):
 
 
 class Progress:
-    def __init__(self,root,users,now=None):
+    def __init__(self,root,users,now=None,*, require_existing=False):
         now=time.time() if now is None else now
         self.users=sorted(users)
         scope=hashlib.sha256(json.dumps(self.users).encode()).hexdigest()
@@ -30,6 +30,8 @@ class Progress:
         old=json.loads(self.manifest.read_text()) if self.manifest.exists() else None
         if old and old['state']=='collecting' and 0<=now-old['created']<=7200:
             self.meta=old
+        elif require_existing:
+            raise ValueError('DTR same-day scope has no fresh in-progress cache; SB-only resume stopped')
         else:
             self.meta={'generation':uuid.uuid4().hex,'created':now,'state':'collecting','users':self.users}
             atomic(self.manifest,self.meta)

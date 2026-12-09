@@ -127,11 +127,11 @@ async def _dtr_collect_user_once(username, item_id, limit_accounts=0):
 
 from mgs_sb_session import session_lease, company_probe
 
-async def get_sb():
+async def get_sb(*, read_messenger=None):
     async with session_lease(SB_STATE):
-        return await _get_sb_leased()
+        return await _get_sb_leased(read_messenger=read_messenger)
 
-async def _get_sb_leased():
+async def _get_sb_leased(*, read_messenger=None):
     from playwright.async_api import async_playwright
     required_companies={'digital-trust','digital-trust-2'}
     async with async_playwright() as p:
@@ -167,9 +167,15 @@ async def _get_sb_leased():
             if seen_companies != required_companies:
                 raise RuntimeError(f'SB scope incomplete for PAGE ID audit: publishers={len(pubs)} company_counts={company_counts}; expected non-empty digital-trust + digital-trust-2 child scope')
             qs='&'.join('companies[]='+urllib.parse.quote(x) for x in pubs)+'&source=Messenger'
-            r=await ctx.request.get('https://api.jbfdigital.com.br/campaigns/Messenger?'+qs, headers=h, timeout=120000)
+            endpoint='https://api.jbfdigital.com.br/campaigns/Messenger?'+qs
+            if read_messenger is None:
+                r=await ctx.request.get(endpoint, headers=h, timeout=120000)
+            else:
+                r=await read_messenger(ctx, endpoint, h)
+            if r.status!=200:
+                raise RuntimeError(f'SB bad response {r.status}')
             rows=await r.json()
-            if r.status!=200 or not isinstance(rows,list):
+            if not isinstance(rows,list):
                 raise RuntimeError(f'SB bad response {r.status}')
             if len(rows) < 2500:
                 raise RuntimeError(f'SB scope incomplete for PAGE ID audit: rows={len(rows)} publishers={len(pubs)}; expected full MGS Messenger Page baseline around current post-cleanup baseline >=2500')
