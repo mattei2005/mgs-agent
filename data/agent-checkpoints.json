@@ -9779,12 +9779,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Manter writer único e consumir só o mesmo request, continuando pelo complete/monitor canônico e o plano já verificado. Reconciliar recibos, original nativo same-ID e pasta permanente antes da auditoria final; nenhuma mensagem externa pelo cron.",
+      "next_step": "Prosseguir pelo mesmo cron writer e pelo manifesto exato do mesmo request. Em falha mecânica, conferir o diário, os jobs e ACK/atalhos, retomar apenas o mesmo complete e depois o monitor; não lançar outro writer nem postar externamente. Fechar somente após auditar todo RAW nativo e estoque.",
       "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "request 6326b756f32e7341d437d3df653a933d, 89 fontes congeladas: 12 finalizadas canonicamente, 77 pendentes canônicas. auditoria permanente independente comprovou 8; raw nativo dos 4 últimos ainda não auditado neste snapshot. provas e mapa técnico por batch no diretório do pedido, saldo por id em cron-progress.json. o mesmo cron continua e preserva a raiz histórica com intent ambíguo.",
+      "state": "request 6326b756f32e7341d437d3df653a933d, 89 fontes: 20 finalizadas canonicamente, 69 pendentes canônicas. dessas 20, 16 já auditadas para estoque e preservação nativa; ver partial-audit-16-569650.json. falha transitória de saída do transporte no quinto batch foi reconciliada por 4 jobs/recibos nativos e resolvida pelo mesmo complete: 8 registros de provider verificados, primeiras provas/horários preservados e sem novo tratamento. o cron retomou o monitor do mesmo pedido; saldo/ids em cron-progress.json e run.json no diretório do pedido.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-09T21:29:51+00:00"
+      "updated_at": "2026-12-09T21:51:17+00:00"
     },
     {
       "agent": "ares",
@@ -14368,5 +14368,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T21:29:51+00:00"
+  "updated_at": "2026-12-09T21:51:18+00:00"
 }
