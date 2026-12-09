@@ -2,13 +2,17 @@
 """Take over the frozen task within the already-running canonical cron fire."""
 import importlib.util
 import os
+import re
 import socket
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('frozen_task', HERE/'intake_task.py')
-task = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(task)
+assert spec is not None and spec.loader is not None
+frozen = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(frozen)
+task = frozen  # dynamically loaded request-local adapter
 JOB = '528c5710269d'
 RID = '6326b756f32e7341d437d3df653a933d'
 BATCH = '8a3c55ea551026f2551bb55a2b43ed4e'
@@ -53,6 +57,7 @@ def lane():
 
 if __name__=='__main__':
     FIRE=verify_dispatch()
-    task.lane=lane
-    assert task.binding()['request_id']==RID and task.working_batch(RID)[0]==BATCH
+    setattr(task,'lane',lane)
+    wanted=sys.argv[1] if len(sys.argv)==2 else BATCH
+    assert re.fullmatch(r'[a-f0-9]{32}',wanted) and task.binding()['request_id']==RID and task.working_batch(RID)[0]==wanted
     task.run()
