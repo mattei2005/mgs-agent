@@ -9779,12 +9779,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Continuar neste cron com monitor após d9642f8cadbdf6ae193f0257bb95d9bf, sem writer concorrente. Reconciliar apenas camadas faltantes por source ID. Fechar depois do estoque, RAW nativo e mapas auditados para as 89; nenhuma publicação externa pelo cron.",
+      "next_step": "Continuar no mesmo cron pelo monitor após 0cf15f651fd33006571474e32a492c3d, com claim apenas se o manifesto pertence a este request. Reconciliar a auditoria final de todos os IDs incluindo o último RAW nativo e o mapa completo. Não publicar externamente pelo cron.",
       "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "request 6326b756f32e7341d437d3df653a933d: 48 de 89 finalizadas canonicamente, 41 pendentes; 36 com auditoria independente integral já gravada em partial-audit-36-606337.json. mapas técnicos por batch persistidos, saldo e ids em cron-progress.json. a raiz histórica segue isolada; o transporte recuperado no quinto batch não mudou ids nem exigiu novo tratamento.",
+      "state": "request 6326b756f32e7341d437d3df653a933d: 64 de 89 finalizadas canonicamente, saldo de 25 neste snapshot. 52 com auditoria independente de estoque e original nativo já gravada em partial-audit-52-632405.json. mapas técnicos e saldo por source id persistidos. intent histórico isolado, sem reexecução de upload nem publicação humana.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-09T23:01:16+00:00"
+      "updated_at": "2026-12-09T23:35:49+00:00"
     },
     {
       "agent": "ares",
@@ -14378,5 +14378,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T23:07:21+00:00"
+  "updated_at": "2026-12-09T23:35:49+00:00"
 }
