@@ -84,6 +84,17 @@ class AutoPushRaceTests(unittest.TestCase):
         self.assertEqual(before, self.state.read_bytes())
         self.assertEqual(self.requests, [])
 
+    def test_dirty_status_suppresses_optional_index_locks(self):
+        trace = self.base / 'git-trace.jsonl'
+        self.env['GIT_TRACE2_EVENT'] = str(trace)
+        (self.base / 'untracked.txt').write_text('fixture')
+        self.assertIn('working tree tem', self.run_monitor())
+        commands = [json.loads(line) for line in trace.read_text().splitlines()]
+        status = [c['argv'] for c in commands if c.get('event') == 'start'
+                  and 'status' in c.get('argv', []) and '--porcelain=v1' in c['argv']]
+        self.assertEqual(len(status), 1)
+        self.assertIn('--no-optional-locks', status[0][:status[0].index('status')])
+
     def test_expired_pending_push_remains_failure(self):
         self.start(age=300)
         output = self.run_monitor()

@@ -18,11 +18,13 @@ DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
 BASE = Path('/root/mgs-agent')
 INDEX_KEY = '3e1e5a580dd9f2151ef142e8'
 INDEX_ALERT = '1572894488660017277'
+DECEMBER_08_INDEX_ALERT = '1580047874794983435'
 INDEX_RECOVERIES = {
     INDEX_KEY: INDEX_ALERT,
     '5372f4df6089c7f3c6810be5': '1573981654010036305',
     '86efe843bbb6734a0efbc5b4': '1574619607724072962',
     'ae6dff3c0d514b3f8976d1a2': '1575450070235619379',
+    '035b519109b680bfbc526681': DECEMBER_08_INDEX_ALERT,
 }
 
 
@@ -92,6 +94,17 @@ def observation(base=BASE, root=ROOT, queue_path=DB, reader=None, now=None):
     return result
 
 
+def index_lock_failure_matches(log, alert_id):
+    lock_error = "Unable to create '/root/mgs-agent/.git/index.lock': File exists."
+    if alert_id != DECEMBER_08_INDEX_ALERT:
+        return lock_error in log
+    start = '[2026-12-08 21:25:50] Flush do auto-commit: '
+    end = '[2026-12-08 21:26:03] ERRO no commit (talvez nada novo)'
+    before, ended, _ = log.partition(end)
+    _, started, incident = before.rpartition(start)
+    return bool(started and ended and lock_error in incident)
+
+
 def index_lock_live_check(base, receipt):
     """Only read the native retry and existing delivery; never remove a lock."""
     from mgs_alert_transport import request, collection_url
@@ -104,7 +117,7 @@ def index_lock_live_check(base, receipt):
     if subprocess.check_output(['systemctl', 'is-active', 'mgs-autocommit.service'], timeout=10).strip() != b'active':
         raise ValueError('Native watcher inactive')
     log = (base / 'logs/auto-commit-watcher.log').read_text()
-    if "Unable to create '/root/mgs-agent/.git/index.lock': File exists." not in log:
+    if not index_lock_failure_matches(log, receipt['alert_id']):
         raise ValueError('Original failure evidence missing')
     if f'[main {commit[:10]}]' not in log:
         raise ValueError('Native retry commit missing')
@@ -131,6 +144,8 @@ def index_lock_live_check(base, receipt):
     if not any(datetime.fromisoformat(stamp).timestamp() >= source_at for stamp in push_times):
         raise ValueError('Retry predates incident')
     notice = request('GET', collection_url('1498132022634483894') + '/' + receipt['recovery_notice_id'])
+    if str(notice.get('id')) != receipt['recovery_notice_id']:
+        raise ValueError('Recovery notice identity mismatch')
     embeds = notice.get('embeds', [])
     if str(notice.get('author', {}).get('id')) != '1496296175014252634' or notice.get('content') != '' or len(embeds) != 1:
         raise ValueError('Untrusted recovery notice')

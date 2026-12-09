@@ -204,7 +204,8 @@ else
     REPO_FAILURES+=("git fetch origin/main falhou [não foi possível validar GitHub]")
 fi
 
-DIRTY_COUNT="$(git -C "$BASE_DIR" status --porcelain=v1 2>/dev/null | wc -l | tr -d ' ')"
+# This diagnostic must not compete with the watcher for an optional index refresh.
+DIRTY_COUNT="$(git --no-optional-locks -C "$BASE_DIR" status --porcelain=v1 2>/dev/null | wc -l | tr -d ' ')"
 if [[ "${DIRTY_COUNT:-0}" != "0" ]]; then
     log "INFO: working tree tem ${DIRTY_COUNT} mudança(s) local(is); não conta como falha porque auto-commit pode estar em debounce/guardrail"
 fi

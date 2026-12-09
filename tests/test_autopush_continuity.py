@@ -179,6 +179,8 @@ class IndexLockContinuityTests(unittest.TestCase):
 class RepeatedIndexLockContinuityTests(IndexLockContinuityTests):
     operation_key = '5372f4df6089c7f3c6810be5'
     alert_id = '1573981654010036305'
+    failure_start = ''
+    failure_end = ''
 
     def observe(self, reader=None, db=None):
         key = self.operation_key
@@ -247,8 +249,9 @@ class RepeatedIndexLockContinuityTests(IndexLockContinuityTests):
         commit = 'a' * 40
         (self.base / 'logs').mkdir()
         (self.base / 'logs/auto-commit-watcher.log').write_text(
+            f'{self.failure_start}'
             "Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
-            f'[main {commit[:10]}]\n')
+            f'{self.failure_end}[main {commit[:10]}]\n')
         (self.base / 'logs/auto-push.log').write_text(
             f'[1970-01-01T00:02:00+00:00] auto-push OK commit={commit[:10]} branch=main\n')
         source = {'id': self.alert_id, 'author': {'id': '1496296175014252634'},
@@ -284,6 +287,18 @@ class CurrentIndexLockContinuityTests(RepeatedIndexLockContinuityTests):
 class November26IndexLockContinuityTests(RepeatedIndexLockContinuityTests):
     operation_key = 'ae6dff3c0d514b3f8976d1a2'
     alert_id = '1575450070235619379'
+
+
+class December08IndexLockContinuityTests(RepeatedIndexLockContinuityTests):
+    operation_key = '035b519109b680bfbc526681'
+    alert_id = '1580047874794983435'
+    failure_start = '[2026-12-08 21:25:50] Flush do auto-commit: reason=batch_target batches=10 elapsed=549s\n'
+    failure_end = '[2026-12-08 21:26:03] ERRO no commit (talvez nada novo)\n'
+
+    def test_historical_lock_not_attributed_to_new_flush(self):
+        log = ("Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+               + self.failure_start + 'fatal: other failure\n' + self.failure_end)
+        self.assertFalse(target.index_lock_failure_matches(log, self.alert_id))
 
 
 if __name__ == '__main__':

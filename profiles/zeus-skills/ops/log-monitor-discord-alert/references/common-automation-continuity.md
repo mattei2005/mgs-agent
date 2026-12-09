@@ -86,6 +86,10 @@ Put the bounded retry budget in the canonical Discord GET transport, including e
 
 Emit `ok: true` only at the actual completed supervisor tick, after its existing work and state saves, so the semantic log monitor recognizes a fresh success boundary after an older traceback. A successful GET or dry-run must not write that marker to the production log. The active parent retains its already-imported code; independent closure and final delivery belong to the next natural supervisor tick. Regression: `tests/test_resolver_read_transport.py`.
 
+## Read-only Git probes and index contention
+
+Run monitor-only working-tree probes as `git --no-optional-locks status` so the status check cannot take the writer's optional `index.lock` to refresh cached metadata. This does not identify the holder of a historical lock. Reproduce the optional write with an isolated tracked file whose stat changed and verify the corrected command reports the same status without opening or renaming `index.lock`. Keep the native watcher and its cadence unchanged. For repeated lock incidents, bind the raw lock error to the exact failing flush boundaries; an older occurrence's lock line cannot classify the current failure.
+
 ## Acceptance and operation
 
 1. Run the affected queue/supervisor/PC1 ingress, worker lifecycle, integration, monitor, resolver and DTR tests in isolated temporary state. Use the installed SB venv for tests importing Playwright, with `PYTHONPATH` including scripts and tests. Set a fixture `CRON_STALE_STATE` to avoid contaminating root-log fixtures with live native job failures; never weaken production probes to make tests pass.

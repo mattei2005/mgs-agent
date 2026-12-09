@@ -2059,6 +2059,25 @@
     },
     {
       "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "cause": "Native Git commit failed on the 2026-12-08 21:25:50–21:26:03 ET flush because index.lock already existed; the holder was not attributed.",
+      "correction": "Suppress optional index refresh in the canonical monitor's status read, and require exact failing flush boundaries in the occurrence-scoped observer. Keep native watcher, supervisor and scheduling unchanged.",
+      "id": "autopush-index-lock-recovery-035b519109b680bfbc526681",
+      "paths": [
+        "/root/mgs-agent/scripts/monitor-auto-push.sh",
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_monitor_auto_push_race.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/035b519109b680bfbc526681/recovery-checkpoint.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/035b519109b680bfbc526681/rollback",
+      "source_alert_id": "1580047874794983435",
+      "status": "prevention_deployed_native_verification_in_occurrence_checkpoint",
+      "validation": "98 targeted tests PASS; bash -n and git diff --check PASS. Isolated strace confirmed old status opened and renamed index.lock; corrected status produced the same output with no index lock operation."
+    },
+    {
+      "agent": "zeus",
       "authorization": "1575374541897601075",
       "canonical_source": "/root/mgs-agent/docs/finance-retired-payees-oct-nov.md",
       "code_paths": [
@@ -78195,6 +78214,32 @@
       "updated_at": "2026-12-09T00:59:15.027273+00:00",
       "report_id": "1580026007958720583",
       "report_readback": true
+    },
+    {
+      "id": "meta-manual-payments-cron-20261208T2102",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "completed_validated",
+      "scheduled_at": "2026-12-08T21:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261208T2102/financial-validation.json",
+      "updated_at": "2026-12-08T21:30:30.703375-05:00",
+      "skill_reference": "ops/meta-manual-payments-planning/references/recurring-refresh.md",
+      "skill_sha256": "4dbc104214c0fbe69588712fa911cf33e5589ab32e9ea16659fd84925907ce93",
+      "report_infra_status": "posted_readback_verified",
+      "verification": {
+        "accounts": 56,
+        "fresh_metrics_count": 56,
+        "fresh_h_count": 39,
+        "renewed_d_count": 1,
+        "other_sheet_data_unchanged": true,
+        "browser_tabs_preserved": true,
+        "lease_free": true,
+        "payments_executed": 0,
+        "meta_writes": 0,
+        "billing_changes": 0,
+        "cron_changed": false
+      },
+      "report_infra_message_id": "1580049061619302411"
     }
   ],
   "profile_skill_references": [
