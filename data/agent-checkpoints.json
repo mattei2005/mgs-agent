@@ -2403,12 +2403,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1580015630957158555",
-      "next_step": "Reconferir status, QA e publicar por parte; reconciliar todos os resumos",
+      "next_step": "Nenhuma ação pendente; não reenviar. Campanhas e agendas preservadas.",
       "objective": "Sete Intradays SHEIN G006 com resumo financeiro individual; somente leitura",
-      "source": "discord:1185714635991679006/1567162580273729629/1580015630957158555",
-      "state": "coleta meta/sb/rps nova em 7 contas e suítes base aprovadas",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1580015630957158555/final-reconciliation.json",
+      "state": "concluído: 7 relatórios, 170 campanhas, 47 partes e 7 resumos conferidos no discord; arquivo validado, zero writes meta",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-09T00:21:19+00:00"
+      "updated_at": "2026-12-09T00:23:45+00:00"
     },
     {
       "agent": "ares",
@@ -6540,6 +6540,16 @@
       "state": "candidate_real_inputs_and_function_tested_not_deployed",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-08T22:13:56+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-PREVENTION-INTEGRATION-1580016964485775543",
+      "next_step": "Resolver produtor/locks/consumer; construir integração e verificador failclosed, exercitar dados reais sem importar ou apagar; congelar ativação para confirmação própria.",
+      "objective": "Integrar e exercitar prevenção GAM em modo observação; pacote de ativação separado sem excluir nada.",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "integration_preparation_in_progress",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-09T00:24:25+00:00"
     },
     {
       "agent": "zeus",
@@ -14328,5 +14338,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-09T00:21:19+00:00"
+  "updated_at": "2026-12-09T00:24:25+00:00"
 }
