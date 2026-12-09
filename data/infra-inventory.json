@@ -2073,8 +2073,12 @@
       "receipt": "/root/.hermes/shared/automation-continuity/runs/035b519109b680bfbc526681/recovery-checkpoint.json",
       "rollback": "/root/.hermes/shared/automation-continuity/runs/035b519109b680bfbc526681/rollback",
       "source_alert_id": "1580047874794983435",
-      "status": "prevention_deployed_native_verification_in_occurrence_checkpoint",
-      "validation": "98 targeted tests PASS; bash -n and git diff --check PASS. Isolated strace confirmed old status opened and renamed index.lock; corrected status produced the same output with no index lock operation."
+      "status": "native_target_and_delivery_validated_supervisor_closure_pending",
+      "first_native_retry_commit": "1db847d0a52f7802c99a7245a27611c4ee6f63c4",
+      "verified_main_and_recovery_notice_commit": "c482a34739de63fe29cf77c5a45de57909aa343a",
+      "recovery_notice_get_verified": "1580051649660198943",
+      "report_infra_get_verified": "1580050066301784175",
+      "validation": "98 targeted tests PASS; bash -n and git diff --check PASS. Isolated strace confirmed old status opened and renamed index.lock; corrected status produced the same output with no index lock operation. Native retry is in remote main ancestry; natural monitor at 21:41 ET saw zero failures and delivered the exact recovery notice, verified by GET."
     },
     {
       "agent": "zeus",
