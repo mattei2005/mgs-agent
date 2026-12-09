@@ -17589,15 +17589,15 @@
     {
       "description": "Transitive live DTR/SB collector imported by the daily match-audit cron. Uses persistent Smart Bidding storage state.",
       "id": "dtr-sb-daily-match-audit-transitive-helper",
-      "modified_at": "2026-07-11T20:54:29-04:00",
+      "modified_at": "2026-12-09T07:06:06-05:00",
       "owner": "Zeus/Infra",
       "path": "/root/mgs-agent/work/dtr-sb-id-audit-20260705.py",
       "risk": "medium",
-      "sha256": "8637bf6d43898bbf58f138a212d44aab644eef89913e5a4ca534642d397c1f31",
-      "size_bytes": 15667,
+      "sha256": "5d9f811506ecf3a846777f477cff9f45e4b1a270772f8c6aaaf8eb9b304b1153",
+      "size_bytes": 17902,
       "type": "runtime_helper",
-      "updated_at": "2026-07-11T20:57:13-04:00",
-      "validation": "2026-07-11 wrapper smoke --dry-run --no-post --limit-users 1 --limit-accounts 1 rc=0; durable storage state read successfully."
+      "updated_at": "2026-12-09T07:09:26-05:00",
+      "validation": "2026-12-09 continuity 3e6afd2ffe2d296305525d46: daily-only retry of the exact SB Messenger GET under existing session lease and publisher scope. Locked wrapper resumed 73/73 cached users, 54 publishers and 3 Discord GET-verified parts. Retry, cooldown and duplicate guards passed 40 tests; cron unchanged."
     },
     {
       "agent": "zeus",
@@ -81794,8 +81794,11 @@
     },
     {
       "path": "/root/mgs-agent/scripts/dtr-sb-daily-match-audit.py",
-      "size_bytes": 19059,
-      "modified_at": "2026-11-08T22:59:18-05:00"
+      "size_bytes": 23036,
+      "modified_at": "2026-12-09T07:09:26-05:00",
+      "sha256": "633159d313f0518a9743d4f878b4823faee424fc77596e25ed5c376cac19f745",
+      "recovery_operation": "3e6afd2ffe2d296305525d46",
+      "recovery_receipt": "/root/.hermes/shared/automation-continuity/dtr-delivery/2026-12-09/manifest.json"
     },
     {
       "path": "/root/mgs-agent/scripts/dtr-sb-daily-match-audit.sh",
@@ -82399,8 +82402,9 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_dtr_continuity.py",
-      "size_bytes": 7149,
-      "modified_at": "2026-11-08T23:16:27-05:00"
+      "size_bytes": 7312,
+      "modified_at": "2026-12-09T07:07:01-05:00",
+      "sha256": "b111d781b251d3ddaa6bf2d0a1b07490a90d10070bf92b6d967298a75d42277c"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_finance_continuity.py",

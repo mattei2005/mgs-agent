@@ -32,6 +32,17 @@ class DTRContinuityTests(unittest.TestCase):
         p2=self.m.Progress(self.root,['a','b'],now=150)
         self.assertTrue(p2.read('a',now=150)['login_ok']);self.assertIsNone(p2.read('b',now=150))
 
+    def test_required_cache_refuses_drift_or_expiry_without_replacing_manifest(self):
+        p=self.m.Progress(self.root,['a','b'],now=100)
+        original=p.manifest.read_bytes()
+        same=self.m.Progress(self.root,['b','a'],now=150,require_existing=True)
+        self.assertEqual(same.directory,p.directory)
+        for users,now in ((['a'],150),(['a','b'],8000)):
+            with self.assertRaisesRegex(ValueError,'no fresh in-progress cache'):
+                self.m.Progress(self.root,users,now=now,require_existing=True)
+        self.assertEqual(list(self.root.glob('*/current.json')),[p.manifest])
+        self.assertEqual(p.manifest.read_bytes(),original)
+
     def test_incomplete_and_expired_reads_not_reused(self):
         p=self.m.Progress(self.root,['a'],now=100)
         p.save('a',{'login_ok':False,'pages':[],'errors':['timeout']},now=110)

@@ -313,6 +313,8 @@ def main():
     today = datetime.now(NY).strftime('%Y-%m-%d')
     if args.resume_sb_date and (args.resume_sb_date != today or args.dry_run or args.limit_users or args.limit_accounts):
         ap.error('--resume-sb-date requires the current ET date and full collection scope')
+    if args.resume_sb_date and (ROOT / 'dtr-delivery' / today / 'manifest.json').exists():
+        ap.error('DTR outbox already exists; reconcile delivery without repeating the SB read')
     check_sb_cooldown()
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -337,9 +339,9 @@ def main():
         print(f'PROGRESS DTR {i}/{len(users)} {u}', flush=True)
         try:
             scan = progress.read(u) if progress is not None else None
+            if args.resume_sb_date and (scan is None or scan.get('username') != u):
+                raise ValueError('Missing or mismatched fresh DTR cached scan; SB-only resume stopped')
             if scan is None:
-                if args.resume_sb_date:
-                    raise ValueError('Missing fresh DTR cached scan; SB-only resume stopped')
                 scan = asyncio.run(mod.dtr_collect_user(u, matched[u], args.limit_accounts))
                 if progress is not None:
                     progress.save(u, scan)

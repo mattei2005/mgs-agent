@@ -163,6 +163,19 @@ class DailyAuditSBReadTest(unittest.IsolatedAsyncioTestCase):
         self.cooldown = Path(temp) / 'cooldown.json'
         self.enterContext(patch.object(daily, 'SB_COOLDOWN', self.cooldown))
 
+    def test_sb_only_resume_leaves_existing_outbox_to_delivery_reconciler(self):
+        date = daily.datetime.now(daily.NY).strftime('%Y-%m-%d')
+        outbox = self.cooldown.parent / 'dtr-delivery' / date / 'manifest.json'
+        outbox.parent.mkdir(parents=True)
+        outbox.write_text('{}')
+        with patch.object(daily, 'ROOT', self.cooldown.parent), \
+                patch.object(daily.sys, 'argv', ['audit.py', '--resume-sb-date', date]), \
+                patch.object(daily, 'load_audit_mod') as load:
+            with self.assertRaises(SystemExit) as exit_ctx:
+                daily.main()
+        self.assertEqual(exit_ctx.exception.code, 2)
+        load.assert_not_called()
+
     async def test_timeout_then_success_reuses_exact_request(self):
         ok = SimpleNamespace(status=200, headers={})
         get = AsyncMock(side_effect=[TimeoutError('Authorization: synthetic-secret'), ok])
