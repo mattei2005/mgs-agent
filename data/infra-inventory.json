@@ -78315,6 +78315,44 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T1402/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1580303816316817490"
+    },
+    {
+      "id": "shein-status-1580354658550157540",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "source_thread_id": "1580354658550157540",
+      "source_message_id": "1580354658550157540",
+      "status": "SCHEDULED",
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580354658550157540/schedule.json",
+      "sha256": "be8f0a5bb108459827438f109cfa95fd0bef82eaa430a2f2d7e7eed822d0833f",
+      "path": "/root/.hermes/profiles/ares/scripts/shein-status-1580354658550157540.py",
+      "updated_at": "2026-12-09T18:07:21.811176-05:00",
+      "accounts": {
+        "1663268201836138": {
+          "paused": 20,
+          "scheduled": 16,
+          "blocked": [
+            "185",
+            "136",
+            "143",
+            "204"
+          ]
+        },
+        "1583000095650153": {
+          "paused": 16,
+          "scheduled": 15,
+          "blocked": [
+            "194"
+          ]
+        },
+        "937846586033361": {
+          "paused": 10,
+          "scheduled": 10,
+          "blocked": []
+        }
+      },
+      "paused": 46,
+      "scheduled": 41
     }
   ],
   "profile_skill_references": [
