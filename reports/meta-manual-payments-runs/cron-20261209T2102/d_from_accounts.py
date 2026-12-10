@@ -15,7 +15,7 @@ read=lambda p:json.loads(pathlib.Path(p).read_text())
 C=read(P/'contract-before.json'); J=read(P/'job-before.json')
 live=next(j for j in read('/root/.hermes/profiles/zeus/cron/jobs.json')['jobs'] if j['id']==J['id']);assert live['fire_claim']['by']==J['fire_claim']['by'] and live['last_dispatch']==J['last_dispatch']
 aid=sys.argv[1]; pending={x['account_id']:x['name'] for p in [P/'api.log',*P.glob('api-final-pending-*.log')] for x in (read(p).get('pending_ui') or read(p).get('pending_ui_accounts') or [])}; assert aid in pending and aid in C['account_ids'] and not C['payments_authorized']
-D=P/'d'/aid/('accounts-route-visible' if (P/'d'/aid/'accounts-route').exists() else 'accounts-route'); D.mkdir(parents=True); (D/'targets.json').write_text(json.dumps([{'account_id':aid,'name':pending[aid]}]));
+D=P/'d'/aid/('accounts-route-scroll-focused' if os.environ.get('FIN_HISTORY_SCROLL_RECOVERY')=='1' else 'accounts-route-visible' if (P/'d'/aid/'accounts-route').exists() else 'accounts-route'); D.mkdir(parents=True); (D/'targets.json').write_text(json.dumps([{'account_id':aid,'name':pending[aid]}]));
 S=pathlib.Path('/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py'); src=S.read_text(); prefix,rest=src.split('try:\n w=subprocess.run',1)
 prefix=prefix.replace("set(c['pay_now_account_ids'])","set(c['account_ids'])"); assert "set(c['account_ids'])" in prefix
 opener=rest.split(' for aid in a.account_ids:',1)[0]
@@ -37,10 +37,20 @@ body='''
    if '\\nDate\\nPayment method\\nAmount\\nStatus\\n' in text or 'You have no recent spending.' in text:break
    assert time.monotonic()<deadline,'exact_details_history_not_ready';time.sleep(1.5)
   # The exact source row was proved in AX; destination IDs and header are independently verified in pixels before publication.
-  for _ in range(4):
-   marks=[e['bounds'][1] for e in es if e.get('role')=='Text' and e.get('label')=='Date' and e.get('bounds')]
-   if marks and 200<=marks[0]<last['height']-370:break
-   act({'action':'scroll','coordinate':[round(last['width']*.7),round(last['height']*.7)],'direction':'down','amount':5,'delivery_mode':'foreground'});gate()
+  def dates_y():return [e['bounds'][1] for e in es if e.get('role')=='Text' and e.get('label')=='Date' and e.get('bounds')]
+  marks=dates_y()
+  if marks and marks[0]>=last['height']-370 and os.getenv('FIN_HISTORY_SCROLL_RECOVERY')=='1':
+   # A wheel at the former point did not move the document. Focus the non-clickable title, then navigate within the page.
+   headings=[e for e in es if e.get('label')=='No payment due at this time.' and e.get('role')=='Text' and e.get('bounds') and 400<=e['bounds'][0]<=600 and 190<=e['bounds'][1]<last['height']-50]
+   assert len({tuple(e['bounds']) for e in headings})==1,'noninteractive_scroll_focus_not_unique'
+   x,y,w,h=headings[0]['bounds']; act({'action':'click','coordinate':[x+w//2,y+h//2],'delivery_mode':'foreground','bring_to_front':True});gate()
+   act({'action':'key','keys':'end','delivery_mode':'foreground','bring_to_front':True});gate();time.sleep(1.3);cap();gate(); current=dates_y()
+   assert current and current[0]<marks[0] and 200<=current[0]<last['height']-180,'history_end_no_verified_viewport_shift'
+  elif marks and marks[0]>=last['height']-370:
+   for _ in range(4):
+    marks=dates_y()
+    if marks and 200<=marks[0]<last['height']-370:break
+    act({'action':'scroll','coordinate':[round(last['width']*.7),round(last['height']*.7)],'direction':'down','amount':5,'delivery_mode':'foreground'});gate()
   full=json.loads(Path(last['elements_file']).read_text()) if last.get('elements_file') else last
   ep=B/(aid+'-elements.json');ep.write_text(json.dumps(full,ensure_ascii=False));pic=snap(aid)
   rec={'status':'read','account_requested':aid,'read_at':datetime.now().astimezone().isoformat(),'text_path':str(B/(aid+'.txt')),'elements_path':str(ep),'screenshot':pic,'no_recent_spending_message':'You have no recent spending.' in text,'input_route':'exact_scoped_accounts_control'}
