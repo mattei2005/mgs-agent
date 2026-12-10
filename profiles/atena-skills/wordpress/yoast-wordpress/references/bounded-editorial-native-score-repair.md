@@ -7,6 +7,8 @@
 
 ## Adaptador local de revisão publicada
 
+- Ao expandir um writer nativo de texto, recalcule cada revisão e redescubra o indexable próprio e os relacionados no watcher instalado; repita a resolução sob locks com snapshots frescos entre os IDs. Não copie IDs, pilhas ou deltas do canário por suposição. Se ABSPATH relativo produzir apenas outra forma do caminho da mesma imagem no JSON Open Graph, confira o arquivo real por hash e compare todos os campos e a serialização. Preserve os bytes já salvos apenas no save exato do modelo próprio, sem intervir nas chamadas do mesmo filtro para checagem de hierarquia; exija rollback no lab para qualquer diferença não relacionada à representação e não altere mídia nem o ABSPATH para fazer o lote passar.
+
 - Quando o CLI histórico exige receipt de criação/draft, não enfraqueça nem regrave esses gates. Construa um orquestrador task-local com revisão independente final por ID/hash, importando transporte, reconciliação, preservação, helper DOM e scorer originais com pins. Restrinja o PHP derivado à rota de scores e remova writers de taxonomia; não implante componente novo.
 - Separe `--plan` de `--apply`: snapshot recente, recálculo idêntico, CAS integral no pre-read e imediatamente antes das duas metas, intenção exclusiva durável e post-read em processo separado. Mantenha ledger por ID entre revisões/workdirs, pois trocar o diretório não resolve uma tentativa anterior incerta. Timeout exige readback, nunca replay automático.
 - Conte as linhas de cada output meta, além de exigir indexable único. `get_post_meta(..., true)` sozinho pode ocultar duplicidade. No-op com ambas as camadas exatas não deve bootstrapar WordPress em modo write nem ser apresentado como nova prova de persistência pelo shutdown.
