@@ -10619,12 +10619,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Capturar a revisão nativa atual, revisar textos e imagens, qualificar rota de update sem purge global e validar o resultado público por ID.",
+      "next_step": "Integrar os resultados de preparação, validar texto e imagens, fazer canários por mecanismo e verificar as URLs normais antes de atualizar resultados.",
       "objective": "Aplicar e comprovar a revisão editorial dos 30 artigos publicados do piloto, sem iniciar nova onda.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/closure-1579465682024931381/sheet-verified.json; discord:1578087044838850662#1580588225683136716",
-      "state": "raquel reabriu somente os 30 para parágrafos, aberturas/fechos e 5 trocas + 7 reavaliações visuais. padrão registrado na skill. baseline histórico de 30 ids conferido; nenhum write wordpress nesta fase.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/native-baseline.json; discord:1578087044838850662#1580588225683136716",
+      "state": "reabertura autorizada pela raquel. padrão registrado e relido; 30 ids publicados e hashes nativos reconfirmados, 377 de 409 parágrafos acima de 30. planilha atual lida com os 30 ids reconciliados. revisões locais por idioma, avaliação visual e qualificação técnica em paralelo; zero uploads/writes no wordpress.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-10T14:15:03+00:00"
+      "updated_at": "2026-12-10T14:19:27+00:00"
     },
     {
       "agent": "atena",
@@ -14398,5 +14398,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T14:15:03+00:00"
+  "updated_at": "2026-12-10T14:19:27+00:00"
 }
