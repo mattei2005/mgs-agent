@@ -174,6 +174,12 @@ A ordem de começar produziu loteexato12, não apenas medição:9bancos locais d
 
 Fonteatual `reports/storage-test-state-gate-1580625331797360712.md`;manifesto `08fa754501a0fc352860e9dfdf64b7310429643af3b5cb35506e946809369e64`;executor `7f34df227e94c380cc6dffcc70da1f1a8ed60dfaecfbda8b8cb0121eec0ef5e0`. Aguardar confirmação crítica somente desse lote; mensagens de início não autorizam apagar. Demais26raízes reconciliadas porowner, não integralmente qualificadas;15MariaDBAtena de trabalho atual fora, seteoutrosclustersfinanceiros e recuperações/caches mantidosfora. Paiaberto; prevenção não ativada nem declarada concluída. Nenhumworkerbackground.
 
+### Lote12 executado — confirmação `1580633854148878461`
+
+Rodolfo respondeu `sim` àproposta1580632080201818183;escopo/hash/preservação relidos. **12alvos removidos e validados:**9pastasDBteste+3tarsteste,9441nós/9198arquivos/243diretórios;intents/journalexatos.1093complementares e40fontes/dumpsprodutivos preservados;mesmosPIDs locais/remotos,login200,launcher/listafailedinalterados. Replayrecusado antes de nova exclusão. Deltaobservado2604482560bytes/~2,43GiB;nenhuma rotinaautomática ativada.
+
+Fonteatual `reports/storage-test-state-execution-1580633854148878461.md`. **Supersede expressamente a pendência de confirmação/execução do lote12 acima; jamais repetirapply.** Iniciativa-pai continua aberta para demaisclasses eprevenção;nenhumworkerbackground. Serviçooneshotfailed de03/12 reconciliado comoresíduohistórico,inativo einalterado,não falha daoperação.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
