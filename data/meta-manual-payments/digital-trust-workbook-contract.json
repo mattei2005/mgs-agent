@@ -525,6 +525,471 @@
     "status": "completed_validated",
     "business_refresh_complete": true,
     "execution_mode": "scheduled",
+    "scheduled_at": "2026-12-09T21:02:00-05:00",
+    "verified_at": "2026-12-09T21:38:05.967500-05:00",
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/financial-validation.json",
+    "accounts": 56,
+    "groups": {
+      "Cartão de crédito": 17,
+      "Linha de crédito": 39
+    },
+    "fresh_metrics_count": 56,
+    "api_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261209T213745858061",
+    "api_collected_at": "2026-12-09T21:37:40.282756-05:00",
+    "invoice_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/september-20261209T210343725176",
+    "invoice_collected_at": "2026-12-09T21:03:43.725364-05:00",
+    "invoice_period": "2026-11-01",
+    "invoice_pending": 34,
+    "invoice_due_usd": "463668.43",
+    "invoice_outside": [],
+    "fresh_h_count": 39,
+    "h_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261209T210410544245",
+    "h_source": "accounts_list_outstanding_balance",
+    "h_usd": "620532.87",
+    "h_times": [
+      "2026-12-09T21:04:58.482143-05:00",
+      "2026-12-09T21:05:15.089819-05:00",
+      "2026-12-09T21:05:32.636462-05:00",
+      "2026-12-09T21:05:48.544407-05:00",
+      "2026-12-09T21:06:04.182423-05:00",
+      "2026-12-09T21:06:19.615162-05:00",
+      "2026-12-09T21:07:20.370069-05:00",
+      "2026-12-09T21:07:35.111594-05:00",
+      "2026-12-09T21:07:49.326719-05:00",
+      "2026-12-09T21:08:03.986727-05:00",
+      "2026-12-09T21:08:18.145776-05:00",
+      "2026-12-09T21:08:32.517230-05:00",
+      "2026-12-09T21:09:39.986590-05:00",
+      "2026-12-09T21:09:53.645036-05:00",
+      "2026-12-09T21:10:07.898014-05:00",
+      "2026-12-09T21:10:21.673931-05:00",
+      "2026-12-09T21:10:35.864404-05:00",
+      "2026-12-09T21:10:50.509342-05:00",
+      "2026-12-09T21:11:57.935003-05:00",
+      "2026-12-09T21:12:12.564330-05:00",
+      "2026-12-09T21:12:26.300841-05:00",
+      "2026-12-09T21:12:40.335480-05:00",
+      "2026-12-09T21:12:54.412428-05:00",
+      "2026-12-09T21:13:09.445911-05:00",
+      "2026-12-09T21:14:17.484680-05:00",
+      "2026-12-09T21:14:32.702649-05:00",
+      "2026-12-09T21:14:46.935069-05:00",
+      "2026-12-09T21:15:01.508838-05:00",
+      "2026-12-09T21:15:16.660944-05:00",
+      "2026-12-09T21:15:31.097546-05:00",
+      "2026-12-09T21:16:37.262030-05:00",
+      "2026-12-09T21:16:50.750036-05:00",
+      "2026-12-09T21:17:04.882221-05:00",
+      "2026-12-09T21:17:18.657112-05:00",
+      "2026-12-09T21:17:32.729001-05:00",
+      "2026-12-09T21:17:46.534557-05:00",
+      "2026-12-09T21:18:54.287678-05:00",
+      "2026-12-09T21:19:08.169988-05:00",
+      "2026-12-09T21:19:22.149525-05:00"
+    ],
+    "renewed_d_ids": [
+      "1062446663435585",
+      "1150399088163771",
+      "1770569568407466",
+      "2323706575049143"
+    ],
+    "renewed_d_count": 4,
+    "historical_blank_d": [
+      {
+        "account_id": "1307492658016080",
+        "name": "Creditoparaveiculo-BR-CAR-BR-01",
+        "method": "Cartão de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1772267146710748",
+        "name": "ZytivaFinanzas-US-CC-ES-01",
+        "method": "Cartão de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1542257646409395",
+        "name": "Financeadx-US-CC-EN-01",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1062887799996139",
+        "name": "Escalatepower-US-SHEIN-EN-02-G002",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "814915838330687",
+        "name": "Helixenit-MX-CC-ES-01",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1034081997659047",
+        "name": "Eggbev-US-CC-EN-01",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1498990138663094",
+        "name": "Escalatepower-US-SHEIN-EN-06-G006",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1526280818302320",
+        "name": "Vizioid-US-SHEIN-EN-01-G001",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "2031917360813819",
+        "name": "Escalatepower-US-SHEIN-EN-04-G004",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1419148446852410",
+        "name": "Growpowerhub-US-SHEIN-EN-04-G004",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1018267074603840",
+        "name": "Escalatepower-US-SHEIN-EN-01-G001",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "897046653487466",
+        "name": "Escalatepower-US-SHEIN-EN-05-G005",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1754588462350629",
+        "name": "Growpowerhub-US-SHEIN-EN-02-G002",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1492168699397108",
+        "name": "Yolokfx-US-SHEIN-EN-07-G002",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "1736068407518263",
+        "name": "Vizioid-US-SHEIN-EN-04-G004",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "536294549227786",
+        "name": "Vizioid-US-SHEIN-EN-02-G002",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1085117577390237",
+        "name": "Vizioid-US-SHEIN-EN-03-G003",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "908704754163659",
+        "name": "Zuout-US-CC-EN-01",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1753257812779707",
+        "name": "Creditoparaveiculo-BR-CAR-BR-02-G002",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "869857549542755",
+        "name": "Vizioid-US-SHEIN-EN-06-G006",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "4511685129081248",
+        "name": "Mavroa-US-SHEIN-ES-01-G001",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1744611463000838",
+        "name": "Openzed-US-CC-EN-03",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1001115192056600",
+        "name": "Eggbev-US-CC-EN-02 (FAX-US-03)",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1245683183659911",
+        "name": "OpenzedFinanzas-US-CC-ES-01",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1851640026221079",
+        "name": "Creditoparaveiculo-BR-CAR-BR-06-G004",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1663268201836138",
+        "name": "Yolokfx-US-SHEIN-EN-08-G006",
+        "method": "Linha de crédito",
+        "status": "no_charge_located"
+      },
+      {
+        "account_id": "2633813727134360",
+        "name": "Creditoparaveiculo-BR-CAR-BR-04-G003",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "937846586033361",
+        "name": "Mavroa-US-SHEIN-ES-06-G006",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1829406761389732",
+        "name": "Mavroa-US-SHEIN-ES-05-G005",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1107653168698121",
+        "name": "Creditoparaveiculo-BR-CAR-BR-03-G005",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "7840111366055613",
+        "name": "Yolokfx-US-SHEIN-EN-01-G002",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "781612907182683",
+        "name": "Yolokfx-US-SHEIN-EN-04-G004",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "787796726891306",
+        "name": "Yolokfx-US-SHEIN-EN-05-G001",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1583000095650153",
+        "name": "Yolokfx-US-SHEIN-EN-02-G006",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1600310064116258",
+        "name": "Yolokfx-US-SHEIN-EN-06-G003",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "2429758060563333",
+        "name": "Yolokfx-US-SHEIN-EN-03-G005",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "2392553118185242",
+        "name": "Yolokfx-US-SHEIN-EN-09-G004",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1193600879907304",
+        "name": "Yolokfx-US-SHEIN-EN-10-G001",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1667350644977659",
+        "name": "Yolokfx-US-SHEIN-EN-11-G003",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      },
+      {
+        "account_id": "1929541528211413",
+        "name": "Yolokfx-US-SHEIN-EN-12-G006",
+        "method": "Linha de crédito",
+        "status": "no_historical_instrument_proof"
+      }
+    ],
+    "pending_ui": [],
+    "source_parity_cgij": true,
+    "invoice_source_to_live_sheet_exact": true,
+    "h_ledger_to_live_sheet_exact": true,
+    "d_ledger_to_live_sheet_exact": true,
+    "other_sheet_data_unchanged": true,
+    "other_sheets_count": 3,
+    "browser_tabs_preserved": true,
+    "browser_tabs_count": 6,
+    "lease_free": true,
+    "payments_executed": 0,
+    "meta_writes": 0,
+    "billing_changes": 0,
+    "cron_changed": false,
+    "next_run_at": "2026-12-10T08:02:00-05:00",
+    "average_periods": [
+      [
+        "2026-12-06",
+        "2026-12-08"
+      ],
+      [
+        "2026-12-07",
+        "2026-12-09"
+      ]
+    ],
+    "month_periods": [
+      [
+        "2026-11-01",
+        "2026-11-30"
+      ]
+    ],
+    "delivery": "native_cron_final_only",
+    "report_infra_status": "posted_readback_verified",
+    "report_infra_message_id": "1580413535173873702"
+  },
+  "layout_version": 3,
+  "manual_live_validation_at": "2026-10-25T13:44:38.255406-04:00",
+  "meta_actor_id": "10233237854144701",
+  "meta_token_item_id": "4c2p3bon37smfbklfhuej5ywkm",
+  "month_period_authority_message": "1566811141747777680",
+  "month_period_history": [
+    {
+      "month_since": "2026-10-01",
+      "month_until": "2026-10-31",
+      "source_snapshot": "/root/mgs-agent/reports/meta-manual-payments-runs/month-1566811141747777680/contract-before.json",
+      "superseded_by_message": "1566811141747777680"
+    }
+  ],
+  "month_since": "2026-11-01",
+  "month_until": "2026-11-30",
+  "native_schedule_state": "enabled_dynamic_live_funding_regroup",
+  "next_run_at": "2026-12-10T08:02:00-05:00",
+  "pay_now_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pay_now_collection_policy": "Rodolfo1570815017794674749 delegated resolving the proposed H source change: use literal Outstanding balance of exact Accounts-list row; source accounts_list_outstanding_balance, original per-account timestamps, matching name/ID/BM/header verified in pixels and AX. Applies to current pay_now_account_ids from the live contract; never a historical fixed count. Rename H to actual metric, never Pay now modal or assumed Current balance equivalence. No Meta/billing/payment changes.",
+  "pay_now_column": "Saldo pendente — Outstanding balance",
+  "pay_now_column_authority_message": "1564382301155098717",
+  "pay_now_last_publication_report": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261201T140448607865",
+  "pay_now_rule_authority_message": "1570815017794674749",
+  "pay_now_updated_each_tick": true,
+  "payments_authorized": false,
+  "pending_card_history": {
+    "status": "resolved_current_event_pending_ui_empty",
+    "account_ids": [],
+    "pending_ui": [],
+    "resolved_account_ids": [
+      "1062446663435585",
+      "1150399088163771",
+      "1770569568407466",
+      "2323706575049143"
+    ],
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/financial-validation.json",
+    "verified_at": "2026-12-09T21:38:05.967500-05:00",
+    "historical_blank_count": 40,
+    "history_gaps_are_not_zero": true,
+    "prior_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T1402/financial-validation.json"
+  },
+  "pending_new_account_fields": {
+    "authority_message_id": "1575016959395893258",
+    "D_account_ids": [
+      "1193600879907304",
+      "1667350644977659",
+      "1929541528211413",
+      "2392553118185242"
+    ],
+    "H_account_ids": [],
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/add1-1575252034100138135/receipt.json",
+    "reason": "Preserve prior unresolved fields; new card account D needs its own historical proof, blank is not zero. H scope unchanged.",
+    "authority_by_account_id": {
+      "1770569568407466": "1575252034100138135",
+      "1193600879907304": "1579207862499155989",
+      "2392553118185242": "1579207862499155989",
+      "1667350644977659": "1579207862499155989",
+      "1929541528211413": "1579207862499155989"
+    },
+    "resolution_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T1402/financial-validation.json",
+    "resolution_qualification": "5 current events independently verified in Paid card history; H all active line targets current. Historical evidence retains original timestamps and qualified blanks are not zero."
+  },
+  "pending_outside_invoice_account_ids": [
+    "1254066319219582",
+    "2422027798240533",
+    "392558193256993",
+    "1430034464330819"
+  ],
+  "pending_sheet_reclassification": null,
+  "period_policy": "J November/2026 by Rodolfo1566811141747777680, supersedes original October J; rolling 3-closed-day average and current balances; E/F remain latest_closed_generated October invoices. Same47IDs, no billing. Do not switch future periods implicitly.",
+  "physical_times": [
+    "08:02",
+    "14:02",
+    "21:02"
+  ],
+  "previous_refresh_qualification": {
+    "status": "completed_validated",
+    "business_refresh_complete": true,
+    "execution_mode": "scheduled",
     "scheduled_at": "2026-12-09T14:02:00-05:00",
     "verified_at": "2026-12-09T14:21:51.158805-05:00",
     "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T1402/financial-validation.json",
@@ -861,457 +1326,6 @@
     "delivery": "native_cron_final_only",
     "report_infra_status": "posted_readback_verified",
     "report_infra_message_id": "1580303816316817490"
-  },
-  "layout_version": 3,
-  "manual_live_validation_at": "2026-10-25T13:44:38.255406-04:00",
-  "meta_actor_id": "10233237854144701",
-  "meta_token_item_id": "4c2p3bon37smfbklfhuej5ywkm",
-  "month_period_authority_message": "1566811141747777680",
-  "month_period_history": [
-    {
-      "month_since": "2026-10-01",
-      "month_until": "2026-10-31",
-      "source_snapshot": "/root/mgs-agent/reports/meta-manual-payments-runs/month-1566811141747777680/contract-before.json",
-      "superseded_by_message": "1566811141747777680"
-    }
-  ],
-  "month_since": "2026-11-01",
-  "month_until": "2026-11-30",
-  "native_schedule_state": "enabled_dynamic_live_funding_regroup",
-  "next_run_at": "2026-12-09T21:02:00-05:00",
-  "pay_now_account_ids": [
-    "1542257646409395",
-    "1062887799996139",
-    "814915838330687",
-    "1034081997659047",
-    "1498990138663094",
-    "1526280818302320",
-    "1877104513669062",
-    "2031917360813819",
-    "1419148446852410",
-    "1018267074603840",
-    "897046653487466",
-    "1754588462350629",
-    "1492168699397108",
-    "1736068407518263",
-    "536294549227786",
-    "1085117577390237",
-    "908704754163659",
-    "1753257812779707",
-    "869857549542755",
-    "4511685129081248",
-    "1744611463000838",
-    "1001115192056600",
-    "1245683183659911",
-    "1851640026221079",
-    "1663268201836138",
-    "2633813727134360",
-    "937846586033361",
-    "1829406761389732",
-    "1107653168698121",
-    "7840111366055613",
-    "781612907182683",
-    "787796726891306",
-    "1583000095650153",
-    "1600310064116258",
-    "2429758060563333",
-    "1193600879907304",
-    "1667350644977659",
-    "1929541528211413",
-    "2392553118185242"
-  ],
-  "pay_now_collection_policy": "Rodolfo1570815017794674749 delegated resolving the proposed H source change: use literal Outstanding balance of exact Accounts-list row; source accounts_list_outstanding_balance, original per-account timestamps, matching name/ID/BM/header verified in pixels and AX. Applies to current pay_now_account_ids from the live contract; never a historical fixed count. Rename H to actual metric, never Pay now modal or assumed Current balance equivalence. No Meta/billing/payment changes.",
-  "pay_now_column": "Saldo pendente — Outstanding balance",
-  "pay_now_column_authority_message": "1564382301155098717",
-  "pay_now_last_publication_report": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261201T140448607865",
-  "pay_now_rule_authority_message": "1570815017794674749",
-  "pay_now_updated_each_tick": true,
-  "payments_authorized": false,
-  "pending_card_history": {
-    "status": "resolved_current_event_pending_ui_empty",
-    "account_ids": [],
-    "pending_ui": [],
-    "resolved_account_ids": [],
-    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T1402/financial-validation.json",
-    "verified_at": "2026-12-09T14:21:51.158805-05:00",
-    "historical_blank_count": 40,
-    "history_gaps_are_not_zero": true,
-    "prior_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T0802/financial-validation.json"
-  },
-  "pending_new_account_fields": {
-    "authority_message_id": "1575016959395893258",
-    "D_account_ids": [
-      "1193600879907304",
-      "1667350644977659",
-      "1929541528211413",
-      "2392553118185242"
-    ],
-    "H_account_ids": [],
-    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/add1-1575252034100138135/receipt.json",
-    "reason": "Preserve prior unresolved fields; new card account D needs its own historical proof, blank is not zero. H scope unchanged.",
-    "authority_by_account_id": {
-      "1770569568407466": "1575252034100138135",
-      "1193600879907304": "1579207862499155989",
-      "2392553118185242": "1579207862499155989",
-      "1667350644977659": "1579207862499155989",
-      "1929541528211413": "1579207862499155989"
-    },
-    "resolution_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261201T1402/financial-validation.json",
-    "resolution_qualification": "5 current events independently verified in Paid card history; H all active line targets current. Historical evidence retains original timestamps and qualified blanks are not zero."
-  },
-  "pending_outside_invoice_account_ids": [
-    "1254066319219582",
-    "2422027798240533",
-    "392558193256993",
-    "1430034464330819"
-  ],
-  "pending_sheet_reclassification": null,
-  "period_policy": "J November/2026 by Rodolfo1566811141747777680, supersedes original October J; rolling 3-closed-day average and current balances; E/F remain latest_closed_generated October invoices. Same47IDs, no billing. Do not switch future periods implicitly.",
-  "physical_times": [
-    "08:02",
-    "14:02",
-    "21:02"
-  ],
-  "previous_refresh_qualification": {
-    "status": "completed_validated",
-    "business_refresh_complete": true,
-    "execution_mode": "scheduled",
-    "scheduled_at": "2026-12-09T08:02:00-05:00",
-    "verified_at": "2026-12-09T08:24:34.768824-05:00",
-    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T0802/financial-validation.json",
-    "accounts": 56,
-    "groups": {
-      "Cartão de crédito": 17,
-      "Linha de crédito": 39
-    },
-    "fresh_metrics_count": 56,
-    "api_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261209T082357811313",
-    "api_collected_at": "2026-12-09T08:23:54.249473-05:00",
-    "invoice_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/september-20261209T080529134443",
-    "invoice_collected_at": "2026-12-09T08:05:29.134668-05:00",
-    "invoice_period": "2026-11-01",
-    "invoice_pending": 34,
-    "invoice_due_usd": "463668.43",
-    "invoice_outside": [],
-    "fresh_h_count": 39,
-    "h_run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261209T080619607730",
-    "h_source": "accounts_list_outstanding_balance",
-    "h_usd": "611447.43",
-    "h_times": [
-      "2026-12-09T08:07:09.399011-05:00",
-      "2026-12-09T08:07:25.411567-05:00",
-      "2026-12-09T08:07:39.417047-05:00",
-      "2026-12-09T08:07:53.289607-05:00",
-      "2026-12-09T08:08:07.288155-05:00",
-      "2026-12-09T08:08:21.036959-05:00",
-      "2026-12-09T08:09:29.433213-05:00",
-      "2026-12-09T08:09:44.674897-05:00",
-      "2026-12-09T08:09:58.243699-05:00",
-      "2026-12-09T08:10:13.704345-05:00",
-      "2026-12-09T08:10:28.303420-05:00",
-      "2026-12-09T08:10:44.571279-05:00",
-      "2026-12-09T08:12:04.479537-05:00",
-      "2026-12-09T08:12:22.171713-05:00",
-      "2026-12-09T08:12:35.347603-05:00",
-      "2026-12-09T08:12:49.357177-05:00",
-      "2026-12-09T08:13:05.679986-05:00",
-      "2026-12-09T08:13:21.903487-05:00",
-      "2026-12-09T08:14:30.911388-05:00",
-      "2026-12-09T08:14:46.622664-05:00",
-      "2026-12-09T08:15:04.251514-05:00",
-      "2026-12-09T08:15:20.618358-05:00",
-      "2026-12-09T08:15:36.574319-05:00",
-      "2026-12-09T08:15:51.617673-05:00",
-      "2026-12-09T08:17:02.691796-05:00",
-      "2026-12-09T08:17:16.365287-05:00",
-      "2026-12-09T08:17:31.077271-05:00",
-      "2026-12-09T08:17:45.377471-05:00",
-      "2026-12-09T08:18:00.249643-05:00",
-      "2026-12-09T08:18:16.850818-05:00",
-      "2026-12-09T08:19:32.474267-05:00",
-      "2026-12-09T08:19:46.359437-05:00",
-      "2026-12-09T08:20:00.149537-05:00",
-      "2026-12-09T08:20:15.493758-05:00",
-      "2026-12-09T08:20:29.556235-05:00",
-      "2026-12-09T08:20:43.214221-05:00",
-      "2026-12-09T08:21:50.753289-05:00",
-      "2026-12-09T08:22:04.792175-05:00",
-      "2026-12-09T08:22:20.677534-05:00"
-    ],
-    "renewed_d_ids": [],
-    "renewed_d_count": 0,
-    "historical_blank_d": [
-      {
-        "account_id": "1307492658016080",
-        "name": "Creditoparaveiculo-BR-CAR-BR-01",
-        "method": "Cartão de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1772267146710748",
-        "name": "ZytivaFinanzas-US-CC-ES-01",
-        "method": "Cartão de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1542257646409395",
-        "name": "Financeadx-US-CC-EN-01",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1062887799996139",
-        "name": "Escalatepower-US-SHEIN-EN-02-G002",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "814915838330687",
-        "name": "Helixenit-MX-CC-ES-01",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1034081997659047",
-        "name": "Eggbev-US-CC-EN-01",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1498990138663094",
-        "name": "Escalatepower-US-SHEIN-EN-06-G006",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1526280818302320",
-        "name": "Vizioid-US-SHEIN-EN-01-G001",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "2031917360813819",
-        "name": "Escalatepower-US-SHEIN-EN-04-G004",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1419148446852410",
-        "name": "Growpowerhub-US-SHEIN-EN-04-G004",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1018267074603840",
-        "name": "Escalatepower-US-SHEIN-EN-01-G001",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "897046653487466",
-        "name": "Escalatepower-US-SHEIN-EN-05-G005",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1754588462350629",
-        "name": "Growpowerhub-US-SHEIN-EN-02-G002",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1492168699397108",
-        "name": "Yolokfx-US-SHEIN-EN-07-G002",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "1736068407518263",
-        "name": "Vizioid-US-SHEIN-EN-04-G004",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "536294549227786",
-        "name": "Vizioid-US-SHEIN-EN-02-G002",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1085117577390237",
-        "name": "Vizioid-US-SHEIN-EN-03-G003",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "908704754163659",
-        "name": "Zuout-US-CC-EN-01",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1753257812779707",
-        "name": "Creditoparaveiculo-BR-CAR-BR-02-G002",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "869857549542755",
-        "name": "Vizioid-US-SHEIN-EN-06-G006",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "4511685129081248",
-        "name": "Mavroa-US-SHEIN-ES-01-G001",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1744611463000838",
-        "name": "Openzed-US-CC-EN-03",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1001115192056600",
-        "name": "Eggbev-US-CC-EN-02 (FAX-US-03)",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1245683183659911",
-        "name": "OpenzedFinanzas-US-CC-ES-01",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1851640026221079",
-        "name": "Creditoparaveiculo-BR-CAR-BR-06-G004",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1663268201836138",
-        "name": "Yolokfx-US-SHEIN-EN-08-G006",
-        "method": "Linha de crédito",
-        "status": "no_charge_located"
-      },
-      {
-        "account_id": "2633813727134360",
-        "name": "Creditoparaveiculo-BR-CAR-BR-04-G003",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "937846586033361",
-        "name": "Mavroa-US-SHEIN-ES-06-G006",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1829406761389732",
-        "name": "Mavroa-US-SHEIN-ES-05-G005",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1107653168698121",
-        "name": "Creditoparaveiculo-BR-CAR-BR-03-G005",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "7840111366055613",
-        "name": "Yolokfx-US-SHEIN-EN-01-G002",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "781612907182683",
-        "name": "Yolokfx-US-SHEIN-EN-04-G004",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "787796726891306",
-        "name": "Yolokfx-US-SHEIN-EN-05-G001",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1583000095650153",
-        "name": "Yolokfx-US-SHEIN-EN-02-G006",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1600310064116258",
-        "name": "Yolokfx-US-SHEIN-EN-06-G003",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "2429758060563333",
-        "name": "Yolokfx-US-SHEIN-EN-03-G005",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "2392553118185242",
-        "name": "Yolokfx-US-SHEIN-EN-09-G004",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1193600879907304",
-        "name": "Yolokfx-US-SHEIN-EN-10-G001",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1667350644977659",
-        "name": "Yolokfx-US-SHEIN-EN-11-G003",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      },
-      {
-        "account_id": "1929541528211413",
-        "name": "Yolokfx-US-SHEIN-EN-12-G006",
-        "method": "Linha de crédito",
-        "status": "no_historical_instrument_proof"
-      }
-    ],
-    "pending_ui": [],
-    "source_parity_cgij": true,
-    "invoice_source_to_live_sheet_exact": true,
-    "h_ledger_to_live_sheet_exact": true,
-    "d_ledger_to_live_sheet_exact": true,
-    "other_sheet_data_unchanged": true,
-    "other_sheets_count": 3,
-    "browser_tabs_preserved": true,
-    "browser_tabs_count": 6,
-    "lease_free": true,
-    "payments_executed": 0,
-    "meta_writes": 0,
-    "billing_changes": 0,
-    "cron_changed": false,
-    "next_run_at": "2026-12-09T14:02:00-05:00",
-    "average_periods": [
-      [
-        "2026-12-06",
-        "2026-12-08"
-      ]
-    ],
-    "month_periods": [
-      [
-        "2026-11-01",
-        "2026-11-30"
-      ]
-    ],
-    "delivery": "native_cron_final_only",
-    "report_infra_status": "posted_readback_verified",
-    "report_infra_message_id": "1580213836286533674"
   },
   "priority_columns": [
     "G",

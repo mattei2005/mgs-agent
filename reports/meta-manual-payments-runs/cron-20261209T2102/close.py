@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 os.umask(0o077)
 B=Path(__file__).resolve().parent; ROOT=Path('/root/mgs-agent'); DATA=ROOT/'data'; H=DATA/'meta-manual-payments'; CP=H/'digital-trust-workbook-contract.json'; IP=DATA/'infra-inventory.json'
-REF='ops/meta-manual-payments-planning/references/recurring-refresh.md'; LIVE=Path('/root/.hermes/profiles/zeus/skills')/REF; MIRROR=ROOT/'profiles/zeus-skills'/REF
+REF='ops/meta-manual-payments-planning/references/accounts-list-search.md'; LIVE=Path('/root/.hermes/profiles/zeus/skills')/REF; MIRROR=ROOT/'profiles/zeus-skills'/REF
 KEY='meta-manual-payments-'+B.name; CK='meta-manual-payments-digital-trust'
 load=lambda p:json.loads(Path(p).read_text()); now=lambda:datetime.now().astimezone().isoformat()
 def new(p,x):

@@ -1,0 +1,16 @@
+diff --git a/profiles/zeus-skills/ops/meta-manual-payments-planning/references/accounts-list-search.md b/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/accounts-list-search.md
+index b68186d005..e4019b3992 100644
+--- a/profiles/zeus-skills/ops/meta-manual-payments-planning/references/accounts-list-search.md
++++ b/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/accounts-list-search.md
+@@ -42,6 +42,11 @@ Se `searched_row_not_ready` vier com Search visualmente vazio, reconciliar a sup
+ - O canário observou que a navegação pode acrescentar uma segunda aba além do New Tab explícito; a causa interna não foi comprovada. O cleanup admite somente 1–2 sufixos atribuíveis Meta/New Tab, exige prefixo das abas preexistentes preservado (desconsiderando apenas telemetria Memory usage) e fecha cada sufixo com token Close fresco e readback de menos uma aba. Contagem ou identidade contraditória bloqueia cleanup; nunca fechar aba incerta. Preservar o diagnóstico e recuperar só a limpeza atribuível, sem repetir D/H.
+ - A leitura UIA de H e a recuperação de D não alteram billing, credenciais, proteção, gateway ou o job. Concluir pelo publisher e prova D canônicos, reconciliação API final e validação completa, não pelo retorno positivo do input.
+ 
++## Recuperação de histórico D pela linha exata de Accounts
++
++- Se a URL direta voltar à lista sem gate ativo ou se a omnibox UIA não confirmar a sugestão de navegação, não repita a navegação cega. Na aba própria, use a busca Accounts já comprovada, vincule `Button`/`Hyperlink` ao nome literal e `ID:` da conta com D pendente e confira a linha nos pixels e no AX. AX pode duplicar o mesmo controle no mesmo retângulo: exija um único retângulo nativo dentro do viewport, clique dentro dele uma vez e confira a rota resultante. Não clique em Pay now nem em outros controles. A conta D não vira target de H.
++- Se a tabela estiver no AX, mas ainda abaixo dos pixels e o scroll não mover a página, use o texto estático `No payment due at this time.` único na região principal da conta já identificada. Foque o texto pela coordenada fresca e use `End` em foreground na aba própria. Exija deslocamento no AX e capture os pixels de novo: o limite do viewport e o início das transações nem sempre coincidem entre AX e screenshot. Se o texto estático ou o deslocamento não puder ser confirmado, não clique em outro controle por suposição. A primeira cobrança só é publicável se a primeira linha Paid em cartão corresponder no AX e for legível nos pixels; capture as demais linhas visíveis e exclua Advertising credit. Quando o nome não vier no detalhe AX, preserve o controle exato da lista, o AX do destino e confirme BM, asset e payment account literais na URL em pixels. Verifique as abas originais depois de fechar só a aba própria.
++
+ ## Estados vazios e período do histórico
+ 
+ - Não aceite `You have no recent spending.` somente no AX: a mensagem pode estar abaixo do viewport. Faça rolagem limitada na aba própria, capture novamente e confirme a mensagem nos pixels antes de registrar D vazio.
