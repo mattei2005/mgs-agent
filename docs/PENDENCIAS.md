@@ -4,8 +4,8 @@
 > Gerado automaticamente a partir de `data/pendencias.db.json`.  
 > Para adicionar/resolver: use scripts em `scripts/pendencia-*.sh`
 
-**Última atualização:** 2026-11-18T23:01:31-05:00  
-**Total abertas:** 57  
+**Última atualização:** 2026-12-10T01:34:44-05:00  
+**Total abertas:** 58  
 **Total resolvidas:** 43
 
 ---
@@ -14,7 +14,7 @@
 
 | Prioridade | Quantidade |
 |---|---|
-| 🔴 alta | 2 |
+| 🔴 alta | 3 |
 | 🟡 media | 18 |
 | 🟢 baixa | 37 |
 
@@ -22,7 +22,7 @@
 
 - `agente`: 11
 - `infra`: 10
-- `monitor`: 8
+- `monitor`: 9
 - `skills`: 7
 - `conteudo`: 6
 - `externo`: 5
@@ -34,12 +34,13 @@
 
 ---
 
-## 🔴 ALTA (2 itens)
+## 🔴 ALTA (3 itens)
 
 | ID | Título | Categoria | Tempo | Bloqueio |
 |---|---|---|---|---|
 | `PEND-099` | Concluir enrollment MFA dos seis usuários | `seguranca` | ação individual | Cada usuário precisa acessar com a própria senh... |
 | `PEND-100` | Arquivo 30 TB: atalho original na lixeira bloqueia monitor | `monitor` | 15min apos decisao | Autoridade da colocacao do atalho na lixeira na... |
+| `PEND-101` | Arquivo 30 TB: 21 atalhos tratados de Nicolas na lixeira | `monitor` | Apos decisao de restauracao | Service Account sem canUntrash. Confirmar com R... |
 
 ## 🟡 MÉDIA (18 itens)
 
