@@ -78409,6 +78409,46 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T0802/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1580575958900154430"
+    },
+    {
+      "id": "yolo09-campaign-1580602733990514791",
+      "agent": "ares",
+      "type": "scoped_campaign_account_onboarding",
+      "status": "verified",
+      "account_id": "2392553118185242",
+      "authority_message_id": "1580602733990514791",
+      "updated_at": "2026-12-10T10:17:25.250910-05:00",
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/onboarding-readback.json",
+      "changed_files": [
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+          "sha256": "5d92f89873039e71f21c4ed0e9812683c9c7f3ef9af542e379eae27d43af6703"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT-profiles.json",
+          "sha256": "ba1b112b4e930ba87629cd87d99171b3609221e70c728ec57e21155a4544201c"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
+          "sha256": "f8c1c1eaa6f66358a5bb357f350effb7afab4b3bbcc4fbc029ea28521a616a3b"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/engine-v3/config.json",
+          "sha256": "15b10a8955f9dde167f6d0e1e3808641f051a765f3b9d7695d84822806c2fce7"
+        },
+        {
+          "path": "/root/mgs-agent/data/knowledge-registry.json",
+          "sha256": "7508b3f8a37caa2bc71d783337dea2a6334fda5b53affe3bbd8335908826cf60"
+        }
+      ],
+      "permission_delta": [
+        "ADVERTISE"
+      ],
+      "campaign_modes_enabled": [
+        "pure_clone"
+      ],
+      "reporting_unchanged": true,
+      "other_accounts_unchanged": true
     }
   ],
   "profile_skill_references": [

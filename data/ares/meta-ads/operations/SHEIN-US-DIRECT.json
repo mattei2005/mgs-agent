@@ -6,6 +6,27 @@
     "scope": "Explicit manager create/duplicate/clone requests for listed Mavroa/Yolokfx destinations; no renewed CEO approval within existing channel/account authority. Read canonical policy before applying; do not change existing destinations by default."
   },
   "account_delegation_repair_authorizations": {
+    "2392553118185242": {
+      "enabled": true,
+      "approved_by": "344196393512075265",
+      "source_message_id": "1580602733990514791",
+      "source_thread_id": "1576794784272490678",
+      "source_channel_id": "1548149654926135486",
+      "approval_prompt_message_id": "1580595240644124713",
+      "approval_context_message_id": "1580597342854324400",
+      "initial_request_id": "shein-1580594695032275165",
+      "additional_pending_request_ids": ["shein-1580597088914247823"],
+      "execution_owner": "ares",
+      "account_id": "2392553118185242",
+      "account_name_declared": "Yolokfx-US-SHEIN-EN-09-G004",
+      "business_id": "155263197283282",
+      "system_user_id": "122095869861482193",
+      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "repeat_approval_required": false,
+      "scope": "Add only ADVERTISE to the existing corporate assignment for this exact account, preserving ANALYZE. Covers the current requests and the same access for future separately authorized requests from Joe in the original scope; no automatic campaign or account expansion.",
+      "requirements": ["authenticated CEO approval in origin", "paginated administrative assignment pre-read", "single minimal write with prior journal", "administrative and original corporate readback", "preserve original campaign request IDs and independently validate campaign and media gates"],
+      "exclusions": ["other accounts or Pages", "MANAGE", "credential or app changes", "ownership", "billing", "account_spend_limit", "pixel or CAPI configuration", "recurrence"]
+    },
     "1770569568407466": {
       "enabled": true,
       "approved_by": "344196393512075265",

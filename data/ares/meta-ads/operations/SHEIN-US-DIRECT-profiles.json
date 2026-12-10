@@ -806,7 +806,12 @@
         "source_message_id": "1572787993763385456",
         "authorized_by": "1055570806945620030",
         "reason": "Operator-designated test campaign; ignore only for future operational sequence, preserve the Meta object and collision checks",
-        "campaigns": [{"campaign_id": "120251924617890087", "number": "888"}]
+        "campaigns": [
+          {
+            "campaign_id": "120251924617890087",
+            "number": "888"
+          }
+        ]
       },
       "account_id": "1663268201836138",
       "account_name": "Yolokfx-US-SHEIN-EN-08-G006",
@@ -834,6 +839,30 @@
       "page_selection_message_id": "1571241741267370025",
       "campaign_authority_message_id": "1571238745909493853",
       "permission_authority_message_id": "1571239646611116068"
+    },
+    "2392553118185242": {
+      "account_id": "2392553118185242",
+      "account_name": "Yolokfx-US-SHEIN-EN-09-G004",
+      "manager_code": "G004",
+      "manager_discord_id": "1214246869484576890",
+      "channel_id": "1548149654926135486",
+      "language": "EN",
+      "timezone": "America/New_York",
+      "currency": "USD",
+      "catalogued": true,
+      "account_advertise_verified": true,
+      "tracking_prefix": "b01fb09",
+      "utm_medium": "g004-s",
+      "destination_base": "https://yolokfx.com/quiz/us/sh2-g004/",
+      "page_id": "1114341178421506",
+      "instagram_user_id": "17841433248564485",
+      "pixel_id": "1049581090103163",
+      "custom_event_type": "ADD_TO_WISHLIST",
+      "page_pixel_access_verified": true,
+      "status": "LIVE_SOURCE_READY",
+      "reference_campaign_id": "120255490413560728",
+      "reference_campaign_number": 3,
+      "source_snapshot": "/root/mgs-agent/data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/source-preread.json"
     }
   }
 }
