@@ -10619,12 +10619,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar os resultados de preparação, validar texto e imagens, fazer canários por mecanismo e verificar as URLs normais antes de atualizar resultados.",
-      "objective": "Aplicar e comprovar a revisão editorial dos 30 artigos publicados do piloto, sem iniciar nova onda.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/native-baseline.json; discord:1578087044838850662#1580588225683136716",
-      "state": "reabertura autorizada pela raquel. padrão registrado e relido; 30 ids publicados e hashes nativos reconfirmados, 377 de 409 parágrafos acima de 30. planilha atual lida com os 30 ids reconciliados. revisões locais por idioma, avaliação visual e qualificação técnica em paralelo; zero uploads/writes no wordpress.",
+      "next_step": "Integrar ensaios e duas fotos restantes; aplicar primeiro canário seguro de texto por instalação, depois expansão com readback público móvel/desktop e planilha; nenhuma outra onda.",
+      "objective": "Aplicar e comprovar a revisão editorial dos 30 publicados do piloto, sem iniciar nova onda.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/qa-editorial-final.json; sheet-review-verified.json; parent-visual-review-v1.json; discord:1578087044838850662#1580588225683136716",
+      "state": "30 textos finais locais validados (1089 parágrafos, nenhum >30, máximo 4 por subtítulo); 12 fotos reavaliadas, 6 mantidas, 4 substitutas aprovadas localmente e 2 em correção. patch sheets de 65 células relido com seis abas preservadas. nenhum write wordpress/cache desta revisão. rota rest comum desqualificada pelos efeitos de cache e ping; ensaios de contenção por instalação em deleg_17bbf941.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-10T14:19:27+00:00"
+      "updated_at": "2026-12-10T14:34:53+00:00"
     },
     {
       "agent": "atena",
@@ -13478,6 +13478,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1580594695032275165",
+      "next_step": "Obter de Rodolfo aprovação restrita para adicionar ADVERTISE ao System User corporativo existente, somente na conta 2392553118185242, preservando ANALYZE. Após readback administrativo e GET da identidade original, validar e registrar o perfil pure_clone da conta com a fonte viva; conferir lease e dry-run, retomar o mesmo request sem novos dados comerciais, verificar QA/ativação/IDs e cadastrar UTMs na SB.",
+      "objective": "Duplicar exatamente duas vezes a campanha 003 na Yolokfx-US-SHEIN-EN-09-G004 (2392553118185242), ativar após QA com start_now=true, budget_from_reference=true e lance herdado. Autor Joe (1214246869484576890), mensagem autenticada de 2026-12-10T14:39:01.325+00:00.",
+      "source": "https://discord.com/channels/1185714635991679006/1576794784272490678/1580594695032275165",
+      "state": "blocked_account_advertise / no meta writes. autoridade efetiva discord verificada no pai e thread. conta ativa, digital trust, usd, america/new_york; identidade corporativa original tem apenas analyze. catálogo report-only, sem registro no engine ou profile, sem lease/checkpoint do engine/audit/ids de cópias. fonte 003 ativa confirmada por get, id 120255490413560728, daily_budget 8000 usd minor, cost_cap com bid_amount 90 usd minor em 1 conjunto; histórico é evidência e não override de budget/lance. contrato não contém autorização vigente de reparo da conta 09.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-10T14:41:04+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -14398,5 +14408,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T14:19:27+00:00"
+  "updated_at": "2026-12-10T14:41:04+00:00"
 }
