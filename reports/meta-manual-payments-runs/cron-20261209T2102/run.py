@@ -112,7 +112,7 @@ elif sys.argv[1]=='worker':
       rel=urlparse(ent['relative_url']);assert not rel.scheme and not rel.netloc and not rel.fragment and is_active(rel.path),'graph_batch_child_outside_scope'
    return real_request(self,method,url,*args,**kwargs)
   requests.Session.request=guard
- if name in {'read_pc1_accounts_list.py','read_pc1_billing_history.py'}:
+ if name in {'read_pc1_accounts_list.py','read_pc1_billing_history.py','read_pc1_history_uia.py'}:
   from tools.computer_use import tool
   # Preserve full capture; this worker hands pixels to explicit vision verification, not redundant aux pre-analysis.
   tool._should_route_through_aux_vision=lambda:False

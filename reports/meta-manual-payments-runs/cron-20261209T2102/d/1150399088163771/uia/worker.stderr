@@ -1,0 +1,17 @@
+computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission mode from the configured 'standard' to 'unrestricted' for this session. Runtime approval prompts are disabled and the driver's residual ceilings no longer apply. Drop the bypass flag to keep 'standard', or declare a version-3 computer_use.capability_manifest to keep a ceiling on bypassed runs.
+
+✨ cua-driver v0.73.7 is available (you have v0.21.0).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.73.7
+
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/run.py", line 165, in <module>
+    sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')
+                                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_history_uia.py", line 35, in <module>
+    url='https://business.facebook.com/latest/billing_hub/accounts/details/?business_id=155263197283282&asset_id='+a.account_id+'&payment_account_id='+a.account_id;action({'action':'set_value','element':fields[0]['index'],'value':url});time.sleep(1);full,es,text=cap();ss=[e for e in es if e.get('role')=='ListItem' and e.get('label','').startswith(url+',')];assert len(ss)==1,'direct_url_suggestion_not_unique';r=action({'action':'key','keys':'return','delivery_mode':'foreground','bring_to_front':True});(B/(a.account_id+'-navigate.json')).write_text(json.dumps(r,ensure_ascii=False));deadline=time.monotonic()+65
+                                                                                                                                                                                                                                                                                                                                                                              ^^^^^^^^^^
+AssertionError: direct_url_suggestion_not_unique
