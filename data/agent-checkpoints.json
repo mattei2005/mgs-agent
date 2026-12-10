@@ -10619,12 +10619,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Integrar ensaios e duas fotos restantes; aplicar primeiro canário seguro de texto por instalação, depois expansão com readback público móvel/desktop e planilha; nenhuma outra onda.",
+      "next_step": "Recertificar o executor nativo existente para DE #1349 e deliberar apenas o escopo seletivo, se a versão antiga persistir após alteração. Não operar mídia combinada ou os demais portais sem a prova faltante registrada. Manter a mesma revisão e planilha, sem novo lote.",
       "objective": "Aplicar e comprovar a revisão editorial dos 30 publicados do piloto, sem iniciar nova onda.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/qa-editorial-final.json; sheet-review-verified.json; parent-visual-review-v1.json; discord:1578087044838850662#1580588225683136716",
-      "state": "30 textos finais locais validados (1089 parágrafos, nenhum >30, máximo 4 por subtítulo); 12 fotos reavaliadas, 6 mantidas, 4 substitutas aprovadas localmente e 2 em correção. patch sheets de 65 células relido com seis abas preservadas. nenhum write wordpress/cache desta revisão. rota rest comum desqualificada pelos efeitos de cache e ping; ensaios de contenção por instalação em deleg_17bbf941.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/FINAL-PREPARACAO.md; discord:1578087044838850662#1580588225683136716",
+      "state": "30/30 textos e 12 decisões visuais finalizados localmente: 6 substitutas prontas (5 obrigatórias + 1 reavaliada), 6 originais mantidas. planilha atualizada e relida em seis abas. cinco ensaios de ida/inversa em wp+db descartáveis; nenhum save ou upload produtivo. de #1349 pré-imagem e camadas de cache verificadas, mas falta o gate de execução/reversão e renovação seletiva exata. outros quatro portais com lacunas de paridade bootstrap/shutdown ou arquivos/derivados, discriminadas por id. nenhum purge e nenhuma nova onda.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-10T14:34:53+00:00"
+      "updated_at": "2026-12-10T15:08:55+00:00"
     },
     {
       "agent": "atena",
@@ -14418,5 +14418,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T14:49:26+00:00"
+  "updated_at": "2026-12-10T15:08:55+00:00"
 }
