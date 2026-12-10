@@ -180,6 +180,14 @@ Rodolfo respondeu `sim` àproposta1580632080201818183;escopo/hash/preservação 
 
 Fonteatual `reports/storage-test-state-execution-1580633854148878461.md`. **Supersede expressamente a pendência de confirmação/execução do lote12 acima; jamais repetirapply.** Iniciativa-pai continua aberta para demaisclasses eprevenção;nenhumworkerbackground. Serviçooneshotfailed de03/12 reconciliado comoresíduohistórico,inativo einalterado,não falha daoperação.
 
+### Crescimento diagnosticado — `1580652568621748346`
+
+Fonte `reports/storage-growth-1580652568621748346.md`. Rodolfoquestionou72%→89%. Oregistro72%localizadoé06/12 23:37UTC;nãoconfirmadoontem. Comparação porprefixo/inode comcenso04/12mostra+18,752GiBAtenascratch,+6,831GiBAtenawork,+6,235GiBZeusartifacts;+2,245GiBrelatóriosMeta;financeiroprivate-6,142GiB. Não somarcomo balanço integral oumisturardatas. Últimolote12permaneceausente.
+
+Causarecentemaiorcomprovada:clonesWordPress/MariaDBgeradospeloshelperslab-editorial.py/lab-warm.pynaoperaçãoSEO245daAtena,mkdtemp+copytreesemretiradaprópria.9warmedit+10warmbootocupam6,90+4,54GiBdentrodos18,75GiBscratch. TTLnativo24hdeinatividade,nãolimitevolume. Trabalhoautorizadoreconciliado,24revisõespendentes;nenhumwriterlabativo na amostra,masseedseprovas nãosãoliberadosporisso. BackupquickconcluiuPASS etemporáriofoiretiradopeloprópriolifecycle,nãoevidênciaderecuperaçãointegral doacúmulo.
+
+Próximadecisão:contençãodelimitada decriação denovosclones ES,sempararAtena/sites,preservandoprovas eexecutorúnico;impactopossívelnaretomadadasrevisõesdependentes. Alterarfonteshashadassemcoordenação invalidariaaceites. NenhumafonteAtena/prune/cron/produçãoalterada;nenhumaexclusãonova. Depoisqualificaralvos exatos,semusarSimdolote12. Paiaberto;nenhumworkerbackground.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

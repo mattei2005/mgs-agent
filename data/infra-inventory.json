@@ -78144,6 +78144,27 @@
       "updated_at": "2026-12-08T23:53:23.871521+00:00"
     },
     {
+      "id": "storage-growth-1580652568621748346",
+      "agent": "zeus",
+      "type": "storage_growth_attribution_readonly",
+      "status": "diagnosed_pending_scoped_lab_containment_decision",
+      "source_message": "1580652568621748346",
+      "source": "reports/storage-growth-1580652568621748346.md",
+      "evidence": "/root/.hermes/profiles/zeus/artifacts/storage-growth-1580652568621748346/",
+      "paired_baseline": "2026-12-04T14:51:13.044067+00:00",
+      "verified_72_percent_timestamp": "2026-12-06T23:37:08.972190+00:00",
+      "atena_scratch_observed_bytes": 20135481344,
+      "atena_scratch_growth_bytes": 20134592512,
+      "atena_work_growth_bytes": 7335034880,
+      "zeus_artifact_growth_bytes": 6694707200,
+      "financial_private_delta_bytes": -6595362816,
+      "producer_cause": "Local WordPress/MariaDB lab mkdtemp+copytree retries retain clones; 24h idle prune is not a byte budget.",
+      "new_deletions": 0,
+      "production_modified": false,
+      "background_executor": false,
+      "scope_limit": "No complete current whole-filesystem reconciliation; main persistent growth attributed, backup transient distinguished, no blanket scratch disposal."
+    },
+    {
       "id": "storage-test-state-gate-1580625331797360712",
       "agent": "zeus",
       "type": "qualified_local_test_state_retirement_manifest",
