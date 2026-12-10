@@ -9789,12 +9789,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Continuar no mesmo cron pelo monitor e pelos próximos manifestos do mesmo request. No último batch, validar o monitor de manutenção e auditar preservação nativa, estoque e mapa para todas as 89. Nenhuma publicação humana pelo cron.",
+      "next_step": "Consumir os próximos manifestos do mesmo request e chamar o monitor após cada complete. Depois do último monitor, rodar a auditoria independente e o fechamento de mapa exato. Não usar posterior status do cron como prova de entrega humana e não postar externamente.",
       "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "request 6326b756f32e7341d437d3df653a933d: 76 de 89 finalizadas canonicamente, 13 pendentes. timeout dos atalhos no batch 606e990a280862bc5ab365290e61c2d4: readback confirmou cinco atalhos transferidos e três no staging sem intent; replay do mesmo complete encerrou apenas o saldo, com os oito atalhos verificados. mapas e saldo exato retomável em cron-progress.json. auditoria independente anterior comprova pelo menos 52, sem inferir preservação integral.",
+      "state": "request 6326b756f32e7341d437d3df653a933d: 84 de 89 finalizadas canonicamente e 5 pendentes nesse snapshot. o cron continua pelo mesmo request e preserva a raiz histórica isolada. o saldo por id e mapas técnicos estão em cron-progress.json e arquivos cron-technical-map. fechamento só após auditoria completa de preservação nativa e estoque para as 89.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-10T00:15:25+00:00"
+      "updated_at": "2026-12-10T00:34:06+00:00"
     },
     {
       "agent": "ares",
@@ -14388,5 +14388,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:15:25+00:00"
+  "updated_at": "2026-12-10T00:34:06+00:00"
 }
