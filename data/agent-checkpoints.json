@@ -6444,22 +6444,22 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622472921874677",
-      "next_step": "Acompanhar somente os IDs e fases do recibo",
-      "objective": "Yolokfx Conta 08: US$40/dia e ativação nominal de 15 campanhas",
+      "next_step": "Obter confirmação delimitada para encerrar somente a coordenação do predecessor sem tocar nos IDs, QA, ativos ou reservas; depois retomar mesmos pedidos e horários pela rota homologada.",
+      "objective": "Yolokfx Conta 08: US$40/dia e ativação de 15 campanhas",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622472921874677/activation.json",
-      "state": "discovered; budget confirmado 0/15; configuradas ativas 0; programáveis 0",
+      "state": "bloqueado pela coordenação pendente do lote 206–215. 15 campanhas lidas, 5 sem rota apta; zero alterações na meta e no agendador.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-10T16:32:38+00:00"
+      "updated_at": "2026-12-10T16:39:41+00:00"
     },
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622628279029769",
-      "next_step": "Acompanhar somente os IDs e fases do recibo",
-      "objective": "Yolokfx Conta 08: US$45/dia e ativação nominal de 20 campanhas",
+      "next_step": "Obter confirmação delimitada para encerrar somente a coordenação do predecessor sem tocar nos IDs, QA, ativos ou reservas; depois retomar mesmos pedidos e horários pela rota homologada.",
+      "objective": "Yolokfx Conta 08: US$45/dia e ativação de 20 campanhas",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622628279029769/activation.json",
-      "state": "discovered; budget confirmado 0/20; configuradas ativas 0; programáveis 0",
+      "state": "bloqueado pela coordenação pendente do lote 206–215. 20 campanhas lidas, 3 sem rota apta; zero alterações na meta e no agendador.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-10T16:35:52+00:00"
+      "updated_at": "2026-12-10T16:40:27+00:00"
     },
     {
       "agent": "zeus",
@@ -6544,12 +6544,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Início1580623023055052873 executado:26raízes antigas remedidas semerro,financeiroprivate eprodutores comparados;expense-sort/alpha encerrados. Zeus deve resolver consumidores/recuperação porprodutor e consolidar loteexato, sem confundir medição comdescartepronto. Cópiasúteis até7dias;reportediscodepois. GAMv2inativo,cachespausadosfora,remotofinanceiroaindanãoremedido,nenhumworkerbackground. Não pedir novoContinue genérico nem reaplicar lotes encerrados.",
-      "objective": "Qualificar material local útil e descarte sob direção1580622008746639361",
+      "next_step": "Pedido1580625331797360712 validado. Zeus foreground: revisar produtores/consumidores do financeiro e26raízes, qualificar estados de teste encerrados, preservar dados vivos/recuperação e gates. Preparar lote consolidado verificável; sem nova exclusão/ativação implícita e sem prompts de Continue.",
+      "objective": "Qualificação consolidada de descarte local por utilidade operacional",
       "source": "reports/storage-useful-start-1580623023055052873.md",
-      "state": "initial_measurement_complete_functional_qualification_pending",
+      "state": "consolidated_functional_qualification_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-10T16:37:06+00:00"
+      "updated_at": "2026-12-10T16:41:23+00:00"
     },
     {
       "agent": "zeus",
@@ -13509,12 +13509,12 @@
     {
       "agent": "ares",
       "id": "shein-1580597088914247823",
-      "next_step": "Com autorização específica de manutenção, implementar e validar suporte pontual do executor ao destino literal da fonte 004 e seu naming, mantendo referência, outros pedidos/contas, fonte e LPs intactos; validar negativos e reaplicar dry-run do mesmo request. Não pedir reaprovação comercial.",
-      "objective": "Pedido Joe independente: 2 cópias da 004 na Conta 09 G004, início imediato após QA, orçamento e lance herdados.",
-      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/campaign-004-preflight-block.json",
-      "state": "blocked_local_destination_reference / dry-run oficial rejeitou destino literal da 004, que coexiste com o destino de referência ainda válido da 003, e não reconhece o caminho no naming vigente. não é falta de permissão, source inexistente ou recusa meta. zero cópias, zero efeitos de campanha, sem lease ativa. advertise e cadastro pure_clone estão ativos.",
+      "next_step": "Não recriar nem reenviar UTMs. Serving não verificado; só consultar quando solicitado.",
+      "objective": "Duplicar duas vezes a 004 na Conta 09 G004, preservar destino e ativar após QA.",
+      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/campaign-004-final-verification.json",
+      "state": "complete / 019 (120255541514540728) e 020 (120255541514550728) verificadas active com criativos conferidos e mesmo destino literal da fonte; 2 anúncios cada; us$80/dia por campanha, cocap us$0,90. conta us$960/dia ativos; delta us$160/dia, não gasto. sb confirmou ambas as chaves com http201 e gam ok, sem readback independente. fonte e destino padrão intactos. report-infra verificado.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-10T15:27:17+00:00"
+      "updated_at": "2026-12-10T16:38:32+00:00"
     },
     {
       "agent": "ares",
@@ -14438,5 +14438,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:37:06+00:00"
+  "updated_at": "2026-12-10T16:41:23+00:00"
 }

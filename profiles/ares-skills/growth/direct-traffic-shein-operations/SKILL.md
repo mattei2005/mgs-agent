@@ -22,7 +22,7 @@ QUEUED→job/predecessores. Grant→paginação admin completa. GenAI: `referenc
 
 Feche por configured/effective; preserve pausas. Reprovação: diagnostique read-only sem novo OK.
 
-Pausa/reativação nominal começa em `references/status-only-readiness-and-signatures.md` e no binding exato da thread. Confirme a pausa antes de preparar a retomada; não abra criação, financeiro ou registros globais sem necessidade. Em spillover da skill, extraia só a seção pertinente: despejar todo o conteúdo atrasa a interrupção de gasto.
+Status nominal: use o binding exato e `references/status-only-readiness-and-signatures.md`. Confira a lease antes de preparar runner/agenda; dono externo exige `references/external-block-coordination.md`. Confirme pausa antes de preparar retomada.
 
 Separe autorizações/recibos de pausa, criação, omissões, ensaio e revisão: aceite de um delta não libera outro. Veja `references/forcerunstatus.md`. Antes de uma conclusão tardia, releia também os IDs pausados: sucesso histórico não comprova estado atual. Audite reativações posteriores em Activities antes de repetir writes; informe perfil/aplicativo sem inferir o humano e peça decisão apenas sobre os IDs com intervenção posterior conflitante. Pausa pontual não autoriza enforcement contínuo.
 
