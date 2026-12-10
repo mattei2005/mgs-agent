@@ -869,6 +869,7 @@ def _run_request_scoped(request: dict[str, Any], *, confirm_execute: bool = Fals
         operation = json.loads((BASE / 'data/ares/meta-ads/operations/SHEIN-US-DIRECT.json').read_text())
         profile['channel_authorization_policy'] = operation.get('channel_authorization_policy') or {}
         profile['inherited_destination_pure_clone_policy'] = operation.get('inherited_destination_pure_clone_policy') or {}
+        profile['inherited_destination_request_policy'] = (operation.get('inherited_destination_pure_clone_by_request') or {}).get(request['request_id'])
         profile['expired_schedule_policy'] = (operation.get('request_defaults') or {}).get('expired_explicit_start_policy') or {}
         authorize(request, profile)
         request = apply_request_defaults(request, operation)
@@ -903,7 +904,8 @@ def inherited_destination_request(request):
 
 def inherited_link_policy(request, profile):
     """Narrow standing authority for the exact intake; not a site grant."""
-    p = profile.get('inherited_destination_pure_clone_policy') or {}
+    scoped = profile.get('inherited_destination_request_policy')
+    p = scoped if scoped is not None else (profile.get('inherited_destination_pure_clone_policy') or {})
     thread = request.get('source_thread_id')
     parent = request.get('source_channel_id')
     return (p.get('enabled') is True and p.get('approved_by') == RODOLFO_ID
@@ -914,7 +916,12 @@ def inherited_link_policy(request, profile):
             and p.get('thread_id') == thread
             and inherited_destination_request(request)
             and request.get('mode', 'pure_clone') == 'pure_clone'
-            and 'target_quiz_version' not in request and request.get('preserve_posts') is not True)
+            and 'target_quiz_version' not in request and request.get('preserve_posts') is not True
+            and (scoped is None or (p.get('request_id') == request.get('request_id')
+                and p.get('request_message_id') == request.get('source_message_id')
+                and p.get('requester_id') == request.get('authorized_by')
+                and str(p.get('source_number')) == str(request.get('source_number'))
+                and bool(p.get('source_campaign_id') and p.get('destination_base')))))
 
 
 def validate_inherited_source(request, profile, source):
@@ -957,6 +964,11 @@ def validate_inherited_source(request, profile, source):
             bases.add(link.split('?')[0])
     if len(bases) != 1:
         raise RouteBlocked('source uses multiple unresolved destination bases')
+    scoped = profile.get('inherited_destination_request_policy')
+    if scoped is not None and (not inherited_link_policy(request, profile)
+            or campaign['id'] != scoped['source_campaign_id']
+            or bases != {scoped['destination_base']}):
+        raise RouteBlocked('source or destination differs from request-scoped approval')
 
 
 def preflight_inherited_destination(request, profile, config, common, token):

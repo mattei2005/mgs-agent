@@ -15774,10 +15774,10 @@
       "kind": "strategy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "STORAGE-USEFUL-ONLY-1580622008746639361",
       "title": "Saneamento integral primeiro; prevenção diária depois",
-      "updated_at": "2026-12-04T16:19:33+00:00"
+      "updated_at": "2026-12-10T16:28:58+00:00"
     },
     {
       "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
@@ -15846,6 +15846,23 @@
       "superseded_by": "STORAGE-REVIEW47-EXECUTED-1580008330045423747",
       "title": "Recuperação lossless do lote47 preparado;arquivo e30provedores protegidos",
       "updated_at": "2026-12-08T23:53:23+00:00"
+    },
+    {
+      "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
+      "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infra",
+      "effective_at": "2026-12-10T16:27:33.422000+00:00",
+      "id": "STORAGE-USEFUL-ONLY-1580622008746639361",
+      "kind": "strategy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Somente material local útil; cópias temporárias até sete dias, sem acúmulo permanente",
+      "updated_at": "2026-12-10T16:28:58+00:00"
     },
     {
       "canonical_key": "team.icaro.identity",
@@ -16775,6 +16792,23 @@
       "superseded_by": "ARES-YOLO07-G002-REPORTING-ACTIVE-1570860329947103396",
       "title": "Yolokfx07 G002: destino de relatorios e inclusao solicitada no cron, pendente de grant Meta",
       "updated_at": "2026-11-13T18:33:43+00:00"
+    },
+    {
+      "canonical_key": "SHEIN-US-DIRECT.inherited_destination_pure_clone_by_request.shein-1580597088914247823",
+      "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-10T16:29:29.938000+00:00",
+      "id": "ares-yolo09-004-destination-1580622497450295398",
+      "kind": "decision",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 09: destino literal da 004 no pedido original",
+      "updated_at": "2026-12-10T16:35:17+00:00"
     },
     {
       "canonical_key": "SHEIN-US-DIRECT.account_delegation_repair_authorizations.2392553118185242",
@@ -19418,5 +19452,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:13:43+00:00"
+  "updated_at": "2026-12-10T16:35:17+00:00"
 }

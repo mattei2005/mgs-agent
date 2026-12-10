@@ -105,6 +105,12 @@ def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
         base_policy = dict(account.get("campaign_policy") or {})
         mode_policies = base_policy.pop("by_mode", {}) or {}
         policy = {**base_policy, **dict(mode_policies.get(campaign.mode) or {})}
+        binding = account.get('pure_clone_link_naming_binding')
+        if binding is not None and re.match(r'^[0-9]{3} - [0-9]{2}/[0-9]{2} - LINK - ', campaign.name):
+            if (campaign.mode != 'pure_clone' or campaign.reference
+                    or manifest.request_id != binding.get('request_id')
+                    or campaign.source_campaign_id != binding.get('source_campaign_id')):
+                raise ManifestError('LINK name outside exact pure-clone request/source binding')
         if campaign.reference:
             capability = config.get('shein_cross_account_reference') or {}
             source_account = accounts.get(campaign.reference['account_id']) or {}

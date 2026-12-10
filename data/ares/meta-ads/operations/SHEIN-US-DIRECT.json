@@ -893,6 +893,25 @@
       "implementation": "ares_campaign_v3.reviewed_ad_schedule.immediate_plan + lane_context; shein_single_clone schedule preflight"
     }
   },
+  "inherited_destination_pure_clone_by_request": {
+    "shein-1580597088914247823": {
+      "enabled": true,
+      "approved_by": "344196393512075265",
+      "source_message_id": "1580622497450295398",
+      "approval_prompt_message_id": "1580606896061161473",
+      "request_id": "shein-1580597088914247823",
+      "request_message_id": "1580597088914247823",
+      "requester_id": "1214246869484576890",
+      "account_id": "2392553118185242",
+      "parent_channel_id": "1548149654926135486",
+      "thread_id": "1576794784272490678",
+      "source_number": 4,
+      "source_campaign_id": "120255490550800728",
+      "destination_base": "https://lp-yolo.com/quiz/us/sh2-2-g004/",
+      "non_verified_quiz_naming_label": "LINK",
+      "scope": "This pending pure clone only. Preserve the exact Meta source destination and existing tracking location; no change to default, URLs outside the request, existing campaigns or site administration."
+    }
+  },
   "inherited_destination_pure_clone_policy": {
     "enabled": true,
     "approved_by": "344196393512075265",

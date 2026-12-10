@@ -50,6 +50,33 @@ class ReadTransport:
 
 
 class InheritedTests(unittest.TestCase):
+    def test_request_scoped_alternate_pins_origin_source_and_literal_path(self):
+        r, s, a, link = self.alternate()
+        p = a['shein_profile']
+        standing = p.pop('inherited_destination_pure_clone_policy')
+        r['source_message_id'] = '1570000000000000002'
+        p['inherited_destination_request_policy'] = {
+            **standing, 'request_id': r['request_id'], 'request_message_id': r['source_message_id'],
+            'requester_id': r['authorized_by'], 'source_number': r['source_number'],
+            'source_campaign_id': s['campaign']['id'], 'destination_base': link['link'].split('?')[0],
+        }
+        with patch('subprocess.run', side_effect=AssertionError('no site lookup')):
+            self.assertTrue(driver.preflight_inherited_destination(
+                r, p, {'accounts': {p['account_id']:a}}, ReadTransport(p,s), 'OFFLINE'
+            )['compiler_config']['shein_verified_inherited_link'])
+            for field in ('request_id','source_message_id','authorized_by','source_thread_id',
+                          'source_channel_id','source_number','mode'):
+                with self.subTest(field=field):
+                    self.assertFalse(driver.inherited_link_policy({**r,field:'different'},p))
+            with patch.object(general,'authorize'):
+                bad = copy.deepcopy(s)
+                bad['campaign']['id'] = '99999'
+                with self.assertRaisesRegex(driver.RouteBlocked,'differs from request-scoped'):
+                    driver.validate_inherited_source(r,p,bad)
+                link['link'] = link['link'].replace('%2fkeep','elsewhere')
+                with self.assertRaisesRegex(driver.RouteBlocked,'differs from request-scoped'):
+                    driver.validate_inherited_source(r,p,s)
+
     def alternate(self):
         r, s, a, _ = fixture('pure_clone'); p = a['shein_profile']
         p['inherited_destination_pure_clone_policy'] = {

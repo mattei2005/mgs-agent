@@ -154,6 +154,20 @@ Correção factual verificada no produtor `apps/finance-system/finance_gam_reven
 
 Mensagem original e identidade344196393512075265 relidas noDiscord. Registro documental apenas: sem ativação, exclusão, alteração do importador ou de cron. Lotes de limpeza anteriores continuam concluídos.
 
+### Direção vigente esclarecida — `1580622008746639361`
+
+Fonte: Rodolfo344196393512075265, mensagem1580622008746639361, thread1578246901164150859; mensagem e identidade relidas. **Supersede a dúvida de retenção da seção1580618170933317744 e a proposta de duas cópias locais antigas por prazo indefinido. Não pedir novamente a mesma decisão.**
+
+Objetivo transversal: manter na VPS dos agentes e no escopo financeiro do MatteiInc01 somente material com utilidade operacional demonstrada. Não reduzir o objetivo ao produtor GAM. Distinguir dado vivo/programa/configuração/sessão/dependência efetivamente necessária de entrada já incorporada, cópia auxiliar, saída temporária e estado histórico. Alimentação concluída é motivo para verificar descarte, não prova automática de ausência de outros consumidores.
+
+Cópias sem uso posterior comprovado devem entrar na retirada qualificada; cópias com utilidade concreta de consulta/retorno temporário podem permanecer por **até sete dias**, depois devem ser retiradas conforme a política validada e confirmada. Não criar retenção eterna pelo piso de duas versões ou pela marcação genérica de falha. Caso um arquivo continue realmente necessário, documentar a dependência e resolver a causa; uma lacuna de prova não certifica necessidade permanente. A verificação funcional, a classificação e a solução técnica pertencem a Zeus, não ao proprietário.
+
+Preservar dados e operação não é o mesmo que preservar toda cópia histórica. Backups destinados à recuperação de desastre devem ter cobertura, destino e retenção explicitamente classificados; não afirmar que emails recompõem o banco inteiro nem cessar backups independentes por inferência. O descarte de redundância local deve ser separado do descarte da última recuperação válida. Caches necessários/regeráveis exigem classificação própria; a direção geral não confirma a exclusão dos cinco caches anteriormente pausados.
+
+Reutilizar inventário e provas existentes, atualizar somente o que mudou e consolidar qualificação/retirada/prevenção por produtor. Corrigir a origem do acúmulo e cumprir o requisito1580618170933317744 de informar disco ocupado/livre, percentual, delta observado e exceções após limpeza. O pacote GAM v2 é candidato histórico incompatível com a direção revisada: não ativar como está; preparar sucessor sem guarda perpétua de duas cópias e com reporte, testar e apresentar gate destrutivo exato. O escopo maior não está concluído apenas porque os lotes já aprovados foram removidos.
+
+Esta mensagem fixa a direção e autoriza qualificação/preparo, não confirma automaticamente arquivos ainda não apresentados, política destrutiva modificada ou mudança crítica. Lotes anteriores permanecem concluídos; nenhuma nova exclusão/implantação ocorreu neste alinhamento. Não há decisão conceitual pendente do proprietário; próximo passo técnico é de Zeus. Nenhum executor em background foi criado.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
