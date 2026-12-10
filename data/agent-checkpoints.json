@@ -6544,12 +6544,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Pedido1580625331797360712 validado. Zeus foreground: revisar produtores/consumidores do financeiro e26raízes, qualificar estados de teste encerrados, preservar dados vivos/recuperação e gates. Preparar lote consolidado verificável; sem nova exclusão/ativação implícita e sem prompts de Continue.",
-      "objective": "Qualificação consolidada de descarte local por utilidade operacional",
-      "source": "reports/storage-useful-start-1580623023055052873.md",
-      "state": "consolidated_functional_qualification_in_progress",
+      "next_step": "Lote12:9diretóriosDBteste+3tarsteste,9441nós,2609913856bytesestimados;1093complementares/40fontes/dumpsprodutivosretidos.14testes+preflightPASS;manifesto08fa754501a0fc352860e9dfdf64b7310429643af3b5cb35506e946809369e64;executor7f34df227e94c380cc6dffcc70da1f1a8ed60dfaecfbda8b8cb0121eec0ef5e0. AguardarSimcríticoapóspropostaexata,não reutilizarentãocomeça;revalidar eexecutarumaúnicavez. Paiaberto para demaisclasses eprevenção;semativaçãoGAMv2,semworkerbackground. Não chamar31clustersdescobertos de31alvos.",
+      "objective": "Armazenamento útil no financeiro e agentes; qualificação e prevenção por produtor",
+      "source": "reports/storage-test-state-gate-1580625331797360712.md",
+      "state": "test_state_lot_ready_parent_qualification_and_prevention_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-10T16:41:23+00:00"
+      "updated_at": "2026-12-10T17:06:53+00:00"
     },
     {
       "agent": "zeus",
@@ -6650,6 +6650,16 @@
       "state": "completed_validated",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-08T23:53:23+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-TEST-STATE-1580625331797360712",
+      "next_step": "Lote12:9diretóriosDBteste+3tarsteste,9441nós,2609913856bytesestimados;1093complementares/40fontes/dumpsprodutivosretidos.14testes+preflightPASS;manifesto08fa754501a0fc352860e9dfdf64b7310429643af3b5cb35506e946809369e64;executor7f34df227e94c380cc6dffcc70da1f1a8ed60dfaecfbda8b8cb0121eec0ef5e0. AguardarSimcríticoapóspropostaexata,não reutilizarentãocomeça;revalidar eexecutarumaúnicavez. Paiaberto para demaisclasses eprevenção;semativaçãoGAMv2,semworkerbackground. Não chamar31clustersdescobertos de31alvos.",
+      "objective": "Retirar somente resíduos comprovados de testes financeiros encerrados",
+      "source": "reports/storage-test-state-gate-1580625331797360712.md",
+      "state": "prepared_validated_awaiting_exact_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-10T17:06:53+00:00"
     },
     {
       "agent": "zeus",
@@ -14438,5 +14448,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:50:12+00:00"
+  "updated_at": "2026-12-10T17:06:53+00:00"
 }

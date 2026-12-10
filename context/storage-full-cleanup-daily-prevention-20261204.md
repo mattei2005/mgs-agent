@@ -168,6 +168,12 @@ Reutilizar inventário e provas existentes, atualizar somente o que mudou e cons
 
 Esta mensagem fixa a direção e autoriza qualificação/preparo, não confirma automaticamente arquivos ainda não apresentados, política destrutiva modificada ou mudança crítica. Lotes anteriores permanecem concluídos; nenhuma nova exclusão/implantação ocorreu neste alinhamento. Não há decisão conceitual pendente do proprietário; próximo passo técnico é de Zeus. Nenhum executor em background foi criado.
 
+### Qualificação efetiva sob `1580625331797360712`
+
+A ordem de começar produziu loteexato12, não apenas medição:9bancos locais de teste +3arquivos de restauração dos próprios testes, gerados por UUID em dois trabalhos expense-sort encerrados. Fontes executáveis/configuração36367, seis menções somente em recibos mantidos, sem processo/cron;14testes epreflightrealPASS.1093complementares/40fontes eambosdumpsprodutivos preservados. Ganho estimado2609913856bytes/~2,43GiB,zeroexclusões. Perda delimitada: estados históricos artificiais, não lançamentos dofinanceiro.
+
+Fonteatual `reports/storage-test-state-gate-1580625331797360712.md`;manifesto `08fa754501a0fc352860e9dfdf64b7310429643af3b5cb35506e946809369e64`;executor `7f34df227e94c380cc6dffcc70da1f1a8ed60dfaecfbda8b8cb0121eec0ef5e0`. Aguardar confirmação crítica somente desse lote; mensagens de início não autorizam apagar. Demais26raízes reconciliadas porowner, não integralmente qualificadas;15MariaDBAtena de trabalho atual fora, seteoutrosclustersfinanceiros e recuperações/caches mantidosfora. Paiaberto; prevenção não ativada nem declarada concluída. Nenhumworkerbackground.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
