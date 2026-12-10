@@ -188,6 +188,16 @@ Causarecentemaiorcomprovada:clonesWordPress/MariaDBgeradospeloshelperslab-editor
 
 Próximadecisão:contençãodelimitada decriação denovosclones ES,sempararAtena/sites,preservandoprovas eexecutorúnico;impactopossívelnaretomadadasrevisõesdependentes. Alterarfonteshashadassemcoordenação invalidariaaceites. NenhumafonteAtena/prune/cron/produçãoalterada;nenhumaexclusãonova. Depoisqualificaralvos exatos,semusarSimdolote12. Paiaberto;nenhumworkerbackground.
 
+### Correção vigente: limpar concluídos sem bloquear — `1580657023065006143`
+
+Rodolfo rejeitou expressamente bloquear novas ações: limpar somente material que já cumpriu sua função em ações concluídas/finalizadas. Mensagem1580657106825248839 reforça que é a mesma direção de arquivos sem utilidade naVPS já definida. **Supersede a proposta decontenção e sua pendência decisória da seção1580652568621748346. Não pedir novamente autorização para bloquear; nenhum bloqueio foi aplicado.**
+
+Aplicar aqualificação poração/tentativa/subtarefa concretamente encerrada, não somente peloestado doprojeto inteiro. Aexistência de24revisões ainda pendentes não obriga preservar todos osclones detestes anteriores; verificar fechamento individual, ausência deconsumidor e preservação dosinputs/seeds/provas realmente necessários. Trabalho vigente continua normalmente. Nemnomede cache, idade, sucesso genérico ou ausência deprocesso comprovam, sozinhos, descarte.
+
+Direção ativa: material concluído e comprovadamente semutilidade entra na limpeza; material emuso/necessário continua; cópia comutilidade temporária demonstrada segue atésete dias conforme definição anterior. Não usar pressão dedisco para restringir trabalho autorizado nem criar obrigação deaprovar outra estratégia. Zeus assume aqualificação técnica e a proposta consolidada dealvos; confirmação crítica continua somente para odescarte exato, sem reusar oSimdolote12. Prevenção deve encerrar o ciclo dosresíduos apósaconclusão, não bloquear novas tarefas.
+
+Registro/checkpoints/inventário/skill alinhados àcorreção. Nenhum arquivo operacional removido, nenhuma alteração emscripts daAtena, agentes, sites ouagendamentos neste alinhamento. Nãohá executorbackground.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

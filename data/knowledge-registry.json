@@ -15769,6 +15769,23 @@
         "zeus"
       ],
       "domain": "infra",
+      "effective_at": "2026-12-10T18:46:41.486000+00:00",
+      "id": "STORAGE-COMPLETED-NO-BLOCK-1580657023065006143",
+      "kind": "strategy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Limpar resíduos de ações concluídas sem bloquear trabalho em andamento",
+      "updated_at": "2026-12-10T18:48:53+00:00"
+    },
+    {
+      "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
+      "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infra",
       "effective_at": "2026-12-04T16:19:33+00:00",
       "id": "STORAGE-FULL-CLEANUP-DAILY-1578445043558129675",
       "kind": "strategy",
@@ -15859,10 +15876,10 @@
       "kind": "strategy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "STORAGE-COMPLETED-NO-BLOCK-1580657023065006143",
       "title": "Somente material local útil; cópias temporárias até sete dias, sem acúmulo permanente",
-      "updated_at": "2026-12-10T16:28:58+00:00"
+      "updated_at": "2026-12-10T18:48:53+00:00"
     },
     {
       "canonical_key": "team.icaro.identity",
@@ -19452,5 +19469,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:35:17+00:00"
+  "updated_at": "2026-12-10T18:48:53+00:00"
 }
