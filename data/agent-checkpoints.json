@@ -13479,22 +13479,22 @@
     {
       "agent": "ares",
       "id": "shein-1580594695032275165",
-      "next_step": "Quando expirar o cooldown efetivo da mesma lane, readback-only do mesmo request via runner, sem replay; preservar IDs, QA, ativação e cadastro SB do publisher monetizado yolokfx.com. Contrato e publisher SB já verificados em leitura.",
-      "objective": "Pedido original do Joe: 2 pure_clone da 003 na Conta 09 G004, início imediato após QA, orçamento e lance herdados.",
-      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/shein-1580594695032275165.json",
-      "state": "readback_deferred / acesso advertise confirmado na conta 2392553118185242 (rodolfo 1580602733990514791), apenas pure_clone cadastrado e dry-run aprovado. meta retornou 2 campaign ids, 2 adset ids e 4 ad ids no bundle children_created_readback_pending, com lease persistida e readback diferido por quota. pais 120255540776090728 e 120255540776110728. sem qa, ativação ou cadastro sb comprovados; report-infra verificado em 1580604361879326914.",
+      "next_step": "Nenhuma retomada Meta/SB neste pedido concluído. Não reutilizar a ordem para cópias adicionais; serving não verificado.",
+      "objective": "Pedido original Joe: 2 cópias da 003 na Conta 09 G004, início imediato após QA.",
+      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/campaign-003-final-verification.json",
+      "state": "complete / 017 (120255540776090728) e 018 (120255540776110728) verificadas active às 10:25 et, mesmos ids recuperados, 2 anúncios por campanha, us$80/dia cada, lance cocap us$0,90 preservado; orçamento diário ativo da conta no readback us$800 e delta diário us$160. meta omitiu sugestões opcionais de idade/gênero; posts novos. sb u​tm_campaign e u​tm_adgroup: http201 e gam ok em ambas, sem listagem de readback independente.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-10T15:20:48+00:00"
+      "updated_at": "2026-12-10T15:27:17+00:00"
     },
     {
       "agent": "ares",
       "id": "shein-1580597088914247823",
-      "next_step": "Após resolver lease, testar o mesmo input em dry-run central. Se preflight rejeitar host coexistente, separar manutenção restrita do runtime para suportar destino literal sem trocar default, fonte, escopo ou autoridade, e retomar mesmo request quando validada.",
-      "objective": "Pedido independente do Joe: 2 pure_clone da 004 na Conta 09 G004, início imediato após QA, orçamento e lance herdados.",
-      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/shein-1580597088914247823.json",
-      "state": "preflight_waiting / acesso advertise restaurado e pure_clone cadastrado; sem cópias deste pedido. lease está com a criação da 003. fonte 004 e anúncios exatos confirmaram base alternativa coexistente, tracking na website url e page/pixel válidos. política de herança alternada atualmente cobre outra conta; perfil não deve ser trocado.",
+      "next_step": "Com autorização específica de manutenção, implementar e validar suporte pontual do executor ao destino literal da fonte 004 e seu naming, mantendo referência, outros pedidos/contas, fonte e LPs intactos; validar negativos e reaplicar dry-run do mesmo request. Não pedir reaprovação comercial.",
+      "objective": "Pedido Joe independente: 2 cópias da 004 na Conta 09 G004, início imediato após QA, orçamento e lance herdados.",
+      "source": "data/ares/meta-ads/audit/yolo09-campaign-1580602733990514791/campaign-004-preflight-block.json",
+      "state": "blocked_local_destination_reference / dry-run oficial rejeitou destino literal da 004, que coexiste com o destino de referência ainda válido da 003, e não reconhece o caminho no naming vigente. não é falta de permissão, source inexistente ou recusa meta. zero cópias, zero efeitos de campanha, sem lease ativa. advertise e cadastro pure_clone estão ativos.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-10T15:20:49+00:00"
+      "updated_at": "2026-12-10T15:27:17+00:00"
     },
     {
       "agent": "ares",
@@ -14418,5 +14418,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T15:20:49+00:00"
+  "updated_at": "2026-12-10T15:27:17+00:00"
 }
