@@ -9789,12 +9789,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1580324967181058160",
-      "next_step": "Não repetir mídia, manutenção ou transporte enquanto durar a auditoria deste cron. Ler o recibo final de auditoria e reconciliar o mapa completo pelo mesmo conjunto de 89 IDs. Publicação humana só na thread de origem, em outra execução autorizada.",
+      "next_step": "Ares na thread de origem: usar o mapa e link do fechamento técnico, reconciliar outboxes anteriores e publicar apenas o saldo humano comprovado, com readback. Não retratar, mover, excluir ou repetir a manutenção deste pedido.",
       "objective": "Tratar e arquivar 89 imagens SHEIN_US_EN de Kelly em READY comum com RAW preservado",
-      "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1580324967181058160",
-      "state": "as 89 fontes do request 6326b756f32e7341d437d3df653a933d foram finalizadas em 23 claims, saldo canônico zero. o monitor após o último complete rodou a manutenção da geração e voltou idle; raiz histórica de outro ciclo segue isolada. auditoria independente integral em execução; o estoque e o raw nativo só serão declarados completos após o aceite dela. mapas técnicos e cobertura exata já persistidos.",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1580324967181058160/cron-closeout-verified.json",
+      "state": "fechamento técnico verificado do request 6326b756f32e7341d437d3df653a933d: 89 fontes, 89 originais nativos preservados por mesmo id/nome/hashes, 89 tratados únicos em shein_us_en/img/01_ready, zero pendências. 23 claims e mapa integral por id reconciliados com a auditoria independente de estoque, ack, reserva e clean=true. a raiz histórica com intent ambíguo permaneceu isolada e não foi alterada. nenhuma publicação humana pelo cron.",
       "thread_id": "1580324967181058160",
-      "updated_at": "2026-12-10T00:46:13+00:00"
+      "updated_at": "2026-12-10T00:50:11+00:00"
     },
     {
       "agent": "ares",
@@ -14388,5 +14388,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:46:13+00:00"
+  "updated_at": "2026-12-10T00:50:11+00:00"
 }
