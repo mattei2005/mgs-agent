@@ -1,0 +1,165 @@
+import os,sys,json,shutil,subprocess,runpy,re,fcntl
+from pathlib import Path
+from datetime import datetime
+os.umask(0o077)
+B=Path(__file__).parent
+R=Path(shutil.which('hermes')).resolve().parents[2];sys.path.insert(0,str(R))
+from pm.environments import activate_dependencies
+activate_dependencies(R)
+S=Path('/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts');H=Path('/root/mgs-agent/data/meta-manual-payments')
+def save(name,d):
+ path=B/name
+ if path.exists():
+  old=json.loads(path.read_text())
+  if name=='job-before.json':
+   assert old['last_dispatch']==d['last_dispatch'] and old['fire_claim']['by']==d['fire_claim']['by'] and old['schedule']==d['schedule'] and old['timezone']==d['timezone']
+  else:assert d==old,'immutable_preflight_changed_'+name
+  return
+ with path.open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2)
+def job():return next(x for x in json.loads(Path('/root/.hermes/profiles/zeus/cron/jobs.json').read_text())['jobs'] if x['id']=='2ee720363d7d')
+if sys.argv[1]=='preflight':
+ c=json.loads((H/'digital-trust-workbook-contract.json').read_text());assert c['recurring_scope']['mode']=='active_tab_only' and not c['balance_views']['enabled'] and c['sheet_id']==794137639 and set(c['account_ids'])==set(c['recurring_scope']['account_ids']) and c['business_id']=='155263197283282' and not c['payments_authorized'];save('contract-before.json',c)
+ j=job();assert j['last_dispatch']['scheduled_at']=='2026-12-10T08:02:00-05:00' and j['fire_claim']['by'] and os.environ.get('HERMES_CRON_SESSION')=='1' and os.environ.get('HERMES_CRON_AUTO_DELIVER_THREAD_ID')==c['thread_id'];save('job-before.json',j)
+ assert j['enabled'] and j['schedule']['expr']==c['cron_expression']=='2 8,14,21 * * *' and j['timezone']==c['schedule_timezone']=='America/New_York' and c['thread_id']=='1563926766286803004' and c['cron_job_id']==j['id'] and c['spreadsheet_id']=='1PrKBawAGgRxx1LPcjcf8U6QH4ZcJfJTn-niJ2SzCdyU' and '1563926766286803004' in json.dumps(j)
+ assert c['account_scope_authority_message']==c['recurring_scope']['authority_message_id']=='1579207862499155989' and (c['month_since'],c['month_until'])==('2026-11-01','2026-11-30')
+ exceptions=set(c['recurring_scope']['zero_balance_active_exceptions']); assert '1770569568407466' in exceptions and '1929541528211413' in exceptions and exceptions<=set(c['account_ids'])
+ active=set(c['account_ids']);archive=set(c['archived_account_ids']);assert len(active)==len(c['account_ids']) and not active&archive and set(c['pay_now_account_ids'])<=active and '1770569568407466' in active and '1770569568407466' in c['recurring_scope']['zero_balance_active_exceptions']
+ workers=['regroup_funding.py','refresh_september_invoices.py','refresh_workbook.py','read_pc1_accounts_list.py','read_pc1_billing_history.py','publish_pay_now.py','mgs_finance_continuity.py'];ps=subprocess.check_output(['ps','-eo','pid,comm,args'],text=True)
+ assert not any(any(n in line for n in workers) and 'python' in line.split(None,2)[1].lower() for line in ps.splitlines()),'concurrent_worker'
+ with (H/'writer.lock').open('a') as f:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
+ sys.path.insert(0,'/root/mgs-agent/scripts');from mgs_automation_continuity import Queue
+ q=Queue();active_recoveries=[x for x in q.open() if c['cron_job_id'] in x.get('source','') and x['owner']];assert not active_recoveries,'finance_recovery_owner_active'
+ import mgs_google_workspace_auth as g
+ g.load_env();assert all(os.getenv(k)=='service_account' for k in ['ARES_DRIVE_AUTH_MODE','MGS_DRIVE_AUTH_PRIMARY','MGS_GOOGLE_SHEETS_AUTH_MODE','MGS_META_APP_ROLES_GOOGLE_AUTH_MODE'])
+ sa=g.load_service_account();assert sa['project_id']=='mgs-core-prod' and sa['client_email']=='mgsagent@mgs-core-prod.iam.gserviceaccount.com' and sa['private_key'];t=g.service_account_access_token()
+ for name,url in [('drive-before.json','https://www.googleapis.com/drive/v3/files/'+c['spreadsheet_id']+'?supportsAllDrives=true&fields=id,name,capabilities,trashed'),('workbook-before.json','https://sheets.googleapis.com/v4/spreadsheets/'+c['spreadsheet_id']+'?includeGridData=true')]:
+  st,d=g.api_json('GET',url,t,quota_project='mgs-core-prod');assert st==200
+  if name.startswith('drive'):assert d['id']==c['spreadsheet_id'] and d['capabilities']['canEdit'] and not d.get('trashed')
+  else:
+   assert d['spreadsheetId']==c['spreadsheet_id']; sheets={s['properties']['sheetId']:s for s in d['sheets']}; v=sheets[c['sheet_id']]; assert v['properties']['title']==c['sheet_title'] and not v['properties'].get('hidden')
+   assert set(c['recurring_scope']['frozen_sheet_ids'])<=set(sheets) and sum(s['properties']['title']=='Sheet1' for s in d['sheets'])==1
+   rows=[r.get('values',[]) for data in v['data'] for r in data.get('rowData',[])]; ids=[m[1] for cs in rows if cs and (m:=re.match(r'^ID da conta: (\d+)\b',cs[0].get('note','')))];assert len(ids)==len(active) and set(ids)==active
+   row=next(cs for cs in rows if cs and re.match(r'^ID da conta: 1770569568407466\b',cs[0].get('note','')));assert row[0]['userEnteredValue']['stringValue']=='Mavroa-US-SHEIN-ES-07-G004'
+  save(name,d)
+ print(json.dumps({'status':'preflight_pass','accounts':len(c['account_ids']),'h_targets':len(c['pay_now_account_ids']),'all_tabs_baseline':True,'concurrent_recovery_owners':0}))
+elif sys.argv[1]=='surface':
+ os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
+ from tools.computer_use.tool import handle_computer_use,release_computer_use_session
+ from tools.computer_use import cua_backend
+ from tools.computer_use import tool
+ tool._should_route_through_aux_vision=lambda:False
+ cua_backend._computer_use_max_image_dimension=lambda:3200;cua_backend._cua_configured_ax_max_elements=lambda:2400
+ session=os.environ['HERMES_SESSION_ID'];lock='/root/mgs-agent/scripts/mgs-pc1-computer-use-lock.py';p=subprocess.run([sys.executable,lock,'acquire','--agent','zeus','--session-id',session,'--thread-id','1563926766286803004','--ttl','300'],capture_output=True,text=True)
+ if p.returncode:save('surface-lease-busy.json',json.loads(p.stdout));raise RuntimeError('pc1_lease_busy')
+ try:
+  binding=json.loads((H/'pc1-browser-surface.json').read_text());w=subprocess.run(['/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh','call','list_windows'],capture_output=True,text=True,timeout=45);assert w.returncode==0;windows=json.loads(w.stdout)['windows'];candidates=[x for x in windows if 'chrome' in str(x.get('app_name','')).lower() or 'credential' in str(x.get('app_name','')).lower() or str(x.get('title','')).casefold() in ('windows security','save as','salvar como')]
+  save('window-discovery.json',[{'pid':x['pid'],'window_id':x['window_id'],'minimized':x.get('minimized'),'approved_handle':x['pid']==binding['pid'] and x['window_id']==binding['window_id'],'save_dialog':str(x.get('title','')).lower() in ['save as','salvar como'],'native_credential':'credential' in str(x.get('app_name','')).lower()} for x in candidates]);assert sum(x['pid']==binding['pid'] and x['window_id']==binding['window_id'] for x in candidates)==1,'approved_chrome_not_live'
+  args={'action':'capture','pid':binding['pid'],'window_id':binding['window_id'],'mode':'ax'};raw=handle_computer_use(args,session_id=session);d=json.loads(raw) if isinstance(raw,str) else raw;assert not d.get('error');save('surface.json',d);es=json.loads(Path(d['elements_file']).read_text()) if d.get('elements_file') else d;save('surface-elements.json',es)
+  raw=handle_computer_use({**args,'mode':'vision'},session_id=session);v=json.loads(raw) if isinstance(raw,str) else raw;pic=(v.get('meta') if v.get('_multimodal') else v).get('screenshot_path');assert pic and Path(pic).is_file();shutil.copy2(pic,B/'surface.png')
+  labels='\n'.join(x.get('label','') for x in es.get('elements',[]));print(json.dumps({'screenshot':str(B/'surface.png'),'pid':binding['pid'],'window_id':binding['window_id'],'profile_rodolfo':'Rodolfo' in labels,'passkey_gate':bool(re.search(r'If you don.t have a passkey for Facebook|security/twofactor/reauth|Confirm it.s you',labels,re.I)),'native_gate':'Windows Security' in labels,'accounts':'Accounts' in labels,'windows':json.loads((B/'window-discovery.json').read_text())}))
+  if len(sys.argv)>2 and sys.argv[2]=='native':
+   for x in candidates:
+    if 'credential' not in x.get('app_name','').lower():continue
+    raw=handle_computer_use({'action':'capture','pid':x['pid'],'window_id':x['window_id'],'mode':'vision'},session_id=session); v=json.loads(raw) if isinstance(raw,str) else raw; pic=(v.get('meta') if v.get('_multimodal') else v).get('screenshot_path')
+    if pic and Path(pic).is_file():shutil.copy2(pic,B/f"native-{x['pid']}-{x['window_id']}.png")
+ finally:release_computer_use_session(session);subprocess.run([sys.executable,lock,'release','--agent','zeus','--session-id',session],capture_output=True,text=True)
+elif sys.argv[1]=='cleanup-timeout':
+ os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
+ from tools.computer_use import tool,cua_backend
+ tool._should_route_through_aux_vision=lambda:False
+ cua_backend._cua_configured_ax_max_elements=lambda:2400
+ session=os.environ['HERMES_SESSION_ID']; lock='/root/mgs-agent/scripts/mgs-pc1-computer-use-lock.py'; lk=[sys.executable,lock]; who=['--agent','zeus','--session-id',session]; binding=json.loads((H/'pc1-browser-surface.json').read_text()); c=json.loads((B/'contract-before.json').read_text())
+ subprocess.run(lk+['acquire']+who+['--thread-id',c['thread_id'],'--ttl','240'],capture_output=True,check=True)
+ try:
+  def call(args):
+   x=tool.handle_computer_use(args|{'pid':binding['pid'],'window_id':binding['window_id']},session_id=session); return json.loads(x) if isinstance(x,str) else x
+  def cap():
+   x=call({'action':'capture','mode':'ax'}); assert not x.get('error'); return json.loads(Path(x['elements_file']).read_text()) if x.get('elements_file') else x
+  def tablist(d):return [x for x in d['elements'] if x.get('role')=='TabItem' and (x.get('bounds') or [0,999])[1]<50]
+  def titles(ts):return [x['label'].split(' - Memory usage')[0] for x in ts]
+  old=titles(tablist(json.loads((B/'surface-elements.json').read_text()))); pre=cap(); recent=tablist(pre); assert len(recent)==len(old)+1 and titles(recent)[:-1]==old and re.search(r'Meta Business Suite|Billing',recent[-1]['label'],re.I)
+  labels='\n'.join(x.get('label','') for x in pre['elements']);assert 'Billing & payments' in labels and not re.search(r'Windows Security|If you don.t have a passkey',labels)
+  last=recent[-1]; bounds=last['bounds']; buttons=[x for x in pre['elements'] if x.get('role')=='Button' and x.get('label')=='Close' and x['index']==last['index']+1 and bounds[0]<x['bounds'][0]<bounds[0]+bounds[2] and x['bounds'][1]<40]; assert len(buttons)==1
+  clicked=call({'action':'click','element':buttons[0]['index']}); assert not clicked.get('error') and not clicked.get('code')
+  import time
+  for i in range(4):
+   time.sleep(1); post=cap()
+   if titles(tablist(post))==old:break
+  assert titles(tablist(post))==old,'timeout_cleanup_not_verified';save('timeout-cleanup-readback.json',{'status':'own_tab_closed','baseline_tabs':len(old),'readback_tabs':len(tablist(post))});print('own_tab_closed_readback')
+ finally:tool.release_computer_use_session(session);subprocess.run(lk+['release']+who,capture_output=True,check=True)
+elif sys.argv[1]=='worker':
+ name=sys.argv[2];j=job();bj=json.loads((B/'job-before.json').read_text());assert j['last_dispatch']==bj['last_dispatch'] and j['fire_claim']['by']==bj['fire_claim']['by'],'claim_changed'
+ if name in {'regroup_funding.py','refresh_september_invoices.py','refresh_workbook.py'}:
+  from urllib.parse import urlparse
+  import requests
+  c0=json.loads((B/'contract-before.json').read_text()); current=json.loads((H/'digital-trust-workbook-contract.json').read_text());allowed=set(current['account_ids']); assert allowed==set(c0['account_ids']) and current['sheet_id']==c0['sheet_id']
+  real_request=requests.Session.request
+  account_path=re.compile(r'act_([0-9]+)(?:/(insights|activities))?')
+  def is_active(path):
+   m=account_path.fullmatch(path); return bool(m and m[1] in allowed)
+  def guard(self,method,url,*args,**kwargs):
+   u=urlparse(url)
+   if u.hostname=='graph.facebook.com':
+    assert u.scheme=='https' and u.path.startswith('/v26.0/') and not u.fragment
+    path=u.path.removeprefix('/v26.0/')
+    if method=='GET':
+     assert path=='me' or (name=='refresh_september_invoices.py' and path==c0['business_id']+'/business_invoices') or is_active(path),'graph_get_outside_scope'
+    else:
+     assert method=='POST' and path=='' and name in {'regroup_funding.py','refresh_workbook.py'},'graph_non_read_blocked'
+     batch=json.loads(kwargs['data']['batch']); assert batch and len(batch)<=40
+     for ent in batch:
+      assert set(ent)=={'method','relative_url'} and ent['method']=='GET'
+      rel=urlparse(ent['relative_url']);assert not rel.scheme and not rel.netloc and not rel.fragment and is_active(rel.path),'graph_batch_child_outside_scope'
+   return real_request(self,method,url,*args,**kwargs)
+  requests.Session.request=guard
+ if name in {'read_pc1_accounts_list.py','read_pc1_billing_history.py','read_pc1_history_uia.py'}:
+  from tools.computer_use import tool
+  # Preserve full capture; this worker hands pixels to explicit vision verification, not redundant aux pre-analysis.
+  tool._should_route_through_aux_vision=lambda:False
+  raw_handler=tool.handle_computer_use
+  def capture_metadata(args,*a,**kw):
+   d=raw_handler(args,*a,**kw)
+   if isinstance(d,dict) and d.get('_multimodal'):
+    assert args.get('action')=='capture' and args.get('mode')=='vision'
+    return d['meta']
+   return d
+  tool.handle_computer_use=capture_metadata
+ if name=='read_pc1_accounts_list.py':
+  # Occurrence-local recovery: the new UI turns a completed search into a chip.
+  # Only clear the exact query already issued in the tab owned by this worker.
+  src=(S/name).read_text()
+  anchor=' for aid in a.account_ids:\n  t=lookup[aid];cap();gate();ss=search()'
+  replacement=''' prior_query=None
+ for aid in a.account_ids:
+  cap();gate()
+  chips=[e for e in es if e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ')]
+  if chips:
+   assert created and prior_query and len(chips)==1 and chips[0]['label']=='Clear Name contains '+prior_query,'unknown_filter_do_not_clear'
+   result=call({'action':'click','element':chips[0]['index']});assert result.get('ok') is True and not result.get('code') and not result.get('error'),'filter_clear_failed'
+   for _ in range(4):
+    time.sleep(1);cap();gate()
+    if len(search())==1 and not any(e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ') for e in es):break
+   else:raise RuntimeError('owned_filter_clear_unconfirmed')
+  t=lookup[aid];prior_query=t['name'];ss=search()'''
+  assert src.count(anchor)==1;src=src.replace(anchor,replacement)
+  ax='  pic=snap(aid);matches='
+  assert src.count(ax)==1;src=src.replace(ax,"  full=json.loads(Path(last['elements_file']).read_text()) if last.get('elements_file') else last; (B/(aid+'-elements.json')).write_text(json.dumps(full,ensure_ascii=False));pic=snap(aid);matches=")
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+ if name=='refresh_september_invoices.py':
+  # The legacy invoice worker may supplement the BM index with an exact-account GET outside scope. Do not let it send that request.
+  from urllib.parse import urlparse
+  import requests
+  real=requests.Session.request;c=json.loads((H/'digital-trust-workbook-contract.json').read_text());allowed=set(c['account_ids'])
+  def guarded(self,method,url,*args,**kwargs):
+   u=urlparse(url);node=u.path.split('/')[-1]
+   if u.hostname=='graph.facebook.com':
+    assert method=='GET','meta_write_blocked';assert not node.startswith('act_') or node[4:] in allowed,'outside_scope_invoice_account_lookup_blocked'
+   return real(self,method,url,*args,**kwargs)
+  requests.Session.request=guarded
+  # The BM index alone authorizes outside-account attribution (no individual lookup).
+  src=(S/name).read_text()
+  orig="\n  act=graph('act_'+aid,{'fields':'account_id,name,currency,business'});assert act['account_id']==aid and act['business']['id']==c['business_id']and act['currency']=='USD';outside_info.append({'account_id':aid,'name':act['name'],**by[aid]})"
+  assert src.count(orig)==1 and c['recurring_scope']['mode']=='active_tab_only'
+  src=src.replace(orig,"\n  outside_info.append({'account_id':aid,'source':'business_invoices_index',**by[aid]})")
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+ sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')
