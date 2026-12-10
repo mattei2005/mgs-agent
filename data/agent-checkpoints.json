@@ -6524,12 +6524,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lote47executado/validado1580008330045423747;1252/95/86anterioresfechados. Revisãodelimitada26classificada,20preservadoscomfronteiras;5cachesfora,não declarar todo byte necessário. Integração final66testes+entrypointreal9dumps/9preservados/0alvos. NÃOinstalada. Aguardarconfirmação explícita deativação recorrente7dias+2completosdistintos,somente cópiaslocaisGAMcomprovedorremotoatual;6arquivos+2corposcron,mesmoshorários/timeoutsfinanceiros/locks,semjobnovo. Manifestov2aae9822f1f58578dc24056815249205ee29e34f9163d2b786d529e9cf7a370ff. Validarcheck_activation.py,guardarcron/rollback,canáriosemimportarfinanças,readback+REPORT. Continue eSim47 nãoautorizamativação. Nuncaimplantarhookinternofinanceiro/cachehardlinks oumanifestoinicial. Semworkerbackground. Escopo atual éprodutorGAM,não promessa deocupação total daVPS limitada.",
-      "objective": "Saneamento consolidado eprevenção porprodutor",
+      "next_step": "Rodolfo1580618170933317744 aceita7dias e pede situação do disco após limpeza; alinhar teto7dias versus2versões locais além do prazo antes de ativar. Dump é banco mgs_finance completo, não relatório email; não desativar backup por inferência. Manifestov2 não aprovado integralmente; incorporar reporte e revalidar pacote após decisão. Caches só pergunta, fora de descarte. Lotes anteriores concluídos. Semworkerbackground.",
+      "objective": "Saneamento consolidado e prevenção por produtor",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "review26_and_lot47_closed_gam_retention_activation_gate_pending",
+      "state": "inactive_retention_scope_clarification_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-09T00:59:14+00:00"
+      "updated_at": "2026-12-10T16:14:05+00:00"
     },
     {
       "agent": "zeus",
@@ -6564,22 +6564,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-PREVENTION-1579499689802338305",
-      "next_step": "Integração final66testes+entrypointreal9dumps/9preservados/0alvos. NÃOinstalada. Aguardarconfirmação explícita deativação recorrente7dias+2completosdistintos,somente cópiaslocaisGAMcomprovedorremotoatual;6arquivos+2corposcron,mesmoshorários/timeoutsfinanceiros/locks,semjobnovo. Manifestov2aae9822f1f58578dc24056815249205ee29e34f9163d2b786d529e9cf7a370ff. Validarcheck_activation.py,guardarcron/rollback,canáriosemimportarfinanças,readback+REPORT. Continue eSim47 nãoautorizamativação. Nuncaimplantarhookinternofinanceiro/cachehardlinks oumanifestoinicial. Semworkerbackground.",
-      "objective": "Prevenção porprodutor comrecuperação preservada",
-      "source": "reports/storage-prevention-integration-1580016964485775543.md",
-      "state": "final_gam_sidecar_tested_inactive_activation_gate_pending",
+      "next_step": "Rodolfo1580618170933317744 aceita7dias e pede situação do disco após limpeza; alinhar teto7dias versus2versões locais além do prazo antes de ativar. Dump é banco mgs_finance completo, não relatório email; não desativar backup por inferência. Manifestov2 não aprovado integralmente; incorporar reporte e revalidar pacote após decisão. Caches só pergunta, fora de descarte. Lotes anteriores concluídos. Semworkerbackground.",
+      "objective": "Prevenção por produtor com recuperação preservada",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "inactive_retention_scope_clarification_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-09T00:59:14+00:00"
+      "updated_at": "2026-12-10T16:14:05+00:00"
     },
     {
       "agent": "zeus",
       "id": "STORAGE-PREVENTION-INTEGRATION-1580016964485775543",
-      "next_step": "Integração final66testes+entrypointreal9dumps/9preservados/0alvos. NÃOinstalada. Aguardarconfirmação explícita deativação recorrente7dias+2completosdistintos,somente cópiaslocaisGAMcomprovedorremotoatual;6arquivos+2corposcron,mesmoshorários/timeoutsfinanceiros/locks,semjobnovo. Manifestov2aae9822f1f58578dc24056815249205ee29e34f9163d2b786d529e9cf7a370ff. Validarcheck_activation.py,guardarcron/rollback,canáriosemimportarfinanças,readback+REPORT. Continue eSim47 nãoautorizamativação. Nuncaimplantarhookinternofinanceiro/cachehardlinks oumanifestoinicial. Semworkerbackground.",
-      "objective": "Integrar/testar prevençãoGAM epreparar gate único deativação",
-      "source": "reports/storage-prevention-integration-1580016964485775543.md",
-      "state": "prepared_validated_awaiting_exact_recurring_activation",
+      "next_step": "Rodolfo1580618170933317744 aceita7dias e pede situação do disco após limpeza; alinhar teto7dias versus2versões locais além do prazo antes de ativar. Dump é banco mgs_finance completo, não relatório email; não desativar backup por inferência. Manifestov2 não aprovado integralmente; incorporar reporte e revalidar pacote após decisão. Caches só pergunta, fora de descarte. Lotes anteriores concluídos. Semworkerbackground.",
+      "objective": "Integração GAM inativa; alinhar retenção e reporte pós-limpeza",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "inactive_retention_scope_clarification_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-09T00:59:14+00:00"
+      "updated_at": "2026-12-10T16:14:05+00:00"
     },
     {
       "agent": "zeus",
@@ -14418,5 +14418,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:06:24+00:00"
+  "updated_at": "2026-12-10T16:14:05+00:00"
 }

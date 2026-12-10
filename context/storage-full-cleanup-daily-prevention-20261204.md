@@ -144,6 +144,16 @@ Manifesto ativo **`activation-manifest-v2.json` SHA256 `aae9822f1f58578dc2405681
 
 Supersede pendênciagenéricadeconstruir integração:nãopedir outroContinueparaessepreparo. Falta confirmaçãoexplícita dapolíticarecorrente/pacote;depoisrevalidarfontes ecron,instalarsomenteescopocongelado,canárioreal semimportação financeira,readbackestado/monitor/cron/backuprollback. Lote47 permaneceencerrado. Semworkerbackground.
 
+### Alinhamento do proprietário — `1580618170933317744`
+
+Rodolfo informou que envia a Sheet para conferência entre os dias15e20 de cada mês e que os relatórios diários Google podem ser recuperados no email. Aceitou sete dias de retenção, rejeitou acúmulo permanente de materiais já concluídos/conferidos e solicitou informar a situação do disco depois da limpeza. Perguntou sobre renovação/acúmulo de caches; isso não autoriza sua exclusão nem reabre os cinco caches pausados.
+
+**Ativação permanece bloqueada para alinhamento de escopo**, não por falta de um novo Continue: a frase de que mais de sete dias compromete o disco precisa ser conciliada com a proposta anterior de manter duas versões distintas mesmo mais antigas. Não interpretar esta mensagem como confirmação integral do manifesto v2 nem instalar política divergente. O relatório pós-limpeza também é requisito novo a incorporar antes de um gate final.
+
+Correção factual verificada no produtor `apps/finance-system/finance_gam_revenue_sync.py`, função `backup_before`: o arquivo `mgs_finance-before.dump` é gerado por `pg_dump -Fc mgs_finance`, não é apenas cópia do relatório recebido por email. Reobter receitas Google não demonstra reconstrução integral do banco. Não cessar backups, mudar retenção remota ou declarar substituição de recuperação por email sem validação separada. Próxima decisão humana: sete dias como teto para cópias locais concluídas/seguras ou manutenção das duas recuperações locais distintas além desse prazo. Falhas, dependências e recuperação não comprovada continuam fora de descarte automático; política futura não pode prometer teto absoluto enquanto preservar essas exceções.
+
+Mensagem original e identidade344196393512075265 relidas noDiscord. Registro documental apenas: sem ativação, exclusão, alteração do importador ou de cron. Lotes de limpeza anteriores continuam concluídos.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
