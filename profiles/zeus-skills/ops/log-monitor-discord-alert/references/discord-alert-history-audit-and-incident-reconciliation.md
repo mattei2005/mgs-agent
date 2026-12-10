@@ -1,21 +1,22 @@
 # Auditoria histórica de alertas Discord e reconciliação de incidentes
 
-Use quando Rodolfo pedir para revisar alertas vermelhos de uma janela, separar o que segue aberto do que já foi corrigido e apontar apenas ações reais.
+Use quando Rodolfo pedir para revisar alertas ou avisos de um cron numa janela, separar o que segue aberto do que foi corrigido e apontar apenas ações reais.
 
 ## Procedimento
 
-1. **Defina a janela por timestamp UTC**, não por quantidade de mensagens. Registre início, fim e total varrido.
-2. **Leia os objetos completos da API Discord**, incluindo `embeds`, `message_reference`, `color`, `fields` e autor. Se a ferramenta resumida de mensagens omitir embeds, use a API Discord autenticada pelo bot do profile e pagine com `before=<oldest_id>` até atravessar o cutoff.
+1. **Fixe o canal/thread e a janela.** Use a data civil no fuso operacional e converta o início para UTC. Ancore o limite superior na mensagem que disparou o pedido para não contar o progresso da própria auditoria. Registre início, fim e total varrido.
+2. **Leia os objetos completos da API Discord**, incluindo `content`, `embeds`, `message_reference`, `color`, `fields` e autor. Se a listagem resumida não fornecer os campos necessários, reutilize o `api_get` de `scripts/import-discord-thread.py` com o bot do perfil e pagine com `before=<oldest_id>` até atravessar o corte ou esgotar o histórico. Remova duplicatas por ID antes de contar. Em avisos `Cronjob Response`, use o `job_id` explícito para localizar o job e confirme autor e destino; o mesmo título pode pertencer a jobs diferentes.
 3. **Reduza e sanitize na origem**:
    - nunca imprima token, cookie, autorização ou segredo;
    - retenha apenas ID, timestamp, autor, título, cor, campos sanitizados e referência;
    - agrupe repetições pelo incidente/título + assinatura normalizada, removendo timestamps/hashes voláteis.
-4. **Classifique cor com precisão**. Para MGS, vermelho canônico é `15158332`; não misture laranja/amarelo com vermelho sem rotular separadamente.
+4. **Classifique texto e cor separadamente.** Para MGS, vermelho canônico é `15158332`; não misture laranja/amarelo com vermelho. Classifique avisos sem embed pelo conteúdo como abertura, atualização ou recuperação, sem atribuir uma cor inexistente.
 5. **Reconcilie cada alerta em ordem cronológica**:
-   - procure mensagem verde/resolução que referencie o alerta original;
-   - depois valide o estado atual no runtime, state file e log canônico;
-   - uma mensagem verde sozinha não prova saúde atual;
-   - um log saudável atual sem resolução registrada prova estado técnico, mas a lacuna de comunicação deve ser indicada.
+   - procure resolução por referência ou pelo mesmo ID de pedido, lote ou objeto; uma mensagem de recuperação pode ser texto sem reply;
+   - para Hermes, confirme o job em `cron/jobs.json` e compare `scheduled_instant`, conclusão e `delivery_outcome` em `cron/executions.db` (somente leitura). `suppressed` descreve entrega, não a saúde do trabalho. Verifique a data mais antiga disponível antes de usar o ledger como prova de toda a janela;
+   - confronte o tick agendado com log/recibo do produtor. Se o monitor varre em fatias, compare `jobs_scanned` com `jobs_total` e releia os IDs exatos de cada pendência fora do recorte; um `ok` rotativo não encerra o histórico;
+   - quando o aviso mistura etapas, revalide cada uma pelo seu próprio aceite. No Drive, junte o manifesto/recibo por ID à resolução canônica e confira separadamente o binário no acervo, o atalho de estoque e a posição da origem. Atalho na lixeira ou `404` no ID legado não prova perda do binário; valide o destino autorizado por ID e checksum, e preserve a divergência de origem até haver decisão ou prova de resolução. Em entregas parciais, confira também se o estoque já está completo antes de propor reprocessar ou mover arquivos;
+   - se houver recuperação técnica sem resolução publicada, aponte a lacuna de comunicação sem reabrir o incidente.
 6. **Conte incidentes, não apenas mensagens**. Um monitor repetindo o mesmo alerta a cada ciclo é um incidente ativo com spam, não dezenas de falhas independentes.
 7. **Cheque o produtor do alerta**. Resolutores que ignoram mensagens do próprio bot podem deixar alertas Zeus-authored sem tratamento automático; isso deve ser verificado explicitamente. Para anúncios seguidos de outro servidor, leia `webhook_id`, `flags`, `message_reference` e a origem do webhook follower (`type=2`, `source_channel`, `source_guild`); uma allowlist apenas de autores MGS rejeita também a fonte oficial. Reproduza a seleção dos IDs reais no explicador e no watchdog: `candidates=0`/`orphan=0` não comprovam completude quando ambos usam o mesmo filtro. Antes de ampliar a fronteira de confiança, obtenha a autorização exigida para a fonte exata; não desabilite o guard global. Na correção, teste a fonte oficial, webhook desconhecido, canal errado e produtor MGS nos dois consumidores. O contrato ativo dessa exceção vive em `context/hermes-news-policy.md`; ambos usam `trusted_hermes_news_message`, sem ampliar `trusted_message`. Para catch-up consolidado, leia a mensagem exata, confirme links/IDs de todas as fontes e registre em ambos os estados `completion_mode=consolidated_catchup` e `consolidated_source_ids`; a referência Discord aponta apenas para a última fonte, não pode servir sozinha como prova das demais.
 8. **Reporte conclusão primeiro**: incidentes abertos, incidentes resolvidos, evidência atual, risco e ação proposta. Não despeje IDs/logs completos no Discord.
@@ -94,7 +95,7 @@ Ao auditar `monitor-vps-health.py`, não tratar o campo contextual `CPU` como mo
 ## Verificação mínima
 
 - janela e paginação completas;
-- contagem por cor e por incidente;
+- contagem de avisos por formato/severidade e por incidente, sem somar manifestações repetidas como falhas distintas;
 - relação alerta → resolução quando disponível;
 - live state/log/runtime confirma aberto ou resolvido;
 - secret scan seguro para bloqueios por nome;
