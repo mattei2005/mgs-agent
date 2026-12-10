@@ -10619,12 +10619,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Aguardar novo briefing/autorização antes de iniciar outra onda. Pendências externas de publicidade/carregador documentadas por ID; tratamento separado de Manutenção/AdOps, sem reabrir editorial ou alegar encaminhamento executado.",
-      "objective": "Fechar editorialmente apenas os 30 artigos do piloto, separando manutenção externa.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/closure-1579465682024931381/sheet-verified.json",
-      "state": "piloto encerrado editorialmente: 30 publicados, 0 rascunhos, 0 pendências editoriais, 13 qa integral no recorte testado e 17 com pendência externa. reavaliados os 16; #62225 reclassificado pelo teste posterior de controle. 57 células e seis abas verificadas por get. sem writes wordpress, publicidade ou purge nesta revisão; nenhuma nova onda.",
+      "next_step": "Capturar a revisão nativa atual, revisar textos e imagens, qualificar rota de update sem purge global e validar o resultado público por ID.",
+      "objective": "Aplicar e comprovar a revisão editorial dos 30 artigos publicados do piloto, sem iniciar nova onda.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/closure-1579465682024931381/sheet-verified.json; discord:1578087044838850662#1580588225683136716",
+      "state": "raquel reabriu somente os 30 para parágrafos, aberturas/fechos e 5 trocas + 7 reavaliações visuais. padrão registrado na skill. baseline histórico de 30 ids conferido; nenhum write wordpress nesta fase.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-07T12:00:40+00:00"
+      "updated_at": "2026-12-10T14:15:03+00:00"
     },
     {
       "agent": "atena",
@@ -14398,5 +14398,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T13:24:23+00:00"
+  "updated_at": "2026-12-10T14:15:03+00:00"
 }
