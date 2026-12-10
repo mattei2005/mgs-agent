@@ -6553,6 +6553,16 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-GROWTH-1580652568621748346",
+      "next_step": "Reconciliar audit/inventário/REPORT antes de anomalia; medir backup transitório e crescimento persistente, recuperarbaselineontem. Semnovaexclusão/restart/retentionchange. Zeusforeground.",
+      "objective": "Explicar crescimento de72%para89% após limpezas com atribuição por produtor e correção segura",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "investigating_current_growth",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-10T18:31:03+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-MEDIA-95-1579594176733905060",
       "next_step": "Confirmo.1579842732573196392 executado no sucessora7430262;95/95ausentes,journalexato,58streamsSApré/pós,114mídias/720nós/33fontespreservados,mesmos3PIDs/GAM. Delta860139520bytes,independente/replayPASS. Gate95antigo+sucessor supersedidos porconclusão;NUNCA repetirapply. REPORT1579844937208438889relido. Paiaberto;semcron/deploy.",
       "objective": "Excluir somente95MP4locais confirmados preservando remoto e demais materiais.",
@@ -14448,5 +14458,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T17:23:36+00:00"
+  "updated_at": "2026-12-10T18:31:03+00:00"
 }
