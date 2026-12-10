@@ -3463,12 +3463,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1580373514584588329",
-      "next_step": "Autenticar resposta sobre Exclusivos, preservar request original, conferir identidade lógica e retomar preparação canônica.",
+      "next_step": "Preparar os 20 vídeos pelo mesmo pedido, validar dry-run e executar Engine v3 com readback.",
       "objective": "Duplicar 10 vezes a campanha 109 da Yolokfx Conta 08 nos termos das duas mensagens do solicitante.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1580373514584588329/preflight.json",
-      "state": "pendente de autorização de origem da mídia. usados 0/20, exclusivos 20/20. conta e campanha-fonte conferidas; sem reservas/uploads/cópias deste pedido.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1580373514584588329/folder-approval.json",
+      "state": "nicolas autorizou exclusivos e processamento dos atalhos após qa; sem mudança de horário, orçamento, lance, copy ou quantidade.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-10T00:11:52+00:00"
+      "updated_at": "2026-12-10T02:09:26+00:00"
     },
     {
       "agent": "ares",
@@ -14388,5 +14388,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T00:50:11+00:00"
+  "updated_at": "2026-12-10T02:09:26+00:00"
 }
