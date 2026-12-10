@@ -2,7 +2,9 @@
   "schema": 1,
   "primary_patch": "mgs-runtime-customizations-2026-12-02-main-b2ae3c05b1-final.patch",
   "upstream_sha": "b2ae3c05b1254093160bc0092f8121a02280fdee",
-  "supplemental_patches": [],
+  "supplemental_patches": [
+    "discord-progress-cleanup-offline-ledger-2026-12-10.patch"
+  ],
   "absorbed_supplements": [
     "mgs-browser-budget-hygiene-2026-10-02.patch",
     "mgs-mcp-sdk-readonly-2026-10-02.patch",

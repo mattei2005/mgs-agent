@@ -1,0 +1,25 @@
+diff --git a/tests/gateway/test_progress_cleanup_drain_race_mgs.py b/tests/gateway/test_progress_cleanup_drain_race_mgs.py
+index e0e2a3c167..0e03f2b51f 100644
+--- a/tests/gateway/test_progress_cleanup_drain_race_mgs.py
++++ b/tests/gateway/test_progress_cleanup_drain_race_mgs.py
+@@ -57,11 +57,18 @@
+  event=MessageEvent(text='request',message_type=MessageType.TEXT,source=source,message_id='request-offline')
+  pending=MessageEvent(text='queued',message_type=MessageType.TEXT,source=source,message_id='next-offline')
+  guard=asyncio.Event();adapter._active_sessions[key]=guard
+- async def callback():order.append('callback');await asyncio.Event().wait()
++ # The outer deadline is a test guard for hung cleanup, not a budget for
++ # unrelated SQLite work before the callback (covered by delivery-ledger tests).
++ async def no_delivery_obligation(*args,**kwargs):return None
++ monkeypatch.setattr(adapter,'_record_delivery_obligation',no_delivery_obligation)
++ async def callback():
++  order.append('callback')
++  try:await asyncio.Event().wait()
++  finally:order.append('callback-stopped')
+  async def handler(_):
+   guard._hermes_run_generation=1;adapter.register_post_delivery_callback(key,callback,generation=1);adapter._pending_messages[key]=pending;return 'done'
+  async def stop(*args,**kwargs):order.append('typing-stopped')
+  def spawn(*args,**kwargs):order.append('handoff')
+  adapter.set_message_handler(handler);monkeypatch.setattr(adapter,'_stop_typing_refresh',stop);monkeypatch.setattr(adapter,'_spawn_drain_task',spawn)
+  await asyncio.wait_for(adapter._process_message_background(event,key),timeout=1)
+- assert order.index('typing-stopped')<order.index('callback')<order.index('handoff'),order
++ assert order[:4]==['typing-stopped','callback','callback-stopped','handoff'],order

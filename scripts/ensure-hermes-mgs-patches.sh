@@ -397,10 +397,13 @@ log "repo=$(git -C "$REPO" rev-parse --short HEAD 2>/dev/null || echo unknown)"
 # Retained older runtimes remain read-only guardable through prior artifacts.
 PRIMARY_PATCH="mgs-runtime-customizations-2026-12-02-main-b2ae3c05b1-final.patch"
 LEGACY_CURRENT_PRIMARY="mgs-runtime-customizations-2026-11-03-main-29a61cb7.patch"
+# shellcheck source=mgs-hermes-watchdog-test-overlay.sh
+source "$(dirname "${BASH_SOURCE[0]}")/mgs-hermes-watchdog-test-overlay.sh"
 PRIMARY_PATCH_READY=0
 primary_patch_present() {
   local candidate_patch="${1:-$PRIMARY_PATCH}"
   git -C "$REPO" apply --reverse --check "$PATCH_DIR/$candidate_patch" >/dev/null 2>&1 && return 0
+  mgs_watchdog_overlay_present "$REPO" "$PATCH_DIR" "$candidate_patch" && return 0
   # The performance supplement repairs a missing logging import in the
   # checkpoint test, changing the primary patch's import-context hunk. Require
   # the ENTIRE supplement plus every primary runtime hunk before accepting this
@@ -520,12 +523,18 @@ fi
 # Apply only on the current consolidated base, preserving rollback runtimes.
 PROGRESS_CLEANUP_TESTS=()
 if feature_base_present; then
-  python3 - "$PATCH_DIR/current-runtime-manifest.json" <<'PY'
+  python3 - "$PATCH_DIR/current-runtime-manifest.json" "$MGS_WATCHDOG_OVERLAY_PATCH" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
 name = "discord-progress-cleanup-before-drain-2026-10-29.patch"
 assert name in m["absorbed_supplements"] and name not in m["supplemental_patches"]
+assert sys.argv[2] in m["supplemental_patches"]
 PY
+  if primary_patch_present "$MGS_WATCHDOG_OVERLAY_PRIMARY"; then
+    mgs_watchdog_overlay_ensure "$REPO" "$PATCH_DIR" "${MGS_PATCH_GUARD_READ_ONLY:-0}" \
+      || fail "offline progress-cleanup fixture missing or not at the exact reviewed postimage"
+    log "offline progress-cleanup fixture verified: $MGS_WATCHDOG_OVERLAY_PATCH"
+  fi
   PROGRESS_CLEANUP_TESTS=("$REPO/tests/gateway/test_progress_cleanup_drain_race_mgs.py")
 fi
 

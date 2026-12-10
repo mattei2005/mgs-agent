@@ -27,6 +27,8 @@ fi
 }
 
 PATCH_DIR="${PATCH_DIR:-/root/mgs-agent/patches/hermes}"
+# shellcheck source=mgs-hermes-watchdog-test-overlay.sh
+source "$(dirname "${BASH_SOURCE[0]}")/mgs-hermes-watchdog-test-overlay.sh"
 CANONICAL_PATCHES=()
 if [[ -f "$PATCH_DIR/current-runtime-manifest.json" ]]; then
   mapfile -t CANONICAL_PATCHES < <(python3 - "$PATCH_DIR/current-runtime-manifest.json" <<'PY'
@@ -47,7 +49,15 @@ PATCHES=(
 
 for patch in "${PATCHES[@]}"; do
   [[ -s "$patch" ]] || continue
+  [[ "$(basename "$patch")" != "$MGS_WATCHDOG_OVERLAY_PATCH" ]] || continue
+  if mgs_watchdog_overlay_present "$REPO" "$PATCH_DIR" "$(basename "$patch")"; then
+    echo "PASS customizations and offline fixture already present patch=$(basename "$patch") repo=$REPO"
+    exit 0
+  fi
   if git -C "$REPO" apply --reverse --check "$patch" >/dev/null 2>&1; then
+    if [[ "$(basename "$patch")" == "$MGS_WATCHDOG_OVERLAY_PRIMARY" && "$MODE" != check ]]; then
+      mgs_watchdog_overlay_ensure "$REPO" "$PATCH_DIR" 0 || exit 1
+    fi
     echo "PASS customizations already present patch=$(basename "$patch") repo=$REPO"
     exit 0
   fi
@@ -55,11 +65,15 @@ done
 
 for patch in "${PATCHES[@]}"; do
   [[ -s "$patch" ]] || continue
+  [[ "$(basename "$patch")" != "$MGS_WATCHDOG_OVERLAY_PATCH" ]] || continue
   if git -C "$REPO" apply --check "$patch" >/dev/null 2>&1; then
     if [[ "$MODE" == "check" ]]; then
       echo "PASS patch applicable patch=$(basename "$patch") repo=$REPO"
     else
       git -C "$REPO" apply "$patch"
+      if [[ "$(basename "$patch")" == "$MGS_WATCHDOG_OVERLAY_PRIMARY" ]]; then
+        mgs_watchdog_overlay_ensure "$REPO" "$PATCH_DIR" 0 || exit 1
+      fi
       git -C "$REPO" diff --check
       echo "APPLIED patch=$(basename "$patch") repo=$REPO"
     fi

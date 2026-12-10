@@ -1,4 +1,4 @@
-"""Read-only native acceptance for the recovered Dec 3 patch watchdog incident."""
+"""Read-only native acceptance for exact patch watchdog incidents."""
 from contextlib import closing
 from datetime import datetime
 import json
@@ -22,6 +22,15 @@ NATIVE_SOURCE = f'native:zeus:{JOB}'
 ALERT_SOURCE = f'alert:{ALERT}'
 KIND = 'hermes_watchdog_exact_native_recovery'
 SCOPE = {NATIVE: NATIVE_SOURCE, ALERT_REQUEST: ALERT_SOURCE}
+
+DEC10_NATIVE = '2142eb1a6c9d74ad9314796d'
+DEC10_ALERT_REQUEST = '549701bcc40e29444789c1c5'
+DEC10_ALERT = '1580731969795260467'
+DEC10_MONITOR_ALERT = '1580732122312740927'
+DEC10_FAILED = 'fbcba05d228143eb9eca8bc27e965104'
+DEC10_DUE = '2026-12-11T00:44:30.377318-05:00'
+DEC10_SCOPE = {DEC10_NATIVE: NATIVE_SOURCE, DEC10_ALERT_REQUEST: f'alert:{DEC10_ALERT}'}
+DEC10_KIND = 'hermes_watchdog_dec10_native_recovery'
 
 
 def stamp(value):
@@ -135,3 +144,63 @@ def observe(base, profiles, run_root, now, get_message):
                  'scheduled_at': r['scheduled_instant'], 'watchdog_last_check': state['last_check'],
                  'verified_at': finish, 'recovery_notice_get_verified': RECOVERY,
                  'report_infra_get_verified': INFRA}
+
+
+def observe_dec10(base, profiles, run_root, now, get_message):
+    """Accept only the exact successor slot plus this occurrence's existing notices."""
+    due = stamp(DEC10_DUE)
+    checkpoint = read_json(run_root / DEC10_NATIVE / 'watchdog-recovery-checkpoint.json')
+    expected = {'operation_id': DEC10_NATIVE, 'source_key': NATIVE_SOURCE, 'job_id': JOB,
+                'contract_hash': CONTRACT, 'thread_id': THREAD, 'failed_native_execution_id': DEC10_FAILED,
+                'failure_alert_GET_verified': DEC10_ALERT, 'monitor_alert_GET_verified': DEC10_MONITOR_ALERT,
+                'next_native_run_at': DEC10_DUE, 'authority_author_id': '344196393512075265',
+                'state': 'wrapper_recovered_native_verification_pending'}
+    if any(checkpoint.get(k) != v for k, v in expected.items()):
+        raise ValueError('Dec 10 watchdog checkpoint mismatch')
+    if set(checkpoint['authority_message_ids_GET_verified']) != {'1511525168885797084', '1511525527985328139', '1569193434189668453'}:
+        raise ValueError('Dec 10 watchdog authority mismatch')
+    retry = checkpoint['wrapper_retry']
+    failed, start, recovered, end = map(stamp, (checkpoint['failed_at'], retry['started'], retry['last_check'], retry['finished']))
+    if (not failed < start <= recovered <= end < due or retry['rc'] != 0 or retry['tests_passed'] != 742
+            or retry['tests_failed'] != 0):
+        raise ValueError('Dec 10 wrapper receipt mismatch')
+    j = read_job(profiles)
+    if not matches_job(j):
+        raise ValueError('Dec 10 native job unavailable')
+    if now < due:
+        if stamp(j['next_run_at']) != due:
+            raise ValueError('Dec 10 native slot changed')
+        return due, None
+    if (j.get('last_status') != 'ok' or j.get('last_delivery_error') or j.get('last_delivery_unverified')
+            or stamp(j['last_dispatch']['scheduled_at']) != due):
+        return due, None
+    cron = profiles / 'zeus' / 'cron'
+    with closing(sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True, timeout=3)) as db:
+        db.row_factory = sqlite3.Row
+        first = db.execute('SELECT * FROM executions WHERE job_id=? AND id=?', (JOB, DEC10_FAILED)).fetchone()
+        last = db.execute('SELECT * FROM executions WHERE job_id=? ORDER BY rowid DESC LIMIT 1', (JOB,)).fetchone()
+    if (not first or first['source'] != 'builtin' or first['status'] != 'failed'
+            or stamp(first['finished_at']) != failed or first['scheduled_instant'] != checkpoint['failed_scheduled_at']
+            or not last or last['source'] != 'builtin' or last['status'] != 'completed' or last['handoff_pending']
+            or last['delivery_outcome'] != 'suppressed' or stamp(last['scheduled_instant']) != due):
+        return due, None
+    state_path = base / 'data/hermes-mgs-patch-watchdog-state.json'
+    state = read_json(state_path)
+    started, finished, last_run, checked = map(stamp, (last['started_at'], last['finished_at'], j['last_run_at'], state['last_check']))
+    if (not due <= started <= last_run <= finished <= now or not started - 1 <= checked <= finished
+            or state.get('status') != 'ok' or state.get('last_failure_rc') != 0):
+        return due, None
+    rid, iid = retry['notice_get_verified'], checkpoint['report_infra_get_verified']
+    notice, report = get_message(rid), get_message(iid)
+    fields = trusted_embed(notice, rid, 'Hermes patch watchdog recuperado', 3066993)
+    infra = trusted_embed(report, iid, 'REPORT-INFRA — modificada', 3447003)
+    if (fields != {'Status': 'Validação dos patches MGS voltou a passar',
+                   'Log completo': '`/root/mgs-agent/logs/hermes-mgs-patch-watchdog.log`'}
+            or not abs(stamp(notice['timestamp']) - recovered) <= 15 or not infra
+            or DEC10_NATIVE not in infra.get('Evidência', '') or not start <= stamp(report['timestamp']) < due
+            or read_job(profiles) != j or read_json(state_path) != state):
+        return due, None
+    return due, {'kind': DEC10_KIND, 'native_operation': DEC10_NATIVE, 'alert_id': DEC10_ALERT,
+                 'original_execution_id': DEC10_FAILED, 'verified_execution_id': last['id'],
+                 'scheduled_at': last['scheduled_instant'], 'verified_at': finished,
+                 'recovery_notice_get_verified': rid, 'report_infra_get_verified': iid}
