@@ -10639,12 +10639,12 @@
     {
       "agent": "atena",
       "id": "atena-seo245-1578087044838850662",
-      "next_step": "Avaliar resultados dos ramos exatos e executar apenas após gate comprovado. Em DE retomar por sequência nova apenas porque a anterior comprovadamente não tem intenção, sem relaxar o guard. Manter 1/30 e 29 pendentes até evidências atuais. TopFeed/PT com dependências de isolamento registradas. Não iniciar outro lote.",
+      "next_step": "Renovar somente representações antigas comprovadas e no escopo, conservar demais URLs. Validar os cinco canônicos e XML antes de promover na planilha. #62001 nunca repetir save; quatro DE também não. Aplicar outros IDs só quando o executor existente passar no gate do objeto, sem novo lote.",
       "objective": "Publicar e comprovar os ajustes nos exatos 30 artigos, com mídia, sitemaps necessários e QA público; nenhuma nova onda.",
-      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/release-1580608794206015490-auditfinal/sheet-blockers-verified.json; discord:1578087044838850662#1580608794206015490",
-      "state": "apenas #1349 mudou: revisão pública, sitemap e planilha conferidos. nova verificação de 30 ids em produção: 1 candidato, 29 versões originais; os 30 canônicos e entradas xml atuais abrem. na expansão de, gate #1363 parou antes de qualquer intent/sql mutante por transient do ad inserter expirado; prova db-only atual confirma expiração também no es, além de cache de padrões expirado em infinity. 30 células de diagnóstico verificadas na planilha; 6 imagens ainda não aplicadas. qualificação estrita de padrões infinity e contenção ad bootstrap de/es em deleg_c96529a0.",
+      "source": "/root/.hermes/profiles/atena/work/seo245-1578087044838850662/revisao-1580588225683136716/release-1580608794206015490-appliedsix/sheet-six-progress-verified.json; discord:1578087044838850662#1580608794206015490",
+      "state": "6/30 novas revisões gravadas e relidas: de #1349 público/xml verificados; de #1363/#1369/#1357/#1366 e infinity #62001 gravados, urls desktop/mobile e respectivos lastmod ainda anteriores pela inspeção estrutural. #62001 resposta de transporte perdida, escrita reconciliada por get, revisão 62022 e nova leitura sql do corpo/featured/excerpt; não reenviar. 24 versões originais; zero trocas de imagem aplicadas. planilha com 18 células relidas nas seis abas. gates de renovação/qa cinco ids e candidato es #52570 quente ativos em deleg_3a386f67.",
       "thread_id": "1578087044838850662",
-      "updated_at": "2026-12-10T16:31:49+00:00"
+      "updated_at": "2026-12-10T16:50:12+00:00"
     },
     {
       "agent": "atena",
@@ -14438,5 +14438,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T16:41:23+00:00"
+  "updated_at": "2026-12-10T16:50:12+00:00"
 }
