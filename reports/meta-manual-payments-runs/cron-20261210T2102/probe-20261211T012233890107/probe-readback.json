@@ -1,0 +1,35 @@
+{
+  "operation": "6a7452c57f2324ef9fa0cf82",
+  "capture_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/probe-20261211T012233890107/probe-capture.json",
+  "pixel_review_at": "2026-12-11T01:24:57.656909-05:00",
+  "pixels": {
+    "route_exact": true,
+    "business_id": "155263197283282",
+    "page_error": "This page isn't available right now",
+    "account_rows": false,
+    "outstanding_balance": false,
+    "auth_gate_visible": false,
+    "provider_cooldown_visible": false,
+    "identical_to_known_error": true
+  },
+  "followup_transport": "canonical_read_only_driver_cli",
+  "browser_inputs": 0,
+  "new_meta_request": false,
+  "business_writes": 0,
+  "auth_ready": false,
+  "ax_captured_at": "2026-12-11T01:24:59.434239-05:00",
+  "ax": {
+    "nodes": 91,
+    "profile_rodolfo": true,
+    "accounts_error": false,
+    "outstanding_balance": false,
+    "account_row_matches": 0,
+    "auth_signs": false
+  },
+  "native_dialog_candidates": [],
+  "status": "pending_same_accounts_surface_unavailable",
+  "released": true,
+  "own_lease_absent": true,
+  "checkpoint_unchanged": true,
+  "finished_at": "2026-12-11T01:25:03.403641-05:00"
+}
