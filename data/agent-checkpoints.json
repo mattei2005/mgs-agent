@@ -12249,12 +12249,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Próximo tick no mesmo job: 2026-12-10T21:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
+      "next_step": "Consumidor de continuidade existente: retomar somente H faltante após 2026-12-10T21:26:28.857135-05:00, sob lease, provas da mesma aba e readback. Não repetir camadas publicadas. Próximo tick nativo inalterado 2026-12-11T08:02:00-05:00.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T1402/financial-validation.json",
-      "state": "rodada agendada 2026-12-10t14:02:00-05:00 validada: 56 contas ativas, 39 h, 1 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/financial-validation.json",
+      "state": "rodada 2026-12-10t21:02:00-05:00 parcial validada: 56 contas com métricas e invoices atualizadas, 1 h novo, 38 h históricos preservados. chrome pc1/accounts: erro técnico e navegação sem confirmação, sem gate de autenticação. nenhuma pendência de evento d. abas congeladas intactas; nenhum pagamento ou mudança de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-10T19:23:15+00:00"
+      "updated_at": "2026-12-11T02:16:28+00:00"
     },
     {
       "agent": "zeus",
@@ -14488,5 +14488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T01:50:52+00:00"
+  "updated_at": "2026-12-11T02:16:28+00:00"
 }
