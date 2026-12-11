@@ -1,0 +1,141 @@
+{
+  "operation": "6a7452c57f2324ef9fa0cf82",
+  "mode": "probe_only",
+  "job": "2ee720363d7d",
+  "thread_id": "1563926766286803004",
+  "scheduled_at": "2026-12-10T21:02:00-05:00",
+  "supervisor": "supervisor:2422398",
+  "attempts": 10,
+  "failed_attempts": 0,
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/financial-validation.json",
+  "checkpoint_sha256": "6c2cf6f242ac52e6d70fb7e95efbe757fbfa7636451bb6d111bbe4d91190902c",
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authority_discord_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "partial_discord_delivery_get_verified": "1580770276533080165",
+  "prior_sheet_get": {
+    "at": "2026-12-10T23:07:49.435869-05:00",
+    "drive_http": 200,
+    "drive_can_edit": true,
+    "sheets_http": 200,
+    "sheet_id": 794137639,
+    "active_ids_match": true,
+    "active_grid_exact": true,
+    "tabs_set_exact": true,
+    "frozen_tabs_exact": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "all_pending_h_cells_equal_to_partial_readback": true,
+    "previously_published_h_exact": true
+  },
+  "completed_layers": [
+    "funding",
+    "invoices",
+    "API metrics final",
+    "D events reconciliation",
+    "H verified subset",
+    "frozen tabs readback"
+  ],
+  "pending_h_account_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "preserve_h_account_ids": [
+    "1542257646409395"
+  ],
+  "pending_d_account_ids": [],
+  "browser_inputs": 0,
+  "business_writes": 0,
+  "business_report_posts": 0,
+  "fresh_network_request": false,
+  "final_delivery_verified": false,
+  "captured_at": "2026-12-10T23:16:35.072942-05:00",
+  "window_candidates_before": [
+    {
+      "pid": 22928,
+      "window_id": 67178,
+      "minimized": false,
+      "dialog": false
+    },
+    {
+      "pid": 22928,
+      "window_id": 67304,
+      "minimized": false,
+      "dialog": false
+    }
+  ],
+  "pid": 22928,
+  "window_id": 67178,
+  "vision_captured_at": "2026-12-10T23:16:36.907808-05:00",
+  "pixel_file": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/probe-20261210T231635073022/accounts.png",
+  "pixel_sha256": "f6d2fa61d494383db9d5f2c8fa2bca0e87ffdca9c62df32082b959b9e43eda73",
+  "pixel_identical_to_previous": true,
+  "ax_node_count": 91,
+  "ax_profile_rodolfo": true,
+  "ax_search_edit": true,
+  "ax_outstanding": false,
+  "ax_account_rows": 0,
+  "ax_auth_indicator": false,
+  "status": "awaiting_pixel_validation",
+  "window_candidates_after": [
+    {
+      "pid": 22928,
+      "window_id": 67178,
+      "minimized": false,
+      "dialog": false
+    },
+    {
+      "pid": 22928,
+      "window_id": 67304,
+      "minimized": false,
+      "dialog": false
+    }
+  ],
+  "native_dialogs": [],
+  "lease_released": true,
+  "lease_free_readback": true,
+  "ended_at": "2026-12-10T23:16:50.670862-05:00"
+}

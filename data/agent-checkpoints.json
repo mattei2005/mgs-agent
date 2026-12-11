@@ -9889,12 +9889,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1580783651300311081",
-      "next_step": "Se o fire atual estiver ativo, acompanhar apenas em leitura; o mesmo adaptador prossegue sem intervalo. Se o fire tiver terminado, reconciliar run.json, claim e diário antes da retomada canônica. Continuar somente a fase pendente do mesmo request; não republicar a parte já entregue. Em fechamento, cobrir os 70 IDs, verificar o READY comum e conservar as ressalvas visuais sem reedição.",
+      "next_step": "Acompanhar em leitura enquanto o fire estiver ativo, sem outro writer. Em interrupção, ler run.json, claim, provas e diário; continuar exclusivamente a camada faltante do mesmo request. No fechamento, auditar cobertura de 70 IDs e entregar apenas o saldo ainda não publicado na origem, com ressalvas visuais sem reedição.",
       "objective": "Tratar e arquivar as 70 imagens da Kelly no READY comum de SHEIN_US_EN, preservar os originais pelos mesmos IDs e entregar o mapa integral na origem.",
       "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
-      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 8/70 auditadas no permanente, com raw nativo same-id e pares raw/clean; 62 fora da prova integral. auditoria parcial partial-audit-8-2395482.json contém os dois primeiros batches e o mapa por id. quatro já comunicadas na origem em 1580788478331977829; nenhuma postagem pelo cron. o mesmo executor canônico concluiu 90ee0610a919876cc75485afde759aba e consumiu o manifesto seguinte 166f3c27f3e3c9e26f13a788bfd1b3a3. a geração antiga com intenção de move ambígua permanece isolada e intocada.",
+      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 20/70 auditadas no permanente (raw nativo same-id, pares raw/clean, hashes e reservas), 50 fora da prova integral. auditoria partial-audit-20-2419507.json contém mapa por id e link do ready. somente as quatro iniciais foram publicadas na origem (1580788478331977829); nenhuma postagem pelo cron. geração antiga ambígua isolada e intocada. o executor canônico consumiu dc40b6415daf3362d35c588b1c0d1210 e continua sem intervalo.",
       "thread_id": "1580783651300311081",
-      "updated_at": "2026-12-11T03:43:31+00:00"
+      "updated_at": "2026-12-11T04:12:14+00:00"
     },
     {
       "agent": "ares",
@@ -14498,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T03:43:31+00:00"
+  "updated_at": "2026-12-11T04:12:14+00:00"
 }
