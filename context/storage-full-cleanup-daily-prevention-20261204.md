@@ -232,6 +232,12 @@ Rodolfo confirmou **revisão em leitura** à pergunta `1580943454526119952`, nã
 
 Fonte `reports/storage-test-review-1580948061314879519.md`, manifesto `56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51`. Próximo gate: confirmação exata das quatro árvores e validação pós-descarte; não reabrir 18 preservados sem evidência material. Em seguida qualificar cópias auxiliares de recuperação e staging já inventariadas; saneamento primeiro, nenhuma configuração de prevenção ou ação remota nesta etapa.
 
+### Quatro testes históricos Atena removidos — `1580952557042274364`
+
+Confirmação nativa à pergunta `1580952327165050891`; manifesto `56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51` sem alteração. **Lote executado uma única vez: quatro árvores de teste/968 nós ausentes; 18 ambientes e 149 provas preservados; 751030272 bytes de aumento imediato no espaço disponível.** Dois validadores nativos empregados após exclusão. A mudança anterior de PID do Ares foi reconciliada como recuperação concorrente autorizada; agentes permaneceram ativos e com os mesmos PIDs durante a limpeza. O primeiro pós-validador falhou por exigir que os alvos ainda existissem ao importar o coletor; o leitor independente comprovou ausência integral e zero remoção adicional, sem replay. Fonte `reports/storage-atena-db4-execution-1580952557042274364.md`.
+
+**Supersede o gate pendente dessas quatro árvores; nunca reaplicar, não reabrir os 18 sem nova evidência.** Próximo passo em leitura das cópias auxiliares de recuperação e temporários de implantação já inventariados; nada produtivo, remoto ou protegido foi apagado. A limpeza automática segue desativada; saneamento-pai aberto; sem worker.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

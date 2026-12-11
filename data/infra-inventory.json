@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-11T09:27:56-05:00",
+    "updated_at": "2026-12-11T14:33:36.169158+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -79117,7 +79117,7 @@
       "id": "storage-test-review-1580948061314879519",
       "agent": "zeus",
       "type": "readonly_exact_test_environment_qualification",
-      "status": "four_targets_prepared_18_preserved_awaiting_exact_confirmation",
+      "status": "completed_validated",
       "authority": "1580948061314879519",
       "question": "1580943454526119952",
       "thread_id": "1578246901164150859",
@@ -79132,8 +79132,8 @@
         "file": 948
       },
       "estimated_reclaim_bytes": 751308800,
-      "observed_reclaim_bytes": 0,
-      "new_deletions": 0,
+      "observed_reclaim_bytes": 751030272,
+      "new_deletions": 968,
       "protected_proofs": 149,
       "native_verifiers_with_target_access_denied": 2,
       "negative_shape_tests": 6,
@@ -79141,11 +79141,24 @@
       "protection_review_closed": true,
       "whole_cleanup_complete": false,
       "recurring_cleanup_enabled": false,
-      "skill_sha256": "272c34be026ce645c4e0cd9108b430929046fc6f69e53ba3afa54f3524df3d6c",
-      "updated_at": "2026-12-11T14:19:47.590394+00:00",
+      "skill_sha256": "cc2a6feb6bb364b6b3b03d76165ef355aa8bebc0a06bd45d6052d47806d87c44",
+      "updated_at": "2026-12-11T14:33:36.169158+00:00",
       "report_infra_message_id": "1580952247167230087",
       "report_readback": true,
-      "closure_sha256": "2560f871cb0f66d0760f01d62c2f30997efcbaccedcb15e75cd9437a969734e2"
+      "closure_sha256": "2560f871cb0f66d0760f01d62c2f30997efcbaccedcb15e75cd9437a969734e2",
+      "execution_source": "reports/storage-atena-db4-execution-1580952557042274364.md",
+      "execution_question": "1580952327165050891",
+      "execution_authority": "1580952557042274364",
+      "executed_manifest_sha256": "56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51",
+      "executor_sha256": "3946fb699a309f85205f5c7cd0f411dfd5bc59c85e7c91a331d40c78e014afa0",
+      "deleted_roots": 4,
+      "physical_result_sha256": "72d16003300a335739475f1a0fca8e7b2f6e6c25d38fcb3e5c63623ef0c254df",
+      "protected_environments": 18,
+      "post_reader_retry_recovered_no_replay": true,
+      "concurrent_ares_restart_reconciled": true,
+      "execution_report_message_id": "1580955722387296277",
+      "execution_report_readback": true,
+      "execution_closure_sha256": "5dc5e3946d3a18700e5a81d6af45d1882bb65304cfcf3bb78dadcc63addc6a92"
     }
   ],
   "profile_skill_references": [

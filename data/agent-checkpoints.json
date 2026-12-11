@@ -4684,12 +4684,12 @@
     {
       "agent": "ares",
       "id": "EGGBEV-DIRECT-RECOVERY-1580950753835487252",
-      "next_step": "Conferir binding e estratégia por leitura live, rotas e agenda antes do cadastro; preservar BOT/Messenger.",
-      "objective": "Reconciliar e cadastrar Intraday report-only da Eggbev G006 direto, Conta 02",
+      "next_step": "Titular do perfil vinculado conclui verificação no Facebook. Repetir GET com mesma identidade, validar filtro de quiz direto e fontes, auditar início técnico e recursos sem sobreposição e manter os horários lógicos aprovados; se incompatível, pedir somente alternativa indispensável antes do cadastro. Não pedir novamente os horários.",
+      "objective": "Cadastrar Intraday só de leitura da Eggbev G006 direto US-CC-EN via quiz, Conta 02",
       "source": "discord:1185714635991679006/1580936787289833492/1580950753835487252",
-      "state": "original humano e autoridade autenticados; conta no escopo; reconciliação de estratégia, fontes, destino e cadência em andamento; sem publicação ou mudança de cron.",
+      "state": "rodolfo definiu os horários de referência na resposta discord 1580956764604596408 autenticada e vinculada ao original: diariamente 09:32, 14:11, 16:02, 20:02 e 23:31 america/new_york; política e agenda efetiva do intraday shein conferidas. esses minutos já iniciam a shein: não duplicar nem alterar o produtor e separar início técnico sem deslocar o corte lógico, sujeito a validação. conta permitida; get live renovado confirma oauth 190/459 com instrução de login. nada cadastrado ou publicado; bot/messenger, shein e campanhas preservados.",
       "thread_id": "1580936787289833492",
-      "updated_at": "2026-12-11T14:26:55+00:00"
+      "updated_at": "2026-12-11T14:38:46+00:00"
     },
     {
       "agent": "ares",
@@ -6563,6 +6563,16 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-AUX-RECOVERY-1580956456096895069",
+      "next_step": "Sim 1580956456096895069 à proposta 1580955793149399121. Começar pelo ZIP antigo de 1,99GiB; preservar backups oficiais, os 18 ambientes e produção. Nenhuma exclusão, alteração remota ou automação.",
+      "objective": "Revisar em leitura cópias auxiliares de recuperação e temporários de implantação previamente catalogados",
+      "source": "reports/storage-atena-db4-execution-1580952557042274364.md",
+      "state": "readonly_review_in_progress",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-11T14:36:52+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-CONSOLIDATED-1578450581545156739",
       "next_step": "Encerrado somente este lote. Confirmação1578484597778292748;19017nós locais+68dumpsremotos ausentes comjournalexato;38hashes,25clusters,52GAM,79outrosdumps,63DBpreservados;mesmosPIDs;HTTP200. ResultadoSHA2567c69a994b2e904d5dda9a0f5b57da4515b2ca153186ac8cb870e9c525ff1c85f;REPORT1578486172517142730 relido. Replay bloqueado; usar somente post/status para conferir. Pai integral segue aberto sem reaproveitar esta autorização.",
       "objective": "Executar somente lote consolidado qualificado:18clusters locais encerrados+140JSONcopiados+68dumpsGAMremotos; preservar produção e recuperação delimitada.",
@@ -6614,12 +6624,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Fechada revisão22: 18 preservados, quatro em gate exato STORAGE-TEST-REMAINING-1580948061314879519. Depois revisão delimitada das cópias de recuperação/staging já catalogadas sem reabrir lotes/proteções. Sem exclusão pendente já autorizada, sem worker; prevenção só depois do saneamento.",
-      "objective": "Concluir saneamento cumulativo antes de configurar prevenção",
-      "source": "reports/storage-test-review-1580948061314879519.md",
-      "state": "reviewed_22_databases_four_awaiting_exact_confirmation",
+      "next_step": "Revisão delimitada em leitura das cópias auxiliares de recuperação e pastas temporárias de implantação previamente inventariadas; começar pelo ZIP temporário do backup rápido na VPS. Separar backup oficial e último rollback, não escrever em produção, não apagar ou reabrir 18 ambientes preservados; retornar lote exato ou veredito. Nenhuma limpeza automática ou worker.",
+      "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
+      "source": "reports/storage-atena-db4-execution-1580952557042274364.md",
+      "state": "atena_db4_closed_recovery_and_staging_review_next",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:18:46+00:00"
+      "updated_at": "2026-12-11T14:32:40+00:00"
     },
     {
       "agent": "zeus",
@@ -6744,12 +6754,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-TEST-REMAINING-1580948061314879519",
-      "next_step": "Confirmação nativa 1580952557042274364 à proposta 1580952327165050891, manifesto 56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51. Preparar e testar executor sem mudar alvos, aplicar uma vez, validar ausência, preservação e espaço; seguir com decisão da revisão auxiliar.",
-      "objective": "Excluir as quatro árvores locais de testes Infinity confirmadas; manter 18 bases, recibos e serviços",
-      "source": "reports/storage-test-review-1580948061314879519.md",
-      "state": "exact_deletion_confirmed_execution_in_foreground",
+      "next_step": "Quatro bases ausentes/968 nós; 18 ambientes e 149 provas preservados;751030272 bytes observados. Verificador independente PASS após falha do leitor original; nenhum replay. Não reabrir este lote.",
+      "objective": "Remover as quatro árvores exatas confirmadas e preservar operação",
+      "source": "reports/storage-atena-db4-execution-1580952557042274364.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:21:33+00:00"
+      "updated_at": "2026-12-11T14:32:22+00:00"
     },
     {
       "agent": "zeus",
@@ -14588,5 +14598,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:26:55+00:00"
+  "updated_at": "2026-12-11T14:38:47+00:00"
 }

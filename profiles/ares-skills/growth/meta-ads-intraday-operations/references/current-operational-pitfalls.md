@@ -5,6 +5,7 @@
 - Nunca usar token global implícito. O item 1Password vem de `accounts/<account_id>.json` ou argumento explícito.
 - Cache válido não prova acesso à conta; auth check read-only precisa retornar a conta solicitada.
 - Não imprimir token. Audit registra somente item, campo, comprimento, HTTP e timestamps.
+- Se o GET da conta retornar `OAuthException 190/459`, confira o binding e o tipo do token e repita **uma vez** com `force_refresh=True` no mesmo item do cofre para descartar cache antigo. Se a recusa persistir e a Meta orientar login, registre que o titular do perfil vinculado precisa concluir a verificação. Não troque credencial/app, não use leitura histórica como prova de acesso atual e não habilite o cron antes de repetir o GET com sucesso e validar o filtro de estratégia.
 
 ## Estado e escrita
 
