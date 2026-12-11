@@ -14,7 +14,7 @@ metadata:
 
 ## Overview
 
-Use this skill for MGS quiz funnels that run first-party inside WordPress instead of external builders such as Lovable/Supabase. The canonical lead-funnel pattern is a custom WordPress plugin that owns public quiz routes, lead capture, SMS Funnel delivery, UTM-preserving redirects, admin editing, duplication, reporting, and CSV export.
+Use this skill for first-party MGS quizzes: WordPress lead funnels with lead capture, SMS Funnel, reporting and CSV export; and static direct-traffic quiz LPs managed through WordPress, with no lead capture. Choose the branch before applying a build or QA checklist.
 
 The first reference implementation is the BR/CAR quiz on `creditoparaveiculo.com`.
 
@@ -71,6 +71,12 @@ Recommended split:
 3. Separate historical deployment evidence from current availability. A stored successful validation establishes what was deployed then; claim that a link works now only after a current public check. Generated URLs that are not yet deployed must be labeled proposed, not published.
 4. For a new LP entry domain, preserve the original editorial installation and destination REC. Inventory the source's active model-by-gestor matrix before copying: requesting parity across all gestores can require completing missing variants on the **new** domain without activating them on the origin. Keep public language explicit; `/us/` identifies country and does not imply English.
 5. For direct LP acceptance, check generated static files, public/mobile rendering, the selected model and language, real CTA navigation and parameters preserved exactly once. Do not apply lead-row/SMS checks to this no-lead branch. For nameserver and new-zone preflight, load `cloudflare-operations`; a proposed hosting package is not a completed deployment.
+
+## Direct-traffic quiz previews from a reference
+
+1. Separate layout, copy and REC references. Inspect mobile rendering and live CTA `href`s with a synthetic query. Verify the target site's logo and legal links; link `Disclaimer` to the in-page notice if no standalone page exists. Verify the MGS 8 px disclaimer standard in computed CSS.
+2. If publication was not requested, prepare a local preview. Keep the layout on every step, advance in place, and navigate only on final answers. Use one shared destination/merge rule when all answers go to the same REC. Do not add forms, SMS or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice.
+3. Verify next-step focus, mobile overflow and persistent footer. Test every answer path and read back the landed REC per [Redirect Split + UTM Preservation](references/redirect-split-utm.md). Keep screenshots separate from click assertions. In review, give the exact public-language questions and answer behavior; distinguish a tested preview from a live quiz.
 
 ## Operational Workflow
 

@@ -64,6 +64,7 @@ Runtime validado:
 - BoostingEcon: V1 G002 e V2/V3 G001–G006 em espanhol; CTAs para `https://boostingecon.com/rec-us-app-shein-productos-gratis/`;
 - GrowPowerHub: V2/V3 G001–G006 em inglês, doze rotas ativas e nenhuma V1; CTAs para `https://growpowerhub.com/rec-us-app-shein-circle-of-style/`;
 - EscalatePower: V2/V3 G001–G006 em inglês, doze rotas ativas e nenhuma V1; CTAs para `https://escalatepower.com/rec-us-app-shein-circle-of-style/`.
+- Wantabrand (`wantabrand.com`): uma V2 G002 em inglês em `https://wantabrand.com/quiz/us/sh2-g002/`, feita no modelo V2 do Yolokfx. Ambos os CTAs vão para `https://wantabrand.com/rec-us-app-shein-circle-of-style/`, com parâmetros preservados. WordPress `mgs-direct-quiz` v1.2.1, rota estática. Escopo: publicação da quiz apenas; não atribui campanha, publisher ou permissão ao Ares. Pedido `discord:1579566940211388467#1580931864418455615`.
 
 O readback desta expansão substitui a descrição antiga limitada a V1/V2 G002 do Yolokfx; não altera suas configurações. GrowPowerHub e EscalatePower operam `mgs-direct-quiz` v1.2.1 com paridade ao V2/V3 live do Yolokfx, logos derivados dos originais para fundo claro e seis imagens V3 hospedadas no próprio domínio. Fonte de validação: `work/shein-growpowerhub-escalatepower-1556503439406534777/final-summary.json`; autorização: `discord:1556503439406534777#1556504079205924907`.
 
