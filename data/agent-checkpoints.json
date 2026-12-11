@@ -11519,12 +11519,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-conta01-ready-1580957287529455800",
-      "next_step": "Aguardar definição do app/perfil autorizado para o Direto da Conta 01 ou, se o titular/app atual for explicitamente escolhido, a verificação de login pelo titular. Em seguida validar conta, capacidade de gestão e isolamento com a identidade aprovada; só então preparar vínculo isolado para o Direto nos gates do MGS OS e conferir readback sem campanha de teste.",
-      "objective": "Preparar o acesso de Campaign Ops para Eggbev G006 Conta 01 (1034081997659047), tráfego direto US-CC-EN via quiz, sem tocar BOT/Messenger nem executar campanhas.",
-      "source": "discord:1185714635991679006/1580936718218170419/1580957287529455800",
-      "state": "diagnóstico read-only concluído: a conta passou no escopo digital trust e a origem tem autoridade registrada. o vínculo instalado no executor para essa conta é bot; não foi localizado vínculo específico para tráfego direto no registro da família nem no executor. o get pelo vínculo instalado retornou meta oauth 190/459, solicitando login interativo e instruções do facebook; isso não comprova ausência de permissão remota na conta. política de app bot não autoriza reaproveitar sua credencial para tráfego direto. nenhuma permissão, credencial, configuração produtiva, campanha ou rotina alterada.",
+      "next_step": "Confirmar concessão de acesso à conta exata ao System User existente para gestão de campanhas; verificar atribuição antes de qualquer write e não trocar token nem alterar BOT. Revalidar GET e prontidão do vínculo isolado.",
+      "objective": "Preparar Campaign Ops Eggbev G006 Conta 01 (1034081997659047), tráfego direto US-CC-EN via quiz.",
+      "source": "discord:1185714635991679006/1580936718218170419/1580996230585131138",
+      "state": "rodolfo definiu na mensagem 1580996230585131138 uso do system user como shein, sem token anunciante. resolução canônica: system user do minibot 1299247318762949. get somente da conta permitida com essa identidade: http 403, meta 200. nenhum write meta ou no bot.",
       "thread_id": "1580936718218170419",
-      "updated_at": "2026-12-11T14:43:49+00:00"
+      "updated_at": "2026-12-11T17:15:04+00:00"
     },
     {
       "agent": "ares",
@@ -13688,6 +13688,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1580995774823800950",
+      "next_step": "Concluir o cadastro delimitado da conta após validar autoridade e identidade de Page/pixel, conferir plano e seguir pela rota central.",
+      "objective": "Duplicar 5 vezes a campanha 018 na conta 1619565326512341, USD 150 por campanha e Cost per result goal USD 0.75, início 11/12/2026 após QA.",
+      "source": "https://discord.com/channels/1185714635991679006/1579504932736868435/1580995774823800950",
+      "state": "pedido de kelly autenticado às 12:12:46 est; permissão discord live validada. conta meta ativa usd/est com advertise; fonte 018 com 1 conjunto e 2 anúncios confirmada. engine e perfil locais ainda sem cadastro; nenhuma chamada ao writer.",
+      "thread_id": "1579504932736868435",
+      "updated_at": "2026-12-11T17:16:08+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -14628,5 +14638,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T16:09:23+00:00"
+  "updated_at": "2026-12-11T17:16:08+00:00"
 }
