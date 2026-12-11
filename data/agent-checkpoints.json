@@ -6474,22 +6474,22 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622472921874677",
-      "next_step": "Aguardar decisão explícita de Rodolfo, na thread, sobre habilitar recuperação pontual de coordenação da Conta 08 para o predecessor 206–215 em ACTIVATION_PENDING, com trilha/guard de replay e sem Meta/Drive writes no predecessor. Após validação, retomar apenas os dois pedidos originais se ainda na janela; não agendar ou mesclar terceiro lote por inferência.",
-      "objective": "Yolokfx Conta 08: 15 campanhas a US$ 40/dia; ativação solicitada para 2026-12-11T00:00:00-05:00 (America/New_York)",
+      "next_step": "Não executar o pedido anterior com mudança de budget. Retomar apenas a parte de status no horário vigente se a coordenação da Conta 08 for liberada pela rota homologada, com permissão live e revalidação individual de prontidão. Se não liberar em tempo, manter bloqueado, não inferir novo horário e não usar writer concorrente.",
+      "objective": "Yolokfx Conta 08: somente ativar 15 campanhas da coorte original em 2026-12-11T00:00:00-05:00 (America/New_York), sem mudança de orçamento ou outros campos",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622472921874677/activation.json",
-      "state": "horário original 2026-12-10t11:29:24.090000-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 40/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável. nicolas aprovou exclusivamente tratar a coordenação do lote 206–215 sem alterar campanhas/anúncios (pergunta 1580762022621089844, resposta autenticada 1580763493446197431). a rota aprovada não cobre a conta 08 nem predecessor em activation_pending; lease ativa confirmada. nenhum cancelamento dos lotes de 00h00 e nenhum novo lote solicitado nesta mensagem.",
+      "state": "horário original 2026-12-10t11:29:24.090000-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 40/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável. nicolas aprovou exclusivamente tratar a coordenação do lote 206–215 sem alterar campanhas/anúncios (pergunta 1580762022621089844, resposta autenticada 1580763493446197431). a rota aprovada não cobre a conta 08 nem predecessor em activation_pending; lease ativa confirmada. nenhum cancelamento dos lotes de 00h00 e nenhum novo lote solicitado nesta mensagem. a revisão final de nicolas, mensagem 1580790378519597199, supersede alterações de orçamento e execução fora do horário de 00h00. somente status dos ids originais; não pausar, excluir, criar lote novo nem reexecutar o lote 206–215. nenhum agendamento ativo destes pedidos encontrado; zero alterações na meta.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-11T01:50:52+00:00"
+      "updated_at": "2026-12-11T03:37:31+00:00"
     },
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622628279029769",
-      "next_step": "Aguardar decisão explícita de Rodolfo, na thread, sobre habilitar recuperação pontual de coordenação da Conta 08 para o predecessor 206–215 em ACTIVATION_PENDING, com trilha/guard de replay e sem Meta/Drive writes no predecessor. Após validação, retomar apenas os dois pedidos originais se ainda na janela; não agendar ou mesclar terceiro lote por inferência.",
-      "objective": "Yolokfx Conta 08: 20 campanhas a US$ 45/dia; ativação solicitada para 2026-12-11T00:00:00-05:00 (America/New_York)",
+      "next_step": "Não executar o pedido anterior com mudança de budget. Retomar apenas a parte de status no horário vigente se a coordenação da Conta 08 for liberada pela rota homologada, com permissão live e revalidação individual de prontidão. Se não liberar em tempo, manter bloqueado, não inferir novo horário e não usar writer concorrente.",
+      "objective": "Yolokfx Conta 08: somente ativar 20 campanhas da coorte original em 2026-12-11T00:00:00-05:00 (America/New_York), sem mudança de orçamento ou outros campos",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622628279029769/activation.json",
-      "state": "horário original 2026-12-11t00:30:00-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 45/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável. nicolas aprovou exclusivamente tratar a coordenação do lote 206–215 sem alterar campanhas/anúncios (pergunta 1580762022621089844, resposta autenticada 1580763493446197431). a rota aprovada não cobre a conta 08 nem predecessor em activation_pending; lease ativa confirmada. nenhum cancelamento dos lotes de 00h00 e nenhum novo lote solicitado nesta mensagem.",
+      "state": "horário original 2026-12-11t00:30:00-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 45/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável. nicolas aprovou exclusivamente tratar a coordenação do lote 206–215 sem alterar campanhas/anúncios (pergunta 1580762022621089844, resposta autenticada 1580763493446197431). a rota aprovada não cobre a conta 08 nem predecessor em activation_pending; lease ativa confirmada. nenhum cancelamento dos lotes de 00h00 e nenhum novo lote solicitado nesta mensagem. a revisão final de nicolas, mensagem 1580790378519597199, supersede alterações de orçamento e execução fora do horário de 00h00. somente status dos ids originais; não pausar, excluir, criar lote novo nem reexecutar o lote 206–215. nenhum agendamento ativo destes pedidos encontrado; zero alterações na meta.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-11T01:50:52+00:00"
+      "updated_at": "2026-12-11T03:37:31+00:00"
     },
     {
       "agent": "zeus",
@@ -9889,12 +9889,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1580783651300311081",
-      "next_step": "Consumir o manifesto existente no executor canônico, sem novo monitor desnecessário nem segundo writer. No fire validado usar adopt_canonical.py com batch exato e plano congelado; continuar imediatamente por complete/monitor conforme a lane. Audit_task.py deve fechar 70/70 e publish_map.py conferir as quatro já publicadas antes de publicar só o saldo. Ressalva visual C3D literal em 10 peças: não reeditar.",
-      "objective": "Tratar/arquivar 70 imagens da Kelly em SHEIN_US_EN/IMG/01_READY comum, preservar originais por mesmo ID e entregar mapa.",
+      "next_step": "Se o fire atual estiver ativo, acompanhar apenas em leitura; o mesmo adaptador prossegue sem intervalo. Se o fire tiver terminado, reconciliar run.json, claim e diário antes da retomada canônica. Continuar somente a fase pendente do mesmo request; não republicar a parte já entregue. Em fechamento, cobrir os 70 IDs, verificar o READY comum e conservar as ressalvas visuais sem reedição.",
+      "objective": "Tratar e arquivar as 70 imagens da Kelly no READY comum de SHEIN_US_EN, preservar os originais pelos mesmos IDs e entregar o mapa integral na origem.",
       "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
-      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f; 4/70 entregues e auditadas, raw same-id e pares raw/clean no permanente; mapa parcial verificado em 1580788478331977829. 66 fontes ainda no upload manual. foreground encerrou sem reivindicar próximo claim após adoção pelo fire existente. tick canônico vigente 2026-12-11t03:31:08z descobriu 90ee0610a919876cc75485afde759aba, confirmado no mesmo request, pendente de execução.",
+      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 8/70 auditadas no permanente, com raw nativo same-id e pares raw/clean; 62 fora da prova integral. auditoria parcial partial-audit-8-2395482.json contém os dois primeiros batches e o mapa por id. quatro já comunicadas na origem em 1580788478331977829; nenhuma postagem pelo cron. o mesmo executor canônico concluiu 90ee0610a919876cc75485afde759aba e consumiu o manifesto seguinte 166f3c27f3e3c9e26f13a788bfd1b3a3. a geração antiga com intenção de move ambígua permanece isolada e intocada.",
       "thread_id": "1580783651300311081",
-      "updated_at": "2026-12-11T03:32:09+00:00"
+      "updated_at": "2026-12-11T03:43:31+00:00"
     },
     {
       "agent": "ares",
@@ -14498,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T03:32:09+00:00"
+  "updated_at": "2026-12-11T03:43:31+00:00"
 }
