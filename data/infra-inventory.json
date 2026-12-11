@@ -3439,8 +3439,9 @@
       "native_correction_pushed_at": "2026-12-11T14:34:33-05:00",
       "report_infra_message_id": "1581032156321554603",
       "report_GET_verified": true,
-      "validation": "78 tests passed; exact rollback still untracked and byte-identical; native push and origin/main confirmed; monitor dry-run zero failures. Natural monitor and supervisor closure are separate gates.",
-      "status": "native_push_verified_pending_monitor_receipt"
+      "recovery_notice_GET_verified": "1581033112899559475",
+      "validation": "78 tests passed plus exact live-check fixture; rollback untracked and byte-identical; six reviewed artifact hashes on origin/main match; natural monitor 14:41 ET zero failures, both Discord embeds GET verified, and canonical skill equals mirror. Scoped read-only observer returned OK; queue transition remains with supervisor.",
+      "status": "native_recovery_verified_pending_supervisor_transition"
     },
     {
       "ack_id": "1c-Qiakb8qlQNnL5q42IrgwevMmUe6lTv",
