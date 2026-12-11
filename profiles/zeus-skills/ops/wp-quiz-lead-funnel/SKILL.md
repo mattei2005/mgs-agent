@@ -14,7 +14,7 @@ metadata:
 
 ## Overview
 
-Use this skill for first-party MGS quizzes: WordPress lead funnels with lead capture, SMS Funnel, reporting and CSV export; and static direct-traffic quiz LPs managed through WordPress, with no lead capture. Choose the branch before applying a build or QA checklist.
+Use this skill for first-party MGS quizzes: WordPress lead funnels with SMS Funnel, reporting and CSV export, and no-lead direct-traffic pages, whether plugin-generated or explicitly standalone. Choose the branch before applying a build or QA checklist.
 
 The first reference implementation is the BR/CAR quiz on `creditoparaveiculo.com`.
 
@@ -39,7 +39,7 @@ For a separate LP domain using the existing `mgs-direct-quiz` models and origina
 
 ## Architecture Pattern
 
-Choose the branch before applying migration or validation steps. For **lead-capture quizzes**, use the REST/SMS architecture below. For **direct-traffic LPs with no lead capture**, WordPress is the editing/publishing control plane and the public route is a generated physical `index.html`; do not remove those intentional static files as rewrite conflicts, or add lead/SMS requirements. Resolve the active plugin and contract from the canonical acquisition source rather than inferring architecture from the word “quiz”.
+Identify the actual renderer and publishing owner before editing. For **lead capture**, use the REST/SMS workflow. For **plugin-managed direct traffic**, edit through WordPress and verify the generated `index.html`; changing public HTML alone can be overwritten. For an **existing, explicitly standalone quiz**, edit its inventoried static source and deploy the exact route, not a WordPress post. Do not add forms, SMS or global hooks to an isolated no-lead route as part of a copy or slug change.
 
 Preferred lead-capture architecture:
 
@@ -70,14 +70,13 @@ Recommended split:
 2. State the full gestor/model scope before showing an example. When Rodolfo asks for **all links**, expand only the verified active combinations in code, verify uniqueness and the count against the source manifest, and deliver clickable URLs grouped by gestor with V1/V2/V3 labels. Do not substitute one gestor's examples for the complete request or infer that all combinations exist from a naming convention alone.
 3. Separate historical deployment evidence from current availability. A stored successful validation establishes what was deployed then; claim that a link works now only after a current public check. Generated URLs that are not yet deployed must be labeled proposed, not published.
 4. For a new LP entry domain, preserve the original editorial installation and destination REC. Inventory the source's active model-by-gestor matrix before copying: requesting parity across all gestores can require completing missing variants on the **new** domain without activating them on the origin. Keep public language explicit; `/us/` identifies country and does not imply English.
-5. For direct LP acceptance, check generated static files, public/mobile rendering, the selected model and language, real CTA navigation and parameters preserved exactly once. When matching the MGS Direct Quiz query contract, test campaign and custom keys, URL-encoded values, blank values, a repeated key (first input value wins; a preset destination value wins over input), and intentional exclusions (`page_id`, `p`, `mgs_dq_country`, `mgs_dq_slug`). Verify the destination after the final click, not just the computed link: forwarding WordPress routing keys can lead to the wrong page. Do not apply lead-row/SMS checks to this no-lead branch. For nameserver and new-zone preflight, load `cloudflare-operations`; a proposed hosting package is not a completed deployment.
+5. Check the public model, language, mobile layout and final navigation using [Redirect Split + UTM Preservation](references/redirect-split-utm.md). For a slug-only change, preserve copy, assets, REC and tracking logic; use that reference to cut over to one canonical quiz without breaking shared links. For nameserver and new-zone preflight, load `cloudflare-operations`.
 
 ## Direct-traffic quiz previews from a reference
 
 1. Separate layout, copy and REC references. Inspect mobile rendering and live CTA `href`s with a synthetic query. Verify the target site's logo and legal links; link `Disclaimer` to the in-page notice if no standalone page exists. Verify the MGS 8 px disclaimer standard in computed CSS.
 2. If publication was not requested, prepare a local preview. Keep the layout on every step, advance in place, and navigate only on final answers. Use one shared destination/merge rule when all answers go to the same REC. Do not add forms, SMS or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice.
-3. Verify next-step focus, mobile overflow and persistent footer. Test every answer path and read back the landed REC per [Redirect Split + UTM Preservation](references/redirect-split-utm.md). Keep screenshots separate from click assertions. In review, give the exact public-language questions and answer behavior; distinguish a tested preview from a live quiz.
-4. After static copy edits behind Cloudflare APO, verify the bare public URL with a default-cache GET as well as the origin. A cache-busted request or `no-store` browser fetch may show updated content while visitors still get stale `HIT`. If confirmed, purge only the edited URL under the authorized deployment recovery, then compare public content to the origin and repeat the mobile click check.
+3. Verify next-step focus, mobile overflow, the persistent footer and real final clicks. Report the exact public-language copy and whether it is preview or live. When asked for font size, read `getComputedStyle(element).fontSize` on the live element at mobile and desktop widths; report the measured values and any responsive variation instead of quoting a single CSS declaration. Use the reference above for public cache validation after edits.
 
 ## Operational Workflow
 
@@ -210,7 +209,7 @@ Before reporting success:
 - [ ] Plugin active version is correct.
 - Public routes return 200.
 - Public routes inherit normal WordPress global hooks unless Rodolfo explicitly requested an isolated/static page: WPCode/GTM/Yoast/pixels/head/footer changes should appear on quiz URLs like they do on posts/pages. See `wp-plugin-mass-operation/references/wp-custom-plugin-public-routes-global-hooks.md`.
-- If the route is explicitly isolated/standalone, replace global hook capture with a strict plugin-owned allowlist: site-specific GTM container (head + noscript), Analytics through that container, GPT once, and the correct wrapper once. Validate an actual GA4 `page_view` request—not merely the presence of GTM markup—and confirm zero unrelated WordPress/theme assets. See `references/static-chat-wrapper-contract.md`.
+- For an explicitly isolated route, preserve the approved asset allowlist. If tracking or ad delivery is in scope, verify the configured requests (for example, an actual GA4 `page_view`, not just GTM markup) and check that unrelated WordPress assets do not load. Do not add tracking or ads during a copy or slug change. See `references/static-chat-wrapper-contract.md` for wrapper-dependent routes.
 - Public HTML has no old external stack references.
 
 - [ ] WP lead row created with expected slug/UTM/gestor.
