@@ -9889,12 +9889,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1580783651300311081",
-      "next_step": "Verificar writer e fase em run.json/phase; no mesmo request executar somente a camada pendente via ares_autonomous_intake.py e staging isolado já autorizado quando indicado. No fire canônico, validar vínculo da execução e reutilizar o adapter/plano existentes. Auditar os mesmos 70 IDs com audit_task.py, publicar somente provas permanentes pelo publish_map e fechar nesta thread.",
-      "objective": "Tratar e arquivar 70 imagens da Kelly, US SHEIN EN, no READY comum e preservar os originais por mesmo ID.",
+      "next_step": "Consumir o manifesto existente no executor canônico, sem novo monitor desnecessário nem segundo writer. No fire validado usar adopt_canonical.py com batch exato e plano congelado; continuar imediatamente por complete/monitor conforme a lane. Audit_task.py deve fechar 70/70 e publish_map.py conferir as quatro já publicadas antes de publicar só o saldo. Ressalva visual C3D literal em 10 peças: não reeditar.",
+      "objective": "Tratar/arquivar 70 imagens da Kelly em SHEIN_US_EN/IMG/01_READY comum, preservar originais por mesmo ID e entregar mapa.",
       "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
-      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f registrado e relido; plano completo congelado, 70 cópias qa clean=true, 70 conteúdos distintos. foreground usando intake_task.py run; não abrir writer paralelo. c3d literal de 2808 a 2817, não reeditado.",
+      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f; 4/70 entregues e auditadas, raw same-id e pares raw/clean no permanente; mapa parcial verificado em 1580788478331977829. 66 fontes ainda no upload manual. foreground encerrou sem reivindicar próximo claim após adoção pelo fire existente. tick canônico vigente 2026-12-11t03:31:08z descobriu 90ee0610a919876cc75485afde759aba, confirmado no mesmo request, pendente de execução.",
       "thread_id": "1580783651300311081",
-      "updated_at": "2026-12-11T03:19:44+00:00"
+      "updated_at": "2026-12-11T03:32:09+00:00"
     },
     {
       "agent": "ares",
@@ -14498,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T03:19:44+00:00"
+  "updated_at": "2026-12-11T03:32:09+00:00"
 }
