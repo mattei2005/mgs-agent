@@ -97,6 +97,7 @@ Para provisionar hospedagem, painel e mídia próprios em um novo domínio de en
 6. Limpar cache do WordPress e CDN quando aplicável.
 7. Comparar manifesto SHA-256 da fonte com produção.
 8. Não excluir arquivos temporários sem a confirmação adicional do Critical Subset. Preferir caminhos únicos e mover pacote, script e staging para o diretório de backup/auditoria; se um arquivo remoto estiver sob ownership `runcloud`, usar `sudo mv` para o backup em vez de `rm`.
+9. Na instalação nova em um WordPress editorial, compare `rewrite_rules` na mesma condição de bootstrap usada no backup, na ativação e no readback: o Yoast pode acrescentar rotas de sitemap por filtro sem que elas existam na option persistida. Diferença entre WP-CLI normal e `--skip-plugins --skip-themes` não prova mutação concorrente. Preserve as regras armazenadas e o `.htaccess`; se a ativação nativa precisar persistir a regra, delimite o flush à regra da quiz, sem hard flush. Valide separadamente o sitemap público e a rota inexistente. Em abort após mover o plugin, confirme por manifesto que os arquivos staged são os instalados e leia ativação, option e rota antes de retomar somente a etapa faltante.
 
 ## Validação obrigatória
 

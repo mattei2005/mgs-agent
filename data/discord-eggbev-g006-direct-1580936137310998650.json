@@ -1,0 +1,156 @@
+{
+  "id": "eggbev-g006-direct-1580936137310998650",
+  "path": "/root/mgs-agent/data/discord-eggbev-g006-direct-1580936137310998650.json",
+  "type": "discord-channel-thread-structure",
+  "owner": "Zeus",
+  "source_thread_id": "1580934151442407494",
+  "request_message_id": "1580935247804244049",
+  "source_message_id": "1580936137310998650",
+  "authorized_by": "344196393512075265",
+  "guild_id": "1185714635991679006",
+  "category_id": "1522474237238050858",
+  "scope": "Discord structure only: Eggbev G006 direct traffic US-CC-EN. No campaign, quiz, account routing, automation or existing permission changes. Discord administrators retain native bypass.",
+  "participant_ids": [
+    "344196393512075265",
+    "1055570806945620030",
+    "1496296175014252634",
+    "1508864261504630925"
+  ],
+  "permission_overwrites": [
+    {
+      "id": "1185714635991679006",
+      "type": 0,
+      "allow": "0",
+      "deny": "1024"
+    },
+    {
+      "id": "344196393512075265",
+      "type": 1,
+      "allow": "274877975552",
+      "deny": "0"
+    },
+    {
+      "id": "1055570806945620030",
+      "type": 1,
+      "allow": "274877975552",
+      "deny": "0"
+    },
+    {
+      "id": "1496296175014252634",
+      "type": 1,
+      "allow": "326417583104",
+      "deny": "0"
+    },
+    {
+      "id": "1508864261504630925",
+      "type": 1,
+      "allow": "274877975552",
+      "deny": "0"
+    }
+  ],
+  "auto_archive_duration": 10080,
+  "before": {
+    "🛍️-eggbev-g006-criar-campanhas": [],
+    "📊-eggbev-g006-relatorios": []
+  },
+  "channels": {
+    "🛍️-eggbev-g006-criar-campanhas": {
+      "threads": {
+        "🎯 Eggbev Conta 01 Criar Camp": {
+          "id": "1580936718218170419",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        },
+        "🎯 Eggbev Conta 02 Criar Camp": {
+          "id": "1580936731316854918",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        },
+        "🎯 Eggbev Conta 03 Criar Camp": {
+          "id": "1580936751915077752",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        }
+      },
+      "id": "1580936712937283639",
+      "name": "🛍️-eggbev-g006-criar-campanhas",
+      "source": "POST",
+      "acl_verified": true,
+      "verified": true
+    },
+    "📊-eggbev-g006-relatorios": {
+      "threads": {
+        "📈 Eggbev Conta 01 Intraday": {
+          "id": "1580936778188070912",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        },
+        "📈 Eggbev Conta 02 Intraday": {
+          "id": "1580936787289833492",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        },
+        "📈 Eggbev Conta 03 Intraday": {
+          "id": "1580936809259733066",
+          "source": "POST",
+          "member_ids": [
+            "1055570806945620030",
+            "1496296175014252634",
+            "1508864261504630925",
+            "344196393512075265"
+          ],
+          "verified": true
+        }
+      },
+      "id": "1580936768151355493",
+      "name": "📊-eggbev-g006-relatorios",
+      "source": "POST",
+      "acl_verified": true,
+      "verified": true
+    }
+  },
+  "report_infra_status": "sent_verified",
+  "started_at": "2026-12-11T13:18:04.508010+00:00",
+  "status": "structure_verified",
+  "next_step": "Close inventory and audit",
+  "updated_at": "2026-12-11T13:18:34.420137+00:00",
+  "validation": {
+    "channels": 2,
+    "threads": 6,
+    "member_readbacks": 24,
+    "verified_at": "2026-12-11T13:18:34.420119+00:00"
+  },
+  "report_infra_message_id": "1580936992793960479",
+  "report_infra_channel_id": "1498132022634483894",
+  "report_infra_verified_at": "2026-12-11T13:19:11.835937+00:00"
+}

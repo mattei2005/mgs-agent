@@ -15814,6 +15814,40 @@
       "updated_at": "2026-12-04T16:19:33+00:00"
     },
     {
+      "canonical_key": "storage.full-cleanup.1578445043558129675.execution-mode",
+      "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-11T13:16:40+00:00",
+      "id": "STORAGE-NEXT-GATE-1580929758554751148",
+      "kind": "decision",
+      "owner": "zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Concluir etapa autorizada e entregar sempre a próxima decisão; saneamento antes de prevenção",
+      "updated_at": "2026-12-11T13:16:40+00:00"
+    },
+    {
+      "canonical_key": "storage.reports.1580929758554751148.recovery",
+      "canonical_source": "/root/.hermes/profiles/zeus/artifacts/storage-final-1580929758554751148/manifest.json",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-11T13:17:40+00:00",
+      "id": "STORAGE-REPORTS-GIT-RECOVERY-1580929758554751148",
+      "kind": "source",
+      "owner": "zeus",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Recuperação integral1669arquivos porcommitGit retido; não remover histórico/provas",
+      "updated_at": "2026-12-11T13:17:40+00:00"
+    },
+    {
       "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
       "canonical_source": "context/storage-reorganization-20261112.md",
       "consumers": [
@@ -19503,5 +19537,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T12:53:08+00:00"
+  "updated_at": "2026-12-11T13:17:40+00:00"
 }

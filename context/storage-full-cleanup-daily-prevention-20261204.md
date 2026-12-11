@@ -210,6 +210,16 @@ Rodolfo respondeu literalmente **Sim** à proposta `1580671070065791198`; identi
 
 Liberação observada 12180418560 bytes (11,3439 GiB); disco 81%, 36,7058 GiB livres no readback. Primeiro preflight esbarrou em JSON transitório de cron Ares desaparecido; retry do mesmo verificador e preflight do apply passaram sem relaxar segurança, antes da exclusão. Nenhum bloqueio de trabalho, cron, retenção automática ou produção alterados. Lote concluído, não repetir apply e não pedir confirmação novamente. Pai e prevenção permanecem abertos; nenhuma execução background.
 
+### Execução por entregas com próximo gate explícito — `1580929758554751148`
+
+Rodolfo determinou executar a próxima etapa agora e, em cada conclusão, informar imediatamente a próxima etapa e sua autorização exata, sem esperar outra pergunta de continuidade. Esta direção supersede a condução em que Zeus encerrava apenas com um plano e obrigava o proprietário a perguntar o próximo passo. Preservar uma fila cumulativa: lotes executados não reaparecem, famílias já conhecidas não são apresentadas como novas descobertas e etapa parcial não vira encerramento global.
+
+Ordem reafirmada: **terminar o saneamento existente; somente depois iniciar a configuração da limpeza automática**. Não ativar nem continuar a configuração de prevenção neste turno. Os critérios de utilidade, sete dias para cópias temporárias úteis, ausência de bloqueio de trabalho e caches pausados permanecem. Esta ordem autoriza qualificação/preparo; exclusões continuam exigindo confirmação do lote exato.
+
+Resultado do trabalho iniciado sob esta mensagem: lote `STORAGE-REPORTS-1580929758554751148`, com 1669 arquivos locais de relatórios antigos (1657 capturas de saldos H e 12 snapshots integrais de planilha), 3959463936 bytes estimados. Conclusões nativas anteriores a sete dias, consumidores revisados e 1669 recuperações integrais a partir de commit Git existente verificadas, sem fabricar nova cópia de recuperação. 4686 complementos e provas correntes permanecem; nenhum arquivo excluído. Não é apagar a planilha, banco financeiro, comprovantes de transação D ou histórico Git. Fonte de decisão: `reports/storage-reports-gate-1580929758554751148.md`. Manifesto `ede47a6fb014356a80a4c3e2664dd30866bb1c9c491b7ce43a09ccde1f01fdab`.
+
+Próximo gate: confirmação específica para executar esse lote, revalidar ausência/preservação/Git/espaço e entregar já a etapa seguinte do saneamento. A reconciliação das famílias remanescentes está no mesmo pacote; ainda não certifica todos os bytes como necessários nem a limpeza integral concluída. Nenhum executor background e nenhuma prevenção automática ativada.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-11T08:04:03-05:00",
+    "updated_at": "2026-12-11T13:17:40.358370+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1189,6 +1189,20 @@
     }
   ],
   "runtime_artifacts": [
+    {
+      "id": "eggbev-g006-direct-1580936137310998650",
+      "type": "discord-channel-thread-structure",
+      "owner": "Zeus",
+      "source_thread_id": "1580934151442407494",
+      "authority_message_id": "1580936137310998650",
+      "category_id": "1522474237238050858",
+      "channel_ids": ["1580936712937283639", "1580936768151355493"],
+      "thread_ids": ["1580936718218170419", "1580936731316854918", "1580936751915077752", "1580936778188070912", "1580936787289833492", "1580936809259733066"],
+      "path": "/root/mgs-agent/data/discord-eggbev-g006-direct-1580936137310998650.json",
+      "scope": "Eggbev G006 direct traffic US-CC-EN Discord structure only; no bot routing, automation or campaign changes",
+      "status": "structure_verified_report_pending",
+      "validation": "Discord readback: 2 private channels, 6 active account threads, 24 thread memberships and exact channel ACLs"
+    },
     {
       "id": "shein-wantabrand-v2-1580931864418455615",
       "agent": "zeus",
@@ -78843,6 +78857,47 @@
         "/root/.hermes/profiles/ares/scripts/shein-status-confirmed-1580922778423529545.py": "00bb1bd57a2adf3e65fe27b2d971d3b2e82ab9668ad61be68ec79e1912b74d47",
         "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580922778423529545/activation.json": "35fb46da9f9599ae3747a6083900d117890573a5c28849221a4d33516f60c3a5"
       }
+    },
+    {
+      "id": "storage-reports-gate-1580929758554751148",
+      "agent": "zeus",
+      "type": "exact_report_retirement_preparation_with_existing_git_recovery",
+      "status": "prepared_validated_awaiting_exact_confirmation",
+      "authority": "1580929758554751148",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-reports-gate-1580929758554751148.md",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-final-1580929758554751148",
+      "manifest_sha256": "ede47a6fb014356a80a4c3e2664dd30866bb1c9c491b7ce43a09ccde1f01fdab",
+      "executor_sha256": "2956eb21b89f8e191cab50748e18032464c1f85cca4710e8efcca71927ce0979",
+      "candidate_files": 1669,
+      "classes": {
+        "superseded_H_balance_screenshot": {
+          "files": 1657,
+          "bytes": 3822592000
+        },
+        "completed_refresh_full_workbook_snapshot": {
+          "files": 12,
+          "bytes": 136871936
+        }
+      },
+      "estimated_reclaim_bytes": 3959463936,
+      "observed_reclaim_bytes": 0,
+      "new_deletions": 0,
+      "protected_files": 4686,
+      "git_recovery_commit": "6e68827516e0c3d32110ee545e6b32c37f8b852f",
+      "mandatory_recovery": "/root/.hermes/profiles/zeus/artifacts/storage-final-1580929758554751148/git-recovery-proof.json",
+      "git_recovery_files": 1669,
+      "tests": 16,
+      "native_current_H_cases": 39,
+      "historical_native_receipt_cases": 1692,
+      "reconciled_remainder_families": 26,
+      "unchanged_remainder_reader_hashes": 652,
+      "whole_cleanup_complete": false,
+      "recurring_cleanup_enabled": false,
+      "updated_at": "2026-12-11T13:17:40.358370+00:00",
+      "report_infra_message_id": "1580936614715068528",
+      "report_readback": true,
+      "closure_sha256": "766cf4547ddc6e125c120535ee35aec375735e34f2dad57ae8c7240420d7066f"
     }
   ],
   "profile_skill_references": [

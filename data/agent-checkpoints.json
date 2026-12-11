@@ -6584,12 +6584,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Executar agora qualificação restante em foreground; cada entrega deve trazer resultado e próxima etapa/decisão exata sem esperar pergunta. Não reabrir lotes encerrados. Consolidar resíduos já inventariados; caches pausados; preservar operação, recuperação e trabalhos ativos. Configurar prevenção somente depois de saneamento encerrado. Sem worker background.",
-      "objective": "Concluir saneamento consolidado antes da configuração de limpeza automática",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "consolidated_final_qualification_in_progress_1580929758554751148",
+      "next_step": "Próximo gate1669/3.6875GiB emSTORAGE-REPORTS-1580929758554751148;aguardar confirmação exata,executar/validar e já entregar próxima etapa restante,sem pergunta decontinuidade.26famílias/652leitoressem drift;19Atena e12financeiro continuam ausentes. Recuperações/stages/QA remanescentes não certificados descartáveis;reutilizar matriz,não refazer lotes. Cachespausados;nenhum bloqueioAtena;configurar prevenção somente após saneamento. Semworkerbackground.",
+      "objective": "Concluir saneamento cumulativo e entregar próxima decisão em cada etapa; prevenção somente depois",
+      "source": "reports/storage-reports-gate-1580929758554751148.md",
+      "state": "report_lot_1669_prepared_global_cleanup_still_open",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T12:51:03+00:00"
+      "updated_at": "2026-12-11T13:16:41+00:00"
     },
     {
       "agent": "zeus",
@@ -6670,6 +6670,16 @@
       "state": "media95_completed_114_preserved_parent_open",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-08T12:59:45+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-REPORTS-1580929758554751148",
+      "next_step": "Confirmar lote1669 (1657PNG H+12snapshotsJSON),3.6875GiB estimados;manifesto ede47a6fb014356a80a4c3e2664dd30866bb1c9c491b7ce43a09ccde1f01fdab.16testes/1669Git/39Hcorrentes/4686complementosPASS. Depois aplicar uma vez com lockfinanceiro e pausaautocommit,validar post,governança,retomarautocommit e conferir range remoto. Não executar sem resposta nova;mensagem1580929758554751148 é preparo. Paipendente;sem prevenção/background.",
+      "objective": "Retirar apenas expansões antigas de relatórios concluídos mantendo recuperação Git e provas atuais",
+      "source": "reports/storage-reports-gate-1580929758554751148.md",
+      "state": "prepared_validated_awaiting_exact_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-11T13:16:41+00:00"
     },
     {
       "agent": "zeus",
@@ -14078,6 +14088,16 @@
     },
     {
       "agent": "zeus",
+      "id": "wantabrand-m2-rewarded-1580936415468986393",
+      "next_step": "Aguardando a M2 publicar a URL https://wantabrand.com/rec-us-app-shein-circle-of-style/ no targeting de Rewarded para pg_rewarded_wantabrand.com, incluindo URL com UTMs, ou fornecer snippet oficial específico. Zeus retoma o mesmo pedido com teste de bind/slot e QA antes da liberação; sem escrita WP ou M2 desta etapa.",
+      "objective": "Aplicar e validar o Rewarded M2 apenas no REC SHEIN do Wantabrand, mantendo a quiz sem anúncios.",
+      "source": "discord:1579566940211388467#1580936415468986393",
+      "state": "blocked_waiting_for_vendor_url_allowlist_or_official_snippet",
+      "thread_id": "1579566940211388467",
+      "updated_at": "2026-12-11T13:18:47+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "watchdog-b0bf8a238e1a068b6c86b7f1",
       "next_step": "Alvo corrigido; wrapper canônico rc=0, 30+733 testes e recuperação Discord GET 1571382457620758560. Supervisor dono deve validar fechamento, sem replay. Próxima ocorrência nativa preservada: 2026-11-15T05:26:38.510400-05:00.",
       "objective": "Recuperar a mesma execução do watchdog 44671121f3cc sem alterar contrato, agenda ou histórico",
@@ -14518,5 +14538,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T13:07:21+00:00"
+  "updated_at": "2026-12-11T13:18:47+00:00"
 }
