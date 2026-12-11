@@ -6584,12 +6584,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Qualificar em leitura um único conjunto dos ambientes de teste locais remanescentes do Financeiro e da Atena, por recibo de fechamento, leitores e evidência protegida; sem backups produtivos, caches, servidor remoto, bloqueio da Atena ou exclusão. Voltar somente com alvos exatos para confirmação ou veredito explícito de preservação. Configurar a prevenção apenas após encerrar saneamento.",
-      "objective": "Concluir o saneamento cumulativo antes da configuração automática",
-      "source": "reports/storage-reports-execution-1580937596769538173.md",
-      "state": "report_lot_1669_closed_test_environments_next",
+      "next_step": "Fechada revisão22: 18 preservados, quatro em gate exato STORAGE-TEST-REMAINING-1580948061314879519. Depois revisão delimitada das cópias de recuperação/staging já catalogadas sem reabrir lotes/proteções. Sem exclusão pendente já autorizada, sem worker; prevenção só depois do saneamento.",
+      "objective": "Concluir saneamento cumulativo antes de configurar prevenção",
+      "source": "reports/storage-test-review-1580948061314879519.md",
+      "state": "reviewed_22_databases_four_awaiting_exact_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T13:29:06+00:00"
+      "updated_at": "2026-12-11T14:18:46+00:00"
     },
     {
       "agent": "zeus",
@@ -6714,12 +6714,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-TEST-REMAINING-1580948061314879519",
-      "next_step": "Sim nativo 1580948061314879519 à pergunta 1580943454526119952. Revisar recibos e leitores reais, fechar classificação sem exclusão ou interrupção; apresentar próximo gate exato.",
-      "objective": "Classificar exatamente os 22 ambientes locais catalogados, sete do Financeiro e quinze da Atena",
-      "source": "reports/storage-reports-execution-1580937596769538173.md",
-      "state": "readonly_qualification_in_progress",
+      "next_step": "Confirmar exatamente 4 bases Infinity (v2,v3,coldA,coldB) do manifesto 56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51, 751308800 bytes estimados. 18 preservados; 149 provas; dois verificadores nativos. Sim1580948061314879519 só revisão. Preparar/testar executor separado; revalidar o mesmo lote e não executar sem nova confirmação.",
+      "objective": "Classificar os 22 ambientes; remover só após confirmação as quatro bases históricas exatas da Atena",
+      "source": "reports/storage-test-review-1580948061314879519.md",
+      "state": "four_targets_prepared_18_preserved_awaiting_exact_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:03:30+00:00"
+      "updated_at": "2026-12-11T14:18:45+00:00"
     },
     {
       "agent": "zeus",
@@ -11467,6 +11467,16 @@
       "updated_at": "2026-09-02T16:47:19+00:00"
     },
     {
+      "agent": "zeus",
+      "id": "eggbev-direct-routing-recovery-1580951064868425930",
+      "next_step": "Documentar rota, preparar config e validar ativação e handoff",
+      "objective": "Habilitar entrada Eggbev G006 direto, documentar e entregar seis originais a Ares sem reenvio humano",
+      "source": "discord:1580951064868425930",
+      "state": "diagnosticado: seis originais autenticadas; ares não tem os canais no allowlist; zeus wildcard por menção",
+      "thread_id": "1580934151442407494",
+      "updated_at": "2026-12-11T14:17:42+00:00"
+    },
+    {
       "agent": "ares",
       "id": "eggbev-modelo-1567803920217022545",
       "next_step": "Nenhuma acao pendente. Nao reexecutar manifests antigos para obter o novo nome;usarreadback corrente e recibo de rename. Monitoramento normal existente.",
@@ -14548,5 +14558,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:03:30+00:00"
+  "updated_at": "2026-12-11T14:18:46+00:00"
 }

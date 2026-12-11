@@ -27,6 +27,15 @@ Identificar assunto
 - Autoridade e fonte: Rodolfo Mattei, mensagem `1567162998949417113`, na própria thread. Esta é a fonte canônica do recorte multicontas desta rota.
 - Lote avulso vigente: `data/ares/discord/thread-report-batch-1567162580273729629.json`. Nicolas acrescentou expressamente Yolokfx Conta 08 G006 (`1663268201836138`), destino `1570858183700910221`, aos futuros Intradays pela mensagem `1571551376834564302`: o lote passa das seis contas anteriores para sete, cada relatório na respectiva thread com resumo financeiro ao final. Nos próximos pedidos genéricos deste lote, resolver os sete pares dessa fonte e revalidar os bindings atuais; não copiar silenciosamente a seleção de seis de recibos históricos. Seleção expressa diferente continua válida. Preservar pedidos concluídos; esta inclusão não pede envio imediato, mudança de campanha, cron ou Diário D-1. A Conta 08 já tem enrollment Intraday ativo separado; não duplicar cadastro/agenda.
 
+### Eggbev G006 — tráfego direto de cartão de crédito (US-CC-EN)
+
+- Canais dedicados ao **tráfego direto via quiz do Eggbev**, não à operação BOT/Messenger nem à SHEIN. Na categoria AQUISICAO `1522474237238050858`: Campaign Ops no pai `1580936712937283639`, relatórios no pai `1580936768151355493`. Ares é o executor e atende sem menção; Zeus é visitante e atende Rodolfo por menção direta. Nas threads fixas responder na origem, sem criar subthread.
+- Conta 01 `1034081997659047`: campanha `1580936718218170419` (Rodolfo `1580950225336533054`); Intraday `1580936778188070912` (Rodolfo `1580950695098720277`).
+- Conta 02 `1001115192056600`: campanha `1580936731316854918` (Rodolfo `1580950185930915841`); Intraday `1580936787289833492` (Rodolfo `1580950753835487252`).
+- Conta 03 `1481815942722118`: campanha `1580936751915077752` (Rodolfo `1580949805587239034`); Intraday `1580936809259733066` (Rodolfo `1580950791789871275`).
+- Os originais nomeiam Rodolfo `344196393512075265`, Geizian `321263240782807040` e Nicolas `1055570806945620030` para pedidos das respectivas threads. A delegação registrada na origem não amplia acessos globais nem dispensa controles críticos ou confirmações específicas de execução. Pedido de agendamento consta nos três originais de Intraday, sem cadência expressa: Ares deve reconciliar primeiro o agendador vigente e as rotas existentes para evitar envios duplicados, sem reapontar a operação BOT/Messenger. Identidade da conta não substitui filtro de estratégia se a conta for compartilhada.
+- Fonte da classificação e da recuperação: Rodolfo `1580951064868425930`, thread `1580934151442407494`; seis mensagens originais autenticadas no Discord. Isso não é ordem para criar, alterar ou excluir campanhas, nem autorização para Zeus executar relatórios em paralelo.
+
 ### Eggbev — relatórios de contas de anúncio
 
 - Canal dedicado: `1565027294920319126` (`bot-eggbev-us-cc-en-g006-relatorios`). A thread `1565027664660664452`, no pai `1539422731727147079`, é a origem da configuração, não o canal de entrega.

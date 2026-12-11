@@ -1255,6 +1255,23 @@
       "report_infra_message_id": "1580933794834161726"
     },
     {
+      "id": "zeus-eggbev-cc-v2-questions-1580951471048892598",
+      "agent": "zeus",
+      "type": "scoped_static_quiz_questions_update",
+      "status": "public_validated",
+      "request_message_id": "1580951471048892598",
+      "thread_id": "1580929971436658743",
+      "asset_of": "zeus-eggbev-cc-v2-slug-1580947366519771278",
+      "url": "https://eggbev.com/quiz/us/cc-v2/",
+      "path": "/home/runcloud/webapps/eggbev/quiz/us/cc-v2/index.html",
+      "html_sha256": "af92be91b37d9a73a11a87b1101cf887001a539305bb864674eacda8f4a59ad1",
+      "evidence": "/root/.hermes/profiles/zeus/artifacts/eggbev-quiz-1580951471048892598/",
+      "rollback": "/home/runcloud/.mgs-eggbev-quiz-1580932725949603861/questions-1580951471048892598/index.before.html",
+      "validation": "Two questions and the four first-step options changed; both final buttons and all four ranges exercised in browser, fixed REC and tracking verified, title font and footer unchanged, bare origin/public hash matched; only cc-v2 cache purged.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1580952025506516994"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-font-1580948883092148225",
       "agent": "zeus",
       "type": "scoped_static_quiz_typography_update",
@@ -1329,6 +1346,28 @@
       "skill_reference": "wp-quiz-lead-funnel: Direct-traffic LP discovery and URL delivery",
       "report_infra_status": "sent_verified",
       "report_infra_message_id": "1580933894495150164"
+    },
+    {
+      "id": "zeus-shein-disclaimer-backfill-1580948443356991540",
+      "agent": "zeus",
+      "type": "wordpress_shein_disclaimer_backfill_exact_routes",
+      "status": "public_validated",
+      "request_message_id": "1580948443356991540",
+      "thread_id": "1580731285427585184",
+      "hosts_modified": ["boostingecon.com", "lp-mav.com", "lp-yolo.com", "mavroa.com", "vizioid.com", "yolokfx.com"],
+      "active_routes_verified": 123,
+      "notices_added_and_verified_mobile_at_8px": 39,
+      "existing_notices_unchanged": 84,
+      "inactive_routes_unchanged": 1,
+      "source": "plugins/mgs-direct-quiz/templates/landing.php",
+      "source_sha256": "01fdb6eaff066a802f14dbbfdf43bb5fcd7fcf1dbf0cbd7b2f155c4ac4c70992",
+      "evidence": "/root/.hermes/profiles/zeus/artifacts/shein-notice-1580948443356991540/verification.json",
+      "evidence_sha256": "4dff9d8ca647b8f7835aee07acc6cab354f07aeab83b5284b2617b03bd24369a",
+      "rollback": "Inc01/Inc03: /home/runcloud/backups/shein-disclaimer-backfill-1580948443356991540-<host>; restore exact files from before/ after hash and lock checks. Vizioid only: preserve prior route cache under cache-before/.",
+      "validation": "English/Spanish native copy, 8px and 3 unchanged legal links in 39 live mobile DOMs; 84 existing notices and 1 inactive route unchanged, all 8 site configs and shared assets unchanged, exact origin/public byte-level delta except single documented Vizioid stale-cache cutover.",
+      "skill_reference": "landing-page-shein (Zeus runtime), Edição de copy em rotas estáticas e cache",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1580950904146759832"
     },
     {
       "id": "zeus-shein-disclaimer-8px-1580779236908863619",

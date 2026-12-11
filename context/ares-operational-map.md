@@ -14,6 +14,8 @@ Delegação permanente `1564748349431881972`: Zeus pode autorizar pedidos de qua
 
 URL de destino fornecida por solicitante autorizado como dado de anúncio/campanha Meta não é operação sobre domínio: não exigir cadastro SB/allowlist nem chamar o checker de domínio para aceitar o campo. Preservar URL e UTMs; conta/partição e gates da campanha permanecem. Não administrar nem cadastrar o site por esse uso. Fonte: `context/ares-asset-scope.md`, seção URL de destino; confirmação crítica de Rodolfo `1571230350749859881`.
 
+**Eggbev G006 / US-CC-EN direto:** os canais `1580936712937283639` (campanhas) e `1580936768151355493` (relatórios) são exclusivamente para tráfego direto de cartão de crédito via quiz, separado de BOT/Messenger. Resolver conta, modalidade, autoridade e mensagem original pela seção [Eggbev G006 — tráfego direto de cartão de crédito (US-CC-EN)](routes.md#eggbev-g006--tráfego-direto-de-cartão-de-crédito-us-cc-en). Ares é o único executor; Zeus atende Rodolfo por menção para governança e recovery.
+
 Antes de busca ampla por `drive`, `creative`, `reference`, `video`, `meta`, `campaign`, `UPLOAD`, `budget`, `roi`, `canva` ou nomes soltos, abrir este mapa e escolher a fonte específica.
 
 Busca ampla só quando a fonte indicada não existir, o termo for novo, houver auditoria de drift ou Rodolfo pedir para procurar em tudo.

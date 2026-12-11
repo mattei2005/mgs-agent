@@ -226,6 +226,12 @@ Rodolfo confirmou literalmente **sim** à proposta `1580937251335045191` na orig
 
 Próxima etapa, sem reabrir lotes: Qualificar em leitura um único conjunto dos ambientes de teste locais remanescentes do Financeiro e da Atena, por recibo de fechamento, leitores e evidência protegida; sem backups produtivos, caches, servidor remoto, bloqueio da Atena ou exclusão. Voltar somente com alvos exatos para confirmação ou veredito explícito de preservação. Configurar a prevenção apenas após encerrar saneamento. Saneamento global ainda aberto; nenhum worker background, bloqueio de agentes, atuação financeira ou limpeza automática.
 
+### Revisão dos 22 ambientes — `1580948061314879519`
+
+Rodolfo confirmou **revisão em leitura** à pergunta `1580943454526119952`, não exclusão. Resultado fechado por origem e consumidor: dos 22, preservar os 7 Financeiro e 11 Atena; propor somente 4 árvores de bancos descartáveis de Infinity da Atena (`expand-infinity/lab-v2/run/db`, `lab-v3/run/db`, `infinity-pattern-scope/lab-coldA/run/db`, `lab-coldB/run/db`). 751308800 bytes (~716,50 MiB) estimados; zero deletado. Bases finais/fontes/149 provas preservadas. Dois verificadores nativos passaram com leitura dos quatro alvos bloqueada; os quatro estados históricos exatos serão perdidos se o lote for aprovado.
+
+Fonte `reports/storage-test-review-1580948061314879519.md`, manifesto `56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51`. Próximo gate: confirmação exata das quatro árvores e validação pós-descarte; não reabrir 18 preservados sem evidência material. Em seguida qualificar cópias auxiliares de recuperação e staging já inventariadas; saneamento primeiro, nenhuma configuração de prevenção ou ação remota nesta etapa.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
