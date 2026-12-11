@@ -11519,12 +11519,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-conta01-ready-1580957287529455800",
-      "next_step": "Confirmar concessão de acesso à conta exata ao System User existente para gestão de campanhas; verificar atribuição antes de qualquer write e não trocar token nem alterar BOT. Revalidar GET e prontidão do vínculo isolado.",
-      "objective": "Preparar Campaign Ops Eggbev G006 Conta 01 (1034081997659047), tráfego direto US-CC-EN via quiz.",
-      "source": "discord:1185714635991679006/1580936718218170419/1580996230585131138",
-      "state": "rodolfo definiu na mensagem 1580996230585131138 uso do system user como shein, sem token anunciante. resolução canônica: system user do minibot 1299247318762949. get somente da conta permitida com essa identidade: http 403, meta 200. nenhum write meta ou no bot.",
+      "next_step": "Preparar e validar separadamente a admissão do Eggbev Direto no executor por operação, preservando o binding BOT. Não repetir concessão nem testar write Meta sem pedido comercial específico.",
+      "objective": "Preparar Campaign Ops da Eggbev Conta 01 para tráfego direto via quiz sem alterar BOT/Messenger.",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-account-01-1580996899652243540/permission-journal.json",
+      "state": "delegação meta pontual aprovada em 1580996899652243540 e verificada: um post advertise, meta materializou analyze e draft, readback administrativo preservou demais atribuições e get corporativo retornou 200 com mesmas tarefas para a conta exata. nenhuma campanha, credencial ou rotina alterada. registro e executor atuais separados: origem e identidade direta registradas; cadastro v3 da conta ainda é bot.",
       "thread_id": "1580936718218170419",
-      "updated_at": "2026-12-11T17:15:04+00:00"
+      "updated_at": "2026-12-11T17:20:33+00:00"
     },
     {
       "agent": "ares",
@@ -13689,12 +13689,12 @@
     {
       "agent": "ares",
       "id": "shein-1580995774823800950",
-      "next_step": "Concluir o cadastro delimitado da conta após validar autoridade e identidade de Page/pixel, conferir plano e seguir pela rota central.",
+      "next_step": "Retomar o mesmo input somente quando a janela de quota abrir, com readback only do primeiro bundle, sem repetir cópias; depois saldo, QA, ativação e cadastro das UTMs na SB.",
       "objective": "Duplicar 5 vezes a campanha 018 na conta 1619565326512341, USD 150 por campanha e Cost per result goal USD 0.75, início 11/12/2026 após QA.",
       "source": "https://discord.com/channels/1185714635991679006/1579504932736868435/1580995774823800950",
-      "state": "pedido de kelly autenticado às 12:12:46 est; permissão discord live validada. conta meta ativa usd/est com advertise; fonte 018 com 1 conjunto e 2 anúncios confirmada. engine e perfil locais ainda sem cadastro; nenhuma chamada ao writer.",
+      "state": "cadastro restrito pure_clone concluído e reportado; dry-run aprovado 5x com início imediato após qa; bundle 1 criou 2 campanhas/2 conjuntos/4 anúncios, check de leitura adiado pelo limite da meta; ids preservados e nenhum active confirmado.",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-11T17:16:08+00:00"
+      "updated_at": "2026-12-11T17:24:56+00:00"
     },
     {
       "agent": "ares",
@@ -14638,5 +14638,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T17:16:08+00:00"
+  "updated_at": "2026-12-11T17:24:56+00:00"
 }

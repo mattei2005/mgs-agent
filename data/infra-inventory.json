@@ -2056,6 +2056,17 @@
       "updated_at": "2026-12-07T09:54:41.065908-05:00"
     },
     {
+      "id": "ARES-EGGBEV-DIRECT-01-PERMISSION-1580996899652243540",
+      "agent": "ares",
+      "authority_message_id": "1580996899652243540",
+      "source_thread_id": "1580936718218170419",
+      "path": "data/ares/meta-ads/audit/eggbev-direct-account-01-1580996899652243540/permission-journal.json",
+      "paths": ["context/routes.md", "data/agent-checkpoints.json", "data/knowledge-registry.json"],
+      "purpose": "Delegação Meta pontual de campanhas para tráfego direto da Eggbev G006 Conta 01, pelo System User corporativo existente.",
+      "status": "META_ACCESS_VERIFIED_ENGINE_DIRECT_PENDING",
+      "validation": "Atribuição e GET corporativo conferidos; ADVERTISE solicitado em POST único. Meta materializou ANALYZE e DRAFT. Demais atribuições, permissões do BOT, token e campanhas preservados."
+    },
+    {
       "agent": "zeus",
       "daily_retention_active": false,
       "deleted_nodes": 19085,
@@ -87099,6 +87110,20 @@
     }
   ],
   "data_files": [
+    {
+      "id": "ares-shein-yolo13-g005-pure-clone-onboarding-1579506368094670930",
+      "paths": [
+        "data/ares/meta-ads/engine-v3/config.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT-profiles.json",
+        "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json"
+      ],
+      "owner": "ares",
+      "account_id": "1619565326512341",
+      "scope": "SHEIN same-account pure_clone only",
+      "authority_message_id": "1579506368094670930",
+      "request_id": "shein-1580995774823800950",
+      "evidence": "data/ares/meta-ads/audit/shein/onboarding/shein-1580995774823800950/onboarding-readback.json"
+    },
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
       "size_bytes": 1275501,

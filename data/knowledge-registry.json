@@ -2769,6 +2769,23 @@
       "updated_at": "2026-08-31T06:10:03+00:00"
     },
     {
+      "canonical_key": "ares.eggbev.g006.direct.account01.identity",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "Ares"
+      ],
+      "domain": "growth",
+      "effective_at": "2026-12-11T17:20:33+00:00",
+      "id": "ARES-EGGBEV-DIRECT-01-BISU-1580996230585131138",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev G006 Direto Conta 01 usa o System User corporativo do minibot, separado do BOT",
+      "updated_at": "2026-12-11T17:20:33+00:00"
+    },
+    {
       "canonical_key": "ares.eggbev.g006.direct.account03.intraday.delivery-schedule",
       "canonical_source": "context/routes.md",
       "consumers": [
@@ -6829,6 +6846,23 @@
       "superseded_by": null,
       "title": "SHEIN G006: destino exclusivo Yolokfx Conta 12 e inclusão Intraday solicitada",
       "updated_at": "2026-12-04T20:00:41+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.account.1619565326512341.pure-clone-runtime",
+      "canonical_source": "data/ares/meta-ads/engine-v3/config.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-11T17:22:13+00:00",
+      "id": "ARES-SHEIN-YOLO13-G005-PURE-CLONE-1579506368094670930",
+      "kind": "capability",
+      "owner": "Ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx 13 G005: executor cadastrado somente para duplicação na própria conta",
+      "updated_at": "2026-12-11T17:22:13+00:00"
     },
     {
       "canonical_key": "ares.shein.reporting.thread.1579504990626521152",
@@ -19572,5 +19606,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:40:56+00:00"
+  "updated_at": "2026-12-11T17:22:13+00:00"
 }
