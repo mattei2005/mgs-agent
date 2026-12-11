@@ -96,6 +96,9 @@ def pinned_paths(base, rid, state_root):
 
 
 def validate(base, rid, *, get=None):
+    if rid != REQUEST:
+        from .shein_activation_coordination import validate as validate_delegated
+        return validate_delegated(base, rid, get=get)
     from .shein_decision_wait import _engine_root
     from .shein_request_queue import state
     rec = read(path(base, rid))
@@ -160,7 +163,7 @@ def assert_available(base, account, resume_request=None):
         raise ValueError('manual takeover foreign or unretired writer lease')
 
 
-def capture_live(base, rec, common, token):
+def capture_live(base, rec, common, token, *, account=ACCOUNT):
     """GET-only identity/media/status projection; external deltas remain external."""
     from . import shein_single_clone as driver
     from .shein_source_media import primary_media
@@ -176,8 +179,8 @@ def capture_live(base, rec, common, token):
     for cid in rec['campaign_ids']:
         c = raw[cid+'_campaign']
         sets = driver._complete_edge(raw[cid+'_adsets']); ads = driver._complete_edge(raw[cid+'_ads'])
-        if (c.get('id') != cid or c.get('account_id') != ACCOUNT or not sets or not ads
-                or any(x.get('account_id') != ACCOUNT or x.get('campaign_id') != cid for x in sets+ads)
+        if (c.get('id') != cid or c.get('account_id') != account or not sets or not ads
+                or any(x.get('account_id') != account or x.get('campaign_id') != cid for x in sets+ads)
                 or any(a.get('adset_id') not in {x['id'] for x in sets} for a in ads)):
             raise ValueError('manual takeover live account/parent coverage mismatch')
         result.append({k:c.get(k) for k in ['id','name','status','effective_status','daily_budget','bid_strategy','start_time']} | {
@@ -210,17 +213,21 @@ def scheduling_identity(campaigns):
 
 def verify_live(base, rid, common, token, *, resume_request=None):
     rec = validate(base, rid)
-    current = capture_live(base, {'campaign_ids':[c['id'] for c in rec['campaigns']]}, common, token)
+    scope = {} if rid == REQUEST else {'account':rec['account_id']}
+    current = capture_live(base, {'campaign_ids':[c['id'] for c in rec['campaigns']]}, common, token, **scope)
     observation_sha256 = None
     if scheduling_identity(current) != scheduling_identity(rec['campaigns']):
         if resume_request is None:
             raise ValueError('manual takeover historical live facts changed; dependency retained')
         from . import shein_manual_observation as observation
         observation_sha256 = observation.verify(base, resume_request, rid, current)
+    paths = pinned_paths(base,rid,engine_root(base)) if rid == REQUEST else [base / key for key in rec['pins']]
+    if rid != REQUEST:
+        paths = [next(p for p in paths if p.name == 'state.json'), None, next(p for p in paths if p.parent.name == 'checkpoints')]
     return {'classification':STATUS, 'coordination_observation_sha256':observation_sha256,
-            'state_sha256':rec['pins'][str(pinned_paths(base,rid,engine_root(base))[0].relative_to(base))],
+            'state_sha256':rec['pins'][str(paths[0].relative_to(base))],
             'record_sha256':sha(path(base,rid)),
-            'checkpoint_sha256':rec['pins'][str(pinned_paths(base,rid,engine_root(base))[2].relative_to(base))],
+            'checkpoint_sha256':rec['pins'][str(paths[2].relative_to(base))],
             'campaign_ids':[c['id'] for c in current],
             'ad_ids':sorted(a['id'] for c in current for a in c['ads']),
             'adset_ids':sorted(a['id'] for c in current for a in c['adsets']),

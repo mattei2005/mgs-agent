@@ -16459,6 +16459,23 @@
       "updated_at": "2026-11-09T21:20:44+00:00"
     },
     {
+      "canonical_key": "ares.shein.activation-pending.coordination-only",
+      "canonical_source": "data/ares/meta-ads/policies/shein-activation-pending-coordination.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-11T12:27:10.271000+00:00",
+      "id": "ares-shein-activation-coordination-1580923901532438641",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN G006 Yolokfx08: coordenação de recuperação pendente sem novo OK CEO",
+      "updated_at": "2026-12-11T12:33:27+00:00"
+    },
+    {
       "canonical_key": "ares.discord.thread.1558125944496066673.creation-account-scope",
       "canonical_source": "/root/mgs-agent/context/ares-operational-map.md",
       "consumers": [
@@ -19469,5 +19486,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-10T18:48:53+00:00"
+  "updated_at": "2026-12-11T12:33:27+00:00"
 }

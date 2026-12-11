@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "policy_id": "ares.shein.activation-pending.coordination-only",
+  "authority": {
+    "author_id": "344196393512075265",
+    "thread_id": "1570857869790945455",
+    "message_id": "1580923901532438641",
+    "content": "Ares pode efetuar o pedido do Nicolas\nE para pedidos futuros como esse ou similares voce não precisa pedir autorização pra mim."
+  },
+  "scope": {
+    "operation": "SHEIN-US-DIRECT",
+    "parent_channel_id": "1548150155184701440",
+    "thread_id": "1570857869790945455",
+    "account_id": "1663268201836138",
+    "manager_id": "1055570806945620030",
+    "action": "retire_activation_coordination_only",
+    "requires_explicit_manager_approval_per_predecessor": true
+  },
+  "initial_exact_approval": {
+    "request_id": "shein-1580373514584588329",
+    "prompt_id": "1580762022621089844",
+    "message_id": "1580763493446197431",
+    "content": "sim. vou fazer a solicitacao de outro lote",
+    "cohort": "206–215"
+  },
+  "invariants": {
+    "require_effects_readback": true,
+    "allow_meta_writes": false,
+    "allow_drive_writes": false,
+    "certify_qa": false,
+    "release_reservations": false,
+    "preserve_historical_replay_fence": true,
+    "preserve_separate_successor_authorization": true
+  }
+}
