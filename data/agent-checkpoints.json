@@ -4673,13 +4673,23 @@
     },
     {
       "agent": "ares",
+      "id": "EGGBEV-DIRECT-CAMPAIGNS-03-1580957327563948075",
+      "next_step": "Após o titular cumprir as instruções da Meta, reler conta/BM/identidade/tarefa ADVERTISE com o mesmo vínculo. Identificar o recorte de campanhas web por evidência de destino/enquadramento e completar contrato direto separado, sem herdar naming/UTM, Page, pixel ou estratégia de BOT; validar offline com regressão BOT e plano da rota central antes de liberar. Se credencial ainda for rejeitada, delimitar a correção exata e aplicar o gate crítico próprio. Nenhum canário sem autorização separada.",
+      "objective": "Preparar Campaign Ops Eggbev G006 US-CC-EN direto via quiz, somente Conta 03 1481815942722118, preservando BOT/Messenger",
+      "source": "discord:1185714635991679006/1580936751915077752/1580957327563948075; context/routes.md; data/ares/meta-ads/engine-v3/config.json; data/ares/meta-ads/policies/eggbev-advertiser-profile.json",
+      "state": "aguardando reautenticação do anunciante aprovado. meta graph v26: get da conta e da identidade retornaram 190/459 com o item vigente e sem troca de cache/credencial; meta exige login no facebook e conclusão das instruções. teste offline do executor ativo: criação cai na regra de naming bot, duplicação e clone direto são recusados pelo gate de modos. escopo digital trust e origem/autoridade já validados; nenhum write meta, credencial, permissão, cron, alteração bot ou lançamento.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-11T14:46:45+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "EGGBEV-DIRECT-RECOVERY-1580950695098720277",
-      "next_step": "Receber somente frequência ou horários na origem e aguardar titular concluir checkpoint do Facebook. Revalidar leitura da conta com o vínculo aprovado, provar seleção direta/quiz excluindo BOT, validar adaptador read-only e auditar agenda global antes de materializar cron determinístico na thread. Retomar o mesmo pedido; não reapontar rotinas, trocar credencial nem ampliar gates.",
-      "objective": "Ativar somente relatórios Intraday automáticos Eggbev G006 Conta 01 1034081997659047, tráfego direto US-CC-EN via quiz, na thread de origem.",
-      "source": "discord:1185714635991679006/1580936778188070912/1580950695098720277",
-      "state": "original humano autenticado; autoridade de rodolfo, geizian e nicolas já registrada em context/routes.md. pai/destino discord e escopo da conta confirmados. não há recorrência vigente para o par estratégia/destino; cadência não definida. get da conta pela credencial vinculada retornou meta oauth 190/459, verificação de login exigida; estratégia da coorte não verificada na meta. nenhum cron, relatório ou write meta criado; bot preservado.",
+      "next_step": "Titular do perfil vinculado conclui a verificação de login no Facebook. Revalidar o mesmo vínculo e a conta exata, comprovar o filtro do quiz direto separado de BOT e testar coleta/entrega sem postagem. Auditar os agendadores e separar minuto de preparação dos cinco horários de entrega sem mudar os cortes aprovados; ativar somente após prova live e conferência do cron; preservar SHEIN, D-1 e BOT.",
+      "objective": "Ativar somente relatórios Intraday automáticos Eggbev G006 Conta 01 1034081997659047, tráfego direto US-CC-EN via quiz, nesta thread.",
+      "source": "discord:1185714635991679006/1580936778188070912/1580950695098720277; confirmação discord:1185714635991679006/1580936778188070912/1580956805746532365; referência data/ares/meta-ads/policies/shein-intraday-report.json",
+      "state": "pedido original 1580950695098720277 e complemento de rodolfo 1580956805746532365 autenticados. envio diário solicitado nos mesmos cinco horários publicados do intraday shein: 09:32, 14:11, 16:02, 20:02, 23:31 america/new_york; horários conferidos no contrato habilitado e no crontab vivo. cinco minutos de disparo já ocupados pelo produtor shein: não duplicar partida, reapontar ou alterar sua rotina. nenhum produtor eggbev direto para o destino identificado. meta 190/459 na conta e na leitura própria do perfil com o mesmo item consultado fresco sem gravar cache. nenhum cron novo, postagem operacional automática, mudança de credencial ou write meta.",
       "thread_id": "1580936778188070912",
-      "updated_at": "2026-12-11T14:26:42+00:00"
+      "updated_at": "2026-12-11T14:40:53+00:00"
     },
     {
       "agent": "ares",
@@ -4694,12 +4704,12 @@
     {
       "agent": "ares",
       "id": "EGGBEV-DIRECT-RECOVERY-1580950791789871275",
-      "next_step": "Receber somente frequência/horários, janela e fuso na origem; validar o filtro positivo da estratégia na conta compartilhada e fazer dry-run sem publicação, reconciliar agenda e então agendar e verificar o produtor único na thread.",
-      "objective": "Recuperar o pedido humano e preparar o Intraday recorrente read-only do tráfego direto via quiz Eggbev G006 US-CC-EN, Conta 03 1481815942722118",
-      "source": "context/routes.md; registry:ARES-EGGBEV-G006-DIRECT-DISCORD-1580951064868425930; discord:1185714635991679006/1580936809259733066/1580950791789871275",
-      "state": "original humano autenticado; autoridade de rodolfo, geizian e nicolas restrita a relatórios nesta origem; conta allowed na digital trust; destino conciliado; nenhum job direto equivalente encontrado nos agendadores/contratos consultados. cron não cadastrado: não há cadência ou janela aprovada para o direto. nenhuma alteração meta, de acesso ou de bot/messenger.",
+      "next_step": "Após o responsável pelo perfil completar a verificação do Facebook, repetir GET com vínculo inalterado; provar filtro positivo da estratégia na conta compartilhada e dry-run sem publicar; reauditar preparos em minuto livre com trava de publicação nos horários autorizados; instalar produtor único e validar, preservando SHEIN e BOT.",
+      "objective": "Agendar Intraday read-only Eggbev G006 US-CC-EN direto via quiz, Conta 03 1481815942722118, acumulado do dia nesta thread",
+      "source": "context/routes.md; data/ares/meta-ads/policies/shein-intraday-report.json; discord:1185714635991679006/1580936809259733066/1580950791789871275; discord:1185714635991679006/1580936809259733066/1580956817457025087",
+      "state": "rodolfo 1580956817457025087 confirmou os cinco horários diários do intraday shein: 09:32, 14:11, 16:02, 20:02 e 23:31 america/new_york. contrato e crontab shein concordam; iniciar job independente no minuto exato colide nos cinco slots. auditoria de oito datas identificou minutos técnicos anteriores sem colisão operacional, ainda não instalados. meta negou get exato com http400 oauth 190/459 também com referência fresca do cofre: login/checkpoint obrigatório do perfil anunciante vinculado. nenhum cron eggbev ativado, nenhum post discord ou write meta, shein/bot preservados.",
       "thread_id": "1580936809259733066",
-      "updated_at": "2026-12-11T14:25:04+00:00"
+      "updated_at": "2026-12-11T14:40:26+00:00"
     },
     {
       "agent": "ares",
@@ -6564,12 +6574,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-AUX-RECOVERY-1580956456096895069",
-      "next_step": "Sim 1580956456096895069 à proposta 1580955793149399121. Começar pelo ZIP antigo de 1,99GiB; preservar backups oficiais, os 18 ambientes e produção. Nenhuma exclusão, alteração remota ou automação.",
-      "objective": "Revisar em leitura cópias auxiliares de recuperação e temporários de implantação previamente catalogados",
-      "source": "reports/storage-atena-db4-execution-1580952557042274364.md",
-      "state": "readonly_review_in_progress",
+      "next_step": "Confirmação crítica de 14 binários Node de stages fechados no MatteiInc01: 1747783680 bytes estimados somente nesse host. Manifesto 4d2fc8f3ad8fcc5f355b6719907d27c2ac14df2b9aadc76acb62a56a64598a16. ZIP 1.99GiB da VPS protegido por geração distinta. Dois provedores pinados; preservar todo diretório/complementos; não usar Sim de revisão para excluir. Depois testar executor/readback, aplicar uma vez se autorizado. Sem automação.",
+      "objective": "Revisar ZIP auxiliar e 50 stages; preservar recuperação e aposentar duplicatas exatas somente se confirmadas",
+      "source": "reports/storage-aux-review-1580956456096895069.md",
+      "state": "reviewed_zip_protected_14_mattei_node_copies_await_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:36:52+00:00"
+      "updated_at": "2026-12-11T14:46:47+00:00"
     },
     {
       "agent": "zeus",
@@ -6624,12 +6634,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Revisão delimitada em leitura das cópias auxiliares de recuperação e pastas temporárias de implantação previamente inventariadas; começar pelo ZIP temporário do backup rápido na VPS. Separar backup oficial e último rollback, não escrever em produção, não apagar ou reabrir 18 ambientes preservados; retornar lote exato ou veredito. Nenhuma limpeza automática ou worker.",
+      "next_step": "Aguardar confirmação do lote exato STORAGE-AUX-RECOVERY-1580956456096895069 (14 arquivos Node MatteiInc01/1.63GiB nesse host). Manter ZIP local e 18 ambientes, sem refazer antigos. Entregar próxima decisão após conclusão do lote. Prevenção somente após saneamento; sem worker.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
-      "source": "reports/storage-atena-db4-execution-1580952557042274364.md",
-      "state": "atena_db4_closed_recovery_and_staging_review_next",
+      "source": "reports/storage-aux-review-1580956456096895069.md",
+      "state": "aux_review_done_zip_kept_mattei14_exact_gate",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:32:40+00:00"
+      "updated_at": "2026-12-11T14:46:47+00:00"
     },
     {
       "agent": "zeus",
@@ -11507,6 +11517,26 @@
       "updated_at": "2026-09-02T16:47:19+00:00"
     },
     {
+      "agent": "ares",
+      "id": "eggbev-direct-conta01-ready-1580957287529455800",
+      "next_step": "Aguardar definição do app/perfil autorizado para o Direto da Conta 01 ou, se o titular/app atual for explicitamente escolhido, a verificação de login pelo titular. Em seguida validar conta, capacidade de gestão e isolamento com a identidade aprovada; só então preparar vínculo isolado para o Direto nos gates do MGS OS e conferir readback sem campanha de teste.",
+      "objective": "Preparar o acesso de Campaign Ops para Eggbev G006 Conta 01 (1034081997659047), tráfego direto US-CC-EN via quiz, sem tocar BOT/Messenger nem executar campanhas.",
+      "source": "discord:1185714635991679006/1580936718218170419/1580957287529455800",
+      "state": "diagnóstico read-only concluído: a conta passou no escopo digital trust e a origem tem autoridade registrada. o vínculo instalado no executor para essa conta é bot; não foi localizado vínculo específico para tráfego direto no registro da família nem no executor. o get pelo vínculo instalado retornou meta oauth 190/459, solicitando login interativo e instruções do facebook; isso não comprova ausência de permissão remota na conta. política de app bot não autoriza reaproveitar sua credencial para tráfego direto. nenhuma permissão, credencial, configuração produtiva, campanha ou rotina alterada.",
+      "thread_id": "1580936718218170419",
+      "updated_at": "2026-12-11T14:43:49+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "eggbev-direct-conta02-ready-1580957251345064181",
+      "next_step": "Titular conclui a verificação do perfil já vinculado no Facebook. Repetir GET da conta com mesma identidade; resolver contrato direto por evidência, isolar naming BOT com testes de preservação, validar e cadastrar somente Conta 02; sem canário implícito.",
+      "objective": "Preparar gestão de campanhas da Eggbev G006 Conta 02 no tráfego direto via quiz, sem operar campanhas de teste",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-conta02-onboarding-1580957251345064181/readiness.json",
+      "state": "conta e thread reconciliadas. get da conta com leitura fresca da credencial existente retorna oauth 190/459 (verificação de login). checagem offline do engine ativo confirmou que a criação do zero no recorte direto ainda cai na reserva de naming pg e que a conta não está registrada. onboarding somente em auditoria; nenhum write meta, credencial, scheduler ou configuração executiva alterados.",
+      "thread_id": "1580936731316854918",
+      "updated_at": "2026-12-11T14:43:30+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "eggbev-direct-routing-recovery-1580951064868425930",
       "next_step": "Nenhum reenvio humano; Ares é dono de replies, triagem de crons e gates em cada thread",
@@ -14598,5 +14628,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:38:47+00:00"
+  "updated_at": "2026-12-11T14:46:47+00:00"
 }

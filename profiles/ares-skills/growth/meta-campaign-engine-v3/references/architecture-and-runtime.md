@@ -28,6 +28,10 @@ prevalidated manifest
 
 No intermediate GET occurs in the normal write path. Tracking-aware clones use campaign/adset shells and deterministic creative materialization/attachment; `full_media_two_phase` carries the complete flexible package instead of only a post ID. Source posts are not sufficient media representations for flexible references. `clone_prestaged` uses staged writes because campaign/adset IDs are dependencies, then one consolidated readback batch. The legacy `pure_clone` without explicit ad slots cannot prove application of the current copy-feature policy and is rejected before writes; do not recommend its historical deep-copy sequence as a supported shortcut.
 
+## Admissão de uma conta compartilhada entre estratégias
+
+- Antes de registrar tráfego direto em uma conta com histórico BOT, rode o validador instalado offline com uma fixture explicitamente direta e sem reserva real. Se uma política Eggbev de `pg` rejeitar a fixture antes da checagem de registro, confirme se o seletor usa conta/modo sem verificar a operação. Não reserve nomenclatura de Page para fazer o tráfego direto passar. Isole qualquer correção por operação e teste que os mesmos modos de BOT continuam exigindo sua reserva de `pg`; preserve o fail-closed de conta não registrada. Testes offline não autorizam write nem substituem readback de identidade, pixel, Page e tracking.
+
 ## Account lanes
 
 Quota/state is keyed by `app_key + ad_account_id`, protected with OS file locks and atomic JSON. Distinct accounts may run concurrently; bundles within one account are sequential.

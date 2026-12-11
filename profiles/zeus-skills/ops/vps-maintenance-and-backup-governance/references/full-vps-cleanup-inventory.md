@@ -301,6 +301,11 @@ For large read-only archive audits, append bounded batches to a durable ledger, 
 - Determine exact Git tracking before choosing the recovery strategy. If the existing immutable commit already holds every target, stream each full blob and verify SHA-256 against the file without materializing another archive. Pin the commit/provider map and metadata, protect that Git history, and repeat recovery after removal. Report savings as retirement of expanded working copies only; this does not remove Git history or satisfy a separate request to reduce local history depth.
 - For tracked-file retirement, freeze the exact tracked paths and include bounded native auto-commit coordination plus post-operation commit-range validation in the executor. Never suppress the tracked-file gate or silently exclude the class merely because a report directory looked temporary. Do not modify the recurring financial workflow or its schedule as part of this one-time deletion.
 
+### 5.5 Duplicate executables in historical deployment stages
+
+- Qualify individual duplicate executables without deleting their parent deployment trees. Hash complete bytes without running the binary, freeze owner/mode/path metadata and two independent replacement paths when available, and require exact task closure with no current scheduler, service, process or inbound-link dependency. Keep executable replay readers separate from inventory-only provenance. Retire neither a source tree nor other stage contents from a digest match on its executable alone.
+- A nearby encrypted upload or a newer offsite generation does not prove that a retained plaintext ZIP is duplicated. Require a native receipt binding the exact plaintext hash or component manifest to the retained object; if no binding is proven, keep the unique local recovery point or obtain a separate informed retirement decision.
+
 ## 6. Housekeeping dry-run pitfalls
 
 `npm cache verify` is **not** a read-only verification command: npm may garbage-collect stale cache objects while validating the cache. During discovery, size npm caches with metadata-only filesystem reads and use non-mutating listings where needed. Run `npm cache verify` only inside an authorized cache-cleanup scope, capture its reported garbage-collected bytes, and verify the post-command cache size and filesystem delta before reporting the effect.
