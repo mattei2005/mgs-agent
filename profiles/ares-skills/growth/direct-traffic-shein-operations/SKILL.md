@@ -14,7 +14,7 @@ metadata:
 # Direct Traffic SHEIN Operations — MGS/Ares
 
 SHEIN≠CAR; headline≠CTA; Usados≠`source_account`. Preserve IDs/relógio/selos/URL e renumere UTMs. Não reconfirme destino coberto.
-QA antes de ativar; separe criação, ativação, aptidão e entrega. Intraday avulso não muda campanhas nem cron. Resumo solicitado vai por último, mesmo sem atividade; confirme na origem com links verificados, sem repetir valores.
+QA antes de ativar; separe criação, ativação, aptidão e entrega. Intraday avulso: sem writes Meta/cron. Resumo por último, mesmo sem atividade. Na origem: links verificados, corte/fuso, moeda e ressalvas; não repita cifras.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 

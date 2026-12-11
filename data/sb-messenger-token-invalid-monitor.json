@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    751914,
     751943,
     751965,
     751985,
@@ -1029,7 +1028,8 @@
     806187,
     806211,
     806232,
-    806839
+    806839,
+    807124
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -3094,6 +3094,36 @@
         765724
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
+      "repeat_count": 0,
+      "resolved_at": null,
+      "status": "active"
+    },
+    "digital-trust|fincgriffin|103|1594": {
+      "alert": {
+        "company": "digital-trust",
+        "created_at": "2026-12-11T12:04:52.000Z",
+        "domain": "fincgriffin",
+        "notification_id": 807124,
+        "page_count_scope": "mapped-sb-user-id",
+        "page_statuses": {
+          "Broadcast": 1
+        },
+        "pages": 1,
+        "segurador_id": "1594",
+        "segurador_name": "Ricardo Gabriel Monteiro",
+        "source": "page_token",
+        "user_email": "disparosfincgriffinuscaren@gmail.com",
+        "user_id": "103",
+        "user_name": "Disparos Fincgriffin US-CAR-EN"
+      },
+      "last_sent_at": "2026-12-11T07:12:13-05:00",
+      "message_ids": [
+        "1580920135202373674"
+      ],
+      "notification_ids": [
+        807124
+      ],
+      "opened_at": "2026-12-11T07:12:12-05:00",
       "repeat_count": 0,
       "resolved_at": null,
       "status": "active"
@@ -8362,17 +8392,21 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-11T06:57:11-05:00",
+  "last_check": "2026-12-11T07:12:13-05:00",
   "last_delivery": {
-    "at": "2026-12-10T19:12:13-05:00",
+    "at": "2026-12-11T07:12:13-05:00",
     "cursor_ids": [
-      806839
+      807124
     ],
-    "message_ids": [],
-    "notification_ids": []
+    "message_ids": [
+      "1580920135202373674"
+    ],
+    "notification_ids": [
+      807124
+    ]
   },
   "last_error": null,
-  "last_seen_id": 806839,
+  "last_seen_id": 807124,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
