@@ -9889,12 +9889,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1580783651300311081",
-      "next_step": "Acompanhar em leitura enquanto o fire estiver ativo. Caso haja interrupção, ler run.json, claim e diário, reconciliar efeitos e continuar apenas a camada faltante. Auditar os 70 IDs para fechar e entregar só o saldo do mapa já publicado na origem, com as ressalvas visuais sem reedição. Cron sem postagem externa.",
+      "next_step": "O mesmo fire segue em execução; acompanhar sem outro writer. Em interrupção, revalidar run.json, claim e diário, retomar apenas fase faltante. Após os 70 IDs concluídos, executar auditoria integral e deixar o mapa final e cobertura pendente para a thread original; cron não posta.",
       "objective": "Tratar e arquivar as 70 imagens da Kelly no READY comum de SHEIN_US_EN, preservar os originais pelos mesmos IDs e entregar o mapa integral na origem.",
       "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
-      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 32/70 auditadas no permanente; 38 restantes nesse snapshot. partial-audit-32-2446119.json guarda mapa, raw nativo same-id, pares raw/clean, reservas e ready. somente quatro foram comunicadas na origem (1580788478331977829). batch e29d4c6f2147c841b363665a67bdad64 em complete mecânico com provas de tratamento; escritor canônico prossegue pelo mesmo request. geração ambígua antiga isolada e intocada.",
+      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 52/70 fontes consolidadas pelo executor canônico até 4b8b185d98ab2f4aad88cc0d55e34d04, com proofs de retenção nativa e pares raw/clean no índice; 18 ids ainda no upload manual nesse snapshot. auditoria independente mais recente partial-audit-32-2446119.json. somente quatro nomes já comunicados em 1580788478331977829. geração ambígua antiga preservada, sem dependência para o intake.",
       "thread_id": "1580783651300311081",
-      "updated_at": "2026-12-11T04:42:28+00:00"
+      "updated_at": "2026-12-11T05:23:21+00:00"
     },
     {
       "agent": "ares",
@@ -14498,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T04:42:28+00:00"
+  "updated_at": "2026-12-11T05:23:21+00:00"
 }
