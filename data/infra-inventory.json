@@ -78784,6 +78784,21 @@
         "/root/.hermes/profiles/ares/scripts/shein-status-confirmed-1580922778423529545.py": "9395a872659c6c5011fbc86d3a9cabfc2436a6614854dd357e2d9fabcd75b379",
         "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/queue/manual-takeovers/shein-1580373514584588329.json": "21074c8a67959dcfda31789571cb205dea86a83cba5987cd19aa489e1fb06009"
       }
+    },
+    {
+      "id": "ares-meta-ad-review-observation-1580928506328784899",
+      "type": "campaign_ops_policy",
+      "agent": "ares",
+      "authority_message_id": "1580928506328784899",
+      "updated_at": "2026-12-11T12:53:50.318410+00:00",
+      "scope": "Reprovação editorial é observação; Ares respeita recusa de escrita Meta, não altera anúncios e preserva gates técnicos.",
+      "verified": "Retomada da mesma coorte com nove writes status-only, 35 campanhas ACTIVE por GET, anúncios reprovados intactos; testes de recusa Meta, falha técnica e replay sem duplicação.",
+      "sha256": {
+        "/root/mgs-agent/data/ares/meta-ads/policies/meta-ad-review-observation-policy.json": "2dc0312e0fced3a1ef754bac4054a9fada39f7acd926be724d62f7993caa3787",
+        "/root/mgs-agent/scripts/ares_campaign_v3/meta_review_status_policy.py": "f62bc29b76d8ebc9d7f64f605bedb717eda3a639a04f3ef10eb3c659f3fb0e1c",
+        "/root/.hermes/profiles/ares/scripts/shein-status-confirmed-1580922778423529545.py": "00bb1bd57a2adf3e65fe27b2d971d3b2e82ab9668ad61be68ec79e1912b74d47",
+        "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580922778423529545/activation.json": "35fb46da9f9599ae3747a6083900d117890573a5c28849221a4d33516f60c3a5"
+      }
     }
   ],
   "profile_skill_references": [

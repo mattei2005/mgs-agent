@@ -16442,6 +16442,23 @@
       "updated_at": "2026-11-26T16:00:57+00:00"
     },
     {
+      "canonical_key": "ares.meta.ad-review.observation-only",
+      "canonical_source": "data/ares/meta-ads/policies/meta-ad-review-observation-policy.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-11T12:45:28.140000+00:00",
+      "id": "ares-meta-ad-review-observation-1580928506328784899",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Feedback editorial de anúncios Meta é informativo, não gate local",
+      "updated_at": "2026-12-11T12:53:08+00:00"
+    },
+    {
       "canonical_key": "creative-ops.readonly-pairs.shein-1569454008337301577",
       "canonical_source": "data/ares/creative-ops/30tb-archive/consumer-recovery-t_1b4f5263/approved-readonly-binding.json",
       "consumers": [
@@ -19486,5 +19503,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T12:33:27+00:00"
+  "updated_at": "2026-12-11T12:53:08+00:00"
 }

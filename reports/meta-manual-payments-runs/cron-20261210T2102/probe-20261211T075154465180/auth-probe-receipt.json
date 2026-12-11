@@ -1,0 +1,119 @@
+{
+  "operation": "6a7452c57f2324ef9fa0cf82",
+  "source_key": "native:zeus:2ee720363d7d:20261210T2102",
+  "mode": "probe_only",
+  "status": "auth_ready_for_next_authorized_retry_only",
+  "recorded_at_et": "2026-12-11T07:53:43.032599-05:00",
+  "capture_window_et": [
+    "2026-12-11T07:51:56.393782-05:00",
+    "2026-12-11T07:52:05.965800-05:00"
+  ],
+  "owner": "supervisor:2887266",
+  "authority_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/financial-validation.json",
+  "checkpoint_sha256": "6c2cf6f242ac52e6d70fb7e95efbe757fbfa7636451bb6d111bbe4d91190902c",
+  "pending_h_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_ids": [],
+  "already_published_h_ids": [
+    "1542257646409395"
+  ],
+  "already_published_h_original_times": [
+    "2026-12-10T21:07:34.954645-05:00"
+  ],
+  "partial_delivery_discord_get": {
+    "message_id": "1580770276533080165",
+    "http": 200,
+    "channel_id": "1563926766286803004"
+  },
+  "browser_window": {
+    "pid": 17252,
+    "window_id": 197698,
+    "minimized": false,
+    "chrome": true,
+    "meta": true,
+    "dialog": false
+  },
+  "profile_confirmed_by_ax": "Rodolfo",
+  "browser_binding_updated": false,
+  "accounts_url_visible_in_pixels": "https://business.facebook.com/latest/billing_hub/accounts/?business_id=155263197283282",
+  "native_dialog_candidates_pre_and_post": 0,
+  "authentication_challenge_observed": false,
+  "row_probe": {
+    "id": "2392553118185242",
+    "name": "Yolokfx-US-SHEIN-EN-09-G004",
+    "business_id": "155263197283282",
+    "outstanding_balance_literal": "$3,477.23",
+    "exact_row_ax_and_pixels": true,
+    "balance_header_pixels": "Outstanding balance",
+    "balance_header_literal_in_ax": false,
+    "ax_row_bounds": [
+      396,
+      629,
+      2095,
+      81
+    ],
+    "visual_row_crop": [
+      395,
+      625,
+      2095,
+      708
+    ],
+    "activation_or_publish_proof": false
+  },
+  "evidence_sha256": {
+    "preflight.json": "c0a7102cb7309a7f36e757ffbf6c6978068aa92436bab66f7d774e91d95f392e",
+    "postflight.json": "7b5107794513fed4ec52f98fa625c3060c027ab03a044ede2c58b72f73c3018d",
+    "surface.png": "d62a3d4bef4c7e9ba1f8c6c4e4d9d475afe17bd2adefe0a6f936f72dd21a5754",
+    "surface-elements.json": "e873930de741f9b22dcad000bd19b5a4f3e2e7a862c6de00522002babfd58d80"
+  },
+  "browser_inputs": 0,
+  "business_writes": 0,
+  "queue_writes": 0,
+  "business_work_complete": false
+}

@@ -19,6 +19,8 @@ Entrada vigente: arquivos diretamente em UPLOAD MANUAL no MGS; _PROCESSAMENTO é
 
 ## Pedidos naturais e modelos reutilizáveis
 
+- **Revisão editorial Meta é informativa:** leia `data/ares/meta-ads/policies/meta-ad-review-observation-policy.json`. Execute a ação explicitamente solicitada e autorizada mesmo se algum anúncio estiver reprovado; não suspenda, pause, altere anúncios, peça revisão ou troque criativo por conta própria por causa do feedback. Em ativação de campanha existente, diferencie status configurado do pai, revisão dos anúncios e entrega efetiva. Não tente contornar recusa real da Meta, nem afrouxe QA técnico ou outros gates. Esta precedência substitui receitas anteriores que vetavam o pedido somente por reprovação editorial.
+
 - Ao receber uma ordem de aguardar durante uma execução, interrompa as próximas mutações e registre a fronteira exata do mesmo pedido: etapas já aplicadas e relidas, etapas apenas preparadas e etapas ainda não iniciadas. Uma pausa após uma concessão de leitura não desfaz essa concessão nem autoriza terminar a inclusão no cron. Preserve os efeitos confirmados, sem rollback implícito, e responda brevemente com o que já ocorreu e o que permanece parado; retome somente após a nova instrução, reconciliando o estado antes de repetir qualquer etapa.
 - Para habilitar somente leitura de uma conta nova, use a receita `Reparar delegação de leitura de uma conta de anúncios` em `references/meta-facebook-login-for-business-token-selection.md`. Separe permissão do ativo, acesso com o token original e inclusão na rotina: cada camada tem seu próprio readback, e a primeira não comprova as seguintes.
 
