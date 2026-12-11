@@ -9888,6 +9888,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-creative-intake-1580783651300311081",
+      "next_step": "Validar registro canônico, aplicar no mesmo pedido e executar os blocos de quatro via monitor/claim/stage/complete; auditar e publicar mapa na origem.",
+      "objective": "Tratar e arquivar as 70 imagens de Kelly, US SHEIN EN, no READY comum e preservar originais por mesmo ID.",
+      "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
+      "state": "origem humana validada; 70 ids estáveis, formato, bytes e qa local aprovados; registro em dry-run; c3d literal sinalizado em 10 imagens.",
+      "thread_id": "1580783651300311081",
+      "updated_at": "2026-12-11T03:15:30+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-creative-intake-kelly-car-br-br-1546318260742389810",
       "next_step": "Kelly revisa/usa o lote. Assets permanecem RESERVADO_PELO_GESTOR e ares_eligible=false até liberação expressa ou conciliação Meta × Drive suficiente.",
       "objective": "Tratar os criativos enviados por Kelly em UPLOAD MANUAL para CAR_BR_BR, preservando lineage, READY/LEGACY e reserva fail-closed.",
@@ -14488,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T02:16:28+00:00"
+  "updated_at": "2026-12-11T03:15:30+00:00"
 }
