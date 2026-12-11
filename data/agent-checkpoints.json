@@ -6474,22 +6474,22 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622472921874677",
-      "next_step": "Obter confirmação delimitada para encerrar somente a coordenação do predecessor sem tocar nos IDs, QA, ativos ou reservas; depois retomar mesmos pedidos e horários pela rota homologada.",
-      "objective": "Yolokfx Conta 08: US$40/dia e ativação de 15 campanhas",
+      "next_step": "Obter autorização específica para encerrar apenas a coordenação de 206–215 e validar transição suportada com a fase real; não limpar lease nem retomar o predecessor com writes. Retomar ambos os pedidos originais sob lane única, com checagem live de aptidão e horário; se o horário corrigido vencer, não deslocar sem instrução.",
+      "objective": "Yolokfx Conta 08: 15 campanhas a US$ 40/dia; ativação solicitada para 2026-12-11T00:00:00-05:00 (America/New_York)",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622472921874677/activation.json",
-      "state": "bloqueado pela coordenação pendente do lote 206–215. 15 campanhas lidas, 5 sem rota apta; zero alterações na meta e no agendador.",
+      "state": "horário original 2026-12-10t11:29:24.090000-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 40/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-10T16:39:41+00:00"
+      "updated_at": "2026-12-11T01:43:49+00:00"
     },
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1580622628279029769",
-      "next_step": "Obter confirmação delimitada para encerrar somente a coordenação do predecessor sem tocar nos IDs, QA, ativos ou reservas; depois retomar mesmos pedidos e horários pela rota homologada.",
-      "objective": "Yolokfx Conta 08: US$45/dia e ativação de 20 campanhas",
+      "next_step": "Obter autorização específica para encerrar apenas a coordenação de 206–215 e validar transição suportada com a fase real; não limpar lease nem retomar o predecessor com writes. Retomar ambos os pedidos originais sob lane única, com checagem live de aptidão e horário; se o horário corrigido vencer, não deslocar sem instrução.",
+      "objective": "Yolokfx Conta 08: 20 campanhas a US$ 45/dia; ativação solicitada para 2026-12-11T00:00:00-05:00 (America/New_York)",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1580622628279029769/activation.json",
-      "state": "bloqueado pela coordenação pendente do lote 206–215. 20 campanhas lidas, 3 sem rota apta; zero alterações na meta e no agendador.",
+      "state": "horário original 2026-12-11t00:30:00-05:00 supersedido unicamente no pedido para 2026-12-11t00:00:00-05:00, confirmado por nicolas (correção 1580760386557317141, delimitação 1580760618506395802, confirmação 1580761652826218567). coorte original e us$ 45/dia preservados. sem write meta nem agendamento; bloqueado pelo predecessor 206–215 (shein-1580373514584588329, activation_pending). horário antigo preservado no journal bloqueado como histórico, não executável.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-10T16:40:27+00:00"
+      "updated_at": "2026-12-11T01:43:49+00:00"
     },
     {
       "agent": "zeus",
@@ -14488,5 +14488,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T01:30:58+00:00"
+  "updated_at": "2026-12-11T01:43:49+00:00"
 }
