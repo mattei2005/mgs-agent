@@ -47,11 +47,11 @@ Admin UX do `MGS Chat Funnels`: o campo `Modelo de oferta` deve aparecer antes d
 
 `wantabrand.com` usa monetização MonetizeMore/M2/PubGuru, não o wrapper padrão JBF/Ciro. Para pedidos futuros nesse site:
 
-- Escopo deve ser somente `/home/runcloud2/webapps/wantabrand/wp-content/plugins/mgs-chat-funnels/`; não aplicar rollout para outros sites.
+- Para operações no plugin de chat, limite a escrita a `/home/runcloud2/webapps/wantabrand/wp-content/plugins/mgs-chat-funnels/`; não aplicar rollout para outros sites. Um pedido separado sobre artigo segue o escopo da URL autorizada e a referência do provedor abaixo.
 - Se Rodolfo pedir algo para “todos os sites”, “todos os plugins”, “todos os chats”, “todos os funis”, “rollout geral” ou equivalente que possa mexer em chat/anúncio/plugin, parar e perguntar explicitamente se Wantabrand deve ser incluído ou excluído. Não assumir que “todos” inclui Wantabrand.
 - Configs do chat devem usar `ad_provider: "m2"`, `ad_company: "monetizemore"`, `ad_domain: ""`.
 - Em modo M2, remover/não carregar `https://assets.jbfdigital.com.br/...builder.js` pelo plugin.
-- Wantabrand/M2 deve carregar explicitamente o loader PubGuru no `<head>` das rotas do chat: `<script type="text/javascript" async src="https://c.pubguru.net/pg.wantabrand.js"></script>`.
+- Para a ordem de carregamento do PubGuru e o vínculo do botão de Rewarded, siga `references/wantabrand-m2-monetizemore-chat-ads.md`; não copie o loader do chat para o artigo.
 - Não deixar fallback JBF/JBFTag visível no código-fonte público do wantabrand: remover referências a `jbf`, `jbftag`, `showRewardedAds`, `requestRewardAds` e `assets.jbfdigital` das rotas públicas M2. `gpt.js`/`securepubads` podem aparecer em runtime como dependência carregada pelo próprio PubGuru, não pelo plugin MGS.
 - Para o bloco inline “topo” no meio do chat, usar `<pubguru data-pg-ad="wantabrand_mob_top"></pubguru>` em mobile e `<pubguru data-pg-ad="wantabrand_desk_top"></pubguru>` em desktop. Inserir após a resposta da pergunta de valor/amount.
 - **Não chamar `window.onInfinitePostLoaded()` no branch M2/PubGuru do bloco topo.** Essa chamada disparou interstitial cedo. Registrar o tag escolhido via `window.pga.adunitManager.defineObserveredNode(adSlot)` quando disponível, de forma assíncrona e protegida por `try/catch`.

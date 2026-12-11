@@ -55,7 +55,7 @@ When the operator asks only to certify an existing credential route, keep the ha
 
 For a direct cache-purge request from Rodolfo, loading this skill completes the procedural lookup. Execute from this documented procedure immediately; do **not** search the repository for Cloudflare scripts, reopen `AGENT.md`, or run broad confirmation-rule searches when the request and zone scope are already clear.
 
-Decide the scope from the literal target before further discovery: a full URL with a specific path means purge that URL only, including its trailing slash and any supplied query. Resolving the parent zone is credential/endpoint routing, not permission to purge the entire zone. Then verify the token and exact zone, purge, check the public URL, and append and read back the audit event. Search other files only when scope is unclear, this procedure is insufficient, the API fails, or Rodolfo requests an investigation.
+Decide the scope from the literal target before further discovery: a full URL with a specific path means purge that exact URL, including trailing slash and query. A request for the whole **site** means its hostname plus an alias only if its redirect or equivalence is verified; it does not authorize clearing the whole zone or sibling subdomains. Resolving the parent zone is credential/endpoint routing, not permission to purge it. For a site-wide refresh spanning WordPress and Cloudflare, refresh and verify the origin first so the edge cannot refill from stale application cache. Then verify the token and exact zone, purge, check public delivery, and append and read back the audit event. Search other files only when scope is unclear, this procedure is insufficient, the API fails, or Rodolfo requests an investigation.
 
 ## Credential Source
 
@@ -133,7 +133,7 @@ For either subdomain, `purge_everything` clears the complete `topfeed.fun` zone,
 
 ## Cache Purge Procedure
 
-Use `POST /client/v4/zones/{zone_id}/purge_cache`. For specific URLs, send `{"files":["<exact URL>"]}`. Use `{"purge_everything":true}` only for an authorized whole-zone purge.
+Use `POST /client/v4/zones/{zone_id}/purge_cache` with one selector: `{"files":["<exact URL>"]}` for URLs, `{"hosts":["<verified hostname>"]}` for the whole site, or `{"purge_everything":true}` only for an authorized whole-zone purge. Group only verified aliases of the same authorized site with `hosts`; never fall back to a zone-wide purge if hostname purge fails. See [Cloudflare purge API](https://developers.cloudflare.com/api/resources/cache/methods/purge/).
 
 Operational steps:
 
@@ -155,11 +155,11 @@ Operational steps:
    - Exclude secrets and full token values.
 6. Report concise final status in Discord.
 
-## Verificação do purge seletivo de páginas e assets
+## Verificação do purge de páginas e assets
 
-1. Preserve a URL pedida. Para assets que o navegador precisa atualizar, extraia do HTML a variante realmente carregada: o bare path não comprova a invalidação de `?ver=...`. Não adivinhe parâmetros ou amplie para a zona toda.
-2. Faça GET da mesma URL e registre HTTP e `CF-Cache-Status`. `DYNAMIC` não é `MISS`: a API pode ter aceitado a invalidação sem que a página estivesse em cache na borda. Não repita o purge para forçar `MISS`.
-3. Quando houver origem conhecida e acessível, compare o conteúdo entregue com a mesma URL usando `curl --compressed` nas duas leituras, acrescentando `--resolve <host>:443:<ip-da-origem>` só no GET de origem. Preserve host, caminho, User-Agent e validação TLS. Compare os corpos descomprimidos: codecs diferentes no edge e na origem podem produzir hashes brutos diferentes sem que exista conteúdo antigo. Se houver transformação comprovada no edge, isole-a em vez de declarar igualdade bruta.
+1. Preserve a URL pedida. Para assets que o navegador precisa atualizar, extraia do HTML a variante realmente carregada: o bare path não comprova a invalidação de `?ver=...`. Num purge por hostname, escolha antes um asset do mesmo host em `HIT` e anote `Age`; ele é um canário melhor do que HTML `DYNAMIC`.
+2. Faça GET do mesmo canário e das páginas representativas, registrando HTTP e `CF-Cache-Status`. Confirme `HIT` → `MISS` ou `EXPIRED` quando houver tiered cache; se o objeto já estiver aquecido, registre a idade observada sem afirmar `MISS`. `DYNAMIC` não comprova remoção de objeto da borda. Não repita o purge para forçar `MISS`.
+3. Quando houver origem conhecida e acessível, compare `curl --compressed` público com `curl --compressed --resolve <host>:443:<ip-da-origem>` mantendo host, URL, User-Agent e validação TLS. Se a origem usar Cloudflare Origin CA, use a cadeia oficial aplicável ou faça readback dos novos arquivos no servidor mais GET público; não use `-k` nem trate a rejeição da CA do cliente como queda do site. Compare corpos descomprimidos e isole transformações comprovadas da borda.
 4. Faça canário em navegador quando o resultado depender de assets com cache keys distintas ou da experiência renderizada. No pedido de uma única URL, responda em uma ou duas frases: o endereço limpo, o que o GET confirmou e qualquer limitação material. Não confunda sucesso da API com prova do conteúdo entregue.
 
 ## Minimal Python Pattern

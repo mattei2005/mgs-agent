@@ -51,6 +51,8 @@ Record without guessing:
 - known correct network code, when confirmed by AdOps;
 - whether the request is read-only diagnosis or includes a production change.
 
+Before activating an ad plugin to address missing ads, resolve the exact WordPress home and read `wp --path=<webroot> plugin get <slug> --fields=name,status,version --format=json`. If it is already active, leave it untouched and sample the exact article in a fresh mobile session with representative campaign parameters and a full scroll. Classify each format by declaration, request, response and visibility; an active plugin, a visible top ad and an interstitial response still do not prove the Rewarded format was requested.
+
 A disabled or stored Ad Inserter block is **not** proof that a site is off the legacy network. Before classifying a publisher as clean, traverse representative homepage → REC/article → real P1/apply destination on desktop and mobile, then inspect the selected builder, `window.wrapper.config.general.networkCode`, configured slot IDs, live GPT slots, and `iu_parts`. Source/country-specific JBF builders can still select the legacy GAM even when `scr.actview.net` is absent and the old WordPress block is disabled.
 
 If the network ownership is not publicly provable, ask AdOps/Rodolfo for the exact network code or a GAM screenshot. Do not infer ownership solely from `ads.txt`.
@@ -71,8 +73,8 @@ For each target/device:
 
 1. Create a fresh isolated browser context.
 2. Disable and clear browser cache through CDP.
-3. Before navigation, set `localStorage.setItem('jbf_deb', '1')`.
-4. Add `?dfpdeb` to the URL.
+3. Before navigation, enable only the diagnosed provider's documented debug mode when needed. For JBF this can include `localStorage.setItem('jbf_deb', '1')`.
+4. Use the exact campaign URL first; use a separate diagnostic URL if adding a provider flag such as JBF's `dfpdeb`. Preserve the original query because targeting may depend on it.
 5. Wait for GPT/wrapper initialization.
 6. Scroll the entire page slowly to trigger lazy slots; wait again.
 7. Test homepage plus representative content pages.
@@ -172,7 +174,7 @@ If the agent proposes the cutover, obtain authorization before writing productio
 3. Canary one site only.
 4. Change only the builder selector/URL. When the generic builder is the validated current artifact, the minimal theme patch is to keep tags/source/country globals but set the script URL from the generic rules base (for example, `$builderUrl = $rulesUrl . ".builder.js";`) instead of appending source/country suffixes.
 5. Run PHP lint with the privilege that can actually read the RunCloud theme file; an unprivileged `php -l` failure is not a code failure. Read back the post-change hash and exact marker.
-6. Clear WP Fastest Cache with `wp --path=<root> fastest-cache clear all --allow-root` under the applicable authorization/deletion policy.
+6. Refresh only the authorized serving cache after checking evidence of stale output. Use the reversible WordPress procedure in `wp-plugin-mass-operation` when a site-wide refresh is authorized; do not turn a provider-side targeting issue or a single-URL change into a full-site purge.
 7. Validate public bare, source-tagged and cache-busted HTML plus desktop/mobile:
    - only the intended generic builder is selected;
    - expected network code;
@@ -205,7 +207,7 @@ Lead with:
 5. **Per-site action ledger** — when several sites were audited, state for each one whether the action was read-only, a Cloudflare zone purge, an origin full-page-cache purge, or an exact config/file edit. Do not let a grouped audit imply that every listed site was modified.
 6. **One next gate** — exact canary/rollback scope when needed.
 
-For comparable identifiers, use one compact monospaced block rather than multiple fragmented tables. Do not overstate “fully migrated” until production slots and requests use the intended network after cache clearing. Lead binary clarification questions with the current state first: if remediation already completed, say that both targets are now clean before explaining what was wrong beforehand.
+For comparable identifiers, use one compact monospaced block rather than multiple fragmented tables. Do not overstate “fully migrated” until production slots and requests use the intended network after cache clearing. Lead binary clarification questions with the current state first. When asked for source code to forward to AdOps, say first what was changed in production, if anything. Label each minimal, exact excerpt as live page HTML, provider-served configuration, or local-only test; identify existing unrelated routes as preexisting and why they appear before showing them. End with the exact URL/format and the one action needed from the provider, not a snippet that could be mistaken for deployment.
 
 ## Pitfalls
 
@@ -233,7 +235,7 @@ For comparable identifiers, use one compact monospaced block rather than multipl
 ## Verification checklist
 
 - [ ] Fresh no-cache contexts used
-- [ ] `jbf_deb` and `dfpdeb` enabled before load
+- [ ] Exact campaign URL checked; any provider-specific debug probes performed separately
 - [ ] Representative content routes and full scroll tested
 - [ ] Actual pointer clicks used and `target="_blank"` tabs followed
 - [ ] Rewarded/vignette gates completed or closed and lazy slots rechecked

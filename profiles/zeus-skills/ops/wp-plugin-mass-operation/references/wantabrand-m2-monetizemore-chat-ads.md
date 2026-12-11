@@ -1,11 +1,11 @@
 # Wantabrand — MonetizeMore/M2 chat ads
 
-Use this when operating or explaining ad triggers for `wantabrand.com` chat funnels.
+Use this when operating or explaining MonetizeMore/PubGuru triggers for `wantabrand.com` chats or an explicitly authorized exact article URL. The chat behavior below does not automatically transfer to articles.
 
 ## Durable facts
 
 - `wantabrand.com` is a MonetizeMore/M2 implementation, not the standard JBF/Ciro wrapper flow.
-- Scope changes must stay limited to `/home/runcloud2/webapps/wantabrand/wp-content/plugins/mgs-chat-funnels/` unless Rodolfo explicitly asks for a rollout.
+- For chat-plugin changes, limit writes to `/home/runcloud2/webapps/wantabrand/wp-content/plugins/mgs-chat-funnels/` unless explicitly authorized otherwise. For article work, use the separately approved exact URL; do not modify the chats, quiz, or vendor dashboard by inference.
 - **Never replicate Wantabrand ad implementation to any other site by default.** Rodolfo confirmed Wantabrand is the only MGS site in the M2/MonetizeMore network with this plugin ad configuration. Any request to edit another site's chat/plugin must start from that site's own provider/config, not from Wantabrand's M2/PubGuru branch.
 - If Rodolfo asks for a change to **all sites**, **all chat plugins**, **all funnels**, **mass rollout**, or any broad/multi-site plugin operation that could touch chat/ad behavior, pause and explicitly ask whether Wantabrand should be included or excluded. Do not assume broad wording includes Wantabrand, because he may ask "all" by mistake.
 - The visual chat ad pattern must remain the same as the other MGS chats, but the implementation/provider is exclusive: standard chats use JBF/Ciro; Wantabrand uses M2/PubGuru.
@@ -45,10 +45,10 @@ Important correction: the Bloco do Topo does **not** appear "on the value questi
 
 ## PubGuru loader
 
-Wantabrand/M2 chat routes should load PubGuru explicitly:
+Chat routes with a `.pg-rewarded` trigger rendered in the initial HTML load PubGuru once with `defer`, so the DOM is parsed before the initial scan. On an article, read the existing loader before proposing a change; do not duplicate it or change the loader for unrelated routes.
 
 ```html
-<script type="text/javascript" async src="https://c.pubguru.net/pg.wantabrand.js"></script>
+<script type="text/javascript" defer src="https://c.pubguru.net/pg.wantabrand.js"></script>
 ```
 
 `gpt.js`/`securepubads` may appear at runtime as dependencies loaded by PubGuru. Do not treat that as MGS/JBF code if the source loader is PubGuru.
@@ -70,6 +70,10 @@ Main gate CTA:
 ```html
 <button id="aq-cta" class="pg-rewarded">TRANSFERIR PARA ESPECIALISTA →</button>
 ```
+
+## Extending an M2 Rewarded unit to an exact article URL
+
+Treat unit creation/availability, the provider's published URL targeting, frontend binding and actual ad fill as separate gates. Do not copy a chat's trigger or override PubGuru just because the same unit code exists. Read the actual loader served on the article (bare and one no-cache/busted check) and read back `window.pgDomain.rewardedAllowedUrls` and applicable URL rules in a fresh browser. A matching path in a vendor dashboard is not sufficient if the publicly loaded config still restricts the feature to other paths. A button with `.pg-rewarded` must exist before PubGuru scans the document; validate binding (`data-google-rewarded`), the exact GPT unit/request and an explicitly opted-in browser flow. If the path is absent, a local-only injected static button can prove the missing binding without production changes: preserve the vendor script, confirm the button rendered and the loader responded, then read the bound attribute and slots. Ask M2 to publish an exact path match that accepts campaign query parameters, or provide its official standalone integration for that URL. Do not patch the allowlist client-side, add another loader, use quiz Yes/No as ad consent, or disable Traffic Cop to make the test pass.
 
 ## Bloco do Topo inside the chat
 

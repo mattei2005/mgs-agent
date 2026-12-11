@@ -220,6 +220,12 @@ Resultado do trabalho iniciado sob esta mensagem: lote `STORAGE-REPORTS-15809297
 
 Próximo gate: confirmação específica para executar esse lote, revalidar ausência/preservação/Git/espaço e entregar já a etapa seguinte do saneamento. A reconciliação das famílias remanescentes está no mesmo pacote; ainda não certifica todos os bytes como necessários nem a limpeza integral concluída. Nenhum executor background e nenhuma prevenção automática ativada.
 
+### Lote1669 executado — confirmação `1580937596769538173`
+
+Rodolfo confirmou literalmente **sim** à proposta `1580937251335045191` na origem; releitura nativa validada. Execução única do manifesto `ede47a6fb014356a80a4c3e2664dd30866bb1c9c491b7ce43a09ccde1f01fdab`. **Supersede a pendência do lote1669 acima; jamais repetir apply.** 1669 arquivos ausentes, journals exatos, 4686 complementos íntegros, 1669 blobs recuperados após remoção e mesmos PIDs dos agentes. Espaço observado: 2338578432 bytes (2.1780 GiB). Fonte `reports/storage-reports-execution-1580937596769538173.md`.
+
+Próxima etapa, sem reabrir lotes: Qualificar em leitura um único conjunto dos ambientes de teste locais remanescentes do Financeiro e da Atena, por recibo de fechamento, leitores e evidência protegida; sem backups produtivos, caches, servidor remoto, bloqueio da Atena ou exclusão. Voltar somente com alvos exatos para confirmação ou veredito explícito de preservação. Configurar a prevenção apenas após encerrar saneamento. Saneamento global ainda aberto; nenhum worker background, bloqueio de agentes, atuação financeira ou limpeza automática.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

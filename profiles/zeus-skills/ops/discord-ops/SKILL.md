@@ -33,6 +33,14 @@ Quando o pedido combinar parar um monitor e apagar mensagens, interrompa primeir
 
 Resolva o ID e confirme a finalidade pelo histórico e pelos consumidores atuais antes de recomendar exclusão. Obtenha a confirmação crítica do alvo e da perda de histórico; se Rodolfo dispensar explicitamente o backup nessa confirmação, respeite a dispensa somente para esse alvo, registre-a e execute sem exportação nem nova rodada de aprovação. Não transforme a dispensa pontual em política geral sem backup. Preserve o canal sucessor e não altere permissões, rotas ou reinicie gateways sem dependência comprovada. Receita de inventário, DELETE e readback: `references/route-pack-09.md`, seção **Exclusão de canal redundante**.
 
+## Criar canais e threads fixas
+
+Se Rodolfo pedir para confirmar o entendimento antes de aplicar, devolva na origem a categoria, os nomes, a contagem e o que fica fora do escopo. Não faça escritas nesse turno; execute quando ele confirmar a criação daquele mesmo plano, sem pedir um terceiro OK por rotina. Preserve os títulos manuais e não acrescente threads que aparecem só no exemplo.
+
+Use o exemplo como modelo de organização, não como autorização para copiar a audiência. Para canais privados novos, confirme a audiência do destino e não herde cargos da categoria nem altere canais existentes. Criar a estrutura não vincula contas, habilita o bot ou muda entregas automáticas. Na entrega, informe a contagem verificada, links agrupados por canal, quem tem acesso e o que não foi ativado.
+
+Receita de criação, retomada e validação: `references/route-pack-09.md`, seção **Estrutura fixa em lote: canais privados com threads por conta**.
+
 ## Habilitar respostas em canais compartilhados
 
 Ao criar ou habilitar um canal compartilhado:

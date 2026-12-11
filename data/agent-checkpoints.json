@@ -6584,12 +6584,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Próximo gate1669/3.6875GiB emSTORAGE-REPORTS-1580929758554751148;aguardar confirmação exata,executar/validar e já entregar próxima etapa restante,sem pergunta decontinuidade.26famílias/652leitoressem drift;19Atena e12financeiro continuam ausentes. Recuperações/stages/QA remanescentes não certificados descartáveis;reutilizar matriz,não refazer lotes. Cachespausados;nenhum bloqueioAtena;configurar prevenção somente após saneamento. Semworkerbackground.",
-      "objective": "Concluir saneamento cumulativo e entregar próxima decisão em cada etapa; prevenção somente depois",
-      "source": "reports/storage-reports-gate-1580929758554751148.md",
-      "state": "report_lot_1669_prepared_global_cleanup_still_open",
+      "next_step": "Qualificar em leitura um único conjunto dos ambientes de teste locais remanescentes do Financeiro e da Atena, por recibo de fechamento, leitores e evidência protegida; sem backups produtivos, caches, servidor remoto, bloqueio da Atena ou exclusão. Voltar somente com alvos exatos para confirmação ou veredito explícito de preservação. Configurar a prevenção apenas após encerrar saneamento.",
+      "objective": "Concluir o saneamento cumulativo antes da configuração automática",
+      "source": "reports/storage-reports-execution-1580937596769538173.md",
+      "state": "report_lot_1669_closed_test_environments_next",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T13:16:41+00:00"
+      "updated_at": "2026-12-11T13:29:06+00:00"
     },
     {
       "agent": "zeus",
@@ -6674,12 +6674,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-REPORTS-1580929758554751148",
-      "next_step": "Confirmar lote1669 (1657PNG H+12snapshotsJSON),3.6875GiB estimados;manifesto ede47a6fb014356a80a4c3e2664dd30866bb1c9c491b7ce43a09ccde1f01fdab.16testes/1669Git/39Hcorrentes/4686complementosPASS. Depois aplicar uma vez com lockfinanceiro e pausaautocommit,validar post,governança,retomarautocommit e conferir range remoto. Não executar sem resposta nova;mensagem1580929758554751148 é preparo. Paipendente;sem prevenção/background.",
-      "objective": "Retirar apenas expansões antigas de relatórios concluídos mantendo recuperação Git e provas atuais",
-      "source": "reports/storage-reports-gate-1580929758554751148.md",
-      "state": "prepared_validated_awaiting_exact_confirmation",
+      "next_step": "Lote executado e validado; NUNCA REPLAY. Fechamento Git em recibo separado. Nenhuma ação humana pendente neste lote.",
+      "objective": "Excluir somente 1669 expansões históricas, preservando recuperação e operação",
+      "source": "reports/storage-reports-execution-1580937596769538173.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T13:16:41+00:00"
+      "updated_at": "2026-12-11T13:29:05+00:00"
     },
     {
       "agent": "zeus",
@@ -12279,12 +12279,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Consumidor de continuidade existente: retomar somente H faltante após 2026-12-10T21:26:28.857135-05:00, sob lease, provas da mesma aba e readback. Não repetir camadas publicadas. Próximo tick nativo inalterado 2026-12-11T08:02:00-05:00.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-11T14:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T2102/financial-validation.json",
-      "state": "rodada 2026-12-10t21:02:00-05:00 parcial validada: 56 contas com métricas e invoices atualizadas, 1 h novo, 38 h históricos preservados. chrome pc1/accounts: erro técnico e navegação sem confirmação, sem gate de autenticação. nenhuma pendência de evento d. abas congeladas intactas; nenhum pagamento ou mudança de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T0802/financial-validation.json",
+      "state": "rodada agendada 2026-12-11t08:02:00-05:00 validada: 56 contas ativas, 39 h, 0 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-11T02:16:28+00:00"
+      "updated_at": "2026-12-11T13:21:56+00:00"
     },
     {
       "agent": "zeus",
@@ -14538,5 +14538,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T13:18:47+00:00"
+  "updated_at": "2026-12-11T13:29:06+00:00"
 }

@@ -27,6 +27,14 @@ sudo python3 -c 'import glob; print(chr(10).join(glob.glob("/home/runcloud*/weba
 
 Documentação: https://runcloud.io/docs/api/v3/api-8617098.
 
+## Renovar o cache inteiro de um WordPress sem apagar arquivos
+
+1. Confirme a instalação e o plugin com `sudo -u <owner> wp --path=<webroot> --skip-plugins --skip-themes option get home` e `wp ... plugin get wp-fastest-cache --fields=name,status,version --format=json`. Inventarie os caches efetivamente ativos. No WP Fastest Cache, confirme separadamente `wp-content/cache/all` e `wp-content/cache/wpfc-minified`: mover só o HTML não renova os assets gerados. Não trate uma rota estática física, `advanced-cache.php`, `.htaccess`, uploads ou um cache compartilhado como cópia descartável.
+2. Antes de mover, registre `realpath`, owner, modo, dispositivo, inodes e manifesto das árvores exatas; recuse symlinks e arquivos de terceiros. Registre hashes dos arquivos de controle. Use o usuário do webapp, lock exclusivo e backup privado fora do webroot no mesmo filesystem. Não limpe a árvore genérica `wp-content/cache` nem dispare um comando que apaga arquivos sem a confirmação correspondente.
+3. Prepare diretórios vazios com o mesmo owner/modo e teste `renameat2(..., RENAME_EXCHANGE)` em duas pastas privadas no mesmo filesystem. Troque cada árvore gerada por um diretório vazio num rename atômico; o inode antigo deve ir para o backup e o novo ficar no caminho público. Guarde os inodes, a contagem arquivada e quais trocas aconteceram. Se a troca falhar parcialmente, reverta apenas as trocas confirmadas, em ordem inversa e após conferir os inodes. Não faça uma segunda rotação cegamente após um retorno ambíguo.
+4. Faça GETs canônicos de home, artigo, sitemap e rota estática de controle; confira que home e artigo regeneram as cópias na origem. Extraia as URLs de CSS/JS do HTML novo e teste cada asset referenciado, não as versões antigas. Se estilos ou rotas regredirem, recupere as duas árvores com a troca inversa, preserve as amostras e valide novamente. Não expire o CDN enquanto a origem estiver inválida.
+5. Quando o pedido incluir a borda, execute a purga por hostname pela skill `cloudflare-operations` só depois do canário WordPress. Revalide HTTP, HTML e assets públicos, confirme conteúdo/arquivos de controle intactos e registre cada camada separadamente. Se o problema original estiver em um script hospedado por terceiro, releia a configuração desse fornecedor; a limpeza do site não altera regras publicadas em outro host.
+
 ## Migração de SpeedyCache para W3 Total Cache em Nginx
 
 - Trate SpeedyCache + SpeedyCache Pro como uma unidade: faça backup de banco, plugins, `wp-config.php`, `advanced-cache.php`, `wp-content/cache/speedycache` e `wp-content/speedycache-config`; desative Pro antes do base e execute os hooks de desinstalação antes de limpar resíduos.

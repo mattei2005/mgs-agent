@@ -28,7 +28,7 @@ O plugin canônico é `mgs-direct-quiz`. Ele serve landings WordPress por gestor
 - Sem pixel, Facebook event, data layer ou configuração de campanha.
 - Cada landing define o idioma público de forma explícita (`en` ou `es`); país não deve ser usado como inferência de idioma. O idioma controla `lang`, rótulos fixos, links jurídicos, disclaimer padrão e copyright, preservando configurações antigas em inglês.
 - O evento do Facebook pertence ao artigo/REC de destino.
-- A landing apenas renderiza o visual e encaminha os CTAs ao artigo.
+- A landing apenas renderiza o visual e encaminha os CTAs ao artigo. Mantenha a quiz sem anúncios, loaders ou gates de monetização; valide isso na rota pública. Quando houver pedido separado de Rewarded, diagnostique no REC com `publisher-ad-stack-diagnostics`. O Yes/No da quiz não é consentimento para anúncio.
 - Preservar todos os parâmetros recebidos; parâmetros já fixados no destino vencem e aparecem uma vez.
 - `utm_campaign` e `utm_adgroup` são definidos na criação da campanha no Facebook, nunca gerados pelo plugin.
 - Rotas inexistentes devem retornar HTTP 404 real.
