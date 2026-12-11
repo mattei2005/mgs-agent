@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "zeus-growpowerhub-disclaimer-1580738526993973249",
+      "agent": "zeus",
+      "type": "wordpress_exact_landing_style_change",
+      "status": "public_validated",
+      "request_message_id": "1580738526993973249",
+      "thread_id": "1580731285427585184",
+      "url": "https://growpowerhub.com/quiz/us/sh2-g003/",
+      "source": "plugins/mgs-direct-quiz/templates/landing.php",
+      "source_sha256": "0355a77a77771f50bca8832ca9085f4e03e684641e84383700eaa95cbbc2b0b2",
+      "static_html_sha256": "ed3a60ff34d88558d60c80f57c230da023e9b88f285deec34f67375b7b50547b",
+      "rollback": "MatteiInc03JBF:/home/runcloud/backups/growpowerhub-font-1580738526993973249",
+      "validation": "Public HTTP 200; 8px computed at 320 and 390 CSS px; G002 still 12px; exact style-only public delta; all 11 other static files and WP option hash unchanged.",
+      "skill_reference": "landing-page-shein (Zeus runtime), Edição de copy em rotas estáticas e cache",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1580739835776344225"
+    },
+    {
       "id": "HERMES-WATCHDOG-2142eb1a6c9d74ad9314796d",
       "agent": "zeus",
       "type": "watchdog_test_fixture_and_exact_native_acceptance",

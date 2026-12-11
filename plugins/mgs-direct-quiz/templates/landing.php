@@ -84,7 +84,7 @@ $disclaimer_text = trim( (string) ( $item['disclaimer_text'] ?? '' ) ) ?: $defau
 <?php if ( ! empty( $item['noindex'] ) ) : ?><meta name="robots" content="noindex,nofollow"><?php endif; ?>
 <link rel="stylesheet" href="<?php echo esc_url( $asset_base . 'assets/direct-quiz.css?v=' . MGS_DQ_VERSION ); ?>">
 <?php if ( 'lp2' === $layout ) : ?>
-<style>.mgs-dq-lp2 .mgs-dq-footer-disclaimer{margin:10px auto 0;max-width:44ch;color:#535e58;font-size:.75rem;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}</style>
+<style>.mgs-dq-lp2 .mgs-dq-footer-disclaimer{margin:10px auto 0;max-width:44ch;color:#535e58;font-size:<?php echo ( 'us' === $country && 'sh2-g003' === ( $item['slug'] ?? '' ) && 'growpowerhub.com' === wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ) ? '8px' : '.75rem'; ?>;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}</style>
 <?php endif; ?>
 </head>
 <body class="mgs-dq-body mgs-dq-<?php echo esc_attr( $layout ); ?>" data-model="<?php echo esc_attr( $layout ); ?>" data-manager="<?php echo esc_attr( (string) ( $item['manager_code'] ?? '' ) ); ?>">
