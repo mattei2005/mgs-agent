@@ -2463,12 +2463,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1581094123077898282",
-      "next_step": "Publicar com journal nas sete threads, reler cada parte e resumo posterior, arquivar evidências",
+      "next_step": "Nenhuma pendência deste pedido; não reenviar nem alterar recorrência",
       "objective": "Entregar sete Intradays SHEIN G006 nas threads vinculadas com resumo financeiro ao final, sem alterar campanhas ou agendas",
-      "source": "discord:1185714635991679006/1567162580273729629/1581094123077898282",
-      "state": "fontes atuais, cobertura, layout e resumos validados para sete contas; entrega ainda não iniciada",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1581094123077898282/final-reconciliation.json",
+      "state": "concluído: 7 intradays e 7 resumos posteriores; 39 mensagens conferidas por get; 72 campanhas no recorte e 260 evidências arquivadas e verificadas; zero writes meta",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-11T23:46:35+00:00"
+      "updated_at": "2026-12-11T23:48:09+00:00"
     },
     {
       "agent": "ares",
@@ -14738,5 +14738,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T23:46:35+00:00"
+  "updated_at": "2026-12-11T23:48:09+00:00"
 }
