@@ -20,6 +20,7 @@ ARTIFACTS = {'.gitignore', 'tests/test_auto_commit_sensitive_paths.py',
              'scripts/mgs_automation_supervisor.py', 'tests/test_autopush_rollback_continuity.py'}
 EGGBEV_KEY = '0eb3dc473b1fa2029f9cc6a5'
 EGGBEV_ALERT = '1581029349501435937'
+EGGBEV_MONITOR_SLOT = '2026-12-11T14:41:00-05:00'
 EGGBEV_ROLLBACK = ('data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/'
                    'zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py')
 RECOVERIES = {
@@ -27,6 +28,29 @@ RECOVERIES = {
     EGGBEV_KEY: (EGGBEV_ALERT, EGGBEV_ROLLBACK,
                  'b94c06ac0f7077b0e706bfcd4346956eaaf5763a28c512ccb421478fda04b51e'),
 }
+
+
+def eggbev_notice_id(request, collection, source_at):
+    # Look only in the already scheduled monitor slot; exact GET follows.
+    slot = datetime.fromisoformat(EGGBEV_MONITOR_SLOT).timestamp()
+    after = (int(slot * 1000) - 1420070400000) << 22
+    recent = request('GET', f'{collection}?after={after}&limit=100')
+    candidates = []
+    for msg in recent:
+        embeds = msg.get('embeds') or []
+        if (str(msg.get('author', {}).get('id')) != '1496296175014252634'
+                or msg.get('content') != '' or msg.get('mentions') or len(embeds) != 1
+                or embeds[0].get('title') != 'Auto-push restabelecido'
+                or embeds[0].get('color') != 3066993):
+            continue
+        fields = {f['name']: f['value'] for f in embeds[0].get('fields', [])}
+        stamp = datetime.fromisoformat(msg['timestamp'].replace('Z', '+00:00')).timestamp()
+        push_at = datetime.fromisoformat(fields['Horário']).timestamp()
+        if fields.get('Falhas anteriores') == '1' and slot <= stamp < slot + 240 and source_at < push_at <= stamp:
+            candidates.append(str(msg['id']))
+    if len(candidates) != 1:
+        raise ValueError('Exact scheduled recovery notice missing or ambiguous')
+    return candidates[0]
 
 
 def live_check(base, receipt, *, key=KEY):
@@ -74,30 +98,38 @@ def live_check(base, receipt, *, key=KEY):
     stamps = re.findall(r'^\[([^]]+)\] auto-push OK commit=' + commit[:10] + r' branch=main$', push, re.M)
     if not any(datetime.fromisoformat(s).timestamp() >= source_at for s in stamps):
         raise ValueError('Native retry predates incident')
-    for field, title in [('recovery_notice_id', 'Auto-push restabelecido'), ('report_infra_message_id', 'REPORT-INFRA — modificada')]:
-        msg = request('GET', collection_url('1498132022634483894') + '/' + receipt[field])
+    collection = collection_url('1498132022634483894')
+    recovery_id = (eggbev_notice_id(request, collection, source_at) if key == EGGBEV_KEY
+                   else receipt['recovery_notice_id'])
+    deliveries = ((recovery_id, 'Auto-push restabelecido'),
+                  (receipt['report_infra_message_id'], 'REPORT-INFRA — modificada'))
+    for message_id, title in deliveries:
+        msg = request('GET', collection + '/' + message_id)
         if msg.get('content') != '' or msg.get('mentions') or str(msg.get('author', {}).get('id')) != '1496296175014252634' or len(msg.get('embeds', [])) != 1 or msg['embeds'][0].get('title') != title:
             raise ValueError('Delivery mismatch')
-        if str(msg.get('id')) != receipt[field] or str(msg.get('channel_id')) != '1498132022634483894':
+        if str(msg.get('id')) != message_id or str(msg.get('channel_id')) != '1498132022634483894':
             raise ValueError('Delivery identity mismatch')
         if datetime.fromisoformat(msg['timestamp'].replace('Z', '+00:00')).timestamp() < source_at:
             raise ValueError('Delivery predates incident')
-        if field == 'report_infra_message_id' and key not in json.dumps(msg['embeds']):
+        if title == 'REPORT-INFRA — modificada' and key not in json.dumps(msg['embeds']):
             raise ValueError('Infrastructure receipt scope mismatch')
-        if field == 'recovery_notice_id':
+        if title == 'Auto-push restabelecido':
             fields = {f['name']: f['value'] for f in msg['embeds'][0].get('fields', [])}
             seen_commit = fields.get('Último commit OK', '').strip('`')
-            if seen_commit != receipt['recovery_notice_commit']:
+            if key != EGGBEV_KEY and seen_commit != receipt['recovery_notice_commit']:
                 raise ValueError('Recovery notice commit mismatch')
             if key == EGGBEV_KEY:
                 if not re.fullmatch(r'[a-f0-9]{10,40}', seen_commit):
                     raise ValueError('Invalid recovery notice commit')
                 seen_full = git('rev-parse', seen_commit + '^{commit}').decode().strip()
+                if (f"[{fields['Horário']}] auto-push OK commit={seen_full[:10]} branch=main"
+                        not in push.splitlines()):
+                    raise ValueError('Notice has no matching native push')
                 for older, newer in ((commit, seen_full), (seen_full, remote)):
                     subprocess.run(['git', '-C', str(base), 'merge-base', '--is-ancestor', older, newer],
                                    check=True, capture_output=True, timeout=10)
     return {'remote_main': remote, 'native_retry_commit': commit,
-            'recovery_notice_get_verified': receipt['recovery_notice_id'],
+            'recovery_notice_get_verified': recovery_id,
             'report_infra_get_verified': receipt['report_infra_message_id']}
 
 

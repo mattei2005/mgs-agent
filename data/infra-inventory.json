@@ -3417,6 +3417,32 @@
       "source_alert_id": "1573426742474051796"
     },
     {
+      "id": "autopush-rollback-guard-0eb3dc473b1fa2029f9cc6a5",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1581029349501435937",
+      "source_install_report_id": "1581025195441791039",
+      "type": "automation_recovery_exact_rollback_exclusion",
+      "cause": "Untracked Eggbev PLAN_ONLY rollback before-image matched the filename guard; backup hash matches the original installation receipt and Git base.",
+      "paths": [
+        ".gitignore",
+        "scripts/mgs_autopush_rollback_continuity.py",
+        "scripts/mgs_automation_supervisor.py",
+        "tests/test_autopush_rollback_continuity.py",
+        "tests/test_auto_commit_sensitive_paths.py",
+        "tests/test_auto_commit_empty_index.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "receipt_directory": "/root/.hermes/shared/automation-continuity/runs/0eb3dc473b1fa2029f9cc6a5",
+      "preserved": "Exact rollback bytes, installed source, sibling files, guardrail and in-flight native watcher; no Meta or scheduler write.",
+      "native_correction_commit": "4694dcac138ceab37d36acd0d63b9797546beb87",
+      "native_correction_pushed_at": "2026-12-11T14:34:33-05:00",
+      "report_infra_message_id": "1581032156321554603",
+      "report_GET_verified": true,
+      "validation": "78 tests passed; exact rollback still untracked and byte-identical; native push and origin/main confirmed; monitor dry-run zero failures. Natural monitor and supervisor closure are separate gates.",
+      "status": "native_push_verified_pending_monitor_receipt"
+    },
+    {
       "ack_id": "1c-Qiakb8qlQNnL5q42IrgwevMmUe6lTv",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",

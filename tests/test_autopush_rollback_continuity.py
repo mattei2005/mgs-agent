@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import datetime
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -37,6 +38,38 @@ class RollbackObservationTests(unittest.TestCase):
         self.assertTrue(self.observe()['verified'])
         self.assertEqual(self.observe()['target'], 'alert:' + mod.ALERT)
 
+    def test_eggbev_does_not_accept_historical_rollback_receipt(self):
+        observe = lambda: mod.observation(base=self.base, root=self.base, queue_path=None,
+                                          now=self.now, key=mod.EGGBEV_KEY,
+                                          reader=lambda b, r: {'GET': True})
+        self.assertFalse(observe()['verified'])
+        self.receipt.update(operation_key=mod.EGGBEV_KEY, alert_id=mod.EGGBEV_ALERT)
+        self.save()
+        self.assertEqual(observe()['target'], 'alert:' + mod.EGGBEV_ALERT)
+        self.assertTrue(observe()['verified'])
+
+    def test_eggbev_notice_requires_one_trusted_followup_in_its_slot(self):
+        notice = {'id': '1581010000000000000', 'content': '', 'mentions': [],
+                  'author': {'id': '1496296175014252634'},
+                  'timestamp': '2026-12-11T19:41:05Z',
+                  'embeds': [{'title': 'Auto-push restabelecido', 'color': 3066993,
+                              'fields': [{'name': 'Falhas anteriores', 'value': '1'},
+                                         {'name': 'Horário', 'value': '2026-12-11T14:34:28-05:00'}]}]}
+        source_at = datetime.fromisoformat('2026-12-11T19:26:11Z').timestamp()
+        def discover(messages):
+            def get(method, endpoint):
+                self.assertEqual(method, 'GET')
+                self.assertIn('?after=', endpoint)
+                return messages
+            return mod.eggbev_notice_id(get, 'fixture/messages', source_at)
+        early = dict(notice, timestamp='2026-12-11T19:35:00Z')
+        later = dict(notice, timestamp='2026-12-11T19:56:00Z')
+        foreign = dict(notice, author={'id': 'untrusted'})
+        self.assertEqual(discover([early, later, foreign, notice]), notice['id'])
+        for messages in ([], [early, later, foreign], [notice, dict(notice, id='another')]):
+            with self.subTest(messages=messages), self.assertRaisesRegex(ValueError, 'missing or ambiguous'):
+                discover(messages)
+
     def test_wrong_scope_and_incomplete_artifacts(self):
         for key, value in [('operation_key', 'other'), ('alert_id', 'other'),
                            ('authority_message_id', 'other'), ('validated_artifact_hashes', {})]:
@@ -69,7 +102,7 @@ class RollbackObservationTests(unittest.TestCase):
         with sqlite3.connect(dbpath) as db:
             db.execute('CREATE TABLE requests (key TEXT, source_key TEXT, state TEXT)')
             db.execute('INSERT INTO requests VALUES (?,?,?)', (mod.KEY, 'alert:' + mod.ALERT, 'verifying'))
-        for state in ['completed_validated', 'cancelled_owner', 'blocked_decision']:
+        for state in ['completed_validated', 'cancelled_owner', 'blocked_decision', 'waiting_human']:
             with sqlite3.connect(dbpath) as db:
                 db.execute('UPDATE requests SET state=?', (state,))
             self.assertIsNone(mod.observation(base=self.base, root=self.base, queue_path=dbpath))
