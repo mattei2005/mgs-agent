@@ -4673,6 +4673,36 @@
     },
     {
       "agent": "ares",
+      "id": "EGGBEV-DIRECT-RECOVERY-1580950695098720277",
+      "next_step": "Receber somente frequência ou horários na origem e aguardar titular concluir checkpoint do Facebook. Revalidar leitura da conta com o vínculo aprovado, provar seleção direta/quiz excluindo BOT, validar adaptador read-only e auditar agenda global antes de materializar cron determinístico na thread. Retomar o mesmo pedido; não reapontar rotinas, trocar credencial nem ampliar gates.",
+      "objective": "Ativar somente relatórios Intraday automáticos Eggbev G006 Conta 01 1034081997659047, tráfego direto US-CC-EN via quiz, na thread de origem.",
+      "source": "discord:1185714635991679006/1580936778188070912/1580950695098720277",
+      "state": "original humano autenticado; autoridade de rodolfo, geizian e nicolas já registrada em context/routes.md. pai/destino discord e escopo da conta confirmados. não há recorrência vigente para o par estratégia/destino; cadência não definida. get da conta pela credencial vinculada retornou meta oauth 190/459, verificação de login exigida; estratégia da coorte não verificada na meta. nenhum cron, relatório ou write meta criado; bot preservado.",
+      "thread_id": "1580936778188070912",
+      "updated_at": "2026-12-11T14:26:42+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "EGGBEV-DIRECT-RECOVERY-1580950753835487252",
+      "next_step": "Conferir binding e estratégia por leitura live, rotas e agenda antes do cadastro; preservar BOT/Messenger.",
+      "objective": "Reconciliar e cadastrar Intraday report-only da Eggbev G006 direto, Conta 02",
+      "source": "discord:1185714635991679006/1580936787289833492/1580950753835487252",
+      "state": "original humano e autoridade autenticados; conta no escopo; reconciliação de estratégia, fontes, destino e cadência em andamento; sem publicação ou mudança de cron.",
+      "thread_id": "1580936787289833492",
+      "updated_at": "2026-12-11T14:26:55+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "EGGBEV-DIRECT-RECOVERY-1580950791789871275",
+      "next_step": "Receber somente frequência/horários, janela e fuso na origem; validar o filtro positivo da estratégia na conta compartilhada e fazer dry-run sem publicação, reconciliar agenda e então agendar e verificar o produtor único na thread.",
+      "objective": "Recuperar o pedido humano e preparar o Intraday recorrente read-only do tráfego direto via quiz Eggbev G006 US-CC-EN, Conta 03 1481815942722118",
+      "source": "context/routes.md; registry:ARES-EGGBEV-G006-DIRECT-DISCORD-1580951064868425930; discord:1185714635991679006/1580936809259733066/1580950791789871275",
+      "state": "original humano autenticado; autoridade de rodolfo, geizian e nicolas restrita a relatórios nesta origem; conta allowed na digital trust; destino conciliado; nenhum job direto equivalente encontrado nos agendadores/contratos consultados. cron não cadastrado: não há cadência ou janela aprovada para o direto. nenhuma alteração meta, de acesso ou de bot/messenger.",
+      "thread_id": "1580936809259733066",
+      "updated_at": "2026-12-11T14:25:04+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "EGGBEV-GLOBAL-NAMING-1567964887353663610",
       "next_step": "Novas criacoes consultam3historicos e ledger,proxima base301,reconfirmar antes de reservar. Nao reutilizar300 nem renomear outras campanhas por inferencia. Gates/readiness e clonecontracts mantidos.",
       "objective": "Padrao global Eggbev US EN01/02/03 e rename explicito da campanha atual para300",
@@ -6714,12 +6744,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-TEST-REMAINING-1580948061314879519",
-      "next_step": "Confirmar exatamente 4 bases Infinity (v2,v3,coldA,coldB) do manifesto 56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51, 751308800 bytes estimados. 18 preservados; 149 provas; dois verificadores nativos. Sim1580948061314879519 só revisão. Preparar/testar executor separado; revalidar o mesmo lote e não executar sem nova confirmação.",
-      "objective": "Classificar os 22 ambientes; remover só após confirmação as quatro bases históricas exatas da Atena",
+      "next_step": "Confirmação nativa 1580952557042274364 à proposta 1580952327165050891, manifesto 56d07c521e0eda7e4aba4307dd7fcece9167f34d894c4fb3825ef09705e5ff51. Preparar e testar executor sem mudar alvos, aplicar uma vez, validar ausência, preservação e espaço; seguir com decisão da revisão auxiliar.",
+      "objective": "Excluir as quatro árvores locais de testes Infinity confirmadas; manter 18 bases, recibos e serviços",
       "source": "reports/storage-test-review-1580948061314879519.md",
-      "state": "four_targets_prepared_18_preserved_awaiting_exact_confirmation",
+      "state": "exact_deletion_confirmed_execution_in_foreground",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:18:45+00:00"
+      "updated_at": "2026-12-11T14:21:33+00:00"
     },
     {
       "agent": "zeus",
@@ -11469,12 +11499,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-direct-routing-recovery-1580951064868425930",
-      "next_step": "Documentar rota, preparar config e validar ativação e handoff",
-      "objective": "Habilitar entrada Eggbev G006 direto, documentar e entregar seis originais a Ares sem reenvio humano",
+      "next_step": "Nenhum reenvio humano; Ares é dono de replies, triagem de crons e gates em cada thread",
+      "objective": "Habilitar Eggbev G006 direto e recuperar as seis mensagens originais com Ares",
       "source": "discord:1580951064868425930",
-      "state": "diagnosticado: seis originais autenticadas; ares não tem os canais no allowlist; zeus wildcard por menção",
+      "state": "ares ativo; leitura dos seis originais confirmada no runtime (6/6); respostas observadas em 3/6 threads",
       "thread_id": "1580934151442407494",
-      "updated_at": "2026-12-11T14:17:42+00:00"
+      "updated_at": "2026-12-11T14:25:17+00:00"
     },
     {
       "agent": "ares",
@@ -14558,5 +14588,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T14:18:46+00:00"
+  "updated_at": "2026-12-11T14:26:55+00:00"
 }

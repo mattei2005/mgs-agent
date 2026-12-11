@@ -39,6 +39,8 @@ Se Rodolfo pedir para confirmar o entendimento antes de aplicar, devolva na orig
 
 Use o exemplo como modelo de organização, não como autorização para copiar a audiência. Para canais privados novos, confirme a audiência do destino e não herde cargos da categoria nem altere canais existentes. Criar a estrutura não vincula contas, habilita o bot ou muda entregas automáticas. Na entrega, informe a contagem verificada, links agrupados por canal, quem tem acesso e o que não foi ativado.
 
+Para adicionar alguém que Rodolfo já colocou nos canais pais, confirme o acesso existente, resolva as threads por ID e valide o vínculo com o pai. Execute apenas a inclusão nas threads solicitadas e confira a lista de membros de cada uma; não reaplique permissões do canal nem renomeie o destino se o nome mudou desde o inventário.
+
 Receita de criação, retomada e validação: `references/route-pack-09.md`, seção **Estrutura fixa em lote: canais privados com threads por conta**.
 
 ## Habilitar respostas em canais compartilhados
@@ -50,8 +52,9 @@ Ao criar ou habilitar um canal compartilhado:
 3. Preservar o padrão de Rodolfo: mensagem humana comum nova no canal pai abre uma thread ancorada na mensagem; continuação permanece na thread existente. Resposta sem menção não significa entrega inline. Configurar participantes automáticos por canal pai, sem adicionar o colaborador globalmente às conversas privadas.
 4. Quando Rodolfo delegar Full de uma área, registrar usuário, domínio e canal/threads na fonte canônica e reconciliar allowlist de transporte, prompt/SOUL e rota. Executar pedidos não críticos dentro da delegação sem novo OK por tarefa; não converter Full de domínio em administração global nem dispensar gates críticos.
 5. Validar separadamente canal criado, autoridade persistida, configuração preparada, processo ativado e comunicação observada. Não declarar atendimento ativo por sucesso de criação ou edição em disco; teste com menção não prova resposta sem menção.
+6. Se Rodolfo já mandou pedidos que ficaram sem resposta, recupere os originais do Discord antes de pedir reenvio. Depois de habilitar a rota, encaminhe cada original ainda pendente ao executor único na própria thread, como handoff identificado, sem se passar pelo usuário ou duplicar execução. Verifique separadamente entrega, leitura do original, resposta e conclusão da ação pedida; encaminhar um pedido de cron não confirma agendamento.
 
-Receita de habilitação e cobertura de teste: `references/route-pack-02.md`, seção **Canal novo de relatórios: diagnóstico e habilitação**. Visibilidade e membership por canal: `references/route-pack-09.md`.
+Receita de habilitação, recuperação de originais e cobertura de teste: `references/route-pack-02.md`, seção **Canal novo de relatórios: diagnóstico e habilitação**. Visibilidade e membership por canal: `references/route-pack-09.md`.
 
 ## Correção de respostas em outra thread
 

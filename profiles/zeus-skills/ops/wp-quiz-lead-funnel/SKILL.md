@@ -72,11 +72,12 @@ Recommended split:
 4. For a new LP entry domain, preserve the original editorial installation and destination REC. Inventory the source's active model-by-gestor matrix before copying: requesting parity across all gestores can require completing missing variants on the **new** domain without activating them on the origin. Keep public language explicit; `/us/` identifies country and does not imply English.
 5. Check the public model, language, mobile layout and final navigation using [Redirect Split + UTM Preservation](references/redirect-split-utm.md). For a slug-only change, preserve copy, assets, REC and tracking logic; use that reference to cut over to one canonical quiz without breaking shared links. For nameserver and new-zone preflight, load `cloudflare-operations`.
 
-## Direct-traffic quiz previews from a reference
+## Direct-traffic quizzes from a reference
 
-1. Separate layout, copy and REC references. Inspect mobile rendering and live CTA `href`s with a synthetic query. Verify the target site's logo and legal links; link `Disclaimer` to the in-page notice if no standalone page exists. Verify the MGS 8 px disclaimer standard in computed CSS.
-2. If publication was not requested, prepare a local preview. Keep the layout on every step, advance in place, and navigate only on final answers. Use one shared destination/merge rule when all answers go to the same REC. Do not add forms, SMS or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice.
-3. Verify next-step focus, mobile overflow, the persistent footer and real final clicks. Report the exact public-language copy and whether it is preview or live. When asked for font size, read `getComputedStyle(element).fontSize` on the live element at mobile and desktop widths; report the measured values and any responsive variation instead of quoting a single CSS declaration. Use the reference above for public cache validation after edits.
+1. Separate layout, copy, and REC references. For a translation request, walk the live quiz and record the question and visible choices in order; test alternative prior answers when they can change a later step. For layout parity, inspect mobile rendering and verify the target site's logo and legal links. Link `Disclaimer` to the in-page notice if no standalone page exists; verify the MGS 8 px disclaimer in computed CSS.
+2. Separate translation from localization and both from permission to publish. Preserve the source meaning and units in a translation; label any change of currency, range boundaries, or credit concept as an adaptation. When Rodolfo asks for a grammar correction, give the corrected phrase first without recasting a direct question as a judgment. Distinguish an adverse credit-report entry from a low credit score; retain the natural, approved wording instead of silently substituting one concept or tone for another. If the same message combines proposed copy with an explicit visual edit, apply only the visual edit unless the copy is also approved for publication.
+3. Keep intermediate answers in place and navigate only from the final controls. Use one fixed destination/merge rule when every answer leads to the same REC. Do not add forms, SMS, or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice. Use a local preview when build is requested without publication; deploy approved live edits through the renderer that owns the route.
+4. Verify focus, overflow, the persistent footer, every changed choice, and actual final clicks using [Redirect Split + UTM Preservation](references/redirect-split-utm.md). Measure requested font sizes with `getComputedStyle(element).fontSize` on the live element at mobile and desktop widths, on each affected step. In the reply, give the exact public-language copy, distinguish preview from live, and state what stayed unchanged.
 
 ## Operational Workflow
 
@@ -124,14 +125,7 @@ Keep the two attribution paths separate:
 
 Operational rule: for normal quiz submit, send SMS Funnel only the fields required by that integration, usually `name` and `phone`. Do not add `customized_url` just to preserve Facebook UTMs when the SMS automation already owns its own link and tracking.
 
-Verification pattern for UTM preservation:
-
-- Fetch the public quiz URL with a synthetic query string such as `?utm_source=facebook&utm_medium=g001-s&utm_campaign=utm_check&fbclid=TEST&custom_x=abc`.
-- Confirm production HTML loads the plugin asset, not Lovable/Supabase.
-- Confirm the production JS reads `location.search`, includes `extra: all`, and redirects with `buildRedirect(base, all)` or equivalent.
-- Simulate the final redirect URL and ensure every input param appears on the REC URL.
-
-See also: `references/sms-funnel-automation-links.md`.
+Validate the values on the landed URL, not just the generated link: use [Redirect Split + UTM Preservation](references/redirect-split-utm.md) for quiz → REC and [SMS Funnel automation links](references/sms-funnel-automation-links.md) for SMS.
 
 ### 4.1 Static Chat Wrapper Contract
 
