@@ -112,7 +112,7 @@ elif sys.argv[1]=='worker':
       rel=urlparse(ent['relative_url']);assert not rel.scheme and not rel.netloc and not rel.fragment and is_active(rel.path),'graph_batch_child_outside_scope'
    return real_request(self,method,url,*args,**kwargs)
   requests.Session.request=guard
- if name in {'read_pc1_accounts_list.py','read_pc1_billing_history.py','read_pc1_history_uia.py'}:
+ if name in {'read_pc1_accounts_list.py','read_pc1_accounts_uia.py','read_pc1_billing_history.py','read_pc1_history_uia.py'}:
   from tools.computer_use import tool
   # Preserve full capture; this worker hands pixels to explicit vision verification, not redundant aux pre-analysis.
   tool._should_route_through_aux_vision=lambda:False
@@ -142,6 +142,35 @@ elif sys.argv[1]=='worker':
    else:raise RuntimeError('owned_filter_clear_unconfirmed')
   t=lookup[aid];prior_query=t['name'];ss=search()'''
   assert src.count(anchor)==1;src=src.replace(anchor,replacement)
+  if os.environ.get('MGS_OCCURRENCE_SEARCH')=='uia_owned':
+   old="act({'action':'click','coordinate':search_pixel_point(ss[0],last)});gate();act({'action':'key','keys':'ctrl+a'});act({'action':'type','text':t['name']});deadline="
+   new="result=call({'action':'set_value','element':ss[0]['index'],'value':t['name']});assert result.get('ok') is True and not result.get('error') and not result.get('code'),'uia_owned_search_failed';deadline="
+   assert src.count(old)==1;src=src.replace(old,new)
+   src=src.replace("snap('blocked')","snap('owned-native-blocked-'+a.account_ids[0])")
+   a0="cap();gate();act({'action':'key','keys':'ctrl+t'});created=True"
+   a1="cap();gate();tabs_before=chrome_tabs();assert tabs_before; btn=[e for e in es if e.get('role')=='Button' and e.get('label')=='New Tab'];assert len(btn)==1; rr=call({'action':'click','element':btn[0]['index']});assert rr.get('ok') and not rr.get('code') and not rr.get('error');time.sleep(1);cap();assert chrome_tabs()[:-1]==tabs_before and len(chrome_tabs())==len(tabs_before)+1 and chrome_tabs()[-1].startswith('New Tab'),'new_owned_tab_unconfirmed';created=True"
+   assert src.count(a0)==1;src=src.replace(a0,a1)
+   nav="act({'action':'key','keys':'ctrl+l'});act({'action':'type','text':url});act({'action':'key','keys':'return'});deadline="
+   nav2="fields=[e for e in es if e.get('role')=='Edit' and e.get('label')=='Address and search bar'];assert len(fields)==1;rr=call({'action':'set_value','element':fields[0]['index'],'value':url});assert rr.get('ok') and not rr.get('code') and not rr.get('error');time.sleep(1);cap();suggestions=[e for e in es if e.get('role')=='ListItem' and e.get('label','').startswith(url+',')];assert len(suggestions)==1,'accounts_url_not_verified';rr=call({'action':'key','keys':'return','delivery_mode':'foreground','bring_to_front':True});(B/('native-enter-'+a.account_ids[0]+'.json')).write_text(json.dumps({k:rr.get(k) for k in ('ok','code','effect','error','delivery_mode')}));assert rr.get('ok') and not rr.get('code') and not rr.get('error'),'native_enter_not_confirmed';deadline="
+   assert src.count(nav)==1;src=src.replace(nav,nav2)
+   marker='def gate():'
+   src=src.replace(marker,"def chrome_tabs():\n return [e.get('label','').split(' - Memory usage')[0] for e in es if e.get('role')=='TabItem' and 0<=(e.get('bounds') or [0,999])[1]<50]\n"+marker)
+   old_cleanup=" if created:\n  try:cap();act({'action':'key','keys':'ctrl+w'})\n  except Exception:pass\n release_computer_use_session(SESSION);subprocess.run([sys.executable,LOCK,'release','--agent','zeus','--session-id',SESSION],capture_output=True,text=True)"
+   new_cleanup=""" try:
+  if created:
+   cap(); labels=chrome_tabs()
+   assert labels[:-1]==tabs_before and len(labels)==len(tabs_before)+1 and re.search(r'Meta Business Suite|Billing|New Tab',labels[-1],re.I),'cleanup_owned_tab_not_proved'
+   tabs=[e for e in es if e.get('role')=='TabItem' and 0<=(e.get('bounds') or [0,999])[1]<50]
+   t=tabs[-1]; bx,by,bw,bh=t['bounds']; close=[e for e in es if e.get('role')=='Button' and e.get('label')=='Close' and e.get('index')==t['index']+1 and bx<e['bounds'][0]<bx+bw and e['bounds'][1]<50];assert len(close)==1,'owned_tab_close_not_unique'
+   res=call({'action':'click','element':close[0]['index']});assert not res.get('error') and not res.get('code'),'owned_tab_close_failed'
+   for _ in range(4):
+    time.sleep(1);cap()
+    if chrome_tabs()==tabs_before:break
+   else:raise RuntimeError('owned_tab_close_not_verified')
+   (B/('owned-tab-cleanup-'+a.account_ids[0]+'.json')).write_text(json.dumps({'closed_only_own_tab':True,'preserved_count':len(tabs_before)}))
+ finally:
+  release_computer_use_session(SESSION);subprocess.run([sys.executable,LOCK,'release','--agent','zeus','--session-id',SESSION],capture_output=True,text=True)"""
+   assert src.count(old_cleanup)==1;src=src.replace(old_cleanup,new_cleanup)
   ax='  pic=snap(aid);matches='
   assert src.count(ax)==1;src=src.replace(ax,"  full=json.loads(Path(last['elements_file']).read_text()) if last.get('elements_file') else last; (B/(aid+'-elements.json')).write_text(json.dumps(full,ensure_ascii=False));pic=snap(aid);matches=")
   sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
