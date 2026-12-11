@@ -1,0 +1,81 @@
+{
+  "operation": "6a7452c57f2324ef9fa0cf82",
+  "source_key": "native:zeus:2ee720363d7d:20261210T2102",
+  "mode": "probe_only",
+  "checked_at_et": "2026-12-11T06:32:10.766930-05:00",
+  "status": "pc1_offline_meta_surface_unverified",
+  "authority_discord_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "h_authority_reply_context_get_verified": "1570814427081736268",
+  "owner_registry_and_native_origin_scope_match": true,
+  "native_job_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "native_job_enabled_scheduled": true,
+  "native_job_fire_claim_active": false,
+  "financial_writer_lock_held": false,
+  "financial_workers_observed": [],
+  "pc1_desktop_lease_file_present": false,
+  "supervisor": {
+    "state_at_probe": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:2774081",
+    "owner_process_alive": true,
+    "heartbeat_et": "2026-12-11T06:28:17.907801-05:00",
+    "heartbeat_phase": "dispatching",
+    "enabled": true,
+    "cron_active": true,
+    "consumer_minute_fields": [
+      "2-57/5"
+    ]
+  },
+  "transport": {
+    "local_tailscale_backend": "Running",
+    "local_node_online": true,
+    "local_health_warnings_count": 0,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_endpoint_present": false,
+    "pc1_last_seen_utc": "2026-12-11T07:30:00.1Z",
+    "fresh_ssh_or_ping_attempted": false,
+    "previous_timeouts_receipt": "probe-connectivity-20261211T060013780434.json",
+    "reason_no_replay": "Exact peer remains offline with no endpoint; prior ping and TCP/22 timeouts. Windows-side cause not proven."
+  },
+  "checkpoint": "financial-validation.json",
+  "checkpoint_sha256": "6c2cf6f242ac52e6d70fb7e95efbe757fbfa7636451bb6d111bbe4d91190902c",
+  "checkpoint_and_queue_ids_match_active_h_contract": true,
+  "completed_layers_preserved": [
+    "funding",
+    "invoices",
+    "API metrics final",
+    "D events reconciliation",
+    "H verified subset",
+    "frozen tabs readback"
+  ],
+  "pending_h_ids_json_pointer": "financial-validation.json#/h_pending_ids",
+  "pending_h_count": 38,
+  "preserve_h_account_ids": [
+    "1542257646409395"
+  ],
+  "preserve_h_original_times": [
+    "2026-12-10T21:07:34.954645-05:00"
+  ],
+  "h_partial_publication_receipt": "publication-receipt-20261210T211329623336.json",
+  "h_partial_publication_sha256": "0cac3f5185cdb8b69ea9a81994f6da0a9f41425e1f3c2ec820255a401155e57b",
+  "pending_d_account_ids": [],
+  "partial_delivery_message_id": "1580770276533080165",
+  "partial_delivery_discord_get_verified": true,
+  "queue_final_delivery_id": null,
+  "fresh_sheet_readback_this_probe": false,
+  "fresh_meta_ui_capture": false,
+  "auth_ready": false,
+  "new_authentication_challenge_confirmed": false,
+  "browser_inputs": false,
+  "business_writes": false,
+  "queue_writes": false,
+  "next_stage": "Revalidar a superfície exata da Meta no mesmo Chrome Rodolfo/PC1 e recuperar somente H faltante com prova AX/pixels e horas próprias. Não repetir o clique Enter que falhou, reautenticar por suposição, reemitir o resumo parcial, ou reexecutar funding/invoices/API já publicados sem nova necessidade comprovada. Conservar o checkpoint e comparar live antes do delta. Não usar prompt/validador de outro slot."
+}
