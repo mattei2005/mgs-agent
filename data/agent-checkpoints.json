@@ -9889,12 +9889,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1580783651300311081",
-      "next_step": "O mesmo fire segue em execução; acompanhar sem outro writer. Em interrupção, revalidar run.json, claim e diário, retomar apenas fase faltante. Após os 70 IDs concluídos, executar auditoria integral e deixar o mapa final e cobertura pendente para a thread original; cron não posta.",
+      "next_step": "Ares na thread original: revalidar a publicação dos quatro nomes anteriores e entregar os 66 restantes a partir de final-audit.json/final-verified-map-by-batch.json; informar números integrais, pasta permanente e ressalvas. Não retratar, reprocessar, mover nem repetir comunicação. O cron não publicou nem limpou mídia.",
       "objective": "Tratar e arquivar as 70 imagens da Kelly no READY comum de SHEIN_US_EN, preservar os originais pelos mesmos IDs e entregar o mapa integral na origem.",
       "source": "data/ares/creative-ops/executions/intake-1580783651300311081/",
-      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: 52/70 fontes consolidadas pelo executor canônico até 4b8b185d98ab2f4aad88cc0d55e34d04, com proofs de retenção nativa e pares raw/clean no índice; 18 ids ainda no upload manual nesse snapshot. auditoria independente mais recente partial-audit-32-2446119.json. somente quatro nomes já comunicados em 1580788478331977829. geração ambígua antiga preservada, sem dependência para o intake.",
+      "state": "request 0fb34ff28b8533a29bcfd8f9bee5c62f: intake canônico completo e auditado. 70/70 fontes e 70 destinos únicos, zero duplicatas, zero originais do pedido no upload manual ou pendentes de manutenção; raw preservado pelo mesmo id, pares raw/clean e reservas verificados. final-audit.json e final-verified-map-by-batch.json cobrem mais de um batch, totalizando 18 blocos, e o ready final. quatro nomes previamente publicados em 1580788478331977829; faltam comunicar 66, sem pendência técnica. dez ressalvas de grafia literal c3d preservadas sem edição. a geração antiga ambígua é independente e ficou intocada.",
       "thread_id": "1580783651300311081",
-      "updated_at": "2026-12-11T05:23:21+00:00"
+      "updated_at": "2026-12-11T06:09:44+00:00"
     },
     {
       "agent": "ares",
@@ -14498,5 +14498,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T05:23:21+00:00"
+  "updated_at": "2026-12-11T06:09:44+00:00"
 }
