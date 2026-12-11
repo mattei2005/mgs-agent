@@ -78766,6 +78766,24 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261210T1402/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1580666229755220132"
+    },
+    {
+      "id": "ares-shein-activation-coordination-1580923901532438641",
+      "type": "campaign_ops_coordination",
+      "agent": "ares",
+      "updated_at": "2026-12-11T12:43:21.961590+00:00",
+      "authority_message_id": "1580923901532438641",
+      "operation": "SHEIN-US-DIRECT / Yolokfx08 G006",
+      "scope": "coordenação local; status do sucessor separado; sem mudanças de Meta/Drive na transição",
+      "checks": "2 testes novos e 151 regressões correlatas verdes; 2 falhas históricas reproduzidas no baseline; recibo, lease, replay fence, 10 pais/20 ads verificados",
+      "sha256": {
+        "/root/mgs-agent/scripts/ares_campaign_v3/shein_activation_coordination.py": "38577d45fe6373497c476723f9a61a5c1fe26d6260bc95c567c7371e21b04bbb",
+        "/root/mgs-agent/scripts/ares_campaign_v3/shein_manual_takeover.py": "cf8490a75361ef5b515f7d3265651f50ff3dcfade6eb72c93599d15240ca5e27",
+        "/root/mgs-agent/data/ares/meta-ads/policies/shein-activation-pending-coordination.json": "6cb97938fec61016c2badac5a61f31f9d826edd8b209db880cd7270644fab4c2",
+        "/root/mgs-agent/tests/test_shein_activation_coordination.py": "3cc6463bde89983152ba4d661514319db4112d3316013e4c3b49182193e25a99",
+        "/root/.hermes/profiles/ares/scripts/shein-status-confirmed-1580922778423529545.py": "9395a872659c6c5011fbc86d3a9cabfc2436a6614854dd357e2d9fabcd75b379",
+        "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/queue/manual-takeovers/shein-1580373514584588329.json": "21074c8a67959dcfda31789571cb205dea86a83cba5987cd19aa489e1fb06009"
+      }
     }
   ],
   "profile_skill_references": [

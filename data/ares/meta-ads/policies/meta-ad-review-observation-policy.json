@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "policy_id": "ares.meta.ad-review.observation-only",
+  "authority": {
+    "author_id": "344196393512075265",
+    "guild_id": "1185714635991679006",
+    "thread_id": "1570857869790945455",
+    "parent_channel_id": "1548150155184701440",
+    "message_id": "1580928506328784899",
+    "effective_at": "2026-12-11T12:45:28.140000+00:00",
+    "content": "Voce nao precisa parar os pedidos soh pq anuncios foram rejeitados, seu trabalho eh fazer o que pedimos nas threads e nao tomar acoes se anuncios forem aprovados ou rejeitados, voce pode ate informar se foram rejeitados ou nao, mas independente disso voce tem que fazer o que pedimos sempre ok !!"
+  },
+  "scope": "Authorized Meta Campaign Ops orders in Ares threads, within their existing account, actor, timing and action authority",
+  "rules": {
+    "editorial_feedback_is_observation_not_local_gate": true,
+    "apply_authorized_campaign_status_even_if_ads_disapproved": true,
+    "never_change_ads_or_request_review_based_on_feedback_alone": true,
+    "respect_platform_write_refusal_and_serving_restriction": true,
+    "preserve_technical_qa_and_all_other_gates": true,
+    "report_configured_status_separately_from_ad_review_and_serving": true,
+    "do_not_reopen_unrelated_historical_requests": true
+  },
+  "supersedes": "Prior Ares procedures that treated ad editorial rejection by itself as a stop condition for otherwise authorized campaigns. Does not supersede verification, rejected API writes, owner-defined holds, or technical QA."
+}
