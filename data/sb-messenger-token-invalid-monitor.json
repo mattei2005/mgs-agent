@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    751943,
     751965,
     751985,
     752380,
@@ -1029,7 +1028,8 @@
     806211,
     806232,
     806839,
-    807124
+    807124,
+    807239
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -2008,21 +2008,21 @@
     "digital-trust|eggbev|12|1708": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-09-11T16:09:30.000Z",
+        "created_at": "2026-12-11T16:04:35.000Z",
         "domain": "eggbev",
-        "notification_id": 686595,
+        "notification_id": 807239,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
-          "Blocked": 8,
-          "Broadcast": 62,
-          "Campaign": 9,
-          "On-hold": 32,
+          "Blocked": 13,
+          "Broadcast": 28,
+          "Campaign": 8,
+          "On-hold": 74,
           "Ready": 2
         },
-        "pages": 113,
+        "pages": 125,
         "segurador_id": "1708",
         "segurador_name": "Ethan IBet",
-        "source": "page_token",
+        "source": "canary",
         "user_email": "disparoseggbev@gmail.com",
         "user_id": "12",
         "user_name": "Disparos Eggbev US-CC-EN"
@@ -2036,7 +2036,8 @@
         682662,
         683655,
         685266,
-        686595
+        686595,
+        807239
       ],
       "opened_at": "2026-09-05T20:12:17-04:00",
       "repeat_count": 0,
@@ -8392,21 +8393,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-11T10:57:10-05:00",
+  "last_check": "2026-12-11T11:12:12-05:00",
   "last_delivery": {
-    "at": "2026-12-11T07:12:13-05:00",
+    "at": "2026-12-11T11:12:12-05:00",
     "cursor_ids": [
-      807124
+      807239
     ],
-    "message_ids": [
-      "1580920135202373674"
-    ],
-    "notification_ids": [
-      807124
-    ]
+    "message_ids": [],
+    "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 807124,
+  "last_seen_id": 807239,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",

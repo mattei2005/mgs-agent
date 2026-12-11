@@ -23,6 +23,8 @@ Ao encontrar erro no perfil antigo, confira essa seleção antes de pedir reaute
 
 Quando o `190/459` persistir no GET da conta e da própria identidade após conferir o valor atual do mesmo item aprovado (sem substituir o cache produtivo), e a mensagem da Meta exigir login no Facebook e cumprimento das instruções, trate como reautenticação humana do perfil, não como conta ausente ou falta de delegação. Peça ao titular que conclua a etapa no Facebook, sem pedir segredos no chat. Retome o mesmo pedido com GET do vínculo original antes de propor troca de credencial; qualquer alteração de produção mantém seu gate crítico.
 
+Se após a etapa humana o erro mudar de `190/459` para `190/460`, compare em memória o valor referenciado no cofre com o cache vinculado, sem sobrescrevê-lo. Se ambos coincidirem e GET da conta e da identidade retornarem a mensagem de sessão invalidada pela Meta, não repita o pedido de login nem trate como falta de delegação: peça emissão de nova credencial da mesma identidade/app pelo responsável autorizado, em staging separado; valide-a somente em leitura antes de qualquer confirmação e troca produtiva.
+
 ## Pré-requisitos do system-user
 
 Antes de concluir a configuração:
