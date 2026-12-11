@@ -74,6 +74,63 @@ $default_disclaimer = sprintf(
     $site_host
 );
 $disclaimer_text = trim( (string) ( $item['disclaimer_text'] ?? '' ) ) ?: $default_disclaimer;
+// Backfill only the approved existing SHEIN quiz identities; keep all other templates unchanged.
+$footer_notice_backfill = array(
+    'boostingecon.com' => array(
+        'us:lp1:sh1-g002:boostingecon-us-g002-v1',
+    ),
+    'lp-mav.com' => array(
+        'us:lp1:sh1-g001:lp-mav-us-g001-v1',
+        'us:lp1:sh1-g002:lp-mav-us-g002-v1',
+        'us:lp1:sh1-g003:lp-mav-us-g003-v1',
+        'us:lp1:sh1-g004:lp-mav-us-g004-v1',
+        'us:lp1:sh1-g005:lp-mav-us-g005-v1',
+        'us:lp1:sh1-g006:lp-mav-us-g006-v1',
+        'us:lp2:sh2-g001:lp-mav-us-g001-v2',
+        'us:lp2:sh2-g002:lp-mav-us-g002-v2',
+        'us:lp2:sh2-g003:lp-mav-us-g003-v2',
+        'us:lp2:sh2-g004:lp-mav-us-g004-v2',
+        'us:lp2:sh2-g005:lp-mav-us-g005-v2',
+        'us:lp2:sh2-g006:lp-mav-us-g006-v2',
+    ),
+    'lp-yolo.com' => array(
+        'us:lp1:sh1-g001:lp-yolo-us-sh1-g001',
+        'us:lp1:sh1-g002:lp-yolo-us-sh1-g002',
+        'us:lp1:sh1-g003:lp-yolo-us-sh1-g003',
+        'us:lp1:sh1-g004:lp-yolo-us-sh1-g004',
+        'us:lp1:sh1-g005:lp-yolo-us-sh1-g005',
+        'us:lp1:sh1-g006:lp-yolo-us-sh1-g006',
+        'us:lp2:sh2-1-g001:e22c9da1-eb7f-40d6-bb6d-c01fde51c64d',
+        'us:lp2:sh2-2-g001:72362d45-01b5-40a4-9546-c4f60227cf78',
+        'us:lp2:sh2-2-g002:81769660-4835-45bb-9ccb-fed81becf17f',
+        'us:lp2:sh2-2-g003:764bb115-a3c1-4704-9d4a-67d52113ac80',
+        'us:lp2:sh2-2-g004:60599f9d-1188-4885-b0e0-77e774e3f8b3',
+        'us:lp2:sh2-2-g005:3ec1f32d-f499-49be-84fe-f0f093d2a650',
+        'us:lp2:sh2-2-g006:c73fdcff-740b-45b4-9ead-e4c298e2f556',
+        'us:lp2:sh2-g001:lp-yolo-us-sh2-g001',
+        'us:lp2:sh2-g002:lp-yolo-us-sh2-g002',
+        'us:lp2:sh2-g003:lp-yolo-us-sh2-g003',
+        'us:lp2:sh2-g004:lp-yolo-us-sh2-g004',
+        'us:lp2:sh2-g005:lp-yolo-us-sh2-g005',
+        'us:lp2:sh2-g006:lp-yolo-us-sh2-g006',
+    ),
+    'mavroa.com' => array(
+        'us:lp1:sh1-g002:mavroa-us-g002-v1',
+    ),
+    'vizioid.com' => array(
+        'us:lp1:sh1-g002:vizioid-us-g002-v1',
+    ),
+    'yolokfx.com' => array(
+        'us:lp1:sh1-g001:765c81f3-239d-4b2a-8639-825b23e66e33',
+        'us:lp1:sh1-g002:dec96c74-1c9a-448e-b4fc-8e07149d4718',
+        'us:lp1:sh1-g003:3072f231-e3f3-40d3-b982-f5db5fae88d7',
+        'us:lp1:sh1-g005:5f0ca5f7-050b-420d-98c9-37cda0cb3af3',
+        'us:lp1:sh1-g006:b1684852-bb45-4dc6-96dc-713c26d4de55',
+    ),
+);
+$footer_notice_scope = $footer_notice_backfill[ wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ] ?? array();
+$footer_notice_key = $country . ':' . $layout . ':' . (string) ( $item['slug'] ?? '' ) . ':' . (string) ( $item['id'] ?? '' );
+$show_footer_notice_backfill = in_array( $footer_notice_key, $footer_notice_scope, true );
 ?><!doctype html>
 <html lang="<?php echo esc_attr( $lang ); ?>">
 <head>
@@ -154,7 +211,7 @@ $disclaimer_text = trim( (string) ( $item['disclaimer_text'] ?? '' ) ) ?: $defau
       <footer class="mgs-dq-footer">
         <?php $shown = 0; foreach ( $legal as $label => $url ) : if ( ! $url ) continue; if ( $shown ) echo '<span aria-hidden="true"> | </span>'; ?>
           <a href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $label ); ?></a>
-        <?php $shown++; endforeach; if ( 'lp2' === $layout ) : ?><p class="mgs-dq-footer-disclaimer"><?php echo esc_html( $disclaimer_text ); ?></p><?php endif; ?>
+        <?php $shown++; endforeach; if ( $show_footer_notice_backfill ) : ?><p class="mgs-dq-footer-disclaimer" style="margin:10px auto 0;max-width:44ch;color:#535e58;font-size:8px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere"><?php echo esc_html( $disclaimer_text ); ?></p><?php elseif ( 'lp2' === $layout ) : ?><p class="mgs-dq-footer-disclaimer"><?php echo esc_html( $disclaimer_text ); ?></p><?php endif; ?>
       </footer>
     </section>
   </main>
