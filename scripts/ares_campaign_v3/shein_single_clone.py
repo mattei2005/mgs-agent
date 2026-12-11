@@ -725,7 +725,9 @@ def _prepare(request, config, common, token, *, reference_only=False, source_onl
                 raise RouteBlocked('literal target tracking does not match next free slot')
         else:
             compiler_profile['destination_base'] = links[0]
-            if allow_inherited_link:
+            standing_base = (profile.get('inherited_destination_pure_clone_policy') or {}).get('destination_base')
+            if allow_inherited_link and (profile.get('inherited_destination_request_policy') is not None
+                                         or not standing_base or links[0] == standing_base):
                 from .shein_naming import quiz_version
                 inherited_link_fallback = alternate_host
                 try:
@@ -868,7 +870,9 @@ def _run_request_scoped(request: dict[str, Any], *, confirm_execute: bool = Fals
         from .shein_general import authorize
         operation = json.loads((BASE / 'data/ares/meta-ads/operations/SHEIN-US-DIRECT.json').read_text())
         profile['channel_authorization_policy'] = operation.get('channel_authorization_policy') or {}
-        profile['inherited_destination_pure_clone_policy'] = operation.get('inherited_destination_pure_clone_policy') or {}
+        profile['inherited_destination_pure_clone_policy'] = (
+            (operation.get('inherited_destination_pure_clone_by_account') or {}).get(row['account_id'])
+            or operation.get('inherited_destination_pure_clone_policy') or {})
         profile['inherited_destination_request_policy'] = (operation.get('inherited_destination_pure_clone_by_request') or {}).get(request['request_id'])
         profile['expired_schedule_policy'] = (operation.get('request_defaults') or {}).get('expired_explicit_start_policy') or {}
         authorize(request, profile)
@@ -965,6 +969,10 @@ def validate_inherited_source(request, profile, source):
     if len(bases) != 1:
         raise RouteBlocked('source uses multiple unresolved destination bases')
     scoped = profile.get('inherited_destination_request_policy')
+    standing_base = (profile.get('inherited_destination_pure_clone_policy') or {}).get('destination_base')
+    if scoped is None and standing_base and any(validate_destination(base).hostname != host for base in bases):
+        if bases != {standing_base}:
+            raise RouteBlocked('source destination outside standing literal alternate base')
     if scoped is not None and (not inherited_link_policy(request, profile)
             or campaign['id'] != scoped['source_campaign_id']
             or bases != {scoped['destination_base']}):

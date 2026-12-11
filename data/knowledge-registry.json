@@ -2803,6 +2803,24 @@
       "updated_at": "2026-12-11T14:40:56+00:00"
     },
     {
+      "canonical_key": "ares.eggbev.g006.direct.three-account-onboarding",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "Ares",
+        "Zeus"
+      ],
+      "domain": "growth",
+      "effective_at": "2026-12-11T18:50:39+00:00",
+      "id": "ARES-EGGBEV-DIRECT-THREE-1581019341489569915",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev G006 Direto: mesmo System User e preparação do executor para Contas 01, 02 e 03",
+      "updated_at": "2026-12-11T18:50:39+00:00"
+    },
+    {
       "canonical_key": "ares.eggbev-us-cc-en-bot.fixed-routes",
       "canonical_source": "data/ares/discord/eggbev-fixed-routes.json",
       "consumers": [
@@ -16965,6 +16983,23 @@
       "updated_at": "2026-12-10T16:35:17+00:00"
     },
     {
+      "canonical_key": "SHEIN-US-DIRECT.inherited_destination_pure_clone_by_account.2392553118185242",
+      "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-11T18:46:48.586000+00:00",
+      "id": "ares-yolo09-destino-herdado-1581019440709894266",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx 09 G004: duplicações autorizadas que preservam o destino alternativo da fonte",
+      "updated_at": "2026-12-11T18:50:20+00:00"
+    },
+    {
       "canonical_key": "SHEIN-US-DIRECT.account_delegation_repair_authorizations.2392553118185242",
       "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
       "consumers": [
@@ -19606,5 +19641,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T17:22:13+00:00"
+  "updated_at": "2026-12-11T18:50:39+00:00"
 }

@@ -4674,12 +4674,12 @@
     {
       "agent": "ares",
       "id": "EGGBEV-DIRECT-CAMPAIGNS-03-1580957327563948075",
-      "next_step": "Proprietário autorizado deve emitir nova credencial User do mesmo anunciante aprovado no minibot, preparando-a separada da referência produtiva. Testar o candidato em leitura sob escopo exato; qualquer troca de credencial produtiva segue confirmação crítica prévia. Após leitura saudável, reconciliar o recorte de tráfego web e completar contrato isolado, validação offline e plano central sem canário implícito.",
-      "objective": "Preparar Campaign Ops Eggbev G006 US-CC-EN direto via quiz, somente Conta 03 1481815942722118, preservando BOT/Messenger",
-      "source": "discord:1185714635991679006/1580936751915077752/1580957327563948075; discord:1185714635991679006/1580936751915077752/1580979575779885269; context/routes.md; data/ares/meta-ads/policies/eggbev-advertiser-profile.json",
-      "state": "nicolas pediu reteste após verificação. meta graph v26 passou de 190/459 para 190/460 no get da conta e da própria identidade; mensagem diz que a meta invalidou a sessão por troca de senha ou motivo de segurança. mesmo valor vigente no cofre e cache protegido; não é cache desatualizado. rota direta ainda não instalada; sem write meta, campanha, acesso, credencial, cron ou alteração bot.",
+      "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
+      "objective": "Preparar Campaign Ops Direto Conta 03",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/readiness.json",
+      "state": "meta liberada e verificada ao vivo nas três contas com system user; nenhum token alterado. as três fixtures website falharam no naming bot do executor instalado. admissão do direto pendente; nenhum write em campanha.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-11T16:09:23+00:00"
+      "updated_at": "2026-12-11T18:50:39+00:00"
     },
     {
       "agent": "ares",
@@ -11519,22 +11519,22 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-conta01-ready-1580957287529455800",
-      "next_step": "Preparar e validar separadamente a admissão do Eggbev Direto no executor por operação, preservando o binding BOT. Não repetir concessão nem testar write Meta sem pedido comercial específico.",
-      "objective": "Preparar Campaign Ops da Eggbev Conta 01 para tráfego direto via quiz sem alterar BOT/Messenger.",
-      "source": "data/ares/meta-ads/audit/eggbev-direct-account-01-1580996899652243540/permission-journal.json",
-      "state": "delegação meta pontual aprovada em 1580996899652243540 e verificada: um post advertise, meta materializou analyze e draft, readback administrativo preservou demais atribuições e get corporativo retornou 200 com mesmas tarefas para a conta exata. nenhuma campanha, credencial ou rotina alterada. registro e executor atuais separados: origem e identidade direta registradas; cadastro v3 da conta ainda é bot.",
+      "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
+      "objective": "Preparar Campaign Ops Direto Conta 01",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/readiness.json",
+      "state": "meta liberada e verificada ao vivo nas três contas com system user; nenhum token alterado. as três fixtures website falharam no naming bot do executor instalado. admissão do direto pendente; nenhum write em campanha.",
       "thread_id": "1580936718218170419",
-      "updated_at": "2026-12-11T17:20:33+00:00"
+      "updated_at": "2026-12-11T18:50:39+00:00"
     },
     {
       "agent": "ares",
       "id": "eggbev-direct-conta02-ready-1580957251345064181",
-      "next_step": "Titular conclui a verificação do perfil já vinculado no Facebook. Repetir GET da conta com mesma identidade; resolver contrato direto por evidência, isolar naming BOT com testes de preservação, validar e cadastrar somente Conta 02; sem canário implícito.",
-      "objective": "Preparar gestão de campanhas da Eggbev G006 Conta 02 no tráfego direto via quiz, sem operar campanhas de teste",
-      "source": "data/ares/meta-ads/audit/eggbev-direct-conta02-onboarding-1580957251345064181/readiness.json",
-      "state": "conta e thread reconciliadas. get da conta com leitura fresca da credencial existente retorna oauth 190/459 (verificação de login). checagem offline do engine ativo confirmou que a criação do zero no recorte direto ainda cai na reserva de naming pg e que a conta não está registrada. onboarding somente em auditoria; nenhum write meta, credencial, scheduler ou configuração executiva alterados.",
+      "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
+      "objective": "Preparar Campaign Ops Direto Conta 02",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/readiness.json",
+      "state": "meta liberada e verificada ao vivo nas três contas com system user; nenhum token alterado. as três fixtures website falharam no naming bot do executor instalado. admissão do direto pendente; nenhum write em campanha.",
       "thread_id": "1580936731316854918",
-      "updated_at": "2026-12-11T14:43:30+00:00"
+      "updated_at": "2026-12-11T18:50:39+00:00"
     },
     {
       "agent": "zeus",
@@ -11545,6 +11545,16 @@
       "state": "ares ativo; leitura dos seis originais confirmada no runtime (6/6); respostas observadas em 3/6 threads",
       "thread_id": "1580934151442407494",
       "updated_at": "2026-12-11T14:25:17+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "eggbev-direct-three-readiness-1581019341489569915",
+      "next_step": "Aguardar o readback da integração instalada por Zeus/Tech; Ares validar admissão e isolamento por conta/operação sem executar campanha real. Não repetir grant nem pedir token/login de anunciante para o Direto.",
+      "objective": "Habilitar Campaign Ops Eggbev Direto 01/02/03, preservando BOT e sem campanha-canário.",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/readiness.json",
+      "state": "meta 3/3 e rotas discord 3/3 verificadas. fixtures website 3/3 bloqueadas pelo naming bot; controle bot aceito. handoff técnico zeus 1581020495598452768, avisos conta 02 1581020487247728763, conta 03 1581020491412545618 e report-infra 1581020500505927782 publicados e conferidos. nenhuma credencial ou campanha alterada.",
+      "thread_id": "1580936718218170419",
+      "updated_at": "2026-12-11T18:51:12+00:00"
     },
     {
       "agent": "ares",
@@ -14288,6 +14298,16 @@
     },
     {
       "agent": "zeus",
+      "id": "zeus-eggbev-direct-engine-1581019341489569915",
+      "next_step": "Validar baseline e concorrência, testar integração offline, conferir provas de Page/pixel/evento/tracking e instalar apenas camada comprovada com rollback",
+      "objective": "Integrar a seleção de operação e conta no Engine v3 para Eggbev Direto 01–03, sem mutações Meta e preservando BOT",
+      "source": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/readiness.json",
+      "state": "handoff ares e aprovação rodolfo autenticados; grants reconciliados pelo recibo e causa local isolada para regressão",
+      "thread_id": "1581020495598452768",
+      "updated_at": "2026-12-11T18:55:17+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "zeus-full-vps-cleanup-audit-20260905",
       "next_step": "Nenhum. Reavaliar caches apenas com pressão de disco, corrupção ou crescimento material.",
       "objective": "Varrer toda a VPS e remover apenas resíduos que façam sentido operacional",
@@ -14648,5 +14668,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T18:24:44+00:00"
+  "updated_at": "2026-12-11T18:55:17+00:00"
 }

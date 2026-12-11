@@ -106,11 +106,40 @@ def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
         mode_policies = base_policy.pop("by_mode", {}) or {}
         policy = {**base_policy, **dict(mode_policies.get(campaign.mode) or {})}
         binding = account.get('pure_clone_link_naming_binding')
-        if binding is not None and re.match(r'^[0-9]{3} - [0-9]{2}/[0-9]{2} - LINK - ', campaign.name):
-            if (campaign.mode != 'pure_clone' or campaign.reference
-                    or manifest.request_id != binding.get('request_id')
-                    or campaign.source_campaign_id != binding.get('source_campaign_id')):
-                raise ManifestError('LINK name outside exact pure-clone request/source binding')
+        standing = account.get('pure_clone_link_naming_standing')
+        if (binding is not None or standing is not None) and re.match(r'^[0-9]{3} - [0-9]{2}/[0-9]{2} - LINK - ', campaign.name):
+            if campaign.mode != 'pure_clone' or campaign.reference:
+                raise ManifestError('LINK naming only permits same-account pure clones')
+            if binding is not None and manifest.request_id == binding.get('request_id'):
+                if campaign.source_campaign_id != binding.get('source_campaign_id'):
+                    raise ManifestError('LINK name outside exact pure-clone request/source binding')
+            else:
+                from .creative_media import source_links
+                from .shein_reference import validate_destination
+                if (not standing or standing.get('enabled') is not True
+                        or standing.get('approved_by') != '344196393512075265'
+                        or standing.get('account_id') != campaign.account_id
+                        or manifest.operation != 'SHEIN-US-DIRECT'
+                        or not re.fullmatch(r'shein-[0-9]{17,20}', manifest.request_id)
+                        or standing.get('source_message_id') is None
+                        or not campaign.source_campaign_id or campaign.source_campaign_id == '0'
+                        or campaign.creative_materialization_route != 'source_definition_two_phase'
+                        or not campaign.ads or any(not ad.source_ad_id or ad.source_ad_id == '0' for ad in campaign.ads)
+                        or not standing.get('name_regex')):
+                    raise ManifestError('LINK name outside standing same-account pure-clone policy')
+                try:
+                    expected = standing['destination_base']
+                    validate_destination(expected)
+                    for ad in campaign.ads:
+                        creative = ad.creative_payload
+                        urls = source_links(creative, creative.get('object_story_spec') or {})
+                        for url in urls:
+                            validate_destination(url)
+                        if {url.split('?')[0] for url in urls} != {expected}:
+                            raise ValueError('wrong destination')
+                except (KeyError, TypeError, ValueError) as exc:
+                    raise ManifestError('LINK creative destination outside standing literal base') from exc
+                policy['name_regex'] = standing['name_regex']
         if campaign.reference:
             capability = config.get('shein_cross_account_reference') or {}
             source_account = accounts.get(campaign.reference['account_id']) or {}

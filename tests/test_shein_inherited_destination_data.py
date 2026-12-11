@@ -50,6 +50,58 @@ class ReadTransport:
 
 
 class InheritedTests(unittest.TestCase):
+    def test_standing_literal_base_keeps_live_source_and_origin_gates(self):
+        r, s, a, link = self.alternate()
+        p = a['shein_profile']
+        p['inherited_destination_pure_clone_policy']['destination_base'] = link['link'].split('?')[0]
+        r['request_id'] = 'shein-1570000000000000002'
+        with patch.object(general, 'authorize'):
+            driver.validate_inherited_source(r, p, s)
+            driver.validate_inherited_source({**r, 'request_id': 'shein-1570000000000000003'}, p, s)
+            for field in ('source_thread_id', 'source_channel_id', 'account'):
+                with self.subTest(field=field), self.assertRaises(driver.RouteBlocked):
+                    driver.validate_inherited_source({**r, field: 'different'}, p, s)
+            link['link'] = link['link'].replace('%2fkeep', 'elsewhere')
+            with self.assertRaisesRegex(driver.RouteBlocked, 'outside standing literal alternate base'):
+                driver.validate_inherited_source(r, p, s)
+
+    def test_engine_standing_link_checks_creative_destination_and_legacy_binding(self):
+        from ares_campaign_v3.prevalidation import validate_account_policy
+        from ares_campaign_v3.schema import Manifest, ManifestError
+        r, s, a, link = self.alternate()
+        p = a['shein_profile']
+        normal = p['destination_base']
+        p['destination_base'] = link['link'].split('?')[0]
+        a['shein_verified_inherited_link'] = True
+        a['supported_modes'] = ['pure_clone']
+        a['operation'] = 'SHEIN-US-DIRECT'
+        a['pure_clone_link_naming_standing'] = {
+            'enabled': True, 'account_id': p['account_id'], 'approved_by': ref.RODOLFO,
+            'source_message_id': '1570000000000000001', 'destination_base': p['destination_base'],
+            'name_regex': r'[0-9]{3} - [0-9]{2}/[0-9]{2} - LINK - .+ - COPY C110 - \(US_APP\) - event_add_to_wishlist',
+        }
+        a['campaign_policy'] = {'by_mode': {'pure_clone': {
+            'name_regex': r'.* - v2 - .*', 'pure_clone_allowed_update_keys': ['daily_budget', 'bid_strategy'],
+        }}}
+        a['pure_clone_link_naming_binding'] = {'request_id': 'shein-1570000000000000001', 'source_campaign_id': '990001'}
+        r.update(request_id='shein-1570000000000000002', start_time='2099-01-01T09:00:00-05:00')
+        payload = general.build(r, s, 114, a)
+        cfg = {'accounts': {p['account_id']: a}}
+        validate_account_policy(Manifest.from_dict(payload), cfg)
+        for case in ('legacy-wrong-source', 'start-lane-request', 'changed-destination'):
+            with self.subTest(case=case):
+                bad = copy.deepcopy(payload)
+                if case == 'legacy-wrong-source':
+                    bad['request_id'] = a['pure_clone_link_naming_binding']['request_id']
+                elif case == 'start-lane-request':
+                    bad['request_id'] = 'unrelated-request'
+                else:
+                    cp = bad['campaigns'][0]['ads'][0]['creative_payload']
+                    value = cp['object_story_spec']['video_data']['call_to_action']['value']
+                    value['link'] = value['link'].replace(p['destination_base'], normal)
+                with self.assertRaisesRegex(ManifestError, 'LINK'):
+                    validate_account_policy(Manifest.from_dict(bad), cfg)
+
     def test_request_scoped_alternate_pins_origin_source_and_literal_path(self):
         r, s, a, link = self.alternate()
         p = a['shein_profile']
