@@ -176,6 +176,7 @@ Se o logo oficial tiver texto branco sobre card branco, procurar primeiro uma va
 
 ## Seletores confiáveis no QA das páginas públicas
 
+- No disclaimer, o V2 usa `.mgs-dq-footer-disclaimer` e `footer a`; o V3 usa `.mgs-dq-disclaimer-box p` e `.mgs-dq-disclaimer-box nav a`. No V3, abra pelo botão e confirme estilo computado, links e fechamento: `footer a` retorna zero por estrutura, não por remoção dos links.
 - No V3 estático, o contêiner da imagem é `span.mgs-dq-category-image` e o `<img>` fica aninhado; leia `currentSrc`, `complete` e `naturalWidth/naturalHeight` no `<img>`. O texto da categoria está em `.mgs-dq-category-name`. Não procure uma classe de imagem diretamente no `<img>`, porque isso produz falso negativo apesar de a página estar correta.
 - Em artigos com CSS inline, nomes como `cnh-rec-quiz-wrap`, `cnh-rec-logo` e `cnh-rec-headline` aparecem primeiro dentro do `<style>`. Ao validar a ordem visual, ancore no `<section class="cnh-rec-quiz-wrap">` renderizado ou consulte o DOM; nunca use a primeira ocorrência textual do nome da classe no HTML inteiro.
 - Um falso negativo do validador não autoriza alterar produção novamente. Inspecione o DOM real, corrija o seletor e repita a leitura antes de concluir que existe regressão.

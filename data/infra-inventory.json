@@ -1190,6 +1190,25 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "zeus-growpowerhub-disclaimers-1580740744568774828",
+      "agent": "zeus",
+      "type": "wordpress_domain_scoped_landing_style_change",
+      "status": "public_validated",
+      "request_message_id": "1580740744568774828",
+      "thread_id": "1580731285427585184",
+      "supersedes": "zeus-growpowerhub-disclaimer-1580738526993973249",
+      "host": "growpowerhub.com",
+      "routes_verified": 12,
+      "routes_modified": 11,
+      "source": "plugins/mgs-direct-quiz/templates/landing.php",
+      "source_sha256": "5073545c89cfc1207fafe04ff48293e09eb63b716bf8f1986ac1695c30d36803",
+      "rollback": "MatteiInc03JBF:/home/runcloud/backups/growpowerhub-disclaimers-1580740744568774828",
+      "validation": "12 public HTTP 200 and 8px computed at mobile 390; V3 toggles open/close and links preserved; HTML diff CSS only, option unchanged; 2 external controls identical (12px).",
+      "skill_reference": "landing-page-shein (Zeus runtime), Seletores confiáveis no QA das páginas públicas",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1580741779681055002"
+    },
+    {
       "id": "zeus-growpowerhub-disclaimer-1580738526993973249",
       "agent": "zeus",
       "type": "wordpress_exact_landing_style_change",
