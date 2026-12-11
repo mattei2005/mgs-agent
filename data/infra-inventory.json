@@ -1190,6 +1190,28 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "HERMES-WATCHDOG-2142eb1a6c9d74ad9314796d",
+      "agent": "zeus",
+      "type": "watchdog_test_fixture_and_exact_native_acceptance",
+      "status": "native_slot_verification_pending",
+      "source_thread_id": "1511521657922261082",
+      "job_id": "44671121f3cc",
+      "failure_message_id": "1580731969795260467",
+      "failed_execution_id": "fbcba05d228143eb9eca8bc27e965104",
+      "expected_native_slot": "2026-12-11T00:44:30.377318-05:00",
+      "test_fixture": "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/tests/gateway/test_progress_cleanup_drain_race_mgs.py",
+      "patch": "/root/mgs-agent/patches/hermes/discord-progress-cleanup-offline-ledger-2026-12-10.patch",
+      "patch_sha256": "322aabb38b8048b77f34f8c184b3945eec275754842d1ffe37ea61257d0baea5",
+      "manifest": "/root/mgs-agent/patches/hermes/current-runtime-manifest.json",
+      "regression": "/root/mgs-agent/tests/test_hermes_watchdog_continuity.py",
+      "skill_reference": "profiles/zeus-skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/2142eb1a6c9d74ad9314796d/watchdog-recovery-checkpoint.json",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1580735749546836029",
+      "wrapper_recovery_message_id": "1580735866975035571",
+      "wrapper_test_summary": "39 files, 742 passed, 0 failed; native scheduled validation still pending"
+    },
+    {
       "id": "HOST-SECURITY-1580309466195165326",
       "agent": "zeus",
       "type": "read_only_security_audit_and_skill_update",
@@ -82270,13 +82292,13 @@
     },
     {
       "path": "/root/mgs-agent/scripts/ensure-hermes-local-patches.sh",
-      "size_bytes": 2128,
-      "modified_at": "2026-11-03T23:40:36-05:00"
+      "size_bytes": 2945,
+      "modified_at": "2026-12-10T18:54:18-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/ensure-hermes-mgs-patches.sh",
-      "size_bytes": 58092,
-      "modified_at": "2026-12-02T16:41:21-05:00"
+      "size_bytes": 58721,
+      "modified_at": "2026-12-10T18:54:18-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/estimate-atena-session-cost.py",
@@ -82780,8 +82802,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 50233,
-      "modified_at": "2026-12-08T07:15:21-05:00"
+      "size_bytes": 53366,
+      "modified_at": "2026-12-10T18:57:37-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -82880,8 +82902,13 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_hermes_watchdog_continuity.py",
-      "size_bytes": 7104,
-      "modified_at": "2026-12-03T10:57:03-05:00"
+      "size_bytes": 11831,
+      "modified_at": "2026-12-10T18:56:32-05:00"
+    },
+    {
+      "path": "/root/mgs-agent/scripts/mgs-hermes-watchdog-test-overlay.sh",
+      "size_bytes": 2250,
+      "modified_at": "2026-12-10T18:54:18-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_learning_origin.py",

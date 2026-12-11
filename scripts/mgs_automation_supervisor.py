@@ -61,6 +61,14 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
                     and receipt.get('alert_id')==watchdog.ALERT
                     and receipt.get('recovery_notice_get_verified')==watchdog.RECOVERY
                     and receipt.get('report_infra_get_verified')==watchdog.INFRA)
+    if operation in watchdog.DEC10_SCOPE or (alert_id or source.get('alert_id')) in (watchdog.DEC10_ALERT,watchdog.DEC10_MONITOR_ALERT):
+        receipt=observation.get('receipt')
+        target=watchdog.DEC10_SCOPE.get(operation or '',watchdog.NATIVE_SOURCE if (alert_id or source.get('alert_id'))==watchdog.DEC10_MONITOR_ALERT else f'alert:{watchdog.DEC10_ALERT}')
+        return bool(observation.get('target')==target and isinstance(receipt,dict)
+                    and receipt.get('kind')==watchdog.DEC10_KIND and receipt.get('native_operation')==watchdog.DEC10_NATIVE
+                    and receipt.get('original_execution_id')==watchdog.DEC10_FAILED and receipt.get('alert_id')==watchdog.DEC10_ALERT
+                    and receipt.get('verified_execution_id') and receipt.get('recovery_notice_get_verified')
+                    and receipt.get('report_infra_get_verified'))
     if operation!=FULL_DR_MISSING_OPERATION and (alert_id or source.get('alert_id'))!=FULL_DR_MISSING_ALERT:
         return True
     receipt=observation.get('receipt')
@@ -378,6 +386,41 @@ def reconcile_watchdog(q, observations, get_message, *, active=original_active, 
                     observation='Pendente: correção e avisos já validados. Aguardar o slot nativo original; não repetir wrapper nem publicação.')
 
 
+def reconcile_watchdog_dec10(q, observations, get_message, *, active=original_active, now=None,
+                             base=BASE, profiles=PROFILES, run_root=None):
+    now=time.time() if now is None else now
+    if active({'kind':'native','profile':'zeus','job_id':watchdog.JOB}):return
+    pending=[]
+    for key,target in watchdog.DEC10_SCOPE.items():
+        row=q.get(key)
+        if not row:continue
+        if row['owner'] or row['needs_reconciliation'] or active({'continuity_key':key}):return
+        if row['state']=='completed_validated':continue
+        if row['source_key']!=target or row['state'] not in ('queued','retry_scheduled','verifying'):return
+        source=json.loads(row['source'])
+        if source.get('alert_channel')!=watchdog.CHANNEL:return
+        if key==watchdog.DEC10_NATIVE:
+            if (source.get('contract_hash'),source.get('thread_id'),source.get('alert_id'))!=(watchdog.CONTRACT,watchdog.THREAD,watchdog.DEC10_MONITOR_ALERT):return
+        elif source.get('alert_id')!=watchdog.DEC10_ALERT:return
+        pending.append((row,source))
+    if not pending:return
+    root=Path(run_root or os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))
+    try:
+        due,receipt=watchdog.observe_dec10(base,profiles,root,now,get_message)
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,sqlite3.Error):
+        return
+    for row,source in pending:
+        if receipt:
+            obs={'status':'OK','verified':True,'target':row['source_key'],'at':receipt['verified_at'],
+                 'source':source,'receipt':receipt}
+            observations[row['source_key']]=obs
+            q.observe(row['source_key'],'OK',obs,now=now)
+        elif now<due and (row['state']!='verifying' or row['due']<due):
+            q.defer(row['key'],'verifying','watchdog_native_acceptance_pending',now=now,
+                    delay=max(due,row['due'])-now,
+                    observation='Pendente: watchdog corrigido; somente readback do próximo slot original, sem repetir wrapper ou avisos.')
+
+
 def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
     fixed_clock=now is not None
     now=time.time() if now is None else now
@@ -392,7 +435,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             source['resource']='pc1'
             q.enqueue(row['source_key'],source,row['cause'],now=clock())
         if row['state']=='running':continue  # claim() reconciles an expired owner.
-        if active(source) or (row['key'] in watchdog.SCOPE and active({'kind':'native','profile':'zeus','job_id':watchdog.JOB})):
+        if active(source) or (row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE) and active({'kind':'native','profile':'zeus','job_id':watchdog.JOB})):
             state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
             q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now));continue
         matching_scope=completion_scope_matches(source,obs,operation=row['key'])
@@ -431,7 +474,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
-            if ((row['key'] in watchdog.SCOPE and previous=='verifying') or row['key']==dr_sla.KEY) and state=='retry_scheduled':state='verifying'
+            if ((row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE) and previous=='verifying') or row['key']==dr_sla.KEY) and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
             q.defer(row['key'],state,state,now=clock(),delay=delay,observation=text[:8000])
         except ScopeBlocked as exc:
@@ -528,7 +571,7 @@ def notify_result(q,row,text,transport):
     if row['state'] not in ('waiting_human','blocked_decision','completed_validated'):return
     source=json.loads(row['source']);channel=source.get('alert_channel') or source.get('thread_id')
     if not channel:return
-    if row['key']==watchdog.ALERT_REQUEST and row['state']=='completed_validated' and row.get('evidence'):
+    if row['key'] in (watchdog.ALERT_REQUEST,watchdog.DEC10_ALERT_REQUEST) and row['state']=='completed_validated' and row.get('evidence'):
         evidence=json.loads(row['evidence'])
         if completion_scope_matches(source,evidence,operation=row['key']):
             return  # Existing recovery embed was GET-verified by this observer.
@@ -702,6 +745,7 @@ def main(resolver):
             return message if status==200 else {}
         reconcile_watchdog(q,observations,watchdog_receipt,active=original_active,
                            failure_message=indexed.get(watchdog.ALERT))
+        reconcile_watchdog_dec10(q,observations,watchdog_receipt,active=original_active)
         reconcile_dr_sla(q,observations,indexed.get(dr_sla.ALERT),watchdog_receipt,active=original_active)
         def weekly_message(channel,mid):
             status,message=resolver.discord_api(token,'GET',f'/channels/{channel}/messages/{mid}')

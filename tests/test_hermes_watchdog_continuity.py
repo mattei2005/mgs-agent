@@ -74,6 +74,49 @@ def no_call(*args, **kwargs):
     pytest.fail('unexpected replay, POST or receipt GET')
 
 
+def test_dec10_exact_successor_uses_one_existing_notice_without_replay(occurrence, tmp_path, monkeypatch):
+    due, _, notices, cron = occurrence
+    monkeypatch.setattr(target, 'DEC10_DUE', iso(due))
+    checkpoint = json.loads((tmp_path / target.NATIVE / 'watchdog-recovery-checkpoint.json').read_text())
+    checkpoint.update(operation_id=target.DEC10_NATIVE, job_id=target.JOB,
+                      failed_native_execution_id=target.DEC10_FAILED, failure_alert_GET_verified=target.DEC10_ALERT,
+                      monitor_alert_GET_verified=target.DEC10_MONITOR_ALERT, failed_scheduled_at=iso(due-21600-124))
+    checkpoint['wrapper_retry'].update(started=iso(due-21000), finished=iso(due-20799), notice_get_verified=target.RECOVERY)
+    (tmp_path / target.DEC10_NATIVE).mkdir()
+    (tmp_path / target.DEC10_NATIVE / 'watchdog-recovery-checkpoint.json').write_text(json.dumps(checkpoint))
+    with sqlite3.connect(cron / 'executions.db') as db:
+        db.execute('UPDATE executions SET id=? WHERE id=?', (target.DEC10_FAILED, target.FAILED_EXECUTION))
+    report = notices[target.INFRA]['embeds'][0]
+    report['title'] = 'REPORT-INFRA — modificada'
+    report['fields'][0]['value'] = target.DEC10_NATIVE
+    q = Queue(tmp_path / 'dec10-queue.sqlite3')
+    sources = {
+        target.DEC10_NATIVE: {'kind': 'native', 'profile': 'zeus', 'job_id': target.JOB,
+                              'alert_channel': target.CHANNEL, 'alert_id': target.DEC10_MONITOR_ALERT,
+                              'contract_hash': target.CONTRACT, 'thread_id': target.THREAD},
+        target.DEC10_ALERT_REQUEST: {'kind': 'alert', 'alert_channel': target.CHANNEL, 'alert_id': target.DEC10_ALERT},
+    }
+    for key, source in sources.items():
+        row = q.enqueue(target.DEC10_SCOPE[key], source, 'test', now=due-2000)
+        assert row is not None
+        q.db.execute('UPDATE requests SET key=? WHERE key=?', (key, row['key']))
+    q.db.commit()
+    kwargs = dict(active=lambda _: False, base=tmp_path, profiles=tmp_path, run_root=tmp_path)
+    observations = {}
+    supervisor.reconcile_watchdog_dec10(q, observations, no_call, now=due-1, **kwargs)
+    assert not observations and all(r['state']=='verifying' and r['due']==due for r in q.open())
+    assert not supervisor.completion_scope_matches(sources[target.DEC10_NATIVE], {'target':target.NATIVE_SOURCE}, operation=target.DEC10_NATIVE)
+    supervisor.reconcile_watchdog_dec10(q, observations, lambda _: {}, now=due+110, **kwargs)
+    assert not observations
+    supervisor.reconcile_watchdog_dec10(q, observations, notices.__getitem__, now=due+110, **kwargs)
+    assert len(observations)==2
+    assert supervisor.drive(q, observations, no_call, lambda: False, lambda _: False,
+                            lambda row,text: supervisor.notify_result(q,row,text,no_call) if row['key']==target.DEC10_ALERT_REQUEST else None,
+                            now=due+110)==0
+    assert not q.open()
+    q.close()
+
+
 def test_no_probe_before_slot_and_exact_success(occurrence, tmp_path):
     due, _, notices, _ = occurrence
     assert target.observe(tmp_path, tmp_path, tmp_path, due - 1, no_call) == (due, None)
