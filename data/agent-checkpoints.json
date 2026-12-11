@@ -13689,12 +13689,12 @@
     {
       "agent": "ares",
       "id": "shein-1580995774823800950",
-      "next_step": "Retomar o mesmo input somente quando a janela de quota abrir, com readback only do primeiro bundle, sem repetir cópias; depois saldo, QA, ativação e cadastro das UTMs na SB.",
-      "objective": "Duplicar 5 vezes a campanha 018 na conta 1619565326512341, USD 150 por campanha e Cost per result goal USD 0.75, início 11/12/2026 após QA.",
-      "source": "https://discord.com/channels/1185714635991679006/1579504932736868435/1580995774823800950",
-      "state": "cadastro restrito pure_clone concluído e reportado; dry-run aprovado 5x com início imediato após qa; bundle 1 criou 2 campanhas/2 conjuntos/4 anúncios, check de leitura adiado pelo limite da meta; ids preservados e nenhum active confirmado.",
+      "next_step": "Nenhuma execução pendente. Entrega e gasto não foram medidos; não executar novamente.",
+      "objective": "Duplicar cinco vezes a 018 em Yolokfx 13 G005, USD 150/dia por campanha, Cost per result goal USD 0.75, início 11/12/2026 após QA.",
+      "source": "data/ares/meta-ads/audit/shein/onboarding/shein-1580995774823800950/final-readback.json",
+      "state": "complete: 023,024,025,026,027 active na meta em 11/12 est, 10 anúncios effective active; usd 750/dia no lote, usd 150/dia por cópia, cost_cap usd 0.75. fonte 018 com budget e lance preservados por get. qa semântico/renderizado confirmado e mesmos ids. sb confirmou via api as cinco utms por chave com gaminsert=ok; sem reconferência independente. meta omitiu sugestões opcionais de idade/gênero nas cópias.",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-11T17:24:56+00:00"
+      "updated_at": "2026-12-11T17:46:00+00:00"
     },
     {
       "agent": "ares",
@@ -14638,5 +14638,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-11T17:24:56+00:00"
+  "updated_at": "2026-12-11T17:46:00+00:00"
 }

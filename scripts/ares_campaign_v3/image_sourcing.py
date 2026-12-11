@@ -27,6 +27,25 @@ def sourcing(payload):
         result['descriptions'] = [{'text': ld['description']}]
     return result
 
+def _supported_primary_crop(crops):
+    """Recognize only the inherited primary 4:5 Smart Crop, never alter it."""
+    if not isinstance(crops, list) or len(crops) != 1:
+        return False
+    crop = crops[0]
+    if not isinstance(crop, dict) or set(crop) != {'type', 'crop_spec'} or crop['type'] != 'smart_crop':
+        return False
+    spec = crop['crop_spec']
+    if not isinstance(spec, dict) or set(spec) != {'400x500'}:
+        return False
+    points = spec['400x500']
+    if (not isinstance(points, list) or len(points) != 2
+            or any(not isinstance(pt, list) or len(pt) != 2
+                   or any(type(v) is not int or v < 0 for v in pt) for pt in points)):
+        return False
+    (left, top), (right, bottom) = points
+    return right > left and bottom > top and (right - left) * 5 == (bottom - top) * 4
+
+
 def preserved_clone_sourcing(actual, expected, source):
     """Exact inherited mixed variants, bound to a pure-clone source creative.
 
@@ -60,10 +79,16 @@ def preserved_clone_sourcing(actual, expected, source):
         if (not isinstance(row, dict) or not isinstance(row.get('hash'), str) or not row['hash']
                 or row.get('source') not in {'padding', 'uncrop', 'recomposition', 'multi_media'}
                 or row.get('opt_in_status') not in {'opt_in', 'opt_out'}
-                or set(row) - {'hash', 'source', 'opt_in_status', 'url', 'variant_types'}):
+                or set(row) - {'hash', 'source', 'opt_in_status', 'url', 'variant_types', 'image_crops'}):
+            return False
+        if 'image_crops' in row and (row['source'] != 'multi_media'
+                                      or not _supported_primary_crop(row['image_crops'])):
             return False
     primaries = [row for row in images if row['source'] == 'multi_media']
-    if len(primaries) != 1 or primaries[0] != {'hash': primary, 'source': 'multi_media', 'opt_in_status': 'opt_in'}:
+    # Literal source == sealed == readback above includes every crop coordinate,
+    # list order and untouched variant; this does not admit new-media sourcing.
+    if len(primaries) != 1 or {k: v for k, v in primaries[0].items() if k != 'image_crops'} != {
+            'hash': primary, 'source': 'multi_media', 'opt_in_status': 'opt_in'}:
         return False
     feed = expected.get('asset_feed_spec')
     if feed and (not isinstance(feed, dict)

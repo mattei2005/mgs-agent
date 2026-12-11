@@ -48,6 +48,32 @@ class InheritedMixedSourcingTests(unittest.TestCase):
         self.assertTrue(self.bound_matches(actual, expected, source))
         self.assertEqual((source, expected, actual), before)
 
+    def test_exact_primary_smart_crop_inherited_without_waiving_drift(self):
+        source, expected, actual = self.fixture()
+        crop = [{'type': 'smart_crop', 'crop_spec': {'400x500': [[0, 147], [1080, 1497]]}}]
+        for creative in (source, expected, actual):
+            creative['media_sourcing_spec']['images'][-1]['image_crops'] = copy.deepcopy(crop)
+        before = copy.deepcopy((source, expected, actual))
+        self.assertTrue(self.bound_matches(actual, expected, source))
+        self.assertFalse(matches(actual, expected))
+        self.assertEqual((source, expected, actual), before)
+        for changed_index in range(3):
+            values = list(copy.deepcopy(before))
+            row = values[changed_index]['media_sourcing_spec']['images'][-1]
+            row['image_crops'][0]['crop_spec']['400x500'][0][1] += 1
+            self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
+        for bad_crop in ([], [{'type': 'other', 'crop_spec': crop[0]['crop_spec']}],
+                         [{'type': 'smart_crop', 'crop_spec': {'400x500': [[False, 147], [1080, 1497]]}}],
+                         [{'type': 'smart_crop', 'crop_spec': {'400x500': [[0, 147], [0, 1497]]}}]):
+            values = copy.deepcopy(before)
+            for value in values:
+                value['media_sourcing_spec']['images'][-1]['image_crops'] = copy.deepcopy(bad_crop)
+            self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
+        values = copy.deepcopy(before)
+        for value in values:
+            value['media_sourcing_spec']['images'][0]['image_crops'] = copy.deepcopy(crop)
+        self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
+
     def test_actual_drift_in_any_material_dimension_is_rejected(self):
         for kind in ['hash', 'variant_hash', 'variant_source', 'enrollment', 'variant_type',
                      'variant_url', 'missing_variant', 'extra_variant', 'order', 'copy',

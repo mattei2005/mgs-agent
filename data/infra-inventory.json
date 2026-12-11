@@ -80813,6 +80813,16 @@
   ],
   "scripts": [
     {
+      "id": "ares-shein-source-bound-smart-crop-shein-1580995774823800950",
+      "path": "scripts/ares_campaign_v3/image_sourcing.py",
+      "related_test": "tests/test_shein_inherited_mixed_sourcing.py",
+      "scope": "QA-only, exact inherited primary 4:5 smart crop; source/sealed/target literal equality",
+      "request_id": "shein-1580995774823800950",
+      "authority_message_id": "1574637897200439319",
+      "evidence": "data/ares/meta-ads/audit/shein/onboarding/shein-1580995774823800950/crop-maintenance-install.json",
+      "updated_at": "2026-12-11T17:40:57.798061+00:00"
+    },
+    {
       "path": "/root/mgs-agent/scripts/.ares_campaign_v3.image-identity-final-t_8364ae25/__init__.py",
       "size_bytes": 132,
       "modified_at": "2026-08-20T23:43:43-04:00"
