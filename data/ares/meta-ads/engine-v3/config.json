@@ -1,5 +1,27 @@
 {
   "engine_version": 3,
+  "operation_accounts": {
+    "Eggbev-US-CC-EN-DIRECT": {
+      "authority_message_id": "1581019341489569915",
+      "guild_id": "1185714635991679006",
+      "parent_channel_id": "1580936712937283639",
+      "admission": "PLAN_ONLY",
+      "write_enabled": false,
+      "authorized_user_ids": ["344196393512075265", "321263240782807040", "1055570806945620030"],
+      "credential": {
+        "app_key": "mgs-meta-app-1299247318762949",
+        "meta_app_id": "1299247318762949",
+        "token_user_id": "122095869861482193",
+        "token_type": "business_integration_system_user_access_token",
+        "token_item": "Meta BISU - CAR+SHEIN - Digital Trust - G001-G006"
+      },
+      "accounts": {
+        "1034081997659047": {"thread_id": "1580936718218170419"},
+        "1001115192056600": {"thread_id": "1580936731316854918"},
+        "1481815942722118": {"thread_id": "1580936751915077752"}
+      }
+    }
+  },
   "eggbev_creation_naming_policy": "data/ares/meta-ads/policies/eggbev-us-en-global-creation-naming.json",
   "shein_cross_account_reference": {
     "enabled": true,

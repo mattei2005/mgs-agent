@@ -10,6 +10,22 @@ WATCHER = ROOT / "scripts/auto-commit-watcher.sh"
 
 
 class SensitivePathGuardTests(unittest.TestCase):
+    def test_exact_eggbev_rollback_exclusion(self):
+        target = ('data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/'
+                  'zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py')
+        included = [target + '.copy', 'work/' + target,
+                    target.replace('1581019341489569915', 'another'),
+                    target.replace('credential_routing.py', 'other_credentials.txt'),
+                    target.replace('credential_routing.py', 'engine.py'),
+                    'scripts/ares_campaign_v3/credential_routing.py']
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run(['git', 'init', '-q', directory], check=True)
+            (Path(directory) / '.gitignore').write_text((ROOT / '.gitignore').read_text())
+            for path in [target] + included:
+                with self.subTest(path=path):
+                    result = subprocess.run(['git', '-C', directory, 'check-ignore', '-q', '--', path])
+                    self.assertEqual(result.returncode, 0 if path == target else 1)
+
     def test_exact_dr_rollback_exclusion(self):
         target = "reports/automation-recovery-b072e2d339b0565639ed5d4a/rollback/mgs_private_control_store.py"
         included = [target + ".other", "work/" + target,

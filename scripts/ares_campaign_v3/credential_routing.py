@@ -7,6 +7,7 @@ from __future__ import annotations
 import copy,json,hashlib,time
 from pathlib import Path
 from dataclasses import replace
+from .operation_binding import account_binding
 from .schema import ManifestError
 ROOT=Path('/root/mgs-agent')
 
@@ -48,7 +49,7 @@ def allows_campaign(manifest,campaign,account):
 def plan_routes(plan,manifest,config):
  lanes={}
  for aid,bundles in plan.lanes.items():
-  account=config.get('accounts',{}).get(aid,{})
+  account=account_binding(config,manifest.operation,aid) or {}
   rows=[]
   for b in bundles:
    if account.get('app_key') and b.app_key!=account.get('app_key'):

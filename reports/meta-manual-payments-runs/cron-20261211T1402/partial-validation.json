@@ -1,0 +1,96 @@
+{
+  "status": "blocked_native_scheduler_paused_partial_readback_verified",
+  "business_refresh_complete": false,
+  "scheduled_at": "2026-12-11T14:02:00-05:00",
+  "verified_at": "2026-12-11T14:15:28.976828-05:00",
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "native_job_state": "paused",
+  "job_disabled_readback": true,
+  "next_run_at_in_job_not_promised": "2026-12-11T21:02:00-05:00",
+  "cause": "gateway_disconnected_unverified_native_admission",
+  "accounts": 56,
+  "fresh_default_average_month_count": 56,
+  "fresh_i_count": 55,
+  "i_gaps": [
+    {
+      "id": "1245683183659911",
+      "name": "OpenzedFinanzas-US-CC-ES-01"
+    }
+  ],
+  "confirmed_h_not_published": [
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1736068407518263",
+    "1754588462350629",
+    "1877104513669062",
+    "2031917360813819",
+    "536294549227786",
+    "814915838330687",
+    "897046653487466",
+    "908704754163659"
+  ],
+  "h_missing_collection": [
+    "1001115192056600",
+    "1107653168698121",
+    "1193600879907304",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1744611463000838",
+    "1753257812779707",
+    "1829406761389732",
+    "1851640026221079",
+    "1929541528211413",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "869857549542755",
+    "937846586033361"
+  ],
+  "fresh_h_published_count": 0,
+  "h_preserved_count": 39,
+  "d_history_pending_ui": [],
+  "d_blanks_preserved_count": 40,
+  "groups": {
+    "Cartão de crédito": 17,
+    "Linha de crédito": 39
+  },
+  "invoice_period": "2026-11-01",
+  "invoice_pending": 34,
+  "invoice_due_usd": "463668.43",
+  "invoice_outside": [],
+  "average_periods": [
+    [
+      "2026-12-08",
+      "2026-12-10"
+    ]
+  ],
+  "month_periods": [
+    [
+      "2026-11-01",
+      "2026-11-30"
+    ]
+  ],
+  "non_target_tabs_exact": 3,
+  "archive_ids_exact": 146,
+  "lease_free": true,
+  "payments": 0,
+  "meta_writes": 0,
+  "billing_changes": 0,
+  "api_plan": "/root/mgs-agent/reports/meta-manual-payments-runs/20261211T140643268045/plan.json",
+  "h_manifest": "/root/mgs-agent/reports/meta-manual-payments-runs/pay-now-20261211T140645228365/visual-verification.json",
+  "next_step": "Reconciliar pausa nativa sem reativar pelo tick. No mesmo escopo, continuar apenas H faltantes, histórico D se houver evento novo e I da conta sem balance; não repetir invoices/métricas já publicadas salvo exigência da reconciliação final, não reutilizar hora antiga como nova."
+}

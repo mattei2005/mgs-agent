@@ -79249,6 +79249,37 @@
       "report_infra_message_id": "1580959393086971935",
       "report_readback": true,
       "closure_sha256": "c2330bc5e82b69e6ace3a3de5729b5d19669d5e55701429ae1ebadf3869ddc49"
+    },
+    {
+      "id": "ZEUS-ARES-EGGBEV-DIRECT-ENGINE-1581019341489569915",
+      "agent": "zeus",
+      "type": "shared_engine_operation_binding",
+      "authority_message_id": "1581019341489569915",
+      "thread_id": "1581020495598452768",
+      "source_thread_id": "1580936718218170419",
+      "paths": [
+        "scripts/ares_campaign_v3/operation_binding.py",
+        "tests/test_eggbev_direct_operation_binding.py",
+        "docs/ares-eggbev-direct-engine.md",
+        "scripts/ares_campaign_v3/cli.py",
+        "scripts/ares_campaign_v3/credential_routing.py",
+        "scripts/ares_campaign_v3/engine.py",
+        "scripts/ares_campaign_v3/prevalidation.py",
+        "tests/test_eggbev_global_creation_naming.py",
+        "data/ares/meta-ads/engine-v3/config.json",
+        "/root/.hermes/profiles/zeus/skills/growth/meta-ads-api-operations/references/shared-operation-binding.md"
+      ],
+      "path": "data/ares/meta-ads/engine-v3/config.json#operation_accounts",
+      "evidence": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/zeus-engine-integration/installation.json",
+      "rollback": "data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/zeus-engine-integration/rollback",
+      "legacy_config_equal": true,
+      "meta_writes": 0,
+      "status": "PLAN_ONLY_VALIDATED",
+      "registered_at": "2026-12-11T19:08:47.693283+00:00",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1581025195441791039",
+      "handoff_return_id": "1581025217348763843",
+      "handoff_return_readback": true
     }
   ],
   "profile_skill_references": [

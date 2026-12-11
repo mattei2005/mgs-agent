@@ -199,3 +199,7 @@ work/finance-reaudit-*/batch*-full-postwrite.json
 # Preserve locally without publishing copied source or relaxing sensitive guards.
 /reports/automation-recovery-b072e2d339b0565639ed5d4a/rollback/mgs_private_control_store.py
 
+# Reconciled Eggbev PLAN_ONLY rollback before-image (REPORT-INFRA 1581025195441791039).
+# Preserve this exact copy locally; installed source and sibling evidence stay visible.
+/data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py
+

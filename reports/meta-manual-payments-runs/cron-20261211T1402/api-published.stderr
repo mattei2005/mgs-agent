@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T1402/run.py", line 222, in <module>
+    assert src.count(publication)==1; src=src.replace(publication,"  for col,key in financial:\n   if p[key] is None:\n    assert key=='balance'; continue\n   cells[col]['userEnteredValue']")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

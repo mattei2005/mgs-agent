@@ -284,7 +284,7 @@ For the complete reusable submission flow—including Allowed usage text, Reques
 
 ### Resolve token architecture per operation before diagnosis
 
-Follow the operation-specific architecture gate in **Page-access workflow and Rodolfo's onboarding preference**. For SHEIN direct traffic, begin with `operations/SHEIN-US-DIRECT.json` and its active registry source; resolve other operations independently. Validate the actual actor with `/me`, and validate type/app with `/debug_token` authenticated by an app access token. An authorized direct-traffic BISU does not change the separately approved BOT/Messenger architecture.
+Resolve credentials by operation first. See [token architecture and shared accounts](references/shared-operation-binding.md).
 
 ### SHEIN recovery gates
 

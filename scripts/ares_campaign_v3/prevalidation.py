@@ -10,6 +10,7 @@ from zoneinfo import ZoneInfo
 
 from .eggbev_page_eligibility import PageEligibilityError, require_page_eligible
 from .media_registry import MediaRegistry
+from .operation_binding import EGGBEV_BOT, EGGBEV_DIRECT, HOLD, account_binding, reject_direct_origin_alias, validate_direct_plan
 from .schema import Manifest, ManifestError
 
 
@@ -44,7 +45,11 @@ def verify_prevalidation(payload: dict[str, Any]) -> bool:
 
 
 def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
-    if config.get("eggbev_creation_naming_policy"):
+    if manifest.operation == EGGBEV_DIRECT:
+        validate_direct_plan(manifest, config)
+        return
+    reject_direct_origin_alias(manifest, config)
+    if manifest.operation == EGGBEV_BOT and config.get("eggbev_creation_naming_policy"):
         from .eggbev_creation_naming import validate_manifest, NamingError
         try:
             validate_manifest(manifest)
@@ -53,7 +58,7 @@ def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
     accounts = config.get("accounts") or {}
     require_registration = config.get("require_account_registration") is True
     for campaign in manifest.campaigns:
-        account = accounts.get(campaign.account_id)
+        account = account_binding(config, manifest.operation, campaign.account_id)
         if account is None:
             if require_registration:
                 raise ManifestError(f"account {campaign.account_id} is not registered in engine v3")
@@ -284,6 +289,8 @@ def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
 
 def prevalidate_payload(payload: dict[str, Any], registry: MediaRegistry) -> dict[str, Any]:
     manifest = Manifest.from_dict(payload)
+    if manifest.operation == EGGBEV_DIRECT:
+        raise ManifestError(HOLD)
     checks = ["schema_v3", "unique_idempotency", "timezone_start", "safe_creative_payload"]
     media_keys: list[str] = []
     source_ad_ids: list[str] = []

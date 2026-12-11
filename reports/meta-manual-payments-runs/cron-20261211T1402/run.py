@@ -191,4 +191,38 @@ elif sys.argv[1]=='worker':
   assert src.count(orig)==1 and c['recurring_scope']['mode']=='active_tab_only'
   src=src.replace(orig,"\n  outside_info.append({'account_id':aid,'source':'business_invoices_index',**by[aid]})")
   sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+ if name=='refresh_workbook.py':
+  # Meta can omit balance in a successful Graph batch child. Confirm only
+  # affected exact accounts directly before starting Insights or writing.
+  src=(S/name).read_text(); anchor=" accounts=batch(['act_'+t['id']+'?fields='+fields for t in targets]);plans=[];requests_meta=[]"
+  replacement=anchor+'''
+ missing=[]
+ for target, data in zip(targets,accounts):
+  if data.get('balance') not in (None, ''): continue
+  aid=target['id']; verified=graph('act_'+aid,{'fields':fields})
+  assert verified.get('account_id')==aid and (verified.get('business') or {}).get('id')==bm and verified.get('currency')=='USD','balance_direct_identity_mismatch:'+aid
+  valid=bool(re.fullmatch(r'-?\\d+',str(verified.get('balance',''))))
+  narrow=False
+  if not valid:
+   minimal=graph('act_'+aid,{'fields':'account_id,balance'})
+   assert minimal.get('account_id')==aid,'balance_narrow_identity_mismatch:'+aid
+   narrow=bool(re.fullmatch(r'-?\\d+',str(minimal.get('balance',''))))
+   if narrow: verified['balance']=minimal['balance']
+  missing.append({'account_id':aid,'name':verified.get('name'),'direct_balance_present':valid,'narrow_balance_present':narrow})
+  if valid or narrow: data['balance']=verified['balance']
+ if missing:
+  diagnostic=Path(os.environ['MGS_FINANCE_ATTEMPT_DIAGNOSTIC']); save(diagnostic,{'at':datetime.now().astimezone().isoformat(),'missing_batch_balance':missing,'sheet_writes':0})
+'''
+  assert src.count(anchor)==1; src=src.replace(anchor,replacement)
+  gating="  balance=Decimal(a['balance'])/100;average="
+  assert src.count(gating)==1; src=src.replace(gating,"  balance=Decimal(a['balance'])/100 if a.get('balance') not in (None, '') else None;average=")
+  formatting="'balance':str(balance),"
+  assert src.count(formatting)==1; src=src.replace(formatting,"'balance':str(balance) if balance is not None else None,")
+  publication="   for col,key in financial:\n    cells[col]['userEnteredValue']"
+  assert src.count(publication)==1; src=src.replace(publication,"   for col,key in financial:\n    if p[key] is None:\n     assert key=='balance'; continue\n    cells[col]['userEnteredValue']")
+  status="  status='updated_metrics_pending_card_history'if pending else'updated_validated'"
+  assert src.count(status)==1; src=src.replace(status,"  missing_i=[p['id'] for p in planned if p['balance'] is None]\n  status='updated_partial_missing_meta_balance' if missing_i else ('updated_metrics_pending_card_history' if pending else 'updated_validated')")
+  note="   if col==monthcol:header['userEnteredValue']="
+  assert src.count(note)==1; src=src.replace(note,"   if col==balancecol and any(p['balance'] is None for p in planned):header['note']+=' Saldo histórico preservado somente nas contas sem balance retornado pela Meta; confira a data na nota de cada célula.'\n   if col==monthcol:header['userEnteredValue']=")
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
  sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')

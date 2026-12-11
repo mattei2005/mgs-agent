@@ -52,7 +52,7 @@ class NamingTests(unittest.TestCase):
   self.reserve('reserved');self.snap[self.ids[1]]['campaigns']=[{'id':'1','name':'300 - Other Page - ENG - US - (pg_99999) - C01','status':'ACTIVE'}]
   with self.assertRaises(n.NamingError):n.verify_live_reservation('reserved',self.snap,self.policy)
  def manifest(self):
-  row=self.reserve('manifest');payload={'object_story_spec':{'page_id':self.identity['page_id']},'url_tags':'utm_campaign=pg_23156'};c=SimpleNamespace(mode='from_zero_prestaged',account_id=self.ids[0],name=row['names'][0],adset_name='ADGROUP 01',adset_create={'promoted_object':{'page_id':self.identity['page_id']}},ads=[SimpleNamespace(creative_payload=payload)]);return SimpleNamespace(request_id='manifest',created_at=datetime.now(timezone.utc).isoformat(),campaigns=[c])
+  row=self.reserve('manifest');payload={'object_story_spec':{'page_id':self.identity['page_id']},'url_tags':'utm_campaign=pg_23156'};c=SimpleNamespace(mode='from_zero_prestaged',account_id=self.ids[0],name=row['names'][0],adset_name='ADGROUP 01',adset_create={'promoted_object':{'page_id':self.identity['page_id']}},ads=[SimpleNamespace(creative_payload=payload)]);return SimpleNamespace(request_id='manifest',operation='Eggbev-US-CC-EN-BOT',raw={},created_at=datetime.now(timezone.utc).isoformat(),campaigns=[c])
  def test_validator_exact_identity(self):n.validate_manifest(self.manifest(),self.policy)
  def test_central_prevalidator_hook_accepts_reserved_new_request(self):
   from ares_campaign_v3.prevalidation import validate_account_policy

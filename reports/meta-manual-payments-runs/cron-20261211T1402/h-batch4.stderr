@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T1402/run.py", line 91, in <module>
+    name=sys.argv[2];j=job();bj=json.loads((B/'job-before.json').read_text());assert j['last_dispatch']==bj['last_dispatch'] and j['fire_claim']['by']==bj['fire_claim']['by'],'claim_changed'
+                                                                                                                                 ~~~~~~~~~~~~~~~^^^^^^
+TypeError: 'NoneType' object is not subscriptable

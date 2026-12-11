@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WATCHER = ROOT / "scripts/auto-commit-watcher.sh"
+EGGBEV_ROLLBACK = ('data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/'
+                   'zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py')
 
 
 class EmptyIndexWatcherTests(unittest.TestCase):
@@ -78,8 +80,14 @@ exec {self.real_git} "$@"
         self.assertEqual(self.git("diff", "--cached", "--name-only"), "")
 
     def test_dr_rollback_preserved_while_normal_file_commits(self):
+        self.assert_rollback_preserved_while_normal_file_commits(
+            "reports/automation-recovery-b072e2d339b0565639ed5d4a/rollback/mgs_private_control_store.py")
+
+    def test_eggbev_rollback_preserved_while_normal_file_commits(self):
+        self.assert_rollback_preserved_while_normal_file_commits(EGGBEV_ROLLBACK)
+
+    def assert_rollback_preserved_while_normal_file_commits(self, target):
         self.env["MGS_AUTOCOMMIT_MAX_FILE_BYTES"] = "99000000"
-        target = "reports/automation-recovery-b072e2d339b0565639ed5d4a/rollback/mgs_private_control_store.py"
         (self.repo / ".gitignore").write_text((ROOT / ".gitignore").read_text())
         p = self.repo / target
         p.parent.mkdir(parents=True)
@@ -89,6 +97,16 @@ exec {self.real_git} "$@"
         self.assertEqual(p.read_text(), "rollback fixture")
         self.assertEqual(self.git("ls-files", "--", target), "")
         self.assertIn("normal.txt", self.git("ls-files"))
+
+    def test_eggbev_sibling_backup_is_still_blocked(self):
+        (self.repo / '.gitignore').write_text((ROOT / '.gitignore').read_text())
+        p = self.repo / (EGGBEV_ROLLBACK + '.copy')
+        p.parent.mkdir(parents=True)
+        p.write_text('sibling fixture')
+        text = self.run_until('sensitive: ' + EGGBEV_ROLLBACK + '.copy')
+        self.assertIn('BLOQUEADO:', text)
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.initial)
+        self.assertEqual(self.git('diff', '--cached', '--name-only'), '')
 
     def test_existing_file_staging_failure_stays_error(self):
         (self.repo / "normal.txt").write_text("pending")

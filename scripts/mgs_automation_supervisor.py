@@ -183,9 +183,10 @@ def collect(base=BASE,profiles=PROFILES):
     for key,alert in INDEX_RECOVERIES.items():
         recovered=index_lock_observation(base=base,now=now,key=key,alert=alert)
         if recovered is not None:observations[recovered['target']]=recovered
-    from mgs_autopush_rollback_continuity import observation as rollback_observation
-    recovered=rollback_observation(base=base,now=now)
-    if recovered is not None:observations[recovered['target']]=recovered
+    from mgs_autopush_rollback_continuity import RECOVERIES as ROLLBACK_RECOVERIES, observation as rollback_observation
+    for key in ROLLBACK_RECOVERIES:
+        recovered=rollback_observation(base=base,now=now,key=key)
+        if recovered is not None:observations[recovered['target']]=recovered
     inventory=[]
     cron=subprocess.run(['crontab','-l'],capture_output=True,text=True,timeout=15)
     if cron.returncode:raise RuntimeError('root cron inventory unavailable')

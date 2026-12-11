@@ -1,0 +1,5 @@
+# Token architecture and shared accounts
+
+Follow the operation-specific architecture gate in **Page-access workflow and Rodolfo's onboarding preference**. For SHEIN direct traffic, begin with `operations/SHEIN-US-DIRECT.json` and its active registry source; resolve other operations independently. Validate the actual actor with `/me`, and validate type/app with `/debug_token` authenticated by an app access token. An authorized direct-traffic BISU does not change the separately approved BOT/Messenger architecture.
+
+For accounts shared by BOT and website traffic, prove **authenticated Discord origin → operation → account → actor/naming** independently of the Meta grant. An app key can match while the actors differ. Keep a new direct binding plan-only until Page, pixel/event, quiz destination and tracking are verified; historical landing-page-view ads can establish an old link, not an approved conversion contract. Compare offline regression failures against the unchanged baseline and test the installed files before handing back to Campaign Ops. Eggbev procedure: `/root/mgs-agent/docs/ares-eggbev-direct-engine.md`.

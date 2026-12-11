@@ -1,0 +1,153 @@
+.......................................FF.......................F.FFF... [ 31%]
+...........FF.F.........F............................................. [ 62%]
+.......................................................... [ 88%]
+...........................                                       [100%]
+=================================== FAILURES ===================================
+___ test_planner_bundles_two_campaigns_per_account_without_cross_account_mix ___
+tests/test_ares_campaign_engine_v3.py:459: in test_planner_bundles_two_campaigns_per_account_without_cross_account_mix
+    plan = Planner(bundle_size=2, max_ads_per_batch=10).build(m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/planning.py:279: in build
+    campaign = resolve_campaign(campaign)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/creative_copy_policy.py:30: in resolve_campaign
+    raise ValueError('copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation')
+E   ValueError: copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation
+__ test_planner_builds_one_consolidated_readback_outer_call_for_two_campaigns __
+tests/test_ares_campaign_engine_v3.py:467: in test_planner_builds_one_consolidated_readback_outer_call_for_two_campaigns
+    plan = Planner(bundle_size=2, max_ads_per_batch=10).build(m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/planning.py:279: in build
+    campaign = resolve_campaign(campaign)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/creative_copy_policy.py:30: in resolve_campaign
+    raise ValueError('copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation')
+E   ValueError: copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation
+__________________ test_engine_refuses_execute_while_disabled __________________
+tests/test_ares_campaign_engine_v3.py:1056: in test_engine_refuses_execute_while_disabled
+    engine.execute(manifest([pure_campaign(1)]))
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+__________ test_cli_disabled_execute_returns_safe_json_without_trace ___________
+tests/test_ares_campaign_engine_v3.py:1087: in test_cli_disabled_execute_returns_safe_json_without_trace
+    rc = cli_main([
+scripts/ares_campaign_v3/cli.py:309: in main
+    return _main(argv)
+           ^^^^^^^^^^^
+scripts/ares_campaign_v3/cli.py:302: in _main
+    result = CampaignEngine(config, transport_factory=factory).execute(manifest)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+__________________ test_engine_dry_run_never_calls_transport ___________________
+tests/test_ares_campaign_engine_v3.py:1102: in test_engine_dry_run_never_calls_transport
+    result = engine.dry_run(manifest([pure_campaign(1), pure_campaign(2)]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:110: in dry_run
+    plan = self.planner.build(manifest)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/planning.py:279: in build
+    campaign = resolve_campaign(campaign)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/creative_copy_policy.py:30: in resolve_campaign
+    raise ValueError('copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation')
+E   ValueError: copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation
+____ test_engine_execute_uses_one_copy_batch_and_one_consolidated_readback _____
+tests/test_ares_campaign_engine_v3.py:1112: in test_engine_execute_uses_one_copy_batch_and_one_consolidated_readback
+    result = engine.execute(manifest([pure_campaign(1), pure_campaign(2)]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+______________ test_engine_executes_accounts_in_independent_lanes ______________
+tests/test_ares_campaign_engine_v3.py:1629: in test_engine_executes_accounts_in_independent_lanes
+    result = CampaignEngine(cfg, transport_factory=factory).execute(manifest(rows, request_id='multi'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+_________________ test_engine_writes_stage_timestamps_to_audit _________________
+tests/test_ares_campaign_engine_v3.py:1638: in test_engine_writes_stage_timestamps_to_audit
+    result = CampaignEngine(cfg, transport_factory=lambda account: transport).execute(manifest([pure_campaign(1)]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+______ test_failed_request_is_checkpointed_and_cannot_be_blindly_replayed ______
+tests/test_ares_campaign_engine_v3.py:1690: in test_failed_request_is_checkpointed_and_cannot_be_blindly_replayed
+    engine.execute(m)
+scripts/request_serialization.py:38: in wrapped
+    return fn(self,manifest,*args,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/engine.py:1753: in execute
+    deny_replay(self.config['state_root'], campaign.account_id, manifest.request_id)
+scripts/ares_campaign_v3/operator_suspension.py:20: in deny_replay
+    if path(root,account,request).exists():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/operator_suspension.py:16: in path
+    raise ValueError('invalid operator suspension identity')
+E   ValueError: invalid operator suspension identity
+________ test_forty_campaigns_three_accounts_produce_seven_global_waves ________
+tests/test_ares_campaign_engine_v3.py:2026: in test_forty_campaigns_three_accounts_produce_seven_global_waves
+    plan = Planner(bundle_size=2, max_ads_per_batch=10).build(manifest(rows, request_id='forty'))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/planning.py:279: in build
+    campaign = resolve_campaign(campaign)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+scripts/ares_campaign_v3/creative_copy_policy.py:30: in resolve_campaign
+    raise ValueError('copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation')
+E   ValueError: copy background policy requires explicit source creative slots; native deep-copy cannot prove feature preservation
+=========================== short test summary info ============================
+FAILED tests/test_ares_campaign_engine_v3.py::test_planner_bundles_two_campaigns_per_account_without_cross_account_mix
+FAILED tests/test_ares_campaign_engine_v3.py::test_planner_builds_one_consolidated_readback_outer_call_for_two_campaigns
+FAILED tests/test_ares_campaign_engine_v3.py::test_engine_refuses_execute_while_disabled
+FAILED tests/test_ares_campaign_engine_v3.py::test_cli_disabled_execute_returns_safe_json_without_trace
+FAILED tests/test_ares_campaign_engine_v3.py::test_engine_dry_run_never_calls_transport
+FAILED tests/test_ares_campaign_engine_v3.py::test_engine_execute_uses_one_copy_batch_and_one_consolidated_readback
+FAILED tests/test_ares_campaign_engine_v3.py::test_engine_executes_accounts_in_independent_lanes
+FAILED tests/test_ares_campaign_engine_v3.py::test_engine_writes_stage_timestamps_to_audit
+FAILED tests/test_ares_campaign_engine_v3.py::test_failed_request_is_checkpointed_and_cannot_be_blindly_replayed
+FAILED tests/test_ares_campaign_engine_v3.py::test_forty_campaigns_three_accounts_produce_seven_global_waves
+10 failed, 217 passed, 95 subtests passed in 16.81s

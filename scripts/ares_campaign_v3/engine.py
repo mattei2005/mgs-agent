@@ -113,7 +113,8 @@ class CampaignEngine:
         summary = plan.summary()
         from .image_sourcing import RECIPE, legacy_count
         legacy_images = sum(legacy_count(c) for c in manifest.campaigns) if manifest.operation == 'SHEIN-US-DIRECT' else 0
-        return {
+        from .operation_binding import EGGBEV_DIRECT, HOLD
+        result = {
             "status": "DRY_RUN_OK",
             "request_id": manifest.request_id,
             "manifest_digest": manifest.digest,
@@ -124,6 +125,12 @@ class CampaignEngine:
             "effective_payload_recovery": {"recipe": RECIPE, "legacy_image_slots": legacy_images,
                 "fresh_zero_ads_readback_required": bool(legacy_images), "meta_acceptance_verified": False},
         }
+        if manifest.operation == EGGBEV_DIRECT:
+            # Two Discord resources verified; the existing transport may retry GETs.
+            result.update(admission="PLAN_ONLY", writes_enabled=False, hold=HOLD,
+                          discord_resources_verified=2, meta_calls=0)
+            result.pop("network_calls")  # legacy zero is not true for authenticated Discord origin
+        return result
 
     def _points(self, bundle: BundlePlan) -> int:
         points_by_mode = self.config.get("points_per_mode") or {}
@@ -1735,6 +1742,8 @@ class CampaignEngine:
     @serialized_engine
     def execute(self, manifest: Manifest) -> dict[str, Any]:
         if self.read_only:raise EngineDisabled('read-only planner cannot execute')
+        from .operation_binding import require_live_writer
+        require_live_writer(manifest, self.config)
         from .eggbev_same_account_replacement import require_execution as require_same_execution
         self._same_account_execution_authority = require_same_execution(manifest,self.config)
         from .eggbev_cross_account import require_execution as require_cross_execution

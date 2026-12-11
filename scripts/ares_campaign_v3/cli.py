@@ -11,6 +11,7 @@ from typing import Any
 from .adapters import build_cpv_manifest
 from .engine import CampaignEngine, EngineDisabled, ExecutionFailed
 from .media_registry import MediaNotReady, MediaRegistry
+from .operation_binding import EGGBEV_DIRECT, HOLD, account_binding, require_live_writer
 from .prestage import (
     AdAccountVideoUploader,
     MediaUploadError,
@@ -46,11 +47,11 @@ def load_common():
 
 
 def real_transport_factory(config: dict[str, Any], manifest: Manifest):
+    require_live_writer(manifest, config)
     common = load_common()
-    accounts = config.get("accounts") or {}
     tokens: dict[str, str] = {}
     for account in sorted({campaign.account_id for campaign in manifest.campaigns}):
-        account_cfg = accounts.get(account) or {}
+        account_cfg = account_binding(config, manifest.operation, account) or {}
         token_item = account_cfg.get("token_item")
         if not token_item:
             raise RuntimeError(f"missing token_item for account {account}")
@@ -271,7 +272,9 @@ def _main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "prevalidate":
         source_payload = load_json(args.manifest)
-        validate_account_policy(Manifest.from_dict(source_payload), load_json(args.config))
+        source_manifest, config = Manifest.from_dict(source_payload), load_json(args.config)
+        require_live_writer(source_manifest, config)
+        validate_account_policy(source_manifest, config)
         payload = prevalidate_payload(source_payload, MediaRegistry(args.registry))
         output = Path(args.output)
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -283,7 +286,10 @@ def _main(argv: list[str] | None = None) -> int:
     manifest = Manifest.from_dict(load_json(args.manifest))
     if args.command == "validate":
         validate_account_policy(manifest, config)
-        print(json.dumps({"status": "VALID", "request_id": manifest.request_id, "campaigns": len(manifest.campaigns), "digest": manifest.digest}))
+        result = {"status": "VALID", "request_id": manifest.request_id, "campaigns": len(manifest.campaigns), "digest": manifest.digest}
+        if manifest.operation == EGGBEV_DIRECT:
+            result.update(admission="PLAN_ONLY", writes_enabled=False, hold=HOLD)
+        print(json.dumps(result))
         return 0
     if args.command == "plan":
         engine = CampaignEngine(config, transport_factory=lambda account: FakeBatchTransport(account),read_only=True)
@@ -291,6 +297,7 @@ def _main(argv: list[str] | None = None) -> int:
         return 0
     if not args.confirm_execute:
         raise SystemExit("execute requires --confirm-execute")
+    require_live_writer(manifest, config)
     factory = (lambda account: FakeBatchTransport(account)) if args.offline_fake else real_transport_factory(config, manifest)
     result = CampaignEngine(config, transport_factory=factory).execute(manifest)
     print(json.dumps(result, ensure_ascii=False, indent=2))
