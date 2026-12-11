@@ -77,6 +77,7 @@ Recommended split:
 1. Separate layout, copy and REC references. Inspect mobile rendering and live CTA `href`s with a synthetic query. Verify the target site's logo and legal links; link `Disclaimer` to the in-page notice if no standalone page exists. Verify the MGS 8 px disclaimer standard in computed CSS.
 2. If publication was not requested, prepare a local preview. Keep the layout on every step, advance in place, and navigate only on final answers. Use one shared destination/merge rule when all answers go to the same REC. Do not add forms, SMS or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice.
 3. Verify next-step focus, mobile overflow and persistent footer. Test every answer path and read back the landed REC per [Redirect Split + UTM Preservation](references/redirect-split-utm.md). Keep screenshots separate from click assertions. In review, give the exact public-language questions and answer behavior; distinguish a tested preview from a live quiz.
+4. After static copy edits behind Cloudflare APO, verify the bare public URL with a default-cache GET as well as the origin. A cache-busted request or `no-store` browser fetch may show updated content while visitors still get stale `HIT`. If confirmed, purge only the edited URL under the authorized deployment recovery, then compare public content to the origin and repeat the mobile click check.
 
 ## Operational Workflow
 
