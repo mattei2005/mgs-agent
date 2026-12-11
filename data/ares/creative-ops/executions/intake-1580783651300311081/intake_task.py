@@ -126,13 +126,17 @@ def treatment(bid):
    time.sleep(12)
   assert state['consecutive']>=3,'PAIR_STABILITY_PENDING'
  print('TREATMENT_VERIFIED',bid,len(a),flush=True)
-def run():
+def run(first_batch=None):
  c=binding(); rid=c['request_id']; p=load(O/'plan.json'); assert p['request_id']==rid and p['thread_id']==THREAD
  with (O/'coordinator.lock').open('a+') as lk:
   fcntl.flock(lk,fcntl.LOCK_EX|fcntl.LOCK_NB)
-  save(O/'run.json',{'pid':os.getpid(),'request_id':rid,'phase':'canonical-foreground','at':b.now_iso()})
+  save(O/'run.json',{'pid':os.getpid(),'request_id':rid,'phase':'canonical-cron' if os.environ.get('HERMES_CRON_SESSION')=='1' else 'canonical-foreground','at':b.now_iso()})
   for _ in range(COUNT+4):
    lane(); c=binding(); bid,status=working_batch(rid)
+   if first_batch:
+    assert re.fullmatch('[a-f0-9]{32}',first_batch) and bid in (None,first_batch)
+    known=load(b.DATA/'intake-batches'/f'batch-{first_batch}.json'); flat.validate_batch_identity(known); assert known['flat_request_id']==rid
+    bid=first_batch; first_batch=None
    if not bid:
     r=canonical('monitor'); flag=r.get('status')
     if flag=='uploading': continue

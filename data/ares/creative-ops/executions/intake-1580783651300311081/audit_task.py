@@ -12,9 +12,10 @@ cfg=b.config_load(); archive_index=b.read_json(b.DATA/'archive-index.json')
 def audit(sid):
  x=items[sid]; d_=st.drive(d.token); claim=eligible[sid];found=[r for r in inv if r.get('source_drive_id')==sid or sid in (r.get('duplicate_source_drive_ids') or [])];assert len(found)==1; r=found[0]; assert r['operation']==OP and r['canonical_filename']==x['final_name'] and r['original_filename']==x['name'] and r['metadata_clean'] is True and ai.verify_reservation(r,claim['inventory_before'],claim['batch']);assert r['source_manager']=='Kelly' and r['ares_eligible'] is False and r['reservation_status']=='RESERVADO_PELO_GESTOR' and not r['used_by']
  m=mappings[sid];job=b.read_json(b.DATA/'jobs'/('job-'+m['jobId']+'.json'));a,=[z for z in job['assets'] if z['sourceId']==sid]; native=d_.meta(sid);assert native['id']==sid and not native['trashed'] and native['name']==x['name']; h={'size':x['size'],'sha256':x['raw_sha256'],'md5':x['md5Checksum']};assert d_.hashes(sid)==h and d_.meta(sid)==native
- if not compat.verify(d_,native,a,job):
-  assert native['driveId']==b.SOURCE_DRIVE and d_.relative_parent(native['parents'][0],b.SOURCE_ROOT)==[OP,'IMG','99_LEGACY'] and not any(y.get('type') in ('anyone','domain') for y in permissions(d_,sid))
-  return {'source_id':sid,'status':'raw_preserved_staging_pending_maintenance','permanent_verified':False}
+ preserved=compat.verify(d_,native,a,job)
+ if not preserved:
+  expected=claim.get('staging_folders',{}).get('buckets',{}).get('IMG',{}).get('99_LEGACY')
+  assert native['driveId']==b.SOURCE_DRIVE and len(native['parents'])==1 and (native['parents']==[expected] if expected else d_.relative_parent(native['parents'][0],b.SOURCE_ROOT)==[OP,'IMG','99_LEGACY']) and not any(y.get('type') in ('anyone','domain') for y in permissions(d_,sid))
  records={}
  for role,logical,checksum,parent,name in [('raw',sid,x['raw_sha256'],legacy,x['name']),('clean',r['asset_drive_id'],x['clean_sha256'],ready,x['final_name'])]:
   m=mappings[logical];assert m['verified'] is True and m['stockTransferredToArchive'] is True
@@ -24,7 +25,7 @@ def audit(sid):
   if role=='clean':
    f=P/(sid+f'-audit-{os.getpid()}'+pathlib.Path(x['name']).suffix);f.write_bytes(data);assert cv(f)
   records[role]={'logical_id':logical,'provider_id':cat['provider_id'],'stock_id':cat['stock_file_id'],'parent':parent,'sha256':checksum,'native_ack_verified':True}
- return {'source_id':sid,'native_original_verified':True,'permanent_verified':True,'metadata_clean_verified':True,'reservation_preserved':True,'original_filename':x['name'],'canonical_filename':x['final_name'],'content_notes':x['content_notes'],'raw_media':records['raw'],'clean_media':records['clean']}
+ return {'source_id':sid,'native_original_verified':preserved,'permanent_verified':preserved,'status':'verified' if preserved else 'raw_preserved_staging_pending_maintenance','metadata_clean_verified':True,'reservation_preserved':True,'original_filename':x['name'],'canonical_filename':x['final_name'],'content_notes':x['content_notes'],'raw_media':records['raw'],'clean_media':records['clean']}
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: result=list(pool.map(audit,eligible))
 checked=[r for r in result if r['permanent_verified']]; staged=[r['source_id'] for r in result if not r['permanent_verified']];ids={r['source_id'] for r in checked}; pending=set(items)-ids
 assert len(checked)==len(ids) and all(r['metadata_clean_verified'] is True for r in checked) and not (ids&pending) and ids|pending==set(items)
