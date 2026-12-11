@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    751901,
     751914,
     751943,
     751965,
@@ -1029,7 +1028,8 @@
     806165,
     806187,
     806211,
-    806232
+    806232,
+    806839
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -3847,9 +3847,9 @@
     "digital-trust|infinitynexx|26|1604": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-10T00:03:52.000Z",
+        "created_at": "2026-12-11T00:04:45.000Z",
         "domain": "infinitynexx",
-        "notification_id": 804505,
+        "notification_id": 806839,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 14,
@@ -3880,7 +3880,8 @@
         797295,
         799642,
         802000,
-        804505
+        804505,
+        806839
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -8361,60 +8362,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-10T18:57:11-05:00",
+  "last_check": "2026-12-10T19:12:13-05:00",
   "last_delivery": {
-    "at": "2026-12-10T11:12:46-05:00",
+    "at": "2026-12-10T19:12:13-05:00",
     "cursor_ids": [
-      805244,
-      805409,
-      805428,
-      805450,
-      805474,
-      805496,
-      805519,
-      805544,
-      805567,
-      805589,
-      805612,
-      805635,
-      805658,
-      805681,
-      805704,
-      805727,
-      805751,
-      805774,
-      805795,
-      805818,
-      805842,
-      805864,
-      805888,
-      805911,
-      805934,
-      805956,
-      805981,
-      806007,
-      806029,
-      806048,
-      806073,
-      806095,
-      806118,
-      806142,
-      806165,
-      806187,
-      806211,
-      806232
+      806839
     ],
-    "message_ids": [
-      "1580618282526969899",
-      "1580618287421726763"
-    ],
-    "notification_ids": [
-      805544,
-      805934
-    ]
+    "message_ids": [],
+    "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 806232,
+  "last_seen_id": 806839,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
