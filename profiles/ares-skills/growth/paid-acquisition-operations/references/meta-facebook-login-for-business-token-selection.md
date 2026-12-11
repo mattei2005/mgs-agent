@@ -21,6 +21,8 @@ Use quando houver correção explícita do anunciante ou divergência entre sele
 
 Ao encontrar erro no perfil antigo, confira essa seleção antes de pedir reautenticação ao operador: recuperar uma identidade aposentada pode não ser necessário para o pedido atual. Não promova resultados de leitura a um procedimento de migração concluído.
 
+Quando o `190/459` persistir no GET da conta e da própria identidade após conferir o valor atual do mesmo item aprovado (sem substituir o cache produtivo), e a mensagem da Meta exigir login no Facebook e cumprimento das instruções, trate como reautenticação humana do perfil, não como conta ausente ou falta de delegação. Peça ao titular que conclua a etapa no Facebook, sem pedir segredos no chat. Retome o mesmo pedido com GET do vínculo original antes de propor troca de credencial; qualquer alteração de produção mantém seu gate crítico.
+
 ## Pré-requisitos do system-user
 
 Antes de concluir a configuração:
