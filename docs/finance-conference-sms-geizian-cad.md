@@ -3,7 +3,8 @@
 ## Autoridade e estado
 
 - Rodolfo `1575019978305044612`, thread `1545426987756298340`: incluir o gasto SMS Funnel na Conferência mensal e depois liberar a consulta para Geizian, preservando o acesso de Rodolfo e as demais permissões.
-- Rodolfo `1575021696442966117`, mesma thread: manter USD/BRL live menos 1% e acrescentar 2% no USD/CAD live.
+- Histórico: Rodolfo `1575021696442966117`, mesma thread, aprovou USD/BRL live menos 1% e USD/CAD live mais 2%. O percentual CAD foi supersedido por `1581291583683305576`: **mais 1,5%**, preservando o restante.
+- Rodolfo `1581291583683305576`, mesma thread: substituir somente o spread automático USD/CAD de 2% por 1,5%. Estado da ativação: checkpoint `ZEUS-FINANCE-CAD-15-1581291583683305576`; aprovação não equivale a publicação.
 - Publicado e validado: `reports/finance-conference-sms-geizian-cad-1575019978305044612.md`, release `conference-sms-1575019978305044612` committed. Continuidade: checkpoint `ZEUS-FINANCE-CONFERENCE-SMS-1575019978305044612`; evidências em `apps/finance-system/private/conference-sms-1575019978305044612/`.
 
 ## Apresentação desde novembro/2026 — supersessão delimitada
@@ -41,14 +42,14 @@ Supersede `1551924862854107256` apenas para os recursos necessários à Conferê
 - `/api/monthly-review`, `/api/monthly-trace`, `/api/period-preview` e `/period-preview.js` continuam exclusivos de Rodolfo, pois a tela simples não depende deles.
 - Navegação, inicialização do cliente, servidor e visualização owner-preview devem concordar. Testar sessão ausente/revogada/desativada separadamente de usuário autenticado sem autorização.
 
-## USD/CAD automático +2%
+## USD/CAD automático +1,5%
 
-Supersede apenas o valor automático CAD sem spread na política `1552011536011108493`; independência da fonte técnica e precedência de taxas fixas permanecem.
+`1581291583683305576` supersede somente o percentual de 2% de `1575021696442966117`, que anteriormente substituiu o CAD sem spread da política `1552011536011108493`. Independência da fonte técnica e precedência de taxas fixas permanecem.
 
 - USD/BRL automático: `GOOGLEFINANCE("USDBRL") × 0,99`, já aplicado em B1 da planilha técnica. Não descontar novamente.
-- USD/CAD automático: valor bruto `GOOGLEFINANCE("USDCAD")` de C1 multiplicado por **1,02**, uma vez no coletor `sync-quotes.py`. Validar fórmula bruta exata e registrar `raw_value`, multiplicador, percentual e autoridade na proveniência.
+- USD/CAD automático: valor bruto `GOOGLEFINANCE("USDCAD")` de C1 multiplicado por **1,015**, uma vez no coletor `sync-quotes.py`. Validar fórmula bruta exata e registrar `raw_value`, multiplicador `1.015`, percentual `1.5` e autoridade `1581291583683305576` na proveniência.
 - Manter Google read-only, mesma SA/projeto, mesmo ID e fórmulas da planilha técnica, GBP e horários. Não reativar dependência de células de fechamento.
-- Aplicar apenas onde a competência utiliza cotação automática; taxas `fixed`, inclusive CAD de outubro **1,44623**, continuam com prioridade e não recebem +2%.
+- Aplicar apenas onde a competência utiliza cotação automática; taxas `fixed`, inclusive CAD de outubro **1,44623**, continuam com prioridade e não recebem spread. Não reabrir histórico nem reaplicar pagamentos ou lançamentos.
 - Usar publicação coordenada, coleta fresca, publicação de quotes e recálculo existente, com backup/readback e comparação de lançamentos/ledger/taxas fixas. Uma nova coleta deve partir da fonte bruta; nunca multiplicar o cache ajustado novamente.
 
 ## Comparação histórica de cotação

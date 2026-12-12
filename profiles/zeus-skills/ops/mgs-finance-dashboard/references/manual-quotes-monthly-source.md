@@ -6,7 +6,9 @@ Authority: Rodolfo1546975305216827412 and direct mid-turn corrections in thread1
 
 ## Current USD/CAD spread supersession
 
-Rodolfo1575021696442966117 requires automatic USD/CAD = raw Google Finance ×1.02, applied once in `sync-quotes.py` after validating the unchanged raw C1 formula. Preserve raw value, multiplier and authority as quote provenance. USD/BRL already includes ×0.99 in B1 and must not be reduced twice; GBP and all fixed settlement rates remain untouched. `docs/finance-conference-sms-geizian-cad.md` owns the decision and checkpoint `ZEUS-FINANCE-CONFERENCE-SMS-1575019978305044612` owns activation evidence. The prior no-spread CAD values below are historical; source independence remains current.
+Rodolfo1581291583683305576 supersedes only the prior +2% decision1575021696442966117: automatic USD/CAD = raw Google Finance ×1.015 (+1.5%), applied once in `sync-quotes.py` after validating the unchanged raw C1 formula. Preserve raw value, multiplier, adjustment_percent and authority as quote provenance. USD/BRL already includes ×0.99 in B1 and must not be reduced twice; GBP and all fixed settlement rates remain untouched. `docs/finance-conference-sms-geizian-cad.md` owns the decision and checkpoint `ZEUS-FINANCE-CAD-15-1581291583683305576` owns activation evidence. Earlier +2% and no-spread values remain historical; source independence remains current.
+
+When validating a JSON numeric quote, compute the expected product with Decimal from the raw source and convert it once to the collector's output float before equality comparison. Requiring `Decimal(str(output_float))` to equal the unrounded Decimal product can falsely reject a correct serialized value when Google returns a binary-artifact decimal. Preserve the raw value and production calculation; correct only the independent validator, never round the source or alter financial logic to make a test pass.
 
 ## Reconstructing a screenshot-to-current balance
 
