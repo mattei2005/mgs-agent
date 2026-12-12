@@ -1,7 +1,13 @@
 {
-  "status": "updated_validated",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261212T081818268406",
-  "collected_at": "2026-12-12T08:18:13.793604-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261212T140420082038",
+  "collected_at": "2026-12-12T14:04:17.227347-05:00",
   "accounts": 56,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "1543098427832443",
+      "name": "Mavroa-US-SHEIN-ES-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }
