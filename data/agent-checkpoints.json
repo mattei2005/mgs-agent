@@ -13799,12 +13799,12 @@
     {
       "agent": "ares",
       "id": "shein-1581169048778182738",
-      "next_step": "Reconciliar a lease da conta; retomar apenas QA restante, finalização do acervo, ativação dos IDs existentes e cadastro SB.",
-      "objective": "Duplicar 13 vezes a campanha 040 na Yolokfx-08 G006, com 26 imagens em grupos explícitos, USD35 por campanha, Cost per result goal USD0.90 e início em 12/12/2026 00:30 ET.",
-      "source": "discord:1570857869790945455/1581169048778182738 (+1581169077047525488, 1581169080990441507 e 1581170242267385857)",
-      "state": "origem exclusivos autorizada; 26 imagens verificadas e pre-stageadas. engine confirmou os 13 ids de campanha, 13 conjuntos e 26 anúncios em staging paused. pós-processamento retomável com quatro provas renderizadas já persistidas.",
+      "next_step": "Encerrado; nenhuma ação de campanha pendente. Status não constitui prova de entrega.",
+      "objective": "Duplicar 13 vezes a campanha 040 com 26 imagens e copies aprovadas, na Yolokfx-08 G006.",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1581169048778182738/final-verified-receipt.json",
+      "state": "concluído: 216–228 (13 cópias da 040), 26 anúncios active efetivos, início 12/12 00h30 et, usd35/dia por campanha, total usd455/dia, cocap usd0.90. 26 atalhos confirmados em usados com mesmos targets. utms cadastradas, respostas literais 201/gaminsert ok; sem reconferência visual.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-12T05:06:23+00:00"
+      "updated_at": "2026-12-12T05:31:24+00:00"
     },
     {
       "agent": "ares",
@@ -14758,5 +14758,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T05:13:29+00:00"
+  "updated_at": "2026-12-12T05:31:24+00:00"
 }
