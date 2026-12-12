@@ -1,7 +1,13 @@
 {
-  "status": "updated_partial_missing_meta_balance",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261211T140643268045",
-  "collected_at": "2026-12-11T14:06:40.018016-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261211T210432075198",
+  "collected_at": "2026-12-11T21:04:29.687730-05:00",
   "accounts": 56,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "1150399088163771",
+      "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }
