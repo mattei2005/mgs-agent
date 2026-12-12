@@ -6574,12 +6574,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1581048470863749293",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "GET integral confirmou 20/20 campanhas configuradas ACTIVE; aviso idempotente na origem",
       "objective": "Pausar 20 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1581048470863749293/activation.json",
-      "state": "scheduled:20/20 paused por get integral; 20 aptas; reativação 2026-12-12t00:00:00-05:00; one-shot e auditoria pos-write validados",
+      "state": "complete_activated",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-11T20:52:57+00:00"
+      "updated_at": "2026-12-12T05:09:11+00:00"
     },
     {
       "agent": "ares",
@@ -13799,12 +13799,12 @@
     {
       "agent": "ares",
       "id": "shein-1581169048778182738",
-      "next_step": "Aguardar aceite específico de Exclusivos e movimento dos mesmos atalhos para Usados após confirmação do uso; preservar os bytes e o request original.",
+      "next_step": "Reconciliar a lease da conta; retomar apenas QA restante, finalização do acervo, ativação dos IDs existentes e cadastro SB.",
       "objective": "Duplicar 13 vezes a campanha 040 na Yolokfx-08 G006, com 26 imagens em grupos explícitos, USD35 por campanha, Cost per result goal USD0.90 e início em 12/12/2026 00:30 ET.",
-      "source": "discord:1570857869790945455/1581169048778182738 (+1581169077047525488 e 1581169080990441507)",
-      "state": "três partes autenticadas; conta/fonte validadas em leitura. 0/26 nomes na pasta usados solicitada e 26/26 únicos em exclusivos. zero reserva, upload ou criação pelo pedido.",
+      "source": "discord:1570857869790945455/1581169048778182738 (+1581169077047525488, 1581169080990441507 e 1581170242267385857)",
+      "state": "origem exclusivos autorizada; 26 imagens verificadas e pre-stageadas. engine confirmou os 13 ids de campanha, 13 conjuntos e 26 anúncios em staging paused. pós-processamento retomável com quatro provas renderizadas já persistidas.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-12T04:45:14+00:00"
+      "updated_at": "2026-12-12T05:06:23+00:00"
     },
     {
       "agent": "ares",
@@ -14758,5 +14758,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T04:45:14+00:00"
+  "updated_at": "2026-12-12T05:09:11+00:00"
 }

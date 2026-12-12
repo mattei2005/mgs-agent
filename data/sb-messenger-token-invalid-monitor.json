@@ -8480,23 +8480,21 @@
   "retention": {
     "consecutive_failures": 0,
     "failure_alert_sent_for": 0,
-    "last_check": "2026-12-11T00:05:05-05:00",
+    "last_check": "2026-12-12T00:05:03-05:00",
     "last_error": null,
     "last_result": {
       "already_missing": 0,
-      "cutoff": "2026-12-10T00:00:00-05:00",
-      "deleted": 4,
-      "eligible": 4,
+      "cutoff": "2026-12-11T00:00:00-05:00",
+      "deleted": 2,
+      "eligible": 2,
       "message_ids": [
-        "1580195394925891637",
-        "1580195390886645771",
-        "1580195386637820046",
-        "1580195380941819915"
+        "1580618287421726763",
+        "1580618282526969899"
       ],
       "remaining": 0,
-      "scanned": 6,
+      "scanned": 3,
       "would_delete": 0
     },
-    "last_success_date": "2026-12-11"
+    "last_success_date": "2026-12-12"
   }
 }
