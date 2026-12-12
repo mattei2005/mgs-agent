@@ -7576,12 +7576,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-CAD-15-1581291583683305576",
-      "next_step": "Consumir gates Node/Python, check/publish manifesto, capturar antes/depois, publicar coleta fresca e validar API/UI, inventário e report",
+      "next_step": "Consumir Python; check/publish manifest; capture before-code; fresh quotes publish/readback; API/UI; finalize.py/report.py; fechar checkpoint",
       "objective": "Alterar somente spread USD/CAD automático de 2% para 1.5%; fixas e USD/BRL preservados",
       "source": "docs/finance-conference-sms-geizian-cad.md",
-      "state": "staged_validated:19 testes focados; coleta sa real ×1.015; replay5meses com10gestores automático aprovado; gates completos em proc_95fdf0057a2a; produção ainda +2%",
+      "state": "stage pass; node332 pass; python excedeu limite900s sem filhos sobreviventes; rerun integral proc_18c85904919e com orçamento externo1800s, testes/asserts/manifestos/código intactos; produção ainda +2%",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-12T13:04:02+00:00"
+      "updated_at": "2026-12-12T13:23:24+00:00"
     },
     {
       "agent": "zeus",
@@ -12479,12 +12479,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Próximo tick no mesmo job: 2026-12-12T08:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-12T14:02:00-05:00. Manter escopo da aba ativa; histórico sem prova permanece qualificado.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T2102/financial-validation.json",
-      "state": "rodada agendada 2026-12-11t21:02:00-05:00 validada: 56 contas ativas, 39 h, 1 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261212T0802/financial-validation.json",
+      "state": "rodada agendada 2026-12-12t08:02:00-05:00 validada: 56 contas ativas, 39 h, 0 d novo, nenhuma pendência de eventos atual. arquivos congelados íntegros. zero pagamentos ou alterações de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-12T02:20:06+00:00"
+      "updated_at": "2026-12-12T13:19:03+00:00"
     },
     {
       "agent": "zeus",
@@ -14778,5 +14778,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T13:04:02+00:00"
+  "updated_at": "2026-12-12T13:23:24+00:00"
 }
