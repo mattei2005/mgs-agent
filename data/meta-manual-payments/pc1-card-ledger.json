@@ -41,10 +41,16 @@
       "account_id": "1150399088163771",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-09T21:33:49.061873-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/d/1150399088163771/accounts-route-scroll-focused/verified-1150399088163771.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/d/1150399088163771/accounts-route-scroll-focused/receipt.json",
+      "read_at": "2026-12-11T21:17:39.508888-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T2102/d/1150399088163771/verified-1150399088163771.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261211T2102/d/1150399088163771/1150399088163771-receipt.json",
       "rows": [
+        {
+          "date": "Dec 11, 2026",
+          "method": "MasterCard ···· 2311",
+          "amount": "900.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 9, 2026",
           "method": "MasterCard ···· 2311",
@@ -56,16 +62,10 @@
           "method": "Advertising credit",
           "amount": "0.03",
           "status": "Paid"
-        },
-        {
-          "date": "Dec 7, 2026",
-          "method": "MasterCard ···· 2311",
-          "amount": "439.56",
-          "status": "Paid"
         }
       ],
       "latest_card": {
-        "date": "Dec 9, 2026",
+        "date": "Dec 11, 2026",
         "method": "MasterCard ···· 2311",
         "amount": "900.00",
         "status": "Paid"
