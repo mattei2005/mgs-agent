@@ -2472,6 +2472,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1581167626330316862",
+      "next_step": "Entregar em sequência, reconciliar por GET e arquivar o mesmo pedido",
+      "objective": "Entregar sete Intradays SHEIN G006 nas threads vinculadas com resumo financeiro ao final, sem alterar campanhas ou agendas",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1581167626330316862/approved-review.json",
+      "state": "sete relatórios e resumos renderizados e aprovados; fontes e composição verificadas; publicação pendente",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-12T04:38:23+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -14738,5 +14748,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T02:20:06+00:00"
+  "updated_at": "2026-12-12T04:38:23+00:00"
 }
