@@ -6634,12 +6634,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-AUX-RECOVERY-1580956456096895069",
-      "next_step": "Confirmação crítica de 14 binários Node de stages fechados no MatteiInc01: 1747783680 bytes estimados somente nesse host. Manifesto 4d2fc8f3ad8fcc5f355b6719907d27c2ac14df2b9aadc76acb62a56a64598a16. ZIP 1.99GiB da VPS protegido por geração distinta. Dois provedores pinados; preservar todo diretório/complementos; não usar Sim de revisão para excluir. Depois testar executor/readback, aplicar uma vez se autorizado. Sem automação.",
+      "next_step": "Lote encerrado; não repetir apply. Confirmação 1581288587750678746 à proposta 1580959450985140387; 14/14 ausentes, journal e recuperação PASS. 1747779584 bytes observados somente MatteiInc01. REPORT 1581290642972221493; resultado SHA256 b733b4f701d5cf0ddcbd3e0bf7544015ec9b098542ea95c1d10546539fb8a2bb.",
       "objective": "Revisar ZIP auxiliar e 50 stages; preservar recuperação e aposentar duplicatas exatas somente se confirmadas",
-      "source": "reports/storage-aux-review-1580956456096895069.md",
-      "state": "reviewed_zip_protected_14_mattei_node_copies_await_confirmation",
+      "source": "reports/storage-node14-execution-1581288587750678746.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:46:47+00:00"
+      "updated_at": "2026-12-12T12:44:28.659575+00:00"
     },
     {
       "agent": "zeus",
@@ -6694,12 +6694,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Aguardar confirmação do lote exato STORAGE-AUX-RECOVERY-1580956456096895069 (14 arquivos Node MatteiInc01/1.63GiB nesse host). Manter ZIP local e 18 ambientes, sem refazer antigos. Entregar próxima decisão após conclusão do lote. Prevenção somente após saneamento; sem worker.",
+      "next_step": "Saneamento aberto. Fechar em leitura os estágios remanescentes com prova de encerramento, ausência de consumidores e recuperação dos complementos; iniciar pelas 18 cópias sem prova suficiente. Manter os dois provedores e dois leitores, 18 ambientes de teste protegidos, ZIP e caches pausados. Não reabrir Node14. Sem ativação, agenda ou worker; novo gate só para lote exato.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
-      "source": "reports/storage-aux-review-1580956456096895069.md",
-      "state": "aux_review_done_zip_kept_mattei14_exact_gate",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "mattei_node14_complete_remaining_stages_qualification",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-11T14:46:47+00:00"
+      "updated_at": "2026-12-12T12:44:28.659575+00:00"
     },
     {
       "agent": "zeus",

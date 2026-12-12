@@ -244,6 +244,12 @@ Confirmação `1580956456096895069` à pergunta `1580955793149399121` cobriu som
 
 MatteiInc01: 50 caminhos de implantação inventariados relidos, sem tocar nos dumps oficiais ou na produção. Entre 36 cópias byte-idênticas do Node, **14 arquivos individuais de implantações concluídas sem leitor ativo** qualificados; 22 cópias permanecem, dois provedores pinados. 1747783680 bytes (~1,63 GiB) estimados **no MatteiInc01**, zero na VPS. Nenhum diretório, cache, arquivo financeiro, banco, backups, 18 ambientes protegidos ou versão de produção entram. Fonte `reports/storage-aux-review-1580956456096895069.md`; manifesto `4d2fc8f3ad8fcc5f355b6719907d27c2ac14df2b9aadc76acb62a56a64598a16`; nova confirmação exata antes de execução. Nenhuma exclusão ou automação instalada. Saneamento-pai ainda aberto.
 
+### Lote MatteiInc01 concluído — `1581288587750678746`
+
+Rodolfo confirmou `sim` à proposta `1580959450985140387`. O manifesto `4d2fc8f3ad8fcc5f355b6719907d27c2ac14df2b9aadc76acb62a56a64598a16` permaneceu intacto. **Remoção executada e validada: 14 arquivos Node, nenhuma pasta, 1.747.779.584 bytes liberados no MatteiInc01, zero atribuível ao lote na VPS.** Dash, PostgreSQL, 22 cópias restantes, dois provedores verificados integralmente, 628 entradas complementares e ZIP protegido da VPS preservados. Fonte: `reports/storage-node14-execution-1581288587750678746.md`.
+
+**Supersede o gate de confirmação do lote Node14 da seção anterior; não repetir a exclusão.** Saneamento geral aberto: fechar a prova de utilidade/consumo/recuperação nas implantações residuais já inventariadas, começando pelas 18 cópias que ainda não passaram pelo critério de encerramento; não reabrir os dois provedores, os dois leitores operacionais, os 18 ambientes de teste já protegidos, os caches pausados ou o ZIP. A qualificação em leitura já está autorizada; só eventual novo lote exato exige decisão. Limpeza automática permanece desativada até o saneamento, sem execução em background.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

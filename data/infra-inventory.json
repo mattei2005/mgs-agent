@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-12T05:00:01-05:00",
+    "updated_at": "2026-12-12T12:44:28.659575+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -79248,7 +79248,7 @@
       "id": "storage-aux-review-1580956456096895069",
       "agent": "zeus",
       "type": "read_only_backup_auxiliary_and_deployment_copies_review",
-      "status": "reviewed_zip_protected_14_mattei_node_copies_await_confirmation",
+      "status": "completed_validated",
       "host_of_candidates": "MatteiInc01",
       "thread_id": "1578246901164150859",
       "authority": "1580956456096895069",
@@ -79263,19 +79263,30 @@
       "recovery_provider_count": 2,
       "vps_reclaim_bytes": 0,
       "mattei_estimated_reclaim_bytes": 1747783680,
-      "observed_reclaim_bytes": 0,
+      "observed_reclaim_bytes": 1747779584,
       "protected_quick_zip": "/root/mgs-agent/tmp/mgs-dr-backup-1g0rkga7/mgs-dr-quick-bundle.zip",
       "quick_zip_sha256": "9f87a2e129c0f0799b763969a0409e6c60f98186a2017d13e35f7da5dbaf2da1",
       "quick_zip_component_count": 4,
-      "new_deletions": 0,
+      "new_deletions": 14,
       "virtual_scope_tests": 7,
-      "skill_sha256": "e4f2044c2a603f1acb58f9c4b97a6080dffe128df70e196d191edeb9c9f19e0b",
+      "skill_sha256": "acf6d31eebcbba3dd695c42d0a62ab32e2a9d6491cfe3429a7b68492f560503a",
       "whole_cleanup_complete": false,
       "recurring_cleanup_enabled": false,
-      "updated_at": "2026-12-11T14:48:11.350767+00:00",
+      "updated_at": "2026-12-12T12:44:28.659575+00:00",
       "report_infra_message_id": "1580959393086971935",
       "report_readback": true,
-      "closure_sha256": "c2330bc5e82b69e6ace3a3de5729b5d19669d5e55701429ae1ebadf3869ddc49"
+      "closure_sha256": "c2330bc5e82b69e6ace3a3de5729b5d19669d5e55701429ae1ebadf3869ddc49",
+      "execution_report": "reports/storage-node14-execution-1581288587750678746.md",
+      "execution_authorization": "1581288587750678746",
+      "execution_question": "1580959450985140387",
+      "execution_root": "/root/.hermes/profiles/zeus/artifacts/storage-node14-1581288587750678746",
+      "execution_result_sha256": "b733b4f701d5cf0ddcbd3e0bf7544015ec9b098542ea95c1d10546539fb8a2bb",
+      "execution_closure_sha256": "2bca2592e441e15f4f841265feec8f17497aeb02cbd04572acb8ca6d59a86b5c",
+      "execution_report_infra_message_id": "1581290642972221493",
+      "execution_report_readback": true,
+      "deleted_files": 14,
+      "remaining_qualified_stage_nodes": 0,
+      "retained_node_copies": 22
     },
     {
       "id": "ZEUS-ARES-EGGBEV-DIRECT-ENGINE-1581019341489569915",

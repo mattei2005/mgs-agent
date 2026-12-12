@@ -303,6 +303,7 @@ For large read-only archive audits, append bounded batches to a durable ledger, 
 
 ### 5.5 Duplicate executables in historical deployment stages
 
+- Exercise the exact rendered preflight on the destination interpreter before creating the destructive start marker. For mixed Python versions, stream SHA-256 with `hashlib.sha256().update()` rather than assuming the local runtime's `hashlib.file_digest()` exists remotely. A local compile can pass even when the destination cannot run a standard-library call; recover that preflight without changing the approved manifest or replaying an already-started deletion.
 - Qualify individual duplicate executables without deleting their parent deployment trees. Hash complete bytes without running the binary, freeze owner/mode/path metadata and two independent replacement paths when available, and require exact task closure with no current scheduler, service, process or inbound-link dependency. Keep executable replay readers separate from inventory-only provenance. Retire neither a source tree nor other stage contents from a digest match on its executable alone.
 - A nearby encrypted upload or a newer offsite generation does not prove that a retained plaintext ZIP is duplicated. Require a native receipt binding the exact plaintext hash or component manifest to the retained object; if no binding is proven, keep the unique local recovery point or obtain a separate informed retirement decision.
 
