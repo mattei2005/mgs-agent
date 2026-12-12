@@ -6694,12 +6694,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Saneamento aberto. Fechar em leitura os estágios remanescentes com prova de encerramento, ausência de consumidores e recuperação dos complementos; iniciar pelas 18 cópias sem prova suficiente. Manter os dois provedores e dois leitores, 18 ambientes de teste protegidos, ZIP e caches pausados. Não reabrir Node14. Sem ativação, agenda ou worker; novo gate só para lote exato.",
+      "next_step": "Confirmação nova para somente 9 arquivos Node no MatteiInc01 (1123577856 bytes estimados), manifesto 0cbc6d60c6d7d8da8c22b0c412b728acb17c6390c2d2c356d3b92314450e3339. Outros stages preservados até evidência nova. Sem agenda automática; não repetir Node14.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "mattei_node14_complete_remaining_stages_qualification",
+      "source": "reports/storage-mattei-node9-gate-1581292378503913523.md",
+      "state": "awaiting_exact_node9_deletion_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-12T12:44:28.659575+00:00"
+      "updated_at": "2026-12-12T12:54:33.800600+00:00"
     },
     {
       "agent": "zeus",
@@ -7562,6 +7562,16 @@
       "state": "concluido:523testes;catalogomgs;2290linhas78grupos;2complementos;76grupos preservados;rev1119/audit5356;cutoff27/10;replay idempotente;api e6checks desktop/mobile;regra padrao runtime/docs/skill/registry;inventario/audit/report-infra1565000672972378183 com readback;notificacao diaria1565000014466650170 conferida",
       "thread_id": "1545426987756298340",
       "updated_at": "2026-10-28T13:54:16+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-FINANCE-CAD-15-1581291583683305576",
+      "next_step": "Preparar coletor, testar, publicar sob locks, coletar fonte fresca, validar taxas e preservação",
+      "objective": "Alterar somente spread USD/CAD automático de 2% para 1.5%; fixas e USD/BRL preservados",
+      "source": "docs/finance-conference-sms-geizian-cad.md",
+      "state": "authorized_preparing: identidade rodolfo confirmada; candidato isolado e gates pendentes",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-12T12:48:59+00:00"
     },
     {
       "agent": "zeus",
@@ -14755,8 +14765,18 @@
       "state": "encerramento final por declaração direta de rodolfo1556490557017034913: arquivo entregue ao amigo e site excluído do runcloud. sem confirmação técnica independente e sem tarefas pendentes.",
       "thread_id": "1556015743831646349",
       "updated_at": "2026-10-05T02:19:00+00:00"
+    },
+    {
+      "id": "STORAGE-MATTEI-NODE9-1581292378503913523",
+      "agent": "zeus",
+      "objective": "Qualificar os 18 remanescentes de implantação, preservando arquivos complementares e aplicação",
+      "state": "awaiting_exact_node9_deletion_confirmation",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-mattei-node9-gate-1581292378503913523.md",
+      "next_step": "Rodolfo confirma somente os nove arquivos Node deste manifesto 0cbc6d60c6d7d8da8c22b0c412b728acb17c6390c2d2c356d3b92314450e3339; amarrar proposta/resposta nativas, testar executor e preservar os 2 provedores, só então aplicar uma vez. Nenhuma outra exclusão ou ativação.",
+      "updated_at": "2026-12-12T12:54:33.800600+00:00"
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T05:31:24+00:00"
+  "updated_at": "2026-12-12T12:48:59+00:00"
 }

@@ -1,0 +1,9 @@
+# Próxima decisão do saneamento — nove cópias Node no MatteiInc01
+
+Fonte: Rodolfo `344196393512075265`, `1581292378503913523`, thread `1578246901164150859` — pediu a próxima etapa. Revisão em leitura já autorizada na iniciativa; nenhuma autorização para apagar este novo lote. Lote anterior de 14 isolado e encerrado; as 14 ausências foram relidas.
+
+As 18 cópias restantes sem qualificação foram separadas em **9 aptas a proposta** e **9 mantidas** por dependência explícita ou prova de encerramento/replay insuficiente. Só arquivos individuais `node` de implantações encerradas: apoio a Pushalert, BoostingEcon, Google, Square, navegação, custos de SMS, duas notas de gestores e melhorias da Dash. **1.123.577.856 bytes (~1,05 GiB) estimados no MatteiInc01**, zero na VPS dos agentes. Ocupação estimada, não ganho observado: nada apagado.
+
+Manifesto `0cbc6d60c6d7d8da8c22b0c412b728acb17c6390c2d2c356d3b92314450e3339`: `/root/.hermes/profiles/zeus/artifacts/storage-node18-review-1581292378503913523/manifest.json`. Preflight remoto em leitura: 9 alvos checados por metadados e hash de conteúdo, sem consumo detectado nas fontes correntes/processos/mounts; 13 outras cópias retidas, dois provedores independentes lidos por completo. 486 entradas complementares identificadas e protegidas por metadados, todas as pastas ficam. Backup e banco não são alvos; a Dash respondeu HTTP 200.
+
+**Gate único seguinte:** confirmação crítica para excluir apenas os nove arquivos duplicados exatos do manifesto. Para reabrir um estágio antigo diretamente será preciso recolocar seu binário byte a byte por um dos dois provedores preservados. Na execução, vincular mensagem, manifest hash e executor; exercitar remoção com mock, repetir preflight, executar uma vez e verificar ausência/inteireza/saúde/delta por host. Sem reinícios, mudanças em produção, remoção de diretórios ou cron. A limpeza automática continua desativada; não concluir a iniciativa-pai com este lote.

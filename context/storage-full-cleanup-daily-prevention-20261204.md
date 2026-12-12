@@ -250,6 +250,10 @@ Rodolfo confirmou `sim` à proposta `1580959450985140387`. O manifesto `4d2fc8f3
 
 **Supersede o gate de confirmação do lote Node14 da seção anterior; não repetir a exclusão.** Saneamento geral aberto: fechar a prova de utilidade/consumo/recuperação nas implantações residuais já inventariadas, começando pelas 18 cópias que ainda não passaram pelo critério de encerramento; não reabrir os dois provedores, os dois leitores operacionais, os 18 ambientes de teste já protegidos, os caches pausados ou o ZIP. A qualificação em leitura já está autorizada; só eventual novo lote exato exige decisão. Limpeza automática permanece desativada até o saneamento, sem execução em background.
 
+### Próximo lote MatteiInc01 qualificado em leitura — `1581292378503913523`
+
+Das 18 cópias ainda sem qualificação após o lote anterior, **9 arquivos Node** passam no encerramento/ausência de uso/recuperação e **9 ficam mantidos** por dependência ou prova insuficiente. 13 outras cópias ficam no total, incluindo os dois provedores já verificados. O próximo gate é o descarte exato desses nove arquivos individuais: **1.123.577.856 bytes estimados somente no MatteiInc01**, manifesto `0cbc6d60c6d7d8da8c22b0c412b728acb17c6390c2d2c356d3b92314450e3339`, `reports/storage-mattei-node9-gate-1581292378503913523.md`. Nenhum arquivo foi apagado. O lote14 anterior não reabre nem autoriza este. Preservar pastas, backups, banco, Dash, ZIP da VPS, ambientes protegidos e caches pausados; não configurar limpeza automática antes do encerramento do saneamento.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
