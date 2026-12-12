@@ -79568,6 +79568,47 @@
         "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/SKILL.md": "3de4010cdcfaf3f34afcdc9ef5dafb1fa1ccfabd5f2ce6f0fc18f675519ae3fa",
         "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/manual-quotes-monthly-source.md": "55de641966d95284b8f44d03069c415650b38e954d9032092298760bc83a02a3"
       }
+    },
+    {
+      "id": "shein-status-1581312178407874724",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "status": "SCHEDULED",
+      "account_id": "1663268201836138",
+      "source_thread_id": "1570857869790945455",
+      "source_message_id": "1581312178407874724",
+      "paused_count": 27,
+      "pause_writes": 27,
+      "scheduled_count": 27,
+      "blocked_numbers": [],
+      "business_target": "2026-12-13T00:00:00-05:00",
+      "physical_start": "2026-12-12T23:58:15-05:00",
+      "scheduler_job_id": "4708abbae36e",
+      "tests_passed": 25,
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1581312178407874724/activation.json",
+      "updated_at": "2026-12-12T09:21:58.614930-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1581312178407874724.py",
+          "size_bytes": 1915,
+          "sha256": "fcafb227c70f0fdcd4451e70375b5b0b24f055de14231f4837e30f48e1b8d18e"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1581312178407874724-audit.py",
+          "size_bytes": 6120,
+          "sha256": "04d0ae85aec98177d9466ef3f7044362912c3d1848d18db9e077c0443ce44041"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1581312178407874724-tests.py",
+          "size_bytes": 7033,
+          "sha256": "0ec1303e6f6e5d53739b1c9cee9cd6bc3df7cd5d1a68910fb7b56d888b4422ae"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1581312178407874724-finalize.py",
+          "size_bytes": 5751,
+          "sha256": "2a7f13d9989fdbdd76cef318aa9a77d78e4e2eac153e01a27774f5676e345570"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
