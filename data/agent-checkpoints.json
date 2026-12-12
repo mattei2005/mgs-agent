@@ -2473,12 +2473,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1581167626330316862",
-      "next_step": "Entregar em sequência, reconciliar por GET e arquivar o mesmo pedido",
+      "next_step": "Nenhuma pendência deste pedido; não reenviar nem alterar recorrência",
       "objective": "Entregar sete Intradays SHEIN G006 nas threads vinculadas com resumo financeiro ao final, sem alterar campanhas ou agendas",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1581167626330316862/approved-review.json",
-      "state": "sete relatórios e resumos renderizados e aprovados; fontes e composição verificadas; publicação pendente",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1581167626330316862/final-reconciliation.json",
+      "state": "concluído: 7 intradays e 7 resumos posteriores; 39 mensagens conferidas por get; 72 campanhas no recorte e 260 evidências arquivadas e verificadas; zero writes meta",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-12T04:38:23+00:00"
+      "updated_at": "2026-12-12T04:40:09+00:00"
     },
     {
       "agent": "ares",
@@ -13798,6 +13798,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1581169048778182738",
+      "next_step": "Aguardar aceite específico de Exclusivos e movimento dos mesmos atalhos para Usados após confirmação do uso; preservar os bytes e o request original.",
+      "objective": "Duplicar 13 vezes a campanha 040 na Yolokfx-08 G006, com 26 imagens em grupos explícitos, USD35 por campanha, Cost per result goal USD0.90 e início em 12/12/2026 00:30 ET.",
+      "source": "discord:1570857869790945455/1581169048778182738 (+1581169077047525488 e 1581169080990441507)",
+      "state": "três partes autenticadas; conta/fonte validadas em leitura. 0/26 nomes na pasta usados solicitada e 26/26 únicos em exclusivos. zero reserva, upload ou criação pelo pedido.",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-12T04:45:14+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -14748,5 +14758,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-12T04:38:23+00:00"
+  "updated_at": "2026-12-12T04:45:14+00:00"
 }
