@@ -49,6 +49,12 @@ def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
     assert all(value in {"d", "s"} for value in data["default_operation_suffix"].values())
     assert all(VALID_MANAGER.fullmatch(value) for value in data.get("force_manager_tag_by_domain", {}).values())
     assert all(VALID_MANAGER.fullmatch(value) for value in data.get("missing_manager_tag_by_domain", {}).values())
+    for pair, rule in data.get("unidentified_operation_by_domain_country", {}).items():
+        assert pair in data["vertical_by_domain_country"]
+        assert rule["suffix"] in {"d", "s"}
+        assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
+        assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
+        assert rule["authority"] in data["authority"].values()
     return data
 
 
@@ -183,7 +189,8 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
     blockers: dict[tuple[str, ...], dict[str, Any]] = {}
     mapped_rows: list[dict[str, Any]] = []
     source_totals: defaultdict[str, Decimal] = defaultdict(Decimal)
-    grouped: defaultdict[tuple[str, str, str, str, str], Decimal] = defaultdict(Decimal)
+    grouped: defaultdict[tuple[str, str, str, str, str, str], Decimal] = defaultdict(Decimal)
+    applied_operation_authorities: set[str] = set()
     fallback_rows = Counter()
     forced_rows = Counter()
     operation_suffixes: defaultdict[str, set[str]] = defaultdict(set)
@@ -235,6 +242,7 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                 raise ValueError(f"country/vertical mismatch for {source_pair}")
 
             original_medium = row["medium"]
+            operation_authority = ""
             forced = rules.get("force_manager_tag_by_domain", {}).get(domain)
             source_manager = original_medium if VALID_MANAGER.fullmatch(original_medium) else None
             missing_override = rules.get("missing_manager_tag_by_domain", {}).get(domain) if not source_manager else None
@@ -243,14 +251,18 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
             if not manager_tag:
                 suffix_match = re.search(r"-(d|s)$", original_medium.lower())
                 observed = operation_suffixes.get(domain, set())
-                if not suffix_match and len(observed) > 1:
+                confirmed = rules.get("unidentified_operation_by_domain_country", {}).get(source_pair)
+                if confirmed and original_medium in {"", "-"} and source_date >= confirmed["from_date"]:
+                    operation_authority = confirmed["authority"]
+                    applied_operation_authorities.add(operation_authority)
+                if not suffix_match and not operation_authority and len(observed) > 1:
                     item = {"type": "ambiguous_missing_manager_operation", "date": source_date, "domain": domain, "country": country, "currency": currency, "medium": original_medium, "rows": 0, "revenue": Decimal(0), "campaigns": set(), "observed_suffixes": sorted(observed)}
                     target = blockers.setdefault(_blocker_key(item), item)
                     target["rows"] += 1
                     target["revenue"] += row["revenue"]
                     target["campaigns"].add(row["campaign"])
                     continue
-                suffix = suffix_match.group(1) if suffix_match else next(iter(observed), rules.get("default_operation_suffix", {}).get(domain))
+                suffix = confirmed["suffix"] if operation_authority else (suffix_match.group(1) if suffix_match else next(iter(observed), rules.get("default_operation_suffix", {}).get(domain)))
                 shared = domain in set(rules.get("shared_sites_missing_to_mgs", []))
                 owner = "g002" if shared else rules.get("site_owner_manager", {}).get(domain)
                 if not owner:
@@ -268,7 +280,7 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                     target["campaigns"].add(row["campaign"])
                     continue
                 manager_tag = f"{owner}-{suffix}"
-                route = "shared_missing" if shared else "owner_missing"
+                route = "confirmed_unidentified_operation" if operation_authority else ("shared_missing" if shared else "owner_missing")
             if not manager_tag or not VALID_MANAGER.fullmatch(manager_tag):
                 item = {"type": "unknown_manager", "date": source_date, "domain": domain, "country": country, "currency": currency, "medium": original_medium, "rows": 0, "revenue": Decimal(0), "campaigns": set()}
                 target = blockers.setdefault(_blocker_key(item), item)
@@ -277,7 +289,9 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                 target["campaigns"].add(row["campaign"])
                 continue
             manager = rules["manager_identity"][manager_tag[:4]]
-            key = (currency, site, country, vertical, manager_tag)
+            # Keep the newly classified residual separate from previously imported groups.
+            # This preserves immutable partial entries and makes completion idempotent.
+            key = (currency, site, country, vertical, manager_tag, operation_authority)
             grouped[key] += row["revenue"]
             if route in {"owner_missing", "shared_missing"}:
                 fallback_rows[domain] += 1
@@ -318,11 +332,11 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
 
     prefix = f"gam-email-{source_date}-{bundle_hash[:12]}"
     entries = []
-    for (currency, site, country, vertical, manager_tag), revenue in sorted(grouped.items()):
+    for (currency, site, country, vertical, manager_tag, operation_authority), revenue in sorted(grouped.items()):
         slug = re.sub(r"[^a-z0-9]+", "-", site.lower()).strip("-")
         entries.append(
             {
-                "id": f"{prefix}|{slug}|{country}|{manager_tag}|{currency}",
+                "id": f"{prefix}|{slug}|{country}|{manager_tag}|{currency}" + (f"|unidentified-{operation_authority}" if operation_authority else ""),
                 "source_import_type": "gam_email_daily",
                 "source_import_id": prefix,
                 "source_date": source_date,
@@ -360,7 +374,7 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
         "source_import_id": prefix,
         "source_bundle_sha256": bundle_hash,
         "mapping_rules_sha256": sha256(rules_path),
-        "mapping_authority_message_id": rules["authority"].get("cephyric_us_cc_en_mgs") or rules["authority"].get("newsoun_financiamentoautoadx_br_car") or rules["authority"].get("autocreditadx_us_car_en") or rules["authority"].get("zytiva_finanzas_es") or rules["authority"].get("shein_sites_us") or rules["authority"].get("growpowerhub_us_shein_en", rules["authority"].get("growpowerhub_de_mgs", rules["authority"].get("wavesbee_finanzas_us_split", rules["authority"].get("topfeed_br_financeadx_ar", rules["authority"].get("dicasfinancas_br_mgs_fallback", rules["authority"].get("eggbev_br_carcreditad_us", rules["authority"].get("xyvlov_us_zuout_us_zyclor_de", rules["authority"].get("openzed_br_ducapes_split_escalatepower_wavesbee", rules["authority"].get("mavroa_us_shein_es_direct_fallback", rules["authority"].get("gamezone_exception_and_autolend_confirmation", rules["authority"]["manager_fallback_and_sequence"])))))))))),
+        "mapping_authority_message_id": (max(applied_operation_authorities) if applied_operation_authorities else None) or rules["authority"].get("cephyric_us_cc_en_mgs") or rules["authority"].get("newsoun_financiamentoautoadx_br_car") or rules["authority"].get("autocreditadx_us_car_en") or rules["authority"].get("zytiva_finanzas_es") or rules["authority"].get("shein_sites_us") or rules["authority"].get("growpowerhub_us_shein_en", rules["authority"].get("growpowerhub_de_mgs", rules["authority"].get("wavesbee_finanzas_us_split", rules["authority"].get("topfeed_br_financeadx_ar", rules["authority"].get("dicasfinancas_br_mgs_fallback", rules["authority"].get("eggbev_br_carcreditad_us", rules["authority"].get("xyvlov_us_zuout_us_zyclor_de", rules["authority"].get("openzed_br_ducapes_split_escalatepower_wavesbee", rules["authority"].get("mavroa_us_shein_es_direct_fallback", rules["authority"].get("gamezone_exception_and_autolend_confirmation", rules["authority"]["manager_fallback_and_sequence"])))))))))),
         "source_hashes": source_hashes,
         "source_files": {report["report_key"]: report["source_path"] for report in reports},
         "source_rows": sum(len(report["rows"]) for report in reports),

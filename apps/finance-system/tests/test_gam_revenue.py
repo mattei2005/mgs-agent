@@ -20,6 +20,54 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_eggbev_us_unidentified_bot_scope_and_immutable_partial_groups(self):
+        rules = load_rules()
+        authority = '1581723327616122921'
+        self.assertEqual(rules['unidentified_operation_by_domain_country']['eggbev.com|us'], {'suffix':'d','from_date':'2026-12-12','authority':authority})
+        for day in ['2026-12-12', '2026-12-13']:
+            with tempfile.TemporaryDirectory() as td:
+                usd = [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]]
+                cad = [[day,'pl_digital-trust_eggbev_us',m,'c','x',v] for m,v in [('g006-d',2),('g006-s',3),('q1-s',4),('-',0.001),('g001-s',5)]]
+                old_rules = deepcopy(rules)
+                old_rules.pop('unidentified_operation_by_domain_country')
+                old = self.pair(td, usd, cad, old_rules)
+                self.assertEqual(old['blockers'][0]['type'], 'ambiguous_missing_manager_operation')
+                plan = self.pair(td, usd, cad, rules)
+                self.assertEqual(plan['blockers'], [])
+                self.assertEqual(plan['mapping_authority_message_id'], authority)
+                current = {x['id']:x for x in plan['entries']}
+                for entry in old['entries']:
+                    self.assertEqual(current[entry['id']], entry)
+                delta = [x for x in plan['entries'] if x['id'] not in {e['id'] for e in old['entries']}]
+                self.assertEqual(len(delta), 1)
+                self.assertEqual((delta[0]['manager'], delta[0]['source_manager_tag'], delta[0]['gross']), ('nicolas','g006-d','0.001'))
+                self.assertTrue(delta[0]['id'].endswith('|unidentified-'+authority))
+                self.assertEqual(plan['source_totals'], old['source_totals'])
+                self.assertEqual(plan['source_import_id'], old['source_import_id'])
+                self.assertEqual(plan['entries'], self.pair(td, usd, cad, rules)['entries'])
+                self.assertEqual(next(x for x in plan['lineage'] if x['source_medium']=='-')['manager_route'], 'confirmed_unidentified_operation')
+
+    def test_eggbev_unidentified_rule_does_not_spread_to_history_country_or_subdomain(self):
+        for day,placement in [('2026-12-11','pl_digital-trust_eggbev_us'),('2026-12-12','pl_digital-trust_eggbev_gb'),('2026-12-12','pl_digital-trust_eggbev_br'),('2026-12-12','pl_digital-trust_eggbevfinanzas_us')]:
+            with self.subTest(day=day,placement=placement), tempfile.TemporaryDirectory() as td:
+                plan = self.pair(td, [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]], [[day,placement,m,'c','x',1] for m in ['g006-d','g006-s','-']], load_rules())
+                self.assertEqual(plan['blockers'][0]['type'], 'ambiguous_missing_manager_operation')
+                self.assertEqual(plan['summary']['blocked_rows'],1)
+
+    def test_eggbev_unknown_medium_is_not_silently_blank(self):
+        day='2026-12-12'
+        with tempfile.TemporaryDirectory() as td:
+            plan=self.pair(td, [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]], [[day,'pl_digital-trust_eggbev_us',m,'c','x',1] for m in ['g006-d','g006-s','unknown']], load_rules())
+            self.assertEqual(plan['blockers'][0]['type'],'ambiguous_missing_manager_operation')
+
+    def test_eggbev_rule_invalid_suffix_date_or_authority_fail_closed(self):
+        for key,value in [('suffix','x'),('from_date','2026-13-12'),('authority','unapproved')]:
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as td:
+                rules=load_rules();rules['unidentified_operation_by_domain_country']['eggbev.com|us'][key]=value
+                path=pathlib.Path(td)/'invalid.json';path.write_text(json.dumps(rules))
+                with self.assertRaises((AssertionError,ValueError)):
+                    load_rules(path)
+
     def test_cephyric_us_standard_repeats_preserves_fr_and_manager(self):
         rules = load_rules()
         self.assertEqual(rules['authority']['cephyric_us_cc_en_mgs'], '1566204324680302656')
