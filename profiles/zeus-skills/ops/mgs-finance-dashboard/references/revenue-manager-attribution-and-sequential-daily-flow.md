@@ -76,6 +76,14 @@ For preservation assertions, never index every mixed `additions` record solely b
 - `openzed.com` aceita Ícaro em medium válido, mas ausência de gestor retorna para Isliago.
 - Medium original permanece na linhagem para auditoria; nunca normalizar o valor-fonte silenciosamente.
 
+## Receita sem identificação e operação ainda não iniciada
+
+Não tratar etiquetas de tracking `-s/-d` como prova de que uma campanha começou. Separar o que a fonte rotula do estado operacional confirmado pelo responsável. Quando Rodolfo confirmar BOT para uma exceção sem identificação até novo aviso, delimitar por domínio/país e vigência; não sobrescrever media explícitos nem remapear todo o histórico. Ao receber o aviso de início, preservar a regra histórica e aplicar somente a nova vigência autorizada.
+
+Para completar uma partição pendente que resolve para um grupo já importado, preservar o grupo anterior integralmente. Usar uma parcela complementar determinística da mesma identidade de fonte, distinguida pela autoridade de classificação, com reconciliação Decimal exata, teste de replay e gates do runner. Não afrouxar a proteção `existing partial entry differs` nem aumentar manualmente um grupo já aplicado. Testar que datas anteriores, países/subdomínios distintos e media explícitos mantêm IDs, valores e classificação.
+
+Regra vigente Eggbev: Rodolfo1581723327616122921 confirma BOT/Nicolas para `eggbev.com|us` com medium vazio/`-`, desde a fonte12/12/2026 até ele avisar; preservar `g006-s`/`q1-s` existentes sem inferir lançamento. Fonte canônica: `docs/finance-gam-email-automation.md`; estado de publicação/conclusão no checkpoint `ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921`.
+
 ## Códigos por operação
 
 - Ícaro: `g001-d` / `g001-s`

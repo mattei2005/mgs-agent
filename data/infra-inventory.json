@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-13T05:00:02-05:00",
+    "updated_at": "2026-12-13T17:29:46.895094+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -79460,21 +79460,34 @@
     },
     {
       "id": "STORAGE-MATTEI-NODE9-1581292378503913523",
-      "type": "read_only_matteei_stage_duplicate_qualification",
+      "type": "mattei_node9_exact_cleanup",
       "agent": "zeus",
-      "status": "awaiting_exact_node9_deletion_confirmation",
+      "status": "completed_validated",
       "source": "reports/storage-mattei-node9-gate-1581292378503913523.md",
       "trigger_message_id": "1581292378503913523",
       "thread_id": "1578246901164150859",
       "root": "/root/.hermes/profiles/zeus/artifacts/storage-node18-review-1581292378503913523",
       "manifest_sha256": "0cbc6d60c6d7d8da8c22b0c412b728acb17c6390c2d2c356d3b92314450e3339",
       "matteiinc01_estimated_bytes": 1123577856,
-      "deletions": 0,
+      "deletions": 9,
       "preserved_other_copies": 13,
       "report_infra_message_id": "1581293186972655780",
       "report_readback": true,
       "automatic_cleanup": false,
-      "updated_at": "2026-12-12T12:54:33.800600+00:00"
+      "updated_at": "2026-12-13T17:29:46.895094+00:00",
+      "execution_report": "reports/storage-node9-execution-1581722720754999337.md",
+      "execution_root": "/root/.hermes/profiles/zeus/artifacts/storage-node9-1581722720754999337",
+      "execution_authorization": "1581722720754999337",
+      "execution_question": "1581293223622746144",
+      "execution_result_sha256": "c952facea4dd3be20eb7f685e9ff7908a8e53874c0633401bd4d975f607ca168",
+      "execution_closure_sha256": "bf594c65231c7a87fde36c772b010a7ffdc9549581fc3578fdf1c8a46be10dc2",
+      "observed_mattei_reclaim_bytes": 1123569664,
+      "vps_reclaim_bytes": 0,
+      "exact_journal_records": 18,
+      "execution_report_infra_message_id": "1581724830162751541",
+      "execution_report_readback": true,
+      "skill_reference_sha256": "6a06a4d2fd07114acb1d7ac3019a9df2b64175cd8ff66199e9d8ec2fd891a6be",
+      "whole_cleanup_complete": false
     },
     {
       "id": "meta-manual-payments-cron-20261212T0802",

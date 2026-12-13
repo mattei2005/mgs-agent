@@ -110,6 +110,16 @@ No lote corrente05/10, a regra corrigiu apenas os dois metadados US de Escalatep
 - Catálogo existente `newsite-mgs-cephyric`, MGS, INATIVO/Não participa, SB Rede1/CAD. Nenhuma ativação de campanha, rede, rateio ou competência fechada alterada.
 - Complemento30/10 aplicado e verificado:2411linhas/80grupos, somente CAD`0.3389770709610955`/g002-d adicional;79grupos anteriores preservados. Revisão1249/audit5526, último dia completo30/10, zero pendências, replay `already_applied`;525testes completos, API e4checks desktop/mobile PASS. Report `reports/finance-cephyric-us-1566204324680302656.md`; checkpoint `ZEUS-FINANCE-CEPHYRIC-US-1566204324680302656`. O relatório separa2avisos preexistentes de dependências encontrados na validação; não são pendências financeiras nem foram corrigidos nesta release.
 
+## Eggbev US — receita sem identificação em BOT até novo aviso
+
+Autoridade: Rodolfo `1581723327616122921`, thread `1545426987756298340`, em resposta à exceção GAM de 12/12/2026.
+
+- Rodolfo informou que as campanhas de tráfego direto ainda não começaram e que avisará quando começarem. Etiquetas `g006-s` ou `q1-s` no relatório não comprovam lançamento de campanhas; a afirmação anterior do agente sobre operação direta foi imprecisa.
+- Para `pl_digital-trust_eggbev_us` / `eggbev.com|us`, receita com medium vazio/`-`, a partir da fonte de **12/12/2026**, usa **BOT/Nicolas (`g006-d`) até novo aviso de Rodolfo**. Não inferir início automaticamente por etiquetas da fonte.
+- Escopo: somente a receita sem identificação. Preservar medium explícito, inclusive `g006-s`, `q1-s` e gestor canônico de terceiros; não reclassificar valores já importados, outros países, subdomínios ou competências fechadas. A confirmação responde à exceção, não autoriza remapeamento geral de etiquetas.
+- O complemento pendente é CAD `0.001181744782445335`, fonte `2026-12-12`. Deve manter os 50 grupos já importados intactos e entrar como parcela identificada e idempotente do mesmo import; nenhuma duplicação de receita ou alteração da fonte.
+- Regra executável: `unidentified_operation_by_domain_country.eggbev.com|us` em `data/finance-gam-revenue-rules.json`. Publicação e aplicação somente após candidato/gates/ensaio/backup; estado real e evidências no checkpoint `ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921`. Nova instrução de início deve preservar a vigência histórica desta decisão, sem reinterpretar imports anteriores.
+
 ## Fontes obrigatórias
 
 O par diário é completo somente com:
