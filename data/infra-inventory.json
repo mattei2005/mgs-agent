@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-13T12:53:37-05:00",
+    "updated_at": "2026-12-13T18:05:34.074708+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -79785,6 +79785,59 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261213T0802/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1581661955398176903"
+    },
+    {
+      "id": "finance-eggbev-bot-1581723327616122921",
+      "type": "finance-gam-unidentified-operation",
+      "authority": [
+        "1581723327616122921"
+      ],
+      "agent": "zeus",
+      "updated_at": "2026-12-13T18:05:34.074708+00:00",
+      "status": "published_verified",
+      "files": {
+        "apps/finance-system/gam_revenue.py": "271e2235f310746d9f11e6c8bbf1794c8ed118915209a1d45c075bd06045747a",
+        "apps/finance-system/gam-revenue-core.mjs": "592ff2679ca6309aacfadb9deb36a7ae947ec3613551e75eb1bbd0608ee6a9ed",
+        "apps/finance-system/tests/test_gam_revenue.py": "067532c0f9aeffa7fe093661a0786615a8ca15511e9e75ace2904fa55ccbcee8",
+        "data/finance-gam-revenue-rules.json": "6b094f85985ffc670256e741abd138b1509c1bc9b1d7a557b587a88b4b8dcb09",
+        "docs/finance-gam-email-automation.md": "2f241d96ff3b148929cb4418b64f4c08e530370c499c26755ffffa2365846e9b",
+        "reports/finance-eggbev-bot-1581723327616122921.md": "81478bfd36c865e17fa5f0cb286be45cdebf353b4f7dbd876c9e71e04777c6dd"
+      },
+      "skills": {
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/revenue-manager-attribution-and-sequential-daily-flow.md": "4d724b1677d0c02de62db49ab51a719bbf4514dd9e83844def29a732fd5108cd"
+      },
+      "remote_files": {
+        "gam-revenue-core.mjs": "592ff2679ca6309aacfadb9deb36a7ae947ec3613551e75eb1bbd0608ee6a9ed",
+        "finance-gam-revenue-rules.json": "ffcb7c162f79ba3190fad431e430fe445897038f4b6ade3cee59e86fa05e0182"
+      },
+      "report_path": "reports/finance-eggbev-bot-1581723327616122921.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/eggbev-bot-1581723327616122921",
+      "tests": 597,
+      "rule": {
+        "domain_country": "eggbev.com|us",
+        "medium": [
+          "",
+          "-"
+        ],
+        "from_date": "2026-12-12",
+        "assignment": "BOT/Nicolas/g006-d",
+        "validity": "until Rodolfo announces direct campaign start; preserve prior vigency"
+      },
+      "preserved": [
+        "explicit media including g006-s and q1-s",
+        "other countries and subdomains",
+        "closed periods",
+        "50 previously imported groups",
+        "source hashes and totals",
+        "catalog and rates"
+      ],
+      "cutoff": "2026-12-12",
+      "financial_revision": 477,
+      "financial_audit": "9744",
+      "idempotent_replay": true,
+      "ui_financial_writes": 0,
+      "rollback": "apps/finance-system/private/releases/eggbev-bot-1581723327616122921",
+      "deletions": 0
     }
   ],
   "profile_skill_references": [

@@ -119,6 +119,7 @@ Autoridade: Rodolfo `1581723327616122921`, thread `1545426987756298340`, em resp
 - Escopo: somente a receita sem identificação. Preservar medium explícito, inclusive `g006-s`, `q1-s` e gestor canônico de terceiros; não reclassificar valores já importados, outros países, subdomínios ou competências fechadas. A confirmação responde à exceção, não autoriza remapeamento geral de etiquetas.
 - O complemento pendente é CAD `0.001181744782445335`, fonte `2026-12-12`. Deve manter os 50 grupos já importados intactos e entrar como parcela identificada e idempotente do mesmo import; nenhuma duplicação de receita ou alteração da fonte.
 - Regra executável: `unidentified_operation_by_domain_country.eggbev.com|us` em `data/finance-gam-revenue-rules.json`. Publicação e aplicação somente após candidato/gates/ensaio/backup; estado real e evidências no checkpoint `ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921`. Nova instrução de início deve preservar a vigência histórica desta decisão, sem reinterpretar imports anteriores.
+- Publicação e complemento concluídos:597testes (332Node/265Python), fonte494linhas/51grupos,50grupos anteriores preservados, revisão477/audit9744, último dia completo12/12, zero pendências e replay `already_applied`. API e6checks desktop/mobile passaram; primeira falha de ambiente Python recuperada sem alterar código/testes. Evidência: `reports/finance-eggbev-bot-1581723327616122921.md`.
 
 ## Fontes obrigatórias
 

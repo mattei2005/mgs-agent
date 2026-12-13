@@ -7846,12 +7846,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921",
-      "next_step": "Consumir gate integral limpo; publicar e aplicar só complemento; conferir replay/API/UI/inventário/report",
-      "objective": "Completar receita Eggbev US sem identificação em BOT/Nicolas até aviso; preservar explícitos e histórico",
-      "source": "docs/finance-gam-email-automation.md",
-      "state": "node332 pass; python bloqueado por pythonpath hermes3.14 contaminando pil em python3.12; ambiente limpo validado e 3testes logo pass; repetição integral em proc_66871d74f40c, sem mudar código/testes; produção ainda intacta",
+      "next_step": "Operação normal. Manter BOT somente no Eggbev US sem identificação até aviso de Rodolfo; ao mudar, preservar vigência histórica. Próxima fonte13/12 ainda não vencida. Nada pendente do usuário.",
+      "objective": "Eggbev US sem identificação em BOT/Nicolas até aviso de início direto; complemento12/12 e preservação de explícitos/histórico",
+      "source": "reports/finance-eggbev-bot-1581723327616122921.md",
+      "state": "completed_validated:release committed;597tests;cad0.001181744782445335 aplicado;494linhas/51grupos;50preservados;rev477/audit9744;cutoff12/12;replayalready_applied;api+6uichecks;logout401;inventário/audit/report1581733844426690571 readback. falha de ambiente python recuperada com suite integral limpa.",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-13T17:46:05+00:00"
+      "updated_at": "2026-12-13T18:05:49+00:00"
     },
     {
       "agent": "zeus",
@@ -14878,5 +14878,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-13T17:51:43+00:00"
+  "updated_at": "2026-12-13T18:05:49+00:00"
 }
