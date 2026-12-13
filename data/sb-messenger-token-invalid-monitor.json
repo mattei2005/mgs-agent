@@ -30,8 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    756261,
-    756279,
     756301,
     756323,
     756611,
@@ -1029,7 +1027,9 @@
     811007,
     811029,
     811056,
-    811085
+    811085,
+    811884,
+    811914
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -2090,9 +2090,9 @@
     "digital-trust|eggbev|12|1825": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T16:05:21.000Z",
+        "created_at": "2026-12-13T20:02:53.000Z",
         "domain": "eggbev",
-        "notification_id": 809565,
+        "notification_id": 811884,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 13,
@@ -2130,7 +2130,8 @@
         800892,
         803096,
         805450,
-        809565
+        809565,
+        811884
       ],
       "opened_at": "2026-11-20T07:12:11-05:00",
       "repeat_count": 0,
@@ -3120,9 +3121,9 @@
     "digital-trust|fincgriffin|103|1594": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T16:05:59.000Z",
+        "created_at": "2026-12-13T20:03:05.000Z",
         "domain": "fincgriffin",
-        "notification_id": 809591,
+        "notification_id": 811914,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1
@@ -3141,7 +3142,8 @@
       ],
       "notification_ids": [
         807124,
-        809591
+        809591,
+        811914
       ],
       "opened_at": "2026-12-11T07:12:12-05:00",
       "repeat_count": 0,
@@ -8459,51 +8461,18 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-13T14:57:10-05:00",
+  "last_check": "2026-12-13T15:12:11-05:00",
   "last_delivery": {
-    "at": "2026-12-12T15:12:42-05:00",
+    "at": "2026-12-13T15:12:11-05:00",
     "cursor_ids": [
-      810199,
-      810315,
-      810345,
-      810361,
-      810384,
-      810407,
-      810451,
-      810458,
-      810481,
-      810501,
-      810523,
-      810546,
-      810575,
-      810598,
-      810631,
-      810639,
-      810662,
-      810685,
-      810716,
-      810740,
-      810754,
-      810780,
-      810803,
-      810823,
-      810844,
-      810878,
-      810896,
-      810913,
-      810936,
-      810959,
-      810982,
-      811007,
-      811029,
-      811056,
-      811085
+      811884,
+      811914
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 811085,
+  "last_seen_id": 811914,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
