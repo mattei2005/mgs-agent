@@ -3562,6 +3562,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-1581347344308510853",
+      "next_step": "Sem saldo de ativação ou cadastro SB. Não repetir criação, ativação nem cadastro. Se solicitada, consultar entrega por Insights.",
+      "objective": "Retomar o pedido original do Joe e ativar as seis cópias 025–030 da 021 da Yolokfx Conta 09 após aceite específico das duas omissões Meta.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1581347344308510853/completion-receipt.json",
+      "state": "complete: 025–030 active na meta, 12 anúncios efetivamente active e com qa de mídia nos ids originais, budget usd 20/dia por cópia (usd 120/dia no lote), cocap usd 0,40. aceite 1581700080958963878 somente para as omissões video_auto_crop e video_filtering. ambas as chaves sb confirmadas pelo serviço, sem listagem independente. entrega não medida.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-13T16:02:05+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-ALL36-BU-CONFIRMATION-1561845294080204821",
       "next_step": "Proximos relatorios com novos snapshots usam B.U.%; manter demais colunas e preferencias existentes. Nenhum envio em lote solicitado",
       "objective": "Aplicar B.U.% como padrao nas36contas SHEIN apos OK de Rodolfo",
@@ -14848,5 +14858,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-13T13:19:30+00:00"
+  "updated_at": "2026-12-13T16:02:05+00:00"
 }
