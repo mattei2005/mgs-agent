@@ -2502,6 +2502,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1581728858191700021",
+      "next_step": "Publicar partes e resumo pelo transporte do mesmo pedido, reconciliar por GET e arquivar",
+      "objective": "Publicar sete Intradays G006 com resumo financeiro final nas threads vinculadas, sem alterar campanhas ou agenda",
+      "source": "discord:message:1581728858191700021",
+      "state": "sete relatórios preparados e validados com fontes ao vivo; nenhuma publicação ainda",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-13T17:49:55+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -7836,12 +7846,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921",
-      "next_step": "Consumir ambos os gates; publicar protegido; aplicar fonte original; verify/replay/API/UI/inventário/report",
-      "objective": "Completar Eggbev US sem identificação em BOT/Nicolas até novo aviso; preservar explícitos e demais dados",
+      "next_step": "Consumir gate integral limpo; publicar e aplicar só complemento; conferir replay/API/UI/inventário/report",
+      "objective": "Completar receita Eggbev US sem identificação em BOT/Nicolas até aviso; preservar explícitos e histórico",
       "source": "docs/finance-gam-email-automation.md",
-      "state": "candidate_rehearsed_waiting_gates:494linhas/51grupos;50grupos preservados;complementocad0.001181744782445335;cutoff12/12 em ensaio sem escrita;gates silenciosos em execução node proc_98809184da1c python proc_edda9ca19fcb",
+      "state": "node332 pass; python bloqueado por pythonpath hermes3.14 contaminando pil em python3.12; ambiente limpo validado e 3testes logo pass; repetição integral em proc_66871d74f40c, sem mudar código/testes; produção ainda intacta",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-13T17:29:25+00:00"
+      "updated_at": "2026-12-13T17:46:05+00:00"
     },
     {
       "agent": "zeus",
@@ -14868,5 +14878,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-13T17:29:25+00:00"
+  "updated_at": "2026-12-13T17:49:55+00:00"
 }
