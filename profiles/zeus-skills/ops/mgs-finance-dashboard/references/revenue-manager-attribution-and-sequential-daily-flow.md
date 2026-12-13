@@ -37,7 +37,11 @@ Ao acrescentar uma autoridade GAM, localizar todas as expectativas de `mapping_a
 
 Rodolfo1553019425706217652 confirmou `wavesbeefinanzas` → `finanzas.wavesbee.com` / US / `us-cc-es`, distinto de `wavesbee.com` / US / `us-cc-en`; ambos Isliago/G003. Preserve a precedência dos media canônicos. O complemento24/09 foi CAD0.012742353809102358/g003-d, cadastro `site-wavesbee-finanzas`/WavesBee Finanzas, Rede1/CAD sem participação nova no rateio, setembro2026–dezembro2027.3000linhas→58grupos, audit2192, último dia completo24/09, replay idempotente. Fonte canônica: `docs/finance-gam-email-automation.md`; prova: `reports/finance-wavesbee-expenses-1553019425706217652.md`.
 
-Ao preparar candidato isolado, incluir os helpers `deploy/` e todas as fixtures privadas efetivamente referenciadas pelos testes, além de source/domain/ui-model e manifest da fixture de fechamento. Rodar ambos os gates completos, nunca remover testes para contornar `ENOENT`/imports. Para runners financeiros de cron/recuperação e gates, usar `env -u PYTHONPATH -u PYTHONHOME /usr/bin/python3`: fixar só o binário não impede que o ambiente Hermes injete pacotes Python3.14 em Python3.12 e quebre extensões nativas como Pillow `_imaging`. Antes da suíte longa, verificar `PIL.Image` e `openpyxl` nesse ambiente limpo e executar o teste focado afetado. Se houver contaminação, preservar o log original, repetir a suíte integral sem mudar testes/código e consumir o resultado real; não instalar dependências nem afrouxar gates para esse caso.
+Antes de iniciar os gates longos:
+1. Preparar o candidato com os helpers `deploy/`, source/domain/ui-model, manifesto da fixture e todas as fixtures privadas efetivamente referenciadas pelos testes; não remover testes para contornar arquivos ausentes.
+2. Fazer um smoke de imports no intérprete financeiro validado: `/usr/bin/python3 -c "import sys, PIL.Image, openpyxl; print(sys.executable, PIL.Image.__file__, openpyxl.__file__)"`. Conferir que os caminhos pertencem ao ambiente pretendido, pois escolher o binário não elimina caminhos de pacotes herdados.
+3. Se os caminhos revelarem contaminação entre intérpretes, repetir o smoke com `env -u PYTHONPATH -u PYTHONHOME /usr/bin/python3` e executar o teste focado afetado nesse mesmo ambiente. Usar esse prefixo nos gates e runners somente depois de confirmar os imports; não presumir dependência ausente nem reinstalar pacotes quando a causa é resolução de caminhos.
+4. Executar ambos os gates completos com recibos no diretório esperado pelo publicador. Após uma correção de ambiente, preservar o log da tentativa anterior e repetir integralmente a fase afetada, mantendo código, testes, fixtures e asserções. Reutilizar a outra fase somente se seu manifesto ainda corresponder exatamente ao candidato.
 
 ## Autoridade e escopo
 
@@ -82,7 +86,7 @@ Não tratar etiquetas de tracking `-s/-d` como prova de que uma campanha começo
 
 Para completar uma partição pendente que resolve para um grupo já importado, preservar o grupo anterior integralmente. Usar uma parcela complementar determinística da mesma identidade de fonte, distinguida pela autoridade de classificação, com reconciliação Decimal exata, teste de replay e gates do runner. Não afrouxar a proteção `existing partial entry differs` nem aumentar manualmente um grupo já aplicado. Testar que datas anteriores, países/subdomínios distintos e media explícitos mantêm IDs, valores e classificação.
 
-Regra vigente Eggbev: Rodolfo1581723327616122921 confirma BOT/Nicolas para `eggbev.com|us` com medium vazio/`-`, desde a fonte12/12/2026 até ele avisar; preservar `g006-s`/`q1-s` existentes sem inferir lançamento. Fonte canônica: `docs/finance-gam-email-automation.md`; estado de publicação/conclusão no checkpoint `ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921`.
+Resolver a classificação vigente e sua autoridade em `docs/finance-gam-email-automation.md` e nas regras executáveis; consultar o checkpoint apontado para distinguir decisão registrada de publicação e aplicação concluídas. Manter valores, datas e IDs das decisões nas fontes canônicas, não como regras duplicadas nesta referência.
 
 ## Códigos por operação
 
