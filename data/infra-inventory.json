@@ -10436,6 +10436,7 @@
       "config": "/root/mgs-agent/data/runcloud-alert-config.json",
       "health_transport": "ssh",
       "id": "RUNCLOUD-INITIAL-MONITOR-1557826145578127361",
+      "manual_backup_audit_procedure_section": "On-demand backup coverage and recurrence audit — read-only site/webapp coverage and snapshot history; independent of the active-job monitor.",
       "log_retention": "archives preserved; no automatic deletion",
       "logrotate_config": "/root/mgs-agent/config/runcloud-logrotate.conf",
       "logrotate_state": "/root/mgs-agent/data/runcloud-logrotate.status",
@@ -80156,6 +80157,26 @@
       "reconciled_absences_result_sha256": "773e958c6e765dd970c28dc751d2a83f691fdd6647b5f7ccb85bc766170e667e",
       "source": "reports/storage-residual-reconciliation-1582102404466221219.md",
       "updated_at": "2026-12-14T18:34:03.575774+00:00"
+    },
+    {
+      "id": "STORAGE-VPS-FINAL-SWEEP-1582103305876938950",
+      "agent": "zeus",
+      "status": "completed_validated",
+      "type": "vps_final_readonly_census",
+      "trigger_message_id": "1582103305876938950",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-final-vps-sweep-1582103305876938950.md",
+      "sha256": "cd844ec2faddf3a872aee60915f8ecc74831d9fca771d5161d90192da3fffb30",
+      "report_infra_message_id": "1582105507001270355",
+      "report_readback": true,
+      "regular_paths": 1833379,
+      "read_errors": 0,
+      "duplicate_groups_not_approved": 88,
+      "meta_excess_not_eligible_bytes": 2667094016,
+      "deletions": 0,
+      "automatic_cleanup": false,
+      "procedure_sha256": "882472f200d2da69bd20c6f01c27cccacd22714efe32a6b73f73cb59058e7556",
+      "updated_at": "2026-12-14T18:42:28.289667+00:00"
     }
   ],
   "profile_skill_references": [
