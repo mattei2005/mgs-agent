@@ -10289,12 +10289,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1582130946629574799",
-      "next_step": "Continuar o monitor canônico para as gerações exatas deste request, sem retratar, sem repetir complete e sem tocar a geração ambígua antiga. Depois executar a auditoria integral de originais/estoque/reservas e registrar o mapa técnico para a thread de origem.",
+      "next_step": "Ares na thread de origem: reconciliar mensagens/outboxes já existentes e publicar somente o saldo auditado do mapa exato com links permanentes. Não repetir tratamento, movimento, complete nem arquivo. Preservar reservas; nenhuma campanha autorizada.",
       "objective": "Tratar e arquivar 70 JPG SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
-      "source": "data/ares/creative-ops/executions/intake-1582130946629574799/cron-progress.json",
-      "state": "70/70 completas no request e estoque verificado; 58/70 com recibos de preservação nativa e consolidação. saldo de tratamento/arquivo zero; 12 originais ainda em 3 gerações de staging elegíveis para a manutenção canônica. cinco peças sherpa têm corpo/cta em português, mídia sem reedição. sem publicação humana neste cron.",
+      "source": "data/ares/creative-ops/executions/intake-1582130946629574799/cron-closeout-verified.json",
+      "state": "fechamento técnico auditado: 70/70 fontes, 70 tratadas únicas no img/01_ready comum, 70 originais nativos preservados por mesmos ids e hashes, sem fontes pendentes. auditoria integral, ack, atalhos, nomes e reservas verificados. ressalvas de conteúdo conservadas por arquivo, incluindo peças sherpa com corpo/cta em português. nenhuma mensagem de entrega publicada pelo cron; nenhum material local excluído.",
       "thread_id": "1582130946629574799",
-      "updated_at": "2026-12-14T23:27:20+00:00"
+      "updated_at": "2026-12-14T23:38:05+00:00"
     },
     {
       "agent": "ares",
@@ -15048,5 +15048,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T23:27:20+00:00"
+  "updated_at": "2026-12-14T23:38:05+00:00"
 }
