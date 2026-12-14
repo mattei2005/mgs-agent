@@ -302,6 +302,16 @@ Próximo lote: **6 diretórios de bancos de QA isolados de Eggbev Direct**, 6.29
 
 Fila nativa comprova conclusão das duas ocorrências de 25/11 pela leitura independente posterior `1575908532640030872`; recibos parciais originais retidos. Qualificados **89 arquivos locais repetidos** de retentativas, **1.369.505.792 bytes estimados na VPS**, dois originais locais e recuperação exata via Git `e67fa3845a1677c77287e79083109578c88b9cfc` verificados, 1.524 vizinhos/recibos fora. Três outras cópias de retry e os demais snapshots próprios preservados. Manifesto `f9b3285a3a05362e7670be9ceabfcbed7a48da837fd3f22b9eaf46b86135771a`, preflight real em leitura passou. Confirmação necessária somente para o lote exato; coordenar watcher nativo apenas no futuro apply. Não alterar página/planilha, Meta/billing, arquivos históricas preservados ou cron; automação não ativada. Fonte `reports/storage-meta-retries-gate-1582107535954157571.md`.
 
+### Meta retry89 concluído; piloto de prevenção em leitura — `1582111338359165128`
+
+`Sim` à proposta `1582108973304119367`: **89 arquivos ausentes, 178 registros, 1.369.362.432 bytes liberados na VPS**. Dois originais, 1.524 vizinhos, dois blobs históricos verificados; gateways ativos. Watcher Git retomado; entrega nativa e verificação do intervalo em recibo separado, nunca repetir apply. Resultado e prova `reports/storage-meta-retries-execution-1582111338359165128.md`.
+
+O lote qualificado encerra esta rodada de saneamento do estoque revisado. Piloto privado de prevenção sem `apply`, 14 testes de regras e snapshot verificado: zero novo QA no recorte, 89 Meta seguem ausentes, 10 GAM preservados; Atena somente em teste simulado. A produção/cron não foi configurada; falta preparar integração por produtor e canário/rollback com gate próprio. Não reabrir casos protegidos por inércia nem usar o candidato GAM histórico supersedido.
+
+### Primeiro canário em leitura no GAM — `1582113556818563095`
+
+`reports/storage-prevention-first-gam-canary-1582113556818563095.md`. Com o interpretador e os locks nativos, 10 cópias verificadas, 8 contrapartes validadas, zero alvos atuais. 13 testes de integração em fixture e `--apply` recusado. Cron, watchdog, importador e estado financeiro inalterados. Próximo gate técnico: comparar com o recibo novo da próxima importação nativa verde, em modo relatório; sem horário presumido de conclusão. A futura primeira ativação deve ser só GAM local, com pacote congelado e reversão. Nenhuma agenda ou exclusão foi ativada, sanear estoque novo somente se houver evidência material.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
