@@ -280,6 +280,12 @@ Confirmação `sim` à proposta `1582055765475332309`: **6 arquivos ausentes e 1
 
 Próxima decisão única: **3 arquivos locais GAM de outubro + 9 diretórios de bancos de teste encerrados**, na VPS, **2.501.931.008 bytes estimados**. Os dumps GAM idênticos ainda existem no MatteiInc01 e foram relidos; ausências de backups da etapa completa reconciliadas com a exclusão autorizada `1579219255298367491`, sem inferir perda de recuperação. As 9 pastas de QA não são bancos de produção; somente os estados históricos artificiais sairiam, testes/docs/recibos protegidos. Manifesto `6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200`. Não reaproveitar autorização das seis, manter automação desativada e pai aberto.
 
+### Lote Financeiro encerrado e novo QA qualificado — `1582072244400558162`
+
+`sim` à proposta `1582060017048355009`: **3 arquivos GAM e 9 diretórios de teste removidos e 2.501.918.720 bytes liberados** na VPS; 24 registros de journal exatos, 4 provedores remotos, 10 dumps locais, 17 provas e 37 vizinhos preservados. Resultado `reports/storage-finance-consolidated-execution-1582072244400558162.md`; supersede confirmação anterior, nunca reaplicar.
+
+Próximo lote: **6 diretórios de bancos de QA isolados de Eggbev Direct**, 6.292 nós e **1.353.228.288 bytes estimados na VPS**, manifesto `758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0`; fontes, produção e provas ficam fora. Não reutilizar o sim anterior. Automação desativada, saneamento aberto.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

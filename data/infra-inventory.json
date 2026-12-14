@@ -80036,7 +80036,7 @@
     {
       "id": "STORAGE-FINANCE-CONSOLIDATED-1582057731039436953",
       "agent": "zeus",
-      "status": "awaiting_exact_consolidated_finance_cleanup_confirmation",
+      "status": "completed_validated",
       "type": "finance_local_exact_disposal_review",
       "source_message_id": "1582057731039436953",
       "manifest_sha256": "6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200",
@@ -80044,16 +80044,23 @@
       "target_trees": 9,
       "target_tree_nodes": 9439,
       "vps_estimated_bytes": 2501931008,
-      "deletions": 0,
+      "deletions": 12,
       "procedure_reference": "/root/.hermes/profiles/zeus/skills/ops/vps-maintenance-and-backup-governance/references/full-vps-cleanup-inventory.md",
       "procedure_reference_sha256": "7c26495f04f9c6d0b880daa0312680ad970e42d8a93d151c72f469f0f3dad8a0",
       "root": "/root/.hermes/profiles/zeus/artifacts/storage-non-node-1582048789567512739",
-      "source": "reports/storage-gam6-execution-and-finance-next-1582057731039436953.md",
+      "source": "reports/storage-finance-consolidated-execution-1582072244400558162.md",
       "thread_id": "1578246901164150859",
-      "report_infra_message_id": "1582059962866340017",
+      "report_infra_message_id": "1582073359179583589",
       "report_readback": true,
       "automatic_cleanup": false,
-      "updated_at": "2026-12-14T15:41:31.222259+00:00"
+      "updated_at": "2026-12-14T16:34:43.184922+00:00",
+      "authorization_message_id": "1582072244400558162",
+      "question_id": "1582060017048355009",
+      "deleted_files": 3,
+      "deleted_trees": 9,
+      "vps_observed_bytes": 2501918720,
+      "journal_count": 24,
+      "result_sha256": "bfd324c60071c25a54660e6206ddcd7a562d6f3cfe19b28b3541e69d7783aba5"
     },
     {
       "id": "finance-eggbev-direct-1582051553483952129",
@@ -80105,6 +80112,26 @@
       "synthetic_future_fixture_explicit": true,
       "rollback": "apps/finance-system/private/releases/eggbev-direct-1582051553483952129",
       "deletions": 0
+    },
+    {
+      "id": "STORAGE-QA-FOLLOWUP-1582072244400558162",
+      "status": "awaiting_exact_eggbev_qa_cleanup_confirmation",
+      "agent": "zeus",
+      "type": "closed_finance_QA_only_readonly",
+      "source_message_id": "1582072244400558162",
+      "manifest_sha256": "758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0",
+      "deletions": 0,
+      "target_trees": 6,
+      "target_tree_nodes": 6292,
+      "vps_estimated_bytes": 1353228288,
+      "procedure_sha256": "15586acd76deb84a137e6af12bf60ff8a13a52fe4c9976bd3e6942d75fd352eb",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-non-node-1582048789567512739",
+      "source": "reports/storage-finance-consolidated-execution-1582072244400558162.md",
+      "thread_id": "1578246901164150859",
+      "report_infra_message_id": "1582073359179583589",
+      "report_readback": true,
+      "automatic_cleanup": false,
+      "updated_at": "2026-12-14T16:34:43.184922+00:00"
     }
   ],
   "profile_skill_references": [

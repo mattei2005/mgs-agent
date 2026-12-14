@@ -6794,22 +6794,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FINANCE-CONSOLIDATED-1582057731039436953",
-      "next_step": "Confirmar somente os 3 arquivos locais GAM de outubro e 9 diretórios de QA, 2501931008 bytes estimados na VPS, manifesto 6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200. Proteger cópias remotas/recovery, dados reais, testes, 17 provas e 37 vizinhos. Fechar em execução única/readback e avançar próximo assunto sem novo continue; automação permanece fora.",
+      "next_step": "Confirmação 1582072244400558162, proposta 1582060017048355009. 3 arquivos e 9 pastas ausentes, 24 registros, 2501918720 bytes na VPS. Recibo bfd324c60071c25a54660e6206ddcd7a562d6f3cfe19b28b3541e69d7783aba5; REPORT-INFRA 1582073359179583589. Nunca repetir.",
       "objective": "Executar o lote local consolidado de 3 dumps duplicados e 9 fixtures isolados após confirmação exata",
-      "source": "reports/storage-gam6-execution-and-finance-next-1582057731039436953.md",
-      "state": "awaiting_exact_consolidated_finance_cleanup_confirmation",
+      "source": "reports/storage-finance-consolidated-execution-1582072244400558162.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:41:30+00:00"
+      "updated_at": "2026-12-14T16:34:42+00:00"
     },
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lote retry6 encerrado. Confirmar somente os 3 arquivos locais GAM de outubro e 9 diretórios de QA, 2501931008 bytes estimados na VPS, manifesto 6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200. Proteger cópias remotas/recovery, dados reais, testes, 17 provas e 37 vizinhos. Fechar em execução única/readback e avançar próximo assunto sem novo continue; automação permanece fora.",
+      "next_step": "Lote financeiro consolidado encerrado. Confirmar só 6 árvores de QA da entrega Eggbev Direct, manifesto 758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0, 1353228288 bytes na VPS, 19 vizinhos e 10 provas preservados. Revalidar, executar uma vez, avançar próxima pendência material. Sem automação.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "awaiting_exact_consolidated_finance_cleanup_confirmation",
+      "state": "awaiting_exact_eggbev_qa_cleanup_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:41:31+00:00"
+      "updated_at": "2026-12-14T16:34:42+00:00"
     },
     {
       "agent": "zeus",
@@ -6910,6 +6910,16 @@
       "state": "owner_direction_resolved_preparation_pending_no_deployment",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-10T16:28:59+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-QA-FOLLOWUP-1582072244400558162",
+      "next_step": "Confirmar só 6 árvores de QA da entrega Eggbev Direct, manifesto 758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0, 1353228288 bytes na VPS, 19 vizinhos e 10 provas preservados. Revalidar, executar uma vez, avançar próxima pendência material. Sem automação.",
+      "objective": "Retirar só 6 diretórios de QA em entrega finalizada após confirmação",
+      "source": "reports/storage-finance-consolidated-execution-1582072244400558162.md",
+      "state": "awaiting_exact_eggbev_qa_cleanup_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-14T16:34:42+00:00"
     },
     {
       "agent": "zeus",
@@ -14948,5 +14958,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T16:01:55+00:00"
+  "updated_at": "2026-12-14T16:34:42+00:00"
 }
