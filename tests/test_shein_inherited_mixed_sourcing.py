@@ -74,6 +74,34 @@ class InheritedMixedSourcingTests(unittest.TestCase):
             value['media_sourcing_spec']['images'][0]['image_crops'] = copy.deepcopy(crop)
         self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
 
+    def test_exact_primary_combined_square_and_portrait_smart_crop(self):
+        source, expected, actual = self.fixture()
+        crop = [{'type': 'smart_crop', 'crop_spec': {
+            '100x100': [[0, 319], [1080, 1399]], '400x500': [[0, 184], [1080, 1534]]}}]
+        for creative in (source, expected, actual):
+            creative['media_sourcing_spec']['images'][-1]['image_crops'] = copy.deepcopy(crop)
+        originals = copy.deepcopy((source, expected, actual))
+        self.assertTrue(self.bound_matches(actual, expected, source))
+        self.assertFalse(matches(actual, expected))
+        self.assertEqual((source, expected, actual), originals)
+        for i in range(3):
+            values = copy.deepcopy(originals)
+            square = values[i]['media_sourcing_spec']['images'][-1]['image_crops'][0]['crop_spec']['100x100']
+            square[0][1] += 1
+            square[1][1] += 1
+            self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
+        for invalid in ('square-only', 'wrong-square-ratio', 'unknown-aspect', 'variant-crop'):
+            with self.subTest(invalid=invalid):
+                values = copy.deepcopy(originals)
+                for value in values:
+                    rows = value['media_sourcing_spec']['images']
+                    spec = rows[-1]['image_crops'][0]['crop_spec']
+                    if invalid == 'square-only': spec.pop('400x500')
+                    if invalid == 'wrong-square-ratio': spec['100x100'][0][1] += 1
+                    if invalid == 'unknown-aspect': spec['191x100'] = [[0, 0], [191, 100]]
+                    if invalid == 'variant-crop': rows[0]['image_crops'] = copy.deepcopy(crop)
+                self.assertFalse(self.bound_matches(values[2], values[1], values[0]))
+
     def test_actual_drift_in_any_material_dimension_is_rejected(self):
         for kind in ['hash', 'variant_hash', 'variant_source', 'enrollment', 'variant_type',
                      'variant_url', 'missing_variant', 'extra_variant', 'order', 'copy',

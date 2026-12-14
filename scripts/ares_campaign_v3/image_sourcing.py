@@ -28,22 +28,26 @@ def sourcing(payload):
     return result
 
 def _supported_primary_crop(crops):
-    """Recognize only the inherited primary 4:5 Smart Crop, never alter it."""
+    """Recognize the inherited primary 4:5 Smart Crop, with an optional square."""
     if not isinstance(crops, list) or len(crops) != 1:
         return False
     crop = crops[0]
     if not isinstance(crop, dict) or set(crop) != {'type', 'crop_spec'} or crop['type'] != 'smart_crop':
         return False
     spec = crop['crop_spec']
-    if not isinstance(spec, dict) or set(spec) != {'400x500'}:
+    if not isinstance(spec, dict) or set(spec) not in ({'400x500'}, {'400x500', '100x100'}):
         return False
-    points = spec['400x500']
-    if (not isinstance(points, list) or len(points) != 2
-            or any(not isinstance(pt, list) or len(pt) != 2
-                   or any(type(v) is not int or v < 0 for v in pt) for pt in points)):
-        return False
-    (left, top), (right, bottom) = points
-    return right > left and bottom > top and (right - left) * 5 == (bottom - top) * 4
+    ratios = {'400x500': (4, 5), '100x100': (1, 1)}
+    for key, points in spec.items():
+        if (not isinstance(points, list) or len(points) != 2
+                or any(not isinstance(pt, list) or len(pt) != 2
+                       or any(type(v) is not int or v < 0 for v in pt) for pt in points)):
+            return False
+        (left, top), (right, bottom) = points
+        width, height = ratios[key]
+        if not (right > left and bottom > top and (right - left) * height == (bottom - top) * width):
+            return False
+    return True
 
 
 def preserved_clone_sourcing(actual, expected, source):
