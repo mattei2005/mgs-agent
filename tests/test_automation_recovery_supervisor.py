@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -96,6 +97,50 @@ class SupervisorTests(unittest.TestCase):
     def test_old_success_cannot_close_new_incident(self):
         j=self.add();obs={'native:zeus:abc':{'status':'OK','verified':True,'target':'abc','receipt':'old','at':90}}
         self.run_drive(obs);self.assertNotEqual(self.q.get(j['key'])['state'],'completed_validated')
+
+    def test_cpv13_requires_exact_report_and_fresh_get_of_every_part(self):
+        m=self.m; base=Path(self.tmp.name); now=m.epoch('2026-12-14T06:10:00+00:00')
+        source=dict(kind='native',profile='ares',job_id='69dfca2b9719',
+                    contract_hash=m.CPV13_CONTRACT,thread_id=m.CPV13_ORIGIN)
+        row=self.q.enqueue(m.CPV13_SOURCE,source,'unhealthy_observation',now=now-3600)
+        self.q.db.execute('UPDATE requests SET key=? WHERE key=?',(m.CPV13_RECOVERY,row['key']))
+        generic=dict(status='OK',verified=True,target=m.CPV13_SOURCE,receipt='monitor-predicate: no-op',at=now,source=source)
+        self.assertFalse(m.completion_scope_matches(source,generic,operation=m.CPV13_RECOVERY))
+
+        ids=['100','200']; texts=['Intraday original','Resumo']; hashes=[hashlib.sha256(t.encode()).hexdigest() for t in texts]
+        state=base/'ares/state/creditoparaveiculo-report-deliveries.json'; state.parent.mkdir(parents=True)
+        slot=dict(status='verified',thread_id=m.CPV13_REPORT_THREAD,message_ids=ids,message_sha256=hashes)
+        state.write_text(json.dumps({'deliveries':{m.CPV13_SLOT:slot}}))
+        artifact=base/'data/ares/meta-ads/reports/automated/Creditoparaveiculo-BR-CAR-BR/intraday/intraday-20261214T042000Z.json'
+        artifact.parent.mkdir(parents=True)
+        payload=dict(kind='intraday',generated_at_sp='2026-12-14T01:20:00-03:00',target_date='2026-12-14',
+                     currency='USD',decision_mode='report_only_no_write',actions=[],discord_readback=dict(
+                         thread_id=m.CPV13_REPORT_THREAD,message_ids=ids,ok=True,
+                         messages=[dict(content_sha256=h) for h in hashes]))
+        artifact.write_text(json.dumps(payload))
+        by_id=dict(zip(ids,texts)); seen=[]
+        def verify(*, mutate=lambda msg: msg, active=lambda source:False):
+            def get(channel,mid):
+                seen.append(mid)
+                return mutate(dict(id=mid,channel_id=channel,author={'id':m.CPV13_BOT},
+                                   timestamp='2026-12-14T04:21:00+00:00',content=by_id[mid]))
+            observations={m.CPV13_SOURCE:generic}
+            m.reconcile_cpv13_intraday(self.q,observations,get,active=active,base=base,profiles=base,now=now)
+            return observations[m.CPV13_SOURCE]
+
+        self.assertIs(verify(active=lambda source:True),generic); self.assertEqual(seen,[])
+        self.assertIs(verify(mutate=lambda msg:{} if msg['id']=='200' else msg),generic)
+        self.assertIs(verify(mutate=lambda msg:{**msg,'author':{'id':'999'}}),generic)
+        self.assertIs(verify(mutate=lambda msg:{**msg,'content':'alterado'}),generic)
+        payload['generated_at_sp']='2026-12-14T03:20:00-03:00'; artifact.write_text(json.dumps(payload))
+        self.assertIs(verify(),generic)
+        payload['generated_at_sp']='2026-12-14T01:20:00-03:00'; artifact.write_text(json.dumps(payload))
+        seen.clear(); exact=verify()
+        self.assertEqual(seen,ids)
+        self.assertTrue(m.completion_scope_matches(source,exact,operation=m.CPV13_RECOVERY))
+        def unexpected_runner(*a):self.fail('A verified report must not rerun the producer')
+        m.drive(self.q,{m.CPV13_SOURCE:exact},unexpected_runner,lambda:False,lambda s:False,lambda *a:None,now=now,max_jobs=0)
+        self.assertEqual(self.q.get(m.CPV13_RECOVERY)['state'],'completed_validated')
 
     def test_unknown_and_expired_job_only_diagnose(self):
         j=self.add(time_sensitive=True);self.run_drive();self.assertEqual(self.calls[0][1],'diagnose_only')

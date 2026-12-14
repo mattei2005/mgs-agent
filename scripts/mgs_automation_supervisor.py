@@ -38,12 +38,30 @@ WEEKLY_RECOVERY='480c917afcf5f7a0c6d0550b'
 WEEKLY_RECOVERY_PERIOD='2026-11-23'
 WEEKLY_RECOVERY_MESSAGE='1578227707597033473'
 WEEKLY_FAILURE_AT='2026-11-30T07:02:26.808127-05:00'
+CPV13_RECOVERY='89f400c949e213cf76d47e0b'
+CPV13_SOURCE='native:ares:69dfca2b9719'
+CPV13_CONTRACT='4610425f0bf44091606f4b9a6cda4ed2a562d82ae4ec923f3b2e773da46e8f5a'
+CPV13_ORIGIN='1539434208408375426'
+CPV13_REPORT_THREAD='1539832402744975450'
+CPV13_BOT='1508864261504630925'
+CPV13_SLOT='intraday:2026-12-14:01'
+CPV13_FAILED_EXECUTION='c59f4d07284a466490650a178aaec216'
+CPV13_FIRE='2026-12-14T04:06:00+00:00'
+CPV13_HOUR_END='2026-12-14T05:00:00+00:00'
 
 
 def completion_scope_matches(source, observation, *, operation=None, alert_id=None):
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
+    if operation==CPV13_RECOVERY:
+        receipt=observation.get('receipt')
+        return bool(source.get('contract_hash')==CPV13_CONTRACT and source.get('thread_id')==CPV13_ORIGIN
+                    and observation.get('target')==CPV13_SOURCE and isinstance(receipt,dict)
+                    and receipt.get('kind')=='cpv13_intraday_exact_delivery' and receipt.get('operation')==operation
+                    and receipt.get('slot')==CPV13_SLOT and receipt.get('failed_execution_id')==CPV13_FAILED_EXECUTION
+                    and receipt.get('thread_id')==CPV13_REPORT_THREAD and receipt.get('message_ids')
+                    and receipt.get('get_verified') is True)
     if operation==dr_sla.KEY or (alert_id or source.get('alert_id'))==dr_sla.ALERT:
         return dr_sla.qualifies(observation)
     if operation==WEEKLY_RECOVERY or source.get('script')==WEEKLY_SCRIPT:
@@ -669,6 +687,53 @@ def reconcile_shein_weekly(q, observations, get_message, *, active=original_acti
                                  'source':source,'receipt':receipt}
 
 
+def reconcile_cpv13_intraday(q, observations, get_message, *, active=original_active, base=BASE, profiles=PROFILES, now=None):
+    """Verify the missing 01h report, not an even-hour no-op or a later report."""
+    now=time.time() if now is None else now
+    row=q.get(CPV13_RECOVERY)
+    if (not row or row['source_key']!=CPV13_SOURCE or row['owner'] or row['due']>now
+            or row['state'] not in ('queued','retry_scheduled','verifying','reconciling','waiting_resource')):return
+    source=json.loads(row['source']); source['continuity_key']=row['key']
+    if (source.get('contract_hash')!=CPV13_CONTRACT or source.get('thread_id')!=CPV13_ORIGIN or active(source)):return
+    state=profiles/'ares/state/creditoparaveiculo-report-deliveries.json'
+    reports=base/'data/ares/meta-ads/reports/automated/Creditoparaveiculo-BR-CAR-BR/intraday'
+    try:
+        def delivery():return json.loads(state.read_text())['deliveries'].get(CPV13_SLOT,{})
+        slot=delivery()
+        ids=slot.get('message_ids'); hashes=slot.get('message_sha256')
+        if (slot.get('status')!='verified' or slot.get('thread_id')!=CPV13_REPORT_THREAD
+                or not isinstance(ids,list) or not ids or not all(isinstance(i,str) and i.isdecimal() for i in ids)
+                or len(set(ids))!=len(ids) or not isinstance(hashes,list) or len(hashes)!=len(ids)
+                or not all(isinstance(h,str) and re.fullmatch(r'[a-f0-9]{64}',h) for h in hashes)):return
+        candidates=[]
+        lower,upper=epoch(CPV13_FIRE),epoch(CPV13_HOUR_END)
+        prefix=datetime.fromtimestamp(lower,timezone.utc).strftime('%Y%m%dT%H')
+        for path in reports.glob(f'intraday-{prefix}*.json'):
+            raw=path.read_bytes(); payload=json.loads(raw); back=payload.get('discord_readback') or {}
+            generated=epoch(payload.get('generated_at_sp'))
+            if (lower<=generated<upper and generated<=now and payload.get('kind')=='intraday'
+                    and payload.get('target_date')=='2026-12-14' and payload.get('currency')=='USD'
+                    and payload.get('decision_mode')=='report_only_no_write' and payload.get('actions')==[]
+                    and not payload.get('actions_only') and not back.get('suppressed_duplicate')
+                    and back.get('thread_id')==CPV13_REPORT_THREAD and back.get('message_ids')==ids
+                    and back.get('ok') is True and [p['content_sha256'] for p in back['messages']]==hashes):
+                candidates.append((path,hashlib.sha256(raw).hexdigest(),generated))
+        if len(candidates)!=1:return
+        path,digest,generated=candidates[0]
+        for mid,sha in zip(ids,hashes,strict=True):
+            msg=get_message(CPV13_REPORT_THREAD,mid)
+            if (msg.get('id')!=mid or msg.get('channel_id')!=CPV13_REPORT_THREAD
+                    or (msg.get('author') or {}).get('id')!=CPV13_BOT or not generated<=epoch(msg.get('timestamp'))<=now
+                    or hashlib.sha256(str(msg.get('content') or '').encode()).hexdigest()!=sha):return
+        if active(source) or delivery()!=slot or hashlib.sha256(path.read_bytes()).hexdigest()!=digest:return
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,RuntimeError):
+        return
+    receipt={'kind':'cpv13_intraday_exact_delivery','operation':CPV13_RECOVERY,'slot':CPV13_SLOT,
+             'failed_execution_id':CPV13_FAILED_EXECUTION,'thread_id':CPV13_REPORT_THREAD,
+             'message_ids':ids,'message_sha256':hashes,'report_sha256':digest,'get_verified':True}
+    observations[CPV13_SOURCE]={'status':'OK','verified':True,'target':CPV13_SOURCE,'at':now,'source':source,'receipt':receipt}
+
+
 def main(resolver):
     parser=argparse.ArgumentParser();parser.add_argument('--dry-run',action='store_true');parser.add_argument('--init',action='store_true');parser.add_argument('--limit',type=int,default=50);args=parser.parse_args()
     observations,inventory=collect()
@@ -752,6 +817,7 @@ def main(resolver):
             status,message=resolver.discord_api(token,'GET',f'/channels/{channel}/messages/{mid}')
             return message if status==200 else {}
         reconcile_shein_weekly(q,observations,weekly_message)
+        reconcile_cpv13_intraday(q,observations,weekly_message)
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)
