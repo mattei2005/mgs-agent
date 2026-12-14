@@ -2533,12 +2533,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1582152061854687293",
-      "next_step": "Publicar sob lock, reconciliar por GET e arquivar recibos",
+      "next_step": "Nenhuma pendência; não reenviar.",
       "objective": "Publicar sete Intradays G006 com resumo financeiro final nas threads vinculadas, sem alterar campanhas ou agenda",
-      "source": "discord:1185714635991679006/1567162580273729629/1582152061854687293",
-      "state": "sete relatórios e resumos preparados e validados para a nova rodada",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1582152061854687293/final-reconciliation.json",
+      "state": "concluído: 7 intradays e 7 resumos, 40 mensagens conferidas por get, 94 campanhas e 262 evidências arquivadas; zero writes meta, agenda preservada",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-14T21:50:22+00:00"
+      "updated_at": "2026-12-14T21:51:58+00:00"
     },
     {
       "agent": "ares",
@@ -15048,5 +15048,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T21:50:22+00:00"
+  "updated_at": "2026-12-14T21:51:58+00:00"
 }

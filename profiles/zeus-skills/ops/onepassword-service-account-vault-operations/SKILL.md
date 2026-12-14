@@ -1,6 +1,6 @@
 ---
 name: onepassword-service-account-vault-operations
-description: "Use when managing 1Password vaults via Service Accounts."
+description: "Use when testing API keys or managing 1Password vaults."
 version: 1.0.0
 author: Hermes Agent
 license: MIT
@@ -13,7 +13,7 @@ metadata:
 
 ## When to Use
 
-Use this skill when an authorized MGS request requires creating a 1Password vault through a Service Account, granting a known operator access, validating vault permissions, or importing a credential-bearing inventory without exposing it to Sheets, Discord, logs, argv, or plaintext files.
+Use this skill when an authorized MGS request requires creating a 1Password vault through a Service Account, granting a known operator access, validating vault permissions, testing a named API credential against its documented endpoint, or importing a credential-bearing inventory without exposing it to Sheets, Discord, logs, argv, or plaintext files.
 
 For large exact-data imports, load `references/bulk-sensitive-import.md` after the vault and access gates pass.
 
@@ -61,6 +61,13 @@ Use this only when the current task explicitly authorizes a browser sign-in, `br
 4. Guarantee cleanup on both successful and failed login paths. If creation and supervised fill span separate tool calls, remove the owned relay in a dedicated cleanup call before any final response; a `finally` around creation alone cannot cover a later fill. Use `remove_item(<returned item ID>)`, then `list_items()` and require zero matching temporary labels. Preserve unrelated vault entries and report a cleanup blocker honestly.
 
 This is a one-operation relay, not a persistent vault import. Do not use it for payment cards, do not leave a second credential copy behind, and do not weaken exact-origin enforcement to make a fill succeed.
+
+### 1B. Confirm a named API credential without writes
+
+1. From the official API contract, identify the intended product, version, HTTPS host, authentication scheme and a read-only account/identity route. Prefer a minimal account summary over a customer-data list, and do not use a send, contact-create or configuration endpoint as a connectivity test.
+2. From one local process, call `/root/mgs-agent/scripts/mgs-op-with-service-account.sh item list --format json`, filter to the exact title and expected vault, then use `item get <id> --vault <vault-id> --format json`. Read the documented credential field from captured stdout in memory. Do not pick the first same-title item or treat a vault item's URL as authority to send a secret. If disambiguation by vault, product, account or field fails, stop without transmitting a credential.
+3. Use an in-process HTTPS client (e.g. Python `urllib.request` with a no-redirect handler) to pass the credential as prescribed by the API, without putting it in shell arguments or tracing. Disable redirects for credential-bearing requests so a server cannot forward authentication to another origin. If useful, compare an unauthenticated control on the same route, then require the authenticated response to match the documented account schema and expected identity when known. Reachable host, readable vault item and authenticated account are separate results; HTTP 200 alone could be a login page or public response.
+4. Report only the product/version, route, HTTP status and what the response proved, not the token or response body. Separate connection from vendor approval of the business use case and authority to write or send. A connection check never activates the integration.
 
 ### 2. Create a distinct vault when that is the authorized route
 
