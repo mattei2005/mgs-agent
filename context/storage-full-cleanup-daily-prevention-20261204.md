@@ -268,6 +268,12 @@ Rodolfo reiterou resolver em sequência, sem novo pedido de continuidade, e conf
 
 Já qualificada a próxima decisão na **VPS dos agentes**: três cópias locais antigas do GAM (05, 06 e 07/12) com 796.286.976 bytes estimados. Cópias remotas correspondentes e recuperação atual verificadas em leitura; outros 19 arquivos ficam fora. Manifesto `7257105f135841f7c0be1a6149afd8859394409fd7653c28d73e46b04c6f0969`; prova consolidada `reports/storage-pglite-execution-and-gam-next-1582051861328957441.md`. Este lote novo não reutiliza o sim do PGlite. Nenhum apagamento GAM, ativação ou configuração de prevenção; saneamento-pai aberto.
 
+### GAM local3 concluído e duplicatas de retentativa qualificadas — `1582054128815968328`
+
+Confirmação `sim` à proposta `1582054071899000934`: **3 cópias locais de 05, 06 e 07/12 removidas na VPS**, 6 entradas exatas de journal e **796.266.496 bytes liberados**. 19 outros dumps, 24 vizinhos, quatro contrapartes remotas (três do lote e recuperação atual) e gateways íntegros. Não reaplicar, não reabrir o gate anterior. Resultado e provas `reports/storage-gam-local3-execution-and-retries-1582054128815968328.md`.
+
+A mesma revisão qualificou **seis cópias redundantes de retentativas de 13/12**: cinco da rodada parcial, uma da completa; dois originais locais, contrapartes no MatteiInc01, recuperação atual e 39 vizinhos preservados. Fechamento exato do audit `9742` para `9744`, 50 grupos preservados e um complementar concluído. **1.667.764.224 bytes estimados somente na VPS**, manifesto `a19aad34d0202eb2e5d1c9369eddf2ddcfa3406064fb2cc291c26ab440d4ec2a`. Gate novo, sem exclusão das seis ou automação. Pai permanece aberto.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
