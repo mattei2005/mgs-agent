@@ -25,6 +25,7 @@ Use when Rodolfo asks to:
 - migrate a quiz/funnel from Lovable, Supabase, iframe, static folders, or another external app into WordPress;
 - create, duplicate, edit, or cut over a quiz variant;
 - configure SMS Funnel list URLs by gestor/UTM;
+- assess or add an external SMS provider to a dedicated phone-capture variant;
 - debug leads not appearing in SMS Funnel;
 - validate frontend form submit versus direct REST/API submit;
 - improve quiz admin/report UI;
@@ -79,9 +80,16 @@ Recommended split:
 3. Keep intermediate answers in place and navigate only from the final controls. Use one fixed destination/merge rule when every answer leads to the same REC. Do not add forms, SMS, or answer storage. If retaining an eligibility badge without a real check, disclose that in the notice. Use a local preview when build is requested without publication; deploy approved live edits through the renderer that owns the route.
 4. Verify focus, overflow, the persistent footer, every changed choice, and actual final clicks using [Redirect Split + UTM Preservation](references/redirect-split-utm.md). Measure requested font sizes with `getComputedStyle(element).fontSize` on the live element at mobile and desktop widths, on each affected step. In the reply, give the exact public-language copy, distinguish preview from live, and state what stayed unchanged.
 
+## Optional phone capture with an external SMS provider
+
+1. Review the exact vendor API first when requested (`mgs-deep-research` → Full public API review). Confirm the account's product/version, sender and destination country. Check the vendor and carrier policies against the actual brand, purpose, sample SMS, landing URL and who receives the lead. For a regulated or third-party offer where eligibility is unclear, require written confirmation for that exact use case before collecting real numbers for the integration, uploading contacts or sending; technical support and consent do not establish carrier eligibility. Neither a docs review nor a proposal authorizes publication.
+2. Keep the existing direct-traffic quiz unchanged when asked for another variant. For an optional SMS step, let visitors skip straight to the same REC with tracking intact; do not make access depend on SMS delivery. For US promotional SMS, distinguish entering a phone number from granting consent: use a separate unchecked box, disclose the brand/purpose, and retain proof of the affirmative action, timestamp, source and exact copy/version. Do not transplant consent settings from a different country or funnel.
+3. Define the server-side contract before implementation: keep the token out of browser code, send only the fields needed for the dedicated list, and keep phone numbers and quiz answers out of redirect URLs and analytics. Check create/update defaults; set append semantics explicitly when adding to a list so other memberships are not overwritten. Separate contact enrollment, SMS submission, delivery and opt-out; do not infer delivery from an API acceptance or that enrolling a contact starts an automation. Define STOP handling and duplicate protection before enabling sends. For signed webhooks, verify the exact raw body per provider docs and deduplicate the provider's event ID.
+4. After implementation is authorized, use an isolated, controlled test: skip/no consent produces no vendor write; affirmative consent reaches the exact list without disturbing other memberships; both routes preserve REC tracking. Before activating SMS, verify duplicate handling, delivery/failure and STOP suppression. Report separately what is documented, what was tested and what remains blocked.
+
 ## Operational Workflow
 
-The lead-capture workflow below applies to the REST/SMS branch; use the direct-LP rules above for static no-lead pages.
+The lead-capture workflow below applies to the established WordPress/SMS Funnel branch. For an optional external SMS step on a new variant, use the separate workflow above; for static no-lead pages, use the direct-LP rules.
 
 ### 1. Preflight
 
