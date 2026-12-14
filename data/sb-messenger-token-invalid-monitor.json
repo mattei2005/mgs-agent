@@ -30,39 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    756301,
-    756323,
-    756611,
-    756629,
-    756648,
-    756664,
-    756694,
-    756716,
-    756733,
-    756759,
-    756772,
-    756802,
-    756814,
-    756831,
-    756865,
-    756886,
-    756899,
-    756930,
-    756944,
-    756962,
-    756987,
-    756999,
-    757033,
-    757248,
-    757264,
-    757288,
-    757311,
-    757947,
-    757973,
-    757986,
-    758011,
-    758033,
-    758053,
     758068,
     758095,
     758352,
@@ -1029,7 +996,40 @@
     811056,
     811085,
     811884,
-    811914
+    811914,
+    812802,
+    812827,
+    812849,
+    812872,
+    812895,
+    812917,
+    812941,
+    812966,
+    812990,
+    813010,
+    813035,
+    813055,
+    813083,
+    813103,
+    813127,
+    813148,
+    813174,
+    813195,
+    813217,
+    813241,
+    813264,
+    813287,
+    813309,
+    813337,
+    813362,
+    813383,
+    813410,
+    813426,
+    813453,
+    813473,
+    813492,
+    813515,
+    813538
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -1354,9 +1354,9 @@
     "digital-trust|boostingecon|30|1761": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:12.000Z",
+        "created_at": "2026-12-14T00:03:10.000Z",
         "domain": "boostingecon",
-        "notification_id": 810523,
+        "notification_id": 813010,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 6,
@@ -1410,7 +1410,8 @@
         801107,
         805635,
         808248,
-        810523
+        810523,
+        813010
       ],
       "opened_at": "2026-10-05T08:12:18-04:00",
       "repeat_count": 0,
@@ -1492,9 +1493,9 @@
     "digital-trust|cephyric|46|1794": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:04.000Z",
+        "created_at": "2026-12-14T00:03:40.000Z",
         "domain": "cephyric",
-        "notification_id": 810982,
+        "notification_id": 813453,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "On-hold": 2,
@@ -1539,7 +1540,8 @@
         803909,
         806118,
         808730,
-        810982
+        810982,
+        813453
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
       "repeat_count": 0,
@@ -1806,9 +1808,9 @@
     "digital-trust|cliquet|13|901": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:46.000Z",
+        "created_at": "2026-12-14T00:03:29.000Z",
         "domain": "cliquet",
-        "notification_id": 810803,
+        "notification_id": 813264,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 9,
@@ -1831,7 +1833,8 @@
       "notification_ids": [
         805934,
         808547,
-        810803
+        810803,
+        813264
       ],
       "opened_at": "2026-12-10T11:12:44-05:00",
       "repeat_count": 0,
@@ -2324,9 +2327,9 @@
     "digital-trust|escalatepower|29|1539": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:05.000Z",
+        "created_at": "2026-12-14T00:03:41.000Z",
         "domain": "escalatepower",
-        "notification_id": 811007,
+        "notification_id": 813473,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 12,
@@ -2379,7 +2382,8 @@
         803932,
         806142,
         808753,
-        811007
+        811007,
+        813473
       ],
       "opened_at": "2026-11-03T19:12:19-05:00",
       "repeat_count": 0,
@@ -2468,9 +2472,9 @@
     "digital-trust|financeadx|24|1581": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:08.000Z",
+        "created_at": "2026-12-14T00:03:07.000Z",
         "domain": "financeadx",
-        "notification_id": 810451,
+        "notification_id": 812917,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 3,
@@ -2494,7 +2498,8 @@
       "notification_ids": [
         805544,
         808169,
-        810451
+        810451,
+        812917
       ],
       "opened_at": "2026-12-10T11:12:44-05:00",
       "repeat_count": 0,
@@ -2824,9 +2829,9 @@
     "digital-trust|financeadx|53|289": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:11.000Z",
+        "created_at": "2026-12-14T00:03:09.000Z",
         "domain": "financeadx",
-        "notification_id": 810501,
+        "notification_id": 812990,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 3,
@@ -2871,7 +2876,8 @@
         803589,
         805612,
         808225,
-        810501
+        810501,
+        812990
       ],
       "opened_at": "2026-11-10T07:12:11-05:00",
       "repeat_count": 0,
@@ -3025,9 +3031,9 @@
     "digital-trust|financeadx|59|323": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:04:55.000Z",
+        "created_at": "2026-12-14T00:03:01.000Z",
         "domain": "financeadx",
-        "notification_id": 810315,
+        "notification_id": 812802,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 3,
@@ -3076,7 +3082,8 @@
         803050,
         805409,
         808039,
-        810315
+        810315,
+        812802
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -3582,9 +3589,9 @@
     "digital-trust|helixenit|33|308": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:32.000Z",
+        "created_at": "2026-12-14T00:03:22.000Z",
         "domain": "helixenit",
-        "notification_id": 810662,
+        "notification_id": 813148,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1,
@@ -3628,7 +3635,8 @@
         803702,
         805818,
         808408,
-        810662
+        810662,
+        813148
       ],
       "opened_at": "2026-10-05T08:12:18-04:00",
       "repeat_count": 0,
@@ -3782,9 +3790,9 @@
     "digital-trust|helixenit|89|1716": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:04:57.000Z",
+        "created_at": "2026-12-14T00:03:02.000Z",
         "domain": "helixenit",
-        "notification_id": 810345,
+        "notification_id": 812827,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 8,
@@ -3830,7 +3838,8 @@
         803077,
         805428,
         808066,
-        810345
+        810345,
+        812827
       ],
       "opened_at": "2026-10-05T08:12:18-04:00",
       "repeat_count": 0,
@@ -4316,9 +4325,9 @@
     "digital-trust|lyzmo|101|1717": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:13.000Z",
+        "created_at": "2026-12-14T00:03:11.000Z",
         "domain": "lyzmo",
-        "notification_id": 810546,
+        "notification_id": 813035,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1,
@@ -4363,7 +4372,8 @@
         803611,
         805658,
         808270,
-        810546
+        810546,
+        813035
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
       "repeat_count": 0,
@@ -4373,9 +4383,9 @@
     "digital-trust|lyzmo|4|1538": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:17.000Z",
+        "created_at": "2026-12-14T00:03:13.000Z",
         "domain": "lyzmo",
-        "notification_id": 810575,
+        "notification_id": 813055,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 11,
@@ -4403,7 +4413,8 @@
         801203,
         805727,
         808339,
-        810575
+        810575,
+        813055
       ],
       "opened_at": "2026-10-13T12:12:13-04:00",
       "repeat_count": 0,
@@ -4574,9 +4585,9 @@
     "digital-trust|marevelx|36|176": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:30.000Z",
+        "created_at": "2026-12-14T00:03:20.000Z",
         "domain": "marevelx",
-        "notification_id": 810639,
+        "notification_id": 813127,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 6,
@@ -4625,7 +4636,8 @@
         803682,
         805774,
         808385,
-        810639
+        810639,
+        813127
       ],
       "opened_at": "2026-11-04T07:12:19-05:00",
       "repeat_count": 0,
@@ -4758,9 +4770,9 @@
     "digital-trust|mavroa|27|1719": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:03.000Z",
+        "created_at": "2026-12-14T00:03:39.000Z",
         "domain": "mavroa",
-        "notification_id": 810959,
+        "notification_id": 813426,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "On-hold": 11,
@@ -4787,7 +4799,8 @@
         803886,
         806095,
         808708,
-        810959
+        810959,
+        813426
       ],
       "opened_at": "2026-12-03T15:12:39-05:00",
       "repeat_count": 0,
@@ -4832,9 +4845,9 @@
     "digital-trust|newsounde|15|26": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:51.000Z",
+        "created_at": "2026-12-14T00:03:33.000Z",
         "domain": "newsounde",
-        "notification_id": 810844,
+        "notification_id": 813337,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 11,
@@ -4879,7 +4892,8 @@
         803793,
         805981,
         808592,
-        810844
+        810844,
+        813337
       ],
       "opened_at": "2026-11-12T11:12:16-05:00",
       "repeat_count": 0,
@@ -4927,9 +4941,9 @@
     "digital-trust|newsounfinanzas|91|929": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:52.000Z",
+        "created_at": "2026-12-14T00:03:33.000Z",
         "domain": "newsounfinanzas",
-        "notification_id": 810878,
+        "notification_id": 813362,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1,
@@ -4964,7 +4978,8 @@
         803817,
         806007,
         808624,
-        810878
+        810878,
+        813362
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -5082,9 +5097,9 @@
     "digital-trust|newsoun|14|1774": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:18.000Z",
+        "created_at": "2026-12-14T00:03:14.000Z",
         "domain": "newsoun",
-        "notification_id": 810598,
+        "notification_id": 813083,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 26,
@@ -5119,7 +5134,8 @@
         801180,
         805704,
         808317,
-        810598
+        810598,
+        813083
       ],
       "opened_at": "2026-11-19T19:12:10-05:00",
       "repeat_count": 0,
@@ -5289,9 +5305,9 @@
     "digital-trust|newsoun|99|1326": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:37.000Z",
+        "created_at": "2026-12-14T00:03:24.000Z",
         "domain": "newsoun",
-        "notification_id": 810740,
+        "notification_id": 813195,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1
@@ -5320,7 +5336,8 @@
         803725,
         805864,
         808480,
-        810740
+        810740,
+        813195
       ],
       "opened_at": "2026-11-30T07:12:30-05:00",
       "repeat_count": 0,
@@ -5396,9 +5413,9 @@
     "digital-trust|openzedfinanzas|80|1824": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:44.000Z",
+        "created_at": "2026-12-14T00:03:31.000Z",
         "domain": "openzedfinanzas",
-        "notification_id": 810780,
+        "notification_id": 813309,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 8,
@@ -5438,7 +5455,8 @@
         803747,
         805911,
         808525,
-        810780
+        810780,
+        813309
       ],
       "opened_at": "2026-11-18T15:12:11-05:00",
       "repeat_count": 0,
@@ -5484,9 +5502,9 @@
     "digital-trust|openzedfinanzas|96|1823": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:04.000Z",
+        "created_at": "2026-12-14T00:03:05.000Z",
         "domain": "openzedfinanzas",
-        "notification_id": 810384,
+        "notification_id": 812872,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 1,
@@ -5526,7 +5544,8 @@
         803543,
         805496,
         808114,
-        810384
+        810384,
+        812872
       ],
       "opened_at": "2026-11-18T15:12:11-05:00",
       "repeat_count": 0,
@@ -5833,9 +5852,9 @@
     "digital-trust|openzed|16|307": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:04:59.000Z",
+        "created_at": "2026-12-14T00:03:03.000Z",
         "domain": "openzed",
-        "notification_id": 810361,
+        "notification_id": 812849,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 15,
@@ -5867,7 +5886,8 @@
         800939,
         805474,
         808091,
-        810361
+        810361,
+        812849
       ],
       "opened_at": "2026-11-28T11:12:14-05:00",
       "repeat_count": 0,
@@ -6059,9 +6079,9 @@
     "digital-trust|openzed|64|1738": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:06.000Z",
+        "created_at": "2026-12-14T00:03:42.000Z",
         "domain": "openzed",
-        "notification_id": 811029,
+        "notification_id": 813492,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Ready": 1
@@ -6105,7 +6125,8 @@
         803955,
         806165,
         808777,
-        811029
+        811029,
+        813492
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
       "repeat_count": 0,
@@ -6115,9 +6136,9 @@
     "digital-trust|openzed|95|1303": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:33.000Z",
+        "created_at": "2026-12-14T00:03:22.000Z",
         "domain": "openzed",
-        "notification_id": 810685,
+        "notification_id": 813174,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Campaign": 1,
@@ -6164,7 +6185,8 @@
         803235,
         805795,
         808431,
-        810685
+        810685,
+        813174
       ],
       "opened_at": "2026-09-15T16:12:16-04:00",
       "repeat_count": 0,
@@ -6210,9 +6232,9 @@
     "digital-trust|portalrelevante|74|1779": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:02.000Z",
+        "created_at": "2026-12-14T00:03:39.000Z",
         "domain": "portalrelevante",
-        "notification_id": 810936,
+        "notification_id": 813410,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Ready": 1
@@ -6256,7 +6278,8 @@
         803863,
         806073,
         808687,
-        810936
+        810936,
+        813410
       ],
       "opened_at": "2026-11-12T11:12:16-05:00",
       "repeat_count": 0,
@@ -6333,9 +6356,9 @@
     "digital-trust|spe|7|210": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:48.000Z",
+        "created_at": "2026-12-14T00:03:30.000Z",
         "domain": "spe",
-        "notification_id": 810823,
+        "notification_id": 813287,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 8,
@@ -6375,7 +6398,8 @@
         803774,
         805956,
         808570,
-        810823
+        810823,
+        813287
       ],
       "opened_at": "2026-11-20T11:12:21-05:00",
       "repeat_count": 0,
@@ -6773,9 +6797,9 @@
     "digital-trust|topfeed|6|240": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:35.000Z",
+        "created_at": "2026-12-14T00:03:28.000Z",
         "domain": "topfeed",
-        "notification_id": 810716,
+        "notification_id": 813241,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 16,
@@ -6806,7 +6830,8 @@
         801323,
         805842,
         808456,
-        810716
+        810716,
+        813241
       ],
       "opened_at": "2026-11-03T11:12:13-05:00",
       "repeat_count": 0,
@@ -7049,9 +7074,9 @@
     "digital-trust|vizioid|50|217": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:07.000Z",
+        "created_at": "2026-12-14T00:03:43.000Z",
         "domain": "vizioid",
-        "notification_id": 811056,
+        "notification_id": 813515,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "On-hold": 9,
@@ -7114,7 +7139,8 @@
         803978,
         806187,
         808802,
-        811056
+        811056,
+        813515
       ],
       "opened_at": "2026-10-15T12:12:15-04:00",
       "repeat_count": 0,
@@ -7165,9 +7191,9 @@
     "digital-trust|wavesbee|9|193": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:43.000Z",
+        "created_at": "2026-12-14T00:03:27.000Z",
         "domain": "wavesbee",
-        "notification_id": 810754,
+        "notification_id": 813217,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 36,
@@ -7213,7 +7239,8 @@
         801372,
         805888,
         808510,
-        810754
+        810754,
+        813217
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
       "repeat_count": 0,
@@ -7295,9 +7322,9 @@
     "digital-trust|xyvlov|22|1327": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:00.000Z",
+        "created_at": "2026-12-14T00:03:38.000Z",
         "domain": "xyvlov",
-        "notification_id": 810896,
+        "notification_id": 813383,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 41,
@@ -7323,7 +7350,8 @@
         803840,
         806048,
         808663,
-        810896
+        810896,
+        813383
       ],
       "opened_at": "2026-12-07T07:12:45-05:00",
       "repeat_count": 0,
@@ -7580,9 +7608,9 @@
     "digital-trust|zuout|11|1799": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:10.000Z",
+        "created_at": "2026-12-14T00:03:08.000Z",
         "domain": "zuout",
-        "notification_id": 810481,
+        "notification_id": 812966,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 27,
@@ -7626,7 +7654,8 @@
         801059,
         805589,
         808201,
-        810481
+        810481,
+        812966
       ],
       "opened_at": "2026-11-04T07:12:19-05:00",
       "repeat_count": 0,
@@ -7798,9 +7827,9 @@
     "digital-trust|zyclor|35|1777": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:21.000Z",
+        "created_at": "2026-12-14T00:03:16.000Z",
         "domain": "zyclor",
-        "notification_id": 810631,
+        "notification_id": 813103,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 1,
@@ -7848,7 +7877,8 @@
         803676,
         805751,
         808362,
-        810631
+        810631,
+        813103
       ],
       "opened_at": "2026-11-04T07:12:19-05:00",
       "repeat_count": 0,
@@ -7960,9 +7990,9 @@
     "digital-trust|zytivafinanzas|97|1739": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:06:08.000Z",
+        "created_at": "2026-12-14T00:03:43.000Z",
         "domain": "zytivafinanzas",
-        "notification_id": 811085,
+        "notification_id": 813538,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Ready": 1
@@ -8006,7 +8036,8 @@
         804001,
         806211,
         808835,
-        811085
+        811085,
+        813538
       ],
       "opened_at": "2026-11-12T15:12:25-05:00",
       "repeat_count": 0,
@@ -8049,9 +8080,9 @@
     "digital-trust|zytiva|17|1744": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:09.000Z",
+        "created_at": "2026-12-14T00:03:07.000Z",
         "domain": "zytiva",
-        "notification_id": 810458,
+        "notification_id": 812941,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 7,
@@ -8094,7 +8125,8 @@
         801035,
         805567,
         808177,
-        810458
+        810458,
+        812941
       ],
       "opened_at": "2026-11-13T11:12:14-05:00",
       "repeat_count": 0,
@@ -8411,9 +8443,9 @@
     "digital-trust|zytiva|93|1822": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-12T20:05:06.000Z",
+        "created_at": "2026-12-14T00:03:06.000Z",
         "domain": "zytiva",
-        "notification_id": 810407,
+        "notification_id": 812895,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 12,
@@ -8453,7 +8485,8 @@
         803563,
         805519,
         808135,
-        810407
+        810407,
+        812895
       ],
       "opened_at": "2026-11-18T15:12:11-05:00",
       "repeat_count": 0,
@@ -8461,18 +8494,49 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-13T18:57:10-05:00",
+  "last_check": "2026-12-13T19:12:37-05:00",
   "last_delivery": {
-    "at": "2026-12-13T15:12:11-05:00",
+    "at": "2026-12-13T19:12:37-05:00",
     "cursor_ids": [
-      811884,
-      811914
+      812802,
+      812827,
+      812849,
+      812872,
+      812895,
+      812917,
+      812941,
+      812966,
+      812990,
+      813010,
+      813035,
+      813055,
+      813083,
+      813103,
+      813127,
+      813148,
+      813174,
+      813195,
+      813217,
+      813241,
+      813264,
+      813287,
+      813309,
+      813337,
+      813362,
+      813383,
+      813410,
+      813426,
+      813453,
+      813473,
+      813492,
+      813515,
+      813538
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 811914,
+  "last_seen_id": 813538,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
