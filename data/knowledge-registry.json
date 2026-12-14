@@ -10726,15 +10726,33 @@
         "zeus"
       ],
       "domain": "finance",
-      "effective_at": "2026-12-12",
-      "id": "FINANCE-EGGBEV-US-UNIDENTIFIED-BOT-1581723327616122921",
+      "effective_at": "2026-12-14",
+      "id": "FINANCE-EGGBEV-US-DIRECT-1582051553483952129",
       "kind": "decision",
       "owner": "Rodolfo",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Eggbev US-CC-EN: toda receita em tráfego direto desde 14/12/2026; histórico preservado",
+      "updated_at": "2026-12-14T15:13:41+00:00"
+    },
+    {
+      "canonical_key": "finance.gam.eggbev-us.unidentified-operation",
+      "canonical_source": "docs/finance-gam-email-automation.md",
+      "consumers": [
+        "finance-gam-revenue-sync",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-12",
+      "id": "FINANCE-EGGBEV-US-UNIDENTIFIED-BOT-1581723327616122921",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "FINANCE-EGGBEV-US-DIRECT-1582051553483952129",
       "title": "Eggbev US sem identificação em BOT até aviso de início direto",
-      "updated_at": "2026-12-13T17:29:25+00:00"
+      "updated_at": "2026-12-14T15:13:41+00:00"
     },
     {
       "canonical_key": "finance.company_expense.charges_and_archives.1553040522287784077",
@@ -19677,5 +19695,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-13T17:29:25+00:00"
+  "updated_at": "2026-12-14T15:13:41+00:00"
 }

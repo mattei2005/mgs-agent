@@ -6794,12 +6794,22 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Qualificação não-Node consolidada; 12 exports duplicados prontos (736145408 bytes estimados somente no MatteiInc01); aguardar a confirmação exata do lote 657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04. Exclusões Node encerradas; não reabrir arquivos já preservados sem nova evidência. Saneamento permanece aberto; só depois configurar prevenção. Zeus deve avançar à próxima pendência material na mesma entrega, sem pedir continue.",
+      "next_step": "PGlite concluído, não reabrir. Confirmar somente as 3 cópias locais pré-importação GAM de 05, 06 e 07/12 na VPS dos agentes, manifesto 7257105f135841f7c0be1a6149afd8859394409fd7653c28d73e46b04c6f0969; 796286976 bytes estimados, arquivos correspondentes retidos no MatteiInc01 e recuperação atual validada. Depois revalidar e aplicar uma vez; nunca mover ou apagar backups remotos nem ativar cron neste lote. Prevenção automática somente após encerrar saneamento.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "awaiting_exact_pglite_deletion_confirmation",
+      "state": "awaiting_exact_gam_local_deletion_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:07:10+00:00"
+      "updated_at": "2026-12-14T15:17:52+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-GAM-LOCAL-1582051861328957441",
+      "next_step": "Confirmar somente as 3 cópias locais pré-importação GAM de 05, 06 e 07/12 na VPS dos agentes, manifesto 7257105f135841f7c0be1a6149afd8859394409fd7653c28d73e46b04c6f0969; 796286976 bytes estimados, arquivos correspondentes retidos no MatteiInc01 e recuperação atual validada. Depois revalidar e aplicar uma vez; nunca mover ou apagar backups remotos nem ativar cron neste lote.",
+      "objective": "Retirar somente três cópias locais GAM verificadas e preservar recuperação/financeiro",
+      "source": "reports/storage-pglite-execution-and-gam-next-1582051861328957441.md",
+      "state": "awaiting_exact_gam_local_deletion_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-14T15:17:52+00:00"
     },
     {
       "agent": "zeus",
@@ -6824,12 +6834,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-MATTEI-PGLITE-1582048789567512739",
-      "next_step": "Confirmar somente 12 exports PGlite do pacote 657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04; associar pergunta/resposta, revalidar o mesmo manifesto, executar uma vez, verificar ausência/journal, preservar provedores e medir espaço. No mesmo retorno já trazer a próxima pendência material; não pedir continue. Sem cron nem outras exclusões.",
+      "next_step": "Confirmado por 1582051861328957441 à proposta 1582051485607403593 e concluído: 12 ausências, 24 journals, 736124928 bytes observados no MatteiInc01. Dois provedores históricos + release e 239 complementos preservados. Resultado 62a1c41a9e6ca9df6e625aa0d2f3532ff99dccc7d342825b0c6be5579487ed05; REPORT-INFRA 1582054019789230251 relido. Não repetir apply. Nenhuma ação humana para este lote.",
       "objective": "Executar apenas o lote exato de 12 cópias SQL antigas do MatteiInc01 após confirmação",
-      "source": "reports/storage-mattei-pglite-gate-1582048789567512739.md",
-      "state": "awaiting_exact_pglite_deletion_confirmation",
+      "source": "reports/storage-pglite-execution-and-gam-next-1582051861328957441.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:07:09+00:00"
+      "updated_at": "2026-12-14T15:17:51+00:00"
     },
     {
       "agent": "zeus",
@@ -7866,12 +7876,22 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921",
-      "next_step": "Operação normal. Manter BOT somente no Eggbev US sem identificação até aviso de Rodolfo; ao mudar, preservar vigência histórica. Próxima fonte13/12 ainda não vencida. Nada pendente do usuário.",
-      "objective": "Eggbev US sem identificação em BOT/Nicolas até aviso de início direto; complemento12/12 e preservação de explícitos/histórico",
+      "next_step": "Entrega histórica preservada. Nova vigência desde14/12 pertence ao checkpoint ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129; não manter a antiga espera de aviso como pendência.",
+      "objective": "Histórico: Eggbev US sem identificação BOT/Nicolas em 12–13/12; complemento12/12 concluído",
       "source": "reports/finance-eggbev-bot-1581723327616122921.md",
-      "state": "completed_validated:release committed;597tests;cad0.001181744782445335 aplicado;494linhas/51grupos;50preservados;rev477/audit9744;cutoff12/12;replayalready_applied;api+6uichecks;logout401;inventário/audit/report1581733844426690571 readback. falha de ambiente python recuperada com suite integral limpa.",
+      "state": "completed_validated; future_policy_superseded",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-13T18:05:49+00:00"
+      "updated_at": "2026-12-14T15:13:41+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129",
+      "next_step": "Publicar regra com vigência após testes de fronteira, gates completos e ensaio sem escrita; verificar runtime e registrar supersessão",
+      "objective": "Receita Eggbev US-CC-EN em tráfego direto desde a data financeira 2026-12-14; preservar histórico anterior, outros países/subdomínios, gestor e totais",
+      "source": "docs/finance-gam-email-automation.md",
+      "state": "authority_verified; preparing_isolated_candidate",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-14T15:09:15+00:00"
     },
     {
       "agent": "zeus",
@@ -14908,5 +14928,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:07:10+00:00"
+  "updated_at": "2026-12-14T15:17:52+00:00"
 }

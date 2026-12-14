@@ -262,6 +262,12 @@ Rodolfo confirmou literalmente `sim` à proposta `1581293223622746144`; manifest
 
 Rodolfo reiterou resolver em sequência, sem novo pedido de continuidade, e configurar a automação só depois de terminar o saneamento. Resultado em leitura: **12 exportações históricas PGlite duplicadas** em 12 estágios encerrados do **MatteiInc01**, 736.145.408 bytes estimados; 2 provedores históricos preservados e uma cópia idêntica na release, além de 239 vizinhos protegidos. Manifesto `657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04`; `reports/storage-mattei-pglite-gate-1582048789567512739.md`. Lote aguardando confirmação exata, sem exclusão nova. Os antigos Node permanecem encerrados. Entradas, evidências e dependências dos estágios não entram por igualdade ou inatividade apenas. Manter pai aberto e automação desativada; após o descarte validado, avançar diretamente à próxima pendência material, sem voltar às cópias já decididas.
 
+### PGlite concluído e próximo lote local GAM — `1582051861328957441`
+
+`sim` nativo à proposta `1582051485607403593`, manifesto PGlite `657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04`. **12/12 ausentes, 24 entradas de journal exatas, 736.124.928 bytes liberados somente no MatteiInc01.** Dois provedores, release atual, 239 complementos, Dash e banco preservados. Gate anterior encerrado: nunca repetir o executor.
+
+Já qualificada a próxima decisão na **VPS dos agentes**: três cópias locais antigas do GAM (05, 06 e 07/12) com 796.286.976 bytes estimados. Cópias remotas correspondentes e recuperação atual verificadas em leitura; outros 19 arquivos ficam fora. Manifesto `7257105f135841f7c0be1a6149afd8859394409fd7653c28d73e46b04c6f0969`; prova consolidada `reports/storage-pglite-execution-and-gam-next-1582051861328957441.md`. Este lote novo não reutiliza o sim do PGlite. Nenhum apagamento GAM, ativação ou configuração de prevenção; saneamento-pai aberto.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
