@@ -6824,12 +6824,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Canário GAM em leitura passou; comparar com o novo recibo da próxima importação nativa verde, validar seleção no estoque atualizado (sem contagem fixa), e congelar pacote GAM local com rollback e confirmação própria. Nenhuma agenda ou execução nova instalada. Meta/QA/Atena e backups excluídos do primeiro gate.",
+      "next_step": "Consumidor nativo único 7bebf984034a, agendado 2026-12-15T10:13:00-05:00 para validar apenas o recibo GAM de 14/12, publicar na mesma thread e gravar recibo privado de sucesso/bloqueio. Depois ler o resultado real (não considerar scheduled como conclusão); se não pronto, reconciliar a ocorrência e não implantar exclusão automática. REPORT-INFRA 1582116940590088193.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "gam_readonly_canary_validated_awaiting_next_native_receipt",
+      "state": "scheduled_next_gam_readonly_pending_native_validation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T19:18:04+00:00"
+      "updated_at": "2026-12-14T19:27:53+00:00"
     },
     {
       "agent": "zeus",
@@ -6840,6 +6840,16 @@
       "state": "completed_validated",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-14T15:24:25+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-GAM-NEXT-READONLY-1582115386600587335",
+      "next_step": "Consumidor nativo único 7bebf984034a, agendado 2026-12-15T10:13:00-05:00 para validar apenas o recibo GAM de 14/12, publicar na mesma thread e gravar recibo privado de sucesso/bloqueio. Depois ler o resultado real (não considerar scheduled como conclusão); se não pronto, reconciliar a ocorrência e não implantar exclusão automática. REPORT-INFRA 1582116940590088193.",
+      "objective": "Validar novo recibo GAM de 14/12 por execução única só leitura",
+      "source": "reports/storage-gam-next-cycle-one-shot-1582115386600587335.md",
+      "state": "scheduled_next_gam_readonly_pending_native_validation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-14T19:27:53+00:00"
     },
     {
       "agent": "zeus",
@@ -15018,5 +15028,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T19:18:22+00:00"
+  "updated_at": "2026-12-14T19:27:53+00:00"
 }

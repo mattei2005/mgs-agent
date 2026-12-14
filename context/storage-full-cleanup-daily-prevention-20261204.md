@@ -312,6 +312,10 @@ O lote qualificado encerra esta rodada de saneamento do estoque revisado. Piloto
 
 `reports/storage-prevention-first-gam-canary-1582113556818563095.md`. Com o interpretador e os locks nativos, 10 cópias verificadas, 8 contrapartes validadas, zero alvos atuais. 13 testes de integração em fixture e `--apply` recusado. Cron, watchdog, importador e estado financeiro inalterados. Próximo gate técnico: comparar com o recibo novo da próxima importação nativa verde, em modo relatório; sem horário presumido de conclusão. A futura primeira ativação deve ser só GAM local, com pacote congelado e reversão. Nenhuma agenda ou exclusão foi ativada, sanear estoque novo somente se houver evidência material.
 
+### Observação única do próximo GAM agendada — `1582115386600587335`
+
+`reports/storage-gam-next-cycle-one-shot-1582115386600587335.md`. Continuação em leitura autorizada; job Zeus `7bebf984034a`, **15/12/2026 10:13 ET**, uma execução script-only para o recibo nativo concluído de 14/12 e entrega na mesma thread. Zero colisões operacionais, seis baselines independentes. 13 fixtures e preflight real sobre o último recibo anterior passaram; não atribuir isso à importação futura. Retry limitado e lock nativo; se não houver prova não ativa/apaga/reimporta nada. Acompanhar o recibo real deste consumidor, não pedir novo Continue nem considerar `scheduled` como concluído. Limpeza automática permanece desligada.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
