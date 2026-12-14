@@ -1588,6 +1588,26 @@
       }
     },
     {
+      "id": "cpv13-intraday-verifier-only-89f400c949e213cf76d47e0b",
+      "agent": "ares",
+      "type": "continuity-expired-occurrence-guard",
+      "status": "deployed_validated_offline_exact_delivery_still_missing",
+      "authority_message_ids": ["1549800594254991581", "1569193434189668453"],
+      "source_alert_id": "1581887232099356804",
+      "report_thread_id": "1539832402744975450",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_continuity.py",
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/ares/skills/growth/meta-ads-intraday-operations/references/exact-slot-recovery.md"
+      ],
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/89f400c949e213cf76d47e0b/cpv13-intraday-checkpoint.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/89f400c949e213cf76d47e0b/rollback-verifier-only-v1",
+      "validation": "44 automation and 19 supervisor integration tests passed; isolated copy of the live row transitions to verifier-only without extra dispatch. Exact artifact and receipt remain absent; existing Discord failure notice GET 200. No native schedule, business write, or gateway change.",
+      "report_infra_message_id": "1581902188345823246",
+      "report_infra_status": "sent_verified"
+    },
+    {
       "id": "atena-seo245-pt-seven-critical-css-1578597173397037057",
       "agent": "atena",
       "type": "wordpress-theme-scoped-css",

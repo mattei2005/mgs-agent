@@ -98,14 +98,49 @@ class SupervisorTests(unittest.TestCase):
         j=self.add();obs={'native:zeus:abc':{'status':'OK','verified':True,'target':'abc','receipt':'old','at':90}}
         self.run_drive(obs);self.assertNotEqual(self.q.get(j['key'])['state'],'completed_validated')
 
-    def test_cpv13_requires_exact_report_and_fresh_get_of_every_part(self):
-        m=self.m; base=Path(self.tmp.name); now=m.epoch('2026-12-14T06:10:00+00:00')
+    def add_cpv13(self, now):
+        m=self.m
         source=dict(kind='native',profile='ares',job_id='69dfca2b9719',
                     contract_hash=m.CPV13_CONTRACT,thread_id=m.CPV13_ORIGIN)
-        row=self.q.enqueue(m.CPV13_SOURCE,source,'unhealthy_observation',now=now-3600)
+        row=self.q.enqueue(m.CPV13_SOURCE,source,'unhealthy_observation',now=now)
         self.q.db.execute('UPDATE requests SET key=? WHERE key=?',(m.CPV13_RECOVERY,row['key']))
+        return source
+
+    def test_expired_cpv13_stays_readback_only_without_starving_other_rows(self):
+        m=self.m; now=m.epoch(m.CPV13_HOUR_END)
+        source=self.add_cpv13(now-60)
+        other=self.q.enqueue('native:ares:another',{'kind':'native','profile':'ares'},'timeout',now=now-10)
+        generic=dict(status='OK',verified=True,target=m.CPV13_SOURCE,receipt='monitor-predicate: no-op',at=now,source=source)
+        def run(row,mode):
+            self.calls.append(row['key']); return 'Pendente: aguardando.'
+        for stamp in (now,now+2,now+10):
+            m.drive(self.q,{m.CPV13_SOURCE:generic},run,lambda:False,lambda s:False,lambda *a:None,now=stamp,max_jobs=2)
+        row=self.q.get(m.CPV13_RECOVERY)
+        self.assertEqual((row['state'],row['cause'],row['attempts'],row['owner']),('verifying',m.CPV13_VERIFY_CAUSE,0,None))
+        self.assertEqual(self.calls,[other['key']])
+
+    def test_cpv13_deadline_preserves_live_owner_and_allows_predeadline_claim(self):
+        m=self.m; deadline=m.epoch(m.CPV13_HOUR_END)
+        self.add_cpv13(deadline-60)
+        def run(row,mode):
+            self.calls.append((row['key'],mode)); return 'Pendente: aguardando.'
+        m.drive(self.q,{},run,lambda:False,lambda s:False,lambda *a:None,now=deadline-1)
+        self.assertEqual(self.calls,[(m.CPV13_RECOVERY,'resume_safe')])
+        self.q.defer(m.CPV13_RECOVERY,'retry_scheduled','retry_scheduled',now=deadline-5,delay=1)
+        self.q.claim('existing-owner',now=deadline-1)
+        m.drive(self.q,{},run,lambda:False,lambda s:True,lambda *a:None,now=deadline+1)
+        row=self.q.get(m.CPV13_RECOVERY)
+        self.assertEqual((row['state'],row['owner']),('running','existing-owner'))
+        self.assertEqual(len(self.calls),1)
+
+    def test_cpv13_requires_exact_report_and_fresh_get_of_every_part(self):
+        m=self.m; base=Path(self.tmp.name); now=m.epoch('2026-12-14T06:10:00+00:00')
+        source=self.add_cpv13(now-3600)
         generic=dict(status='OK',verified=True,target=m.CPV13_SOURCE,receipt='monitor-predicate: no-op',at=now,source=source)
         self.assertFalse(m.completion_scope_matches(source,generic,operation=m.CPV13_RECOVERY))
+        def unexpected_runner(*a):self.fail('An expired slot must not relaunch the producer or recovery worker')
+        m.drive(self.q,{m.CPV13_SOURCE:generic},unexpected_runner,lambda:False,lambda s:False,lambda *a:None,now=now-2)
+        self.assertEqual(self.q.get(m.CPV13_RECOVERY)['state'],'verifying')
 
         ids=['100','200']; texts=['Intraday original','Resumo']; hashes=[hashlib.sha256(t.encode()).hexdigest() for t in texts]
         state=base/'ares/state/creditoparaveiculo-report-deliveries.json'; state.parent.mkdir(parents=True)
@@ -138,7 +173,6 @@ class SupervisorTests(unittest.TestCase):
         seen.clear(); exact=verify()
         self.assertEqual(seen,ids)
         self.assertTrue(m.completion_scope_matches(source,exact,operation=m.CPV13_RECOVERY))
-        def unexpected_runner(*a):self.fail('A verified report must not rerun the producer')
         m.drive(self.q,{m.CPV13_SOURCE:exact},unexpected_runner,lambda:False,lambda s:False,lambda *a:None,now=now,max_jobs=0)
         self.assertEqual(self.q.get(m.CPV13_RECOVERY)['state'],'completed_validated')
 

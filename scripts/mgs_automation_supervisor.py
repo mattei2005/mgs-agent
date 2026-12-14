@@ -48,6 +48,8 @@ CPV13_SLOT='intraday:2026-12-14:01'
 CPV13_FAILED_EXECUTION='c59f4d07284a466490650a178aaec216'
 CPV13_FIRE='2026-12-14T04:06:00+00:00'
 CPV13_HOUR_END='2026-12-14T05:00:00+00:00'
+CPV13_VERIFY_CAUSE='cpv13_expired_slot_exact_readback_only'
+CPV13_VERIFIABLE_STATES=('queued','retry_scheduled','verifying','reconciling','waiting_resource')
 
 
 def completion_scope_matches(source, observation, *, operation=None, alert_id=None):
@@ -465,6 +467,14 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             try:notify(q.get(row['key']),'Resolvido: produtor e resultado verificados por nova leitura.')
             except Exception:q.service('delivery_pending:'+row['key'],True)
             continue
+        if row['key']==CPV13_RECOVERY and now>=epoch(CPV13_HOUR_END):
+            # An expired cumulative cut cannot be regenerated. Keep the exact
+            # observer active, without another agent dispatch or business run.
+            if (not row['owner'] and row['source_key']==CPV13_SOURCE
+                    and (source.get('contract_hash'),source.get('thread_id'))==(CPV13_CONTRACT,CPV13_ORIGIN)
+                    and row['state'] in CPV13_VERIFIABLE_STATES and row['cause']!=CPV13_VERIFY_CAUSE):
+                q.defer(row['key'],'verifying',CPV13_VERIFY_CAUSE,now=now,delay=max(1,row['due']-now))
+            continue
         if row['state'] in ('blocked_decision','needs_diagnosis'):continue
         if source.get('resource')=='pc1' or row['cause']=='pc1_busy':
             try:occupied=busy()
@@ -477,7 +487,9 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
     while executed<max_jobs:
         streak=q.db.execute("SELECT value FROM service WHERE key='worker_failure_streak'").fetchone()
         if streak and int(json.loads(streak[0]))>=5:break
-        row=q.claim('supervisor:'+str(os.getpid()),now=clock(),ttl=1200)
+        claim_at=clock()
+        row=q.claim('supervisor:'+str(os.getpid()),now=claim_at,ttl=1200,
+                    exclude_key=CPV13_RECOVERY if claim_at>=epoch(CPV13_HOUR_END) else None)
         if not row:break
         previous=row['previous_state'];source=json.loads(row['source'])
         mode='resume_safe'
@@ -692,7 +704,7 @@ def reconcile_cpv13_intraday(q, observations, get_message, *, active=original_ac
     now=time.time() if now is None else now
     row=q.get(CPV13_RECOVERY)
     if (not row or row['source_key']!=CPV13_SOURCE or row['owner'] or row['due']>now
-            or row['state'] not in ('queued','retry_scheduled','verifying','reconciling','waiting_resource')):return
+            or row['state'] not in CPV13_VERIFIABLE_STATES):return
     source=json.loads(row['source']); source['continuity_key']=row['key']
     if (source.get('contract_hash')!=CPV13_CONTRACT or source.get('thread_id')!=CPV13_ORIGIN or active(source)):return
     state=profiles/'ares/state/creditoparaveiculo-report-deliveries.json'

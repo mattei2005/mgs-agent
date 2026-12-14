@@ -104,7 +104,7 @@ class Queue:
             return self.get(key)
         except BaseException:self.db.execute('ROLLBACK');raise
 
-    def claim(self,owner,now=None,ttl=1200):
+    def claim(self,owner,now=None,ttl=1200,*,exclude_key=None):
         now=time.time() if now is None else now
         self.db.execute('BEGIN IMMEDIATE')
         try:
@@ -114,7 +114,7 @@ class Queue:
                     self.db.execute("UPDATE requests SET state='reconciling',needs_reconciliation=1,owner=NULL,due=?,updated=? WHERE key=?",(now+300,now,live['key']))
                     self._event(live['key'],'owner_lost_requires_readback',{},now)
                 self.db.execute('COMMIT');return None
-            row=self.db.execute("SELECT * FROM requests WHERE state IN ('queued','waiting_resource','retry_scheduled','reconciling','verifying','waiting_human') AND due<=? ORDER BY CASE WHEN state='waiting_human' THEN 1 ELSE 0 END,due,created,key LIMIT 1",(now,)).fetchone()
+            row=self.db.execute("SELECT * FROM requests WHERE state IN ('queued','waiting_resource','retry_scheduled','reconciling','verifying','waiting_human') AND due<=? AND (? IS NULL OR key<>?) ORDER BY CASE WHEN state='waiting_human' THEN 1 ELSE 0 END,due,created,key LIMIT 1",(now,exclude_key,exclude_key)).fetchone()
             if not row:self.db.execute('COMMIT');return None
             self.db.execute("UPDATE requests SET state='running',owner=?,lease_until=?,attempts=attempts+1,updated=? WHERE key=?",(owner,now+ttl,now,row['key']))
             self._event(row['key'],'claimed',{'owner':owner,'previous_state':row['state']},now)
