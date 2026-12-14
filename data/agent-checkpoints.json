@@ -10279,12 +10279,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1582130946629574799",
-      "next_step": "Reconciliar alertas de conteúdo, concluir plano e registrar via helper, continuar em batches canônicos e auditar o saldo",
-      "objective": "Tratar e arquivar 70 JPG SHEIN US EN do pedido geral da Kelly em IMG/01_READY comum, preservando os originais",
-      "source": "https://discord.com/channels/1185714635991679006/1582130946629574799",
-      "state": "autor humano e 70 ids confirmados no drive; 3 leituras estáveis, zero cruzamento no registro; raw e clean verificados localmente, qa visual em validação; ainda sem mutação drive",
+      "next_step": "Consumir somente batches deste request usando o plano verificado em data/ares/creative-ops/executions/intake-1582130946629574799; confirmar estoques/ACK/originais e publicar mapa na thread de origem",
+      "objective": "Tratar e arquivar 70 JPG SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
+      "source": "data/ares/creative-ops/executions/intake-1582130946629574799/plan.json",
+      "state": "request a68b966de8fc149b9ee7c31b000d33f4 registrado e relido; plano por 70 ids congelado e qa e limpeza local verificadas; execução canônica em curso; 5 sherpa com corpo e cta em pt, sem editar",
       "thread_id": "1582130946629574799",
-      "updated_at": "2026-12-14T20:27:52+00:00"
+      "updated_at": "2026-12-14T20:34:33+00:00"
     },
     {
       "agent": "ares",
@@ -15038,5 +15038,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T20:27:52+00:00"
+  "updated_at": "2026-12-14T20:34:33+00:00"
 }
