@@ -6804,12 +6804,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lote financeiro consolidado encerrado. Confirmar só 6 árvores de QA da entrega Eggbev Direct, manifesto 758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0, 1353228288 bytes na VPS, 19 vizinhos e 10 provas preservados. Revalidar, executar uma vez, avançar próxima pendência material. Sem automação.",
+      "next_step": "QA confirmado encerrado; reconciliar em conjunto as exceções de recuperação, evidência e dependências já conhecidas, não voltar às classes limpas sem nova evidência. Usar prova em leitura por produtor; design/ativação só na ordem e no gate próprios. Rodolfo não precisa confirmar leitura.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "awaiting_exact_eggbev_qa_cleanup_confirmation",
+      "state": "finance_qa_closed_reconcile_preservation_exceptions",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T16:34:42+00:00"
+      "updated_at": "2026-12-14T18:29:23+00:00"
     },
     {
       "agent": "zeus",
@@ -6914,12 +6914,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-QA-FOLLOWUP-1582072244400558162",
-      "next_step": "Confirmar só 6 árvores de QA da entrega Eggbev Direct, manifesto 758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0, 1353228288 bytes na VPS, 19 vizinhos e 10 provas preservados. Revalidar, executar uma vez, avançar próxima pendência material. Sem automação.",
+      "next_step": "Sim 1582101416787443794 à proposta 1582073400732418209; seis pastas ausentes, journal 12 e 1338056704 bytes liberados; resultado d0bfd4495f1fbbb70e60b218ba1a061980341efaa970d784445f6384096da0be, REPORT-INFRA 1582102217098530907 relido. Não reaplicar.",
       "objective": "Retirar só 6 diretórios de QA em entrega finalizada após confirmação",
-      "source": "reports/storage-finance-consolidated-execution-1582072244400558162.md",
-      "state": "awaiting_exact_eggbev_qa_cleanup_confirmation",
+      "source": "reports/storage-eggbev-qa-execution-1582101416787443794.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T16:34:42+00:00"
+      "updated_at": "2026-12-14T18:29:22+00:00"
     },
     {
       "agent": "zeus",
@@ -14958,5 +14958,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T16:34:42+00:00"
+  "updated_at": "2026-12-14T18:29:23+00:00"
 }

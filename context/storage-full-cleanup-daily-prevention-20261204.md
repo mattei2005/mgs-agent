@@ -286,6 +286,10 @@ Próxima decisão única: **3 arquivos locais GAM de outubro + 9 diretórios de 
 
 Próximo lote: **6 diretórios de bancos de QA isolados de Eggbev Direct**, 6.292 nós e **1.353.228.288 bytes estimados na VPS**, manifesto `758e2c0a6af99ab88fe7c0c929f79bbf1e3c8cee6a1183ad0951c27020e7dfd0`; fontes, produção e provas ficam fora. Não reutilizar o sim anterior. Automação desativada, saneamento aberto.
 
+### QA Eggbev Direct encerrado — `1582101416787443794`
+
+`Sim` à proposta `1582073400732418209`: **6 pastas / 6.292 nós ausentes, 12 registros de journal e 1.338.056.704 bytes liberados na VPS.** 10 provas, 19 vizinhos e gateways preservados. `reports/storage-eggbev-qa-execution-1582101416787443794.md` supersede o gate anterior; não reaplicar. Readback do recorte Financeiro: 15 pastas dos dois lotes ausentes, nenhuma nova pasta nas três classes auditadas em `candidate/private`, dez cópias GAM ainda mantidas. A limpeza geral não é inferida; reconciliar exceções e validar prevenção por produtor sem exclusão. Automação desativada, nenhuma confirmação nova para este passo técnico.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
