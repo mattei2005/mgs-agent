@@ -20,6 +20,45 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_eggbev_direct_cutover_all_revenue_preserves_source_and_manager(self):
+        rules = load_rules()
+        authority = '1582051553483952129'
+        self.assertEqual(rules['operation_override_by_domain_country']['eggbev.com|us'], {'suffix':'s','from_date':'2026-12-14','authority':authority})
+        for day in ['2026-12-14', '2026-12-15', '2027-01-01']:
+            with self.subTest(day=day), tempfile.TemporaryDirectory() as td:
+                media = ['g006-d','g006-s','q1-d','q1-s','-','','unknown','g001-d']
+                plan = self.pair(td, [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]], [[day,'pl_digital-trust_eggbev_us',m,'c','x',1] for m in media], rules)
+                self.assertFalse(plan['blockers'])
+                self.assertEqual(plan['mapping_authority_message_id'], authority)
+                rows = [x for x in plan['lineage'] if x['domain']=='eggbev.com']
+                self.assertEqual(len(rows),len(media))
+                for row in rows:
+                    self.assertEqual(row['manager_tag'], 'g001-s' if row['source_medium']=='g001-d' else 'g006-s')
+                    self.assertEqual(row['vertical'], 'us-cc-en')
+                    self.assertEqual(row['manager_route'], 'confirmed_dated_operation_override')
+                self.assertEqual({x['source_medium'] for x in rows}, set(media))
+                self.assertEqual(plan['source_totals'], plan['mapped_totals'])
+                self.assertEqual(len([x for x in plan['entries'] if x['site']=='Eggbev']),2)
+
+    def test_eggbev_direct_cutover_preserves_prior_dates_and_other_pairs(self):
+        rules=load_rules();previous=deepcopy(rules)
+        previous.pop('operation_override_by_domain_country');previous['authority'].pop('eggbev_us_direct_from_20261214')
+        cases=[('2026-12-11','pl_digital-trust_eggbev_us'),('2026-12-12','pl_digital-trust_eggbev_us'),('2026-12-13','pl_digital-trust_eggbev_us'),('2026-12-14','pl_digital-trust_eggbev_br'),('2026-12-14','pl_digital-trust_eggbev_gb'),('2026-12-14','pl_digital-trust_eggbevfinanzas_us')]
+        for day,placement in cases:
+            with self.subTest(day=day,placement=placement),tempfile.TemporaryDirectory() as td:
+                usd=[[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]]
+                cad=[[day,placement,m,'c','x',1] for m in ['g006-d','g006-s','-']]
+                old=self.pair(td,usd,cad,previous);new=self.replan(td,old,rules)
+                for key in ['entries','lineage','blockers','source_totals','mapped_totals','mapping_authority_message_id']:
+                    self.assertEqual(new[key],old[key],key)
+
+    def test_eggbev_direct_cutover_rule_validation(self):
+        for key,value in [('suffix','x'),('from_date','2026-13-14'),('authority','unapproved')]:
+            with self.subTest(key=key),tempfile.TemporaryDirectory() as td:
+                rules=load_rules();rules['operation_override_by_domain_country']['eggbev.com|us'][key]=value
+                path=pathlib.Path(td)/'invalid.json';path.write_text(json.dumps(rules))
+                with self.assertRaises((AssertionError,ValueError)):load_rules(path)
+
     def test_eggbev_us_unidentified_bot_scope_and_immutable_partial_groups(self):
         rules = load_rules()
         authority = '1581723327616122921'
@@ -32,7 +71,7 @@ class GamRevenuePlanTests(unittest.TestCase):
                 old_rules.pop('unidentified_operation_by_domain_country')
                 old = self.pair(td, usd, cad, old_rules)
                 self.assertEqual(old['blockers'][0]['type'], 'ambiguous_missing_manager_operation')
-                plan = self.pair(td, usd, cad, rules)
+                plan = self.replan(td, old, rules)
                 self.assertEqual(plan['blockers'], [])
                 self.assertEqual(plan['mapping_authority_message_id'], authority)
                 current = {x['id']:x for x in plan['entries']}
@@ -44,7 +83,7 @@ class GamRevenuePlanTests(unittest.TestCase):
                 self.assertTrue(delta[0]['id'].endswith('|unidentified-'+authority))
                 self.assertEqual(plan['source_totals'], old['source_totals'])
                 self.assertEqual(plan['source_import_id'], old['source_import_id'])
-                self.assertEqual(plan['entries'], self.pair(td, usd, cad, rules)['entries'])
+                self.assertEqual(plan['entries'], self.replan(td, plan, rules)['entries'])
                 self.assertEqual(next(x for x in plan['lineage'] if x['source_medium']=='-')['manager_route'], 'confirmed_unidentified_operation')
 
     def test_eggbev_unidentified_rule_does_not_spread_to_history_country_or_subdomain(self):
@@ -403,6 +442,13 @@ class GamRevenuePlanTests(unittest.TestCase):
         rules_path = pathlib.Path(root) / "rules.json"
         rules_path.write_text(json.dumps(rules or load_rules()))
         return build_plan(paths, rules_path=rules_path)
+
+    def replan(self, root, prior, rules):
+        # Reuse exact XLSX bytes: rewriting a workbook changes ZIP timestamps,
+        # and thus source hashes/IDs even when every cell is identical.
+        rules_path = pathlib.Path(root) / "rules.json"
+        rules_path.write_text(json.dumps(rules))
+        return build_plan({k:pathlib.Path(v) for k,v in prior['source_files'].items()}, rules_path=rules_path)
 
     def test_known_rows_reconcile_and_preserve_strategy(self):
         with tempfile.TemporaryDirectory() as td:

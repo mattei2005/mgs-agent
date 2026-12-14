@@ -7906,12 +7906,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129",
-      "next_step": "Zeus aguardar proc_ed8bfc348c97. Causa comprovada: recriação do XLSX mudava timestamp ZIP/hash e IDs; teste agora reutiliza os mesmos bytes, sem relaxar assertions. Gates completos novamente pois manifesto do candidato mudou. Após PASS publicar, validar runtime/API/UI e inventariar.",
+      "next_step": "Operação diária normal já configurada: receitas com data financeira14/12 em diante seguem direto; histórico até13/12 preservado. Fonte real14/12 ainda não importada nesta tarefa, sem pendência do usuário. REPORT-INFRA1582065044701581444 conferido. Todos os gates silenciosos terminaram e resultados foram consumidos.",
       "objective": "Receita Eggbev US-CC-EN em tráfego direto desde a data financeira 2026-12-14; preservar histórico anterior, outros países/subdomínios, gestor e totais",
-      "source": "docs/finance-gam-email-automation.md",
-      "state": "isolated_fixture_failure_diagnosed_and_fixed; full_gates_rerunning; production_rule_not_published",
+      "source": "reports/finance-eggbev-direct-1582051553483952129.md",
+      "state": "completed_validated; release_committed;600_tests_pass; runtime_api_ui_verified; zero_financial_writes; report_readback_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-14T15:35:52+00:00"
+      "updated_at": "2026-12-14T16:01:55+00:00"
     },
     {
       "agent": "zeus",
@@ -14948,5 +14948,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:41:31+00:00"
+  "updated_at": "2026-12-14T16:01:55+00:00"
 }

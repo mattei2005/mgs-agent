@@ -133,6 +133,7 @@ Autoridade: Rodolfo `1582051553483952129`, thread `1545426987756298340`; início
 - Escopo somente `eggbev.com|us`; preservar Eggbev BR/GB, `finanzas.eggbev.com`, valores, moedas, rede, cadastro, rateio e todos os lançamentos anteriores a 14/12. Nenhuma campanha, orçamento, credencial ou conta de anúncio é alterada por esta classificação financeira.
 - Regra executável: `operation_override_by_domain_country.eggbev.com|us`, com `from_date=2026-12-14`, `suffix=s`, autoridade `1582051553483952129`. Tem precedência de operação sobre etiquetas da fonte e sobre a antiga exceção BOT somente a partir da nova vigência; a regra antiga permanece para reprodução histórica.
 - Publicação/validação pertencem ao checkpoint `ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129`. Registrar a decisão não significa que a receita do dia corrente já foi recebida ou lançada; o fluxo diário continua usando o dia financeiro completo anterior.
+- **Publicação concluída e conferida:** release `eggbev-direct-1582051553483952129`, 600 testes completos (332 Node/268 Python) e 44 regressões de mapeamento no código ativo. Readback local/remoto, fontes reais de 12–13/12 preservadas, ensaio isolado da nova vigência e API/6 checks desktop/mobile passaram. Nenhuma escrita financeira; último dia completo permanece 13/12, revisão507 na conferência. A fonte real de 14/12 ainda não foi importada nesta tarefa. Evidência: `reports/finance-eggbev-direct-1582051553483952129.md`.
 
 ## Fontes obrigatórias
 

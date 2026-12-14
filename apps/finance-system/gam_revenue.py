@@ -49,7 +49,7 @@ def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
     assert all(value in {"d", "s"} for value in data["default_operation_suffix"].values())
     assert all(VALID_MANAGER.fullmatch(value) for value in data.get("force_manager_tag_by_domain", {}).values())
     assert all(VALID_MANAGER.fullmatch(value) for value in data.get("missing_manager_tag_by_domain", {}).values())
-    for pair, rule in data.get("unidentified_operation_by_domain_country", {}).items():
+    for pair, rule in list(data.get("unidentified_operation_by_domain_country", {}).items()) + list(data.get("operation_override_by_domain_country", {}).items()):
         assert pair in data["vertical_by_domain_country"]
         assert rule["suffix"] in {"d", "s"}
         assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
@@ -248,6 +248,16 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
             missing_override = rules.get("missing_manager_tag_by_domain", {}).get(domain) if not source_manager else None
             manager_tag = forced or source_manager or missing_override
             route = "forced_domain_exception" if forced else ("source" if source_manager else "domain_missing_override")
+            # An explicit, dated business decision changes operation, not manager.
+            # Keep source_medium intact and preserve all pre-cutover classifications.
+            operation_override = rules.get("operation_override_by_domain_country", {}).get(source_pair)
+            if operation_override and source_date >= operation_override["from_date"]:
+                owner = manager_tag[:4] if manager_tag else rules.get("site_owner_manager", {}).get(domain)
+                if owner:
+                    manager_tag = f"{owner}-{operation_override['suffix']}"
+                    operation_authority = operation_override["authority"]
+                    applied_operation_authorities.add(operation_authority)
+                    route = "confirmed_dated_operation_override"
             if not manager_tag:
                 suffix_match = re.search(r"-(d|s)$", original_medium.lower())
                 observed = operation_suffixes.get(domain, set())
