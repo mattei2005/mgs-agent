@@ -10289,12 +10289,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1582130946629574799",
-      "next_step": "O mesmo executor canônico continua; não iniciar writer concorrente. Revalidar a lane e o batch pelo estado atual e, na retomada, completar somente a camada pendente. Auditoria integral e publicação humana na thread de origem ficam separadas.",
+      "next_step": "Adaptador do mesmo fire canônico mantém a execução dos blocos e usa complete. Se interrompido, reconciliar locks, journal, estado e IDs exatos; retomar só a camada pendente. Após preservação nativa de todo o conjunto, executar auditoria integral e deixar a publicação humana para a thread de origem.",
       "objective": "Tratar e arquivar 70 JPG SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
       "source": "data/ares/creative-ops/executions/intake-1582130946629574799/cron-progress.json",
-      "state": "403 na transição anterior superado sem reprocessar. 20/70 com complete e estoque verificado; 12 com recibos de preservação/consolidação nativa; 50 sem complete. batch ativo: d66f715bef14b966e3641b50f71364e0: claimed. o mapa técnico por batch não substitui entrega humana; nenhuma publicação feita nesta rotina. cinco peças sherpa têm corpo/cta pt conforme o plano.",
+      "state": "52 de 70 fontes com complete e estoque verificado, 44 com recibo de preservação nativa; 18 sem complete. 403 da alocação isolada superado pelo mesmo claim após reconciliação sem efeitos parciais. nenhuma entrega humana publicada nesta rotina. cinco peças sherpa têm corpo e cta em português; mídia inalterada.",
       "thread_id": "1582130946629574799",
-      "updated_at": "2026-12-14T21:29:48+00:00"
+      "updated_at": "2026-12-14T22:46:05+00:00"
     },
     {
       "agent": "ares",
@@ -15048,5 +15048,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T21:51:58+00:00"
+  "updated_at": "2026-12-14T22:46:05+00:00"
 }
