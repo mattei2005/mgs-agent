@@ -79955,6 +79955,27 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261214T0802/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1582024673267421336"
+    },
+    {
+      "id": "STORAGE-MATTEI-PGLITE-1582048789567512739",
+      "type": "mattei_exact_pglite_duplicate_review",
+      "agent": "zeus",
+      "status": "awaiting_exact_pglite_deletion_confirmation",
+      "source": "reports/storage-mattei-pglite-gate-1582048789567512739.md",
+      "trigger_message_id": "1582048789567512739",
+      "thread_id": "1578246901164150859",
+      "root": "/root/.hermes/profiles/zeus/artifacts/storage-non-node-1582048789567512739",
+      "manifest_sha256": "657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04",
+      "matteiinc01_estimated_bytes": 736145408,
+      "deletions": 0,
+      "preserved_copy_count": 3,
+      "historical_providers": 2,
+      "automatic_cleanup": false,
+      "report_infra_message_id": "1582051334444556349",
+      "report_readback": true,
+      "procedural_reference": "/root/.hermes/profiles/zeus/skills/ops/vps-maintenance-and-backup-governance/references/full-vps-cleanup-inventory.md",
+      "procedural_reference_sha256": "4805f6a6a27c59ca9aa05ae9458970a3a1037e49a5ea79f859cff251c64575ab",
+      "updated_at": "2026-12-14T15:07:11.525913+00:00"
     }
   ],
   "profile_skill_references": [

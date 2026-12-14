@@ -6794,12 +6794,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Lotes Node14 e Node9 encerrados. Permanecem protegidas as nove cópias não qualificadas e os leitores/provedores; não reabrir. Revisar conteúdo não-Node dos estágios já catalogados, começando pelos 14 exports PGlite byte-idênticos confirmados em leitura; verificar consumidores, fechamento e recuperação e consolidar eventual novo lote. Ainda não há autorização nem novo gate para exclusão. Sem cron/ativação; não reabrir ZIP, caches pausados ou 18 ambientes protegidos.",
+      "next_step": "Qualificação não-Node consolidada; 12 exports duplicados prontos (736145408 bytes estimados somente no MatteiInc01); aguardar a confirmação exata do lote 657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04. Exclusões Node encerradas; não reabrir arquivos já preservados sem nova evidência. Saneamento permanece aberto; só depois configurar prevenção. Zeus deve avançar à próxima pendência material na mesma entrega, sem pedir continue.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "mattei_node9_complete_non_node_stages_qualification",
+      "state": "awaiting_exact_pglite_deletion_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-13T17:29:46.895094+00:00"
+      "updated_at": "2026-12-14T15:07:10+00:00"
     },
     {
       "agent": "zeus",
@@ -6820,6 +6820,16 @@
       "state": "completed_validated",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-13T17:29:46.895094+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-MATTEI-PGLITE-1582048789567512739",
+      "next_step": "Confirmar somente 12 exports PGlite do pacote 657794003915ed28cd9e1b4b9d118a12724be6084b178c61ebd75e737d802c04; associar pergunta/resposta, revalidar o mesmo manifesto, executar uma vez, verificar ausência/journal, preservar provedores e medir espaço. No mesmo retorno já trazer a próxima pendência material; não pedir continue. Sem cron nem outras exclusões.",
+      "objective": "Executar apenas o lote exato de 12 cópias SQL antigas do MatteiInc01 após confirmação",
+      "source": "reports/storage-mattei-pglite-gate-1582048789567512739.md",
+      "state": "awaiting_exact_pglite_deletion_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-14T15:07:09+00:00"
     },
     {
       "agent": "zeus",
@@ -14898,5 +14908,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:20:38+00:00"
+  "updated_at": "2026-12-14T15:07:10+00:00"
 }
