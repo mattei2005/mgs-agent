@@ -6793,13 +6793,23 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-FINANCE-CONSOLIDATED-1582057731039436953",
+      "next_step": "Confirmar somente os 3 arquivos locais GAM de outubro e 9 diretórios de QA, 2501931008 bytes estimados na VPS, manifesto 6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200. Proteger cópias remotas/recovery, dados reais, testes, 17 provas e 37 vizinhos. Fechar em execução única/readback e avançar próximo assunto sem novo continue; automação permanece fora.",
+      "objective": "Executar o lote local consolidado de 3 dumps duplicados e 9 fixtures isolados após confirmação exata",
+      "source": "reports/storage-gam6-execution-and-finance-next-1582057731039436953.md",
+      "state": "awaiting_exact_consolidated_finance_cleanup_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-14T15:41:30+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "GAM local3 concluído, não reabrir. Confirmar somente as seis duplicatas locais GAM de retentativa de 13/12, manifesto a19aad34d0202eb2e5d1c9369eddf2ddcfa3406064fb2cc291c26ab440d4ec2a, 1667764224 bytes estimados na VPS; preservar dois originais locais, 3 contrapartes remotas, demais 11 dumps e recibos. Revalidar, executar uma vez e trazer próxima pendência material sem pedir continue. Sem configurar automação neste lote.",
+      "next_step": "Lote retry6 encerrado. Confirmar somente os 3 arquivos locais GAM de outubro e 9 diretórios de QA, 2501931008 bytes estimados na VPS, manifesto 6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200. Proteger cópias remotas/recovery, dados reais, testes, 17 provas e 37 vizinhos. Fechar em execução única/readback e avançar próximo assunto sem novo continue; automação permanece fora.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "awaiting_exact_gam_retry_duplicate_confirmation",
+      "state": "awaiting_exact_consolidated_finance_cleanup_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:24:25+00:00"
+      "updated_at": "2026-12-14T15:41:31+00:00"
     },
     {
       "agent": "zeus",
@@ -6814,12 +6824,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-GAM-RETRY-COPIES-1582054128815968328",
-      "next_step": "Confirmar somente as seis duplicatas locais GAM de retentativa de 13/12, manifesto a19aad34d0202eb2e5d1c9369eddf2ddcfa3406064fb2cc291c26ab440d4ec2a, 1667764224 bytes estimados na VPS; preservar dois originais locais, 3 contrapartes remotas, demais 11 dumps e recibos. Revalidar, executar uma vez e trazer próxima pendência material sem pedir continue. Sem configurar automação neste lote.",
+      "next_step": "Confirmação 1582057731039436953 à proposta 1582055765475332309; 6/6 ausentes, 12 journal, 1667739648 bytes observados na VPS. Recibo 546d0545cabf240acbbaf8b9027ac318c790e30259ea48a87cc45d8d53a69f9f; REPORT-INFRA 1582059962866340017 relido. NUNCA repetir; próximo escopo separado.",
       "objective": "Excluir apenas as seis cópias GAM repetidas de retentativas de 13/12 após autorização exata",
-      "source": "reports/storage-gam-local3-execution-and-retries-1582054128815968328.md",
-      "state": "awaiting_exact_gam_retry_duplicate_confirmation",
+      "source": "reports/storage-gam6-execution-and-finance-next-1582057731039436953.md",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T15:24:25+00:00"
+      "updated_at": "2026-12-14T15:41:30+00:00"
     },
     {
       "agent": "zeus",
@@ -7896,12 +7906,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129",
-      "next_step": "Zeus consumir resultado do gate Python silencioso; publicar pelo release guard; conferir runtime/API/browser e registrar inventário/REPORT-INFRA. Processo proc_67d007cd9f26 pertence a esta execução; não executar writer paralelo.",
+      "next_step": "Zeus aguardar proc_ed8bfc348c97. Causa comprovada: recriação do XLSX mudava timestamp ZIP/hash e IDs; teste agora reutiliza os mesmos bytes, sem relaxar assertions. Gates completos novamente pois manifesto do candidato mudou. Após PASS publicar, validar runtime/API/UI e inventariar.",
       "objective": "Receita Eggbev US-CC-EN em tráfego direto desde a data financeira 2026-12-14; preservar histórico anterior, outros países/subdomínios, gestor e totais",
       "source": "docs/finance-gam-email-automation.md",
-      "state": "candidate_validated_focused_44; stage_real_history_and_synthetic_cutover_pass; node_332_pass; full_python_gate_running; production_rule_not_yet_published",
+      "state": "isolated_fixture_failure_diagnosed_and_fixed; full_gates_rerunning; production_rule_not_published",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-14T15:22:20+00:00"
+      "updated_at": "2026-12-14T15:35:52+00:00"
     },
     {
       "agent": "zeus",
@@ -14938,5 +14948,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T15:24:25+00:00"
+  "updated_at": "2026-12-14T15:41:31+00:00"
 }

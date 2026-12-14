@@ -274,6 +274,12 @@ Confirmação `sim` à proposta `1582054071899000934`: **3 cópias locais de 05,
 
 A mesma revisão qualificou **seis cópias redundantes de retentativas de 13/12**: cinco da rodada parcial, uma da completa; dois originais locais, contrapartes no MatteiInc01, recuperação atual e 39 vizinhos preservados. Fechamento exato do audit `9742` para `9744`, 50 grupos preservados e um complementar concluído. **1.667.764.224 bytes estimados somente na VPS**, manifesto `a19aad34d0202eb2e5d1c9369eddf2ddcfa3406064fb2cc291c26ab440d4ec2a`. Gate novo, sem exclusão das seis ou automação. Pai permanece aberto.
 
+### GAM retry6 concluído e lote Financeiro consolidado — `1582057731039436953`
+
+Confirmação `sim` à proposta `1582055765475332309`: **6 arquivos ausentes e 1.667.739.648 bytes liberados somente na VPS**, 12 eventos exatos do journal; 13 outros arquivos locais, 39 vizinhos, três contrapartes e gateways preservados. Gate anterior encerrado: não reaplicar. Resultado `reports/storage-gam6-execution-and-finance-next-1582057731039436953.md`.
+
+Próxima decisão única: **3 arquivos locais GAM de outubro + 9 diretórios de bancos de teste encerrados**, na VPS, **2.501.931.008 bytes estimados**. Os dumps GAM idênticos ainda existem no MatteiInc01 e foram relidos; ausências de backups da etapa completa reconciliadas com a exclusão autorizada `1579219255298367491`, sem inferir perda de recuperação. As 9 pastas de QA não são bancos de produção; somente os estados históricos artificiais sairiam, testes/docs/recibos protegidos. Manifesto `6c96f37c2a2762321fc7f8365b9b09793209fb704005545903ce20078000d200`. Não reaproveitar autorização das seis, manter automação desativada e pai aberto.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
