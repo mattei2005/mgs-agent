@@ -10279,12 +10279,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1582130946629574799",
-      "next_step": "Consumir somente batches deste request usando o plano verificado em data/ares/creative-ops/executions/intake-1582130946629574799; confirmar estoques/ACK/originais e publicar mapa na thread de origem",
+      "next_step": "Na sessão do job existente, revalidar fire, tick, lock e manifesto do mesmo request; reutilizar plano e QA. O adaptador adopt_canonical.py BATCH_EXATO no diretório do plano é exclusivo da sessão canônica comprovada. Auditar originais por ID após manutenção e publicar mapa auditado na origem, sem repetir partes.",
       "objective": "Tratar e arquivar 70 JPG SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
       "source": "data/ares/creative-ops/executions/intake-1582130946629574799/plan.json",
-      "state": "request a68b966de8fc149b9ee7c31b000d33f4 registrado e relido; plano por 70 ids congelado e qa e limpeza local verificadas; execução canônica em curso; 5 sherpa com corpo e cta em pt, sem editar",
+      "state": "request a68b966de8fc149b9ee7c31b000d33f4 congelado (70); 5aed997fc963342f20ad8a9db96bcc2b complete canônico e estoque para 4; raw desses 4 ainda no legacy temporário na leitura após complete; saldo 66 sem complete. foreground terminou na fronteira ao comprovar fire_claim ativo. cinco sherpa têm corpo e cta pt, arte intacta.",
       "thread_id": "1582130946629574799",
-      "updated_at": "2026-12-14T20:34:33+00:00"
+      "updated_at": "2026-12-14T20:44:26+00:00"
     },
     {
       "agent": "ares",
@@ -15038,5 +15038,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T20:34:33+00:00"
+  "updated_at": "2026-12-14T20:44:26+00:00"
 }
