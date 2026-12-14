@@ -290,6 +290,10 @@ Próximo lote: **6 diretórios de bancos de QA isolados de Eggbev Direct**, 6.29
 
 `Sim` à proposta `1582073400732418209`: **6 pastas / 6.292 nós ausentes, 12 registros de journal e 1.338.056.704 bytes liberados na VPS.** 10 provas, 19 vizinhos e gateways preservados. `reports/storage-eggbev-qa-execution-1582101416787443794.md` supersede o gate anterior; não reaplicar. Readback do recorte Financeiro: 15 pastas dos dois lotes ausentes, nenhuma nova pasta nas três classes auditadas em `candidate/private`, dez cópias GAM ainda mantidas. A limpeza geral não é inferida; reconciliar exceções e validar prevenção por produtor sem exclusão. Automação desativada, nenhuma confirmação nova para este passo técnico.
 
+### Estoque conhecido reconciliado e simulação executada — `1582102404466221219`
+
+`reports/storage-residual-reconciliation-1582102404466221219.md`: sem novo lote qualificado, 18 ambientes e 20 acervos com decisões de preservação, cinco classes de cache fora do escopo. GAM: sete cópias na janela, uma recuperação atual e duas sem contraparte remota (ausências reconciliadas com exclusões autorizadas); preservadas as dez. Simulação não destrutiva real mais seis testes passaram com zero elegíveis. A rodada de saneamento do estoque conhecido está reconciliada; não reabrir sem mudança material. Próximo passo técnico é preparar o pacote de prevenção por produtor, em simulação e com canário/rollback antes do gate próprio; não implantar o pacote histórico supersedido. Sem nova exclusão, implantação, cron ou aprovação de ativação.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

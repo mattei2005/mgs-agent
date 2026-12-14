@@ -80139,6 +80139,23 @@
       "vps_observed_bytes": 1338056704,
       "result_sha256": "d0bfd4495f1fbbb70e60b218ba1a061980341efaa970d784445f6384096da0be",
       "residual_scan_sha256": "02d4718381424424f3daf9f31967fb5c308d4d44d25e7877019b10aa6bc9c68e"
+    },
+    {
+      "id": "STORAGE-RESIDUAL-RECONCILIATION-1582102404466221219",
+      "agent": "zeus",
+      "status": "completed_validated",
+      "type": "known_stock_reconciliation_and_non_mutating_preview",
+      "report_infra_message_id": "1582103391906037913",
+      "report_readback": true,
+      "trigger_message_id": "1582102404466221219",
+      "thread_id": "1578246901164150859",
+      "automatic_cleanup": false,
+      "simulated_policy_tests": 6,
+      "eligible_now": 0,
+      "residual_result_sha256": "de5fc84dd5b277f0995aad0bcaa0675245fc19c1bee7d455371d79247c14e195",
+      "reconciled_absences_result_sha256": "773e958c6e765dd970c28dc751d2a83f691fdd6647b5f7ccb85bc766170e667e",
+      "source": "reports/storage-residual-reconciliation-1582102404466221219.md",
+      "updated_at": "2026-12-14T18:34:03.575774+00:00"
     }
   ],
   "profile_skill_references": [
