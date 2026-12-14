@@ -10279,12 +10279,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1582130946629574799",
-      "next_step": "Deixar a sessão canônica comprovadamente ativa consumir o batch atual e imediatamente o saldo do mesmo request. Auditar originais e estoque novamente após manutenção, sem publicar nomes de fontes ainda pendentes. Validar auditoria/mapa integral e publicar na thread 1582130946629574799 sem duplicar partes.",
-      "objective": "Tratar e arquivar 70 imagens SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
-      "source": "data/ares/creative-ops/executions/intake-1582130946629574799/partial-audit-0-2976056.json",
-      "state": "request a68b966de8fc149b9ee7c31b000d33f4: 70 fontes com qa local; 8 cópias e pares de arquivo no estoque com ack/bytes/sanitizador auditados, 8 originais nativos ainda no staging no snapshot verificado. outros 4 em batch canônico ativo; 58 ainda na entrada. última transição registrou 403 isolado na manutenção, inventário atual e destino da sa devolveram http 200, rotina canônica prosseguiu com mesmo plano; não forçar acl/replay. cinco sherpa com corpo e cta pt. nenhum mapa parcial foi publicado porque ainda não houve prova nativa permanente nesse snapshot.",
+      "next_step": "O mesmo executor canônico continua; não iniciar writer concorrente. Revalidar a lane e o batch pelo estado atual e, na retomada, completar somente a camada pendente. Auditoria integral e publicação humana na thread de origem ficam separadas.",
+      "objective": "Tratar e arquivar 70 JPG SHEIN US EN no IMG/01_READY comum, preservando RAW por ID",
+      "source": "data/ares/creative-ops/executions/intake-1582130946629574799/cron-progress.json",
+      "state": "403 na transição anterior superado sem reprocessar. 20/70 com complete e estoque verificado; 12 com recibos de preservação/consolidação nativa; 50 sem complete. batch ativo: d66f715bef14b966e3641b50f71364e0: claimed. o mapa técnico por batch não substitui entrega humana; nenhuma publicação feita nesta rotina. cinco peças sherpa têm corpo/cta pt conforme o plano.",
       "thread_id": "1582130946629574799",
-      "updated_at": "2026-12-14T20:59:14+00:00"
+      "updated_at": "2026-12-14T21:29:48+00:00"
     },
     {
       "agent": "ares",
@@ -15038,5 +15038,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-14T20:59:14+00:00"
+  "updated_at": "2026-12-14T21:29:48+00:00"
 }
