@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-15T10:19:39-05:00",
+    "updated_at": "2026-12-15T10:32:03-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1555,8 +1555,45 @@
         "pilot_scope": "Rodolfo preenche o formulário para um único SMS ao próprio número; sem abertura pública ou mudança de copy.",
         "pilot_preflight": "Remetente na conta, artigo HTTP 200 e mensagem de exemplo em inglês avaliada como SMS (1 crédito estimado, zero avisos/erros). Sem destinatário, disparo ou comprovação do programa atual.",
         "pilot_report_infra_status": "sent_verified",
-        "pilot_report_infra_message_id": "1582418112936939561"
+        "pilot_report_infra_message_id": "1582418112936939561",
+        "superseded_for_private_pilot_by": "zeus-eggbev-private-sms-pilot-1582419062275973224"
       }
+    },
+    {
+      "id": "zeus-eggbev-private-sms-pilot-1582419062275973224",
+      "agent": "zeus",
+      "type": "one_shot_wordpress_admin_sms_pilot",
+      "status": "private_ready_waiting_for_operator",
+      "request_message_ids": ["1582417722036326423", "1582419062275973224"],
+      "thread_id": "1582148778738061353",
+      "host": "MatteiInc01 and Zeus VPS",
+      "url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-pilot",
+      "paths": ["plugins/mgs-eggbev-sms-pilot/", "scripts/eggbev-sms-private-pilot.py", "scripts/eggbev-sms-pilot-bridge.py", "tests/test_eggbev_sms_private_pilot.py", "tests/eggbev-sms-private-pilot-native.php"],
+      "unit": "mgs-eggbev-sms-private-pilot-1582419062275973224.service",
+      "wordpress_option": "mgs_eggbev_sms_private_pilot_1582419062275973224",
+      "expires_unix": 1797351705,
+      "plugin_sha256": "8f02f71bb0c074c36da5ecc7a8b558b69a110fa59b1e466fca9f74cdd0469f89",
+      "worker_sha256": "41454bf955171ef6efd4e7e1113b0820edb2e92a17ddc8a2c7df48e2579c4376",
+      "rollback": "Parar a unidade transitória, encerrar a opção sem destinatário se ainda não reclamada, desativar somente mgs-eggbev-sms-pilot. Snapshot em MatteiInc01:/home/runcloud/backups/eggbev-private-sms-1582419062275973224-v2/active-plugins.before.json. Desfecho ambíguo não autoriza reenvio.",
+      "validation": "Formulário privado vinculado ao administrador existente escolhido, no máximo 1 SMS, sem captura pública, alterações de copy ou novas credenciais. Navegador 360/1366 testado com POST interceptado; transação nativa revertida e quatro testes de contrato do worker. Worker rodando, opção pronta, sem recibo de envio; visitante anônimo bloqueado. Suporte atual e histórico da marca sustentam só o piloto, não lançamento público.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582421449212297251"
+    },
+    {
+      "id": "zeus-eggbev-terms-sms-1582423692304973828",
+      "agent": "zeus",
+      "type": "scoped_wordpress_terms_copy_update",
+      "status": "public_validated",
+      "request_message_id": "1582423692304973828",
+      "thread_id": "1582148778738061353",
+      "host": "MatteiInc01",
+      "url": "https://eggbev.com/terms-of-service/#sms-terms",
+      "post_id": 2961,
+      "wordpress_content_sha256": "c6d3d685711c650524555fd7b0f8d3b6c454a9228af7a267c7979d97aae7fa44",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-terms-sms-1582423692304973828/wordpress-before.json",
+      "validation": "Somente dois parágrafos de U.S. SMS Terms; pedido expresso, uma mensagem com o artigo, sem condicionar acesso. Readback WP e HTTP público; cache só do URL dos Termos. Política de Privacidade, versões da quiz e plugins intactos. Sem mudança no provedor ou disparo público.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582424357882560562"
     },
     {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
@@ -3731,6 +3768,18 @@
       "recovery_notice_GET_verified": "1581033112899559475",
       "validation": "78 tests passed plus exact live-check fixture; rollback untracked and byte-identical; six reviewed artifact hashes on origin/main match; natural monitor 14:41 ET zero failures, both Discord embeds GET verified, and canonical skill equals mirror. Scoped read-only observer returned OK; queue transition remains with supervisor.",
       "status": "native_recovery_verified_pending_supervisor_transition"
+    },
+    {
+      "id": "autopush-local-pilot-guard-50ebcee71c184456105ee2c3",
+      "agent": "zeus",
+      "type": "automation_recovery_exact_local_pilot_exclusion",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1582422273934233771",
+      "source_install_report_id": "1582421449212297251",
+      "paths": [".gitignore", "scripts/mgs_autopush_rollback_continuity.py", "tests/test_auto_commit_empty_index.py", "tests/test_autopush_rollback_continuity.py", "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"],
+      "receipt_directory": "/root/.hermes/shared/automation-continuity/runs/50ebcee71c184456105ee2c3",
+      "correction": "Exclude only the three untracked files of the bound one-shot SMS pilot. Protected local backup, original bytes, active worker, sensitive-name guard and native watcher preserved.",
+      "status": "local_correction_pending_native_push_and_discord_readback"
     },
     {
       "ack_id": "1c-Qiakb8qlQNnL5q42IrgwevMmUe6lTv",
@@ -80575,6 +80624,34 @@
       "updated_at": "2026-12-15T15:24:04+00:00"
     },
     {
+      "id": "STORAGE-DAILY-GAM-1582420351898619915",
+      "agent": "zeus",
+      "status": "awaiting_exact_critical_confirmation",
+      "type": "staged_daily_retention_gate",
+      "trigger_message_id": "1582420351898619915",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-daily-activation-gate-1582420351898619915.md",
+      "manifest_path": "/root/.hermes/profiles/zeus/artifacts/storage-daily-1582420351898619915-final/activation-manifest-v3.json",
+      "manifest_sha256": "8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1",
+      "checks_passed": 96,
+      "local_copies_reviewed": 11,
+      "remote_verified": 8,
+      "initial_candidate_count": 1,
+      "initial_candidate_run": "20261208T080318-0500",
+      "initial_candidate_allocated_bytes": 268775424,
+      "deployment_allowlist_count": 6,
+      "existing_cron_bodies_in_proposal": 2,
+      "new_cron_jobs": 0,
+      "installed": false,
+      "automatic_cleanup": false,
+      "deletions": 0,
+      "rollback_tested": true,
+      "procedure_updated": "vps-maintenance-and-backup-governance/references/producer-retention-sidecar.md: live provider recheck after classification, inert effects and unchanged fingerprints",
+      "report_infra_message_id": "1582423173947858975",
+      "report_infra_readback": true,
+      "updated_at": "2026-12-15T15:42:03+00:00"
+    },
+    {
       "id": "shein-status-1582193819439468616",
       "agent": "ares",
       "type": "campaign_status_one_shot",
@@ -84323,6 +84400,16 @@
       "path": "/root/mgs-agent/scripts/dtr-sb-restricted-sync.sh",
       "size_bytes": 1045,
       "modified_at": "2026-07-11T12:12:40-04:00"
+    },
+    {
+      "path": "/root/mgs-agent/scripts/eggbev-sms-pilot-bridge.py",
+      "size_bytes": 1123,
+      "modified_at": "2026-12-15T10:32:04-05:00"
+    },
+    {
+      "path": "/root/mgs-agent/scripts/eggbev-sms-private-pilot.py",
+      "size_bytes": 6284,
+      "modified_at": "2026-12-15T10:32:04-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/ensure-hermes-local-patches.sh",
@@ -88604,15 +88691,15 @@
   "data_files": [
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
-      "size_bytes": 1311715,
-      "md5": "ce9a2298bf5217c7a6429eb033803be2",
-      "modified_at": "2026-12-15T10:11:06-05:00"
+      "size_bytes": 1311289,
+      "md5": "a0498bfc505a29b2bdc658565155fae6",
+      "modified_at": "2026-12-15T10:29:24-05:00"
     },
     {
       "path": "/root/mgs-agent/data/alerts-infra-failed-alert-resolver-state.json",
       "size_bytes": 218858,
-      "md5": "39da6e19aa26e0c72f4979d4f8c1f377",
-      "modified_at": "2026-12-15T10:18:14-05:00"
+      "md5": "bb0cf4976d5559dd654bd75286c26344",
+      "modified_at": "2026-12-15T10:28:20-05:00"
     },
     {
       "path": "/root/mgs-agent/data/ares-discord-long-response-20261015.json",
@@ -88641,8 +88728,8 @@
     {
       "path": "/root/mgs-agent/data/auto-push-monitor.json",
       "size_bytes": 3208,
-      "md5": "ff569090d289ed641239c50da421c032",
-      "modified_at": "2026-12-15T10:11:08-05:00"
+      "md5": "459ce4b2b1b1a985943eed9f4dce9e5d",
+      "modified_at": "2026-12-15T10:26:09-05:00"
     },
     {
       "path": "/root/mgs-agent/data/b011-dtr-link-monitor-state.before-clean-20260704-071749.json",
@@ -88707,8 +88794,8 @@
     {
       "path": "/root/mgs-agent/data/cron-stale-logs-state.json",
       "size_bytes": 3750,
-      "md5": "6ec17839f69fe87296161910f9e22e67",
-      "modified_at": "2026-12-15T10:15:08-05:00"
+      "md5": "17da975ce723d7aa609a649fbaa7dfff",
+      "modified_at": "2026-12-15T10:30:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/devday-2026-pilot-inventory.json",
@@ -89013,8 +89100,8 @@
     {
       "path": "/root/mgs-agent/data/hermes-memory-capacity-state.json",
       "size_bytes": 7190,
-      "md5": "712b1091dcac0ac6f4619ef65cc50238",
-      "modified_at": "2026-12-15T10:14:03-05:00"
+      "md5": "a51d3dffc9509d36b5733661c3639605",
+      "modified_at": "2026-12-15T10:24:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-mgs-patch-watchdog-state.json",
@@ -89025,20 +89112,20 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-state.json",
       "size_bytes": 95276,
-      "md5": "4d9e93c34e74de35d75ff3e5808872d6",
-      "modified_at": "2026-12-15T10:20:02-05:00"
+      "md5": "cd2a22a01c0f8692726d67b7f00de955",
+      "modified_at": "2026-12-15T10:30:05-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 155398,
-      "md5": "5b66250c580cea25cdd89eca2763460d",
-      "modified_at": "2026-12-15T10:20:02-05:00"
+      "md5": "e48c095eb0bdda77ef377e81a4aeccc0",
+      "modified_at": "2026-12-15T10:32:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
-      "size_bytes": 357,
-      "md5": "287127825f65947c600b45deef102fb0",
-      "modified_at": "2026-12-15T10:20:01-05:00"
+      "size_bytes": 358,
+      "md5": "d47ebaa6131fd5651f3b7fcb82904f44",
+      "modified_at": "2026-12-15T10:32:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -89090,9 +89177,9 @@
     },
     {
       "path": "/root/mgs-agent/data/honcho-billing-watch-state.json",
-      "size_bytes": 829,
-      "md5": "16b04fbbda35c578ca71311f686c9055",
-      "modified_at": "2026-12-15T10:19:19-05:00"
+      "size_bytes": 830,
+      "md5": "e2b45b0f7312a6dd8edf476390d6bf9c",
+      "modified_at": "2026-12-15T10:32:18-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-health-state.json",
@@ -89132,9 +89219,9 @@
     },
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
-      "size_bytes": 4318436,
-      "md5": "573e54b9436ef153eab7c50e7f19faa7",
-      "modified_at": "2026-12-15T10:19:37-05:00"
+      "size_bytes": 4320681,
+      "md5": "3ddd214c1d4fae19dc5c6accc19b087c",
+      "modified_at": "2026-12-15T10:31:44-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -89168,9 +89255,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14377,
-      "md5": "be56a5b63e8c8532137fc9b6a23649b3",
-      "modified_at": "2026-12-15T10:19:54-05:00"
+      "size_bytes": 14385,
+      "md5": "966a460103aae4d4794562377aa56027",
+      "modified_at": "2026-12-15T10:31:54-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -89199,8 +89286,8 @@
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.json",
       "size_bytes": 102517,
-      "md5": "cd949b6bb3fd77815a74d5b1dd796457",
-      "modified_at": "2026-12-15T10:18:45-05:00"
+      "md5": "8512cfb9d3652664d721ad0d507a7e62",
+      "modified_at": "2026-12-15T10:30:49-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.pre-fix-20260629-162448.json",
@@ -89283,8 +89370,8 @@
     {
       "path": "/root/mgs-agent/data/mgs-dr-sla-alert-state.json",
       "size_bytes": 396,
-      "md5": "3e0f751076a064668f712b22b47c08a5",
-      "modified_at": "2026-12-15T10:00:14-05:00"
+      "md5": "c507a620fe812e3df6deb53aad9dc50a",
+      "modified_at": "2026-12-15T10:30:14-05:00"
     },
     {
       "path": "/root/mgs-agent/data/mgs-global-page-ignore-list.json",
@@ -89656,7 +89743,7 @@
       "path": "/root/mgs-agent/data/pending-reports-state.json",
       "size_bytes": 3378,
       "md5": "53529ce15b55d2395574004e457e71d8",
-      "modified_at": "2026-12-15T10:07:07-05:00"
+      "modified_at": "2026-12-15T10:22:08-05:00"
     },
     {
       "path": "/root/mgs-agent/data/post-p1-54241.json",
@@ -89745,8 +89832,8 @@
     {
       "path": "/root/mgs-agent/data/sb-messenger-token-invalid-monitor.json",
       "size_bytes": 211282,
-      "md5": "c2b7e0f91c4935f9b87998c7fc70fdd1",
-      "modified_at": "2026-12-15T10:12:16-05:00"
+      "md5": "32970bfe6acfffb7c3b45d33b95a7d9e",
+      "modified_at": "2026-12-15T10:27:13-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-restricted-pages-monitor.json",
@@ -89763,8 +89850,8 @@
     {
       "path": "/root/mgs-agent/data/sb-restricted-transition-state.json",
       "size_bytes": 1222669,
-      "md5": "9c72f484a0178e60cdfbc177f8525d74",
-      "modified_at": "2026-12-15T10:14:19-05:00"
+      "md5": "ab681ff0dd8488eebd86fffae9c82421",
+      "modified_at": "2026-12-15T10:29:20-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-utility-candidate-approval-config.json",
@@ -89836,7 +89923,7 @@
       "path": "/root/mgs-agent/data/service-restart-state.json",
       "size_bytes": 1785,
       "md5": "41493cea9b1add28c6c18e60f1a7e588",
-      "modified_at": "2026-12-15T10:16:02-05:00"
+      "modified_at": "2026-12-15T10:31:03-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sites.json",
@@ -89846,9 +89933,9 @@
     },
     {
       "path": "/root/mgs-agent/data/sms-funnel-balance-state.json",
-      "size_bytes": 20272,
-      "md5": "679dda7237b1f18807c639f831a3c00a",
-      "modified_at": "2026-12-15T09:24:06-05:00"
+      "size_bytes": 20416,
+      "md5": "c335a72cb87b475dcc5d5941a5783fd9",
+      "modified_at": "2026-12-15T10:24:05-05:00"
     },
     {
       "path": "/root/mgs-agent/data/tool-loops-state.json",
@@ -89882,9 +89969,9 @@
     },
     {
       "path": "/root/mgs-agent/data/vps-health-state.json",
-      "size_bytes": 3928,
-      "md5": "cb11bac2cb5baf4a8e69e887c470a470",
-      "modified_at": "2026-12-15T10:20:08-05:00"
+      "size_bytes": 3934,
+      "md5": "5fddb4a4d4f43086ce57c7faf343d65e",
+      "modified_at": "2026-12-15T10:30:16-05:00"
     },
     {
       "path": "/root/mgs-agent/data/vps-hermes-update-20260919-cleanup-targets.json",
@@ -89907,8 +89994,8 @@
     {
       "path": "/root/mgs-agent/data/yoast-health-eggbev-snapshots.json",
       "size_bytes": 33172,
-      "md5": "cb5de66501eaa681e7fda2a1c512cbb6",
-      "modified_at": "2026-12-14T10:23:09-05:00"
+      "md5": "169cfbdc385d1cb3b149528b53bb1bdb",
+      "modified_at": "2026-12-15T10:23:09-05:00"
     },
     {
       "path": "/root/mgs-agent/data/yoast-readability-eggbev-snapshots.json",
@@ -89918,9 +90005,9 @@
     },
     {
       "path": "/root/mgs-agent/data/zeus-learning-origin-state.json",
-      "size_bytes": 84438,
-      "md5": "645afcc90b0d5344303d1f2575c63fe2",
-      "modified_at": "2026-12-15T10:19:38-05:00"
+      "size_bytes": 84884,
+      "md5": "07864e2c4ee3fe0b47476fcc26ca306d",
+      "modified_at": "2026-12-15T10:31:46-05:00"
     },
     {
       "path": "/root/mgs-agent/data/zeus-startup-promotion-fix-state.json",

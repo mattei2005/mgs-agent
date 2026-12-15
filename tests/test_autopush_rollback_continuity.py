@@ -80,6 +80,35 @@ class RollbackObservationTests(unittest.TestCase):
                 self.assertFalse(self.observe()['verified'])
                 self.receipt[key] = old
 
+    def test_local_pilot_occurrence_closes_only_with_its_full_scope_and_readback(self):
+        from mgs_automation_continuity import Queue  # pyright: ignore[reportMissingImports]
+        from mgs_automation_supervisor import drive  # pyright: ignore[reportMissingImports]
+        self.receipt.update(operation_key=mod.PILOT_KEY, alert_id=mod.PILOT_ALERT,
+                            validated_artifact_hashes={p: 'fixture' for p in mod.PILOT_ARTIFACTS},
+                            local_pilot_hashes={p: 'fixture' for p in mod.PILOT_FILES})
+        def observe(reader):
+            self.save()
+            return mod.observation(base=self.base, root=self.base, queue_path=None,
+                                   now=self.now, key=mod.PILOT_KEY, reader=reader)
+        def missing_notice(*_):
+            raise ValueError('GET unavailable')
+        self.assertFalse(observe(missing_notice)['verified'])
+        real_scope = self.receipt['local_pilot_hashes'].copy()
+        self.receipt['local_pilot_hashes'].pop(mod.PILOT_FILES[0])
+        self.assertFalse(observe(lambda *_: {'GET': True})['verified'])
+        self.receipt['local_pilot_hashes'] = real_scope
+        verified = observe(lambda *_: {'GET': True})
+        self.assertTrue(verified['verified'])
+        q = Queue(self.base / 'pilot.sqlite3')
+        self.addCleanup(q.db.close)
+        row = q.enqueue(verified['target'], verified['source'], 'alert_unresolved', now=self.now - 1)
+        q.db.execute('UPDATE requests SET key=? WHERE key=?', (mod.PILOT_KEY, row['key']))
+        def no_runner(*_):
+            self.fail('Business replay forbidden')
+        drive(q, {verified['target']: verified}, no_runner, lambda: False, lambda s: False,
+              lambda *_: None, now=self.now, max_jobs=0)
+        self.assertEqual(q.get(mod.PILOT_KEY)['state'], 'completed_validated')
+
     def test_stale_failed_future_monitor(self):
         for stamp, failures in [('2026-11-20T19:56:01Z', 0), ('2026-11-20T20:06:00Z', 1), ('2026-11-21T20:06:00Z', 0)]:
             self.state.update(last_check=stamp, consecutive_failures=failures)

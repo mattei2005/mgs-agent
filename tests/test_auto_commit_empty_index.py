@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WATCHER = ROOT / "scripts/auto-commit-watcher.sh"
 EGGBEV_ROLLBACK = ('data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/'
                    'zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py')
+LOCAL_SMS_PILOT = ('scripts/eggbev-sms-private-pilot.py',
+                   'tests/eggbev-sms-private-pilot-native.php',
+                   'tests/test_eggbev_sms_private_pilot.py')
 
 
 class EmptyIndexWatcherTests(unittest.TestCase):
@@ -105,6 +108,33 @@ exec {self.real_git} "$@"
         p.write_text('sibling fixture')
         text = self.run_until('sensitive: ' + EGGBEV_ROLLBACK + '.copy')
         self.assertIn('BLOQUEADO:', text)
+        self.assertEqual(self.git('rev-parse', 'HEAD'), self.initial)
+        self.assertEqual(self.git('diff', '--cached', '--name-only'), '')
+
+    def test_bound_sms_pilot_stays_local_and_normal_source_commits(self):
+        self.env['MGS_AUTOCOMMIT_MAX_FILE_BYTES'] = '99000000'
+        (self.repo / '.gitignore').write_text((ROOT / '.gitignore').read_text())
+        for name in LOCAL_SMS_PILOT:
+            p = self.repo / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text('bound pilot fixture')
+        (self.repo / 'normal.txt').write_text('normal fixture')
+        self.run_until('Commit OK:')
+        self.assertIn('normal.txt', self.git('ls-files'))
+        for name in LOCAL_SMS_PILOT:
+            self.assertEqual((self.repo / name).read_text(), 'bound pilot fixture')
+            self.assertEqual(self.git('ls-files', '--', name), '')
+
+    def test_bound_sms_pilot_sibling_and_auth_dump_still_block(self):
+        (self.repo / '.gitignore').write_text((ROOT / '.gitignore').read_text())
+        sibling = LOCAL_SMS_PILOT[0] + '.copy'
+        dump = 'scripts/eggbev-sms-token.json'
+        for name in (sibling, dump):
+            p = self.repo / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text('synthetic fixture')
+        text = self.run_until('sensitive: ' + dump)
+        self.assertIn('sensitive: ' + sibling, text)
         self.assertEqual(self.git('rev-parse', 'HEAD'), self.initial)
         self.assertEqual(self.git('diff', '--cached', '--name-only'), '')
 

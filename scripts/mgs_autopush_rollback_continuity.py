@@ -23,10 +23,18 @@ EGGBEV_ALERT = '1581029349501435937'
 EGGBEV_MONITOR_SLOT = '2026-12-11T14:41:00-05:00'
 EGGBEV_ROLLBACK = ('data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/'
                    'zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py')
+PILOT_KEY = '50ebcee71c184456105ee2c3'
+PILOT_ALERT = '1582422273934233771'
+PILOT_FILES = ('scripts/eggbev-sms-private-pilot.py',
+               'tests/eggbev-sms-private-pilot-native.php',
+               'tests/test_eggbev_sms_private_pilot.py')
+PILOT_ARTIFACTS = {'.gitignore', 'tests/test_auto_commit_empty_index.py',
+                   'scripts/mgs_autopush_rollback_continuity.py', 'tests/test_autopush_rollback_continuity.py'}
 RECOVERIES = {
     KEY: (ALERT, ROLLBACK, '0022cbd3973d0cab0b86cfde7e5ed3c877f7a3f62dd4637706c2dcdf647d2567'),
     EGGBEV_KEY: (EGGBEV_ALERT, EGGBEV_ROLLBACK,
                  'b94c06ac0f7077b0e706bfcd4346956eaaf5763a28c512ccb421478fda04b51e'),
+    PILOT_KEY: (PILOT_ALERT, None, None),
 }
 
 
@@ -55,6 +63,8 @@ def eggbev_notice_id(request, collection, source_at):
 
 def live_check(base, receipt, *, key=KEY):
     from mgs_alert_transport import request, collection_url
+    if key == PILOT_KEY:
+        return pilot_live_check(base, receipt, request, collection_url('1498132022634483894'))
     alert, rollback, expected_rollback_hash = RECOVERIES[key]
     commit = receipt['native_retry_commit']
     if not re.fullmatch(r'[a-f0-9]{40}', commit):
@@ -133,6 +143,75 @@ def live_check(base, receipt, *, key=KEY):
             'report_infra_get_verified': receipt['report_infra_message_id']}
 
 
+def pilot_live_check(base, receipt, request, collection):
+    def git(*args):
+        return subprocess.check_output(['git', '--no-optional-locks', '-C', str(base), *args], timeout=25)
+
+    def message(message_id, title, color=None):
+        if not re.fullmatch(r'\d{17,20}', message_id):
+            raise ValueError('Invalid delivery identity')
+        msg = request('GET', f'{collection}/{message_id}')
+        embeds = msg.get('embeds') or []
+        if (str(msg.get('id')) != message_id or str(msg.get('channel_id')) != collection.split('/')[-2]
+                or str(msg.get('author', {}).get('id')) != '1496296175014252634'
+                or msg.get('content') != '' or msg.get('mentions') or len(embeds) != 1
+                or embeds[0].get('title') != title or (color is not None and embeds[0].get('color') != color)):
+            raise ValueError('Unexpected Discord GET')
+        return msg, {f['name']: f['value'] for f in embeds[0].get('fields', [])}
+
+    if subprocess.check_output(['systemctl', 'is-active', 'mgs-autocommit.service'], timeout=10).strip() != b'active':
+        raise ValueError('Native watcher inactive')
+    if (base / '.git/index.lock').exists():
+        raise ValueError('Git index occupied')
+    source, failure = message(PILOT_ALERT, 'Auto-push falhando', 15158332)
+    source_at = datetime.fromisoformat(source['timestamp']).timestamp()
+    if ('auto-commit bloqueado por guardrail sensível' not in failure.get('Último erro', '')
+            or receipt['recovery_not_before'] < source_at):
+        raise ValueError('Wrong original alert')
+    commit = receipt['native_retry_commit']
+    remote = git('ls-remote', 'origin', 'refs/heads/main').decode().split()[0]
+    if any(not re.fullmatch(r'[0-9a-f]{40}', value) for value in (commit, remote)):
+        raise ValueError('Invalid Git identity')
+    git('merge-base', '--is-ancestor', commit, remote)
+    previous = git('show', f'{commit}^:.gitignore').splitlines()
+    corrected = git('show', f'{commit}:.gitignore').splitlines()
+    for path, expected in receipt['local_pilot_hashes'].items():
+        rule = ('/' + path).encode()
+        if (rule in previous or corrected.count(rule) != 1 or git('ls-files', '--', path)
+                or git('ls-tree', '--name-only', remote, '--', path)
+                or hashlib.sha256((base / path).read_bytes()).hexdigest() != expected):
+            raise ValueError('Local pilot scope drift or publication')
+        git('check-ignore', '-q', '--', path)
+    for path, expected in receipt['validated_artifact_hashes'].items():
+        if any(hashlib.sha256(content).hexdigest() != expected for content in
+               ((base / path).read_bytes(), git('show', f'{remote}:{path}'))):
+            raise ValueError('Reviewed artifact drift')
+    def recent_log(name):
+        with (base / 'logs' / name).open('rb') as stream:
+            size = stream.seek(0, 2)
+            stream.seek(max(0, size - 2_000_000))
+            return stream.read().decode(errors='replace')
+
+    if f'[main {commit[:10]}]' not in recent_log('auto-commit-watcher.log'):
+        raise ValueError('Native commit missing')
+    pushes = dict((short, stamp) for stamp, short in re.findall(
+        r'^\[([^]]+)\] auto-push OK commit=([0-9a-f]{10}) branch=main$', recent_log('auto-push.log'), re.M))
+    if datetime.fromisoformat(pushes[commit[:10]]).timestamp() < receipt['recovery_not_before']:
+        raise ValueError('Native push predates correction')
+    notice, fields = message(receipt['recovery_notice_id'], 'Auto-push restabelecido', 3066993)
+    seen = fields['Último commit OK'].strip('`')
+    if (seen not in pushes or fields['Horário'] != pushes[seen]
+            or datetime.fromisoformat(notice['timestamp']).timestamp() < datetime.fromisoformat(pushes[seen]).timestamp()):
+        raise ValueError('Notice does not match a native push')
+    git('merge-base', '--is-ancestor', commit, seen)
+    git('merge-base', '--is-ancestor', seen, remote)
+    report, fields = message(receipt['report_infra_message_id'], 'REPORT-INFRA — modificada')
+    if PILOT_KEY not in fields.get('Evidência', '') or datetime.fromisoformat(report['timestamp']).timestamp() < source_at:
+        raise ValueError('Wrong infrastructure report')
+    return {'remote_main': remote, 'native_retry_commit': commit,
+            'recovery_notice_get_verified': notice['id'], 'report_infra_get_verified': report['id']}
+
+
 def observation(base=BASE, root=None, queue_path=DB, reader=None, now=None, *, key=KEY):
     if key not in RECOVERIES:
         return None
@@ -157,8 +236,10 @@ def observation(base=BASE, root=None, queue_path=DB, reader=None, now=None, *, k
         receipt = json.loads(path.read_text())
         if (receipt.get('operation_key'), receipt.get('alert_id'), receipt.get('authority_message_id'), receipt.get('status')) != (key, alert, '1569193434189668453', 'recovered_waiting_supervisor_validation'):
             raise ValueError('Uncertified occurrence')
-        if set(receipt.get('validated_artifact_hashes', {})) != ARTIFACTS:
+        if set(receipt.get('validated_artifact_hashes', {})) != (PILOT_ARTIFACTS if key == PILOT_KEY else ARTIFACTS):
             raise ValueError('Incomplete reviewed artifact set')
+        if key == PILOT_KEY and set(receipt.get('local_pilot_hashes', {})) != set(PILOT_FILES):
+            raise ValueError('Wrong local pilot scope')
         state_path = base / 'data/auto-push-monitor.json'
         before = state_path.read_bytes()
         state = json.loads(before)

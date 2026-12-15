@@ -6823,6 +6823,16 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-DAILY-GAM-1582420351898619915",
+      "next_step": "Aguardar OK exato do manifesto 8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1. Reler proposta e confirmação nativas; revalidar alvo, aplicar sob fase inicial restrita à cópia de 08/12 e validar ausência/recuperação; só então habilitar recorrência e conferir cron, monitor e preservação. Nenhuma escrita de produção até o OK.",
+      "objective": "Ativar prevenção diária delimitada aos backups locais GAM com canário inicial e reversão",
+      "source": "reports/storage-daily-activation-gate-1582420351898619915.md",
+      "state": "awaiting_exact_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-15T15:42:03+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-DB-PROTECTION-1579309749172707339",
       "next_step": "Proteçãohistórica47/47 validada;47restores e47originais aposentadosposteriormente sob1579477534310006846.47dumpsremotos+47ciphertextsprotegidos/rehashPASS,provas/GPGretidos.Não reexportar/recriar;restauração/descartebackup requer outro gateexato.",
       "objective": "Preservarprova deproteção dos47bancos e retenção dosbackups.",
@@ -6874,12 +6884,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Observação única concluída e publicada em 1582415304883970049: 11 cópias locais, oito réplicas remotas verificadas, uma cópia de 08/12 em revisão, zero exclusões. Preparar pacote GAM local com rollback e confirmação separada; nenhum job de exclusão nem observador sucessor ativo.",
+      "next_step": "Pacote GAM local com 96 verificações, ensaio real sem exclusão e rollback pronto: reports/storage-daily-activation-gate-1582420351898619915.md. Aguardar confirmação exata do manifesto 8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1. Primeiro ciclo somente a cópia local de 08/12; depois recorrência nos horários atuais. Outras famílias seguem em qualificação, sem reabrir lotes ou pedir continue.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "gam_live_preview_validated_activation_preparation_pending",
+      "state": "gam_daily_activation_awaiting_exact_critical_confirmation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-15T15:24:04+00:00"
+      "updated_at": "2026-12-15T15:42:03+00:00"
     },
     {
       "agent": "zeus",
@@ -6994,12 +7004,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-PREVENTION-INTEGRATION-1580016964485775543",
-      "next_step": "Direção1580622008746639361 resolvida; não pedir novamente sete dias versus duas versões. Zeus qualifica dependências/recuperação por produtor no financeiro e agentes, reutiliza inventário e consolida lotes. Cópias temporárias úteis até7dias; sem guarda perpétua keep2. GAMv2 inativo incompatível, preparar sucessor testado com reporte de disco. Não confundir email com backup integral nem eliminar última recuperação por inferência. Gates exatos de exclusão/ativação preservados, caches pausados sem descarte. Lotes anteriores fechados. Nenhumworkerbackground.",
+      "next_step": "Nunca implantar o GAM v2 de duas cópias permanentes. O sucessor GAM v3 está no gate de confirmação exata em reports/storage-daily-activation-gate-1582420351898619915.md.",
       "objective": "Substituir candidato GAM incompatível com direção esclarecida",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "owner_direction_resolved_preparation_pending_no_deployment",
+      "state": "superseded_inactive_activation_candidate",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-10T16:28:59+00:00"
+      "updated_at": "2026-12-15T15:42:03+00:00"
     },
     {
       "agent": "zeus",
@@ -7676,12 +7686,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Implementar formulário privado no WordPress com um único destinatário indicado pelo Rodolfo e worker dedicado; observar entrega somente após preenchimento pelo titular.",
-      "objective": "Piloto individual real Eggbev EN autorizado por Rodolfo; preservar quiz pública, sem coleta pública ou lista",
-      "source": "discord:1582148778738061353:1582419062275973224; discord:1582148778738061353:1582417722036326423",
-      "state": "suporte_recebido_piloto_individual_em_implementacao",
+      "next_step": "Para ativação pública, o próprio controle da quiz precisa pedir autorização expressa para SMS e não apenas aceitar Termos/Privacidade; manter textos e CTA restantes. Piloto do titular permanece separado. Rodolfo cuida da SimpleTexting.",
+      "objective": "Termos da Eggbev alinhados ao SMS único de artigo; distinguir termos publicados de consentimento no formulário e ativação",
+      "source": "discord:1582148778738061353:1582423692304973828; https://eggbev.com/terms-of-service/#sms-terms",
+      "state": "termos_sms_unico_publicados_formulario_publico_inalterado_sem_disparo_publico",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:29:24+00:00"
+      "updated_at": "2026-12-15T15:48:52+00:00"
     },
     {
       "agent": "zeus",
@@ -15118,5 +15128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:29:24+00:00"
+  "updated_at": "2026-12-15T15:48:52+00:00"
 }

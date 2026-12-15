@@ -13,7 +13,7 @@ const ARTICLE='https://eggbev.com/rec-us-cc-bankamericard-card/';
 const TEMPLATE='3b226126ce2f32126d82906e664cd2ade0e12f1b5710305b867e45cd510e99b1';
 const SMS='Eggbev: Here is the article you requested: https://eggbev.com/rec-us-cc-bankamericard-card/ Reply STOP to opt out or HELP for help.';
 function site(): bool { return !is_multisite() && home_url('/') === 'https://eggbev.com/'; }
-function owner(): bool { return site() && current_user_can('manage_options') && wp_get_current_user()->user_login === 'rodmaster'; }
+function owner(): bool { $u=wp_get_current_user(); return site() && current_user_can('manage_options') && (int)$u->ID===16 && $u->user_login==='rmmaster'; }
 function url(): string { return admin_url('admin.php?page='.PAGE); }
 function link(string $action): string { return add_query_arg('action', $action, admin_url('admin-post.php')); }
 function raw(): ?string {
@@ -89,10 +89,7 @@ function native_form(string $html,string $csrf): string {
         '<form id="contact-preview" class="contact-preview" aria-label="Optional contact form" autocomplete="off" novalidate>'=>'<form id="contact-preview" class="contact-preview" aria-label="Private SMS test form" autocomplete="off" novalidate method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="mgs_eggbev_pilot_submit"><input type="hidden" name="_wpnonce" value="'.esc_attr($csrf).'">',
         '<input id="preview-phone"'=>'<input id="preview-phone" name="pilot_phone"',
         '<input id="preview-terms"'=>'<input id="preview-terms" name="pilot_terms" value="yes"',
-        '</form>\n        <div class="options">'=>"</form>\n        <div class=\"options\">",
-        'aria-label="Optional contact form"'=>'aria-label="Optional contact form"',
     ];
-    unset($changes['</form>\n        <div class="options">'],$changes['aria-label="Optional contact form"']);
     foreach ($changes as $a=>$b) {
         if (substr_count($html,$a)!==1) { throw new \RuntimeException('template_marker'); }
         $html=str_replace($a,$b,$html);
@@ -134,6 +131,7 @@ function screen(): void {
     $s=state(raw()); $n=($_GET['pilot_notice']??'');
     $labels=['disabled'=>'Aguardando ativação do teste.','ready'=>'Disponível para um único teste.','queued'=>'Teste recebido. Aguarde o processamento.','claimed'=>'Envio em processamento; não preencha novamente.','accepted'=>'SMS aceito pela SimpleTexting. Confira a entrega no seu celular.','unknown'=>'Resultado do envio não confirmado. Não houve retentativa; confira o Inbox e seu celular.','rejected'=>'A SimpleTexting rejeitou o envio. Nenhuma retentativa foi feita.','not_sent'=>'Não foi possível iniciar o envio. Nenhum SMS foi enviado.','expired'=>'Janela de teste encerrada.'];
     $status=$s['status']; if (in_array($status,['ready','queued'],true)&&time()>=$s['deadline']) { $status='expired'; }
+    if ($status==='claimed' && time()>($s['claimed_at']??0)+90) { $status='unknown'; }
     echo '<div class="wrap"><h1>Piloto privado — SMS da Eggbev</h1><p>Um único SMS em inglês pelo remetente <strong>(614) 401-3508</strong>. Use somente seu próprio celular. A quiz pública não participa deste teste.</p><p><strong>Status:</strong> '.esc_html($labels[$status]??'Indisponível.').'</p>';
     if ($n==='invalid'||$n==='failed'||$n==='used') { echo '<p>O formulário não foi aceito nesta tentativa. Confira o status antes de repetir.</p>'; }
     if ($status==='ready') { echo '<p><a class="button button-primary" href="'.esc_url(link('mgs_eggbev_pilot_view')).'">Abrir formulário de teste</a></p>'; }

@@ -320,6 +320,10 @@ O lote qualificado encerra esta rodada de saneamento do estoque revisado. Piloto
 
 Às 10h13 ET de 15/12, o job único confirmou a importação de 14/12: 11 cópias locais examinadas, oito réplicas remotas verificadas, uma cópia da execução de 08/12 (268.775.424 bytes) listada apenas para revisão. As outras dez permaneceram protegidas. Resultado e recibo em `reports/storage-gam-next-cycle-one-shot-1582115386600587335.md`. Supersede a pendência de observação acima; job concluído sem nova agenda. Nenhuma exclusão ou ativação. Próximo passo do pai: preparar o pacote delimitado ao GAM local, com rollback e confirmação específica para ativação.
 
+### Prevenção diária: primeira ativação congelada — `1582420351898619915`
+
+Rodolfo reafirmou concluir o preparo e deixar a prevenção recorrente ligada, sem voltar a rodadas avulsas ou exigir `continue` por etapa interna. O primeiro pacote é **GAM local**, pronto para confirmação: manifesto `8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1`, 96 verificações, 11 cópias avaliadas, oito réplicas comprovadas, uma cópia local de 08/12 (~256 MiB) no primeiro ciclo e reversão testada. Nos próximos ciclos: sete dias, encerramento comprovado, ausência de uso e réplica idêntica verificada; manter recuperação atual e todas as remotas. Nenhuma exclusão ou recorrência instalada. `reports/storage-daily-activation-gate-1582420351898619915.md` supersede a pendência de preparo e o candidato antigo de duas cópias permanentes. Meta, QA Financeiro e Atena ficam na qualificação técnica do programa, fora desta ativação e sem reabrir lotes concluídos.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.

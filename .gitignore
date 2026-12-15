@@ -203,3 +203,9 @@ work/finance-reaudit-*/batch*-full-postwrite.json
 # Preserve this exact copy locally; installed source and sibling evidence stay visible.
 /data/ares/meta-ads/audit/eggbev-direct-three-1581019341489569915/zeus-engine-integration/rollback/scripts/ares_campaign_v3/credential_routing.py
 
+# One-shot Eggbev SMS pilot (1582419062275973224): keep its host-bound
+# worker and dependent fixtures local, without exempting siblings from the guard.
+/scripts/eggbev-sms-private-pilot.py
+/tests/eggbev-sms-private-pilot-native.php
+/tests/test_eggbev_sms_private_pilot.py
+
