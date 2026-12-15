@@ -1193,7 +1193,8 @@
       "agent": "zeus",
       "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
       "type": "wordpress_home_scoped_https_visual_restore",
-      "status": "production_visual_and_interaction_validated_owner_acceptance_pending",
+      "status": "production_visual_and_interaction_validated_owner_accepted",
+      "owner_acceptance": {"message_id": "1582453219471261897", "thread_id": "1582439362661060739", "actor_id": "344196393512075265", "scope": "homepage_visual_restore"},
       "domain": "matteiservicesinc.com",
       "server": "MatteiInc01",
       "runcloud_webapp_id": 1790045,
@@ -1209,7 +1210,7 @@
         "mgs-home-20261215-robotoslab.css": "f689a663320b437404263ec993ba15f752d4f1b6d24d5df60272d2e8a88e76ac"
       },
       "rollback": "Private on MatteiInc01 /home/runcloud/.mgs-mattei-visual-1582445286343577682-v3: restore exact old home CSS and two private WP Rocket caches; move only the hash-matching MU and three new font CSS variants out of webroot. Preserve the previous PowerPack availability adapter.",
-      "validation": "2025-10-08 site archive has byte-identical home builder data and original media; old archive configured HTTPS while active home/siteurl now remain HTTP. Real native browser desktop/mobile show logo, photos, backgrounds, loaded fonts and menu-to-Contact navigation (200), visible contact form without sending a message. Origin/public, bare/cache-busted and WWW confirmed. Controls unchanged. Early CSS test failed privately and first cutover rolled back completely; subsequent scoped CSS/font correction passed. Owner visual approval pending.",
+      "validation": "2025-10-08 site archive has byte-identical home builder data and original media; old archive configured HTTPS while active home/siteurl now remain HTTP. Real native browser desktop/mobile show logo, photos, backgrounds, loaded fonts and menu-to-Contact navigation (200), visible contact form without sending a message. Origin/public, bare/cache-busted and WWW confirmed. Controls unchanged. Early CSS test failed privately and first cutover rolled back completely; subsequent scoped CSS/font correction passed. Visual appearance accepted by the owner.",
       "visual_artifacts": "/root/.hermes/profiles/zeus/artifacts/mattei-visual-1582445286343577682",
       "report_infra": {"channel_id": "1498132022634483894", "message_id": "1582449525350600808", "status": "sent_verified"}
     },

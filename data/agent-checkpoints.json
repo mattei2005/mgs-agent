@@ -5170,12 +5170,12 @@
     {
       "agent": "zeus",
       "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
-      "next_step": "Home publicada e validada em desktop/mobile: logo, imagens, fontes, menu e Contato 200. Conteúdo, layout e páginas vizinhas preservados. REPORT-INFRA 1582449525350600808 relido. Único próximo passo: aceite visual de Rodolfo.",
+      "next_step": "Aceite visual de Rodolfo registrado na mensagem 1582453219471261897. Incidente encerrado; sem ação adicional e sem nova mudança no site.",
       "objective": "Recuperar a renderização e interação originais da homepage de matteiservicesinc.com sem redesign",
       "source": "data/infra-inventory.json#MATTEISERVICESINC-VISUAL-1582445286343577682",
-      "state": "production_validated_owner_visual_acceptance_pending",
+      "state": "completed_validated_owner_accepted",
       "thread_id": "1582439362661060739",
-      "updated_at": "2026-12-15T17:29:41+00:00"
+      "updated_at": "2026-12-15T17:44:50+00:00"
     },
     {
       "agent": "zeus",
@@ -14208,6 +14208,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1582452047683264684",
+      "next_step": "Após aceite explícito nesta origem das duas omissões destes IDs, validar receipt de review, retomar somente QA/ativação pelo runner central no mesmo request e cadastrar UTMs verificadas na SB; nunca recriar",
+      "objective": "Duplicar 5 vezes a 021 na Yolokfx Conta 09, início imediato após QA e orçamento herdado da fonte",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582452047683264684/feature-drift-readback.json",
+      "state": "5 cópias 033–037 paused, 10 anúncios confirmados, usd 20/dia cada, cocap usd 0,40; qa bloqueado por ausência de video_auto_crop e video_filtering nos 10 anúncios; ativação e sb pendentes",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-15T17:46:25+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15158,5 +15168,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:29:41+00:00"
+  "updated_at": "2026-12-15T17:46:25+00:00"
 }
