@@ -1474,7 +1474,13 @@
       "validation": "GET SimpleTexting 200: uma correspondência exata em cinco. Option e painel WordPress verificados em processo novo; referência restrita a administradores. Quiz original/prévia intactas. Nenhum remetente padrão alterado no provedor, nenhum disparo e aprovação para o uso específico não confirmada.",
       "checkpoint": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
       "report_infra_status": "sent_verified",
-      "report_infra_message_id": "1582412086414418172"
+      "report_infra_message_id": "1582412086414418172",
+      "live_activation_gate": {
+        "request_message_id": "1582412369139867820",
+        "status": "blocked_pending_provider_approval_and_sms_opt_in",
+        "report_infra_message_id": "1582413394001006736",
+        "scope": "Sem alteração de quiz, painel ou provedor; número listado na conta, uso específico não confirmado e formulário público de prévia sem consentimento específico para SMS."
+      }
     },
     {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",

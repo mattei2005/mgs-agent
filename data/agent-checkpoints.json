@@ -4133,12 +4133,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-ROI-SHEET-1582409380085899265",
-      "next_step": "Entregar o link na origem; manter o snapshot e os controles de acesso sem alteração.",
-      "objective": "Exportar o recorte de outubro SHEIN com ROI >29%, investimento e links da Meta para Google Sheets MGS",
+      "next_step": "Usar as abas de gestor do mesmo arquivo; nenhuma permissão ou alteração Meta autorizada pelo complemento.",
+      "objective": "Manter o recorte de outubro SHEIN ROI >29% com investimento e links Meta no mesmo Google Sheet",
       "source": "https://docs.google.com/spreadsheets/d/1ki1HA3y89a0GQMh-kgw_2aOqm4O4TnOjEKbBeGXSNmc/edit",
-      "state": "concluído: arquivo nativo no shared drive mgs-agents, com 86 campanhas de 7 contas e 156 anúncios reprovados. readback integral dos valores, filtros, hyperlinks e níveis de acesso; sem acesso público nem mudança na meta.",
+      "state": "complemento 1582412235681308875 concluído: 86 campanhas e 156 anúncios distribuídos em cinco abas de gestores; consolidados originais preservados ocultos. mesmo spreadsheetid, valores e hyperlinks conferidos, permissões inalteradas.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-15T14:55:11+00:00"
+      "updated_at": "2026-12-15T15:03:54+00:00"
     },
     {
       "agent": "ares",
@@ -7676,12 +7676,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Rodolfo pode testar o painel sem número real. Para piloto real: obter aprovação escrita de uso para a Eggbev, número selecionado, texto e link; validar opt-in e obter autorização separada.",
-      "objective": "Painel WordPress Eggbev para artigos informativos por SMS; fase autorizada exclusivamente simulada",
-      "source": "plugins/mgs-eggbev-sms-lab/; WordPress option mgs_eggbev_sms_lab_planned_sender_v1; discord:1582148778738061353:1582411385181044747",
-      "state": "painel_teste_ativo_validado_remetente_previsto_definido_e_verificado_na_conta_sem_disparo",
+      "next_step": "Rodolfo ou suporte SimpleTexting confirma por escrito registro/campanha para o número escolhido, marca, texto e link. Alinhar a chamada de artigo informativo, adicionar opt-in separado e testar com um único destinatário controlado antes de liberar público.",
+      "objective": "Ativação solicitada do SMS de artigos informativos da Eggbev; preservar simulador e quiz sem coleta até aprovação exata do remetente e fluxo",
+      "source": "discord:1582148778738061353:1582412369139867820; plugins/mgs-eggbev-sms-lab/; https://support.app4.simpletexting.com/hc/en-us/articles/15752431618447-10DLC-Numbers",
+      "state": "ativacao_solicitada_bloqueada_aprovacao_provedor_e_opt_in_nao_verificados_sem_disparos",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:00:20+00:00"
+      "updated_at": "2026-12-15T15:05:24+00:00"
     },
     {
       "agent": "zeus",
@@ -12399,12 +12399,12 @@
     {
       "agent": "ares",
       "id": "kelly-shein-en-1582397094566559869",
-      "next_step": "Concluir somente o quarto bloco, passar pelo monitor criativo para a manutenção dos originais e verificar a auditoria integral. Na origem, publicar apenas o saldo do mapa ainda não entregue.",
+      "next_step": "Na thread de origem, usar a auditoria final e os recibos anteriores para publicar e reler somente o mapa das 12 fontes restantes, em duas partes, mais o link permanente e as ressalvas registradas. Não repetir tratamento, arquivo ou mapa das 4 fontes anteriores.",
       "objective": "Tratar e organizar os 16 vídeos SHEIN US EN de Kelly no READY comum, preservando RAW por ID, bytes e reservas.",
-      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/archive-map-c0b79a5cff913426c3833fa339092bc7.json",
-      "state": "request 7bf51b31913572cdc7f6245e3ee92adc: 12/16 com complete canônico e estoque verificado, 4 sem complete no último bloco já assumido pelo mesmo executor. os primeiros 4/16 têm preservação nativa auditada e mapa confirmado na mensagem 1582403298617721004; os demais ainda não têm auditoria final integral.",
+      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/final-audit.json",
+      "state": "request 7bf51b31913572cdc7f6245e3ee92adc completo e auditado: 16/16 vídeos únicos no ready comum, 16 raw nativos preservados por mesmo id, bytes e acesso; estoque raw/clean, ack, recibos e reservas verificados. zero saldo técnico ou raw nativo no staging. a auditoria releu com sucesso o par cujo provider avançou apenas em versão, sem divergência de bytes ou ids. mapa de 4 fontes já confirmado na mensagem 1582403298617721004; 12 fontes ainda sem mensagem de mapa. nenhuma publicação nesta rotina silenciosa.",
       "thread_id": "1582397094566559869",
-      "updated_at": "2026-12-15T14:49:30+00:00"
+      "updated_at": "2026-12-15T15:05:04+00:00"
     },
     {
       "agent": "zeus",
@@ -15118,5 +15118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:00:20+00:00"
+  "updated_at": "2026-12-15T15:05:24+00:00"
 }
