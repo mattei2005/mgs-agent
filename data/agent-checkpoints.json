@@ -4123,12 +4123,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-REJECTED-ROI-1582402331394445515",
-      "next_step": "Resolver campanha de cada anúncio na Meta e cruzar gasto e receita líquida SB dos publishers autorizados.",
-      "objective": "Cruzar anúncios reprovados já verificados com campanhas e ROI real de outubro de 2026, sem alterações Meta ou SB",
-      "source": "discord:1582400389385429096#1582402331394445515",
-      "state": "coorte congelada pelo relatório anterior. mês de outubro confirmado; consulta somente leitura.",
+      "next_step": "Nenhuma ação autorizada; se solicitada revisão/alteração futura, reutilizar coorte e aguardar escopo explícito de anúncios.",
+      "objective": "Identificar campanhas com ROI real em outubro de 2026 entre os anúncios reprovados do relatório anterior",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-rejected-roi-oct2026-1582402331394445515.json",
+      "state": "concluído: 600 campanhas reconciliadas a 1.024 anúncios; 122 existiam no fim de outubro, 121 com roi calculável, 104 positivas e 67 prioritárias. sb mensal e janelas coincidem; meta diário e acumulado fecham; 11 campanhas relidas. sem mutações na meta ou sb.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-15T14:22:21+00:00"
+      "updated_at": "2026-12-15T14:32:12+00:00"
     },
     {
       "agent": "ares",
@@ -12379,12 +12379,12 @@
     {
       "agent": "ares",
       "id": "kelly-shein-en-1582397094566559869",
-      "next_step": "Consumir somente manifests do mesmo request, retomar o mesmo complete em fase mecânica e verificar a preservação nativa por source ID antes do fechamento humano na origem.",
+      "next_step": "Continuar os mesmos IDs por batch, sem repetir mídias ou mapas. Após a manutenção, auditar permanentemente o saldo e publicar somente as fontes ainda não publicadas; fechar a origem com a contagem integral quando verificada.",
       "objective": "Tratar e organizar os 16 vídeos SHEIN US EN de Kelly no READY comum, preservando RAW por ID, bytes e reservas.",
-      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/archive-map-fdb41cd85140d478bb3ab43472299c91.json",
-      "state": "request 7bf51b31913572cdc7f6245e3ee92adc: 4/16 com complete canônico, recibo comum e estoque verificado; preservação nativa dos originais depende de auditoria separada. 12/16 ainda sem complete. a mesma execução canônica já assumiu a transição monitor → próximo batch.",
+      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/partial-audit-4-3873218.json; mapa:1582403298617721004; mesmo diretório: plan.json, audit_task.py, publish_map.py",
+      "state": "entrega parcial verificada: 4/16 vídeos únicos em ready permanente, 4 raw nativos preservados por mesmo id, bytes e acesso, e 8 ack/recibos de estoque relidos. mapa das 4 fontes publicado e confirmado na mensagem 1582403298617721004. request 7bf51b31913572cdc7f6245e3ee92adc registrado; saldo 12, segundo bloco já assumido pelo executor canônico, sem writer paralelo.",
       "thread_id": "1582397094566559869",
-      "updated_at": "2026-12-15T14:22:21+00:00"
+      "updated_at": "2026-12-15T14:26:14+00:00"
     },
     {
       "agent": "zeus",
@@ -15098,5 +15098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:22:21+00:00"
+  "updated_at": "2026-12-15T14:32:12+00:00"
 }
