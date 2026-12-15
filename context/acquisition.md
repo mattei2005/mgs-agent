@@ -32,7 +32,7 @@ Quiz + SMS                     Estratégia montada/configurada por Rodolfo;
 
 ### Parâmetro de posicionamento em novas campanhas Meta de tráfego direto
 
-Por [decisão de Rodolfo Mattei](https://discord.com/channels/1185714635991679006/1582481813970882575/1582481813970882575), a URL final de destino de cada anúncio em campanha nova de tráfego direto termina com `&placement={{placement}}`. A regra vale para criação do zero, clonagem e duplicação, em CAR, SHEIN e demais nichos de tráfego direto; não se aplica a BOT/Messenger.
+Por [decisão de Rodolfo Mattei](https://discord.com/channels/1185714635991679006/1582481813970882575/1582481813970882575), a URL final de destino de cada anúncio em campanha nova de tráfego direto termina com `&placement={{placement}}`. O [OK de aplicação de Rodolfo](https://discord.com/channels/1185714635991679006/1582481813970882575/1582482409570697297) confirma todos os sites e todos os gestores autorizados, sem exceção por conta ou vertical. Vale para criação do zero, clonagem e duplicação, em CAR, SHEIN, Eggbev Direto e demais verticais de tráfego direto quando a rota estiver admitida. Não se aplica a BOT/Messenger e não muda a admissão de nenhuma rota.
 
 Na nova campanha, acrescentar o parâmetro literal ao fim da query existente, preservando URL base, UTMs e os demais parâmetros conforme o contrato da operação. Se já estiver correto no fim, manter uma única ocorrência. Conferir no preflight e no readback do destino novo, sem mover UTMs de campo para acomodar o sufixo. A regra não autoriza editar a fonte, atualizar campanhas existentes retroativamente ou alterar configurações de posicionamento.
 
