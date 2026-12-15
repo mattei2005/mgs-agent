@@ -1,5 +1,7 @@
 # Prevenção diária — primeira ativação pronta para confirmação
 
+**Atualização de continuidade:** o gate isolado descrito abaixo é histórico e não está em confirmação ativa; módulo preservado e desativado para compor o programa amplo conforme `reports/storage-consolidated-preview-1582428115634749512.md`. Não vincular um `sim` genérico a esta proposta após a correção de escopo.
+
 Rodolfo `344196393512075265`, mensagem `1582420351898619915`, thread `1578246901164150859`: concluir o preparo usando as provas das limpezas pontuais e iniciar prevenção diária, sem pedir novo comando por etapa interna. Preparo concluído, **sem instalar, agendar ou excluir**. O pedido não é confirmação crítica do manifesto abaixo.
 
 ## Escopo exato e reversão

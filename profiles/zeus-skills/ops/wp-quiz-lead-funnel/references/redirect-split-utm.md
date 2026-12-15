@@ -50,6 +50,12 @@ Examples:
 
 5. For a phone-mask request, verify the requested placeholder and the live formatting independently. Test sequential typing, deletion and paste with a country prefix on mobile and desktop. Keep the existing region validator independent of the mask: a correctly formatted number may still be outside the requested market. Never turn a visual mask into storage, submission or consent.
 
+## Live SMS with one optional checkbox
+
+- Reuse the approved checkbox for explicit one-message consent, keep legal links and the REC CTA, and verify both checked and unchecked flows. Keep the unchecked article path free of POST and lead data; submit only the normalized phone and consent for a claimed SMS, not contact names/tracking if they are not needed. Do not silently widen a one-article request into list enrollment, scheduled follow-ups, or marketing.
+- Before opening a paid SMS transport to visitors, exercise the exact PHP-FPM runtime, not PHP CLI alone: PHP-FPM ACLs and `open_basedir` can differ. Keep its encrypted spool outside the webroot in a directory already allowed by that runtime, without widening PHP-FPM or editing system settings. Keep the API credential in the consuming process through 1Password, never on the intake host. Verify a producer heartbeat gate, one durable worker, atomic claim, opt-out handling, and no replay after ambiguous provider results.
+- For a US NANP no-send canary, require the worker to short-circuit the fiction-only `555-0100`–`555-0199` range before any provider request. Submit a valid reserved number through the exact public form and inspect its local receipt, consent, and deduplication; use an isolated transport double to verify the real provider payload/status branches separately. Never describe this as a real SMS or as delivery proof. If changing the slug, cut over the endpoint, canonical HTML, and old-link forward together, then purge/read back both exact URLs.
+
 ## Static quiz slug cutover
 
 1. Read the old route and its asset hashes at origin; confirm the literal new path is free both on disk and in public routing. Record the rollback target. For a standalone quiz, stage the existing HTML and local assets outside the webroot on the same filesystem. Change the canonical entry URL, not the REC or the redirect script. Promote without replacing an unexpected destination, then confirm the new HTML and asset hashes at origin before touching the old route.

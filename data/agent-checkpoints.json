@@ -6824,12 +6824,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-DAILY-GAM-1582420351898619915",
-      "next_step": "Aguardar OK exato do manifesto 8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1. Reler proposta e confirmação nativas; revalidar alvo, aplicar sob fase inicial restrita à cópia de 08/12 e validar ausência/recuperação; só então habilitar recorrência e conferir cron, monitor e preservação. Nenhuma escrita de produção até o OK.",
+      "next_step": "Módulo GAM selado e inativo; proposta isolada não é mais gate corrente. Reutilizar seus testes e a revalidação como insumo de reports/storage-consolidated-preview-1582428115634749512.md; não acionar este pacote por resposta genérica.",
       "objective": "Ativar prevenção diária delimitada aos backups locais GAM com canário inicial e reversão",
       "source": "reports/storage-daily-activation-gate-1582420351898619915.md",
-      "state": "awaiting_exact_critical_confirmation",
+      "state": "isolated_gate_held_for_consolidated_package",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-15T15:42:03+00:00"
+      "updated_at": "2026-12-15T16:07:40+00:00"
     },
     {
       "agent": "zeus",
@@ -6884,12 +6884,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Pacote GAM local com 96 verificações, ensaio real sem exclusão e rollback pronto: reports/storage-daily-activation-gate-1582420351898619915.md. Aguardar confirmação exata do manifesto 8c94a219bc162e4c651d096c7a8eab7f212ca54a974a56ea57cac28b0784f6b1. Primeiro ciclo somente a cópia local de 08/12; depois recorrência nos horários atuais. Outras famílias seguem em qualificação, sem reabrir lotes ou pedir continue.",
+      "next_step": "Relatório único em reports/storage-consolidated-preview-1582428115634749512.md: quatro famílias verificadas em leitura, reaproveitando módulo GAM. Fechar prova positiva nativa por item (retry Meta, QA Financeiro, clone Atena), integração e rollback antes de uma decisão consolidada. O gate isolado GAM não está ativo; histórico concluído não reabre. Sem ativação, exclusão, novo cron ou comando humano técnico pendente.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "gam_daily_activation_awaiting_exact_critical_confirmation",
+      "state": "multi_producer_preview_validated_native_integration_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-15T15:42:03+00:00"
+      "updated_at": "2026-12-15T16:07:40+00:00"
     },
     {
       "agent": "zeus",
@@ -7686,12 +7686,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Validar slug novo vazio, mover endpoint único, canário sem SMS real, publicar URL nova com ponte do link antigo e validar",
-      "objective": "Ativar SMS da Eggbev US/EN mantendo checkbox único e publicar em /quiz/us/cc-v2-form/, sem -preview",
+      "next_step": "Rodolfo testa no próprio celular pela URL nova; distinguir fila, aceite SimpleTexting e entrega. Não iniciar campanha nem disparar no lugar dele.",
+      "objective": "Ativar SMS único da Eggbev US/EN em https://eggbev.com/quiz/us/cc-v2-form/",
       "source": "discord:1582148778738061353:1582424638342823958; discord:1582148778738061353:1582426677869416632",
-      "state": "endpoint_staged_desarmado_cutover_slug_autorizado",
+      "state": "sms_publico_ativo_slug_sem_preview_canario_validado_entrega_real_pendente_teste_titular",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:59:11+00:00"
+      "updated_at": "2026-12-15T16:07:21+00:00"
     },
     {
       "agent": "zeus",
@@ -15128,5 +15128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:59:11+00:00"
+  "updated_at": "2026-12-15T16:07:21+00:00"
 }

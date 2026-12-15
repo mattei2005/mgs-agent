@@ -1596,6 +1596,26 @@
       "report_infra_message_id": "1582424357882560562"
     },
     {
+      "id": "zeus-eggbev-public-sms-1582424638342823958",
+      "agent": "zeus",
+      "type": "public_quiz_sms_activation_and_slug_cutover",
+      "status": "active_validated_canary",
+      "thread_id": "1582148778738061353",
+      "request_message_ids": ["1582424638342823958", "1582426677869416632"],
+      "url": "https://eggbev.com/quiz/us/cc-v2-form/",
+      "previous_url": "https://eggbev.com/quiz/us/cc-v2-form-preview/",
+      "host": "MatteiInc01",
+      "queue_path": "/var/lib/php/session/mgs-eggbev-quiz-sms",
+      "worker": "mgs-eggbev-quiz-sms.service (Zeus, user systemd)",
+      "source": "plugins/mgs-eggbev-quiz-sms/",
+      "quiz_sha256": "30bb748babdba3a9dc9293d785a831624b79922f0df1708a51a02ba696bcf067",
+      "endpoint_sha256": "dc21780d062aef878ddc3f332a05ae7f3f87ba65629ff0a6972d18c7309dcd90",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-public-sms-1582424638342823958/index.before.html; pause live marker first",
+      "validation": "Origem e URL nua conferidas; móvel/desktop, aceite explícito único, REC e tracking, ponte da URL antiga com query e fragmento, quiz original intacta. Dois recibos de números fictícios deduplicados sem contato de destinatário com SimpleTexting. Remetente confirmado via GET; entrega real reservada ao titular. ACL restrita e spool fora do webroot, dentro de open_basedir, sem editar PHP-FPM.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582429178165334168"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
       "agent": "zeus",
       "type": "scoped_static_quiz_preview_metadata_update",
@@ -80631,7 +80651,8 @@
     {
       "id": "STORAGE-DAILY-GAM-1582420351898619915",
       "agent": "zeus",
-      "status": "awaiting_exact_critical_confirmation",
+      "status": "isolated_gate_held_for_consolidated_package",
+      "continuation_source": "reports/storage-consolidated-preview-1582428115634749512.md",
       "type": "staged_daily_retention_gate",
       "trigger_message_id": "1582420351898619915",
       "thread_id": "1578246901164150859",
@@ -80654,7 +80675,30 @@
       "procedure_updated": "vps-maintenance-and-backup-governance/references/producer-retention-sidecar.md: live provider recheck after classification, inert effects and unchanged fingerprints",
       "report_infra_message_id": "1582423173947858975",
       "report_infra_readback": true,
-      "updated_at": "2026-12-15T15:42:03+00:00"
+      "updated_at": "2026-12-15T16:07:40+00:00"
+    },
+    {
+      "id": "STORAGE-CONSOLIDATED-PREVIEW-1582428115634749512",
+      "agent": "zeus",
+      "status": "multi_producer_preview_validated_native_integration_pending",
+      "type": "read_only_consolidated_retention_preview",
+      "trigger_message_id": "1582428115634749512",
+      "thread_id": "1578246901164150859",
+      "source": "reports/storage-consolidated-preview-1582428115634749512.md",
+      "runner_path": "/root/.hermes/profiles/zeus/artifacts/storage-consolidated-preview-1582428115634749512/preview.py",
+      "runner_sha256": "21f074a88fe72f5421c7b0b378405b16a29cf6982006491f8aebdb3e9ed9e47a",
+      "receipt_sha256": "24769fb385f4598e416865ed3db27885025c2d257cb13981df45f1620bd0b108",
+      "checks_passed": 76,
+      "producers": ["GAM", "Meta", "Financeiro_QA", "Atena"],
+      "meta_recent_closed_occurrences_verified": 3,
+      "apply_refused": true,
+      "cron_changed": false,
+      "installed": false,
+      "deletions": 0,
+      "procedure_updated": "vps-maintenance-and-backup-governance/references/producer-retention-sidecar.md: reconcile pre-delivery pending snapshot with exact native delivery and inventory",
+      "report_infra_message_id": "1582429440682623047",
+      "report_infra_readback": true,
+      "updated_at": "2026-12-15T16:07:40+00:00"
     },
     {
       "id": "shein-status-1582193819439468616",
