@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    759581,
     759603,
     759625,
     759653,
@@ -1029,7 +1028,8 @@
     815768,
     815808,
     815814,
-    815837
+    815837,
+    816393
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -2147,9 +2147,9 @@
     "digital-trust|eggbev|12|1827": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-11-26T16:03:54.000Z",
+        "created_at": "2026-12-15T20:03:31.000Z",
         "domain": "eggbev",
-        "notification_id": 775015,
+        "notification_id": 816393,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 13,
@@ -2173,7 +2173,8 @@
       "notification_ids": [
         766391,
         768608,
-        775015
+        775015,
+        816393
       ],
       "opened_at": "2026-11-22T11:12:17-05:00",
       "repeat_count": 0,
@@ -8544,47 +8545,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-15T14:57:10-05:00",
+  "last_check": "2026-12-15T15:12:11-05:00",
   "last_delivery": {
-    "at": "2026-12-14T19:12:33-05:00",
+    "at": "2026-12-15T15:12:11-05:00",
     "cursor_ids": [
-      815239,
-      815263,
-      815287,
-      815308,
-      815333,
-      815355,
-      815378,
-      815402,
-      815424,
-      815447,
-      815470,
-      815497,
-      815518,
-      815554,
-      815562,
-      815585,
-      815607,
-      815632,
-      815656,
-      815676,
-      815699,
-      815724,
-      815748,
-      815768,
-      815808,
-      815814,
-      815837
+      816393
     ],
-    "message_ids": [
-      "1582188579487096904"
-    ],
-    "notification_ids": [
-      815554
-    ]
+    "message_ids": [],
+    "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 815837,
+  "last_seen_id": 816393,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
