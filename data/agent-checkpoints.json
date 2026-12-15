@@ -7676,12 +7676,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Rodolfo ou suporte SimpleTexting confirma por escrito registro/campanha para o número escolhido, marca, texto e link. Alinhar a chamada de artigo informativo, adicionar opt-in separado e testar com um único destinatário controlado antes de liberar público.",
-      "objective": "Ativação solicitada do SMS de artigos informativos da Eggbev; preservar simulador e quiz sem coleta até aprovação exata do remetente e fluxo",
-      "source": "discord:1582148778738061353:1582412369139867820; plugins/mgs-eggbev-sms-lab/; https://support.app4.simpletexting.com/hc/en-us/articles/15752431618447-10DLC-Numbers",
-      "state": "ativacao_solicitada_bloqueada_aprovacao_provedor_e_opt_in_nao_verificados_sem_disparos",
+      "next_step": "Obter confirmação do programa Eggbev para o remetente, marca, copy e landing. Evidência recebida é de TopFeed em junho/2025; reativação do plano relatada, não comprova aprovação Eggbev. Após confirmação validar consentimento real/opt-out e piloto para um único destinatário antes de qualquer liberação pública.",
+      "objective": "Piloto SMS Eggbev de artigo informativo; manter prévia sem coleta/disparo até aprovação exata do provedor",
+      "source": "discord:1582148778738061353:1582414196921077952; https://eggbev.com/quiz/us/cc-v2-form-preview/",
+      "state": "previa_informativa_opt_in_separado_validada_envio_real_pendente_aprovacao_eggbev",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:05:24+00:00"
+      "updated_at": "2026-12-15T15:11:06+00:00"
     },
     {
       "agent": "zeus",
@@ -15118,5 +15118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:05:24+00:00"
+  "updated_at": "2026-12-15T15:11:06+00:00"
 }
