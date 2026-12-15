@@ -80573,6 +80573,16 @@
   "profile_skill_references": [
     {
       "agent": "zeus",
+      "description": "Smart Bidding SMS: conexão cadastrada, atribuição e disparo são verificações independentes; respostas de contas são sensíveis",
+      "modified_at": "2026-12-15T14:36:08Z",
+      "path": "/root/.hermes/profiles/zeus/skills/ops/smartbidding-dashboard-access/references/route-pack-02.md",
+      "sha256": "38d83bf9c6514687d8bea68de60b2054cb96cd4ed2d2812d164fd11713565d08",
+      "skill_sha256": "8ea7ce6966190d81f0613768ea4c7587309bbe3346749637adb9eab6712ca058",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582406045039468625"
+    },
+    {
+      "agent": "zeus",
       "description": "Discord: encerra turno humano sem NO_REPLY/SILENT; arquivamento apenas após entrega verificada quando não houver supressão nativa comprovada",
       "modified_at": "2026-12-06T13:45:25-05:00",
       "path": "/root/mgs-agent/profiles/zeus-skills/ops/discord-ops/references/discord-threads-lifecycle.md",

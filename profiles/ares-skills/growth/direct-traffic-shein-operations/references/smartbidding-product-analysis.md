@@ -57,6 +57,13 @@ Resolver conta/gestor pelo contrato vivo e validar o domínio antes da consulta.
 
 Dias atípicos exigem comparação histórica, não inferência pelo último dia.
 
+### Campanhas com reprovados — triagem para revisar anúncios
+
+- Congele os `ad_id` do relatório de reprovações referenciado. Resolva cada `ad_id → account_id + campaign_id` na Meta, recuperando por GET exato os que deixaram a lista atual; não acrescente reprovações novas à coorte sem pedido. Campanhas criadas depois do mês não tinham histórico nessa janela; ausência em fontes consultadas não é ROI zero.
+- Para as campanhas elegíveis, reconcilie Insights diários e mensais por campanha e a SB diária pelo ID real. Confirme as chaves granulares do mês inteiro contra a união de janelas menores, não só totais. Use a política financeira vigente do SHEIN e verifique se cada dia com gasto Meta tem linha SB; conserve os casos sem cobertura explícitos.
+- Consulte Insights mensais dos `ad_id` reprovados, com filtro `ad.id IN` em lotes, e compare seu gasto Meta com o gasto Meta da campanha no mesmo período. Use isso para distinguir os anúncios que tiveram participação relevante de uma campanha que lucrou com outras peças. A participação no gasto não atribui receita ao anúncio: nunca empreste o ROI da campanha às peças. Não excluir, editar ou pedir revisão em uma análise.
+- Declare piso exploratório de ROI, investimento, dias lucrativos e participação do anúncio; não persistir os números do pedido como política. Teste limites exatos, gasto zero, duplicatas e deduplicação de campanhas com múltiplos reprovados. Liste as positivas por conta, com números literais e IDs em caso de colisão, separadas das prioritárias. É uma lista para revisar peças e decidir reteste, não autorização para alteração ou remoção.
+
 ## Coleta integral em duas etapas — relatório por produto
 
 Use esta receita para atualizar um consolidado completo, não para substituir a seleção específica de um relatório filtrado por Health.

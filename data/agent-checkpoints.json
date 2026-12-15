@@ -12379,12 +12379,12 @@
     {
       "agent": "ares",
       "id": "kelly-shein-en-1582397094566559869",
-      "next_step": "Continuar os mesmos IDs por batch, sem repetir mídias ou mapas. Após a manutenção, auditar permanentemente o saldo e publicar somente as fontes ainda não publicadas; fechar a origem com a contagem integral quando verificada.",
+      "next_step": "Consumir somente o saldo do mesmo request pelo monitor e claim canônicos; depois auditar os RAW nativos e os destinos permanentes por ID. Entregar na origem somente o saldo do mapa que ainda não foi publicado.",
       "objective": "Tratar e organizar os 16 vídeos SHEIN US EN de Kelly no READY comum, preservando RAW por ID, bytes e reservas.",
-      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/partial-audit-4-3873218.json; mapa:1582403298617721004; mesmo diretório: plan.json, audit_task.py, publish_map.py",
-      "state": "entrega parcial verificada: 4/16 vídeos únicos em ready permanente, 4 raw nativos preservados por mesmo id, bytes e acesso, e 8 ack/recibos de estoque relidos. mapa das 4 fontes publicado e confirmado na mensagem 1582403298617721004. request 7bf51b31913572cdc7f6245e3ee92adc registrado; saldo 12, segundo bloco já assumido pelo executor canônico, sem writer paralelo.",
+      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/archive-map-c00ddf72c2c0620de295c429fa707243.json",
+      "state": "request 7bf51b31913572cdc7f6245e3ee92adc: 8/16 com complete canônico e estoque verificado. os primeiros 4/16 também têm preservação nativa auditada e mapa confirmado na mensagem 1582403298617721004. o segundo bloco aguarda auditoria de preservação nativa; 8 ainda sem complete. o mesmo executor já iniciou a transição para o terceiro bloco.",
       "thread_id": "1582397094566559869",
-      "updated_at": "2026-12-15T14:26:14+00:00"
+      "updated_at": "2026-12-15T14:36:16+00:00"
     },
     {
       "agent": "zeus",
@@ -15098,5 +15098,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:32:12+00:00"
+  "updated_at": "2026-12-15T14:36:16+00:00"
 }

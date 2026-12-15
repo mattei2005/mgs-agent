@@ -173,3 +173,8 @@ Page
 Broadcast Template
 ```
 
+## SMS accounts, attribution and dispatch discovery (read-only)
+
+1. In the session-leased headed browser, open `/accounts`, switch the source to **SMS** and observe `GET /accounts/SMS`; then open **Campaigns** and observe `GET /campaigns/SMS`. These reads can include companies outside MGS. Filter to the authorized company set before projecting anything. Account projection: company, provider, currency, Active flag and token timestamp/presence only; never print, persist or reuse the `AUTH_TOKEN` from the dashboard. Campaign projection: domain, UTM, country, vertical and label, and existence of account/message IDs when needed. Do not dump provider rows or fetch contact/message bodies to prove the mapping.
+2. Separate the provider account record and campaign-to-message/UTM mapping from delivery. An Active row proves SB configuration, not that the provider token works today, that it matches a separately authorized credential, that the sender/campaign is approved, or that a form submits to SB. Resolve the exact publisher through a projected `/company` read before checking **Reports > SMS**; zero rows only means no data returned for that query/window. Determine the actual submit/queue/sender path from the authorized form/backend and provider evidence, not from tab labels or a historical token date.
+
