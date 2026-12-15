@@ -4133,12 +4133,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-ROI-SHEET-1582409380085899265",
-      "next_step": "Validar o destino no Drive, criar uma única planilha com recibo e conferir células, hyperlinks e lista de permissões.",
-      "objective": "Criar Google Sheet no MGS-AGENTS com as 86 campanhas do recorte de outubro, investimento, ROI e links Meta",
-      "source": "discord:1582400389385429096#1582409380085899265",
-      "state": "pedido de rodolfo verificado no discord; snapshot financeiro preservado e escopo de exportação congelado.",
+      "next_step": "Entregar o link na origem; manter o snapshot e os controles de acesso sem alteração.",
+      "objective": "Exportar o recorte de outubro SHEIN com ROI >29%, investimento e links da Meta para Google Sheets MGS",
+      "source": "https://docs.google.com/spreadsheets/d/1ki1HA3y89a0GQMh-kgw_2aOqm4O4TnOjEKbBeGXSNmc/edit",
+      "state": "concluído: arquivo nativo no shared drive mgs-agents, com 86 campanhas de 7 contas e 156 anúncios reprovados. readback integral dos valores, filtros, hyperlinks e níveis de acesso; sem acesso público nem mudança na meta.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-15T14:51:05+00:00"
+      "updated_at": "2026-12-15T14:55:11+00:00"
     },
     {
       "agent": "ares",
@@ -7676,12 +7676,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Exercitar fluxo nativo WordPress com transação revertida; somente então publicar o menu e validar isolamento",
-      "objective": "Painel WordPress Eggbev para SMS informativo, exclusivamente simulado: mensagem, link, atraso, fila e métricas; sem dados reais ou provedor",
-      "source": "plugins/mgs-eggbev-sms-lab/;discord:1582148778738061353:1582408591787294783",
-      "state": "candidato_implementado_lint_validado",
+      "next_step": "Rodolfo pode testar o painel sem número real. Para piloto real: obter aprovação escrita de uso para a Eggbev, número selecionado, texto e link; validar opt-in e obter autorização separada.",
+      "objective": "Painel WordPress Eggbev para artigos informativos por SMS; fase autorizada exclusivamente simulada",
+      "source": "plugins/mgs-eggbev-sms-lab/; WordPress option mgs_eggbev_sms_lab_planned_sender_v1; discord:1582148778738061353:1582411385181044747",
+      "state": "painel_teste_ativo_validado_remetente_previsto_definido_e_verificado_na_conta_sem_disparo",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T14:52:57+00:00"
+      "updated_at": "2026-12-15T15:00:20+00:00"
     },
     {
       "agent": "zeus",
@@ -15118,5 +15118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:52:57+00:00"
+  "updated_at": "2026-12-15T15:00:20+00:00"
 }

@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: MGS Eggbev — SMS da Quiz (teste)
- * Description: Painel administrativo isolado para simular a entrega de artigos por SMS. Sem remetente, credenciais, coleta ou envio.
- * Version: 1.0.0
+ * Description: Painel administrativo para simular a entrega de artigos por SMS. Sem credenciais, coleta ou envio.
+ * Version: 1.0.1
  * Requires PHP: 8.1
  */
 namespace MGS\EggbevSmsLab;

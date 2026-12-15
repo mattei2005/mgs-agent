@@ -1431,6 +1431,52 @@
       "report_infra_message_id": "1582401824692903957"
     },
     {
+      "id": "zeus-eggbev-sms-test-panel-1582408591787294783",
+      "agent": "zeus",
+      "type": "wordpress_admin_only_simulation_plugin",
+      "status": "active_validated_test_only",
+      "request_message_id": "1582408591787294783",
+      "thread_id": "1582148778738061353",
+      "host": "MatteiInc01",
+      "url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "path": "/home/runcloud/webapps/eggbev/wp-content/plugins/mgs-eggbev-sms-lab/",
+      "version": "1.0.0",
+      "source": "plugins/mgs-eggbev-sms-lab/; tests/eggbev-sms-lab-native.php",
+      "file_sha256": {
+        "mgs-eggbev-sms-lab.php": "6f27be5aa2dceef0c00780dad95a9658a42069693f361c82583f2feddbc6f60c",
+        "panel.php": "c3d505d312936538aec40ec3659ef175cdacbf7ed6e46bcdd9ec42f2888222e9"
+      },
+      "rollback": "Desativar somente mgs-eggbev-sms-lab sem apagar dados. Snapshot de plugins em MatteiInc01:/home/runcloud/.mgs-eggbev-sms-panel-1582408591787294783/active-plugins.before.json.",
+      "validation": "Menu nativo e action administrativa verificados; capability manage_options e nonce; POST anônimo indisponível. Teste WordPress/DB em transação revertida: edição, atraso, duplicata, entrega/falha/STOP/sem autorização, clique único e zero rede. HTML renderizado validado em Chromium 390/1366 px, artigo rastreado HTTP 200. Fila inicial vazia. Nenhum telefone, cron, provedor, captura, disparo, integração SB ou mudança na quiz pública.",
+      "checkpoint": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582410726725914719",
+      "superseded_by": "zeus-eggbev-sms-planned-sender-1582411385181044747"
+    },
+    {
+      "id": "zeus-eggbev-sms-planned-sender-1582411385181044747",
+      "agent": "zeus",
+      "type": "wordpress_admin_simulation_sender_metadata",
+      "status": "active_validated_test_only",
+      "request_message_id": "1582411385181044747",
+      "thread_id": "1582148778738061353",
+      "asset_of": "zeus-eggbev-sms-test-panel-1582408591787294783",
+      "host": "MatteiInc01",
+      "url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "path": "/home/runcloud/webapps/eggbev/wp-content/plugins/mgs-eggbev-sms-lab/",
+      "version": "1.0.1",
+      "source": "plugins/mgs-eggbev-sms-lab/; option mgs_eggbev_sms_lab_planned_sender_v1",
+      "file_sha256": {
+        "mgs-eggbev-sms-lab.php": "128e9ab02e7e1e9fae5fc14742c40b4a566647f27c77dd5f0bce61fd81217b29",
+        "panel.php": "0c1f2f77fe212b8cd41be52f9e789cf1acd2becd7732441c360891405c34aaef"
+      },
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-planned-sender-1582411385181044747; restaurar arquivos e valor anterior da opção, preservando fila/histórico.",
+      "validation": "GET SimpleTexting 200: uma correspondência exata em cinco. Option e painel WordPress verificados em processo novo; referência restrita a administradores. Quiz original/prévia intactas. Nenhum remetente padrão alterado no provedor, nenhum disparo e aprovação para o uso específico não confirmada.",
+      "checkpoint": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582412086414418172"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
       "agent": "zeus",
       "type": "scoped_static_quiz_preview_metadata_update",

@@ -7,6 +7,9 @@ function render(): void {
     try { $s = decode_state(raw_state()); }
     catch (\Throwable $e) { echo '<div class="wrap"><h1>SMS da Quiz</h1><div class="notice notice-error"><p>Não foi possível ler a configuração.</p></div></div>'; return; }
     $cfg=$s['config']; $now=time(); $m=counts($s['events'],$now); $shown=array_reverse($s['events'],true);
+    $sender=get_option('mgs_eggbev_sms_lab_planned_sender_v1', '');
+    $sender_label=is_string($sender) && preg_match('/^\+1([2-9][0-9]{2})([2-9][0-9]{2})([0-9]{4})$/D',$sender,$parts)
+        ? sprintf('(%s) %s-%s',$parts[1],$parts[2],$parts[3]) : 'Não definido';
     $notices=['saved'=>'Mensagem e atraso salvos.','queued'=>'Simulação registrada.','existing'=>'Essa simulação já foi registrada.','stopped'=>'Simulação cancelada.','stale'=>'A configuração mudou. Confira os valores e tente novamente.','invalid'=>'Confira o texto, use {link} uma única vez e informe um artigo válido da Eggbev.','limit'=>'Limite de 50 simulações atingido.','missing'=>'Simulação não encontrada.','unavailable'=>'Essa ação não está disponível no estado atual.','busy'=>'Outra ação está em andamento. Recarregue e tente novamente.','storage'=>'Não foi possível salvar. Confira o painel antes de repetir.'];
     $notice=isset($_GET['lab_notice']) && is_string($_GET['lab_notice']) ? sanitize_key(wp_unslash($_GET['lab_notice'])) : '';
     $cards=['tests'=>'Testes','waiting'=>'Agendados','sent'=>'Envios simulados','delivered'=>'Entregues','failed'=>'Falhas','clicked'=>'Cliques únicos','stopped'=>'Cancelados','skipped'=>'Sem autorização'];
@@ -27,6 +30,7 @@ function render(): void {
     </style>
     <h1>SMS da Quiz <span class="lab-tag">MODO TESTE</span></h1>
     <p>Monte a mensagem para compartilhar um artigo informativo da Eggbev. <strong>Este painel não coleta telefones, não está ligado à quiz pública e não envia SMS.</strong></p>
+    <p id="lab-planned-sender"><strong>Remetente previsto:</strong> <?php echo esc_html($sender_label); ?> <span>— apenas referência; envio real desativado.</span></p>
     <?php if (isset($notices[$notice])) : ?><div role="status" class="notice <?php echo in_array($notice,['saved','queued','existing','stopped'],true) ? 'notice-success' : 'notice-warning'; ?>"><p><?php echo esc_html($notices[$notice]); ?></p></div><?php endif; ?>
     <section aria-label="Métricas de simulação" class="lab-stats">
     <?php foreach ($cards as $k=>$label) : ?><div class="lab-count" data-metric="<?php echo esc_attr($k); ?>"><strong><?php echo (int)$m[$k]; ?></strong><span><?php echo esc_html($label); ?></span></div><?php endforeach; ?>
