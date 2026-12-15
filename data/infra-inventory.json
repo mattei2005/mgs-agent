@@ -1632,6 +1632,23 @@
       "report_infra_message_id": "1582430145007063041"
     },
     {
+      "id": "zeus-eggbev-live-sms-editor-1582430270412300320",
+      "agent": "zeus",
+      "type": "live_sms_message_editor",
+      "status": "active_validated_delivery_of_prior_message_unconfirmed",
+      "thread_id": "1582148778738061353",
+      "request_message_id": "1582430270412300320",
+      "host": "MatteiInc01",
+      "panel_url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "version": "2.0.0",
+      "template_path": "/var/lib/php/session/mgs-eggbev-quiz-sms/spool/template.txt",
+      "initial_template_sha256": "ae592107a1f754245a616fd74405f479595c9573328ef65758de2cb76f5ce9c5",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-live-editor-1582430270412300320 (admin, bridge anterior, estado WP); worker anterior identificado por hash no Git",
+      "validation": "WordPress nativo (render, save/readback, capacidade/nonce, inválido e stale), transporte simulado com mensagem editada no payload exato, canário público em móvel/desktop com recebimento da revisão no worker e nenhum SMS de validação. Quiz, remetente e texto real inicial preservados. Registro anterior SimpleTexting 201 e GET 200 sem status de entrega; não reenviado.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582432147573313687"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
       "agent": "zeus",
       "type": "scoped_static_quiz_preview_metadata_update",
