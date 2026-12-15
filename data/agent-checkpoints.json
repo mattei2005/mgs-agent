@@ -12367,6 +12367,16 @@
       "updated_at": "2026-08-17T21:40:38+00:00"
     },
     {
+      "agent": "ares",
+      "id": "kelly-shein-en-1582397094566559869",
+      "next_step": "Reutilizar plano, pares e estabilidade do primeiro bloco para executar somente o mesmo complete; depois continuar os demais blocos e auditoria permanente.",
+      "objective": "Tratar e organizar os 16 vídeos SHEIN US EN de Kelly no READY comum, preservando RAW por ID, bytes e reservas.",
+      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/stability-fdb41cd85140d478bb3ab43472299c91.json",
+      "state": "16 fontes em request único; primeiro bloco de 4 tratado e verificado no staging, com 3 leituras nativas estáveis. execução agendada canônica assumiu a lane antes de complete; nenhum writer concorrente.",
+      "thread_id": "1582397094566559869",
+      "updated_at": "2026-12-15T14:12:39+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "knowledge-continuity-2026",
       "next_step": "Normal monitoring: automatic residual compaction at >=90% to <=85% with backup/readback and metadata-only success/failure embeds in #limites-90; no per-occurrence approval.",
@@ -14119,12 +14129,12 @@
     {
       "agent": "ares",
       "id": "shein-1582376851664412703",
-      "next_step": "Aguardar aceite específico na origem para mesmas quatro cópias; autenticar e vincular receipt ao readback e aos IDs; retomar só QA e ativação conforme política temporal vigente e concluir cadastro SB pós-QA.",
-      "objective": "Duplicar a C152 em quatro campanhas na Yolokfx Conta 01 G002, início solicitado 15/12/2026 08:00 ET, orçamento e lance herdados.",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582376851664412703/feature-readback.json",
-      "state": "c153–c156 paused confirmadas por get, 4 conjuntos e 8 anúncios. us$100/dia por campanha, cost_cap us$0,80, início configurado 08:00 et, sem ativação. os seis aprimoramentos continuam habilitados na fonte e não são retornados em 8 de 8 anúncios das cópias: image_animation, image_brightness_and_contrast, image_templates, image_text_translation, image_touchups, video_uncrop. sem aceite permanente para esta conta/lote; qa renderizado de 2 de 4 campanhas preservado.",
+      "next_step": "Confirmar se deve manter C153 pausada ou habilitar as quatro; não repetir o aceite das seis omissões. Preservar IDs/selos e prosseguir somente no escopo resolvido, pela ativação central e QA, seguido de cadastro SB.",
+      "objective": "Duplicar a C152 em quatro campanhas Yolokfx Conta 01 G002; início original 15/12/2026 08:00 ET, orçamento e lance herdados.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582376851664412703/approval-held-for-later-pause.json",
+      "state": "c153–c156 e seus conjuntos e oito anúncios paused no get. aceite geizian 1582397839974080553 autenticado para as seis omissões nos oito ids originais. após o aceite, evento do gerenciador às 09:04:56 et mudou c153 de ativa para inativa; sem ativação por ares. lote preservado; recibo de aceite não armado para execução enquanto se esclarece a pausa posterior.",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-15T12:47:19+00:00"
+      "updated_at": "2026-12-15T14:07:50+00:00"
     },
     {
       "agent": "ares",
@@ -15078,5 +15088,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T13:19:44+00:00"
+  "updated_at": "2026-12-15T14:12:39+00:00"
 }
