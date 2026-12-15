@@ -5159,6 +5159,16 @@
     },
     {
       "agent": "zeus",
+      "id": "MATTEISERVICESINC-HOME-1582439362661060739",
+      "next_step": "Sem ação do Rodolfo para acessar o site. Menu mobile segue oculto no teste, sem causa final comprovada; navegação direta responde 200. REPORT-INFRA 1582442250363740372 verificado; avaliar pacote compatível antes de remover adaptador.",
+      "objective": "Recuperar a disponibilidade da homepage institucional sem alterar o conteúdo",
+      "source": "data/infra-inventory.json#MATTEISERVICESINC-HOME-1582439362661060739",
+      "state": "availability_recovered_validated",
+      "thread_id": "1582439362661060739",
+      "updated_at": "2026-12-15T17:00:55+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "META-APP-B0015-CUTOVER-20260903",
       "next_step": "Operação normal: aceitar as 5 roles restantes; o cron limpa X e alerta cada adição automaticamente.",
       "objective": "Substituir B001-4 por B001-5 no monitor Meta, validar 1Password, Graph, Sheet e reativar a rota sem reutilizar IDs app-scoped.",
@@ -7686,12 +7696,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Rodolfo pode ajustar o tempo no painel; confirmar entrega de envio real no provedor/celular antes de mídia. Alertas opcionais não enviam; rotação só quando novos números forem autorizados.",
-      "objective": "SMS Eggbev: atraso, remetente, analytics e nova solicitação consentida",
-      "source": "discord:1582148778738061353:1582436993957371989; discord:1582148778738061353:1582437489975628019",
-      "state": "painel_analytics_agendamento_e_reoptin_ativos_canario_sem_envio",
+      "next_step": "Ajustes de destino no painel valem para solicitações novas; CTA público preservado. Rodolfo mantém tratativa com SimpleTexting.",
+      "objective": "Operar SMS Eggbev com texto, URL do artigo, atraso, remetente e analytics no painel",
+      "source": "discord:1582148778738061353:1582440287580454943",
+      "state": "editor_url_sms_ativo_validado_sem_envio",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T16:49:06+00:00"
+      "updated_at": "2026-12-15T16:56:40+00:00"
     },
     {
       "agent": "zeus",
@@ -14178,6 +14188,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1582440734538338425",
+      "next_step": "Validar aceite para as quatro C157–C160 ou a política prospectiva específica caso seja promovida; não recriar. Concluir o QA pendente, ativar mesmos IDs pela continuação canônica se o início tiver vencido, confirmar readback e cadastrar UTMs SB.",
+      "objective": "Duplicar a C151 em quatro campanhas na Yolokfx Conta 01 G002 para início imediato após QA.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582440734538338425/feature-readback.json",
+      "state": "c157–c160, quatro conjuntos e oito anúncios paused por get. us$100/dia por campanha; cost_cap us$0,80. em 8/8 anúncios a meta omite exatamente os mesmos seis recursos da c152 anterior, sem mudanças explícitas nos enrollments. qa renderizado c157–c159 preservado. pedido de dispensa futura kci-ed65e97d02a6eb75 segue candidato não ativo; sem receipt por lote, sem ativação ou cadastro sb.",
+      "thread_id": "1557917403822956698",
+      "updated_at": "2026-12-15T16:58:58+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15128,5 +15148,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:49:06+00:00"
+  "updated_at": "2026-12-15T17:00:55+00:00"
 }

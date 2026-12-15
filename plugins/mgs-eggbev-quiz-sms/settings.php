@@ -5,6 +5,19 @@ const ARTICLE='https://eggbev.com/rec-us-cc-bankamericard-card/';
 const TRACK_PREFIX='https://eggbev.com/s.php?k=';
 const DEFAULT_DELAY=0;
 const MAX_DELAY=1440;
+function destination(string $url): string {
+    $url=trim($url);
+    if (strlen($url)>1000 || !preg_match('!\Ahttps://eggbev\.com/rec-[a-z0-9]+(?:-[a-z0-9]+)*/?(?:\?utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*(?:&utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*)*)?(?:\#[A-Za-z0-9_-]+)?\z!D',$url)) throw new \DomainException('invalid_url');
+    return $url;
+}
+function track_destination(string $url): string {
+    $url=destination($url);
+    [$head,$hash]=array_pad(explode('#',$url,2),2,'');
+    $query=parse_url($head,PHP_URL_QUERY)?:'';
+    $preset=[];foreach(explode('&',$query) as $p){$preset[explode('=',$p,2)[0]]=true;}
+    $append=http_build_query(array_diff_key(['utm_source'=>'sms','utm_medium'=>'sms','utm_campaign'=>'eggbev-quiz'],$preset),'','&',PHP_QUERY_RFC3986);
+    return $head.($append===''?'':($query===''?'?':'&').$append).($hash===''?'':'#'.$hash);
+}
 function compose(string $template,string $link): string {
     if (strlen($template)>160 || substr_count($template,'{link}')!==1 || !str_starts_with($template,'Eggbev: ') ||
         !preg_match('/\bReply STOP\b/i',$template) || preg_match('~(?:https?://|www\.|[^\x20-\x7e]|`)~i',$template)) throw new \DomainException('invalid');
@@ -24,13 +37,13 @@ function config(string $spool=STATE.'/spool'): array {
     }
     if (!is_array($cfg) || !is_string($cfg['message']??null) || !is_int($cfg['delay']??null) || $cfg['delay']<0 || $cfg['delay']>MAX_DELAY) throw new \RuntimeException('storage');
     compose($cfg['message'],TRACK_PREFIX.str_repeat('0',32));
-    return ['message'=>$cfg['message'],'delay'=>$cfg['delay']];
+    return ['message'=>$cfg['message'],'delay'=>$cfg['delay'],'url'=>destination($cfg['url']??ARTICLE)];
 }
 function revision(array $cfg): string {return hash('sha256',json_encode($cfg,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));}
-function save(string $template,string $delay,string $rev,string $spool=STATE.'/spool'): void {
+function save(string $template,string $delay,string $url,string $rev,string $spool=STATE.'/spool'): void {
     $template=trim($template); compose($template,TRACK_PREFIX.str_repeat('0',32));
     if (!preg_match('/^(0|[1-9][0-9]{0,3})$/D',$delay) || (int)$delay>MAX_DELAY) throw new \DomainException('invalid');
-    $next=['message'=>$template,'delay'=>(int)$delay]; $path=$spool.'/settings.json';
+    $next=['message'=>$template,'delay'=>(int)$delay,'url'=>destination($url)]; $path=$spool.'/settings.json';
     $lock=fopen($path.'.lock','c');if (!$lock) throw new \RuntimeException('storage');$tmp=null;
     try {
         if (!flock($lock,LOCK_EX|LOCK_NB)) throw new \RuntimeException('busy');

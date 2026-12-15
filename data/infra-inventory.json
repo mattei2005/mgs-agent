@@ -1190,6 +1190,25 @@
   ],
   "runtime_artifacts": [
     {
+      "agent": "zeus",
+      "id": "MATTEISERVICESINC-HOME-1582439362661060739",
+      "type": "wordpress_site_scoped_mu_compatibility",
+      "status": "recovered_public_http_and_render_validated",
+      "domain": "matteiservicesinc.com",
+      "server": "MatteiInc01",
+      "runcloud_webapp_id": 1790045,
+      "thread_id": "1582439362661060739",
+      "authorization_message_id": "1582439362661060739",
+      "path": "/home/runcloud/webapps/matteiservicesinc/wp-content/mu-plugins/mgs-powerpack-legacy-schemes.php",
+      "sha256": "2a62609b751781403ad7ce7527e4b0f600d75333bd9515615cc1b4b57d6e487c",
+      "scope": "Only PowerPack Elements 2.9.9 on this webapp, only missing Elementor legacy typography and color identifiers; leaves plugin list, page builder data and existing MU plugins unchanged.",
+      "rollback": "Move only the hash-matching live MU file into /home/runcloud/.mgs-matteiservicesinc-recovery-1582439362661060739/; prior state was target absent. Private source and prestate receipts retained there. This would reintroduce the fatal until a compatible PowerPack is installed.",
+      "validation": "Under PHP 8.3, native reload rendered six Elementor objects, including the menu markup. Origin, public apex, www redirect target, cache-busted home, page REST and representative subpages HTTPS 200; desktop and mobile rendered. Six canary-generated CSS files were restored to the standard public mode after a private umask was inherited; exact bytes and owners preserved, all six return 200 text/css at origin and edge. The mobile menu toggle remained visually hidden in browser smoke; direct contact and other navigation routes returned 200. No new target PHP fatal in post-cutover log sample.",
+      "procedure": "wp-plugin-mass-operation / Recuperar fatal de Elementor com widget de add-on em uso",
+      "report_infra": {"channel_id": "1498132022634483894", "message_id": "1582442250363740372", "status": "sent_verified"},
+      "follow_up": "Qualify a legitimate compatible PowerPack package before removing the version-scoped adapter. Do not disable the existing plugin because the published site uses its advanced menu."
+    },
+    {
       "id": "zeus-mgs-router-card-eggbev-1582414989682016276",
       "agent": "zeus",
       "type": "mgs_router_domain_and_cloudflare_dns",
@@ -1691,6 +1710,36 @@
       "validation": "Somente aviso Account alerts are not active yet e referências associadas removidos. Origem e borda idênticas; 8 interações móvel/desktop, sem POST real; duas caixas de 8px preservadas e runtime SMS ativo.",
       "report_infra_status": "sent_verified",
       "report_infra_message_id": "1582440285064007741"
+    },
+    {
+      "id": "zeus-eggbev-sms-url-1582440287580454943",
+      "agent": "zeus",
+      "type": "sms_destination_editor",
+      "status": "active_validated_no_send_canary",
+      "thread_id": "1582148778738061353",
+      "request_message_id": "1582440287580454943",
+      "panel_url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "version": "2.1.1",
+      "default_destination": "https://eggbev.com/rec-us-cc-bankamericard-card/",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-url-1582440287580454943; preservar coluna aditiva e recibos",
+      "validation": "URL editável e save/readback nativo isolado; protocolo e domínio restritos ao REC Eggbev; UTMs preservados, destino congelado por solicitação; canário público sem SMS validou persistência. HTML da quiz intacto e serviço não reiniciado.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582441345094520924"
+    },
+    {
+      "id": "zeus-eggbev-sms-footer-1582441923891695726",
+      "agent": "zeus",
+      "type": "scoped_quiz_footer_links",
+      "status": "public_validated",
+      "thread_id": "1582148778738061353",
+      "request_message_id": "1582441923891695726",
+      "url": "https://eggbev.com/quiz/us/cc-v2-form/",
+      "quiz_sha256": "311a4d4f19e53fa89d7f1ef889fd4c37188b50800d6e9a93579edda30a131b84",
+      "links": ["https://eggbev.com/sms-privacy-policy/", "https://eggbev.com/sms-terms-conditions/"],
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-footer-1582441923891695726/index.before.html",
+      "validation": "Dois links novos no rodapé em 8px, sem alterar os existentes. Cliques e destinos 200 em móvel/desktop; sem UTMs nos links legais, sem POST real nas verificações. CTA, formulário e transporte SMS preservados. Purge da quiz apenas.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582442580518641729"
     },
     {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",

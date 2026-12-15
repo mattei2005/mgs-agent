@@ -4,10 +4,10 @@ use MGS\EggbevSmsSettings as SMS;
 if (!defined('ABSPATH')) { exit; }
 function render(): void {
     if (!home_allowed() || !current_user_can(CAP)) wp_die('Acesso negado.','',['response'=>403]);
-    try { $cfg=SMS\config(); $text=SMS\compose($cfg['message'],'[link do artigo]'); }
+    try { $cfg=SMS\config(); $text=str_replace('{link}',$cfg['url'],$cfg['message']); }
     catch (\Throwable $e) {echo '<div class="wrap"><h1>SMS da Quiz</h1><p>Não foi possível carregar a mensagem.</p></div>';return;}
     try {$m=SMS\analytics();}catch(\Throwable $e){$m=null;}
-    $notices=['saved'=>'Mensagem e tempo salvos. As mudanças valem para novas solicitações.','invalid'=>'Confira o tempo e use Eggbev:, {link} e Reply STOP. A mensagem com o link deve caber em um SMS.','stale'=>'A configuração mudou. Confira a versão atual antes de salvar.','storage'=>'Não foi possível confirmar a gravação. Confira a versão atual.'];
+    $notices=['saved'=>'Configurações salvas para novas solicitações.','invalid'=>'Confira o tempo e use Eggbev:, {link} e Reply STOP. A mensagem com o link rastreável deve caber em um SMS.','invalid_url'=>'Use a URL HTTPS de um artigo da Eggbev, começando com https://eggbev.com/rec-.','stale'=>'A configuração mudou. Confira a versão atual antes de salvar.','storage'=>'Não foi possível confirmar a gravação. Confira a versão atual.'];
     $notice=isset($_GET['sms_notice'])&&is_string($_GET['sms_notice'])?sanitize_key(wp_unslash($_GET['sms_notice'])):'';
     ?>
     <div class="wrap" style="max-width:820px">
@@ -21,6 +21,8 @@ function render(): void {
         <p><label for="eggbev-sms-message"><strong>Mensagem</strong></label></p>
         <textarea class="large-text" id="eggbev-sms-message" name="message" rows="4" maxlength="160" required aria-describedby="eggbev-sms-help"><?php echo esc_textarea($cfg['message']); ?></textarea>
         <p id="eggbev-sms-help" class="description"><code>{link}</code> insere o link rastreável do artigo. Mantenha <code>Eggbev:</code> e <code>Reply STOP</code>.</p>
+        <p><label for="eggbev-sms-url"><strong>URL do artigo no SMS</strong></label></p>
+        <p><input class="large-text" id="eggbev-sms-url" name="url" type="url" maxlength="1000" required value="<?php echo esc_attr($cfg['url']); ?>"></p>
         <p><label for="eggbev-sms-delay"><strong>Enviar após (minutos)</strong></label> <input class="small-text" id="eggbev-sms-delay" type="number" name="delay" min="0" max="1440" step="1" required value="<?php echo (int)$cfg['delay']; ?>"></p>
         <p class="description">Contado a partir do envio do formulário com autorização. 0 = sem atraso. Salvar não dispara SMS nem altera mensagens já agendadas.</p>
         <p><button class="button button-primary" type="submit">Salvar configurações</button></p>

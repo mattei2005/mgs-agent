@@ -52,8 +52,8 @@ try {
     $q=$db->prepare('SELECT COUNT(*),COALESCE(SUM(ip_hash=?),0) FROM queue WHERE created>=?');
     $q->execute([$ip,$now-60]); [$total,$same]=$q->fetch(PDO::FETCH_NUM);
     if ($total>=30 || $same>=8) { $db->exec('ROLLBACK'); reply(429,'busy'); }
-    $q=$db->prepare("INSERT INTO queue(id,created,phone_hash,ip_hash,cipher,status,consent,request_id,due,template) VALUES(?,?,?,?,?,'queued',?,?,?,?)");
-    $q->execute([bin2hex(random_bytes(16)),$now,$digest,$ip,$cipher,$request===null?'eggbev-single-article-v1':'eggbev-repeat-request-v2',$request,$now+$cfg['delay']*60,$cfg['message']]);
+    $q=$db->prepare("INSERT INTO queue(id,created,phone_hash,ip_hash,cipher,status,consent,request_id,due,template,destination) VALUES(?,?,?,?,?,'queued',?,?,?,?,?)");
+    $q->execute([bin2hex(random_bytes(16)),$now,$digest,$ip,$cipher,$request===null?'eggbev-single-article-v1':'eggbev-repeat-request-v2',$request,$now+$cfg['delay']*60,$cfg['message'],$cfg['url']]);
     $db->exec('COMMIT');
     reply(202,'queued');
 } catch (Throwable) { error_log('Eggbev SMS intake unavailable'); reply(503,'unavailable'); }

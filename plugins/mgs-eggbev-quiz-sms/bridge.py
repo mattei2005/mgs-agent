@@ -5,7 +5,7 @@ from pathlib import Path
 STATE=Path('/var/lib/php/session/mgs-eggbev-quiz-sms')
 SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
 ip_hash TEXT NOT NULL, cipher TEXT, status TEXT NOT NULL, consent TEXT NOT NULL, claimed INTEGER,
-finished INTEGER, http INTEGER, provider_id TEXT, request_id TEXT, due INTEGER, template TEXT, clicked_at INTEGER);
+finished INTEGER, http INTEGER, provider_id TEXT, request_id TEXT, due INTEGER, template TEXT, clicked_at INTEGER, destination TEXT);
 CREATE INDEX by_phone ON queue(phone_hash,created);
 CREATE INDEX by_time ON queue(created);
 CREATE INDEX by_status ON queue(status,created);
