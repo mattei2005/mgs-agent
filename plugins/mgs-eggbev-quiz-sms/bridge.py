@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""Remote spool RPC over the existing authenticated, host-key-pinned SSH channel."""
+import contextlib,json,os,re,sqlite3,sys,time
+from pathlib import Path
+STATE=Path('/home/runcloud/eggbev-quiz-sms')
+SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
+ip_hash TEXT NOT NULL, cipher TEXT, status TEXT NOT NULL, consent TEXT NOT NULL, claimed INTEGER,
+finished INTEGER, http INTEGER, provider_id TEXT);
+CREATE INDEX by_phone ON queue(phone_hash,created);
+CREATE INDEX by_time ON queue(created);
+CREATE INDEX by_status ON queue(status,created);"""
+FINAL={'accepted','rejected','unknown','not_sent','blocked','fixture','expired'}
+def rpc(x, db, now, state=STATE):
+    op=x.get('op')
+    if op=='tick':
+        with db:
+            db.execute('BEGIN IMMEDIATE')
+            db.execute("UPDATE queue SET status='expired',cipher=NULL,finished=? WHERE status='queued' AND created<?",(now,now-600))
+            db.execute("UPDATE queue SET status='unknown',cipher=NULL,finished=? WHERE status='claimed' AND claimed<?",(now,now-120))
+            db.execute("DELETE FROM queue WHERE finished<?",(now-90*86400,))
+            pending=db.execute("SELECT COUNT(*) FROM queue WHERE status='queued'").fetchone()[0]
+        (state/'spool'/'heartbeat').touch(mode=0o640)
+        return {'pending':pending,'live':(state/'live').is_file()}
+    if op=='claim':
+        if not (state/'live').is_file(): return {'status':'idle'}
+        with db:
+            db.execute('BEGIN IMMEDIATE')
+            row=db.execute("SELECT id,cipher FROM queue WHERE status='queued' AND created>=? ORDER BY created,id LIMIT 1",(now-600,)).fetchone()
+            if row is None:return {'status':'idle'}
+            assert db.execute("UPDATE queue SET status='claimed',claimed=?,cipher=NULL WHERE id=? AND status='queued'",(now,row[0])).rowcount==1
+        return {'status':'claimed','id':row[0],'cipher':row[1]}
+    if op=='finish':
+        assert re.fullmatch('[a-f0-9]{32}',x['id']) and x['status'] in FINAL
+        code=x['http']; pid=x.get('provider_id'); assert type(code) is int and 0<=code<=599
+        assert pid is None or (x['status']=='accepted' and re.fullmatch('[a-zA-Z0-9_-]{1,80}',pid))
+        with db:
+            assert db.execute("UPDATE queue SET status=?,finished=?,http=?,provider_id=? WHERE id=? AND status='claimed'",(x['status'],now,code,pid,x['id'])).rowcount==1
+        return {'status':x['status']}
+    raise ValueError('unsupported')
+
+def main():
+    os.umask(0o027)
+    with contextlib.closing(sqlite3.connect(STATE/'spool'/'queue.sqlite',timeout=3)) as db:
+        for raw in sys.stdin:
+            try:
+                if len(raw)>2048: raise ValueError('oversize')
+                print(json.dumps(rpc(json.loads(raw),db,int(time.time()))),flush=True)
+            except Exception:
+                print('{"error":"queue"}',flush=True)
+                return 1
+    return 0
+if __name__=='__main__':raise SystemExit(main())

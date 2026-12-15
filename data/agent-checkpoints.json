@@ -7686,12 +7686,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Para ativação pública, o próprio controle da quiz precisa pedir autorização expressa para SMS e não apenas aceitar Termos/Privacidade; manter textos e CTA restantes. Piloto do titular permanece separado. Rodolfo cuida da SimpleTexting.",
-      "objective": "Termos da Eggbev alinhados ao SMS único de artigo; distinguir termos publicados de consentimento no formulário e ativação",
-      "source": "discord:1582148778738061353:1582423692304973828; https://eggbev.com/terms-of-service/#sms-terms",
-      "state": "termos_sms_unico_publicados_formulario_publico_inalterado_sem_disparo_publico",
+      "next_step": "Validar slug novo vazio, mover endpoint único, canário sem SMS real, publicar URL nova com ponte do link antigo e validar",
+      "objective": "Ativar SMS da Eggbev US/EN mantendo checkbox único e publicar em /quiz/us/cc-v2-form/, sem -preview",
+      "source": "discord:1582148778738061353:1582424638342823958; discord:1582148778738061353:1582426677869416632",
+      "state": "endpoint_staged_desarmado_cutover_slug_autorizado",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:48:52+00:00"
+      "updated_at": "2026-12-15T15:59:11+00:00"
     },
     {
       "agent": "zeus",
@@ -15128,5 +15128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:48:52+00:00"
+  "updated_at": "2026-12-15T15:59:11+00:00"
 }
