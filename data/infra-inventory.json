@@ -1616,6 +1616,22 @@
       "report_infra_message_id": "1582429178165334168"
     },
     {
+      "id": "zeus-eggbev-preview-retired-1582429751702978786",
+      "agent": "zeus",
+      "type": "scoped_retirement_of_legacy_quiz_forward",
+      "status": "retired_origin_and_public_validated",
+      "thread_id": "1582148778738061353",
+      "request_message_id": "1582429634002427915",
+      "confirmation_message_id": "1582429751702978786",
+      "url": "https://eggbev.com/quiz/us/cc-v2-form-preview/",
+      "preserved_url": "https://eggbev.com/quiz/us/cc-v2-form/",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-preview-retired-1582429751702978786/cc-v2-form-preview",
+      "validation": "URL antiga, variante sem barra, HTML e logo retornaram 404 na origem e publicamente após purge exato. Quiz ativa, assets, endpoint SMS e quiz original preservados por hash; worker ativo.",
+      "supersedes": "zeus-eggbev-public-sms-1582424638342823958 (somente encaminhamento da URL antiga)",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582430145007063041"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
       "agent": "zeus",
       "type": "scoped_static_quiz_preview_metadata_update",

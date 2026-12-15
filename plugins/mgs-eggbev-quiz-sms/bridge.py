@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Remote spool RPC over the existing authenticated, host-key-pinned SSH channel."""
-import contextlib,json,os,re,sqlite3,sys,time
+import contextlib,hashlib,json,os,re,sqlite3,sys,time
 from pathlib import Path
 STATE=Path('/var/lib/php/session/mgs-eggbev-quiz-sms')
 SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
@@ -10,6 +10,12 @@ CREATE INDEX by_phone ON queue(phone_hash,created);
 CREATE INDEX by_time ON queue(created);
 CREATE INDEX by_status ON queue(status,created);"""
 FINAL={'accepted','rejected','unknown','not_sent','blocked','fixture','expired'}
+def template_at(state):
+    path=state/'spool'/'template.txt'
+    if path.is_symlink():raise ValueError('template path')
+    with path.open('rb') as stream:data=stream.read(161)
+    if not 0<len(data)<=160:raise ValueError('template size')
+    return data.decode('ascii')
 def rpc(x, db, now, state=STATE):
     op=x.get('op')
     if op=='tick':
@@ -19,16 +25,18 @@ def rpc(x, db, now, state=STATE):
             db.execute("UPDATE queue SET status='unknown',cipher=NULL,finished=? WHERE status='claimed' AND claimed<?",(now,now-120))
             db.execute("DELETE FROM queue WHERE finished<?",(now-90*86400,))
             pending=db.execute("SELECT COUNT(*) FROM queue WHERE status='queued'").fetchone()[0]
+        digest=hashlib.sha256(template_at(state).encode('ascii')).hexdigest()
         (state/'spool'/'heartbeat').touch(mode=0o640)
-        return {'pending':pending,'live':(state/'live').is_file()}
+        return {'pending':pending,'live':(state/'live').is_file(),'template_sha256':digest}
     if op=='claim':
         if not (state/'live').is_file(): return {'status':'idle'}
         with db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute("SELECT id,cipher FROM queue WHERE status='queued' AND created>=? ORDER BY created,id LIMIT 1",(now-600,)).fetchone()
             if row is None:return {'status':'idle'}
+            template=template_at(state)
             assert db.execute("UPDATE queue SET status='claimed',claimed=?,cipher=NULL WHERE id=? AND status='queued'",(now,row[0])).rowcount==1
-        return {'status':'claimed','id':row[0],'cipher':row[1]}
+        return {'status':'claimed','id':row[0],'cipher':row[1],'template':template}
     if op=='finish':
         assert re.fullmatch('[a-f0-9]{32}',x['id']) and x['status'] in FINAL
         code=x['http']; pid=x.get('provider_id'); assert type(code) is int and 0<=code<=599

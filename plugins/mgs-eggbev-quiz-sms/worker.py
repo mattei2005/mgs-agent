@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Eggbev public single-article SMS. No plaintext lead or API secret in files/logs."""
-import base64,ctypes,ctypes.util,fcntl,json,os,re,select,subprocess,sys,time,urllib.error,urllib.request
+import base64,ctypes,ctypes.util,fcntl,hashlib,json,os,re,select,subprocess,sys,time,urllib.error,urllib.request
 from pathlib import Path
 STATE=Path('/root/.hermes/profiles/zeus/state/eggbev-quiz-sms')
 OP='/root/mgs-agent/scripts/mgs-op-with-service-account.sh'
@@ -8,7 +8,7 @@ BRIDGE='/var/lib/php/session/mgs-eggbev-quiz-sms/bridge.py'
 HOST='https://api-app2.simpletexting.com/v2'
 ORIGIN='https://eggbev.com'
 SENDER='6144013508'
-TEXT='Eggbev: Here is the article you requested: https://eggbev.com/rec-us-cc-bankamericard-card/ Reply STOP to opt out or HELP for help.'
+LINK='https://eggbev.com/rec-us-cc-bankamericard-card/'
 class SealedBox:
     def __init__(self, secret):
         self.lib=ctypes.CDLL(ctypes.util.find_library('sodium'))
@@ -47,8 +47,16 @@ def atomic(path,obj):
     with stage.open('w') as f:json.dump(obj,f); f.flush(); os.fsync(f.fileno())
     os.replace(stage,path)
 
-def deliver(box, cipher, token, opener):
+def compose(template):
+    if not isinstance(template,str) or len(template)>160 or template.count('{link}')!=1 or not template.startswith('Eggbev: ') or not re.search(r'\bReply STOP\b',template,re.I|re.ASCII) or re.search(r'https?://|www\.|[^\x20-\x7e]|`',template,re.I):
+        raise ValueError('SMS template')
+    text=template.replace('{link}',LINK)
+    if len(text)+sum(c in '[]{}^~|\\' for c in text)>160:raise ValueError('SMS length')
+    return text
+
+def deliver(box, cipher, token, opener, template):
     try:
+        text=compose(template)
         phone=box.decrypt(base64.b64decode(cipher,validate=True)).decode('ascii')
         if not re.fullmatch('[2-9][0-9]{2}[2-9][0-9]{6}',phone):raise ValueError('phone')
     except Exception:return 'not_sent',0,None
@@ -58,7 +66,7 @@ def deliver(box, cipher, token, opener):
     if code==200:
         if not isinstance(body,dict) or body.get('subscriptionStatus')!='OPT_IN':return 'blocked',code,None
     elif code!=404:return 'not_sent',code,None
-    code, body=api(opener,token,'/api/messages',{'accountPhone':SENDER,'contactPhone':phone,'mode':'SINGLE_SMS_STRICTLY','text':TEXT})
+    code, body=api(opener,token,'/api/messages',{'accountPhone':SENDER,'contactPhone':phone,'mode':'SINGLE_SMS_STRICTLY','text':text})
     pid=body.get('id') if isinstance(body,dict) else None
     if code==201 and isinstance(pid,str) and re.fullmatch('[a-zA-Z0-9_-]{1,80}',pid):return 'accepted',code,pid
     if code in {400,401,402,403,404,409,422,429}:return 'rejected',code,None
@@ -100,17 +108,17 @@ def main(probe=False):
                         return n in (SENDER,'1'+SENDER)
                     assert code==200 and isinstance(rows,list) and result['totalElements']==len(rows) and result['totalPages']<=1 and sum(bound(r) for r in rows if isinstance(r,dict))==1, 'provider sender preflight'
                     expires=now+1800
-                h=rpc(p,{'op':'tick'}); assert type(h.get('live')) is bool and type(h.get('pending')) is int
+                h=rpc(p,{'op':'tick'}); assert type(h.get('live')) is bool and type(h.get('pending')) is int and re.fullmatch('[a-f0-9]{64}',h['template_sha256'])
                 health={'observed_at':now,**h,'sender_verified':True}
                 atomic(STATE/'health.json',health)
                 if probe:print(json.dumps(health)); return 0
                 if h['live'] and h['pending']:
                     t=rpc(p,{'op':'claim'})
                     if t.get('status')=='claimed':
-                        status,http,pid=deliver(box,t['cipher'],token,opener)
+                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template)
                         r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
                         assert r['status']==status
-                        atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time())})
+                        atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time()),'template_sha256':hashlib.sha256(template.encode('ascii')).hexdigest()})
                         if http in (401,403,429):expires=0
                         continue
                 time.sleep(3)
