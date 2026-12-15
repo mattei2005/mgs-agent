@@ -1349,7 +1349,30 @@
       "rollback": "Com autorização aplicável, mover somente a pasta nova para fora do webroot; não tocar cc-v2.",
       "validation": "Origem e público idênticos, cc-v2 preservada por hash, clique real Yes/No e REC 200 em mobile/desktop, formato EUA, aceite desmarcado e bypass sem dados, parâmetros preservados. Sem backend, armazenamento, integração SMS ou vínculo com campanha; noindex. Modelo de links Yolokfx com políticas da Eggbev.",
       "report_infra_status": "sent_verified",
-      "report_infra_message_id": "1582154056707735609"
+      "report_infra_message_id": "1582154056707735609",
+      "superseded_by": "zeus-eggbev-legal-quiz-1582393094366822571"
+    },
+    {
+      "id": "zeus-eggbev-legal-quiz-1582393094366822571",
+      "agent": "zeus",
+      "type": "scoped_static_quiz_preview_and_legal_pages_update",
+      "status": "public_validated_preview_only",
+      "request_message_ids": ["1582393094366822571", "1582393281445367929"],
+      "thread_id": "1582148778738061353",
+      "asset_of": "zeus-eggbev-cc-v2-form-preview-1582153043212894228",
+      "host": "MatteiInc01",
+      "url": "https://eggbev.com/quiz/us/cc-v2-form-preview/",
+      "path": "/home/runcloud/webapps/eggbev/quiz/us/cc-v2-form-preview/index.html",
+      "html_sha256": "b85ba4f91ae3191eff707c019ab72457fcc23fcade88753b3ff87dda8d480ce8",
+      "wordpress_pages": {
+        "2961": "https://eggbev.com/terms-of-service/",
+        "2958": "https://eggbev.com/privacy-policy/"
+      },
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-legal-quiz-1582393094366822571 (corpo original das páginas, HTML original da prévia e arquivos pontuais de cache)",
+      "validation": "Readback nativo e HTTP 200 na origem e nas três URLs canônicas públicas; Chromium validou avisos e links cruzados, e Yes/No em 360 e 1366 px chegaram ao REC com tracking, sem POST, PII ou SMS. Hash da quiz original e assets preservados. Conteúdo de SMS descreve programa condicional; nenhum envio ou coleta acionado. Apenas três URLs purgadas no Cloudflare.",
+      "skill_reference": "wp-plugin-mass-operation/references/route-pack-02.md#alinhar-o-php-do-wp-cli-ao-pool-runcloud",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582395474256597157"
     },
     {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",

@@ -267,6 +267,11 @@ Nunca registrar ou repetir senha de login/application password nesta skill. Reso
 
 ---
 
+## Alinhar o PHP do WP-CLI ao pool RunCloud
+
+- Se o `wp` padrão falhar no Composer por versão de PHP, confirme o pool do webapp com o título exato `php-fpm: pool <app>` em `/proc/<pid>/cmdline` e resolva `/proc/<pid>/exe`. Use o `bin/php` do mesmo pacote RunCloud para invocar o PHAR `/RunCloud/Packages/RunCloudAgent/bin/wp-cli`, como usuário dono do webapp. Valide primeiro `wp option get home` e um readback nativo. Isso corrige o transporte CLI sem trocar o PHP do site ou esconder um plugin incompatível.
+- Para editar páginas WordPress pontuais com WP Fastest Cache, confira antes os callbacks instalados, inclusive `transition_post_status`. Se carregar o plugin no processo de atualização puder limpar o site inteiro, omita só esse plugin naquela invocação WP-CLI e arquive apenas os arquivos HTML regeneráveis das rotas editadas; preserve configurações, outros caches e arquivos publicados. Confira a origem com GET do caminho canônico antes de purgar os URLs exatos no CDN. REST novo e URL canônica antiga podem coexistir com cache de página e de borda.
+
 ## WP-CLI e prompts com segredo
 
 - Trate `wp config create --prompt=dbpass` e `wp core install --prompt=admin_password` como operações com stdout sensível: o WP-CLI pode ecoar a linha reconstruída com o valor digitado. Passe os segredos somente por stdin, capture stdout/stderr em memória e nunca imprima o retorno bruto, nem em sucesso nem em exceções. Emita apenas status booleano/exit code e faça readback por campos sem segredo. `--prompt` evita o segredo no argv, mas não garante redaction do output.
