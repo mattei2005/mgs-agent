@@ -5169,6 +5169,16 @@
     },
     {
       "agent": "zeus",
+      "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
+      "next_step": "Isolar imagens legadas HTTP, inicialização de logo/menu, CSS e comparação com fonte histórica antes do canário",
+      "objective": "Recuperar a renderização e interação originais da homepage de matteiservicesinc.com sem redesign",
+      "source": "Discord:1582445286343577682",
+      "state": "baseline_reproduced",
+      "thread_id": "1582439362661060739",
+      "updated_at": "2026-12-15T17:13:52+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "META-APP-B0015-CUTOVER-20260903",
       "next_step": "Operação normal: aceitar as 5 roles restantes; o cron limpa X e alerta cada adição automaticamente.",
       "objective": "Substituir B001-4 por B001-5 no monitor Meta, validar 1Password, Graph, Sheet e reativar a rota sem reutilizar IDs app-scoped.",
@@ -15148,5 +15158,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:09:13+00:00"
+  "updated_at": "2026-12-15T17:13:52+00:00"
 }
