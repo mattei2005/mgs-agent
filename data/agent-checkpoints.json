@@ -6874,12 +6874,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Consumidor nativo único 7bebf984034a, agendado 2026-12-15T10:13:00-05:00 para validar apenas o recibo GAM de 14/12, publicar na mesma thread e gravar recibo privado de sucesso/bloqueio. Depois ler o resultado real (não considerar scheduled como conclusão); se não pronto, reconciliar a ocorrência e não implantar exclusão automática. REPORT-INFRA 1582116940590088193.",
+      "next_step": "Observação única concluída e publicada em 1582415304883970049: 11 cópias locais, oito réplicas remotas verificadas, uma cópia de 08/12 em revisão, zero exclusões. Preparar pacote GAM local com rollback e confirmação separada; nenhum job de exclusão nem observador sucessor ativo.",
       "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
       "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "scheduled_next_gam_readonly_pending_native_validation",
+      "state": "gam_live_preview_validated_activation_preparation_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T19:27:53+00:00"
+      "updated_at": "2026-12-15T15:24:04+00:00"
     },
     {
       "agent": "zeus",
@@ -6894,12 +6894,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-GAM-NEXT-READONLY-1582115386600587335",
-      "next_step": "Consumidor nativo único 7bebf984034a, agendado 2026-12-15T10:13:00-05:00 para validar apenas o recibo GAM de 14/12, publicar na mesma thread e gravar recibo privado de sucesso/bloqueio. Depois ler o resultado real (não considerar scheduled como conclusão); se não pronto, reconciliar a ocorrência e não implantar exclusão automática. REPORT-INFRA 1582116940590088193.",
+      "next_step": "Job 7bebf984034a concluído; recibo nativo de 14/12 relido, 11 cópias locais, oito verificações remotas, um candidato de 08/12, zero exclusões. Resultado entregue e relido em 1582415304883970049. Não repetir; próxima etapa pertence ao pai.",
       "objective": "Validar novo recibo GAM de 14/12 por execução única só leitura",
       "source": "reports/storage-gam-next-cycle-one-shot-1582115386600587335.md",
-      "state": "scheduled_next_gam_readonly_pending_native_validation",
+      "state": "completed_validated",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-14T19:27:53+00:00"
+      "updated_at": "2026-12-15T15:24:04+00:00"
     },
     {
       "agent": "zeus",
@@ -7676,12 +7676,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Obter confirmação do programa Eggbev para o remetente, marca, copy e landing. Evidência recebida é de TopFeed em junho/2025; reativação do plano relatada, não comprova aprovação Eggbev. Após confirmação validar consentimento real/opt-out e piloto para um único destinatário antes de qualquer liberação pública.",
-      "objective": "Piloto SMS Eggbev de artigo informativo; manter prévia sem coleta/disparo até aprovação exata do provedor",
-      "source": "discord:1582148778738061353:1582414196921077952; https://eggbev.com/quiz/us/cc-v2-form-preview/",
-      "state": "previa_informativa_opt_in_separado_validada_envio_real_pendente_aprovacao_eggbev",
+      "next_step": "Implementar formulário privado no WordPress com um único destinatário indicado pelo Rodolfo e worker dedicado; observar entrega somente após preenchimento pelo titular.",
+      "objective": "Piloto individual real Eggbev EN autorizado por Rodolfo; preservar quiz pública, sem coleta pública ou lista",
+      "source": "discord:1582148778738061353:1582419062275973224; discord:1582148778738061353:1582417722036326423",
+      "state": "suporte_recebido_piloto_individual_em_implementacao",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T15:11:06+00:00"
+      "updated_at": "2026-12-15T15:29:24+00:00"
     },
     {
       "agent": "zeus",
@@ -15118,5 +15118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T15:11:06+00:00"
+  "updated_at": "2026-12-15T15:29:24+00:00"
 }

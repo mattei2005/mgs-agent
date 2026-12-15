@@ -1498,7 +1498,8 @@
       "html_sha256": "3b226126ce2f32126d82906e664cd2ade0e12f1b5710305b867e45cd510e99b1",
       "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-quiz-rollback-1582416841673019402/index.before.html",
       "validation": "Backup anterior restaurado byte a byte na origem e URL pública. Copy aprovada e CTA SHOW MY OFFER restaurados; quatro fluxos em Chromium 360/1366 passaram, sem coleta, envio, alteração do painel ou quiz original. Rodolfo mantém tratativa com o provedor. Histórico visual confirma Eggbev ES no subdomínio tarjeta em 2024; aprovação atual no novo fluxo continua não verificada.",
-      "report_infra_status": "pending_delivery"
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582417351998185483"
     },
     {
       "id": "zeus-eggbev-sms-test-panel-1582408591787294783",
@@ -1549,7 +1550,12 @@
         "request_message_id": "1582412369139867820",
         "status": "blocked_pending_provider_approval_and_sms_opt_in",
         "report_infra_message_id": "1582413394001006736",
-        "scope": "Sem alteração de quiz, painel ou provedor; número listado na conta, uso específico não confirmado e formulário público de prévia sem consentimento específico para SMS."
+        "scope": "Gate inicial: número listado na conta; formulário público de prévia sem consentimento específico para SMS.",
+        "last_pilot_request_id": "1582417722036326423",
+        "pilot_scope": "Rodolfo preenche o formulário para um único SMS ao próprio número; sem abertura pública ou mudança de copy.",
+        "pilot_preflight": "Remetente na conta, artigo HTTP 200 e mensagem de exemplo em inglês avaliada como SMS (1 crédito estimado, zero avisos/erros). Sem destinatário, disparo ou comprovação do programa atual.",
+        "pilot_report_infra_status": "sent_verified",
+        "pilot_report_infra_message_id": "1582418112936939561"
       }
     },
     {
@@ -80536,7 +80542,7 @@
     {
       "id": "STORAGE-GAM-NEXT-READONLY-1582115386600587335",
       "agent": "zeus",
-      "status": "scheduled_next_gam_readonly_pending_native_validation",
+      "status": "completed_validated",
       "type": "bounded_hermes_readonly_one_shot",
       "trigger_message_id": "1582115386600587335",
       "thread_id": "1578246901164150859",
@@ -80545,9 +80551,19 @@
       "report_readback": true,
       "job_id": "7bebf984034a",
       "scheduler": "zeus_hermes_script_only",
-      "next_run_at": "2026-12-15T10:13:00-05:00",
+      "scheduled_run_at": "2026-12-15T10:13:00-05:00",
+      "next_run_at": null,
+      "last_run_at": "2026-12-15T10:13:28.998223-05:00",
       "delivery": "discord:1496267442899521627:1578246901164150859",
-      "remaining_runs": 1,
+      "remaining_runs": 0,
+      "completion_notice_id": "1582415304883970049",
+      "completion_notice_readback": true,
+      "completion_report_infra_message_id": "1582418226686468117",
+      "completion_report_infra_readback": true,
+      "result_sha256": "5dfd5e05fdad5077850f35c3318cbeee8a223df06c4a1b448ad2405b8425026a",
+      "local_copies": 11,
+      "remote_verified": 8,
+      "candidates_for_review": 1,
       "runner_path": "/root/.hermes/profiles/zeus/scripts/gam-readonly-next-cycle-1582115386600587335.sh",
       "runner_sha256": "1bf237d14ea7b4b751a2b6a5e63b6158fb7d823ceb67d730a6b702ea3c57eabf",
       "implementation_sha256": "5cc387425c04fde882884e5f164a95a32fb31cc1c511d57ffa999ecab15bb56e",
@@ -80556,7 +80572,7 @@
       "operational_collisions": 0,
       "automatic_cleanup": false,
       "deletions": 0,
-      "updated_at": "2026-12-14T19:27:53.727798+00:00"
+      "updated_at": "2026-12-15T15:24:04+00:00"
     },
     {
       "id": "shein-status-1582193819439468616",
