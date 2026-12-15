@@ -1191,6 +1191,30 @@
   "runtime_artifacts": [
     {
       "agent": "zeus",
+      "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
+      "type": "wordpress_home_scoped_https_visual_restore",
+      "status": "production_visual_and_interaction_validated_owner_acceptance_pending",
+      "domain": "matteiservicesinc.com",
+      "server": "MatteiInc01",
+      "runcloud_webapp_id": 1790045,
+      "thread_id": "1582439362661060739",
+      "authorization_message_id": "1582445286343577682",
+      "path": "/home/runcloud/webapps/matteiservicesinc/wp-content/mu-plugins/mgs-mattei-home-media-https.php",
+      "sha256": "9deb4db19e232f13af9f162cb14ba8d49eec51e53c23c345774d146e4582c5f9",
+      "scope": "Only Elementor home 5489: 11 existing image paths normalized to HTTPS in HTML and generated CSS; three new home-only font CSS variants preserving shared originals; two exact WP Rocket HTTPS homepage cache entries archived then regenerated. No edits to DB, global home/siteurl, plugin state, vendor files, SEO or published design/copy.",
+      "origin_asset_sha256": {
+        "post-5489.css": "7ee2b9e91aaeb76928408787cabeacf05d8bd5f5a129979b0e45f0ad0af7a8df",
+        "mgs-home-20261215-montserrat.css": "ac436da9f77ec6bbc98cc7f1e49a05b3bde623c32f3584c3d869a1a45f92052f",
+        "mgs-home-20261215-roboto.css": "cc66d22780e873f7529e55f03c0316f250bd1b368e57cd8fcc0d5ceead0662e2",
+        "mgs-home-20261215-robotoslab.css": "f689a663320b437404263ec993ba15f752d4f1b6d24d5df60272d2e8a88e76ac"
+      },
+      "rollback": "Private on MatteiInc01 /home/runcloud/.mgs-mattei-visual-1582445286343577682-v3: restore exact old home CSS and two private WP Rocket caches; move only the hash-matching MU and three new font CSS variants out of webroot. Preserve the previous PowerPack availability adapter.",
+      "validation": "2025-10-08 site archive has byte-identical home builder data and original media; old archive configured HTTPS while active home/siteurl now remain HTTP. Real native browser desktop/mobile show logo, photos, backgrounds, loaded fonts and menu-to-Contact navigation (200), visible contact form without sending a message. Origin/public, bare/cache-busted and WWW confirmed. Controls unchanged. Early CSS test failed privately and first cutover rolled back completely; subsequent scoped CSS/font correction passed. Owner visual approval pending.",
+      "visual_artifacts": "/root/.hermes/profiles/zeus/artifacts/mattei-visual-1582445286343577682",
+      "report_infra": {"channel_id": "1498132022634483894", "message_id": "1582449525350600808", "status": "sent_verified"}
+    },
+    {
+      "agent": "zeus",
       "id": "MATTEISERVICESINC-HOME-1582439362661060739",
       "type": "wordpress_site_scoped_mu_compatibility",
       "status": "recovered_public_http_and_render_validated",

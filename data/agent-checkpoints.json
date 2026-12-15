@@ -5170,12 +5170,12 @@
     {
       "agent": "zeus",
       "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
-      "next_step": "Aplicar MU e CSS somente na home 5489 e renovar suas duas entradas de cache; rollback preservado. Validar desktop/mobile, contatos, origem e HTTPS.",
+      "next_step": "Home publicada e validada em desktop/mobile: logo, imagens, fontes, menu e Contato 200. Conteúdo, layout e páginas vizinhas preservados. REPORT-INFRA 1582449525350600808 relido. Único próximo passo: aceite visual de Rodolfo.",
       "objective": "Recuperar a renderização e interação originais da homepage de matteiservicesinc.com sem redesign",
-      "source": "Discord:1582445286343577682",
-      "state": "native_and_browser_canary_pass",
+      "source": "data/infra-inventory.json#MATTEISERVICESINC-VISUAL-1582445286343577682",
+      "state": "production_validated_owner_visual_acceptance_pending",
       "thread_id": "1582439362661060739",
-      "updated_at": "2026-12-15T17:23:35+00:00"
+      "updated_at": "2026-12-15T17:29:41+00:00"
     },
     {
       "agent": "zeus",
@@ -15158,5 +15158,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:23:35+00:00"
+  "updated_at": "2026-12-15T17:29:41+00:00"
 }
