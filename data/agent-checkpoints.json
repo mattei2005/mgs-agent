@@ -4132,6 +4132,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-ROI-SHEET-1582409380085899265",
+      "next_step": "Validar o destino no Drive, criar uma única planilha com recibo e conferir células, hyperlinks e lista de permissões.",
+      "objective": "Criar Google Sheet no MGS-AGENTS com as 86 campanhas do recorte de outubro, investimento, ROI e links Meta",
+      "source": "discord:1582400389385429096#1582409380085899265",
+      "state": "pedido de rodolfo verificado no discord; snapshot financeiro preservado e escopo de exportação congelado.",
+      "thread_id": "1582400389385429096",
+      "updated_at": "2026-12-15T14:51:05+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-SLA-1564747521354629371",
       "next_step": "Proximo pedido autorizado segue runner normal, mesmo request/IDs e clock original; nenhum canario live ou campanha historica foi executado nesta manutencao.",
       "objective": "Remover expiracao de autorizacao por atraso E2E SHEIN, preservando QA e demais gates",
@@ -7662,6 +7672,16 @@
       "state": "complete",
       "thread_id": "1541578556037927053",
       "updated_at": "2026-10-28T16:14:29+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
+      "next_step": "Exercitar fluxo nativo WordPress com transação revertida; somente então publicar o menu e validar isolamento",
+      "objective": "Painel WordPress Eggbev para SMS informativo, exclusivamente simulado: mensagem, link, atraso, fila e métricas; sem dados reais ou provedor",
+      "source": "plugins/mgs-eggbev-sms-lab/;discord:1582148778738061353:1582408591787294783",
+      "state": "candidato_implementado_lint_validado",
+      "thread_id": "1582148778738061353",
+      "updated_at": "2026-12-15T14:52:57+00:00"
     },
     {
       "agent": "zeus",
@@ -12379,12 +12399,12 @@
     {
       "agent": "ares",
       "id": "kelly-shein-en-1582397094566559869",
-      "next_step": "Consumir somente o saldo do mesmo request pelo monitor e claim canônicos; depois auditar os RAW nativos e os destinos permanentes por ID. Entregar na origem somente o saldo do mapa que ainda não foi publicado.",
+      "next_step": "Concluir somente o quarto bloco, passar pelo monitor criativo para a manutenção dos originais e verificar a auditoria integral. Na origem, publicar apenas o saldo do mapa ainda não entregue.",
       "objective": "Tratar e organizar os 16 vídeos SHEIN US EN de Kelly no READY comum, preservando RAW por ID, bytes e reservas.",
-      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/archive-map-c00ddf72c2c0620de295c429fa707243.json",
-      "state": "request 7bf51b31913572cdc7f6245e3ee92adc: 8/16 com complete canônico e estoque verificado. os primeiros 4/16 também têm preservação nativa auditada e mapa confirmado na mensagem 1582403298617721004. o segundo bloco aguarda auditoria de preservação nativa; 8 ainda sem complete. o mesmo executor já iniciou a transição para o terceiro bloco.",
+      "source": "data/ares/creative-ops/executions/intake-1582397094566559869/archive-map-c0b79a5cff913426c3833fa339092bc7.json",
+      "state": "request 7bf51b31913572cdc7f6245e3ee92adc: 12/16 com complete canônico e estoque verificado, 4 sem complete no último bloco já assumido pelo mesmo executor. os primeiros 4/16 têm preservação nativa auditada e mapa confirmado na mensagem 1582403298617721004; os demais ainda não têm auditoria final integral.",
       "thread_id": "1582397094566559869",
-      "updated_at": "2026-12-15T14:36:16+00:00"
+      "updated_at": "2026-12-15T14:49:30+00:00"
     },
     {
       "agent": "zeus",
@@ -15098,5 +15118,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T14:36:16+00:00"
+  "updated_at": "2026-12-15T14:52:57+00:00"
 }
