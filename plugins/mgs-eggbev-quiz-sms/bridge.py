@@ -2,7 +2,7 @@
 """Remote spool RPC over the existing authenticated, host-key-pinned SSH channel."""
 import contextlib,json,os,re,sqlite3,sys,time
 from pathlib import Path
-STATE=Path('/home/runcloud/eggbev-quiz-sms')
+STATE=Path('/var/lib/php/session/mgs-eggbev-quiz-sms')
 SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
 ip_hash TEXT NOT NULL, cipher TEXT, status TEXT NOT NULL, consent TEXT NOT NULL, claimed INTEGER,
 finished INTEGER, http INTEGER, provider_id TEXT);

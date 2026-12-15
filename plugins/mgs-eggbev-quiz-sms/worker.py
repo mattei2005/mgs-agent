@@ -4,7 +4,7 @@ import base64,ctypes,ctypes.util,fcntl,json,os,re,select,subprocess,sys,time,url
 from pathlib import Path
 STATE=Path('/root/.hermes/profiles/zeus/state/eggbev-quiz-sms')
 OP='/root/mgs-agent/scripts/mgs-op-with-service-account.sh'
-BRIDGE='/home/runcloud/eggbev-quiz-sms/bridge.py'
+BRIDGE='/var/lib/php/session/mgs-eggbev-quiz-sms/bridge.py'
 HOST='https://api-app2.simpletexting.com/v2'
 ORIGIN='https://eggbev.com'
 SENDER='6144013508'

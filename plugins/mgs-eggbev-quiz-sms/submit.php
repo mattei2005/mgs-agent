@@ -2,8 +2,7 @@
 // Eggbev US/EN standalone intake; SimpleTexting credential never reaches this host.
 declare(strict_types=1);
 umask(0077);
-const STATE = '/home/runcloud/eggbev-quiz-sms';
-const PAGE = '/quiz/us/cc-v2-form-preview/';
+const STATE = '/var/lib/php/session/mgs-eggbev-quiz-sms';
 function reply(int $code, string $status): never {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
