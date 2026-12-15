@@ -1661,6 +1661,38 @@
       "report_infra_message_id": "1582432147573313687"
     },
     {
+      "id": "zeus-eggbev-sms-analytics-1582436993957371989",
+      "agent": "zeus",
+      "type": "quiz_sms_delay_analytics_and_repeat_opt_in",
+      "status": "active_validated_no_send_canaries",
+      "thread_id": "1582148778738061353",
+      "request_message_ids": ["1582436993957371989", "1582437489975628019"],
+      "host": "MatteiInc01",
+      "panel_url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "public_url": "https://eggbev.com/quiz/us/cc-v2-form/",
+      "tracked_click_path": "https://eggbev.com/s.php",
+      "version": "2.1.0",
+      "quiz_sha256": "d6cfe2741093467a1749551ba7cb9a366a523c86684d30efe245790f177dc8e2",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-analytics-1582436993957371989; preserve SQLite additive schema and receipts; drain first",
+      "validation": "Dois checkboxes a 8px, Account Alerts visual e sem envio. WordPress verifica delay salvo isoladamente e analytics reais; padrão segue sem atraso. Nova solicitação com consentimento e mesmo número produz novo ID; replay idêntico dá um único registro. Edge/Origem, 3 canários sem envio, agendamento antes/no vencimento, link fixo e CTR deduplicado, verificação SimpleTexting evaluate 201 sem destinatário. Aceitação e entrega são separadas, sem rotação.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582439513328713820"
+    },
+    {
+      "id": "zeus-eggbev-remove-alert-note-1582439808155000965",
+      "agent": "zeus",
+      "type": "scoped_static_quiz_copy_removal",
+      "status": "public_validated",
+      "thread_id": "1582148778738061353",
+      "request_message_id": "1582439808155000965",
+      "url": "https://eggbev.com/quiz/us/cc-v2-form/",
+      "quiz_sha256": "c2eae89ea8c6cc0045ed7f24e1abfdf66df9a8c07a01312249171e7a27a7b45f",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-remove-alert-note-1582439808155000965/index.before.html",
+      "validation": "Somente aviso Account alerts are not active yet e referências associadas removidos. Origem e borda idênticas; 8 interações móvel/desktop, sem POST real; duas caixas de 8px preservadas e runtime SMS ativo.",
+      "report_infra_status": "sent_verified",
+      "report_infra_message_id": "1582440285064007741"
+    },
+    {
       "id": "zeus-eggbev-cc-v2-share-preview-1580953922338689084",
       "agent": "zeus",
       "type": "scoped_static_quiz_preview_metadata_update",

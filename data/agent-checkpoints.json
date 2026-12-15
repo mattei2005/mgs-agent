@@ -7686,12 +7686,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Validar fila com idempotência por submissão, agendamento e painel/CTR com canário sem disparo; preservar STOP e separar aceite de entrega.",
-      "objective": "Configurar atraso, mostrar remetente, medir envios e CTR, permitir nova solicitação consentida e publicar checkbox opcional na Eggbev",
-      "source": "discord:1582148778738061353:1582436993957371989",
-      "state": "painel_e_roteamento_live_baseline_confirmada_implementacao",
+      "next_step": "Rodolfo pode ajustar o tempo no painel; confirmar entrega de envio real no provedor/celular antes de mídia. Alertas opcionais não enviam; rotação só quando novos números forem autorizados.",
+      "objective": "SMS Eggbev: atraso, remetente, analytics e nova solicitação consentida",
+      "source": "discord:1582148778738061353:1582436993957371989; discord:1582148778738061353:1582437489975628019",
+      "state": "painel_analytics_agendamento_e_reoptin_ativos_canario_sem_envio",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T16:40:41+00:00"
+      "updated_at": "2026-12-15T16:49:06+00:00"
     },
     {
       "agent": "zeus",
@@ -14169,12 +14169,12 @@
     {
       "agent": "ares",
       "id": "shein-1582376851664412703",
-      "next_step": "Confirmar se deve manter C153 pausada ou habilitar as quatro; não repetir o aceite das seis omissões. Preservar IDs/selos e prosseguir somente no escopo resolvido, pela ativação central e QA, seguido de cadastro SB.",
-      "objective": "Duplicar a C152 em quatro campanhas Yolokfx Conta 01 G002; início original 15/12/2026 08:00 ET, orçamento e lance herdados.",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582376851664412703/approval-held-for-later-pause.json",
-      "state": "c153–c156 e seus conjuntos e oito anúncios paused no get. aceite geizian 1582397839974080553 autenticado para as seis omissões nos oito ids originais. após o aceite, evento do gerenciador às 09:04:56 et mudou c153 de ativa para inativa; sem ativação por ares. lote preservado; recibo de aceite não armado para execução enquanto se esclarece a pausa posterior.",
+      "next_step": "Nenhum para o lote. Revisão de governança separada para o candidato prospectivo; não republicar nem reenviar cadastro.",
+      "objective": "Duplicar C152 em quatro cópias na Yolokfx G002 e concluir ativação/QA/SB.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582376851664412703/sb-key-values-receipt.json",
+      "state": "concluído. c153–c156, 4 conjuntos e 8 anúncios active por get; us$100/dia por campanha, cost_cap us$0,80; início original preservado, habilitação confirmada às 11:42 et. qa dos mesmos ids e aceite de seis omissões vinculados. utm_campaign/utm_adgroup: 4 valores por chave, http 201 e gam ok; sem get independente no contrato. pedido prospectivo capturado como candidato kci-ed65e97d02a6eb75, não promovido.",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-15T14:07:50+00:00"
+      "updated_at": "2026-12-15T16:46:07+00:00"
     },
     {
       "agent": "ares",
@@ -15128,5 +15128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:40:41+00:00"
+  "updated_at": "2026-12-15T16:49:06+00:00"
 }

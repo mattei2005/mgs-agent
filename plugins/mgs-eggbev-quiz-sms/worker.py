@@ -117,7 +117,7 @@ def main(probe=False):
                 if h['live'] and h['pending']:
                     t=rpc(p,{'op':'claim'})
                     if t.get('status')=='claimed':
-                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t['tracked'] else None)
+                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t.get('tracked',False) else None)
                         r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
                         assert r['status']==status
                         atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time()),'template_sha256':hashlib.sha256(template.encode('ascii')).hexdigest()})
