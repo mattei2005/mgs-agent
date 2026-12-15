@@ -14118,6 +14118,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1582376851664412703",
+      "next_step": "Aguardar aceite específico na origem para mesmas quatro cópias; autenticar e vincular receipt ao readback e aos IDs; retomar só QA e ativação conforme política temporal vigente e concluir cadastro SB pós-QA.",
+      "objective": "Duplicar a C152 em quatro campanhas na Yolokfx Conta 01 G002, início solicitado 15/12/2026 08:00 ET, orçamento e lance herdados.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582376851664412703/feature-readback.json",
+      "state": "c153–c156 paused confirmadas por get, 4 conjuntos e 8 anúncios. us$100/dia por campanha, cost_cap us$0,80, início configurado 08:00 et, sem ativação. os seis aprimoramentos continuam habilitados na fonte e não são retornados em 8 de 8 anúncios das cópias: image_animation, image_brightness_and_contrast, image_templates, image_text_translation, image_touchups, video_uncrop. sem aceite permanente para esta conta/lote; qa renderizado de 2 de 4 campanhas preservado.",
+      "thread_id": "1557917403822956698",
+      "updated_at": "2026-12-15T12:47:19+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15068,5 +15078,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T05:04:48+00:00"
+  "updated_at": "2026-12-15T12:47:19+00:00"
 }
