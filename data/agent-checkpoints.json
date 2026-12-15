@@ -2542,6 +2542,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1582472776655044609",
+      "next_step": "Nenhuma pendência de entrega; não reenviar.",
+      "objective": "Entregar sete Intradays SHEIN G006 com resumos financeiros nas threads vinculadas; somente leitura de campanhas.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1582472776655044609/final-reconciliation.json",
+      "state": "concluído: sete relatórios e sete resumos conferidos por get; zero writes meta, agenda preservada",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-15T19:07:58+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -4919,12 +4929,23 @@
     {
       "agent": "zeus",
       "id": "HOST-SECURITY-1580309466195165326",
-      "next_step": "Prioridade Inc02: atribuir sessões SSH root com senha a responsáveis ou automações autorizadas; preservar evidência, provar acesso alternativo e preparar contenção exata se houver sessão não reconhecida. Varredura integral pendente em cópia isolada sem quarentena. Nenhuma mudança em produção.",
+      "next_step": "Preservar como histórico; prioridade e acompanhamento atuais estão no checkpoint HOST-SECURITY-1582469090625196093, que incorpora auth.log rotacionado.",
       "objective": "Auditoria defensiva somente leitura dos três servidores MatteiInc e WordPress comprovadamente MGS.",
       "source": "/root/.hermes/profiles/zeus/workspace/host-security-1580309466195165326/verified-summary.json",
       "state": "partial_pending_ssh_attribution_and_offline_scan",
+      "superseded_for_current_followup_by": "HOST-SECURITY-1582469090625196093",
       "thread_id": "1580309466195165326",
       "updated_at": "2026-12-09T20:06:41+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "HOST-SECURITY-1582469090625196093",
+      "next_step": "Atribuir origens nos três hosts com Rodolfo/Tech; preservar logs antes de reiniciar. Provar acesso administrativo alternativo antes de propor contenção crítica. Ampliar varredura apenas em cópia isolada com escopo e custódia aprovados.",
+      "objective": "Verificar malware e backdoors em três servidores RunCloud e aplicações MGS comprovadas, somente leitura.",
+      "source": "/root/.hermes/profiles/zeus/workspace/host-security-1582469090625196093/verified-summary.json",
+      "state": "read_only_validated_pending_source_attribution_and_isolated_forensics",
+      "thread_id": "1569690091201372273",
+      "updated_at": "2026-12-15T19:03:37+00:00"
     },
     {
       "agent": "zeus",
@@ -15168,5 +15189,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:46:25+00:00"
+  "updated_at": "2026-12-15T19:07:58+00:00"
 }

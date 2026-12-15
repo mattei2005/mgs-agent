@@ -15,7 +15,7 @@ Use esta skill para estruturar, revisar ou manter leitura intraday, relatório d
 
 ## Intake — intenção antes do pipeline
 
-- Em lote avulso por conta, publique cada resumo financeiro solicitado após a última parte do relatório, inclusive nas contas sem atividade confirmada. Na origem, confirme total de relatórios, data, corte/fuso, moeda, limitações e se houve alterações. Use links diretos para os resumos conferidos por GET, sem repetir os relatórios nem contar continuações como relatórios.
+- Lote avulso: publique o resumo solicitado por último em cada conta, mesmo sem atividade confirmada pelas fontes. Na origem, conte contas entregues, não partes, e linke os resumos conferidos por GET, sem repetir cifras. Informe data, intervalo de cortes/fuso, moeda e se houve mudanças em campanhas ou agenda. Separe entrega verificada de lacunas nos dados: nomeie as contas afetadas e não agrupe atraso n/d com zero.
 
 - Distinga anúncio de trabalho do operador de pedido ao Ares antes de abrir contratos, antecedentes executáveis ou coleta financeira. Uma declaração inequívoca em primeira pessoa de que o humano fará os relatórios não solicita uma segunda execução: reconheça brevemente, sem prometer geração nem publicar. Havendo ambiguidade real sobre quem executará, pergunte somente isso.
 - Recebida uma correção que peça explicitamente ao Ares para gerar os relatórios, autentique essa mensagem e prossiga sem outro pedido de confirmação; uma desculpa ou correção de redação não torna a ordem ambígua. Reutilize o contexto válido de contas, destinos e complementos, mas vincule a autorização de execução à mensagem corretiva, pois a declaração anterior não autorizava publicação.
