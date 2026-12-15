@@ -19,8 +19,10 @@ def run():
    return {'source_id':sid,'status':'raw_preserved_staging_pending_maintenance','permanent_verified':False}
   records={}
   for role,logical,checksum,parent,name in [('raw',sid,x['raw_sha256'],legacy,x['name']),('clean',r['asset_drive_id'],x['clean_sha256'],ready,x['final_name'])]:
-   m=mappings[logical];assert m['verified'] is True and m['stockTransferredToArchive'] is True;transport.check_ack(d_,cfg,m,index)
+   m=mappings[logical];assert m['verified'] is True and m['stockTransferredToArchive'] is True;ack=transport.check_ack(d_,cfg,m,index)
    cat=st.resolve_media(logical,token=d.token); assert cat['logical_source_id']==logical and cat['name']==name and cat['parents']==[parent] and cat['storage_backend']=='gmail_archive' and cat['sha256Checksum']==checksum and not cat['provider_metadata']['trashed'] and not cat['stock_metadata']['trashed']
+   receipt_id=m['stockTransferReceiptId']; rm=d_.meta(receipt_id); raw_receipt=d_.raw(receipt_id);b.require_publisher(rm,b.ACCOUNT); assert b.control_object_scope(rm,cfg['receipts_folder_id']) and rm['properties']['mgsArchiveType']=='stock_transfer_receipt' and sha(raw_receipt)==rm['properties']['sha256']
+   doc=json.loads(raw_receipt); expected={'schema':'mgs.archive.stock.transfer.receipt.v1','source_id':logical,'stock_shortcut_id':cat['stock_file_id'],'archive_id':cat['provider_id'],'stock_parent_id':parent,'media_ack_id':ack,'sha256':checksum,'same_id':True,'copied':False,'deleted':False};assert all(doc.get(k)==v for k,v in expected.items())
    data=d_.raw(cat['provider_id']);assert sha(data)==checksum and str(len(data))==cat['size'] and st.meta(d_,cat['provider_id'])==cat['provider_metadata'] and st.meta(d_,cat['stock_file_id'])==cat['stock_metadata']
    if role=='clean':
     f=P/(sid+f'-audit-{os.getpid()}.mp4');f.write_bytes(data);assert cv(f)

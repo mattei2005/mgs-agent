@@ -127,6 +127,12 @@ Seguir `references/scoped-generic-reporting.md` e o executor read-only `ares-sco
 - Para gasto do mês, derive dia 1 e data atual no fuso de cada conta; consulte Insights account-level diário e agregado para o mesmo intervalo e reconcilie com Decimal. Consulte também contas sem fonte visível para medir a lacuna financeira; some moedas separadamente e conte contas com gasto versus zeradas em código.
 - Informe que o dia corrente é parcial e que o agrupamento representa a **forma de pagamento atual**: gasto publicitário do mês não é cobrança liquidada no cartão nem prova de que toda a despesa foi faturada nessa fonte histórica. Liste contas com gasto e declare a contagem/valor comum das zeradas.
 
+## Contagem atual de anúncios reprovados por conta
+
+- Se o pedido SHEIN disser todas as contas, cruze o catálogo vivo da operação inteiro com o escopo positivo da BM Digital Trust e os seis domínios aprovados. Não use a seleção fixa dos diários: ela pode deixar de fora contas adicionais do mesmo site ou gestor. Aplique os checkers e valide identidade/BM em batch antes de ler anúncios, pelo vínculo corporativo da operação.
+- Conte IDs únicos retornados por `act_<id>/ads` com `effective_status=["DISAPPROVED"]`, sem corte de data nem de status configurado. Use os helpers Graph read-only, valide o status efetivo e `account_id` de cada filho e esgote os cursores de cada conta. `WITH_ISSUES`, revisão pendente e ausência de `ad_review_feedback` não são prova de reprovação. Não interprete zero do filtro como histórico sem reprovação.
+- Verifique offline deduplicação de IDs entre páginas, cursor repetido, status errado e divergência de conta. Reconcilie totais por site e cobertura por conta no snapshot live; falha ou paginação incompleta é `n/d`, não zero. Responda com corte Eastern e número literal da conta + código do gestor, incluindo zeros e contas adicionais; não altere anúncios nem solicite revisão.
+
 ## Throttling e rate limit
 
 - Todas as chamadas devem passar por `ares-meta-common.py`.
