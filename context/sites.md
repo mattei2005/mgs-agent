@@ -113,6 +113,8 @@ finanzas.portalrelevante.com    US-CC-ES
 
 **Propriedade — Wantabrand.** Rodolfo Mattei confirmou que o domínio exato `wantabrand.com` é site próprio MGS ([decisão de 08/12/2026](https://discord.com/channels/1185714635991679006/1579566940211388467/1579841628007301120)). O domínio raiz é distinto de `finance.wantabrand.com` para fins de autorização. Este registro confirma propriedade; não cadastra publisher na Smart Bidding nem concede acesso ao Ares ou permissão sobre quizzes. O escopo operacional do Ares é definido em [`context/ares-asset-scope.md`](ares-asset-scope.md).
 
+**Declaração de propriedade — Eggbev.com.** Rodolfo aprovou a redação pública exata **“Eggbev.com Blog is owned by Mattei Services Inc.”** ([decisão no Discord](https://discord.com/channels/1185714635991679006/1582148778738061353/1582444473152045129)). A declaração consta no rodapé da [quiz pública US/EN](https://eggbev.com/quiz/us/cc-v2-form/) e nas cinco páginas legais indicadas, incluindo os [Terms of Service](https://eggbev.com/terms-of-service/). O registro se limita à declaração pública do blog; não muda permissões, titularidade de outros domínios ou fluxos de campanhas.
+
 ### Games — GAME
 
 ```text

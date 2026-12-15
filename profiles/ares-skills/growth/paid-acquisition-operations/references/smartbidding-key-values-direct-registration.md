@@ -36,6 +36,6 @@ Quando o operador disser que não recebeu a notificação de cadastro após uma 
 - Após um write, busque readback independente do alvo quando houver rota autorizada documentada. Se não existir acesso seguro para isso, preserve a resposta exata e informe `serviço retornou sucesso; reconferência independente/visual pendente`, sem declarar verificação integral. Não repetir o save só para fabricar readback; resalvar renova a proteção de 90 dias e continua sendo write.
 - A comunicação normal desta etapa é curta, sem bloco para encaminhamento à Iris quando o cadastro direto foi solicitado; falhas e limitações de verificação continuam explícitas. Não alegar execução por navegador quando ela ocorreu pela API.
 
-## Teste vivo de aceitação
+## Verificação de aceitação
 
-No teste explicitamente autorizado da campanha nova, foram confrontadas as UTMs dos dois anúncios do receipt com as duas listas únicas, o publisher positivo e as respostas do serviço; cada chave retornou HTTP 201 e `gamInsert='ok'`, com igualdade literal de todos os campos. GET independente não disponível e sessão de navegador não autenticada são limitações separadas, não falhas de criação reportadas pelo serviço. A evidência concreta fica no recibo operacional, não nesta receita.
+Confronte cada anúncio com a definição selada, o `publisherId` positivo e as listas retornadas pelo serviço. Em SHEIN, use `ares_campaign_v3.creative_media.source_links` tanto no payload selado quanto no creative lido para não aplicar seletores diferentes à mesma variante. Após HTTP 201, releia o recibo e confira as duas chaves, seus valores literais e `gamInsert='ok'`. Separe essa confirmação do serviço de consulta independente ou inspeção visual.

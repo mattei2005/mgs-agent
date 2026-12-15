@@ -14189,12 +14189,12 @@
     {
       "agent": "ares",
       "id": "shein-1582440734538338425",
-      "next_step": "Validar aceite para as quatro C157–C160 ou a política prospectiva específica caso seja promovida; não recriar. Concluir o QA pendente, ativar mesmos IDs pela continuação canônica se o início tiver vencido, confirmar readback e cadastrar UTMs SB.",
-      "objective": "Duplicar a C151 em quatro campanhas na Yolokfx Conta 01 G002 para início imediato após QA.",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582440734538338425/feature-readback.json",
-      "state": "c157–c160, quatro conjuntos e oito anúncios paused por get. us$100/dia por campanha; cost_cap us$0,80. em 8/8 anúncios a meta omite exatamente os mesmos seis recursos da c152 anterior, sem mudanças explícitas nos enrollments. qa renderizado c157–c159 preservado. pedido de dispensa futura kci-ed65e97d02a6eb75 segue candidato não ativo; sem receipt por lote, sem ativação ou cadastro sb.",
+      "next_step": "Nenhum para o lote. Governança prospectiva somente pelo candidato, sem waiver de QA ou ampliação de partição.",
+      "objective": "Duplicar C151 em quatro cópias Yolokfx G002 para início imediato após QA.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582440734538338425/sb-key-values-receipt.json",
+      "state": "concluído: c157–c160, 4 conjuntos e 8 anúncios active por get, us$100/dia por campanha e cost_cap us$0,80. sem recriação, qa dos mesmos ids; seis omissões aceitas neste lote. sb: 4 valores por chave, http 201 e gam ok; sem readback independente na rota. dispensa permanente ainda não ativa; candidato kci-a8058b6d997f06ff encaminhado para zeus.",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-15T16:58:58+00:00"
+      "updated_at": "2026-12-15T17:09:13+00:00"
     },
     {
       "agent": "ares",
@@ -15148,5 +15148,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:00:55+00:00"
+  "updated_at": "2026-12-15T17:09:13+00:00"
 }
