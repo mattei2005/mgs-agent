@@ -19280,6 +19280,27 @@
       "updated_at": "2026-10-14T15:12:49+00:00"
     },
     {
+      "canonical_key": "ares.direct-traffic.new-campaign-placement",
+      "canonical_source": "context/acquisition.md",
+      "consumers": [
+        "ares",
+        "direct-traffic-cbo-operations",
+        "direct-traffic-shein-operations",
+        "direct-traffic-vehicle-finance-operations",
+        "paid-acquisition-operations"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-15T19:37:45Z",
+      "id": "policy-ares-direct-traffic-placement-1582481813970882575",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Parâmetro de posicionamento em novas campanhas Meta de tráfego direto",
+      "updated_at": "2026-12-15T19:39:04+00:00"
+    },
+    {
       "canonical_key": "security.google-workspace-auth",
       "canonical_source": "context/security-policies.md",
       "consumers": [
@@ -19712,5 +19733,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T17:12:28+00:00"
+  "updated_at": "2026-12-15T19:39:04+00:00"
 }
