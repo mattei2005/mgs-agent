@@ -9,6 +9,7 @@ HOST='https://api-app2.simpletexting.com/v2'
 ORIGIN='https://eggbev.com'
 SENDER='6144013508'
 LINK='https://eggbev.com/rec-us-cc-bankamericard-card/'
+TRACK_PREFIX='https://eggbev.com/s.php?k='
 class SealedBox:
     def __init__(self, secret):
         self.lib=ctypes.CDLL(ctypes.util.find_library('sodium'))
@@ -47,16 +48,17 @@ def atomic(path,obj):
     with stage.open('w') as f:json.dump(obj,f); f.flush(); os.fsync(f.fileno())
     os.replace(stage,path)
 
-def compose(template):
+def compose(template, link=LINK):
     if not isinstance(template,str) or len(template)>160 or template.count('{link}')!=1 or not template.startswith('Eggbev: ') or not re.search(r'\bReply STOP\b',template,re.I|re.ASCII) or re.search(r'https?://|www\.|[^\x20-\x7e]|`',template,re.I):
         raise ValueError('SMS template')
-    text=template.replace('{link}',LINK)
+    text=template.replace('{link}',link)
     if len(text)+sum(c in '[]{}^~|\\' for c in text)>160:raise ValueError('SMS length')
     return text
 
-def deliver(box, cipher, token, opener, template):
+def deliver(box, cipher, token, opener, template, track_id=None):
     try:
-        text=compose(template)
+        if track_id is not None and not re.fullmatch('[0-9a-f]{32}',track_id):raise ValueError('tracking identifier')
+        text=compose(template,TRACK_PREFIX+track_id if track_id else LINK)
         phone=box.decrypt(base64.b64decode(cipher,validate=True)).decode('ascii')
         if not re.fullmatch('[2-9][0-9]{2}[2-9][0-9]{6}',phone):raise ValueError('phone')
     except Exception:return 'not_sent',0,None
@@ -115,7 +117,7 @@ def main(probe=False):
                 if h['live'] and h['pending']:
                     t=rpc(p,{'op':'claim'})
                     if t.get('status')=='claimed':
-                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template)
+                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t['tracked'] else None)
                         r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
                         assert r['status']==status
                         atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time()),'template_sha256':hashlib.sha256(template.encode('ascii')).hexdigest()})

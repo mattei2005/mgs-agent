@@ -5,12 +5,21 @@ from pathlib import Path
 STATE=Path('/var/lib/php/session/mgs-eggbev-quiz-sms')
 SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
 ip_hash TEXT NOT NULL, cipher TEXT, status TEXT NOT NULL, consent TEXT NOT NULL, claimed INTEGER,
-finished INTEGER, http INTEGER, provider_id TEXT);
+finished INTEGER, http INTEGER, provider_id TEXT, request_id TEXT, due INTEGER, template TEXT, clicked_at INTEGER);
 CREATE INDEX by_phone ON queue(phone_hash,created);
 CREATE INDEX by_time ON queue(created);
-CREATE INDEX by_status ON queue(status,created);"""
+CREATE INDEX by_status ON queue(status,created);
+CREATE UNIQUE INDEX by_request_id ON queue(request_id);
+CREATE INDEX by_due ON queue(status,due);"""
 FINAL={'accepted','rejected','unknown','not_sent','blocked','fixture','expired'}
 def template_at(state):
+    path=state/'spool'/'settings.json'
+    if path.is_file():
+        if path.is_symlink():raise ValueError('settings path')
+        with path.open('rb') as stream:cfg=json.loads(stream.read(1024))
+        data=cfg['message']
+        if not isinstance(data,str) or not 0<len(data)<=160 or not data.isascii():raise ValueError('template')
+        return data
     path=state/'spool'/'template.txt'
     if path.is_symlink():raise ValueError('template path')
     with path.open('rb') as stream:data=stream.read(161)
@@ -21,10 +30,10 @@ def rpc(x, db, now, state=STATE):
     if op=='tick':
         with db:
             db.execute('BEGIN IMMEDIATE')
-            db.execute("UPDATE queue SET status='expired',cipher=NULL,finished=? WHERE status='queued' AND created<?",(now,now-600))
+            db.execute("UPDATE queue SET status='expired',cipher=NULL,finished=? WHERE status='queued' AND COALESCE(due,created)<?",(now,now-600))
             db.execute("UPDATE queue SET status='unknown',cipher=NULL,finished=? WHERE status='claimed' AND claimed<?",(now,now-120))
             db.execute("DELETE FROM queue WHERE finished<?",(now-90*86400,))
-            pending=db.execute("SELECT COUNT(*) FROM queue WHERE status='queued'").fetchone()[0]
+            pending=db.execute("SELECT COUNT(*) FROM queue WHERE status='queued' AND COALESCE(due,created)<=?",(now,)).fetchone()[0]
         digest=hashlib.sha256(template_at(state).encode('ascii')).hexdigest()
         (state/'spool'/'heartbeat').touch(mode=0o640)
         return {'pending':pending,'live':(state/'live').is_file(),'template_sha256':digest}
@@ -32,11 +41,11 @@ def rpc(x, db, now, state=STATE):
         if not (state/'live').is_file(): return {'status':'idle'}
         with db:
             db.execute('BEGIN IMMEDIATE')
-            row=db.execute("SELECT id,cipher FROM queue WHERE status='queued' AND created>=? ORDER BY created,id LIMIT 1",(now-600,)).fetchone()
+            row=db.execute("SELECT id,cipher,template FROM queue WHERE status='queued' AND COALESCE(due,created) BETWEEN ? AND ? ORDER BY COALESCE(due,created),created,id LIMIT 1",(now-600,now)).fetchone()
             if row is None:return {'status':'idle'}
-            template=template_at(state)
+            template=row[2] if row[2] is not None else template_at(state)
             assert db.execute("UPDATE queue SET status='claimed',claimed=?,cipher=NULL WHERE id=? AND status='queued'",(now,row[0])).rowcount==1
-        return {'status':'claimed','id':row[0],'cipher':row[1],'template':template}
+        return {'status':'claimed','id':row[0],'cipher':row[1],'template':template,'tracked':row[2] is not None}
     if op=='finish':
         assert re.fullmatch('[a-f0-9]{32}',x['id']) and x['status'] in FINAL
         code=x['http']; pid=x.get('provider_id'); assert type(code) is int and 0<=code<=599

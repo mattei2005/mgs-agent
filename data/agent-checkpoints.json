@@ -7686,12 +7686,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
-      "next_step": "Correlacionar o SMS aceito às 11h11 de Nova York no Inbox ou relatório da SimpleTexting e confirmar entrega antes de campanha; não reenviar automaticamente.",
-      "objective": "Editor apenas da mensagem real da SimpleTexting na quiz Eggbev",
-      "source": "discord:1582148778738061353:1582430270412300320",
-      "state": "editor_live_validado_simulador_retirado_aceite_provedor_201_entrega_nao_confirmada",
+      "next_step": "Validar fila com idempotência por submissão, agendamento e painel/CTR com canário sem disparo; preservar STOP e separar aceite de entrega.",
+      "objective": "Configurar atraso, mostrar remetente, medir envios e CTR, permitir nova solicitação consentida e publicar checkbox opcional na Eggbev",
+      "source": "discord:1582148778738061353:1582436993957371989",
+      "state": "painel_e_roteamento_live_baseline_confirmada_implementacao",
       "thread_id": "1582148778738061353",
-      "updated_at": "2026-12-15T16:19:47+00:00"
+      "updated_at": "2026-12-15T16:40:41+00:00"
     },
     {
       "agent": "zeus",
@@ -15128,5 +15128,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-15T16:19:47+00:00"
+  "updated_at": "2026-12-15T16:40:41+00:00"
 }

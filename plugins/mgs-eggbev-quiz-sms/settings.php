@@ -1,0 +1,55 @@
+<?php
+namespace MGS\EggbevSmsSettings;
+const STATE='/var/lib/php/session/mgs-eggbev-quiz-sms';
+const ARTICLE='https://eggbev.com/rec-us-cc-bankamericard-card/';
+const TRACK_PREFIX='https://eggbev.com/s.php?k=';
+const DEFAULT_DELAY=0;
+const MAX_DELAY=1440;
+function compose(string $template,string $link): string {
+    if (strlen($template)>160 || substr_count($template,'{link}')!==1 || !str_starts_with($template,'Eggbev: ') ||
+        !preg_match('/\bReply STOP\b/i',$template) || preg_match('~(?:https?://|www\.|[^\x20-\x7e]|`)~i',$template)) throw new \DomainException('invalid');
+    $text=str_replace('{link}',$link,$template);
+    if (strlen($text)+preg_match_all('/[\[\]{}^~|\\\\]/',$text)>160) throw new \DomainException('invalid');
+    return $text;
+}
+function config(string $spool=STATE.'/spool'): array {
+    $path=$spool.'/settings.json';
+    if (!is_file($path)) {
+        $message=file_get_contents($spool.'/template.txt',false,null,0,161);
+        if (!is_string($message)) throw new \RuntimeException('storage');
+        $cfg=['message'=>$message,'delay'=>DEFAULT_DELAY];
+    } else {
+        if (is_link($path)) throw new \RuntimeException('storage');
+        $cfg=json_decode(file_get_contents($path,false,null,0,1024),true,5,JSON_THROW_ON_ERROR);
+    }
+    if (!is_array($cfg) || !is_string($cfg['message']??null) || !is_int($cfg['delay']??null) || $cfg['delay']<0 || $cfg['delay']>MAX_DELAY) throw new \RuntimeException('storage');
+    compose($cfg['message'],TRACK_PREFIX.str_repeat('0',32));
+    return ['message'=>$cfg['message'],'delay'=>$cfg['delay']];
+}
+function revision(array $cfg): string {return hash('sha256',json_encode($cfg,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));}
+function save(string $template,string $delay,string $rev,string $spool=STATE.'/spool'): void {
+    $template=trim($template); compose($template,TRACK_PREFIX.str_repeat('0',32));
+    if (!preg_match('/^(0|[1-9][0-9]{0,3})$/D',$delay) || (int)$delay>MAX_DELAY) throw new \DomainException('invalid');
+    $next=['message'=>$template,'delay'=>(int)$delay]; $path=$spool.'/settings.json';
+    $lock=fopen($path.'.lock','c');if (!$lock) throw new \RuntimeException('storage');$tmp=null;
+    try {
+        if (!flock($lock,LOCK_EX|LOCK_NB)) throw new \RuntimeException('busy');
+        $active=config($spool);
+        if (!hash_equals(revision($active),$rev)) throw new \DomainException('stale');
+        if ($active===$next) return;
+        $raw=json_encode($next,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR);
+        $tmp=$path.'.'.bin2hex(random_bytes(8)).'.tmp';$f=fopen($tmp,'x');if(!$f) throw new \RuntimeException('storage');
+        try { if(!chmod($tmp,0600)||fwrite($f,$raw)!==strlen($raw)||!fflush($f)||!fsync($f))throw new \RuntimeException('storage'); }
+        finally { fclose($f); }
+        if(!rename($tmp,$path))throw new \RuntimeException('storage');$tmp=null;clearstatcache(true,$path);
+        if(config($spool)!==$next)throw new \RuntimeException('storage');
+    } finally { if($tmp!==null && is_file($tmp))unlink($tmp);fclose($lock); }
+}
+function analytics(string $spool=STATE.'/spool'): array {
+    $db=new \PDO('sqlite:'.$spool.'/queue.sqlite',null,null,[\PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION]);
+    $db->exec('PRAGMA query_only=ON');$db->exec('PRAGMA busy_timeout=1000');
+    $r=$db->query("SELECT status, COUNT(*) AS n, COALESCE(SUM(CASE WHEN status='accepted' AND template IS NOT NULL THEN 1 ELSE 0 END),0) AS tracked, COALESCE(SUM(CASE WHEN status='accepted' AND clicked_at IS NOT NULL THEN 1 ELSE 0 END),0) AS clicks FROM queue WHERE status<>'fixture' GROUP BY status")->fetchAll(\PDO::FETCH_ASSOC);
+    $out=['accepted'=>0,'rejected'=>0,'pending'=>0,'failed'=>0,'unknown'=>0,'blocked'=>0,'tracked'=>0,'clicks'=>0];
+    foreach($r as $row){$k=match($row['status']){'queued','claimed'=>'pending','expired','not_sent'=>'failed',default=>$row['status']};if(array_key_exists($k,$out))$out[$k]+=(int)$row['n'];$out['tracked']+=(int)$row['tracked'];$out['clicks']+=(int)$row['clicks'];}
+    return $out;
+}
