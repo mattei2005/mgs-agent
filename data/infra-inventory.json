@@ -81096,6 +81096,48 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261215T1402/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1582478692620443810"
+    },
+    {
+      "id": "shein-status-1582491614973272065",
+      "agent": "ares",
+      "type": "campaign_status_one_shot",
+      "status": "SCHEDULED",
+      "account_id": "1663268201836138",
+      "source_thread_id": "1570857869790945455",
+      "source_message_id": "1582491614973272065",
+      "paused_count": 20,
+      "pause_writes": 20,
+      "scheduled_count": 20,
+      "blocked_numbers": [],
+      "business_target": "2026-12-16T00:00:00-05:00",
+      "physical_start": "2026-12-15T23:58:15-05:00",
+      "scheduler_job_id": "2d0cbb2f2523",
+      "tests_passed": 33,
+      "predecessor_jobs": [],
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1582491614973272065/activation.json",
+      "updated_at": "2026-12-15T15:27:20.617829-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1582491614973272065.py",
+          "size_bytes": 3086,
+          "sha256": "1816d0d69e726b7fffb33dbb864532111d31e9fc6fbf385ecb62f5ea503d0100"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1582491614973272065-audit.py",
+          "size_bytes": 6638,
+          "sha256": "c65a03a91c1795bfa2f509dd8a6f1e47ba5712b90d23a1a50d479ef243855c47"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1582491614973272065-tests.py",
+          "size_bytes": 9896,
+          "sha256": "9dbb1cc0a13b2d8bf2c801efa01333fcf39dd73040fb38a4271d6ef792b3d5ac"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1582491614973272065-finalize.py",
+          "size_bytes": 6169,
+          "sha256": "31242084622e52b26e13d101c671c2adefef20f684391a26c937579687645706"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
