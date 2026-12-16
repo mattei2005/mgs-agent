@@ -81138,6 +81138,57 @@
           "sha256": "31242084622e52b26e13d101c671c2adefef20f684391a26c937579687645706"
         }
       ]
+    },
+    {
+      "id": "yolo07-campaign-1582574079142011052",
+      "agent": "ares",
+      "type": "scoped_campaign_account_onboarding",
+      "status": "verified",
+      "authority_message_id": "1582574079142011052",
+      "campaign_initial_request_id": "shein-1582519468498751570",
+      "account_id": "1492168699397108",
+      "supported_modes": [
+        "pure_clone"
+      ],
+      "scope": "Yolokfx Conta 07 / G002, same-account clone only; permanent confirmation waiver limited to minimum ADVERTISE repair for the existing corporate System User",
+      "updated_at": "2026-12-16T01:51:02.171781+00:00",
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/audit/yolo07-campaign-access-1582574079142011052/onboarding-readback.json",
+      "permission_evidence": "/root/mgs-agent/data/ares/meta-ads/audit/yolo07-campaign-access-1582574079142011052/verified.json",
+      "dry_run_evidence": "/root/mgs-agent/data/ares/meta-ads/audit/yolo07-campaign-access-1582574079142011052/campaign-dry-run.json",
+      "verification": {
+        "live_permission": true,
+        "other_assignments_unchanged": true,
+        "other_account_records_unchanged": true,
+        "negative_permission_boundary_tests": 8,
+        "wrong_manager_rejected": true,
+        "wrong_parent_rejected": true,
+        "other_modes_unchanged": true,
+        "reporting_unchanged": true
+      },
+      "files": [
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+          "sha256": "6ea52a1101e7021ff5e7aaeb23c33de60dd455743792cff631f8d57e383133db"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT-profiles.json",
+          "sha256": "e8e0ea6e475da101f8c786d9235d30eb4fd537b7a217d1fd53f3c9950bdb63a3"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/engine-v3/config.json",
+          "sha256": "2793d6aa94ee48c8dfe30c77441e847bd9280453e07a05e2d57cbb7cd6dc9c84"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
+          "sha256": "1ae7f8d5e6cc9dc10aea077a5b6959c7c96a06d50867c7e00dd1884868b1ab66"
+        },
+        {
+          "path": "/root/mgs-agent/data/knowledge-registry.json",
+          "sha256": "a8eeef0850cd7fa7d3c13b13944752a2b764dc45eed0f006181d870cef92cbbd"
+        }
+      ],
+      "report_infra_message_id": "1582575781341696001",
+      "report_infra_status": "posted_readback_verified"
     }
   ],
   "profile_skill_references": [

@@ -16,6 +16,8 @@ Atualize o agregador antes de passar à próxima fonte: números/IDs novos, anú
 
 ## 2. Resolver a definição sem despejar payloads
 
+`KeyError` em `POSTPROCESS_PENDING` com `media_qa.verified=true` também pode ser `effective_object_story_id` ausente no readback recém-criado (`IN_PROCESS`), mesmo com a definição do criativo completa. Confira as chaves do anúncio vinculado no bundle. Depois que o cache do audit expirar pelo `finished_at`, releia a árvore dos mesmos IDs e confirme que a Meta materializou o post e que não é o da fonte quando a estratégia exige post novo. Retome pelo mesmo request com `engine_result` persistido; não fabrique post ID, não edite a prova, não recrie a árvore nem pule QA. Compare os IDs de campanha/conjunto/anúncio/criativo no readback terminal.
+
 O erro legado `new-media creative reused a source post` também pode significar `effective_object_story_id` ausente, não igualdade com um post da fonte. Projete separadamente ausência e igualdade literal antes de diagnosticar reutilização. Confira a cobertura do readback e o TTL real do audit; com snapshot incompleto expirado, retome somente o QA do mesmo request pelo runner central, preservando IDs e provas já válidas. Não recrie anúncios nem remova o gate por esse texto de erro.
 
 
