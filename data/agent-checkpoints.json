@@ -2603,12 +2603,12 @@
     {
       "agent": "ares",
       "id": "ARES-G006-INTRADAY-1582849786523164743",
-      "next_step": "Confirmar conta e data no Meta, coletar Meta e SB, validar e entregar",
+      "next_step": "Nenhuma pendência de entrega; resumo Yolokfx 08 registra cobertura financeira incompleta no corte",
       "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro ao final de cada thread; sem alteração de campanhas ou agenda",
-      "source": "discord:1185714635991679006/1567162580273729629/1582849786523164743",
-      "state": "pedido, vínculos e escopo validados; em coleta",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1582849786523164743/final-reconciliation.json",
+      "state": "concluído: sete relatórios e sete resumos verificados por get; evidência arquivada; zero writes meta e agenda intacta",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-16T20:00:28+00:00"
+      "updated_at": "2026-12-16T20:05:16+00:00"
     },
     {
       "agent": "ares",
@@ -15379,5 +15379,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:00:28+00:00"
+  "updated_at": "2026-12-16T20:05:16+00:00"
 }

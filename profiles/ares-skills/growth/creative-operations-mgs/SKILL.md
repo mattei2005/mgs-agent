@@ -31,7 +31,7 @@ Critério de conclusão: asset/estado real validado e apenas o procedimento nece
 - **Migração para Shared Drive, preflight de entitlement, piloto e escolha do Google Workspace** → `references/shared-drive-migration-and-workspace-plans.md`; evidência Enterprise Essentials validada → `references/shared-drive-enterprise-essentials-pilot-2026-07-15.md`; implementação full-root com checkpoint, move/copy, backup e cutover → `references/shared-drive-full-root-controlled-migration-2026-07-15.md`
 - **Sanitização, origem e consumidores** → `references/route-pack-03.md`
 - **Naming, imagem estática e providers** → `references/route-pack-04.md`
-- **Vídeo, referência e backend gates** → `references/route-pack-05.md`
+- **Vídeo, benchmark do acervo, referência e backend gates** → `references/route-pack-05.md`
 - **Google Ads Transparency, download e análise de library externa** → `references/google-ads-transparency-reference-intake.md`
 - **Transição Creative Ops → Campaign Ops, reserva e QA** → `references/route-pack-06.md`
 - **Identidade Drive × Meta, download do tratado e reserva de gestor** → `references/drive-meta-asset-identity-and-manager-reservation.md`
@@ -40,6 +40,12 @@ Critério de conclusão: asset/estado real validado e apenas o procedimento nece
 - **Padrão de pastas para todos os gestores: Exclusivos/Usados** → fonte canônica `context/creative-manager-storage-standard.md` e bindings `data/ares/creative-ops/manager-storage-standard.json`. Resolver IDs pelo helper, não por pasta homônima solta na raiz; o fluxo novo é `CRIATIVOS/<OP>/<IMG|VID>/<NOME> - Exclusivos` antes do uso e `<NOME> - Usados` após readback real. Sem reclassificar histórico pelo nome.
 - **Asset tecnicamente inválido/branco em UPLOAD MANUAL** → `references/upload-manual-technical-rejection-gate.md`
 - **Renomeação segura Drive + local + inventário, com rollback** → `references/safe-rename-and-rollback.md`
+
+## Revisão de qualidade com o gestor
+
+- Quando o gestor pedir comparação com os criativos mais usados, comece na pasta `Usados` registrada da mesma operação, formato e gestor. Identifique comparáveis da mesma oferta primeiro e amplie para categorias recorrentes só para contextualizar. Distinga presença na pasta, vínculo com anúncio, frequência comprovada e performance: nenhuma dessas evidências substitui a próxima.
+- Nos vídeos SHEIN do Nicolas para Stories/Reels e Feed, mantenha um mestre 9:16, com textos e CTA centralizados no eixo horizontal inclusive durante animações, inteiros no recorte central 4:5 e com folga para a interface. Escolha a altura por cena sem sacrificar a demonstração do produto. Valide no mestre e no recorte; não entregue um segundo arquivo de Feed por padrão.
+- Em crítica conjunta, apresente o diagnóstico principal, o que já funciona, a mudança prioritária e como isolá-la num teste. Trate conclusões sobre estilo, clique e retenção como hipóteses até haver dados comparáveis. Pedido de análise não autoriza reedição, upload, A/B ou campanha.
 
 ## Regra unificada
 

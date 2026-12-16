@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-16T15:00:22-05:00",
+    "updated_at": "2026-12-16T15:06:41-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -89375,15 +89375,15 @@
   "data_files": [
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
-      "size_bytes": 1331380,
-      "md5": "3688afbc7a846db9251ada673545f324",
-      "modified_at": "2026-12-16T15:00:28-05:00"
+      "size_bytes": 1331528,
+      "md5": "8d79f7d5168f0e07d821fbdd6e272333",
+      "modified_at": "2026-12-16T15:05:16-05:00"
     },
     {
       "path": "/root/mgs-agent/data/alerts-infra-failed-alert-resolver-state.json",
       "size_bytes": 223142,
-      "md5": "486415584c52df8c36feb302e93d83f8",
-      "modified_at": "2026-12-16T14:58:19-05:00"
+      "md5": "b74e6165e83de5276b01b8a8f76e00a0",
+      "modified_at": "2026-12-16T15:03:15-05:00"
     },
     {
       "path": "/root/mgs-agent/data/ares-discord-long-response-20261015.json",
@@ -89784,8 +89784,8 @@
     {
       "path": "/root/mgs-agent/data/hermes-memory-capacity-state.json",
       "size_bytes": 7190,
-      "md5": "72a0ef6c8da69f4b70c38a751e7b7918",
-      "modified_at": "2026-12-16T14:54:02-05:00"
+      "md5": "b780163e6c8595ec5fea7e9e8ae4c4f8",
+      "modified_at": "2026-12-16T15:04:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-mgs-patch-watchdog-state.json",
@@ -89796,20 +89796,20 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-state.json",
       "size_bytes": 96176,
-      "md5": "ee9201af7c467619f7961232d9ab27ec",
-      "modified_at": "2026-12-16T15:00:02-05:00"
+      "md5": "4196615d75b0b1b4d4c3cad79c5ff93b",
+      "modified_at": "2026-12-16T15:05:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 157570,
-      "md5": "48ba4e46369eabb945d425725907f45d",
-      "modified_at": "2026-12-16T15:00:02-05:00"
+      "md5": "188c513e2f3898131fb4411f9369df69",
+      "modified_at": "2026-12-16T15:07:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
-      "size_bytes": 357,
-      "md5": "f2070e3f8e4c04bb1ad473f259c92542",
-      "modified_at": "2026-12-16T15:00:02-05:00"
+      "size_bytes": 358,
+      "md5": "83b59836d83e5db930cddf8751b4112e",
+      "modified_at": "2026-12-16T15:07:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -89861,9 +89861,9 @@
     },
     {
       "path": "/root/mgs-agent/data/honcho-billing-watch-state.json",
-      "size_bytes": 829,
-      "md5": "46d52dba72c700cf8b9889fe700c9c6d",
-      "modified_at": "2026-12-16T15:00:18-05:00"
+      "size_bytes": 830,
+      "md5": "883599f15a60f16e4d47952915ee8ec9",
+      "modified_at": "2026-12-16T15:06:18-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-health-state.json",
@@ -89904,8 +89904,8 @@
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
       "size_bytes": 4364112,
-      "md5": "a5181ac1b9d9750c27231483695bf5d8",
-      "modified_at": "2026-12-16T15:00:18-05:00"
+      "md5": "bf8ea760be7e8b136d36d429d1ce172b",
+      "modified_at": "2026-12-16T15:06:39-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -89939,9 +89939,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14284,
-      "md5": "2b73c0890094b2e007b0bdf73d03da36",
-      "modified_at": "2026-12-16T14:59:53-05:00"
+      "size_bytes": 14288,
+      "md5": "8b040044f51bcc3317f128303e0d73f7",
+      "modified_at": "2026-12-16T15:06:52-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -89970,8 +89970,8 @@
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.json",
       "size_bytes": 102517,
-      "md5": "04b069c68f91240a2631b7ceb6952aea",
-      "modified_at": "2026-12-16T15:00:50-05:00"
+      "md5": "c231a42682d002fa4e36daad2c62ed41",
+      "modified_at": "2026-12-16T15:06:46-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.pre-fix-20260629-162448.json",
@@ -90427,7 +90427,7 @@
       "path": "/root/mgs-agent/data/pending-reports-state.json",
       "size_bytes": 3378,
       "md5": "53529ce15b55d2395574004e457e71d8",
-      "modified_at": "2026-12-16T14:52:06-05:00"
+      "modified_at": "2026-12-16T15:07:09-05:00"
     },
     {
       "path": "/root/mgs-agent/data/post-p1-54241.json",
@@ -90607,7 +90607,7 @@
       "path": "/root/mgs-agent/data/service-restart-state.json",
       "size_bytes": 1785,
       "md5": "cf3d7c7e66a4436825bfa92cf2cc2510",
-      "modified_at": "2026-12-16T14:56:02-05:00"
+      "modified_at": "2026-12-16T15:06:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sites.json",
@@ -90653,9 +90653,9 @@
     },
     {
       "path": "/root/mgs-agent/data/vps-health-state.json",
-      "size_bytes": 3941,
-      "md5": "be4071f55b36dc08b0faad79d6f929e4",
-      "modified_at": "2026-12-16T15:00:09-05:00"
+      "size_bytes": 3919,
+      "md5": "c9f441a8eb7da33702e4ae2f2285ea52",
+      "modified_at": "2026-12-16T15:05:06-05:00"
     },
     {
       "path": "/root/mgs-agent/data/vps-hermes-update-20260919-cleanup-targets.json",
