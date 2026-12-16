@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "ares-shein-yolo-10-11-advertise-1582862481154642061",
+      "agent": "ares",
+      "type": "scoped_meta_account_delegation_repair",
+      "authority_message_id": "1582862481154642061",
+      "thread_id": "1582400389385429096",
+      "account_ids": ["1193600879907304", "1667350644977659"],
+      "request_id": "1582780380275286100",
+      "scope": "Persistent minimum ADVERTISE for two existing System User assignments; no MANAGE, no credentials, no writer expansion",
+      "status": "dual_readback_verified_and_original_ad_cleanup_complete",
+      "new_deleted": 12,
+      "verified_total": 997,
+      "remaining": 0,
+      "evidence": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/grant-1582862481154642061",
+      "report_infra_message_id": "1582863640023933119",
+      "report_readback_verified": true
+    },
+    {
       "id": "ares-shein-rejected-ad-coordination-1582853780460929105",
       "agent": "ares",
       "type": "scoped_campaign_ops_coordination_recovery",

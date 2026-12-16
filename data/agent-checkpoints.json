@@ -3793,12 +3793,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
-      "next_step": "Vincular autorização, validar e aplicar apenas ADVERTISE com dupla leitura; então revalidar os 12 IDs originais e executar apenas exclusão de anúncios que continuem DISAPPROVED.",
-      "objective": "Concluir a exclusão dos 997 anúncios reprovados do lote original",
+      "next_step": "Nenhuma ação restante neste lote. Permissão permanente restrita às duas contas; futuras ações dependem de pedido e gates próprios. Não redescobrir alvos nem repetir exclusões.",
+      "objective": "Excluir apenas anúncios reprovados da coorte de 997 IDs confirmada por Rodolfo",
       "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/verification.json",
-      "state": "985 deleted confirmados; rodolfo confirmou em 1582862481154642061 a delegação permanente mínima advertise ao system user corporativo somente nas contas yolokfx 10/g001 e 11/g003 para permitir o saldo. pre-flight de provisionamento separado; ainda sem novas mutações.",
+      "state": "concluído: 997/997 deleted confirmados por id em 30 contas; zero pendente. últimos 12 na yolokfx 10/g001 (7) e 11/g003 (5) concluídos após advertise mínimo permanente ao system user já usado, duas leituras por conta, analyze e outras atribuições preservados, sem manage. campanhas/conjuntos, orçamento, credencial, cron e escritores de criação não alterados.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-16T20:51:03+00:00"
+      "updated_at": "2026-12-16T20:54:59+00:00"
     },
     {
       "agent": "ares",
@@ -15389,5 +15389,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:51:03+00:00"
+  "updated_at": "2026-12-16T20:54:59+00:00"
 }
