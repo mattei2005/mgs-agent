@@ -20,6 +20,32 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_games_always_direct_source_tags_not_operation(self):
+        rules=load_rules()
+        for day in ['2026-09-01','2026-12-15','2027-01-01']:
+            with self.subTest(day=day), tempfile.TemporaryDirectory() as td:
+                media=['g002-d','g002-s','-','','unknown','g001-d']
+                plan=self.pair(td,[[day,'pl_digital-trust_gamezonead_br',m,'c','x',1] for m in media],[[day,'pl_digital-trust_gamingadx_us',m,'c','x',1] for m in media],rules)
+                self.assertFalse(plan['blockers'])
+                self.assertEqual(plan['mapping_authority_message_id'],'1582762028031021087')
+                self.assertEqual(plan['source_totals'],plan['mapped_totals'])
+                for row in plan['lineage']:
+                    self.assertTrue(row['manager_tag'].endswith('-s'))
+                    if row['domain']=='gamingadx.com':
+                        self.assertEqual(row['vertical'],'us-game-en')
+                        self.assertEqual(row['manager_tag'],'g001-s' if row['source_medium']=='g001-d' else 'g002-s')
+                    else:
+                        self.assertEqual(row['vertical'],'br-game-br')
+                        self.assertEqual(row['manager_tag'],'g002-s')
+                self.assertEqual({r['source_medium'] for r in plan['lineage']},set(media))
+
+    def test_games_direct_does_not_classify_unknown_country(self):
+        with tempfile.TemporaryDirectory() as td:
+            day='2026-12-15'
+            plan=self.pair(td,[[day,'pl_digital-trust_gamezonead_br','g002-d','c','x',1]],[[day,'pl_digital-trust_gamingadx_br','g002-d','c','x',1]],load_rules())
+            self.assertEqual(plan['blockers'][0]['type'],'new_domain_country')
+            self.assertEqual(plan['blockers'][0]['domain'],'gamingadx.com')
+
     def test_eggbev_direct_cutover_all_revenue_preserves_source_and_manager(self):
         rules = load_rules()
         authority = '1582051553483952129'
