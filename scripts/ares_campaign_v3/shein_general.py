@@ -263,7 +263,23 @@ def _build_one(request, source, number, account_config):
                 raise ValueError('asset image hash/account association incomplete')
             if not image and (not asset.get('thumbnail_url') or not asset.get('vertical_video_id')):
                 raise ValueError('asset thumbnail/media incomplete')
-            cta = copy.deepcopy(media['call_to_action']); cta.setdefault('value', {})['link'] = request['website_url'] if reference else p['destination_base'] + '?' + tags
+            website_tags = tags
+            if mode == 'clone_prestaged' and not reference:
+                from .creative_media import _without_placement, _with_placement
+                # New media rebuilds the destination rather than using
+                # definition_creative. Preserve a source macro's field; if
+                # absent, append it literally to the new Website URL only.
+                _, placement_in_tags = _without_placement(cr.get('url_tags') or '')
+                placement_in_website = any(seen for _, seen in [
+                    _without_placement(urlparse(link).query) for link in source_links(cr, story)
+                ])
+                if placement_in_tags and placement_in_website:
+                    raise ValueError('conflicting placement fields in source definition')
+                website_tags, _ = _without_placement(tags)
+                tags = _with_placement(website_tags) if placement_in_tags else website_tags
+                if not placement_in_tags:
+                    website_tags = _with_placement(website_tags)
+            cta = copy.deepcopy(media['call_to_action']); cta.setdefault('value', {})['link'] = request['website_url'] if reference else p['destination_base'] + '?' + website_tags
             vd = {'title': request.get('_headline', media.get('title') or media.get('name')),
                   'message': request.get('_primary_text', request.get('primary_text', media['message'])), 'call_to_action': cta}
             if not image:
