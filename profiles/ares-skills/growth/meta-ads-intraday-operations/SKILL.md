@@ -216,6 +216,8 @@ Antes de adquirir a coordenação, releia as mensagens exatas de ação e comple
 
 ## Exclusão pontual de campanha solicitada pelo operador
 
+Para excluir anúncios reprovados em lote, use `references/confirmed-rejected-ad-deletion.md`.
+
 1. Resolva operação e conta pelo contrato da conversa, valide autoridade e os gates aplicáveis. Faça descoberta restrita ao contrato e ao helper existente; não procure runners de criação, relatórios ou inventário global para um pedido somente de status.
 2. Confirme a conta por GET (`id,name,currency,timezone_name,account_status`). Localize a campanha no edge `act_<account_id>/campaigns` com `filtering` por nome/wrapper e campos mínimos (`id,name,account_id,status,configured_status,effective_status,daily_budget,updated_time`). `CONTAIN` gera candidatos, não identidade: valide o token completo do wrapper/número e a conta, percorra a paginação se houver e exija alvo inequívoco antes de escrever. Não reutilize IDs de exemplos anteriores.
 3. Separe exclusão manual de corte automático por performance. A exclusão nominal não cria um motivo D3 nem autoriza rejeitar/mover criativos, apagar arquivos, limpar mídia técnica, alterar budget ou criar substituta. Execute o pós-corte criativo somente quando o contrato e a proveniência realmente exigirem esse fluxo.

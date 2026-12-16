@@ -4895,6 +4895,25 @@
       "canonical_source": "data/ares/meta-ads/policies/shein-campaign-creation-daily.json",
       "consumers": [
         "ares",
+        "shein-campaign-creation-daily.py",
+        "zeus"
+      ],
+      "domain": "growth.reporting",
+      "effective_at": "2026-12-16T15:53:19+00:00",
+      "id": "ARES-SHEIN-DAILY-44-1582782753211023431",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN: diário com 44 contas em criação e reprovados, a partir das 22h Eastern; criação com corte 18h08",
+      "updated_at": "2026-12-16T15:53:19+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.reporting.daily_creation_counts",
+      "canonical_source": "data/ares/meta-ads/policies/shein-campaign-creation-daily.json",
+      "consumers": [
+        "ares",
         "shein-campaign-creation-daily.py"
       ],
       "domain": "growth.reporting",
@@ -4922,10 +4941,10 @@
       "kind": "policy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "ARES-SHEIN-DAILY-44-1582782753211023431",
       "title": "SHEIN: diário 22h Eastern, corte 18h08 e 38 contas aprovadas",
-      "updated_at": "2026-12-04T02:06:38+00:00"
+      "updated_at": "2026-12-16T15:53:19+00:00"
     },
     {
       "canonical_key": "ares.shein.reporting.daily_creation_counts",
@@ -19808,5 +19827,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:38:22+00:00"
+  "updated_at": "2026-12-16T15:53:19+00:00"
 }

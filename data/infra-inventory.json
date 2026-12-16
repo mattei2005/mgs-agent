@@ -81316,6 +81316,81 @@
       "rollback": "/root/mgs-agent/apps/finance-system/private/releases/games-direct-1582762028031021087",
       "report_infra_status": "posted_readback_verified",
       "report_infra_message_id": "1582775276675272927"
+    },
+    {
+      "id": "shein-daily-44-1582782753211023431",
+      "type": "daily_read_only_reporting_scope_and_rejections",
+      "agent": "zeus",
+      "operational_owner": "ares",
+      "status": "deployed_runtime_read_validated_first_scheduled_delivery_pending",
+      "task_id": "t_d0268105",
+      "request_message_id": "1582781352044925100",
+      "authority_message_id": "1582782753211023431",
+      "thread_id": "1565084013763371009",
+      "policy_registry_id": "ARES-SHEIN-DAILY-44-1582782753211023431",
+      "paths": [
+        "/root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-approved-1582782753211023431.json",
+        "/root/.hermes/profiles/ares/scripts/shein-campaign-creation-daily.py",
+        "/root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-daily.json"
+      ],
+      "active_sha256": {
+        "/root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-approved-1582782753211023431.json": "17408faa5dbf4b8dc663124e36122ae5187b2449fd9324ae2004fc1b960d838a",
+        "/root/.hermes/profiles/ares/scripts/shein-campaign-creation-daily.py": "0f94274c01d0e150b9d7353cc592af6600c4af15eabc10cb7ec10a9838800f33",
+        "/root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-daily.json": "1da2e3ebdbde86f5fd3c1cbf8231b833b5cd05876b75726fa8ac6aeba2e1b34b"
+      },
+      "scope": {
+        "daily_creation": 44,
+        "daily_rejections": 44,
+        "monthly_sheet": 38,
+        "weekly": "unchanged"
+      },
+      "schedule": {
+        "entry": "59 21 * * *",
+        "timezone": "America/New_York",
+        "stagger_seconds": 25,
+        "not_before": "22:00",
+        "creation_cutoff": "18:08",
+        "first_day": "2026-12-16",
+        "root_crontab_sha256": "7d3d2a4b7ac0b4812e5db3802a73a7ce07988b8affa1f3ecf8b6df465c063f71",
+        "unique_runner": true,
+        "existing_runner_lock": true,
+        "schedule_touched": false
+      },
+      "resource_review": "Eight-day pre/post identical. No other operational start at 21:59; six existing baselines. SHEIN intraday outside window (20:02/23:31). CPV at 22:01/22:06 shares Meta identity and throttle state, but not account, runner lock or destination. No proof of live concurrency until slot. Campaign block delivered first; read-only rejection batches of 12, 150s cap within remaining runtime and existing pacing/rate-limit state; incomplete accounts n/d. No added writer/schedule.",
+      "validated": {
+        "candidate_acceptance": 8,
+        "daily_and_weekly_before": 30,
+        "daily_and_weekly_after": 30,
+        "historical_recovery_after": "38-account fixture matching requested date; verifies old cutoff/no Sheet/no duplicate",
+        "legacy_scope38_preexisting": "2/10 obsolete assertions before deploy; did not modify tests",
+        "metadata_regression": 24,
+        "real_creation_coverage": 44,
+        "real_rejection_coverage": 44,
+        "report_posts_in_validation": 0,
+        "meta_object_writes": 0,
+        "sheet_writes": 0,
+        "scheduled_journal_files_unchanged": 279
+      },
+      "evidence": "data/ares/meta-ads/audit/shein-daily-44-1582782753211023431/zeus-runtime-validation.json",
+      "schedule_audit": [
+        "data/ares/meta-ads/audit/shein-daily-44-1582782753211023431/zeus-schedule-before.json",
+        "data/ares/meta-ads/audit/shein-daily-44-1582782753211023431/zeus-schedule-after.json"
+      ],
+      "rollback": "data/ares/meta-ads/audit/shein-daily-44-1582782753211023431/candidate/manifest.json",
+      "first_delivery_status": "awaiting_normal_schedule_and_two_exact_discord_get_receipts",
+      "preexisting_sheet_hook": "FAILED_RESUMABLE / AssertionError on 2026-12-15; not repaired, projected scope unchanged",
+      "report_status": "sent_verified",
+      "updated_at": "2026-12-16T15:57:04.031680+00:00",
+      "throttle_readback_after_validation": {
+        "last_response_status": 200,
+        "blocked": false
+      },
+      "report_channel_id": "1498132022634483894",
+      "report_message_id": "1582788418667151431",
+      "report_readback_verified": true,
+      "origin_status": "ares_already_reported_deploy_and_normal_slot; zeus did not repeat status following Rodolfo acknowledgement",
+      "origin_message_id": "1582787188704153731",
+      "origin_ack_message_id": "1582787259168465069"
     }
   ],
   "profile_skill_references": [

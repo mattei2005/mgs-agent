@@ -10960,12 +10960,12 @@
     {
       "agent": "ares",
       "id": "ares-shein-daily-44-1582782753211023431",
-      "next_step": "Zeus/Tech: validar via wrapper real sem POST, conferir recibos e preservar journal, superseder política anterior e registrar inventário. Primeiro ciclo normal do Ares: GET dos dois blocos.",
+      "next_step": "Ares: primeiro ciclo em 16/12/2026 a partir das 22h Eastern, mesmo runner. Conferir cobertura 44/44 e, na thread 1565084013763371009, GET de cada ID exato dos recibos independentes de criação e reprovados, comparando autor, thread e conteúdo com o respectivo outbox. Em falha, reconciliar apenas o bloco pendente, sem reenviar por inferência. Planilha e semanal não ampliados; nenhuma ação de Rodolfo.",
       "objective": "Diário Discord SHEIN: 44 contas em criação e reprovados por conta, mesmo cron e horário",
-      "source": "https://discord.com/channels/1185714635991679006/1565084013763371009/1582782753211023431",
-      "state": "installed_digest_verified_pending_runtime",
+      "source": "data/ares/meta-ads/audit/shein-daily-44-1582782753211023431/zeus-runtime-validation.json",
+      "state": "deploy_validated_first_scheduled_delivery_pending",
       "thread_id": "1565084013763371009",
-      "updated_at": "2026-12-16T15:48:40+00:00"
+      "updated_at": "2026-12-16T15:57:04+00:00"
     },
     {
       "agent": "ares",
@@ -15309,5 +15309,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T15:48:40+00:00"
+  "updated_at": "2026-12-16T15:57:04+00:00"
 }
