@@ -2793,12 +2793,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "Confirmar estabilidade, reconciliar linhagens, validar conteúdo e registrar fontes aptas pelo executor canônico",
-      "objective": "Tratar e organizar o lote de Kelly SHEIN_US_EN no estoque comum, preservando RAW e reservas",
+      "next_step": "Usar execução intake-1582840983060742186 e liveness da lane antes de qualquer retomada; tratar/complete do manifesto; registrar grupo reuploads pelo mesmo helper quando livre; auditar a preservação e mapas na thread",
+      "objective": "Organizar as 183 mídias de Kelly SHEIN_US_EN no estoque comum, sem duplicar linhagens",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1582840983060742186",
-      "state": "autoria nativa confirmada; coorte de uploads de hoje em triagem por id e hash; nenhuma mídia alterada",
+      "state": "97 novas registradas e com plano congelado ebead14c5a5b0f665616faba6ca9826d; 86 reuploads exatos já revisados e separados aguardam registro; executor foreground já chamou o monitor canônico",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-16T19:27:00+00:00"
+      "updated_at": "2026-12-16T19:40:46+00:00"
     },
     {
       "agent": "ares",
@@ -10550,12 +10550,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-wigs-v2-1582792518280417400",
-      "next_step": "Se Nicolas pedir entrega da revisão, preservar v1 e RAW e publicar v2 sem sobrescrever, pela rota canônica.",
-      "objective": "Revisar Free Wigs com eixo central, CTA pulsante, voz mais dinâmica e trilha baixa, mantendo mestre 9:16 compatível com 4:5",
-      "source": "/root/.hermes/profiles/ares/work/creative-pilot-wigs-1582792518280417400/v2/review.json",
-      "state": "v2 local renderizada e validada em 9:16 e no crop 4:5, áudio e metadados verificados. v1 permanece intacta no drive.",
+      "next_step": "Sem saldo de entrega. Um eventual teste de CTA ou uso em anúncio depende de solicitação separada.",
+      "objective": "Revisar e entregar Free Wigs V2 como mestre 9:16 compatível com 4:5, preservando a V1",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1582842147005276231/final-audit.json",
+      "state": "concluído: v2 shein_us_en_vid_free_wigs_pv_010.mp4 entregue ao lado da v1 em nicolas - exclusivos; arquivos, acesso, conclusão e vínculo ao raw verificados. nenhuma campanha alterada.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-16T19:08:31+00:00"
+      "updated_at": "2026-12-16T19:43:22+00:00"
     },
     {
       "agent": "zeus",
@@ -15369,5 +15369,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T19:27:00+00:00"
+  "updated_at": "2026-12-16T19:43:22+00:00"
 }

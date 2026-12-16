@@ -48,6 +48,47 @@ def make_manual_batch(plan,sources,execution,audit,requester):
     batch['batch_id']=hashlib.sha256(b.canonical(batch)).hexdigest()[:32]
     return batch
 
+def bind_execution(root,plan,batch):
+    """Keep the initial thread receipt; a revision owns its confirmed message slot."""
+    origin=plan.get('native_origin') or {};revision=origin.get('revision')
+    if revision is None:
+        require(root.name=='intake-'+batch['thread_id'],'MANUAL_EXECUTION_REQUEST_MISMATCH')
+        return
+    request=origin.get('destination_confirmed');offer=origin.get('destination_offer');source=origin.get('source_message_id')
+    require(isinstance(revision,dict) and len(batch['sources'])==1
+            and all(isinstance(x,str) and re.fullmatch(r'[0-9]{17,20}',x) for x in (request,offer,source))
+            and int(batch['thread_id'])<int(source)<int(offer)<int(request)
+            and origin.get('requester_id')==batch['requested_by_discord_id']
+            and origin.get('thread_id')==batch['thread_id'] and root.name=='intake-'+request
+            and bool(re.fullmatch(r'[A-Za-z0-9_-]{8,}',str(plan.get('requested_manager_final_parent','')))),
+            'MANUAL_REVISION_EXECUTION_BINDING')
+    batch['request_message_id']=request
+    batch.pop('batch_id')
+    batch['batch_id']=hashlib.sha256(b.canonical(batch)).hexdigest()[:32]
+
+def verify_revision_inventory(plan,batch,rows,row,source):
+    rev=(plan.get('native_origin') or {}).get('revision')
+    if rev is None:return
+    parents=[r for r in rows if r.get('asset_id')==rev.get('prior_asset_id')]
+    require(len(parents)==1,'MANUAL_REVISION_PARENT_UNIQUE');parent=parents[0]
+    target=plan['requested_manager_final_parent']
+    import ares_manager_delivery as delivery
+    receipt=b.read_json(delivery.RECEIPTS/('delivery-'+source['clean_source_id']+'.json'),{})
+    require(type(rev.get('number')) is int and rev['number']>=2
+            and row.get('source')=='ARES_GENERATED_REVISION' and row.get('independent_candidate') is False
+            and row.get('request_message_id')==batch['request_message_id']
+            and row.get('revision_of_asset_id')==row.get('creative_family_id')==parent['asset_id']
+            and row.get('revision_number')==rev['number']
+            and parent.get('source_drive_id')==row.get('canonical_original_drive_id')==rev.get('original_drive_id')
+            and parent.get('original_checksum')==row.get('canonical_original_sha256')==rev.get('original_sha256')
+            and parent.get('asset_drive_id')==rev.get('v1_clean_drive_id')
+            and source['source_id'] not in (parent.get('source_drive_id'),parent.get('asset_drive_id'))
+            and row.get('manager_media_folder_id')==parent.get('manager_media_folder_id')==target
+            and receipt.get('status')=='verified' and receipt.get('destination_parent_id')==target
+            and receipt.get('request')=={'requester_id':batch['requested_by_discord_id'],'thread_id':batch['thread_id'],'message_id':batch['request_message_id']}
+            and all(row.get(k)==parent.get(k) for k in ('operation','format','source_manager','requested_by_discord_id','thread_id')),
+            'MANUAL_REVISION_INVENTORY_BINDING')
+
 def record_completion(state,batch,proofs,evidence_sha,evidence_path):
     """Pure transactional transition, using the unchanged canonical completion gate."""
     candidate=copy.deepcopy(state);bid=batch['batch_id'];expected={s['source_id'] for s in batch['sources']}
@@ -80,6 +121,7 @@ def verify_delivery(d,plan,batch,index,rows):
     for source in batch['sources']:
         row=next(r for r in selected if r['source_drive_id']==source['source_id']);item=next(r for r in plan['items'] if r['id']==source['source_id'])
         require(row.get('thread_id')==batch['thread_id'] and row.get('requested_by_discord_id')==batch['requested_by_discord_id'] and row.get('canonical_filename')==item['final_name'] and row.get('asset_drive_id')==source['clean_source_id'] and row.get('clean_checksum')==item['clean_sha256'],'MANUAL_INVENTORY_BINDING')
+        verify_revision_inventory(plan,batch,rows,row,source)
         proof=next(p for p in proofs if p['source_id']==source['source_id']);require(proof['clean_sha256']==item['clean_sha256'],'MANUAL_CLEAN_HASH_CHANGED')
         original=index['mappings'][source['source_id']];clean=index['mappings'][source['clean_source_id']]
         require(original['jobId']==clean['jobId'],'MANUAL_PAIR_JOB_CHANGED')
@@ -107,7 +149,7 @@ def run(execution_dir,requester,apply=False):
     def perform(state):
         plan=b.read_json(root/'plan.json');sources=b.read_json(root/'sources.json');execution=b.read_json(root/'state.json');audit=b.read_json(root/'final-audit.json')
         batch=make_manual_batch(plan,sources,execution,audit,requester)
-        require(root.name=='intake-'+batch['thread_id'],'MANUAL_EXECUTION_REQUEST_MISMATCH')
+        bind_execution(root,plan,batch)
         evidence_sha=hashlib.sha256(b.canonical({'plan':plan,'sources':sources,'audit':audit,'clean_ids':{s['source_id']:s['clean_source_id'] for s in batch['sources']}})).hexdigest()
         old=state.get('claims',{}).get(batch['batch_id'])
         if old:

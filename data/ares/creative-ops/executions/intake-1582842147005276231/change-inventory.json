@@ -1,0 +1,16 @@
+{
+  "change_id": "ARES-MANUAL-REVISION-SAME-THREAD-1582842147005276231",
+  "authority_message_id": "1579292165610147911",
+  "thread_id": "1582792518280417400",
+  "request_message_id": "1582842147005276231",
+  "cause": "After verified V2 delivery, manual closure reused thread ID as the only allowed execution slot and rejected the distinct approved revision slot. V1 already had an immutable completed receipt; no inventory, Drive or request replay was needed.",
+  "recovery": "Bind only an explicit, one-source creative revision to its confirmation message slot; verify parent/source family, exact manager receipt and separate source pair before normal closure. Non-revision slot unchanged.",
+  "protected": ["original RAW", "V1 and original receipt", "ACK and hashes", "ACLs", "credentials", "campaigns", "scheduler", "deletion policy"],
+  "changed": [
+    {"path":"scripts/ares_manual_intake_completion.py","sha256":"137a4d21d5a5d22589d325149bcd94689a6053b22fd22b013f345df0cc618c91"},
+    {"path":"tests/test_ares_manual_intake_completion.py","sha256":"3ed1db25bab001671f5c123107574ad8b51462c817e3998545e85f83dd88a114"}
+  ],
+  "rollback": "Restore the two matching *.original.py files from the revision work directory after checking active hashes. Keep archived media and completed receipts intact; do not replay any write.",
+  "tests": {"manual":29,"retirement":23,"generation_isolation":5,"manager_delivery":25},
+  "readback": {"dry_run":"verified_dry_run","completion":"complete","batch_id":"e2eb8904188b0cc0bb2dadab8584f01a","v2_stock_id":"1SK8Qpgiflfm39bXos3qIamISLhw44afh","deletes":0,"native_versions_verified":true,"original_raw_preserved":true,"manager_access_verified":true,"report_infra_message_id":"1582845085517873363","report_infra_readback_verified":true}
+}

@@ -93,6 +93,43 @@ class ManualCompletionIntegrationTests(unittest.TestCase):
   self.patches=[patch.object(self.m,'EXECUTIONS',self.execroot),patch.object(self.m.b,'BASE',self.root),patch.object(self.m.b,'DATA',self.data),patch.object(intake,'DATA',self.data),patch.object(intake,'STATE',self.statepath),patch.object(self.m.b,'queue_lock',side_effect=lambda:contextlib.nullcontext()),patch.object(self.m.b,'config_load',return_value={}),patch.object(self.m.b,'Drive'),patch.object(self.m,'verify_delivery',return_value=self.proofs),patch('ares_archive_retirement.candidate_ready',return_value=True)]
   self.patches.append(patch('ares_flat_intake.policy',return_value=None))
   for p in self.patches:p.start();self.addCleanup(p.stop)
+ def revision(self):
+  thread=int(self.thread); request=str(thread+3); user='1291113428982693940'; target='validTarget0123'
+  revision={'number':2,'prior_asset_id':'knownParent','original_drive_id':'originalRaw0123','original_sha256':'a'*64,'v1_clean_drive_id':'originalClean0123'}
+  p={**self.plan,'requested_manager_final_parent':target,'native_origin':{'revision':revision,'thread_id':self.thread,'requester_id':user,'source_message_id':str(thread+1),'destination_offer':str(thread+2),'destination_confirmed':request}}
+  b=self.m.make_manual_batch(p,[self.source],self.execution,self.audit,user)
+  shared={'operation':p['operation'],'format':'VID','source_manager':p['manager'],'requested_by_discord_id':user,'thread_id':self.thread,'manager_media_folder_id':target}
+  parent={**shared,'asset_id':'knownParent','source_drive_id':revision['original_drive_id'],'asset_drive_id':revision['v1_clean_drive_id'],'original_checksum':revision['original_sha256']}
+  child={**shared,'source':'ARES_GENERATED_REVISION','independent_candidate':False,'request_message_id':request,'revision_of_asset_id':'knownParent','creative_family_id':'knownParent','revision_number':2,'canonical_original_drive_id':parent['source_drive_id'],'canonical_original_sha256':parent['original_checksum']}
+  receipt={'status':'verified','destination_parent_id':target,'request':{'message_id':request,'thread_id':self.thread,'requester_id':user}}
+  return p,b,request,parent,child,receipt
+ def test_revision_binds_only_to_explicit_message_slot(self):
+  p,b,request,*_=self.revision(); baseline=b['batch_id']
+  with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_REVISION_EXECUTION_BINDING'):
+   self.m.bind_execution(self.execution_dir,p,b)
+  self.m.bind_execution(self.execroot/('intake-'+request),p,b)
+  self.assertEqual(b['request_message_id'],request);self.assertEqual(b['thread_id'],self.thread);self.assertNotEqual(b['batch_id'],baseline)
+  with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_REVISION_EXECUTION_BINDING'):
+   self.m.bind_execution(self.execroot/('intake-'+request),{**p,'native_origin':{**p['native_origin'],'requester_id':'344196393512075265'}},b)
+ def test_revision_requires_same_canonical_original_and_verified_manager_receipt(self):
+  p,b,request,parent,child,r=self.revision(); self.m.bind_execution(self.execroot/('intake-'+request),p,b)
+  source=b['sources'][0]
+  with patch.object(self.m.b,'read_json',return_value=r):
+   self.m.verify_revision_inventory(p,b,[parent,child],child,source)
+   for update in ({'canonical_original_drive_id':'wrongOriginal0123'},{'independent_candidate':True},{'manager_media_folder_id':'wrongTarget0123'},{'request_message_id':self.thread}):
+    with self.subTest(update=update),self.assertRaisesRegex(self.m.CompletionError,'MANUAL_REVISION_INVENTORY_BINDING'):
+     self.m.verify_revision_inventory(p,b,[parent,child],{**child,**update},source)
+   with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_REVISION_INVENTORY_BINDING'):
+    self.m.verify_revision_inventory(p,b,[parent,child],child,{**source,'source_id':parent['source_drive_id']})
+  with patch.object(self.m.b,'read_json',return_value={**r,'request':{**r['request'],'message_id':self.thread}}):
+   with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_REVISION_INVENTORY_BINDING'):
+    self.m.verify_revision_inventory(p,b,[parent,child],child,source)
+ def test_revision_completion_keeps_prior_receipt_untouched(self):
+  p,b,request,*_=self.revision(); rev=self.execroot/('intake-'+request);rev.mkdir()
+  previous=self.execution_dir/'intake-completion.json';previous.write_bytes(b'unrelated immutable receipt')
+  for name,value in [('plan.json',p),('sources.json',[self.source]),('state.json',self.execution),('final-audit.json',self.audit)]: (rev/name).write_text(json.dumps(value))
+  self.assertEqual(self.m.run(rev,b['requested_by_discord_id'],True)['status'],'complete')
+  self.assertEqual(previous.read_bytes(),b'unrelated immutable receipt');self.assertTrue((rev/'intake-completion.json').is_file())
  def test_active_flat_releases_only_verified_pairs_without_delete_gate(self):
   before=self.statepath.read_bytes(); binding={'phase':'active','same_id_source_preservation':True}; cfg={'delete_source':False,'queue_enabled':True,'prefer_archive_reads':True,'include_historical':False}
   with patch('ares_flat_intake.policy',return_value=binding),patch.object(self.m.b,'config_load',return_value=cfg),patch('ares_archive_retirement.candidate_ready',side_effect=AssertionError('destructive readiness is unrelated')):
