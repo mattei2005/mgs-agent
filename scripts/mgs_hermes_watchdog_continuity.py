@@ -31,6 +31,12 @@ DEC10_FAILED = 'fbcba05d228143eb9eca8bc27e965104'
 DEC10_DUE = '2026-12-11T00:44:30.377318-05:00'
 DEC10_SCOPE = {DEC10_NATIVE: NATIVE_SOURCE, DEC10_ALERT_REQUEST: f'alert:{DEC10_ALERT}'}
 DEC10_KIND = 'hermes_watchdog_dec10_native_recovery'
+DEC16_NATIVE = 'f502ad362e0589040cb27bd2'
+DEC16_ALERT = '1582659567777488896'
+DEC16_SCOPE = {DEC16_NATIVE: NATIVE_SOURCE, '9391e8b3dac87287a2c0fa15': f'alert:{DEC16_ALERT}'}
+DEC16_FAILED = 'b1d4b0a518a34ec585985383c92a406c'
+DEC16_DUE = '2026-12-16T08:24:05.549915-05:00'
+DEC16_KIND = 'hermes_watchdog_dec16_native_recovery'
 
 
 def stamp(value):
@@ -146,15 +152,20 @@ def observe(base, profiles, run_root, now, get_message):
                  'report_infra_get_verified': INFRA}
 
 
-def observe_dec10(base, profiles, run_root, now, get_message):
+def observe_dec10(base, profiles, run_root, now, get_message, *, dec16=False):
     """Accept only the exact successor slot plus this occurrence's existing notices."""
-    due = stamp(DEC10_DUE)
-    checkpoint = read_json(run_root / DEC10_NATIVE / 'watchdog-recovery-checkpoint.json')
-    expected = {'operation_id': DEC10_NATIVE, 'source_key': NATIVE_SOURCE, 'job_id': JOB,
-                'contract_hash': CONTRACT, 'thread_id': THREAD, 'failed_native_execution_id': DEC10_FAILED,
-                'failure_alert_GET_verified': DEC10_ALERT, 'monitor_alert_GET_verified': DEC10_MONITOR_ALERT,
-                'next_native_run_at': DEC10_DUE, 'authority_author_id': '344196393512075265',
+    native, alert, original, due_at, kind = (
+        (DEC16_NATIVE, DEC16_ALERT, DEC16_FAILED, DEC16_DUE, DEC16_KIND) if dec16 else
+        (DEC10_NATIVE, DEC10_ALERT, DEC10_FAILED, DEC10_DUE, DEC10_KIND))
+    due = stamp(due_at)
+    checkpoint = read_json(run_root / native / 'watchdog-recovery-checkpoint.json')
+    expected = {'operation_id': native, 'source_key': NATIVE_SOURCE, 'job_id': JOB,
+                'contract_hash': CONTRACT, 'thread_id': THREAD, 'failed_native_execution_id': original,
+                'failure_alert_GET_verified': alert,
+                'next_native_run_at': due_at, 'authority_author_id': '344196393512075265',
                 'state': 'wrapper_recovered_native_verification_pending'}
+    if not dec16:
+        expected['monitor_alert_GET_verified'] = DEC10_MONITOR_ALERT
     if any(checkpoint.get(k) != v for k, v in expected.items()):
         raise ValueError('Dec 10 watchdog checkpoint mismatch')
     if set(checkpoint['authority_message_ids_GET_verified']) != {'1511525168885797084', '1511525527985328139', '1569193434189668453'}:
@@ -177,7 +188,7 @@ def observe_dec10(base, profiles, run_root, now, get_message):
     cron = profiles / 'zeus' / 'cron'
     with closing(sqlite3.connect(f'file:{cron / "executions.db"}?mode=ro', uri=True, timeout=3)) as db:
         db.row_factory = sqlite3.Row
-        first = db.execute('SELECT * FROM executions WHERE job_id=? AND id=?', (JOB, DEC10_FAILED)).fetchone()
+        first = db.execute('SELECT * FROM executions WHERE job_id=? AND id=?', (JOB, original)).fetchone()
         last = db.execute('SELECT * FROM executions WHERE job_id=? ORDER BY rowid DESC LIMIT 1', (JOB,)).fetchone()
     if (not first or first['source'] != 'builtin' or first['status'] != 'failed'
             or stamp(first['finished_at']) != failed or first['scheduled_instant'] != checkpoint['failed_scheduled_at']
@@ -197,10 +208,10 @@ def observe_dec10(base, profiles, run_root, now, get_message):
     if (fields != {'Status': 'Validação dos patches MGS voltou a passar',
                    'Log completo': '`/root/mgs-agent/logs/hermes-mgs-patch-watchdog.log`'}
             or not abs(stamp(notice['timestamp']) - recovered) <= 15 or not infra
-            or DEC10_NATIVE not in infra.get('Evidência', '') or not start <= stamp(report['timestamp']) < due
+            or native not in infra.get('Evidência', '') or not start <= stamp(report['timestamp']) < due
             or read_job(profiles) != j or read_json(state_path) != state):
         return due, None
-    return due, {'kind': DEC10_KIND, 'native_operation': DEC10_NATIVE, 'alert_id': DEC10_ALERT,
-                 'original_execution_id': DEC10_FAILED, 'verified_execution_id': last['id'],
+    return due, {'kind': kind, 'native_operation': native, 'alert_id': alert,
+                 'original_execution_id': original, 'verified_execution_id': last['id'],
                  'scheduled_at': last['scheduled_instant'], 'verified_at': finished,
                  'recovery_notice_get_verified': rid, 'report_infra_get_verified': iid}

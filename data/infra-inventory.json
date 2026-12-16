@@ -1190,6 +1190,21 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "hermes-watchdog-recovery-f502ad362e0589040cb27bd2",
+      "agent": "zeus",
+      "type": "hermes_patch_watchdog_recovery",
+      "status": "wrapper_recovered_native_verification_pending",
+      "authority_message_id": "1569193434189668453",
+      "job_id": "44671121f3cc",
+      "failed_execution_id": "b1d4b0a518a34ec585985383c92a406c",
+      "failure_alert_id": "1582659567777488896",
+      "recovery_notice_get_verified": "1582663241635463271",
+      "report_infra_get_verified": "1582664115309248533",
+      "next_native_run_at": "2026-12-16T08:24:05.549915-05:00",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/f502ad362e0589040cb27bd2/watchdog-recovery-checkpoint.json",
+      "changed_paths": ["scripts/check-retired-host-references.py", "tests/test_retired_host_reference_guard.py", "scripts/mgs_hermes_watchdog_continuity.py", "scripts/mgs_automation_supervisor.py", "tests/test_hermes_watchdog_continuity.py", "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"]
+    },
+    {
       "agent": "zeus",
       "id": "MATTEISERVICESINC-VISUAL-1582445286343577682",
       "type": "wordpress_home_scoped_https_visual_restore",
