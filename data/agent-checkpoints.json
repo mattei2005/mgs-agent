@@ -2602,6 +2602,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1582849786523164743",
+      "next_step": "Confirmar conta e data no Meta, coletar Meta e SB, validar e entregar",
+      "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro ao final de cada thread; sem alteração de campanhas ou agenda",
+      "source": "discord:1185714635991679006/1567162580273729629/1582849786523164743",
+      "state": "pedido, vínculos e escopo validados; em coleta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-16T20:00:28+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -2793,12 +2803,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "Verificar o estado atual do mesmo claim e próximos manifestos. Retomar somente a camada faltante pelo executor canônico quando livre. O adapter e a auditoria estão em data/ares/creative-ops/executions/intake-1582840983060742186; registrar o grupo reuploads sob a mesma mensagem, depois auditar o RAW por ID e estoque por linhagem e publicar somente o mapa verificado na origem.",
-      "objective": "Organizar 183 fontes SHEIN_US_EN da Kelly no estoque comum, preservando RAW e reservas",
+      "next_step": "Conferir liveness/manifesto canônico, continuar o mesmo complete e só registrar reuploads quando lane livre. Reutilizar QA e plano em data/ares/creative-ops/executions/intake-1582840983060742186; reconciliar o mapa de quatro da resposta humana com partial-outbox-4.json antes de publicar somente o saldo comprovado na origem.",
+      "objective": "Organizar 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
       "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1582840983060742186",
-      "state": "183 fontes verificadas por id; 97 novas sanitizadas e registradas em ebead14c5a5b0f665616faba6ca9826d; 86 reuploads exatos preparados sem novo candidato, aguardam registro. fire canônico vivo assumiu primeiro claim 5daaa34d3a8d15df6c1b6645c34e4d40 com quatro fontes. último readback: zero completadas, 183 na entrada; foreground não concorre.",
+      "state": "entrega parcial auditada: 4 imagens novas em img/01_ready e originais nativos preservados por mesmo id; oito recibos de transferência relidos. 179 pendentes: 93 novas do request ebead14c5a5b0f665616faba6ca9826d e 86 reuploads preparados aguardando registro sem segundo writer.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-16T19:48:55+00:00"
+      "updated_at": "2026-12-16T19:57:37+00:00"
     },
     {
       "agent": "ares",
@@ -15369,5 +15379,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T19:48:55+00:00"
+  "updated_at": "2026-12-16T20:00:28+00:00"
 }
