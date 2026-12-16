@@ -8655,18 +8655,20 @@
   "retention": {
     "consecutive_failures": 0,
     "failure_alert_sent_for": 0,
-    "last_check": "2026-12-15T00:05:02-05:00",
+    "last_check": "2026-12-16T00:05:02-05:00",
     "last_error": null,
     "last_result": {
       "already_missing": 0,
-      "cutoff": "2026-12-14T00:00:00-05:00",
-      "deleted": 0,
-      "eligible": 0,
-      "message_ids": [],
+      "cutoff": "2026-12-15T00:00:00-05:00",
+      "deleted": 1,
+      "eligible": 1,
+      "message_ids": [
+        "1582188579487096904"
+      ],
       "remaining": 0,
-      "scanned": 1,
+      "scanned": 2,
       "would_delete": 0
     },
-    "last_success_date": "2026-12-15"
+    "last_success_date": "2026-12-16"
   }
 }
