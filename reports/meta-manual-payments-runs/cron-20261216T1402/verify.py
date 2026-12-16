@@ -43,7 +43,17 @@ final_binding=load(B/'final-surface/probe.log'); final_handle=final_binding['win
 initial_binding=next(w for w in load(B/'window-discovery.json') if w['approved_handle']); assert final_binding['pid']==initial_binding['pid'] and final_handle==initial_binding['window_id']
 for k in dids:
     artifact_dir=Path(proofs[k]['receipt']).parent; assert artifact_dir.is_relative_to(B/'d'/k); assert tabs(artifact_dir/(k+'-tabs-before.json'))==orig==tabs(artifact_dir/(k+'-tabs-after.json'));
-assert orig and orig==tabs(B/'final-surface/surface-elements.json'); clean=list(HD.glob('owned-tab-cleanup-*.json')); assert len(clean)==len(list(B.glob('h-batch*.log'))) and all(load(p)=={'closed_only_own_tab':True,'preserved_count':len(orig)} for p in clean)
+assert orig and orig==tabs(B/'final-surface/surface-elements.json')
+def last_status(p):
+    return [r for line in p.read_text().splitlines() if line.strip() and 'status' in (r:=json.loads(line))][-1]
+clean=list(HD.glob('owned-tab-cleanup-*.json')); h_batches=list(B.glob('h-batch*.log')); prior=list((B/'h-attempts').glob('*-first.log'))
+assert len(clean)==len(h_batches)+len(prior) and all(load(p)=={'closed_only_own_tab':True,'preserved_count':len(orig)} for p in clean)
+assert all(last_status(p)['status']=='account_search_batch_captured' for p in h_batches)
+for p in prior:
+    stem=p.name.removesuffix('.log'); ev=last_status(p); account=ev['reason'].removeprefix('searched_row_not_ready_')
+    assert ev['status']=='blocked' and account in fresh_h and (p.parent/f'{stem}-blocked.png').is_file()
+    assert '—' in next(l for l in (p.parent/f'{stem}-blocked.txt').read_text().splitlines() if f' ID: {account} ' in l)
+    assert load(p.parent/f'{stem}-cleanup.json')=={'closed_only_own_tab':True,'preserved_count':len(orig)}
 final=load(B/'final-surface/probe.log'); fv=load(B/'final-surface/visual.json'); assert final['profile_rodolfo'] and final['accounts'] and not final['passkey_gate'] and not final['native_gate'] and not any(x['save_dialog'] or x['native_credential'] for x in final['windows']); assert fv['business_id']==C['business_id'] and fv['balance_header']=='Outstanding balance' and not fv['page_error'] and not fv['authentication_gate'] and fv['browser_tabs']==len(orig)
 lease=load(B/'final-lease.json'); assert lease['ok'] and not lease['locked']
 with (H/'writer.lock').open('a') as lock:
