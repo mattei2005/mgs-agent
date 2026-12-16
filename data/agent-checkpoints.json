@@ -14280,12 +14280,12 @@
     {
       "agent": "ares",
       "id": "shein-1582452047683264684",
-      "next_step": "Após aceite explícito nesta origem das duas omissões destes IDs, validar receipt de review, retomar somente QA/ativação pelo runner central no mesmo request e cadastrar UTMs verificadas na SB; nunca recriar",
-      "objective": "Duplicar 5 vezes a 021 na Yolokfx Conta 09, início imediato após QA e orçamento herdado da fonte",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582452047683264684/feature-drift-readback.json",
-      "state": "5 cópias 033–037 paused, 10 anúncios confirmados, usd 20/dia cada, cocap usd 0,40; qa bloqueado por ausência de video_auto_crop e video_filtering nos 10 anúncios; ativação e sb pendentes",
+      "next_step": "Não retomar nem alterar o lote anterior sem instrução explícita nova; preservar IDs, QA parcial e prova de ausência de alterações.",
+      "objective": "Duplicar 5 vezes a 021 na Yolokfx Conta 09.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1582765716845891747/suspend-predecessor-1582767342511980615/readback.json",
+      "state": "recuperação suspensa por rodolfo na mensagem 1582767342511980615, sem writes na meta nem liberação de reservas. readback antes e depois: 034 active e 033, 035, 036, 037 archived; cinco ids preservados. não é conclusão retroativa de qa.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-15T17:46:25+00:00"
+      "updated_at": "2026-12-16T14:46:58+00:00"
     },
     {
       "agent": "ares",
@@ -14330,12 +14330,12 @@
     {
       "agent": "ares",
       "id": "shein-1582765716845891747",
-      "next_step": "Aguardar instrução explícita para suspender somente a recuperação da duplicação anterior, sem write nos cinco IDs; revalidar admissão e retomar mesmo pedido pela fila/runner canônico, preservar source_message e QA integral, verificar readback e registrar UTMs na SB.",
-      "objective": "Duplicar a 028 em 4 campanhas na Yolokfx Conta 09 G004, início imediato após QA; herdar orçamento e lance da fonte viva.",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/queue/jobs/shein-1582765716845891747.json",
-      "state": "fila canônica waiting, sem write meta. dry-run aprovado: 4 campanhas, us$ 80/dia cada, us$ 320/dia no lote, cocap us$ 0,90, 8 anúncios com posicionamento conferido. predecessor shein-1582452047683264684 ainda postprocess_pending após omissão de duas features; readback meta: 034 active; 033 e 035–037 archived. o pedido atual não autoriza alterar o anterior.",
+      "next_step": "Encerrado; não reexecutar. Revisão editorial restante é da Meta.",
+      "objective": "Duplicar a 028 em 4 campanhas da Yolokfx Conta 09, início imediato depois de QA.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1582765716845891747/completion-receipt.json",
+      "state": "4 cópias 035–038 active; 8 anúncios habilitados, 3 efetivos active e 5 pending_review na leitura. us$ 80/dia por cópia, us$ 320/dia de delta, cocap us$ 0,90; 035–036 09:38:15 e 037–038 09:39:18 est de início configurado. ids mantidos na retomada. sb http 201 e gam confirmado via api nas duas chaves; sem readback independente de catálogo. entrega não verificada.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-16T14:31:29+00:00"
+      "updated_at": "2026-12-16T14:46:58+00:00"
     },
     {
       "agent": "ares",
@@ -15289,5 +15289,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:38:54+00:00"
+  "updated_at": "2026-12-16T14:46:58+00:00"
 }
