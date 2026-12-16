@@ -127,6 +127,21 @@ elif sys.argv[1]=='worker':
     return d['meta']
    return d
   tool.handle_computer_use=capture_metadata
+ if name=='read_pc1_history_uia.py':
+  src=(S/name).read_text()
+  a="r=action({'action':'key','keys':'return','delivery_mode':'foreground','bring_to_front':True});"
+  b="sx,sy,sw,sh=ss[0]['bounds'];assert sx>=0 and sy>=0 and sw>=150 and sh>=15 and sx+sw<=capture_size[0] and sy+sh<=capture_size[1] and sy<300,'unsafe_suggestion_bounds';r=action({'action':'click','coordinate':[round(sx+min(150,sw/3)),round(sy+sh/2)],'delivery_mode':'background'});"
+  assert src.count(a)==1; src=src.replace(a,b)
+  sc="  action({'action':'scroll','coordinate':[round(capture_size[0]*.7),round(capture_size[1]*.7)],'direction':'down','amount':5,'delivery_mode':'foreground','bring_to_front':True});time.sleep(1);full,es,text=cap()"
+  sr="  prior=dates[0]['bounds'][1]; result=call({'action':'scroll','coordinate':[round(capture_size[0]*.60),round(capture_size[1]*.68)],'direction':'down','amount':5,'delivery_mode':'background'}); (B/f'scroll-{attempt}.json').write_text(json.dumps({k:result.get(k) for k in ('ok','code','effect','error','delivery_mode')})); time.sleep(1);full,es,text=cap(); now=[e['bounds'][1] for e in es if e.get('role')=='Text' and e.get('label')=='Date' and e.get('bounds')];\n  if not now or now[0]>=prior:\n   marks={tuple(e['bounds']) for e in es if e.get('role')=='Text' and e.get('label')=='No payment due at this time.' and e.get('bounds') and 390<=e['bounds'][0]<=650 and 170<e['bounds'][1]<capture_size[1]-45}; assert len(marks)==1,'static_history_focus_not_unique'; x,y,w,h=next(iter(marks)); action({'action':'click','coordinate':[round(x+w/2),round(y+h/2)],'delivery_mode':'background'}); full,es,text=cap(); rr=call({'action':'key','keys':'end','delivery_mode':'background'}); (B/'history-end.json').write_text(json.dumps({k:rr.get(k) for k in ('ok','code','effect','error','delivery_mode')})); time.sleep(1);full,es,text=cap(); now=[e['bounds'][1] for e in es if e.get('role')=='Text' and e.get('label')=='Date' and e.get('bounds')]; assert now and now[0]<prior,'history_viewport_did_not_advance'"
+  assert src.count(sc)==1
+  if os.environ.get('MGS_HISTORY_SCROLLBAR')=='1':
+   sr="  prior=dates[0]['bounds'][1];   vs=call({'action':'capture','mode':'vision','pid':bind['pid'],'window_id':bind['window_id']}); cur=B/f'history-viewport-{attempt}.png'; shutil.copy2(vs['screenshot_path'],cur);\n  from PIL import Image\n  reference=Image.open(os.environ['MGS_HISTORY_SCROLL_REFERENCE']).convert('RGB'); actual=Image.open(cur).convert('RGB'); assert actual.size==reference.size==(2558,1390),'viewport_geometry_changed'; area=(2512,909,2528,1009); assert actual.crop(area).tobytes()==reference.crop(area).tobytes(),'scrollbar_pixels_changed'; full,es,text=cap(); assert 'No payment due at this time.' in text and actual.crop((111,38,1440,77)).tobytes()==reference.crop((111,38,1440,77)).tobytes(),'billing_identity_before_scroll_unproved'; result=call({'action':'click','coordinate':[2520,1000],'delivery_mode':'background'}); (B/f'scrollbar-click-{attempt}.json').write_text(json.dumps({k:result.get(k) for k in ('ok','code','effect','error','delivery_mode')})); time.sleep(1.2);full,es,text=cap(); (B/'history-moved-ax.json').write_text(json.dumps(full,ensure_ascii=False)); now=[e['bounds'][1] for e in es if e.get('role')=='Text' and e.get('label')=='Date' and e.get('bounds')]; assert now and now[0]<prior,'scrollbar_did_not_advance_history'"
+  src=src.replace(sc,sr)
+  anchor='finally:\n try:\n  if created and not gate_seen:'
+  block="except Exception:\n if created:\n  try:\n   diag=call({'action':'capture','mode':'vision','pid':bind['pid'],'window_id':bind['window_id']}); shutil.copy2(diag['screenshot_path'],B/'history-diagnostic.png')\n  except Exception:pass\n raise\n"
+  assert src.count(anchor)==1;src=src.replace(anchor,block+anchor)
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
  if name=='read_pc1_accounts_list.py' and os.environ.get('MGS_OCCURRENCE_SEARCH')=='uia_owned':
   # Occurrence-local recovery: the new UI turns a completed search into a chip.
   # Only clear the exact query already issued in the tab owned by this worker.

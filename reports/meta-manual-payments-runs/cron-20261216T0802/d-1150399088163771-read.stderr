@@ -1,0 +1,17 @@
+computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission mode from the configured 'standard' to 'unrestricted' for this session. Runtime approval prompts are disabled and the driver's residual ceilings no longer apply. Drop the bypass flag to keep 'standard', or declare a version-3 computer_use.capability_manifest to keep a ceiling on bypassed runs.
+
+✨ cua-driver v0.76.3 is available (you have v0.21.0).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.76.3
+
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261216T0802/run.py", line 138, in <module>
+    sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+                                                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_history_uia.py", line 44, in <module>
+    action({'action':'scroll','coordinate':[round(capture_size[0]*.7),round(capture_size[1]*.7)],'direction':'down','amount':5,'delivery_mode':'foreground','bring_to_front':True});time.sleep(1);full,es,text=cap()
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_history_uia.py", line 29, in action
+    r=call(x);assert r.get('ok') is True and not r.get('code') and not r.get('error');return r
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

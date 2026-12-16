@@ -1,0 +1,14 @@
+computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission mode from the configured 'standard' to 'unrestricted' for this session. Runtime approval prompts are disabled and the driver's residual ceilings no longer apply. Drop the bypass flag to keep 'standard', or declare a version-3 computer_use.capability_manifest to keep a ceiling on bypassed runs.
+
+✨ cua-driver v0.76.3 is available (you have v0.21.0).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.76.3
+
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261216T0802/run.py", line 144, in <module>
+    sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+                                                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_history_uia.py", line 46, in <module>
+    rec={'status':'read','account_requested':a.account_id,'read_at':datetime.now().astimezone().isoformat(),'text_path':str(tp),'elements_path':str(B/(a.account_id+'-elements.json')),'screenshot':str(pic),'no_recent_spending_message':'You have no recent spending.' in text,'headings':[e.get('label') for e in es if e.get('role') in ['Heading','Document']],'billing_excerpt':excerpt,'input_route':'native_UIA_NewTab_ValuePattern_foreground_enter','owned_tab_proof':a.owned_tab_proof};rp=B/(a.account_id+'-receipt.json');rp.write_text(json.dumps(rec,ensure_ascii=False,indent=2));rp.chmod(0o600);print(json.dumps({**rec,'receipt_path':str(rp)},ensure_ascii=False))
+                                                                                                                                                                                                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: scrollbar_pixels_changed
