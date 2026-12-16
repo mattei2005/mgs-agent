@@ -42,7 +42,7 @@ orig=tabs(B/'surface-elements.json');
 final_binding=load(B/'final-surface/probe.log'); final_handle=final_binding['window_id']
 initial_binding=next(w for w in load(B/'window-discovery.json') if w['approved_handle']); assert final_binding['pid']==initial_binding['pid'] and final_handle==initial_binding['window_id']
 for k in dids:
-    assert tabs(B/'d'/k/(k+'-tabs-before.json'))==orig==tabs(B/'d'/k/(k+'-tabs-after.json'));
+    artifact_dir=Path(proofs[k]['receipt']).parent; assert artifact_dir.is_relative_to(B/'d'/k); assert tabs(artifact_dir/(k+'-tabs-before.json'))==orig==tabs(artifact_dir/(k+'-tabs-after.json'));
 assert orig and orig==tabs(B/'final-surface/surface-elements.json'); clean=list(HD.glob('owned-tab-cleanup-*.json')); assert len(clean)==len(list(B.glob('h-batch*.log'))) and all(load(p)=={'closed_only_own_tab':True,'preserved_count':len(orig)} for p in clean)
 final=load(B/'final-surface/probe.log'); fv=load(B/'final-surface/visual.json'); assert final['profile_rodolfo'] and final['accounts'] and not final['passkey_gate'] and not final['native_gate'] and not any(x['save_dialog'] or x['native_credential'] for x in final['windows']); assert fv['business_id']==C['business_id'] and fv['balance_header']=='Outstanding balance' and not fv['page_error'] and not fv['authentication_gate'] and fv['browser_tabs']==len(orig)
 lease=load(B/'final-lease.json'); assert lease['ok'] and not lease['locked']
