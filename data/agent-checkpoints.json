@@ -3752,6 +3752,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
+      "next_step": "Retomar somente IDs sem confirmação, sem repetir writes já conciliados. Consolidar estados terminais e dependências por conta.",
+      "objective": "Excluir apenas os anúncios reprovados da coorte de 997 IDs apresentada a Rodolfo e confirmada na origem",
+      "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/manifest.json",
+      "state": "em execução com canário confirmado; journal por conta e readback por id. concorrência de outros pedidos e contas somente leitura ficam preservadas.",
+      "thread_id": "1582400389385429096",
+      "updated_at": "2026-12-16T15:48:16+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-DISCORD-INGRESS-20260913",
       "next_step": "Nenhuma correção pendente. Qualquer um dos sete usuários pode escrever normalmente, sem @Ares, em qualquer dos seis canais SHEIN; mensagens novas devem abrir/usar thread automaticamente. Se quiser validar outro membro, basta ele enviar uma mensagem curta no próprio canal.",
       "objective": "Restaurar resposta automática do Ares nos seis canais SHEIN para todos os sete usuários autorizados sem exigir menção",
@@ -10950,12 +10960,12 @@
     {
       "agent": "ares",
       "id": "ares-shein-daily-44-1582782753211023431",
-      "next_step": "Preparar patch localizado e validar consultas sem postagem; entrega produtiva pela rota Zeus/Tech da matriz, sem alterar crontab, planilha ou semanal.",
-      "objective": "Diario Discord SHEIN: 44 contas em criacao e reprovados por conta, mesmo cron e horario",
+      "next_step": "Zeus/Tech: validar via wrapper real sem POST, conferir recibos e preservar journal, superseder política anterior e registrar inventário. Primeiro ciclo normal do Ares: GET dos dois blocos.",
+      "objective": "Diário Discord SHEIN: 44 contas em criação e reprovados por conta, mesmo cron e horário",
       "source": "https://discord.com/channels/1185714635991679006/1565084013763371009/1582782753211023431",
-      "state": "escopo confirmado por rodolfo; catalogo e identidade meta 44/44 verificados. producao permanece em 38 contas durante preparacao da mudanca.",
+      "state": "installed_digest_verified_pending_runtime",
       "thread_id": "1565084013763371009",
-      "updated_at": "2026-12-16T15:34:23+00:00"
+      "updated_at": "2026-12-16T15:48:40+00:00"
     },
     {
       "agent": "ares",
@@ -15299,5 +15309,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T15:34:23+00:00"
+  "updated_at": "2026-12-16T15:48:40+00:00"
 }

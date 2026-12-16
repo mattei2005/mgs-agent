@@ -1,0 +1,76 @@
+--- /root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-daily.json
++++ /root/mgs-agent/data/ares/meta-ads/policies/shein-campaign-creation-daily.json
+@@ -1,5 +1,5 @@
+ {
+-  "schema_version": 1,
++  "schema_version": 2,
+   "policy_id": "ARES-SHEIN-DAILY-CREATION-1565429557547503729",
+   "enabled": true,
+   "authorized_by_discord_id": "344196393512075265",
+@@ -8,8 +8,14 @@
+   "mode": "read_only_meta_discord_reports_only",
+   "timezone": "America/New_York",
+   "schedule": "59 21 * * *",
+-  "preparation_time": [21, 59],
+-  "publication_time": [22, 0],
++  "preparation_time": [
++    21,
++    59
++  ],
++  "publication_time": [
++    22,
++    0
++  ],
+   "schedule_authorization_message_id": "1578228309899214860",
+   "schedule_supersedes": "8 18 * * * (publication at 18:08 Eastern); data cutoff preserved",
+   "stagger_seconds": 25,
+@@ -22,7 +28,7 @@
+   "destination_guild_id": "1185714635991679006",
+   "operational_business_id": "155263197283282",
+   "catalog": "data/ares/meta-ads/operations/SHEIN-US-DIRECT-accounts.json",
+-  "expected_account_count": 38,
++  "expected_account_count": 44,
+   "brands": [
+     "Boostingecon",
+     "Escalatepower",
+@@ -59,17 +65,31 @@
+   "meta_writes": false,
+   "credentials": "existing SHEIN-US-DIRECT credential_architecture.shared_car_shein_bisu.token_item; no rotation, alternative identity or global discovery",
+   "recovery": "resume saved account cursors in same fixed snapshot; retry only unavailable accounts; durable per-day outbox with nonce and exact GET; ambiguous POST never blindly repeated",
+-  "scope_change": "Fail closed on any difference within the exact 38-account approved selection, including identity or manager drift. Catalog entries outside that approval are not part of this report. Six sites by six managers, with two Yolokfx accounts for G002 and G006.",
++  "scope_change": "Exact approved 44-account selection for both daily Discord blocks. Any identity or manager drift fails closed; independent weekly and Google Sheet scopes are unchanged.",
+   "runner": "/root/.hermes/profiles/ares/scripts/shein-campaign-creation-daily.py",
+   "wrapper": "/root/.hermes/profiles/ares/scripts/shein-campaign-creation-cron.py",
+-  "approved_selection": "data/ares/meta-ads/policies/shein-campaign-creation-approved-1572259669525659649.json",
+-  "scope_expansion_authorization_message_id": "1572259669525659649",
+-  "scope_expansion_source_thread_id": "1572258612338761729",
++  "approved_selection": "data/ares/meta-ads/policies/shein-campaign-creation-approved-1582782753211023431.json",
++  "scope_expansion_authorization_message_id": "1582782753211023431",
++  "scope_expansion_source_thread_id": "1565084013763371009",
+   "scope_expansion_preserves": [
+-    "18:08 America/New_York data cutoff",
+-    "same destination thread",
+-    "read-only Meta",
++    "18:08 Eastern creation cutoff",
++    "22:00 Eastern Discord publication gate and existing root cron",
++    "same thread and read-only Meta",
+     "no credential or permission change",
+-    "no implicit historical catch-up or independent Sheet expansion"
+-  ]
++    "weekly and Sheet scopes; no historical backfill"
++  ],
++  "previous_scope": {
++    "expected_account_count": 38,
++    "approved_selection": "data/ares/meta-ads/policies/shein-campaign-creation-approved-1572259669525659649.json",
++    "scope_expansion_authorization_message_id": "1572259669525659649",
++    "scope_expansion_source_thread_id": "1572258612338761729"
++  },
++  "rejections": {
++    "first_day": "2026-12-16",
++    "timeout_seconds": 150,
++    "max_page_rounds": 60,
++    "status": "DISAPPROVED",
++    "layout": "second Discord message in same daily run; full account table; separate outbox",
++    "scope": "all currently reprovados visible on each approved Meta account, no creation date filter"
++  }
+ }

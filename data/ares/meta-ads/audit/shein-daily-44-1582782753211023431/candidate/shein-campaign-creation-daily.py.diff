@@ -1,0 +1,230 @@
+--- /root/.hermes/profiles/ares/scripts/shein-campaign-creation-daily.py
++++ /root/.hermes/profiles/ares/scripts/shein-campaign-creation-daily.py
+@@ -291,11 +291,171 @@
+     raise RuntimeError('COLLECTION_DEADLINE_RESUMABLE')
+ 
+ 
++def effective_policy(policy, day, root):
++    change = policy.get('rejections')
++    if not change:
++        return policy
++    previous = policy['previous_scope']
++    old_day = day < date.fromisoformat(change['first_day'])
++    existing = root / 'snapshot.json'
++    old_snapshot = existing.is_file() and len(load(existing)['accounts']) == previous['expected_account_count']
++    if old_day or old_snapshot:
++        return {**policy, **previous, 'rejections': None}
++    return policy
++
++
++def sheet_projection(snapshot, sheet):
++    p = sheet.config()
++    approved = {a['account_id']: a for a in load(BASE / p['approved_selection'])['accounts']}
++    rows = [a for a in snapshot['accounts'] if a['account_id'] in approved]
++    assert len(rows) == len({a['account_id'] for a in rows}) == len(approved) == p['expected_account_count'], 'SHEET_PROJECTION_SCOPE'
++    assert all(all(a[k] == approved[a['account_id']][k] for k in ('name', 'manager_code')) for a in rows), 'SHEET_PROJECTION_IDENTITY'
++    return {**snapshot, 'accounts': rows}
++
++
++def add_rejection_page(record, body):
++    assert isinstance(body.get('data'), list), 'INVALID_AD_BODY'
++    ids = set(record['ids'])
++    for ad in body['data']:
++        aid = ad.get('id')
++        assert isinstance(aid, str) and aid.isascii() and aid.isdigit(), 'AD_IDENTITY_MISSING'
++        assert ad.get('account_id') == record['account_id'], 'AD_ACCOUNT_MISMATCH'
++        assert ad.get('effective_status') == 'DISAPPROVED', 'AD_STATUS_MISMATCH'
++        ids.add(aid)
++    paging = body.get('paging') or {}
++    after = None
++    if paging.get('next'):
++        after = (paging.get('cursors') or {}).get('after')
++        assert isinstance(after, str) and after and after not in record['used_cursors'], 'REPEATED_AD_CURSOR'
++    # Commit all rows from this page only after validating rows and the cursor.
++    record['ids'] = sorted(ids)
++    record['after'] = after
++    record['complete'] = after is None
++    if after:
++        record['used_cursors'].append(after)
++
++
++def collect_rejections(runner, records, max_rounds):
++    for attempt in range(2):
++        blocked = set()
++        for _ in range(max_rounds):
++            active = [a for a in records if a['identity_verified'] and not a['complete'] and a['account_id'] not in blocked]
++            if not active:
++                break
++            for off in range(0, len(active), 12):
++                group = active[off:off + 12]
++                requests = []
++                for a in group:
++                    params = {'fields': 'id,account_id,effective_status', 'limit': 100, 'effective_status': '["DISAPPROVED"]'}
++                    if a['after']:
++                        params['after'] = a['after']
++                    requests.append({'name': a['account_id'], 'path': 'act_' + a['account_id'] + '/ads', 'params': params})
++                try:
++                    results = runner.batch(requests)
++                except RuntimeError as exc:
++                    if not str(exc).startswith('META_OUTER_BATCH_FAILED_'):
++                        raise
++                    blocked.update(a['account_id'] for a in group)
++                    continue
++                for a, result in zip(group, results):
++                    if result['code'] != 200:
++                        blocked.add(a['account_id'])
++                        continue
++                    try:
++                        add_rejection_page(a, result['body'])
++                    except (ValueError, AssertionError, TypeError, AttributeError):
++                        blocked.add(a['account_id'])
++        if not blocked:
++            break
++
++
++def render_rejections(records, policy, started, ended):
++    assert len(records) == len({a['account_id'] for a in records}) == policy['expected_account_count'], 'REJECTION_SCOPE'
++    complete = sum(a['complete'] for a in records)
++    all_ids = [key for a in records if a['complete'] for key in a['ids']]
++    assert len(all_ids) == len(set(all_ids)), 'CROSS_ACCOUNT_DUPLICATE_AD_ID'
++    total = len(all_ids)
++    lines = [f'**Anúncios SHEIN reprovados — {ended:%d/%m/%Y}**',
++             f'Meta · consulta {started:%Hh%M}–{ended:%Hh%M} Eastern · **{complete}/{len(records)} contas**',
++             f'**{"Total" if complete == len(records) else "Parcial confirmado"}: {total}** · n/d = conta sem leitura completa.',
++             '```text', f"{'Conta / gestor':<26} {'Reprovados':>10}"]
++    for a in sorted(records, key=lambda a: (a['brand'], not a['complete'], -len(a['ids']) if a['complete'] else 0, a['name'])):
++        label = f"{a['brand']} {a['name'].split('-')[-2]} · {a['manager_code']}"
++        count = str(len(a['ids'])) if a['complete'] else 'n/d'
++        lines.append(f'{label:<26} {count:>10}')
++    lines.append('```')
++    text = '\n'.join(lines)
++    assert len(text.encode('utf-16-le')) // 2 <= 1950, 'DISCORD_REJECTIONS_TOO_LONG'
++    return text, complete, total
++
++
++def finish_rejections(discord, root, policy, snapshot, accounts, day, expires, runner=None, publish=False):
++    phase = root / 'rejections'
++    intent_path = phase / 'outbox.json'
++    report = phase / 'result.json'
++    key = 'rejections-' + day.isoformat()
++    if publish and intent_path.is_file():
++        intent = load(intent_path)
++        result = load(report)
++        assert intent['content'] == result['text'], 'REJECTION_OUTBOX_DRIFT'
++        mid = deliver(discord, phase, policy, result['text'], key)
++        if not (phase / 'delivery.json').exists():
++            save(phase / 'delivery.json', {'status': 'GET_VERIFIED', 'message_id': mid, 'complete_accounts': result['complete_accounts']})
++        return mid
++    if report.is_file():
++        result = load(report)
++    else:
++        identities = {a['account_id']: a for a in snapshot['accounts']}
++        assert {a['account_id'] for a in accounts} == set(identities), 'REJECTION_IDENTITY_DRIFT'
++        records = []
++        for a in accounts:
++            identity = identities[a['account_id']]
++            assert (identity['name'], identity['manager_code']) == (a['name'], a['manager_code']), 'REJECTION_IDENTITY_DRIFT'
++            records.append({'account_id': a['account_id'], 'name': a['name'], 'brand': identity['brand'], 'manager_code': a['manager_code'],
++                            'identity_verified': identity['identity_verified'], 'ids': [], 'used_cursors': [], 'after': None, 'complete': False})
++        began = now()
++        budget = min(policy['rejections']['timeout_seconds'], int(expires - time.monotonic()))
++        if budget > 0:
++            signal.alarm(budget)
++            try:
++                if runner is None:
++                    runner = Collector(policy, root, accounts, datetime.fromisoformat(snapshot['start']), datetime.fromisoformat(snapshot['cutoff']))
++                collect_rejections(runner, records, policy['rejections']['max_page_rounds'])
++            except RuntimeError as exc:
++                if str(exc) != 'COLLECTION_DEADLINE_RESUMABLE':
++                    raise
++            finally:
++                signal.alarm(0)
++        ended = now()
++        text, count, total = render_rejections(records, policy, began, ended)
++        result = {'text': text, 'complete_accounts': count, 'observed_total': total, 'started_at': began.isoformat(),
++                  'ended_at': ended.isoformat(), 'accounts': [{'id': a['account_id'], 'count': len(a['ids']) if a['complete'] else None} for a in records]}
++        save(report, result)
++    if publish:
++        mid = deliver(discord, phase, policy, result['text'], key)
++        save(phase / 'delivery.json', {'status': 'GET_VERIFIED', 'message_id': mid, 'complete_accounts': result['complete_accounts']})
++        return mid
++    print(result['text'])
++    return result
++
++
++def safe_scheduled_rejections(discord, root, policy, snapshot, accounts, day, expires, runner=None):
++    try:
++        finish_rejections(discord, root, policy, snapshot, accounts, day, expires, runner, publish=True)
++    except Exception as exc:
++        # Campaigns were already verified. A failure here does not suppress that report
++        # or the independent Sheet hook; an in-flight POST replays only via exact GET.
++        save(root / 'rejections' / 'failure.json', {'error_type': type(exc).__name__, 'at': now().isoformat(), 'resumable': True})
++        print('SHEIN_REJECTIONS_FAILED_RESUMABLE', file=sys.stderr)
++        return False
++    return True
++
++
+ def update_creation_sheet(snapshot, root):
+     # Failure in the extra Sheet product must never suppress the existing report.
+     try:
+         sheet = module('creation_sheet_refresh', HOME / 'scripts/campaign-creation-sheet.py')
+-        result = sheet.refresh_verification(snapshot)
++        result = sheet.refresh_verification(sheet_projection(snapshot, sheet))
+         save(root / 'sheet-refresh.json', {'status': 'GET_VERIFIED', 'result': result, 'at': now().isoformat()})
+     except Exception as exc:
+         save(root / 'sheet-refresh.json', {'status': 'FAILED_RESUMABLE', 'error_type': type(exc).__name__, 'at': now().isoformat()})
+@@ -326,6 +486,8 @@
+             print('NO_DAILY_RUN_TO_RESUME', file=sys.stderr)
+             return 1
+         root.mkdir(parents=True, exist_ok=True, mode=0o700)
++        policy = effective_policy(policy, start.date(), root)
++        expires = time.monotonic() + policy['internal_deadline_seconds']
+         transport = module('shein_creation_delivery', HOME / 'scripts/shein-daily-report.py')
+         discord = transport.Discord()
+         if (root / 'outbox.json').exists():
+@@ -333,9 +495,17 @@
+             if intent['status'] != 'GET_VERIFIED':
+                 await_publication(gate)
+             deliver(discord, root, policy, intent['content'], intent['key'])
+-            if args.scheduled and (root / 'snapshot.json').exists() and not (root / 'sheet-refresh.json').exists():
+-                update_creation_sheet(load(root / 'snapshot.json'), root)
+-            return 0
++            rejections_ok = True
++            if args.scheduled and (root / 'snapshot.json').exists():
++                snapshot = load(root / 'snapshot.json')
++                if policy.get('rejections'):
++                    signal.signal(signal.SIGALRM, deadline)
++                    phase = root / 'rejections'
++                    accounts = [] if (phase / 'outbox.json').exists() or (phase / 'result.json').exists() else resolve(policy)
++                    rejections_ok = safe_scheduled_rejections(discord, root, policy, snapshot, accounts, start.date(), expires)
++                if not (root / 'sheet-refresh.json').exists():
++                    update_creation_sheet(snapshot, root)
++            return 0 if rejections_ok else 1
+         signal.signal(signal.SIGALRM, deadline)
+         signal.alarm(policy['internal_deadline_seconds'])
+         try:
+@@ -351,17 +521,23 @@
+             if recovering and not counts['complete']:
+                 raise RuntimeError('DAILY_RECOVERY_COLLECTION_INCOMPLETE')
+             signal.alarm(0)
++            rejections_ok = True
+             if scheduled_run or args.publish_test:
+                 await_publication(gate)
+                 mid = deliver(discord, root, policy, content, ('test-' if args.publish_test else 'daily-') + start.date().isoformat())
+                 save(root / 'delivery.json', {'status': 'GET_VERIFIED', 'message_id': mid, 'thread_id': policy['destination_thread_id'], 'complete_accounts': counts['complete_accounts'], 'observed_total': counts['observed_total']})
++                if args.scheduled and policy.get('rejections'):
++                    rejections_ok = safe_scheduled_rejections(discord, root, policy, snapshot, accounts, start.date(), expires, runner)
+                 if not recovering:
+                     update_creation_sheet(snapshot, root)
+             else:
+                 discord.verify([{'thread_id': policy['destination_thread_id'], 'channel_id': policy['destination_parent_id']}])
+                 print(content)
++                if policy.get('rejections'):
++                    rejected = finish_rejections(discord, root, policy, snapshot, accounts, start.date(), expires, runner)
++                    rejections_ok = rejected['complete_accounts'] == policy['expected_account_count']
+             save(root / 'run.json', {'status': 'complete' if counts['complete'] else 'partial', 'root': str(root), 'completed_at': now().isoformat(), 'meta_writes': 0, 'complete_accounts': counts['complete_accounts'], 'observed_total': counts['observed_total']})
+-            return 0 if counts['complete'] else 1
++            return 0 if counts['complete'] and rejections_ok else 1
+         except Exception as exc:
+             signal.alarm(0)
+             failure_path = root / ('recovery-failure.json' if recovering else 'failure.json')
