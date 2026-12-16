@@ -220,6 +220,25 @@ class HistoricalEvidenceTests(unittest.TestCase):
             with self.subTest(relative=relative):
                 self.assertEqual(self.scan(relative, content), [f"repo:{relative}"])
 
+    def test_ares_dot_before_accepts_only_exact_historical_bytes(self):
+        relative = "data/ares/meta-ads/audit/yolo07-campaign-access-1582574079142011052/infra-inventory.before"
+        content = (guard.REPO / relative).read_bytes()
+        self.assertEqual(hashlib.sha256(content).hexdigest(), guard.HISTORICAL_EVIDENCE_SHA256[relative])
+        inventory = json.loads(content)
+        hits = [row for row in inventory["runtime_artifacts"] if guard.RETIRED_HOST in json.dumps(row)]
+        self.assertEqual(len(hits), 1)
+        self.assertEqual(hits[0]["status"], "removed_validated")
+        self.assertEqual(hashlib.sha256(json.dumps(hits[0], sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
+                         guard.REMOVED_FIREWALL_RECORD_SHA256)
+        inventory["runtime_artifacts"].remove(hits[0])
+        self.assertNotIn(guard.RETIRED_HOST, json.dumps(inventory))
+        self.assertEqual(self.scan(relative, content, relative, content), [])
+        self.assertEqual(self.scan(relative, content + b"\n", relative, content), [f"repo:{relative}"])
+        for sibling in (str(Path(relative).with_name("connection.json")),
+                        "data/ares/meta-ads/audit/other/infra-inventory.before"):
+            with self.subTest(sibling=sibling):
+                self.assertEqual(self.scan(sibling, content, relative, content), [f"repo:{sibling}"])
+
     def test_work_real_before_images_are_only_canonical_removed_history(self):
         relatives = ("work/t_7ab9e9ba/infra-inventory-before.json",
                      "work/t_8364ae25/backup/infra-inventory-before.json",

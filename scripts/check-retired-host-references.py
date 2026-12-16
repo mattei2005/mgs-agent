@@ -53,6 +53,10 @@ HISTORICAL_EVIDENCE_SHA256 = {
         "d7cc803898a2f4d28ceaa39d2d0a24f59c43bf7721add9ca3c6b1b3bacf8cead",
     "reports/meta-sheet-subtitle-1563999324587819020/inventory-before.json":
         "9672a1417db6d00da92f1edd3575aec206415a39b6fc96b07f1043b7d94a6519",
+    # Ares onboarding before-image (REPORT-INFRA 1582575781341696001):
+    # exact committed bytes contain only the pinned removed firewall record.
+    "data/ares/meta-ads/audit/yolo07-campaign-access-1582574079142011052/infra-inventory.before":
+        "ead8ac2a36be7e66d5542d12edf327281e150e9611ef3cfd462c605c78ae180b",
 }
 
 # Inventory before-images recur during authorized operations. Recognize only
