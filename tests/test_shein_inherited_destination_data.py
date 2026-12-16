@@ -172,8 +172,15 @@ class InheritedTests(unittest.TestCase):
                 self.assertEqual(target['source_ad_id'], src['id'])
                 expected = src['creative']['object_story_spec']['video_data']['call_to_action']['value']['link']
                 cp = target['creative_payload']; rotated = prefix+f'c{i:03d}'
-                self.assertEqual(cp['object_story_spec']['video_data']['call_to_action']['value']['link'],expected.replace(src_token,rotated))
-                self.assertEqual(cp['url_tags'], (src['creative'].get('url_tags') or '').replace(src_token,rotated))
+                expected_url = expected.replace(src_token, rotated)
+                source_tags = src['creative'].get('url_tags') or ''
+                expected_tags = source_tags.replace(src_token, rotated)
+                if source_tags:
+                    expected_tags += '&placement={{placement}}'
+                else:
+                    expected_url = expected_url.replace('#original', '&placement={{placement}}#original')
+                self.assertEqual(cp['object_story_spec']['video_data']['call_to_action']['value']['link'], expected_url)
+                self.assertEqual(cp['url_tags'], expected_tags)
         self.assertEqual((s,p),before)
         self.assertEqual(prepared['campaign_writes'], 0)
 

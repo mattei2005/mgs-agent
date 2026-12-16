@@ -14319,6 +14319,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1582763841849393245",
+      "next_step": "Manutenção separada e autorizada do compilador SHEIN para adicionar literalmente apenas o sufixo ao tracking das cópias, preservar os demais campos e testar os guards. Retomar o mesmo pedido pelo dry-run, checar todos os destinos e prosseguir pelo executor central e pós-processamento SB após validação.",
+      "objective": "Duplicar 1x a campanha 010 da Yolokfx Conta 07 com início imediato após QA, USD 150/dia e Cost per result goal USD 0,75.",
+      "source": "discord:1185714635991679006/1569763893138694167/1582763841849393245",
+      "state": "bloqueio pré-write confirmado. dry-run válido para a fonte 120251622381830614, cost_cap 75 e budget 15000, mas o destino do único anúncio não contém o sufixo obrigatório &placement={{placement}}. o validador offline rejeitou o plano e aceitou o destino com somente o sufixo acrescentado; o pure_clone não aceita override de website url para esse pedido. runner prepared, zero writes, sem ids novos nem fila. fonte intacta; pedido e selos preservados.",
+      "thread_id": "1569763893138694167",
+      "updated_at": "2026-12-16T14:21:24+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15269,5 +15279,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:11:50+00:00"
+  "updated_at": "2026-12-16T14:21:24+00:00"
 }
