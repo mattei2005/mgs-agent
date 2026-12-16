@@ -159,6 +159,10 @@ Se `load_ready_assets` rejeitar `image Drive checksum changed since canonical sa
 
 Se o dry-run de `load_ready_assets` recusar `fields=id,title,status,thumbnails`, confirme o checker positivo e a função exata do guard antes de classificar a conta ou a permissão Meta como inválidas. Teste pelo transporte comum as leituras permitidas separadas: `GET /<video_id>?fields=id,title,status` e `GET /<video_id>/thumbnails?fields=id,uri,width,height&limit=100`. HTTP200 com vídeo ready e miniaturas não vazias comprova acesso, não reparo do consumidor ou campanha criada. Preserve request-ready, registry, reservas e uploads; delimite manutenção separada do consumidor central para esses endpoints, sem ampliar guard/proveniência ou repetir mídia. Retome somente após autorização/validação da manutenção e exija dry-run, Engine e QA/readback finais. Esse diagnóstico foi exercitado com metadata ready/fases complete e edge não vazio; a correção do consumidor permanece não comprovada.
 
+### Preflight de posicionamento na duplicação pura
+
+Execute `direct_traffic_placement.py --check` da skill `paid-acquisition-operations` em cada destino material do target manifest. Se `url_tags` estiver vazio e o tracking estiver na Website URL, omita `--url-tags`; passar string vazia pede ao helper outra localização. Compare o sufixo bruto da fonte e do alvo: parsear a query decodifica `%7B%7Bplacement%7D%7D` e mascara a reserialização do macro literal pelo compiler. Se a fonte passa e o plano falha, não execute mesmo com `DRY_RUN_OK`. Confirme ausência do writer, preserve pedido e selos e encaminhe somente a correção do compiler ao mantenedor em manutenção separada. Teste offline o destino literal (aceita), o codificado (rejeita) e os demais parâmetros intactos antes de retomar o mesmo pedido; não editar fonte/manifests nem mudar campo de tracking para contornar a falha.
+
 ## 5. Validar o input antes do writer
 
 ### Aceite de omissões com enrollments personalizados
