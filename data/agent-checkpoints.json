@@ -3753,12 +3753,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
-      "next_step": "Retomar somente IDs sem confirmação, sem repetir writes já conciliados. Consolidar estados terminais e dependências por conta.",
+      "next_step": "Concluir IDs em andamento e reconciliar 24 intenções não confirmadas por duas leituras antes de qualquer retry. Não modificar grants ou leases de outros pedidos.",
       "objective": "Excluir apenas os anúncios reprovados da coorte de 997 IDs apresentada a Rodolfo e confirmada na origem",
       "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/manifest.json",
-      "state": "em execução com canário confirmado; journal por conta e readback por id. concorrência de outros pedidos e contas somente leitura ficam preservadas.",
+      "state": "em execução; 631 confirmados como deleted por id (incluindo os 154 da planilha). 66 ainda reprovados têm impedimento verificado: 12 sem grant de escrita e 54 sob leases de operações separadas.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-16T15:48:16+00:00"
+      "updated_at": "2026-12-16T16:07:31+00:00"
     },
     {
       "agent": "ares",
@@ -15309,5 +15309,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T15:57:04+00:00"
+  "updated_at": "2026-12-16T16:07:31+00:00"
 }
