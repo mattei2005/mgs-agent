@@ -91,7 +91,29 @@ class ManualCompletionIntegrationTests(unittest.TestCase):
   for name,value in [('plan.json',self.plan),('sources.json',[self.source]),('state.json',self.execution),('final-audit.json',self.audit)]: (self.execution_dir/name).write_text(json.dumps(value))
   (self.data/'archive-index.json').write_text(json.dumps({'mappings':{'rawOffline001':{'jobId':'offlinejob'}},'verified_jobs':{}}));(self.data/'jobs/job-offlinejob.json').write_text('{}')
   self.patches=[patch.object(self.m,'EXECUTIONS',self.execroot),patch.object(self.m.b,'BASE',self.root),patch.object(self.m.b,'DATA',self.data),patch.object(intake,'DATA',self.data),patch.object(intake,'STATE',self.statepath),patch.object(self.m.b,'queue_lock',side_effect=lambda:contextlib.nullcontext()),patch.object(self.m.b,'config_load',return_value={}),patch.object(self.m.b,'Drive'),patch.object(self.m,'verify_delivery',return_value=self.proofs),patch('ares_archive_retirement.candidate_ready',return_value=True)]
+  self.patches.append(patch('ares_flat_intake.policy',return_value=None))
   for p in self.patches:p.start();self.addCleanup(p.stop)
+ def test_active_flat_releases_only_verified_pairs_without_delete_gate(self):
+  before=self.statepath.read_bytes(); binding={'phase':'active','same_id_source_preservation':True}; cfg={'delete_source':False,'queue_enabled':True,'prefer_archive_reads':True,'include_historical':False}
+  with patch('ares_flat_intake.policy',return_value=binding),patch.object(self.m.b,'config_load',return_value=cfg),patch('ares_archive_retirement.candidate_ready',side_effect=AssertionError('destructive readiness is unrelated')):
+   self.assertEqual(self.m.run(self.execution_dir,'1291113428982693940',False)['status'],'verified_dry_run')
+   self.assertEqual(self.statepath.read_bytes(),before)
+   self.assertEqual(self.m.run(self.execution_dir,'1291113428982693940',True)['status'],'complete')
+   self.assertNotIn('delete_source',json.loads(self.statepath.read_text()))
+ def test_flat_release_fails_closed_if_binding_or_cfg_is_inconsistent(self):
+  before=self.statepath.read_bytes(); valid={'delete_source':False,'queue_enabled':True,'prefer_archive_reads':True,'include_historical':False}
+  cases=[({'phase':'active','same_id_source_preservation':True},{**valid,'delete_source':True}),({'phase':'active','same_id_source_preservation':False},valid),({'phase':'prepared','same_id_source_preservation':True},valid),({'phase':'active','same_id_source_preservation':True},{**valid,'queue_enabled':False})]
+  for binding,cfg in cases:
+   with self.subTest(binding=binding,cfg=cfg),patch('ares_flat_intake.policy',return_value=binding),patch.object(self.m.b,'config_load',return_value=cfg):
+    with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_FLAT_PRESERVATION_POLICY_NOT_PINNED'):
+     self.m.run(self.execution_dir,'1291113428982693940',True)
+    self.assertEqual(self.statepath.read_bytes(),before);self.assertFalse((self.execution_dir/'intake-completion.json').exists())
+ def test_active_flat_never_releases_unverified_delivery(self):
+  before=self.statepath.read_bytes(); binding={'phase':'active','same_id_source_preservation':True}
+  with patch('ares_flat_intake.policy',return_value=binding),patch.object(self.m,'verify_delivery',side_effect=self.m.CompletionError('native integrity failure')):
+   with self.assertRaisesRegex(self.m.CompletionError,'native integrity failure'):
+    self.m.run(self.execution_dir,'1291113428982693940',True)
+  self.assertEqual(self.statepath.read_bytes(),before);self.assertFalse((self.execution_dir/'intake-completion.json').exists())
  def test_dry_run_preserves_all_state_and_creates_no_receipt(self):
   before=self.statepath.read_bytes();out=self.m.run(self.execution_dir,'1291113428982693940',False)
   self.assertEqual(out['status'],'verified_dry_run');self.assertEqual(self.statepath.read_bytes(),before);self.assertFalse((self.execution_dir/'intake-completion.json').exists())

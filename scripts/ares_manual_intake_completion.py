@@ -119,13 +119,22 @@ def run(execution_dir,requester,apply=False):
                 fcntl.flock(lock,fcntl.LOCK_EX)
                 rows=[json.loads(x) for x in lockpath.with_suffix('').read_text().splitlines() if x.strip()]
                 index=b.read_json(b.DATA/'archive-index.json') or {};proofs=verify_delivery(b.Drive(False),plan,batch,index,rows)
-                # Preflight unchanged retirement gates before release; no delete here.
                 candidate=copy.deepcopy(state);entry=record_completion(candidate,batch,proofs,evidence_sha,str((root/'final-audit.json').relative_to(b.BASE)))
-                import ares_archive_retirement as retirement
-                cfg=b.config_load()
-                for source in batch['sources']:
-                    job=b.read_json(b.DATA/'jobs'/('job-'+index['mappings'][source['source_id']]['jobId']+'.json')) or {}
-                    retirement.candidate_ready(job,index,rows,candidate,cfg,b.now_iso(),entry['completed_at'])
+                import ares_flat_intake as flat
+                cfg=b.config_load(); binding=flat.policy()
+                if binding is not None:
+                    # The native delivery verifier above already checks the exact
+                    # pair, ACK, stock and bytes. Active flat releases that pair
+                    # to same-ID maintenance, not to destructive retirement.
+                    require(binding.get('phase')=='active' and binding.get('same_id_source_preservation') is True
+                            and cfg.get('delete_source') is False and cfg.get('queue_enabled') is True
+                            and cfg.get('prefer_archive_reads') is True and cfg.get('include_historical') is False,
+                            'MANUAL_FLAT_PRESERVATION_POLICY_NOT_PINNED')
+                else:
+                    import ares_archive_retirement as retirement
+                    for source in batch['sources']:
+                        job=b.read_json(b.DATA/'jobs'/('job-'+index['mappings'][source['source_id']]['jobId']+'.json')) or {}
+                        retirement.candidate_ready(job,index,rows,candidate,cfg,b.now_iso(),entry['completed_at'])
                 if apply:state.clear();state.update(candidate)
         return {'status':'complete' if apply else 'verified_dry_run','batch_id':batch['batch_id'],'sources':len(batch['sources']),'binary_ids':len(entry['archive_source_ids']),'state_changed':apply,'remote_writes':0,'media_deletes':0,'completion_evidence_sha256':evidence_sha,'completed_at':entry['completed_at']}
     if apply:
