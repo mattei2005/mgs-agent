@@ -1304,7 +1304,17 @@
       "id": "wanta-adinserter-1582115305222574162",
       "agent": "zeus",
       "type": "wordpress_ad_inserter_m2_modal",
-      "status": "preview_public_validated_vendor_rewarded_pending",
+      "status": "mobile_facebook_modal_public_verified_vendor_rewarded_pending",
+      "mobile_facebook_revision": {
+        "request_message_id": "1582732296770027653",
+        "scope": "Post 61943, existing Ad Inserter block 6 code only. Mobile and utm_source=facebook open the dialog independently of provider binding. Existing .pg-rewarded CTA preserved; unbound click closes to the same article. Historic QA links still work; preview flag no longer required.",
+        "public_url": "https://wantabrand.com/rec-us-app-shein-circle-of-style/?utm_source=facebook",
+        "current_block_sha256": "e49700da18a58a1eb982230fdf7aa4b8f567bf15b12c22b4d1bfaad7dccdca50",
+        "previous_block_sha256": "ac44fc5f8f70e72f1952d7c6fde5fd9ff783d1c411bbf1229dbec030b2d52415",
+        "evidence": "/root/.hermes/profiles/zeus/artifacts/wanta-mobile-facebook-1582732296770027653/browser.json",
+        "rollback": "MatteiInc01:/home/runcloud2/backups/wanta-mobile-facebook-1582732296770027653/ad-inserter-before.raw; restore only code in block 6 with the guarded inverse transaction",
+        "report_infra_status": "pending"
+      },
       "thread_id": "1579566940211388467",
       "request_message_id": "1582115305222574162",
       "scope": "wantabrand.com post 61943 only; Ad Inserter block 6 and its effective extract entry. Mobile Facebook explicit QA link; no change to campaign, quiz, content, existing slots or PubGuru settings.",
