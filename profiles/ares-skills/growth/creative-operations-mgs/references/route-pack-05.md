@@ -22,6 +22,12 @@ CTA:
 
 Quando o gestor pedir uma única peça para Stories/Reels e Feed 4:5, renderize apenas o mestre 9:16. Componha headline, qualificadores, CTA e legendas dentro da interseção do recorte central 4:5 com as margens úteis da interface do placement; o 4:5 sozinho não é safe area. Não cubra o produto ou a ação decisiva: ajuste a posição por cena ou mova o texto para um plano com respiro. Simule localmente o recorte 4:5 do mestre, compare abertura, texto e fechamento dos dois enquadramentos e só depois entregue o mestre. O recorte de QA não é uma segunda entrega; a seleção do recorte no anúncio pertence à etapa de placement, não a este pedido criativo.
 
+### Revisar alinhamento, movimento e locução de um piloto vertical
+
+Quando o gestor pedir textos/CTA centralizados, use o eixo horizontal do vídeo inclusive durante a animação; escolha a altura por cena, dentro do recorte 4:5 e longe das sobreposições de interface. Mostre o detalhe do produto antes do CTA; quando o centro estiver ocupado, escolha outro plano/beat ou reduza o impacto sobre a demonstração. Pulse a escala discretamente sem deslocar a âncora ou simular controles do app. Teste centro e limites por frame e compare amostras do começo/meio/fim do movimento nos dois enquadramentos.
+
+Se o feedback for de voz arrastada, preserve o roteiro aprovado, teste uma leitura mais conversada e meça pausas no stem de voz antes/depois, sem cortar fonemas para bater um número. Trilha original ou licenciada deve ficar bem abaixo da fala; confira o mix, duração, picos e áudio inteligível. Declare as mudanças de edição como hipóteses de teste, não ganhos de CTR. Não sobrescreva o piloto entregue ao preparar uma revisão.
+
 ### Variação de vídeo não é só legenda/overlay
 
 Quando o pedido for “faça uma variação desse criativo/vídeo”, trate como recriação criativa, não como edição superficial, salvo se o usuário pedir explicitamente apenas trocar legenda/copy no mesmo vídeo.
