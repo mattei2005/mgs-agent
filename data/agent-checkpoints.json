@@ -8267,12 +8267,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-GAMES-DIRECT-1582762028031021087",
-      "next_step": "Consumir gates completos, publicar via controller, aplicar sequência sob locks, conferir state/replay/API/UI e registrar inventário/REPORT-INFRA.",
-      "objective": "Confirmar ambos os sites exclusivamente diretos, completar 15/12 e corrigir classificação indevida sem alterar dinheiro nativo.",
-      "source": "discord:1545426987756298340#1582762028031021087; apps/finance-system/private/games-direct-1582762028031021087/stage-gam.json; docs/finance-gam-email-automation.md",
-      "state": "candidato e ensaio passaram: 452 linhas reais; complemento e reclassificação canônicos em duas etapas; 9 fatos gamingadx setembro corrigíveis com caixa idêntico; demais sites preservados. gates completos em execução silenciosa proc_a830552a1d0e; produção financeira ainda não alterada. fixtures históricas faltantes recuperadas das fontes canônicas; timeout anterior encerrado sem processos sobreviventes.",
+      "next_step": "Fluxo diário normal com regra direta. Sem ação de Rodolfo pendente. Consultar recibo REPORT-INFRA no diretório de evidência para entrega de auditoria.",
+      "objective": "GamingAdx e GameZoneAd exclusivamente tráfego direto; completar 15/12 e corrigir etiquetas BOT indevidas.",
+      "source": "discord:1545426987756298340#1582762028031021087; reports/finance-games-direct-1582762028031021087.md; apps/finance-system/private/games-direct-1582762028031021087/runtime-readback.json",
+      "state": "completed_validated: release committed; 602 testes completos e 46 regressões live; 452 linhas/45 grupos; receita/gastos/sms completos até15/12; zero blockers; nove fatos históricos setembro corrigidos só na classificação; zero fatos bot dos dois sites em todos os workspaces. backup/recoveries/readbacks/replays/api/quatro qa desktop-mobile/logout401 confirmados. registry e skill persistidos.",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-16T14:38:54+00:00"
+      "updated_at": "2026-12-16T15:03:40+00:00"
     },
     {
       "agent": "zeus",
@@ -15289,5 +15289,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:46:58+00:00"
+  "updated_at": "2026-12-16T15:03:40+00:00"
 }

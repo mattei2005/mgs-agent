@@ -81277,6 +81277,45 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261216T0802/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1582751892742873160"
+    },
+    {
+      "id": "finance-games-direct-1582762028031021087",
+      "agent": "zeus",
+      "type": "finance_operation_classification_correction",
+      "status": "completed_validated",
+      "authority": "1582762028031021087",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-12-16T15:03:51.736001+00:00",
+      "evidence": "/root/mgs-agent/apps/finance-system/private/games-direct-1582762028031021087",
+      "rule": "GamingAdx US and GameZoneAd BR always direct, never BOT",
+      "cutoff": "2026-12-15",
+      "tests": {
+        "node": 332,
+        "python": 270
+      },
+      "historical_corrected_rows": 9,
+      "remaining_bot_facts": 0,
+      "artifacts": [
+        {
+          "path": "data/finance-gam-revenue-rules.json",
+          "sha256": "577ddc207ce1b5048c87589b46ace0af9ca31681a18527c1e556619b14e42c82"
+        },
+        {
+          "path": "apps/finance-system/gam-revenue-core.mjs",
+          "sha256": "5e13b762414c1d6c4f9c466d511832ceb0929f6668674a59d36eeabd495ab64f"
+        },
+        {
+          "path": "apps/finance-system/tests/test_gam_revenue.py",
+          "sha256": "d287095cc5e60c62d08a5649a133bb1fe8fba94027c8eb1f584284fc2977d453"
+        },
+        {
+          "path": "docs/finance-gam-email-automation.md",
+          "sha256": "1a80f65f9f02e5588e41ba8a7956a4044f5382e96d74a8310f12e12b8cbc175c"
+        }
+      ],
+      "rollback": "/root/mgs-agent/apps/finance-system/private/releases/games-direct-1582762028031021087",
+      "report_infra_status": "posted_readback_verified",
+      "report_infra_message_id": "1582775276675272927"
     }
   ],
   "profile_skill_references": [
