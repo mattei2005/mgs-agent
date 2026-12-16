@@ -3793,12 +3793,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
-      "next_step": "Quando o grant de escrita existir e as duas operações concorrentes encerrarem pelas próprias rotas, releia a autoridade e o status dos 66 IDs, retome somente o saldo ainda DISAPPROVED no mesmo request e verifique por ID. Não libere leases ou habilite permissões por inferência.",
-      "objective": "Excluir apenas anúncios reprovados da coorte de 997 IDs confirmada por Rodolfo",
+      "next_step": "Conferir árvore e locks dos dois predecessores, transferir coordenação apenas para a limpeza, excluir IDs ainda reprovados e verificar por ID. Não alterar campanhas, conjuntos, reservas, credenciais ou ACL.",
+      "objective": "Excluir somente anúncios reprovados da coorte de 997 IDs confirmada por Rodolfo e reconciliar dois bloqueios internos autorizados",
       "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/verification.json",
-      "state": "execução parcial validada: 931 deleted em 26 contas, 154 da planilha, inclusive 24 reconciliados após timeout. saldo dos mesmos ids: 12 sem advertise em duas contas e 54 em duas contas com leases de pós-processamento concorrentes. sem write em campanhas, conjuntos, mídia ou grants.",
+      "state": "retomada autorizada por rodolfo em 1582853780460929105; 931 exclusões já verificadas. readback: 66 reprovados; 54 com lease antiga de pós-processamento, 12 sem permissão de escrita. em pré-leitura da coordenação; nenhuma nova exclusão.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-16T16:23:34+00:00"
+      "updated_at": "2026-12-16T20:17:54+00:00"
     },
     {
       "agent": "ares",
@@ -15379,5 +15379,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:05:16+00:00"
+  "updated_at": "2026-12-16T20:17:54+00:00"
 }
