@@ -1,0 +1,13 @@
+{
+  "status": "recovered_verified",
+  "verified_at": "2026-12-15T21:21:58-05:00",
+  "stage": "invoices",
+  "initial_symptom": "'amount_due'",
+  "cause": "amount_due ausente no retorno daquela coleta; mecanismo da omissão não comprovado",
+  "first_attempt_sheet_writes": 0,
+  "retry_count": 1,
+  "retry_reused_exact_contract_and_identity": true,
+  "retry_source": "/root/mgs-agent/reports/meta-manual-payments-runs/september-20261215T210436380316",
+  "retry_full_grid_readback": true,
+  "prevention": "Não substituir amount_due ausente por zero; guardar diagnóstico sanitizado e repetir apenas a coleta de invoices antes de qualquer write E/F."
+}
