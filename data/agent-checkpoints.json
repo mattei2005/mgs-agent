@@ -2582,6 +2582,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1582795133248872450",
+      "next_step": "Nenhuma pendência; não reenviar",
+      "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro ao final de cada thread; sem alteração de campanhas ou agenda",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1582795133248872450/final-reconciliation.json",
+      "state": "concluído: sete relatórios e sete resumos relidos e verificados no discord; evidência arquivada; zero writes meta e agenda intacta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-16T16:28:29+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -3753,12 +3763,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
-      "next_step": "Concluir IDs em andamento e reconciliar 24 intenções não confirmadas por duas leituras antes de qualquer retry. Não modificar grants ou leases de outros pedidos.",
-      "objective": "Excluir apenas os anúncios reprovados da coorte de 997 IDs apresentada a Rodolfo e confirmada na origem",
-      "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/manifest.json",
-      "state": "em execução; 631 confirmados como deleted por id (incluindo os 154 da planilha). 66 ainda reprovados têm impedimento verificado: 12 sem grant de escrita e 54 sob leases de operações separadas.",
+      "next_step": "Quando o grant de escrita existir e as duas operações concorrentes encerrarem pelas próprias rotas, releia a autoridade e o status dos 66 IDs, retome somente o saldo ainda DISAPPROVED no mesmo request e verifique por ID. Não libere leases ou habilite permissões por inferência.",
+      "objective": "Excluir apenas anúncios reprovados da coorte de 997 IDs confirmada por Rodolfo",
+      "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/verification.json",
+      "state": "execução parcial validada: 931 deleted em 26 contas, 154 da planilha, inclusive 24 reconciliados após timeout. saldo dos mesmos ids: 12 sem advertise em duas contas e 54 em duas contas com leases de pós-processamento concorrentes. sem write em campanhas, conjuntos, mídia ou grants.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-16T16:07:31+00:00"
+      "updated_at": "2026-12-16T16:23:34+00:00"
     },
     {
       "agent": "ares",
@@ -14320,12 +14330,12 @@
     {
       "agent": "ares",
       "id": "shein-1582629076672192596",
-      "next_step": "Fonte e conta confirmadas em leitura; 0/26 em NICOLAS - Usados e 26/26 verificados em NICOLAS - Exclusivos. Nenhuma reserva, upload ou criação; solicitar aceite para usar Exclusivos e mover só os atalhos para Usados após QA. Após aceite autenticado, preservar o mesmo request, revalidar entrada e seguir prepare-media, dry-run, Engine e validação final.",
+      "next_step": "Aceite 1582795199346909196 autenticado para os 26 arquivos de Exclusivos, preservando originais. Manter início literal para resolução canônica após QA, preparar mídia, executar dry-run e conferir placement e grupos antes da criação.",
       "objective": "Duplicar 13 vezes a campanha 130 da Yolokfx-08-G006, com 26 criativos nomeados, 35 USD por campanha, Cost per result goal 0.90 USD, início 2026-12-16 01:00 America/New_York. Complemento autenticado 1582629085350330369.",
       "source": "https://discord.com/channels/1185714635991679006/1570857869790945455/1582629076672192596",
-      "state": "awaiting_media_origin_confirmation",
+      "state": "media_origin_confirmed_preparing",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-16T05:26:02+00:00"
+      "updated_at": "2026-12-16T16:26:04+00:00"
     },
     {
       "agent": "ares",
@@ -15309,5 +15319,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T16:07:31+00:00"
+  "updated_at": "2026-12-16T16:28:29+00:00"
 }
