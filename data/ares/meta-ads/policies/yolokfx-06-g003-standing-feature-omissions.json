@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "policy_id": "yolokfx-06-g003-standing-feature-omissions-1582768450194120845",
+  "status": "ACTIVE",
+  "owner": "Rodolfo Mattei",
+  "canonical_key": "acquisition.shein.yolokfx-06-g003.copy.two-api-omissions-standing-acceptance",
+  "effective_at": "2026-12-16T14:36:44.942000+00:00",
+  "authority": {
+    "approved_by": "344196393512075265",
+    "guild_id": "1185714635991679006",
+    "origin_id": "1558127055282110526",
+    "prompt_id": "1582768158429675531",
+    "prompt_digest": "660a739d4106d1844a087d298d7eab4c7de1c832989ff5ce4f4e556c92961af1",
+    "approval_id": "1582768450194120845",
+    "approval_digest": "89f20e248cf8535663d23c7781b8b1c620ec0b54c7d6be0c71ebebecf6c86694",
+    "statement": "Sim",
+    "candidate_id": "KCI-85cacb96f1a1f0d5"
+  },
+  "scope": {
+    "operation": "SHEIN-US-DIRECT",
+    "account_id": "1600310064116258",
+    "account_name": "Yolokfx-US-SHEIN-EN-06-G003",
+    "source_channel_id": "1548149483039236137",
+    "source_thread_id": "1558127055282110526",
+    "mode": "pure_clone",
+    "requires_independent_authorized_campaign_request": true
+  },
+  "accepted_absent_opt_in_features": ["inline_comment", "video_uncrop"],
+  "missing_features_must_equal_accepted_set": true,
+  "repeat_human_approval_required": false,
+  "mechanism": "ares_campaign_v3.reviewed_copy_omissions",
+  "application": "For each independently authorized future pure clone in the exact account and origin, reconcile all live source and target ad slots and apply the installed strict comparators. Every affected slot must omit exactly both listed fields while the source and effective sealed definition carry the supported OPT_IN form. Unaffected slots may have no missing fields. Extras enabled, altered values, other or partial omissions, and other material differences are not approved. Derive a fresh exact request binding and receipt with original clock, source, seals, effective creative digests and live IDs. Authenticate the CEO prompt/approval live, verify their stored hashes with message_digest, index only the new exact receipt and use the existing review_context and writer for QA/activation/readback. Do not copy a historical grant.",
+  "invariants": [
+    "Acceptance applies to absence in readback only; it is not proof of OPT_OUT or preservation.",
+    "Preserve these resources in the payload. A changed value, explicit OPT_OUT replacing OPT_IN, another missing field or a new enabled feature is outside scope.",
+    "Preserve other creative policy, pre-activation QA, rendered-media proof, source, tracking, account binding, budget, schedule, original clock, same IDs and final Meta/SB verification.",
+    "No permission, account scope, transaction, activation outside the separately approved request, recurring automation or supersession of another account policy is granted.",
+    "Do not overwrite any existing individual approval, receipt or completed campaign."
+  ],
+  "historical_individual_request": "shein-1582759807478272141"
+}

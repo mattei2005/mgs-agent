@@ -8267,12 +8267,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-GAMES-DIRECT-1582762028031021087",
-      "next_step": "Preparar regra candidata, auditar fatos existentes, ensaiar correção e completar receita com backup e readback.",
-      "objective": "Aplicar confirmação de GamingAdx e GameZoneAd exclusivamente tráfego direto; resolver pendência GAM e verificar classificações já importadas sem alterar valores.",
-      "source": "discord:1545426987756298340#1582762028031021087; docs/finance-gam-email-automation.md",
-      "state": "in_progress: autoridade rodolfo1582762028031021087; gamingadx possui etiqueta bot indevida e linha sem identificação em 15/12; gamezonead já tem override direto; descoberta de release e correção segura em andamento.",
+      "next_step": "Consumir gates completos, publicar via controller, aplicar sequência sob locks, conferir state/replay/API/UI e registrar inventário/REPORT-INFRA.",
+      "objective": "Confirmar ambos os sites exclusivamente diretos, completar 15/12 e corrigir classificação indevida sem alterar dinheiro nativo.",
+      "source": "discord:1545426987756298340#1582762028031021087; apps/finance-system/private/games-direct-1582762028031021087/stage-gam.json; docs/finance-gam-email-automation.md",
+      "state": "candidato e ensaio passaram: 452 linhas reais; complemento e reclassificação canônicos em duas etapas; 9 fatos gamingadx setembro corrigíveis com caixa idêntico; demais sites preservados. gates completos em execução silenciosa proc_a830552a1d0e; produção financeira ainda não alterada. fixtures históricas faltantes recuperadas das fontes canônicas; timeout anterior encerrado sem processos sobreviventes.",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-16T14:11:50+00:00"
+      "updated_at": "2026-12-16T14:38:54+00:00"
     },
     {
       "agent": "zeus",
@@ -14310,22 +14310,22 @@
     {
       "agent": "ares",
       "id": "shein-1582759807478272141",
-      "next_step": "Validar aceite explícito das duas omissões exatas; reconciliar estado vivo e status-only da C170 pelos mesmos IDs, sem recriar ou reativar a C169; finalizar UTMs SB após verificação terminal.",
+      "next_step": "Nenhuma operação adicional neste pedido. Proposta restrita de aceite futuro aguardando Rodolfo; exigir novo pedido autorizado para novas campanhas.",
       "objective": "Duplicar duas vezes a campanha 168 da Yolokfx-US-SHEIN-EN-06-G003, USD 50 por cópia, início 16/12/2026 às 09:30 ET",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582759807478272141/maintenance-1582763872962740427/paused-readback.json",
-      "state": "duas cópias criadas. macro de posicionamento corrigido e relido em quatro anúncios; c169 active, c170 paused; meta não retornou inline_comment e video_uncrop em quatro criativos. ativação parcial; cadastro sb ainda não realizado.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582759807478272141/maintenance-1582763872962740427/terminal-receipt.json",
+      "state": "concluído: c169 e c170 active, quatro anúncios efetivamente active pelo readback meta; mesmas ids após a retomada. aceite individual de duas omissões de api verificado. ambas as chaves smart bidding confirmadas pelo serviço, gaminsert ok. aceite futuro permanece candidato separado, pendente do dono da política.",
       "thread_id": "1558127055282110526",
-      "updated_at": "2026-12-16T14:27:57+00:00"
+      "updated_at": "2026-12-16T14:35:24+00:00"
     },
     {
       "agent": "ares",
       "id": "shein-1582763841849393245",
-      "next_step": "Manutenção separada e autorizada do compilador SHEIN para adicionar literalmente apenas o sufixo ao tracking das cópias, preservar os demais campos e testar os guards. Retomar o mesmo pedido pelo dry-run, checar todos os destinos e prosseguir pelo executor central e pós-processamento SB após validação.",
+      "next_step": "Encerrado sem saldo Meta/SB; não repetir. Reafirmação de Rodolfo 1582765628400607386 sobre placement registrada e validada na chave vigente, skill SHEIN conferida e REPORT-INFRA 1582766795805298772 lido no destino.",
       "objective": "Duplicar 1x a campanha 010 da Yolokfx Conta 07 com início imediato após QA, USD 150/dia e Cost per result goal USD 0,75.",
       "source": "discord:1185714635991679006/1569763893138694167/1582763841849393245",
-      "state": "bloqueio pré-write confirmado. dry-run válido para a fonte 120251622381830614, cost_cap 75 e budget 15000, mas o destino do único anúncio não contém o sufixo obrigatório &placement={{placement}}. o validador offline rejeitou o plano e aceitou o destino com somente o sufixo acrescentado; o pure_clone não aceita override de website url para esse pedido. runner prepared, zero writes, sem ids novos nem fila. fonte intacta; pedido e selos preservados.",
+      "state": "concluído: 022 (120251828076260614), conjunto 120251828076370614 e anúncio 120251828077140614, mesmos ids antes e após retomada sem replay; meta confirmou active, início configurado 09:28:23 et, usd 150/dia, cost_cap usd 0,75, qa e placement literal no link. sb confirmou as duas utms por api http 201 e gam ok; catálogo independente não exposto. meta omitiu sugestões opcionais de idade/gênero; novo post e veiculação não consultada. relógio original preservado, sla excedido.",
       "thread_id": "1569763893138694167",
-      "updated_at": "2026-12-16T14:21:24+00:00"
+      "updated_at": "2026-12-16T14:34:14+00:00"
     },
     {
       "agent": "ares",
@@ -15289,5 +15289,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:31:29+00:00"
+  "updated_at": "2026-12-16T14:38:54+00:00"
 }

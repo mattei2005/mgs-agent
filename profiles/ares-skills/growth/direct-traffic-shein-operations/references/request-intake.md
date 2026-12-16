@@ -167,6 +167,10 @@ Se o dry-run de `load_ready_assets` recusar `fields=id,title,status,thumbnails`,
 
 Depois de reparo autorizado no compilador de definição editável, preserve os selos antigos do `PREPARED` comprovadamente sem writes e deixe o TTL do runner reconstruir o plano. Compare os dois targets por slot: só o macro literal pode mudar no reparo; não edite manifest. Exercite macro ausente, literal e codificado, múltiplas variantes, conflitos e tracking em cada campo. No fechamento, confira o sufixo bruto nos anúncios reais: código corrigido e plano aprovado não provam readback ou ativação.
 
+### Aceite permanente de omissões na duplicação pura
+
+Antes de perguntar por aceite, confronte a conta e a origem com a seção aplicável de `context/meta-creative-copy-policy.md`. Em Yolokfx Conta 06 G003, consulte `yolokfx-06-g003-standing-feature-omissions.json` e aceite apenas a ausência exata do par registrado em todos os slots afetados; ausência parcial, terceiro campo, mudança explícita e drift seguem estritos. O pedido de campanha ainda precisa de autoridade live própria. Vincule o novo receipt aos IDs/selos/relógio do pedido e ao diálogo permanente imutável do CEO, valide pelo mecanismo `reviewed_copy_omissions`, conserve os enrollments no payload e exija QA/readback completos. Não reutilize receipt ou digest de outro lote.
+
 ## 5. Validar o input antes do writer
 
 ### Aceite de omissões com enrollments personalizados

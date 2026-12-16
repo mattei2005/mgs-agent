@@ -90,6 +90,14 @@ Para completar uma partição pendente que resolve para um grupo já importado, 
 
 Resolver a classificação vigente e sua autoridade em `docs/finance-gam-email-automation.md` e nas regras executáveis; consultar o checkpoint apontado para distinguir decisão registrada de publicação e aplicação concluídas. Manter valores, datas e IDs das decisões nas fontes canônicas, não como regras duplicadas nesta referência.
 
+## Correção de operação histórica confirmada
+
+Quando Rodolfo confirmar que um site sempre foi direto e nunca BOT, tratar `-d` como erro de classificação nesse escopo, não como início de operação na data da mensagem. Consultar a decisão vigente em `docs/finance-gam-email-automation.md` e inventariar fatos já importados; registrar separadamente regra futura, complemento pendente e correções históricas. Preservar dinheiro nativo, gestor, fonte bruta e trilha anterior.
+
+Se uma mesma confirmação completar um dia parcial e reclassificar grupos imutáveis já importados, ensaiar duas etapas com os mesmos bytes de fonte: completar apenas a parcela pendente por identidade distinta e, após cutoff completo, usar `prepareReclassification`/runner canônico para reagrupar a operação confirmada. Executar sem notificação intermediária sob executor único, com dependências, backup e readback; só depois reconciliar o state pelo intake normal e provar replay. Não enfraquecer o guard de grupos parciais nem fingir que um complemento também corrigiu o histórico.
+
+Ao reutilizar um manifesto de preparação, verificar a closure atual das fixtures históricas antes dos gates: os testes `history`, `history-dashboard`, `expense-sort`, `financial-summary`, `site-ranking-history` e `workspace` leem também `private/history-import-1546884731436671056/payloads/`, com principal janeiro–julho, George julho e Nicolas janeiro. Copiar apenas a lista explicitamente referenciada, com proveniência/hash e admissão compartilhada; o sucesso de preparação source-only não prova que a closure de fixtures esteja completa.
+
 ## Códigos por operação
 
 - Ícaro: `g001-d` / `g001-s`

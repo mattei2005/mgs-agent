@@ -40,6 +40,12 @@ Continuar enviando os recursos conforme a definição aprovada: ausência de ret
 
 Manter `image_background_gen=OPT_OUT`, o comparador global estrito, QA renderizado, tracking, mídia/copy, identidade, autoridade e orçamento/início por pedido. Valor explicitamente alterado, recurso adicional habilitado, outra omissão ou qualquer outro drift material segue seus gates próprios. Se a representação por slots do novo pedido diferir da capacidade instalada, resolver a capacidade técnica sem reabrir o aceite comercial já concedido.
 
+## Aceite permanente — duas omissões de API em Yolokfx Conta 06 G003
+
+Rodolfo `1582768450194120845` confirmou a pergunta `1582768158429675531` na thread `1558127055282110526`: futuras duplicações puras já autorizadas de `Yolokfx-US-SHEIN-EN-06-G003` podem avançar sem novo aceite quando os anúncios afetados omitirem no readback **exatamente** `inline_comment` e `video_uncrop` (comentários no anúncio e expansão automática de vídeo). Fonte única do recorte e da autoridade: `data/ares/meta-ads/policies/yolokfx-06-g003-standing-feature-omissions.json`.
+
+Conserve os enrollments no payload, a leitura integral da fonte e dos alvos, o receipt individual por pedido e todos os gates de QA. Não estenda a outras origens, contas, subconjuntos de omissões, mudanças explícitas ou novos recursos. O aceite individual do lote histórico permanece intacto.
+
 ## Implementação e evidência
 
 A política aprovada não equivale a implantação: o executor precisa aplicar a resolução nos caminhos centrais de construção, retomada, materialização e QA e exercitar testes negativos/de preservação. Cada pedido só está concluído após readback da quantidade integral, URLs, recursos e estado final aprovado e entrega na origem. O checkpoint Zeus `zeus-shein-background-1568656839132971009` acompanha a conclusão, sem writer Meta paralelo.
