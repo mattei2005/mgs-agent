@@ -7,6 +7,11 @@
 
 ---
 
+## Tráfego direto — posicionamento em campanhas novas
+
+- Rodolfo reafirmou em `1582765628400607386` que o sufixo obrigatório `placement={{placement}}` em campanhas novas não exige outra autorização em nenhum canal de tráfego direto. Fonte única `context/acquisition.md`; registry `policy-ares-direct-traffic-placement-1582765628400607386` supersede o registro anterior na mesma chave. O procedimento mantém origem, campos de tracking e gates de campanha, sem backfill, alteração de credenciais, permissões, contas, orçamento ou automações.
+- `direct-traffic-shein-operations/references/request-intake.md` aplica a autoridade permanente e mantém o preflight por destino. Na retomada da Conta 07, o runtime de compilação já materializava o macro literal: a regressão selecionada passou (48 testes), e ambos os manifests canônicos do mesmo pedido passaram na checagem de todos os destinos com delta criativo restrito ao sufixo. O PREPARED anterior foi preservado no intake original; nenhum script do writer foi alterado neste atendimento.
+
 ## SHEIN — destino herdado na Yolokfx 03 G005
 
 - Autoridade permanente: Rodolfo, mensagem `1579579418383229082` na thread de criação `1558126286826774711`; fonte única `data/ares/meta-ads/operations/SHEIN-US-DIRECT.json#/inherited_destination_pure_clone_policy`. Válida para a duplicação pura autorizada desta conta e origem, sem reconfirmação pelo mesmo motivo.

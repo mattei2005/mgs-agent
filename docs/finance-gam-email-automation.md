@@ -173,6 +173,16 @@ A data vem das linhas do arquivo e deve coincidir nos dois relatórios. Assunto,
 - Runs imutáveis: `apps/finance-system/private/gam-email-runs/`
 - Log: `logs/finance-gam-revenue.log`
 
+## GamingAdx e GameZoneAd — sempre tráfego direto
+
+Autoridade: Rodolfo `1582762028031021087`, thread `1545426987756298340`, reafirmando verticais em `1582761402001784893`.
+
+- `gamingadx.com` é jogos/EUA/inglês; `gamezonead.com` é jogos/Brasil/português. Os códigos financeiros existentes `us-game-en` e `br-game-br` permanecem; os literais informais do usuário `game-us-en` e `game-br-br` não são renomeação do catálogo.
+- Os dois **sempre foram tráfego direto e nunca operaram BOT**. Uma etiqueta `-d` nesses domínios é classificação incorreta de tracking, não evidência de BOT. Toda receita, inclusive sem medium ou com etiqueta BOT, deve entrar em direto (`-s`). Esta decisão supersede a inferência de operação mista/BOT de GamingAdx; não é início de tráfego direto em 16/12.
+- Preservar vertical, país, moeda, rede, dinheiro nativo, rateio e responsável MGS/G002. GamingAdx preserva gestor explícito canônico, mudando apenas a operação; GameZoneAd mantém a exceção vigente que força `g002-s`. Não ampliar para outros países/domínios/subdomínios nem alterar campanhas/UTMs na origem.
+- Corrigir a classificação já importada dos alvos com backup e validação; preservar o medium original na linhagem e a classificação anterior na trilha de correção. A regra de ingestão nativa cobre o horizonte financeiro desde setembro/2026; isso não autoriza recriar meses históricos de planilha nem modificar valores liquidados.
+- Estado de publicação, complemento de 15/12 e correções históricas: checkpoint `ZEUS-FINANCE-GAMES-DIRECT-1582762028031021087`. Aprovação desta regra não é evidência de implantação; consultar o checkpoint e recibos reais.
+
 ## Primeiro par — 10/09/2026
 
 Leitura real: 3.058 linhas; CAD `28042.38632477471319015898`; USD `6303.6497353978632530296`. Após Rodolfo `1548001704119762945`, as regras efetivas ficaram:

@@ -36,6 +36,8 @@ Por [decisão de Rodolfo Mattei](https://discord.com/channels/118571463599167900
 
 Na nova campanha, acrescentar o parâmetro literal ao fim da query existente, preservando URL base, UTMs e os demais parâmetros conforme o contrato da operação. Se já estiver correto no fim, manter uma única ocorrência. Conferir no preflight e no readback do destino novo, sem mover UTMs de campo para acomodar o sufixo. A regra não autoriza editar a fonte, atualizar campanhas existentes retroativamente ou alterar configurações de posicionamento.
 
+A [reafirmação de Rodolfo](https://discord.com/channels/1185714635991679006/1569763893138694167/1582765628400607386) confirma que não se pede nova autorização, em nenhum canal de tráfego direto, para aplicar essa regra à nova campanha ou corrigir o preparo que omite/codifica o sufixo. Se o preparo exigir correção técnica, limitar a manutenção à materialização desse parâmetro, separada da transação e com regressão/readback; retomar o mesmo pedido autorizado. Não ampliar essa dispensa para outros parâmetros, configurações, contas, campanhas existentes ou itens do Critical Subset.
+
 ### Alocação ativa de tráfego direto
 
 Desde 2026-08-25, `yolokfx.com` e `vizioid.com` estão alocados em inglês para tráfego direto da operação SHEIN nos Estados Unidos. Desde 2026-09-11, `mavroa.com` integra a mesma operação em espanhol; `boostingecon.com` também integra a frente US-SHEIN-ES, confirmada por Rodolfo e validada em produção em 2026-09-23. GrowPowerHub (`growpowerhub.com`) e EscalatePower (`escalatepower.com`) também integram a frente US-SHEIN-EN, autorizada por Rodolfo nesta expansão. Os seis sites podem rodar simultaneamente por gestor.

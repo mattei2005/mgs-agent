@@ -14310,12 +14310,12 @@
     {
       "agent": "ares",
       "id": "shein-1582759807478272141",
-      "next_step": "Manutenção separada do compilador pelo responsável técnico; revalidar a mesma intenção e seus selos pelo executor central, executar somente após sufixo literal conferido e cadastrar UTMs SB após readback",
+      "next_step": "Validar aceite explícito das duas omissões exatas; reconciliar estado vivo e status-only da C170 pelos mesmos IDs, sem recriar ou reativar a C169; finalizar UTMs SB após verificação terminal.",
       "objective": "Duplicar duas vezes a campanha 168 da Yolokfx-US-SHEIN-EN-06-G003, USD 50 por cópia, início 16/12/2026 às 09:30 ET",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582759807478272141/placement-preflight.json",
-      "state": "bloqueio pré-write: macro de posicionamento codificado pelo compilador nas quatro urls alvo; dry-run sem writes meta",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582759807478272141/maintenance-1582763872962740427/paused-readback.json",
+      "state": "duas cópias criadas. macro de posicionamento corrigido e relido em quatro anúncios; c169 active, c170 paused; meta não retornou inline_comment e video_uncrop em quatro criativos. ativação parcial; cadastro sb ainda não realizado.",
       "thread_id": "1558127055282110526",
-      "updated_at": "2026-12-16T14:07:10+00:00"
+      "updated_at": "2026-12-16T14:27:57+00:00"
     },
     {
       "agent": "ares",
@@ -14326,6 +14326,16 @@
       "state": "bloqueio pré-write confirmado. dry-run válido para a fonte 120251622381830614, cost_cap 75 e budget 15000, mas o destino do único anúncio não contém o sufixo obrigatório &placement={{placement}}. o validador offline rejeitou o plano e aceitou o destino com somente o sufixo acrescentado; o pure_clone não aceita override de website url para esse pedido. runner prepared, zero writes, sem ids novos nem fila. fonte intacta; pedido e selos preservados.",
       "thread_id": "1569763893138694167",
       "updated_at": "2026-12-16T14:21:24+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1582765716845891747",
+      "next_step": "Aguardar instrução explícita para suspender somente a recuperação da duplicação anterior, sem write nos cinco IDs; revalidar admissão e retomar mesmo pedido pela fila/runner canônico, preservar source_message e QA integral, verificar readback e registrar UTMs na SB.",
+      "objective": "Duplicar a 028 em 4 campanhas na Yolokfx Conta 09 G004, início imediato após QA; herdar orçamento e lance da fonte viva.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/queue/jobs/shein-1582765716845891747.json",
+      "state": "fila canônica waiting, sem write meta. dry-run aprovado: 4 campanhas, us$ 80/dia cada, us$ 320/dia no lote, cocap us$ 0,90, 8 anúncios com posicionamento conferido. predecessor shein-1582452047683264684 ainda postprocess_pending após omissão de duas features; readback meta: 034 active; 033 e 035–037 archived. o pedido atual não autoriza alterar o anterior.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-16T14:31:29+00:00"
     },
     {
       "agent": "ares",
@@ -15279,5 +15289,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T14:21:24+00:00"
+  "updated_at": "2026-12-16T14:31:29+00:00"
 }

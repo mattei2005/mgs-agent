@@ -11390,6 +11390,24 @@
       "updated_at": "2026-09-10T18:58:39+00:00"
     },
     {
+      "canonical_key": "finance.games-always-direct",
+      "canonical_source": "docs/finance-gam-email-automation.md",
+      "consumers": [
+        "finance-gam-revenue",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-09-01",
+      "id": "FINANCE-GAMES-ALWAYS-DIRECT-1582762028031021087",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "GamingAdx e GameZoneAd sempre tráfego direto, nunca BOT",
+      "updated_at": "2026-12-16T14:29:16+00:00"
+    },
+    {
       "canonical_key": "finance.gbp-august-auto",
       "canonical_source": "docs/finance-system-product-direction.md",
       "consumers": [
@@ -19313,10 +19331,31 @@
       "kind": "policy",
       "owner": "Rodolfo Mattei",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "policy-ares-direct-traffic-placement-1582765628400607386",
+      "title": "Parâmetro de posicionamento em novas campanhas Meta de tráfego direto",
+      "updated_at": "2026-12-16T14:29:12+00:00"
+    },
+    {
+      "canonical_key": "ares.direct-traffic.new-campaign-placement",
+      "canonical_source": "context/acquisition.md",
+      "consumers": [
+        "ares",
+        "direct-traffic-cbo-operations",
+        "direct-traffic-shein-operations",
+        "direct-traffic-vehicle-finance-operations",
+        "paid-acquisition-operations"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-16T14:25:32.174000+00:00",
+      "id": "policy-ares-direct-traffic-placement-1582765628400607386",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Parâmetro de posicionamento em novas campanhas Meta de tráfego direto",
-      "updated_at": "2026-12-15T19:39:04+00:00"
+      "title": "Parâmetro de posicionamento em campanhas novas de tráfego direto sem nova confirmação para aplicação",
+      "updated_at": "2026-12-16T14:29:12+00:00"
     },
     {
       "canonical_key": "security.google-workspace-auth",
@@ -19751,5 +19790,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T01:47:39+00:00"
+  "updated_at": "2026-12-16T14:29:16+00:00"
 }
