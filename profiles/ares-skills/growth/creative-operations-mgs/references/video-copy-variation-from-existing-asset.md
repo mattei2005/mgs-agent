@@ -30,6 +30,10 @@ CTA                          Presente e coerente com botão/campanha.
 Metadata                     clean=true antes da entrega final.
 ```
 
+## Revisão só de locução
+
+Se o gestor aprovar o visual e pedir só a nova voz, preserve roteiro e trilha quando não forem o alvo da revisão. Gere tomadas curtas de voz, valide o stem isolado e sincronize sem acelerar o vídeo. Substitua somente a trilha de áudio com `-map 0:v:0 -c:v copy`; com o MP4 sanitizado, prove a faixa de vídeo idêntica via `ffmpeg -v error -i <arquivo> -map 0:v:0 -an -f hash -hash sha256 -`, confira duração/picos e verifique que o hash da faixa de áudio mudou. Use uma revisão separada, sem sobrescrever a referência. Métricas e ASR não comprovam naturalidade; deixe a avaliação auditiva com o gestor.
+
 ## Observações práticas
 
 - Para criativos automotivos BR, usar frases curtas em caixa alta funciona bem: `COMPRE SEM ENTRADA`, `PARCELAS A PARTIR DE R$299`, `MESMO COM SCORE BAIXO`, `TOQUE EM SAIBA MAIS`.

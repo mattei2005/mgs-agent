@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "ares-shein-rejected-ad-coordination-1582853780460929105",
+      "agent": "ares",
+      "type": "scoped_campaign_ops_coordination_recovery",
+      "authority_message_id": "1582853780460929105",
+      "thread_id": "1582400389385429096",
+      "request_id": "1582780380275286100",
+      "account_ids": ["1498990138663094", "1770569568407466"],
+      "scope": "Two stale post-processing leases transferred only to the approved ad-deletion request; prior jobs, manifests, reservations and parents unchanged",
+      "status": "coordination_released_and_ad_readback_verified",
+      "new_deleted": 54,
+      "verified_total": 985,
+      "pending_read_only": 12,
+      "evidence": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/resume-1582853780460929105/final-readback.json",
+      "report_infra_message_id": "1582858456535277690",
+      "report_readback_verified": true
+    },
+    {
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
       "changed_paths": [
