@@ -14,7 +14,7 @@ for bm, header, aid, name, display in json.load(sys.stdin):
     r=json.loads((h/(aid+'-receipt.json')).read_text()); ax=json.loads((h/(aid+'-elements.json')).read_text())
     value=display[1:].replace(',','')
     assert t['name']==r['name']==name and r['business_id']==bm and r['account_id']==aid and r['amount']==value
-    assert r['source']=='accounts_list_outstanding_balance' and datetime.fromisoformat(r['read_at'])>datetime.fromisoformat('2026-12-15T21:02:00-05:00')
+    assert r['source']=='accounts_list_outstanding_balance' and datetime.fromisoformat(r['read_at'])>datetime.fromisoformat('2026-12-16T08:02:00-05:00')
     assert sum(e['label']==r['row_label'] for e in ax['elements'] if e.get('role')=='DataItem')==1
     assert Path(r['screenshot']).is_file() and Decimal(value)>=0
     m['accounts_list_checks'][aid]={'valid_billing_list':True,'business_id':bm,'row_account_id':aid,'name':name,'balance_usd':value,'balance_label':header,'authority_message_id':'1570815017794674749'}
