@@ -14790,12 +14790,12 @@
     {
       "agent": "zeus",
       "id": "wantabrand-m2-rewarded-1580936415468986393",
-      "next_step": "Rodolfo mostra à M2 a prévia mobile de Ad Inserter bloco 6. M2 deve liberar a URL exata do REC também com UTMs e vincular .pg-rewarded. Em seguida validar o bind, a disponibilidade do ad e o clique real na prévia antes de liberar tráfego normal.",
+      "next_step": "The pop-up is live on mobile with utm_source=facebook, independently of ad eligibility. M2 must allow the exact SHEIN REC with campaign UTMs and bind #mgs-wanta-shein-watch-ad (.pg-rewarded) in block 6. Then validate real opt-in playback, no fill and dismissal on the same article.",
       "objective": "Aplicar e validar o Rewarded M2 apenas no REC SHEIN do Wantabrand, mantendo a quiz sem anúncios.",
-      "source": "discord:1579566940211388467#1580936415468986393; continuação autorizada #1582115305222574162; inventário wanta-adinserter-1582115305222574162",
-      "state": "ad_inserter_block6_preview_public_mobile_yes_no_verified_rewarded_waiting_m2",
+      "source": "discord:1579566940211388467#1580936415468986393; preview #1582115305222574162; explicitly authorized production modal #1582732296770027653; inventário wanta-adinserter-1582115305222574162",
+      "state": "mobile_facebook_modal_public_verified_rewarded_waiting_m2",
       "thread_id": "1579566940211388467",
-      "updated_at": "2026-12-14T19:32:52+00:00"
+      "updated_at": "2026-12-16T12:13:05+00:00"
     },
     {
       "agent": "zeus",
