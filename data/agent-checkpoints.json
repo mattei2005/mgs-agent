@@ -3793,12 +3793,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-DELETE-REJECTED-1582780380275286100",
-      "next_step": "Admin da BM deve conceder somente Manage campaigns/ADVERTISE à integração corporativa existente nas duas contas; então revalidar no mesmo vínculo e na admissão canônica, reler os 12 IDs originais e retomar só o saldo ainda reprovado. Não redescobrir alvos nem repetir exclusões confirmadas.",
-      "objective": "Excluir apenas anúncios reprovados da coorte de 997 IDs confirmada por Rodolfo",
+      "next_step": "Vincular autorização, validar e aplicar apenas ADVERTISE com dupla leitura; então revalidar os 12 IDs originais e executar apenas exclusão de anúncios que continuem DISAPPROVED.",
+      "objective": "Concluir a exclusão dos 997 anúncios reprovados do lote original",
       "source": "data/ares/meta-ads/audit/shein/delete-rejected-1582780380275286100/verification.json",
-      "state": "985/997 deleted confirmados em 28 contas; retomada 1582853780460929105: escalatepower 06/g006 40 e mavroa 07/g004 14 após reconciliação autorizada das duas leases, 22 pais conferidos intactos, pedidos anteriores não retomados. restam 12 disapproved (yolokfx 10/g001 7 e 11/g003 5), ambas com analyze sem advertise e sem vínculo de escrita. nenhum grant ou credencial alterado.",
+      "state": "985 deleted confirmados; rodolfo confirmou em 1582862481154642061 a delegação permanente mínima advertise ao system user corporativo somente nas contas yolokfx 10/g001 e 11/g003 para permitir o saldo. pre-flight de provisionamento separado; ainda sem novas mutações.",
       "thread_id": "1582400389385429096",
-      "updated_at": "2026-12-16T20:34:23+00:00"
+      "updated_at": "2026-12-16T20:51:03+00:00"
     },
     {
       "agent": "ares",
@@ -15389,5 +15389,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:34:23+00:00"
+  "updated_at": "2026-12-16T20:51:03+00:00"
 }
