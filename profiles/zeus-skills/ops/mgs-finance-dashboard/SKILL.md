@@ -13,7 +13,7 @@ metadata:
 
 # MGS Finance Dashboard
 
-Audit and validate MGS financial rules and govern the finance-system initiative without treating visually valid formulas as financially correct.
+Match approved closing-Sheet values within scope; keep API precision as evidence. Finish phases in order; conferência is read-only.
 
 ## Recall and close remuneration-policy decisions
 
