@@ -55,6 +55,12 @@ def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
         assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
         assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
         assert rule["authority"] in data["authority"].values()
+    for pair, rule in data.get("source_medium_by_domain_country", {}).items():
+        assert pair in data["vertical_by_domain_country"]
+        assert pair not in data.get("operation_override_by_domain_country", {})
+        assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
+        assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
+        assert rule["authority"] in data["authority"].values()
     return data
 
 
@@ -242,6 +248,11 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                 raise ValueError(f"country/vertical mismatch for {source_pair}")
 
             original_medium = row["medium"]
+            # Source-tag clarification changes policy authority, not raw source,
+            # manager identity or the established empty-row identity.
+            source_policy = rules.get("source_medium_by_domain_country", {}).get(source_pair)
+            if source_policy and source_date >= source_policy["from_date"]:
+                applied_operation_authorities.add(source_policy["authority"])
             operation_authority = ""
             forced = rules.get("force_manager_tag_by_domain", {}).get(domain)
             source_manager = original_medium if VALID_MANAGER.fullmatch(original_medium) else None

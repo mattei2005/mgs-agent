@@ -8277,12 +8277,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129",
-      "next_step": "Operação diária normal já configurada: receitas com data financeira14/12 em diante seguem direto; histórico até13/12 preservado. Fonte real14/12 ainda não importada nesta tarefa, sem pendência do usuário. REPORT-INFRA1582065044701581444 conferido. Todos os gates silenciosos terminaram e resultados foram consumidos.",
-      "objective": "Receita Eggbev US-CC-EN em tráfego direto desde a data financeira 2026-12-14; preservar histórico anterior, outros países/subdomínios, gestor e totais",
+      "next_step": "Não reutilizar o override integral como regra vigente. Correção por sufixo e vazio g006-d pertence ao checkpoint ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549; fatos financeiros já lançados permanecem sem reprocessamento automático.",
+      "objective": "Histórico: override integral direto Eggbev US implantado em14/12; interpretação corrigida por Rodolfo17/12",
       "source": "reports/finance-eggbev-direct-1582051553483952129.md",
-      "state": "completed_validated; release_committed;600_tests_pass; runtime_api_ui_verified; zero_financial_writes; report_readback_verified",
+      "state": "completed_validated; policy_superseded_by_finance-eggbev-us-suffix-1583204768309055549",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-14T16:01:55+00:00"
+      "updated_at": "2026-12-17T19:54:35+00:00"
     },
     {
       "agent": "zeus",
@@ -15599,5 +15599,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:47:58+00:00"
+  "updated_at": "2026-12-17T19:54:35+00:00"
 }
