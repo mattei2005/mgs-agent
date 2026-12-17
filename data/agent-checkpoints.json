@@ -8287,22 +8287,22 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-RETRO-1583223720795709662",
-      "next_step": "Recuperar anexos originais dos três dias, comparar plano vigente e fatos gravados, ensaiar migração idempotente sob snapshot real e executar com backup/admissão/revision guard/readback",
-      "objective": "Revisar e corrigir somente Eggbev US-CC-EN 14–16/12/2026 pela regra -d BOT,-s direto,vazio g006-d; preservar totais e demais fatos",
-      "source": "docs/finance-gam-email-automation.md",
-      "state": "in_progress",
+      "next_step": "Nada pendente no escopo. CAD27.430671637183965284 reclassificados para BOT; revisão671/audit10133; backup/recovery preservados, replay no-op, API/6checks UI e logout401. REPORT-INFRA1583226401916723302 GET confirmado. Rotina diária continua sem alteração.",
+      "objective": "Revisar/corrigir somente Eggbev US-CC-EN14–16/12 pela regra -d BOT,-s direto,vazio g006-d, preservando totais",
+      "source": "reports/finance-eggbev-retro-1583223720795709662.md",
+      "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T20:46:46+00:00"
+      "updated_at": "2026-12-17T20:56:46+00:00"
     },
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549",
-      "next_step": "Regra publicada e conferida;603testes completos,47regressões runtime,API/6checks UI,logout401,zero escrita financeira. REPORT-INFRA1583212121389408299 GET confirmado. Proposta separada aguarda Rodolfo: revisar/corrigir14–16/12; preview16/12 tem CAD5.372940579292717825 em15linhas direto→BOT, ainda não aplicado.",
-      "objective": "Eggbev US: -d BOT, -s direto, vazio g006-d; substituir override integral, sem reprocessamento histórico",
-      "source": "reports/finance-eggbev-suffix-1583204768309055549.md",
+      "next_step": "Regra ativa conferida. A pendência de revisão14–16/12 foi autorizada por1583223720795709662 e concluída em ZEUS-FINANCE-EGGBEV-RETRO-1583223720795709662; não repetir importações nem pedir a mesma autorização.",
+      "objective": "Eggbev US: -d BOT,-s direto,vazio g006-d; regra publicada e revisão retroativa separada concluída",
+      "source": "reports/finance-eggbev-retro-1583223720795709662.md",
       "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T20:00:03+00:00"
+      "updated_at": "2026-12-17T20:56:46+00:00"
     },
     {
       "agent": "zeus",
@@ -15619,5 +15619,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T20:46:46+00:00"
+  "updated_at": "2026-12-17T20:56:46+00:00"
 }
