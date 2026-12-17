@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-17T17:17:36-05:00",
+    "updated_at": "2026-12-17T22:43:33.018365+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1195,10 +1195,12 @@
       "type": "read-only-financial-reconciliation",
       "authority_message_id": "1583241630234976407",
       "period": "2026-11",
-      "status": "reviewed_waiting_approval",
+      "status": "review_applied_under_new_authority",
       "report": "reports/finance-november-networks-review-1583241630234976407.md",
       "evidence": "apps/finance-system/private/november-network-review-1583241630234976407",
-      "validation": "2439 Rede1 rows/35 sites;584 Rede2 rows/3 sites;all native traces reconcile with live cards. Source and financial readback unchanged. Proposed native gross correction and Cliquet attribution transfer await approval."
+      "validation": "2439 Rede1 rows/35 sites;584 Rede2 rows/3 sites;all native traces reconcile with live cards. Source and financial readback unchanged. Proposed native gross correction and Cliquet attribution transfer await approval.",
+      "superseded_by": "finance-november-networks-1583247334958043238",
+      "final_report": "reports/finance-november-networks-complete-1583247334958043238.md"
     },
     {
       "id": "finance-november-reference-1583228897514749974",
@@ -81962,6 +81964,60 @@
       "evidence": "/root/mgs-agent/apps/finance-system/private/november-googleclose-1583241542339141633",
       "report": "reports/finance-november-google-complete-1583241542339141633.md",
       "backup": "/root/mgs-agent/apps/finance-system/private/november-googleclose-1583241542339141633/backup-receipt.json"
+    },
+    {
+      "id": "finance-november-networks-1583247334958043238",
+      "type": "financial-network-closing-and-month-scoped-attribution",
+      "agent": "zeus",
+      "authority_message_id": "1583247334958043238",
+      "source_thread_id": "1545426987756298340",
+      "updated_at": "2026-12-17T22:43:33.018365+00:00",
+      "status": "completed_validated",
+      "period": "2026-11",
+      "proof": {
+        "pass": true,
+        "period": "2026-11",
+        "source_totals_exact_native": {
+          "CAD": "1235745.90387656287344978926",
+          "USD": "92166.1350777104613081647"
+        },
+        "display_totals": {
+          "CAD": "1235745.90",
+          "USD": "92166.14"
+        },
+        "controls": 2019,
+        "overlays": 1606,
+        "original_entries_preserved": true,
+        "cliquet_transferred_cad": "10.39701566771505015",
+        "cliquet_new_destinations": 3,
+        "facebook_google_preserved": true,
+        "other_scenarios_payment_ledger_preserved": true,
+        "source_unchanged": true,
+        "replay_noop": true,
+        "revision": 1844,
+        "audit": {
+          "id": 10158,
+          "action": "NOVEMBER_REDE1_REDE2_CLOSING_APPLIED",
+          "created_at": "2026-12-17T22:31:49.167329+00:00"
+        },
+        "browser": {
+          "checks": 18,
+          "rendered_cells": 4860,
+          "monthly_footers": 162
+        },
+        "recovery": "recovery-netclose-1583247334958043238"
+      },
+      "evidence": "/root/mgs-agent/apps/finance-system/private/november-networks-1583247334958043238",
+      "report": "reports/finance-november-networks-complete-1583247334958043238.md",
+      "backup": "/root/mgs-agent/apps/finance-system/private/november-networks-1583247334958043238/backup-receipt.json",
+      "hashes": {
+        "/root/mgs-agent/apps/finance-system/private/november-networks-1583247334958043238/plan.json": "c5123f901fac6391c634c413d09ce233a88cd4377c67dfd942a0fffa2eabd174",
+        "/root/mgs-agent/apps/finance-system/private/november-networks-1583247334958043238/runner.mjs": "1829fb950725907f313c7421ba9528173b23d6bf5ab97500216e855db6a323f3",
+        "/root/mgs-agent/apps/finance-system/private/november-networks-1583247334958043238/independent-readback.json": "027b1dad6980804089684343d52dea780e0e0e14ae8bf5c9bdffdabd204572cf",
+        "/root/mgs-agent/reports/finance-november-networks-complete-1583247334958043238.md": "ec2cf172e903528fd3520dc4940d690dc36279a6636d2c277f7616a80bcea493",
+        "/root/mgs-agent/docs/finance-monthly-closing-reference-sheets.md": "0cab2c3f52be75017e4ea90ba8b6e864d755b673e4dba5103778d1c7de3c5d6e",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/adops-monthly-source-reconciliation.md": "831f932a9f88b6fe9f5b85ceb35ff762a742af10d75d5f1b2a213eca93f2f9d5"
+      }
     }
   ],
   "profile_skill_references": [
