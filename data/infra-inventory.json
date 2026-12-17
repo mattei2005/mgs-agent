@@ -1199,8 +1199,10 @@
       "source_gid": "869925501",
       "period": "2026-11",
       "scope": "Facebook and Google Ads expense reconciliation",
-      "status": "blocked_source_access",
-      "validation": "Canonical SA: Drive HTTP404; Sheets HTTP403 PERMISSION_DENIED. No financial or permission writes."
+      "status": "reviewed_waiting_facebook_correction_approval",
+      "audit_evidence": "apps/finance-system/private/november-spend-review-1583228897514749974/",
+      "report": "reports/finance-november-spend-review-1583228897514749974.md",
+      "validation": "SA Drive/Sheets200 after owner share; 50 FB+2 Google accounts freshly queried. FB delta+USD48.92; Google BRL0.03 display rounding only. Source reread identical. API/manager/DOM checks PASS. No financial or source writes."
     },
     {
       "id": "sb-recovery-1583187076784988284",

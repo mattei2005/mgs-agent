@@ -34,10 +34,12 @@ Este documento registra links e sua finalidade; não é cópia dos dados, nova a
 ## Novembro de 2026
 
 - Link exato fornecido: https://docs.google.com/spreadsheets/d/1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4/edit?gid=869925501#gid=869925501
-- Spreadsheet ID: `1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4`; gid solicitado: `869925501`. Nome do arquivo e título da aba ainda não verificados.
+- Spreadsheet ID: `1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4`; gid `869925501` = `rede 2 SB`. Título confirmado: `Ad Manager Report Rede1 e Rede2 (Nov 1, 2026 - Nov 30, 2026)`.
 - Rodolfo identificou o arquivo como a planilha de conferência do mês anterior em 17/12/2026 (`1583228858847596658`), portanto novembro/2026. Em `1583228897514749974`, determinou começar pelos gastos de Facebook e Google Ads.
-- Acesso verificado pela SA canônica: Drive HTTP404 e Sheets HTTP403/PERMISSION_DENIED. Bloqueio de acesso à fonte; não significa arquivo inexistente. A planilha deve ser compartilhada com `mgsagent@mgs-core-prod.iam.gserviceaccount.com` antes da leitura. Nenhum login pessoal ou alteração de permissão foi executado.
+- Acesso liberado pelo proprietário (`1583229361333731332`) e confirmado pela SA canônica com Drive/Sheets HTTP200. Supersede o bloqueio inicial Drive404/Sheets403; nenhum login pessoal ou alteração de permissão pelo agente. Abas de gastos integralmente relidas e idênticas ao término.
 - Escopo atual: conferência de gastos Facebook/Google Ads de novembro/2026; receitas não iniciadas. Não alterar a planilha-fonte nem valores da Dash sem divergências comprovadas e escopo de correção definido.
+- Conferência concluída, sem alteração financeira: Facebook50contas, planilha/API atualUSD674318.16 versusDashUSD674269.24; aumento propostoUSD48.92,52conta/dia em32contas, somente29/11(+3.12) e30/11(+45.80). Google2contas/58linhas: fonteBRL65743.57, Dash/APIBRL65743.540155; diferença de exibiçãoBRL0.03 explicada por soma de arredondamentos diários. Recomendada preservação da precisãoAPI do Google. CorreçãoFacebook aguarda aprovação; receitas seguem fora desta etapa.
+- Relatório e evidências: `reports/finance-november-spend-review-1583228897514749974.md`, `apps/finance-system/private/november-spend-review-1583228897514749974/`.
 - Checkpoint: `ZEUS-FINANCE-NOVEMBER-EXPENSES-1583228897514749974`.
 
 ## Recuperação futura

@@ -8647,12 +8647,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-EXPENSES-1583228897514749974",
-      "next_step": "Compartilhamento confirmado: Drive/Sheets200; títuloNov1–Nov30; gid869925501=rede2SB. Ler somente abas Gastos FB e Gastos Google, snapshot financeiro novembro e cadastro de contas; comparar moedas/datas/identidades; apresentar divergências sem writes financeiros.",
-      "objective": "Conferir gastos Facebook/Google Ads novembro2026 da planilha fornecida contra a Dash; receitas fora desta etapa",
-      "source": "docs/finance-monthly-closing-reference-sheets.md",
-      "state": "in_progress",
+      "next_step": "Conferência completa. Pedir autorização para corrigir só Facebook+USD48.92:52registros conta/dia em32contas,29/11+3.12 e30/11+45.80; fonte e API atual50contas concordam. Recomendar Google sem alteração:BRL0.03 é soma de arredondamentos;58dias/conta de2contas iguais à API emmicros. Antes de aplicar, revalidar fonte/contas/baseline e executar backup,ensaio,recovery/transação/readback. Não iniciar receitas nem escrever na Sheet.",
+      "objective": "Conferir gastos Facebook/Google Ads novembro2026 contra a Dash; receitas fora desta etapa",
+      "source": "reports/finance-november-spend-review-1583228897514749974.md",
+      "state": "waiting_approval",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T21:08:45+00:00"
+      "updated_at": "2026-12-17T21:18:43+00:00"
     },
     {
       "agent": "zeus",
@@ -15629,5 +15629,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:08:45+00:00"
+  "updated_at": "2026-12-17T21:18:43+00:00"
 }
