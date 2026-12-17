@@ -1,0 +1,37 @@
+{
+  "business_id": "155263197283282",
+  "asset_id": "2852476828464907",
+  "payment_account_id": "2852476828464907",
+  "account_name": "Mavroa-US-SHEIN-ES-04-G004",
+  "account_selector_pixels": "Mavroa-US-SHEIN-ES-04-G004",
+  "date_range_literal": "Dec 11, 2026 – Dec 17, 2026",
+  "transactions": [
+    {
+      "date": "Dec 17, 2026",
+      "method": "Ad credit",
+      "amount": "$24.09",
+      "status": "Paid"
+    },
+    {
+      "date": "Dec 17, 2026",
+      "method": "Ad credit",
+      "amount": "$7.70",
+      "status": "Paid"
+    },
+    {
+      "date": "Dec 13, 2026",
+      "method": "American Express ···· 4173",
+      "amount": "$1,442.00",
+      "status": "Paid"
+    }
+  ],
+  "latest_paid_card": {
+    "date": "Dec 13, 2026",
+    "method": "American Express ···· 4173",
+    "amount": "1442.00",
+    "status": "Paid"
+  },
+  "authentication_gate": false,
+  "page_error": false,
+  "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T0802/d/2852476828464907/verified-activity-receipt.json"
+}

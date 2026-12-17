@@ -73,22 +73,31 @@ class TokenMonitorContinuityTests(unittest.TestCase):
         self.assertFalse(self.observe()['verified'])
 
     def test_december_occurrence_has_independent_receipt_and_closure(self):
+        self.assert_occurrence_closes(
+            '30a0fa5072c640801ae68885', '1577677620479262761',
+            '2026-12-02T08:42:10-05:00', 1796218056.555, 1796218390.2164075, 1796219500,
+        )
+
+    def test_dec17_occurrence_has_independent_receipt_and_closure(self):
+        self.assert_occurrence_closes(
+            'cdd665cd23879e737e88f70a', '1583109662067134546',
+            '2026-12-17T08:27:10-05:00', 1797513156.192, 1797514399.1644282, 1797514620,
+        )
+
+    def assert_occurrence_closes(self, key, alert, last_check, not_before, enqueued, now):
         from mgs_automation_continuity import Queue
         from mgs_automation_supervisor import drive
-        key = '30a0fa5072c640801ae68885'
-        alert = '1577677620479262761'
-        now = 1796219500
-        self.state['last_check'] = '2026-12-02T08:42:10-05:00'
+        self.state['last_check'] = last_check
         self.save()
         root = self.base / 'reports/automation-recovery' / key
         root.mkdir()
         receipt = dict(self.receipt, operation_key=key, alert_id=alert,
-                       natural_tick_not_before=1796218056.555)
+                       natural_tick_not_before=not_before)
         (root / 'checkpoint.json').write_text(json.dumps(receipt))
         q = Queue(self.base / 'december-isolated.sqlite3')
         self.addCleanup(q.close)
         row = q.enqueue('alert:' + alert, {'kind': 'alert', 'profile': 'zeus'},
-                        'alert_unresolved', now=1796218390.2164075)
+                        'alert_unresolved', now=enqueued)
         self.assertEqual(row['key'], key)
         result = target.observation(self.base, lambda base: self.live,
                                     now=now, queue_path=q.path,

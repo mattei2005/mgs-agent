@@ -19,6 +19,7 @@ RECOVERIES = {
     KEY: ALERT,
     'e853905050082dbd77669386': '1575042753283227769',
     '30a0fa5072c640801ae68885': '1577677620479262761',
+    'cdd665cd23879e737e88f70a': '1583109662067134546',
 }
 QUEUE_DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
 
