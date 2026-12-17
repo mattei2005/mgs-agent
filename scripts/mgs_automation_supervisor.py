@@ -514,6 +514,15 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         if row['source_key']==WEEKLY_SOURCE and mode in ('resume_safe','reconcile_first'):
             if row['key']==WEEKLY_RECOVERY or weekly_slot(row['created'])[0]!=weekly_slot(clock())[0]:
                 mode='verify_only'  # Never rerun a relative-date wrapper for a different week.
+        from mgs_sb_revenue_continuity import verification_only as revenue_verification_only
+        if (mode in ('resume_safe','reconcile_first','verify_only')
+                and revenue_verification_only(row['key'],row['source_key'],source)):
+            # A local completion receipt suppresses a second writer, not the
+            # independent Sheets parity and delivery required for closure.
+            q.defer(row['key'],'verifying','revenue_readback_pending',now=clock(),delay=900,
+                    observation='Pendente: escrita canônica com recibo; aguardar GET independente da mesma coluna, sem repetir aplicação.')
+            executed+=1
+            continue
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'

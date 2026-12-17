@@ -14479,6 +14479,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583116719168163971",
+      "next_step": "Obter aceite específico do solicitante para a omissão; vincular à mesma origem e IDs, revalidar horário selado e retomar somente QA/ativação e cadastro SB pelo fluxo canônico",
+      "objective": "Duplicar campanha 049 da Mavroa Conta 03 G003 em três cópias com USD 100/dia cada e início em 17/12/2026 09:00 America/New_York",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583116719168163971/activation-feature-diff.json",
+      "state": "activation_pending: c051, c052 e c053 criadas e confirmadas paused; 6 anúncios, mídia verificada; ads_with_benefits ausente no retorno da meta em 3 de 6 anúncios, sem valor alterado observado; ativação e cadastro sb pendentes",
+      "thread_id": "1558127210966032385",
+      "updated_at": "2026-12-17T13:48:31+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15429,5 +15439,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T13:33:33+00:00"
+  "updated_at": "2026-12-17T13:48:31+00:00"
 }

@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-17T05:00:01-05:00",
+    "updated_at": "2026-12-17T08:50:06-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -22201,6 +22201,22 @@
         "root_cause": "Chromium inspector cache evicted the Messenger response body; reproduced with original collector, before any Sheet write.",
         "source_alert": "https://discord.com/channels/1185714635991679006/1498132022634483894/1564976324366311435",
         "status": "recovered_validated"
+      },
+      "recovery_538052986cbf31fe2255d28a": {
+        "adapter": "/root/mgs-agent/scripts/mgs_sb_revenue_continuity.py",
+        "adapter_sha256": "b6795b674fa77cdbdd8c61093f7ef47ea1c05af03898f3430ae24375de6df4b9",
+        "alert_id": "1583111301587271804",
+        "authority_message_id": "1572624743071350866",
+        "recovery_authorization_message_id": "1569193434189668453",
+        "cause": "Original TimeoutError before a verified Sheet write; exact source of the timeout unproven. The exact headed consumer then succeeded using the existing session.",
+        "period_start": "2026-12-11",
+        "period_end": "2026-12-17",
+        "readback": "One canonical apply, 120 numeric cells (56 positive, 64 zero), 95 unmatched names remain blank, BRL729.53. Corporate SA GET and non-C formula/value digest verified. Canonical writer and cadence unchanged.",
+        "receipt": "/root/.hermes/shared/automation-continuity/runs/538052986cbf31fe2255d28a/closure.json",
+        "schedule_unchanged": "17 8 * * * America/New_York",
+        "status": "business_validated_pending_natural_supervisor_closure",
+        "supervisor_sha256": "7f65ee615094a1e6a3a1fddccfbe255648ad0cecb86a2e3ef9b907578ac5d595",
+        "tests": "70 focused tests PASS; live supervisor collect() validated exact alert and Sheet readback; a failed verification cannot start a second writer."
       },
       "recovery_64078873756ff45895aade65": {
         "adapter": "/root/mgs-agent/scripts/mgs_sb_revenue_continuity.py",
@@ -85784,8 +85800,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 62097,
-      "modified_at": "2026-12-17T08:21:37-05:00"
+      "size_bytes": 62776,
+      "modified_at": "2026-12-17T08:48:38-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -85959,8 +85975,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_sb_revenue_continuity.py",
-      "size_bytes": 7159,
-      "modified_at": "2026-12-02T08:41:42-05:00"
+      "size_bytes": 8658,
+      "modified_at": "2026-12-17T08:48:37-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_sb_session.py",
@@ -89552,15 +89568,15 @@
   "data_files": [
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
-      "size_bytes": 1335570,
-      "md5": "d0b5366edb09ad30f5e1428b90dfc93b",
-      "modified_at": "2026-12-17T00:42:45-05:00"
+      "size_bytes": 1336487,
+      "md5": "dfdf477e2e38b6dcf085a832a098bb20",
+      "modified_at": "2026-12-17T08:48:31-05:00"
     },
     {
       "path": "/root/mgs-agent/data/alerts-infra-failed-alert-resolver-state.json",
-      "size_bytes": 223142,
-      "md5": "57737b31bf42bb522be4a230fa8ae637",
-      "modified_at": "2026-12-17T04:58:20-05:00"
+      "size_bytes": 224282,
+      "md5": "2e35825a16670aa24daac4a7594b65b6",
+      "modified_at": "2026-12-17T08:33:19-05:00"
     },
     {
       "path": "/root/mgs-agent/data/ares-discord-long-response-20261015.json",
@@ -89589,8 +89605,8 @@
     {
       "path": "/root/mgs-agent/data/auto-push-monitor.json",
       "size_bytes": 3208,
-      "md5": "384ed4e49d7657c86506b7d0e9d548ca",
-      "modified_at": "2026-12-17T04:56:08-05:00"
+      "md5": "bdf7361b050c295d629d5adcd1d38f14",
+      "modified_at": "2026-12-17T08:41:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/b011-dtr-link-monitor-state.before-clean-20260704-071749.json",
@@ -89654,9 +89670,9 @@
     },
     {
       "path": "/root/mgs-agent/data/cron-stale-logs-state.json",
-      "size_bytes": 3750,
-      "md5": "25d705e8c643a9f89ba5f6dc403fc912",
-      "modified_at": "2026-12-17T05:00:10-05:00"
+      "size_bytes": 4071,
+      "md5": "d2e27453aa52efb7f83fe6cab700d0c4",
+      "modified_at": "2026-12-17T08:45:07-05:00"
     },
     {
       "path": "/root/mgs-agent/data/devday-2026-pilot-inventory.json",
@@ -89703,8 +89719,8 @@
     {
       "path": "/root/mgs-agent/data/drive-auth-unified-state.json",
       "size_bytes": 453,
-      "md5": "525bb68dcab35c67f5f5f3b4568474d8",
-      "modified_at": "2026-12-17T04:49:04-05:00"
+      "md5": "7201fd6a169cf85cddc42ac76b8d31e7",
+      "modified_at": "2026-12-17T08:49:04-05:00"
     },
     {
       "path": "/root/mgs-agent/data/dtr-cliquet-complete-1555626697917993032-state.json",
@@ -89733,8 +89749,8 @@
     {
       "path": "/root/mgs-agent/data/dtr-sb-daily-match-audit-state.json",
       "size_bytes": 32013,
-      "md5": "02d3f696e2a3599e61eae510bba61fbf",
-      "modified_at": "2026-12-16T06:54:14-05:00"
+      "md5": "12c8aca2288ae38df12adedbc76399e0",
+      "modified_at": "2026-12-17T06:54:46-05:00"
     },
     {
       "path": "/root/mgs-agent/data/dtr-sb-page-health-sync-state.json",
@@ -89835,8 +89851,8 @@
     {
       "path": "/root/mgs-agent/data/finance-gam-revenue-state.json",
       "size_bytes": 2261,
-      "md5": "1ff6c43e87e7aff42093adc60b8d75de",
-      "modified_at": "2026-12-16T10:01:18-05:00"
+      "md5": "d57e2a332bbd782234a9966a0a284af4",
+      "modified_at": "2026-12-17T08:13:12-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-media-spend-contract.json",
@@ -89847,8 +89863,8 @@
     {
       "path": "/root/mgs-agent/data/finance-media-spend-state.json",
       "size_bytes": 8766,
-      "md5": "4c05caca5739baf46870d61a337afda9",
-      "modified_at": "2026-12-16T08:15:32-05:00"
+      "md5": "f74a0b8529e4afe3e68d3cd6c1691202",
+      "modified_at": "2026-12-17T08:10:26-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-month-rollover-contract.json",
@@ -89859,8 +89875,8 @@
     {
       "path": "/root/mgs-agent/data/finance-month-rollover-state.json",
       "size_bytes": 5455,
-      "md5": "0cc6f812b25974176a7bb19f9ff566c1",
-      "modified_at": "2026-12-16T08:03:26-05:00"
+      "md5": "82a6966ab1e51ee0fcd8c917f9e6649d",
+      "modified_at": "2026-12-17T08:03:26-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-readonly-health-notice.json",
@@ -89871,8 +89887,8 @@
     {
       "path": "/root/mgs-agent/data/finance-readonly-health-state.json",
       "size_bytes": 458,
-      "md5": "319471ae0be7e49ee7d5b6f57373e26a",
-      "modified_at": "2026-12-17T04:34:31-05:00"
+      "md5": "8fafe4ac593421b48ccff59814987ac0",
+      "modified_at": "2026-12-17T08:34:31-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-sms-usage-contract.json",
@@ -89882,9 +89898,9 @@
     },
     {
       "path": "/root/mgs-agent/data/finance-sms-usage-state.json",
-      "size_bytes": 21560,
-      "md5": "d47bfc46ff73ecbb218884293aba3246",
-      "modified_at": "2026-12-16T09:09:09-05:00"
+      "size_bytes": 21842,
+      "md5": "14cc27ac4e1138fafd4e7186f719017e",
+      "modified_at": "2026-12-17T08:11:42-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-storage-audit-1578231331949912107.json",
@@ -89961,32 +89977,32 @@
     {
       "path": "/root/mgs-agent/data/hermes-memory-capacity-state.json",
       "size_bytes": 7190,
-      "md5": "5d8b9188e12ed148b473146f115b520c",
-      "modified_at": "2026-12-17T04:54:02-05:00"
+      "md5": "ceaa7f4573f08c31adbebdd8ea0b2bde",
+      "modified_at": "2026-12-17T08:44:03-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-mgs-patch-watchdog-state.json",
       "size_bytes": 117,
-      "md5": "eaf436bc72cea010f95171ffaaade21a",
-      "modified_at": "2026-12-17T02:45:10-05:00"
+      "md5": "df1c6d9f4db60fb9b66daff00944dd15",
+      "modified_at": "2026-12-17T08:50:26-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-state.json",
-      "size_bytes": 96326,
-      "md5": "07a45a9bd31d39a74bcb2a1fa8420ecc",
-      "modified_at": "2026-12-17T05:00:02-05:00"
+      "size_bytes": 96476,
+      "md5": "b8509cae9a71026963b3278daaf73c2f",
+      "modified_at": "2026-12-17T08:50:04-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
-      "size_bytes": 157932,
-      "md5": "dfd0958083fe3d955f7da8ef878898b0",
-      "modified_at": "2026-12-17T05:00:03-05:00"
+      "size_bytes": 158294,
+      "md5": "fe3334bdbbee36ff612cbb23b07b2bac",
+      "modified_at": "2026-12-17T08:50:04-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
       "size_bytes": 358,
-      "md5": "9134a6efcf7693d60c7331de0d2ee7e1",
-      "modified_at": "2026-12-17T05:00:01-05:00"
+      "md5": "caea1fb30a050aa4993a4273ebf420a6",
+      "modified_at": "2026-12-17T08:50:04-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -90032,15 +90048,15 @@
     },
     {
       "path": "/root/mgs-agent/data/hermes-version-state.json",
-      "size_bytes": 1116,
-      "md5": "47177faa1d8edc38aabcb884451bcb3d",
-      "modified_at": "2026-12-16T20:37:07-05:00"
+      "size_bytes": 1111,
+      "md5": "289bc35467b23fdcb577193e2572e0a9",
+      "modified_at": "2026-12-17T08:37:07-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-billing-watch-state.json",
       "size_bytes": 830,
-      "md5": "4be1ce124462e0f5c22838821e5b4df2",
-      "modified_at": "2026-12-17T05:00:18-05:00"
+      "md5": "44bea5d12470bbd9f45d843507d94635",
+      "modified_at": "2026-12-17T08:50:19-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-health-state.json",
@@ -90080,9 +90096,9 @@
     },
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
-      "size_bytes": 4369339,
-      "md5": "56420232c47b87751424c158d5c60d7e",
-      "modified_at": "2026-12-17T00:44:59-05:00"
+      "size_bytes": 4373735,
+      "md5": "a752c0d9b5b7c78b94ba7aac5e8fdf3f",
+      "modified_at": "2026-12-17T08:49:34-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -90116,9 +90132,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14595,
-      "md5": "73c3ab18e5c91cb01d096d6994beaf6d",
-      "modified_at": "2026-12-17T04:59:52-05:00"
+      "size_bytes": 14281,
+      "md5": "c66e7fd189a2a6583b1809ff143b7d96",
+      "modified_at": "2026-12-17T08:49:53-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -90146,9 +90162,9 @@
     },
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.json",
-      "size_bytes": 102501,
-      "md5": "4caee048374f1fdc5888a36d33434733",
-      "modified_at": "2026-12-17T04:50:47-05:00"
+      "size_bytes": 102517,
+      "md5": "b7159a2b816b52a9f455167b569602b7",
+      "modified_at": "2026-12-17T08:48:46-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.pre-fix-20260629-162448.json",
@@ -90231,8 +90247,8 @@
     {
       "path": "/root/mgs-agent/data/mgs-dr-sla-alert-state.json",
       "size_bytes": 396,
-      "md5": "0fb5d36b1e6323cb16e76869fb5c639d",
-      "modified_at": "2026-12-17T05:00:17-05:00"
+      "md5": "d7533f8e07593841b748db1059ea3d59",
+      "modified_at": "2026-12-17T08:30:13-05:00"
     },
     {
       "path": "/root/mgs-agent/data/mgs-global-page-ignore-list.json",
@@ -90243,8 +90259,8 @@
     {
       "path": "/root/mgs-agent/data/mgs-offsite-backup-state.json",
       "size_bytes": 11552,
-      "md5": "71f6625d6afe95fa9124d55d7aaf9ff7",
-      "modified_at": "2026-12-17T04:59:53-05:00"
+      "md5": "bc40c8b089a360220523a2d7e0e8850b",
+      "modified_at": "2026-12-17T08:33:22-05:00"
     },
     {
       "path": "/root/mgs-agent/data/mgs-ops-control-plane-latest.json",
@@ -90590,9 +90606,9 @@
     },
     {
       "path": "/root/mgs-agent/data/op-rate-limit-monitor.json",
-      "size_bytes": 1111,
-      "md5": "a75cdd9bf23ad9cb3dd6cc9eec9ab7be",
-      "modified_at": "2026-12-17T04:39:02-05:00"
+      "size_bytes": 1112,
+      "md5": "7f6a3adbec8b1453eebc0700bc6c75f8",
+      "modified_at": "2026-12-17T08:39:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/pendencias.db.json",
@@ -90604,7 +90620,7 @@
       "path": "/root/mgs-agent/data/pending-reports-state.json",
       "size_bytes": 3378,
       "md5": "53529ce15b55d2395574004e457e71d8",
-      "modified_at": "2026-12-17T04:52:06-05:00"
+      "modified_at": "2026-12-17T08:37:06-05:00"
     },
     {
       "path": "/root/mgs-agent/data/post-p1-54241.json",
@@ -90662,9 +90678,9 @@
     },
     {
       "path": "/root/mgs-agent/data/runcloud-alert-state.json",
-      "size_bytes": 23962,
-      "md5": "d7b7f768422f739db3e103de274f015b",
-      "modified_at": "2026-12-17T04:06:52-05:00"
+      "size_bytes": 23934,
+      "md5": "57a42ff25c148a67ff1f4c22a7efa60c",
+      "modified_at": "2026-12-17T08:04:42-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-broadcast-keitaro-mct-state.json",
@@ -90687,14 +90703,14 @@
     {
       "path": "/root/mgs-agent/data/sb-messenger-revenue-sheet-sync-state.json",
       "size_bytes": 1202,
-      "md5": "38f96478ff9d2b15c17c3c4050579004",
-      "modified_at": "2026-12-16T08:17:11-05:00"
+      "md5": "87db0593a3d507812bac9ac24e8d88a5",
+      "modified_at": "2026-12-17T08:45:24-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-messenger-token-invalid-monitor.json",
-      "size_bytes": 212085,
-      "md5": "160b74e5e345f04880c2cf5c096bb509",
-      "modified_at": "2026-12-17T04:57:13-05:00"
+      "size_bytes": 212851,
+      "md5": "3e4e8aa19c445fe1a5c30c06fc1a61e8",
+      "modified_at": "2026-12-17T08:42:13-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-restricted-pages-monitor.json",
@@ -90711,8 +90727,8 @@
     {
       "path": "/root/mgs-agent/data/sb-restricted-transition-state.json",
       "size_bytes": 1222073,
-      "md5": "d0f17cfb0043f1e31d00edd3e003a870",
-      "modified_at": "2026-12-17T04:59:19-05:00"
+      "md5": "ec6983dad35237e9fa2d3363b5b62cfb",
+      "modified_at": "2026-12-17T08:44:20-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-utility-candidate-approval-config.json",
@@ -90784,7 +90800,7 @@
       "path": "/root/mgs-agent/data/service-restart-state.json",
       "size_bytes": 1785,
       "md5": "fe22f4b3cee6d61526ed3bf5909856d1",
-      "modified_at": "2026-12-17T04:56:01-05:00"
+      "modified_at": "2026-12-17T08:46:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sites.json",
@@ -90794,9 +90810,9 @@
     },
     {
       "path": "/root/mgs-agent/data/sms-funnel-balance-state.json",
-      "size_bytes": 20557,
-      "md5": "64550f58fe58307db52013e2d4a93aaf",
-      "modified_at": "2026-12-17T01:24:05-05:00"
+      "size_bytes": 20412,
+      "md5": "71800172c6fcf3113bcd51c35462b5e7",
+      "modified_at": "2026-12-17T08:24:05-05:00"
     },
     {
       "path": "/root/mgs-agent/data/tool-loops-state.json",
@@ -90830,9 +90846,9 @@
     },
     {
       "path": "/root/mgs-agent/data/vps-health-state.json",
-      "size_bytes": 3939,
-      "md5": "544204d0dbe09858cbb69decf1e17b88",
-      "modified_at": "2026-12-17T05:00:17-05:00"
+      "size_bytes": 3957,
+      "md5": "f6eb2b64f7b556882943fbdb0898e58d",
+      "modified_at": "2026-12-17T08:50:13-05:00"
     },
     {
       "path": "/root/mgs-agent/data/vps-hermes-update-20260919-cleanup-targets.json",
@@ -90843,8 +90859,8 @@
     {
       "path": "/root/mgs-agent/data/webshare-status-state.json",
       "size_bytes": 682,
-      "md5": "a6f09ce0c1040eb45370f76bd0f5e21b",
-      "modified_at": "2026-12-16T20:07:03-05:00"
+      "md5": "7cefa0e4354d066f6f0b35669150b430",
+      "modified_at": "2026-12-17T08:07:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/wp-term-cache.json",

@@ -7,6 +7,7 @@ import fcntl
 import hashlib
 import importlib.util
 import json
+from datetime import datetime
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import sqlite3
@@ -21,6 +22,7 @@ SHEET = '1sTkBE6RQPQ3obq1j6m8RSu_22beEUbZjkQ-OttI01XY'
 EXPECTED_SHA = '900bde8902b44b6a50660da377ea48aa2dbba74726984c4565a486b493534453'
 CENT = Decimal('0.01')
 QUEUE_DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
+RUN_ROOT = QUEUE_DB.parent / 'runs'
 RECOVERIES = {
     KEY: {'alert': ALERT, 'sha': EXPECTED_SHA, 'authority': '1571311723217035436',
           'start': '2026-11-15', 'end': '2026-11-17', 'days': 3},
@@ -30,6 +32,15 @@ RECOVERIES = {
         'authority': '1572624743071350866',
         'start': '2026-11-26', 'end': '2026-12-02', 'days': 7,
         'script_sha': '5c78105750b21c62f35eb2dc41f0db04188970de5c72170d1f2e0f7421d934ae',
+    },
+    '538052986cbf31fe2255d28a': {
+        'alert': '1583111301587271804',
+        'sha': '2f624f666c463a3dda518e9fb553f1928db68515f47382e6f66c5f8165b0c478',
+        'authority': '1572624743071350866',
+        'start': '2026-12-11', 'end': '2026-12-17', 'days': 7,
+        'script_sha': '5c78105750b21c62f35eb2dc41f0db04188970de5c72170d1f2e0f7421d934ae',
+        'private_receipt': True,
+        'failed_at': '2026-12-17T08:19:06-05:00',
     },
 }
 
@@ -51,14 +62,27 @@ def read_column(base, row_count):
     return data.get('values') or []
 
 
-def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY):
+def verification_only(key, source_key, source, *, run_root=RUN_ROOT):
+    spec = RECOVERIES.get(key, {})
+    alert = spec.get('alert')
+    return (spec.get('private_receipt') is True and source_key == 'alert:' + str(alert)
+            and source.get('alert_id') == alert and source.get('alert_channel') == '1498132022634483894'
+            and (run_root / key / 'closure.json').is_file())
+
+
+def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, run_root=RUN_ROOT):
     spec = RECOVERIES.get(key)
     if spec is None:
         return None
     alert = spec['alert']
     source_key = 'alert:' + alert
-    root = base / 'reports/automation-recovery' / key
-    if not (root / 'checkpoint.json').exists():
+    if spec.get('private_receipt'):
+        root = run_root / key
+        checkpoint = root / 'closure.json'
+    else:
+        root = base / 'reports/automation-recovery' / key
+        checkpoint = root / 'checkpoint.json'
+    if not checkpoint.exists():
         return None
     # Do not add a recurring credential lookup once the original owner closed it.
     if queue_path is not None:
@@ -70,11 +94,11 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY):
         except (OSError, sqlite3.Error):
             return None
     result = {'status': 'UNKNOWN', 'verified': False, 'target': source_key,
-              'receipt': str(root / 'checkpoint.json'), 'at': time.time() if now is None else now,
+              'receipt': str(checkpoint), 'at': time.time() if now is None else now,
               'source': {'kind': 'alert', 'profile': 'zeus', 'alert_id': alert,
                          'alert_channel': '1498132022634483894'}}
     try:
-        receipt = json.loads((root / 'checkpoint.json').read_text())
+        receipt = json.loads(checkpoint.read_text())
         if receipt.get('operation_id') != key or receipt.get('alert_id') != alert or receipt.get('status') != 'business_validated':
             raise ValueError('Wrong or incomplete occurrence receipt')
         if receipt.get('authority_message_id') != spec['authority']:
@@ -86,6 +110,12 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY):
             raise ValueError('Canonical state changed or not verified')
         if state.get('period_start') != spec['start'] or state.get('period_end') != spec['end'] or state.get('days') != spec['days'] or state.get('includes_current_day') is not True:
             raise ValueError('Wrong recovered report dates')
+        if spec.get('failed_at'):
+            started = datetime.fromisoformat(state['started_at_et'])
+            completed = datetime.fromisoformat(state['completed_at_et'])
+            failed = datetime.fromisoformat(spec['failed_at'])
+            if not failed < started <= completed or completed.date().isoformat() != spec['end'] or state.get('current_day_partial') is not True:
+                raise ValueError('Wrong recovered execution or cutoff')
         if spec.get('script_sha'):
             actual_sha = hashlib.sha256((base / 'scripts/sync-sb-messenger-revenue-sheet.py').read_bytes()).hexdigest()
             if actual_sha != spec['script_sha'] or receipt.get('script_sha256') != actual_sha:
