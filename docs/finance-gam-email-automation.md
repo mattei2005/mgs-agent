@@ -149,6 +149,8 @@ Autoridade: Rodolfo `1583204018648256614` (sufixos) e `1583204768309055549` (vaz
 - **Separar regra de lançamentos:** esta entrega publica a classificação para o processamento subsequente, sem reimportar nem reclassificar automaticamente fatos já gravados de 14–16/12. Uma revisão histórica deve ter escopo e evidências próprios; nenhuma perda/duplicação de receita é autorizada.
 - Publicação pelo controlador canônico concluída e conferida: release `eggbev-suffix-1583204768309055549`; 603 testes completos (332 Node/271 Python), 47 regressões no runtime, ensaio isolado, hashes local/remoto e readback financeiro aprovados. Revisão668 durante a janela de publicação, cutoff16/12 e todos os lançamentos preservados; zero escrita financeira. API e seis verificações desktop/mobile passaram; sessão temporária encerrada e logout401 confirmado. Evidência: `reports/finance-eggbev-suffix-1583204768309055549.md`; checkpoint `ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549`. Fonte do dia corrente não foi antecipada.
 
+- **Execução retroativa posterior, autorizada por Rodolfo `1583223720795709662`:** em 17/12, as fontes originais de 14–16/12 foram revisadas e corrigidas somente em Eggbev/US/us-cc-en. CAD `27.430671637183965284` passaram de direto para BOT/Nicolas; totais nativos, câmbio/taxas, demais fatos, catálogo e cutoff16/12 foram preservados. Transação revisão670→671, audit10133, recovery `recovery-eggbev-retro-1583223720795709662`; replay da migração e do intake16/12 sem duplicação. API e seis checks desktop/mobile passaram. Evidência: `reports/finance-eggbev-retro-1583223720795709662.md`. Supersede somente a pendência de revisão14–16 indicada acima; a política por sufixo permanece a mesma.
+
 ## Fontes obrigatórias
 
 O par diário é completo somente com:
