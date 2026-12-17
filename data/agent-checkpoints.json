@@ -8667,12 +8667,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-REDE1-REDE2-1583241630234976407",
-      "next_step": "Pedir confirmação de alinhar gross por data à fonte:Rede1CAD1235745.90 versusDash1235941.00;Rede2USD92166.14 versus92168.64. Confirmar explicitamente3parcelasCliquet02/03nov,GB/US,CAD10.39701566771505015 deIsliago paraMGS/G002. Preservar estratégias/verticais/regras vigentes, gastos corrigidos, taxas e pagamentos. Sem decisão prévia deNov paraCliquet; não usar aprovação deoutubro. Fonte e snapshot1842 relidos idênticos.",
-      "objective": "Conferir Rede1CAD/Rede2USD novembro contra a planilha; sem aplicação de receita",
+      "next_step": "Autoridade1583247334958043238 confirmada. Revalidar fonte ebaseline; construir overlaysCAD/USD e3destinosMGS conservando fontes/tags/verticais;backup/restore/ensaio/recovery/transação/replay;conferir todasdimensões eAPI/DOM,sem alteração deregraspermanentes ou pagamentos.",
+      "objective": "Aplicar receitas Rede1CAD/Rede2USD novembro conforme planilha e3parcelasCliquetIsliago→MGS autorizadas; preservar gastos e demaiscompetências",
       "source": "reports/finance-november-networks-review-1583241630234976407.md",
-      "state": "waiting_approval",
+      "state": "in_progress",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T22:14:35+00:00"
+      "updated_at": "2026-12-17T22:20:13+00:00"
     },
     {
       "agent": "zeus",
@@ -15649,5 +15649,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T22:14:35+00:00"
+  "updated_at": "2026-12-17T22:20:13+00:00"
 }
