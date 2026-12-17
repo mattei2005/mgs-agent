@@ -2938,6 +2938,29 @@
     },
     {
       "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1545180305961386055",
+      "business_posts": 0,
+      "cadence_changed": false,
+      "credentials_changed": false,
+      "description": "Exact standalone alert registered in the existing read-only verifier. The 08:27 ET natural monitor run returned noop after three Auth0-wall failures. Locked canonical dry-run confirmed zero new notifications and unchanged cursor 820172; intermittent cause unproved.",
+      "id": "sb-token-monitor-recovery-cdd665cd23879e737e88f70a",
+      "owner": "Existing automation supervisor; production queue closure and diagnostic delivery preserved",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_sb_token_monitor_continuity.py",
+        "/root/mgs-agent/tests/test_sb_token_monitor_continuity.py"
+      ],
+      "receipt": "/root/mgs-agent/reports/automation-recovery/cdd665cd23879e737e88f70a/checkpoint.json",
+      "report_infra_get_verified": true,
+      "report_infra_message_id": "1583116176844660778",
+      "rollback": "Revert only this map entry and its regression using the scoped diff; preserve queue, checkpoint, cursor and accepted IDs. No rollback performed.",
+      "source_alert_id": "1583109662067134546",
+      "status": "target_and_natural_tick_verified_original_supervisor_closure_pending",
+      "type": "scoped_monitor_recovery",
+      "validation": "Exact natural run and locked live no-op confirmed; 80 scoped monitor, transport, adapter and supervisor/ownership tests passed. No login, apply replay, business post or second worker."
+    },
+    {
+      "agent": "zeus",
       "authority_message_id": "1576717341461315829",
       "canonical_source": "context/acquisition.md#dominio-de-entrada-exclusivo-lp-mav-com",
       "checkpoint_id": "lp-mav-1576715990891372576",
@@ -85951,8 +85974,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_sb_token_monitor_continuity.py",
-      "size_bytes": 4960,
-      "modified_at": "2026-12-02T08:47:50-05:00"
+      "size_bytes": 5015,
+      "modified_at": "2026-12-17T08:36:34-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_scheduler_health.py",

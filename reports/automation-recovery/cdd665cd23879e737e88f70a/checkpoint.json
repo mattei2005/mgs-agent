@@ -6,6 +6,8 @@
   "authority_get_verified": true,
   "status": "business_recovered_waiting_supervisor_closure",
   "original_owner": "supervisor:2360411",
+  "worker_pid": 2360886,
+  "worker_start_ticks": "202328945",
   "initial_pending": null,
   "preserved_cursor": 820172,
   "apply_exit": 0,
@@ -22,5 +24,12 @@
   "credentials_changed": false,
   "cron_changed": false,
   "cron_sha256": "7d3d2a4b7ac0b4812e5db3802a73a7ce07988b8affa1f3ecf8b6df465c063f71",
-  "next": "Validate only this alert through the existing read-only verifier and natural supervisor. Current parent owns the row and final diagnostic. No worker login, apply replay, queue mutation or duplicate message."
+  "tests_passed": 80,
+  "test_transport_note": "First extra transport suite import found no pytest in the SB venv (ModuleNotFoundError); reran through isolated uv environment, 14 passed. No runtime dependency changed.",
+  "report_infra_message_id": "1583116176844660778",
+  "report_infra_get_verified": true,
+  "inventory_readback_verified": true,
+  "audit_readback_verified": true,
+  "first_eligible_natural_supervisor_tick": "2026-12-17T08:42:00-05:00",
+  "next": "On the first eligible natural supervisor tick after the parent releases the dispatcher, verify only this alert through the existing read-only verifier, then reconcile the legacy ledger and GET the supervisor's original diagnostic. No worker login, apply replay, queue mutation or duplicate message. A changed cursor or failed read remains pending until reconciled."
 }
