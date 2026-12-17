@@ -20,7 +20,7 @@ Completion criterion: only the procedure and evidence required for the current a
 ## Operational route packs
 
 - **Quando usar → Sem acesso programático** → `references/route-pack-01.md`
-- **Acesso RunCloud, descoberta de webapps e renovação reversível de cache WordPress** → `references/route-pack-02.md`
+- **Acesso RunCloud, descoberta de webapps, rodapé nativo e renovação reversível de cache** → `references/route-pack-02.md`
 - **SEÇÃO B — Deploy de mu-plugins nos 4 sites AWS/Bitnami → Referência rápida** → `references/route-pack-03.md`
 - **SEÇÃO D — SFTP para sites fora do RunCloud → Exceção Wantabrand — MonetizeMore/M2** → `references/route-pack-04.md`
 - **Política global — 1Password e Credenciais → Referência — MGS Chat Funnels top ad/rewarded** → `references/route-pack-05.md`
@@ -64,6 +64,7 @@ Ao explicar “como você acessa por SSH?”, responder primeiro qual servidor, 
 
 - For changes to an active renderer, require current object-level capabilities under the intended executor’s own identity, a single writer, and proof that both the installed save path and its inverse are confined to the approved object and cache targets. A historic receipt, a byte-exact source inverse, and a passing render fixture are separate evidence; none certifies persistent rollback. If that gate fails, report the exact missing proof and whether a writer is still held; do not use a live save as a probe.
 - Persist created object IDs and completed mutation stages before validation; recover a failed post-write check against those same IDs rather than creating replacements or replaying completed writes.
+- Em troca de rodapé, prove qual configuração nativa alimenta o bloco antes de editar. Valide presença do novo texto e ausência do anterior **dentro do rodapé**; o corpo de páginas legais é uma superfície separada. Se ainda citar o operador anterior, aponte as páginas no fechamento, sem editá-las fora do escopo.
 - Compare authored WordPress fields separately from computed `content.rendered`, because forms and widgets can change rendered HTML without an author edit. Apply the same distinction to excerpts: an empty `excerpt.raw` produces an automatic `excerpt.rendered` that legitimately changes after a content edit. Preserve the authored excerpt, not its derived preview; if a post-write guard fails on that preview, reconcile the persisted target and revalidate without replaying the POST. Preserve the original baseline and qualify any historical-revision fallback.
 - After a draft/status transition, read the published permalink and canonical again; a draft REST link can be a preview URL even when production uses pretty permalinks. Resolve cross-links only within the authorized objects, not by changing site-wide permalink settings.
 

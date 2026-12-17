@@ -4312,6 +4312,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-shein-1583187655980482561",
+      "next_step": "Sem write pendente. Separar status configurado de entrega e preservar recibos.",
+      "objective": "Duplicar campanha 296 duas vezes para início imediato com US$ 100/dia por cópia; pausar 302 e 303 após duplicação",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583187655980482561/sb-key-values-receipt.json",
+      "state": "concluído: 341 e 342 ativas, 302 e 303 pausadas, utms confirmadas na sb.",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-17T18:35:34+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SMS-COPY-OBSERVE-1558154555617841294",
       "next_step": "A partir de 13/10, quando solicitado e com feed SB disponivel, ler dias completos 10-12/10 e comparar com 02-08/10 no mesmo escopo e fontes. Apresentar Data - CTR - Envios - Gasto - Receita - ROI; taxas ponderadas pelos totais, receita liquida, custo unitario vivo e timezone Sao Paulo. Conferir efeito de calendario e receita por sessao; nao afirmar causalidade da copy a partir de CTR ou ROI isolado. Sem envio automatico agendado por esta decisao.",
       "objective": "Avaliar se a nova mensagem melhora CTR e ROI do SMS depois de mais dois dias completos, conforme Rodolfo.",
@@ -6085,12 +6095,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-G002-VIDEO-UNCROP-1583188429993279670",
-      "next_step": "Persistir fonte unica, ligar skill, validar recibo futuro em offline, registrar inventario e REPORT-INFRA",
-      "objective": "Ativar dispensa permanente apenas para ausencia isolada da expansao automatica de video nas duplicacoes puras ja autorizadas da Yolokfx Conta 01 G002 nesta origem",
-      "source": "discord:1557917403822956698/1583188429993279670",
-      "state": "autoridade de rodolfo verificada por discord; sem campanha nova",
+      "next_step": "Usar a politica apenas em novos pedidos elegiveis, com recibo proprio e validacao central; nao reabrir C182-C185.",
+      "objective": "Ativar dispensa permanente para ausencia isolada de video_uncrop na duplicacao pura autorizada da Yolokfx Conta 01 G002",
+      "source": "data/ares/meta-ads/audit/shein/standing-waivers/1583188429993279670/inventory-and-verification.json",
+      "state": "complete; politica ativa yolokfx conta 01 g002 apenas para omissao isolada de video_uncrop, sem nova confirmacao; skill e registry verificados; qa e autoridade de cada pedido preservados; nenhum write meta; report-infra verificado",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-17T18:26:45+00:00"
+      "updated_at": "2026-12-17T18:29:29+00:00"
     },
     {
       "agent": "ares",
@@ -14600,12 +14610,12 @@
     {
       "agent": "ares",
       "id": "shein-1583187508051845273-multi",
-      "next_step": "Admitir a conta e validar a fonte 029; avançar à 028 após verificação",
+      "next_step": "Nenhum write pendente; revisão externa de três anúncios, entrega não consultada.",
       "objective": "Duplicar duas vezes cada fonte 029 e 028 na Yolokfx Conta 09, USD 150 por cópia e início imediato",
       "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583187508051845273-multi/aggregate.json",
-      "state": "intake multifonte registrado; sem writes meta",
+      "state": "meta verificado: 029 → 039 e 040; 028 → 041 e 042, quatro campanhas active, usd 600/dia. entre oito anúncios, cinco efetivamente ativos e três em análise. sb confirmou ambas as chaves com sucesso gam.",
       "thread_id": "1576794784272490678",
-      "updated_at": "2026-12-17T18:23:40+00:00"
+      "updated_at": "2026-12-17T18:34:00+00:00"
     },
     {
       "agent": "ares",
@@ -15579,5 +15589,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T18:26:45+00:00"
+  "updated_at": "2026-12-17T18:35:34+00:00"
 }

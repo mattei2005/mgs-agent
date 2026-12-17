@@ -100,24 +100,19 @@ Antes de chamar um certificado público de “certificado RunCloud a vencer”, 
 
 Regra de reporte: se a primeira análise atribuiu incorretamente o vencimento público ao RunCloud, corrija a afirmação antes de executar. Uma autorização dada com base nessa premissa não autoriza trocar o alvo para Cloudflare; mudança de escopo exige nova autorização.
 
-## CompanyBRS: rodapé jurídico sem copyright duplicado
+## Alterar rodapé pelo ajuste nativo do tema
 
-O tema `companybrs-theme` pode renderizar duas superfícies simultâneas no rodapé:
+1. Abra a URL canônica sem query e identifique o bloco de copyright, seu texto e os links atuais. No RunCloud, confirme `wp --path="$webroot" option get home`, `option get stylesheet` e `option get template` como dono do webapp. Entre no webroot já sob essa identidade se a conta SSH não puder atravessá-lo. Leia o template ativo para provar o vínculo com o ajuste; compare com a chave exata na saída de `wp --path="$webroot" --skip-plugins --skip-themes theme mod list --format=json` e não exiba os demais valores. Não substitua texto no banco inteiro nem edite o PHP quando o tema oferece o campo certo.
+2. Salve `wp --path="$webroot" option get "theme_mods_$stylesheet" --format=json` em backup privado fora do webroot. Releia o valor antigo imediatamente antes de escrever. Quando o ajuste for um theme mod, use `wp --path="$webroot" --skip-plugins --skip-themes theme mod set "$key" "$value"` se a leitura tiver confirmado que o ajuste nativo funciona sem esses componentes. Em nova invocação, verifique que só as chaves autorizadas mudaram. Prepare o inverso com os valores originais.
+3. Se apenas o texto mudou e o WP Fastest Cache entrega HTML antigo, catalogue somente `wp-content/cache/all/**/index.html` comprovadamente gerados pelo plugin e que contenham o texto antigo **no bloco do rodapé**. Registre caminho, inode e hash; valide caminho, dono e ausência de symlinks. Com executor único, confira a identidade dos arquivos imediatamente antes de movê-los para backup privado no mesmo filesystem. Preserve `index.xml`, `wpfc-minified`, rotas estáticas, uploads e arquivos de controle: o novo texto não invalida esses arquivos. Reenumere as cópias obsoletas; não faça purga ampla para compensar uma falha de validação.
+4. Faça GETs canônicos sem query na origem e no endereço público, amostrando home, artigo, categoria e uma página legal que use o mesmo rodapé. Para testar uma origem confirmada, use `curl --resolve "$host:443:$origin_ip" "https://$host$path"`, preservando Host, SNI e validação TLS. Exija HTTP 200, um único bloco de copyright, as linhas novas exatas e o texto antigo ausente **nesse bloco**. Confirme no navegador o texto visível, as quebras de linha e os links preservados. Se houver regressão, confira se o valor atual ainda é o desta operação antes de restaurar o mod e reconciliar apenas os HTMLs afetados, sem sobrescrever arquivos concorrentes. Se apenas a borda continuar antiga, investigue a camada e use a invalidação autorizada mais estreita depois que a origem passar.
 
-1. `companybrs_disclaimer_text` — bloco de aviso/disclaimer;
-2. copyright nativo — `© {year} {companybrs_footer_name/site_name}. {companybrs_footer_copy}`.
+### Ajustes por tema
 
-Se o novo texto jurídico já começa com `© {year} {tenant}`, não grave o parágrafo completo no disclaimer mantendo o copyright nativo: isso produz dois parágrafos públicos de copyright. O valor vazio também não desliga o copyright nativo, porque `companybrs_footer_copy()` aplica o default com `$value ?: $default`.
+- **JBF (`jbf-wp-theme-main`):** quando `footer.php` confirmar `get_theme_mod('copyrights', ...)` dentro de `.copyright`, grave o bloco completo em `copyrights`; use `<br>` para separar linhas solicitadas. Não altere o nome global do site para mudar essa assinatura.
+- **CompanyBRS (`companybrs-theme`):** preserve `companybrs_footer_name`/nome do site, pois o tema renderiza `© {year} {tenantName}.` por conta própria. Grave só a cauda em `companybrs_footer_copy` (ou em `companybrs_footer_copy_<lang>` se o idioma ativo exigir). Se o parágrafo do operador anterior também estiver em `companybrs_disclaimer_text` e estiver no escopo, remova só esse `<p>` e preserve os demais avisos. Não grave o parágrafo completo nos dois blocos: duplica o copyright. Valor vazio também não desliga o copyright, pois a função aplica o default.
 
-Procedimento seguro, sem editar arquivos do tema:
-
-1. Validar `home`, tema ativo e idioma público; fazer backup independente de todos os theme mods relevantes por site.
-2. Preservar `companybrs_footer_name`/nome do site, pois ele é o `tenantName` canônico exibido.
-3. Remover do `companybrs_disclaimer_text` somente o `<p>` que contém o operador jurídico anterior; preservar o restante do aviso.
-4. Gravar em `companybrs_footer_copy` somente a cauda depois de `© {year} {tenantName}.`. Se o idioma ativo usar um mod não-PT, validar primeiro o campo correspondente `companybrs_footer_copy_<lang>`.
-5. Purgar o plugin de cache ativo e o object cache.
-6. Validar por readback dos theme mods e por HTTP na homepage bare + cache-buster: status 200, texto jurídico exato, exatamente um parágrafo começando com `©`, e operador anterior ausente.
-7. Em `ads.txt`, quando o pedido for adicionar uma linha, fazer append idempotente: preservar todas as linhas existentes, adicionar a linha exata somente se ausente e exigir contagem pública igual a 1.
+Se o pedido também incluir adicionar uma linha a `ads.txt`, preserve as linhas existentes, faça append somente se a linha exata estiver ausente e exija contagem pública igual a 1.
 
 ## Dicionário histórico de 27 sites
 
