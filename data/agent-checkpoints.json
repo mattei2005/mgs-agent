@@ -5965,12 +5965,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-1583166098084200629",
-      "next_step": "Apos aceite exato na origem ou politica ativa do recorte, vincular recibo ao mesmo pedido e terminar QA, ativacao central e SB sem recriar.",
+      "next_step": "Lote encerrado; nenhuma nova execucao. Dispensa permanente e fluxo separado, sem alterar os gates ate a decisao competente.",
       "objective": "Duplicar campanha 162 quatro vezes na Yolokfx Conta 01 G002 com inicio imediato",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583166098084200629/paused-feature-readback.json",
-      "state": "postprocess_pending; c182-c185 e 8 anuncios pausados. usd 100/dia cada, cost_cap usd 0.75, omissao exclusiva video_uncrop em 8/8. aceite anterior cobre ids antigos; pedido de dispensa futura confirmado em leitura, sem politica permanente ativa para esta origem/conta/recurso. nenhum write de ativacao ou sb.",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583166098084200629/final-verification.json",
+      "state": "complete; c182-c185 e oito anuncios active. mesmos ids, usd 400/dia no lote, meta usd 0.75; ressalva video_uncrop aceita apenas neste lote (1583175307819487246). duas chaves sb confirmadas pelo servico; candidata a dispensa permanente kci-a3659291b9364402 segue pendente de rodolfo.",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-17T17:03:23+00:00"
+      "updated_at": "2026-12-17T17:41:02+00:00"
     },
     {
       "agent": "ares",
@@ -14570,12 +14570,12 @@
     {
       "agent": "ares",
       "id": "shein-1583174521228099604",
-      "next_step": "Conferir execução, QA e ativação dos mesmos IDs; cadastrar UTMs na SB",
+      "next_step": "Nenhum write pendente; acompanhar revisão/entrega pela Meta quando solicitado",
       "objective": "Duplicar 021 cinco vezes com início imediato na Mavroa Conta 04",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583174521228099604/request.json",
-      "state": "intake registrado e dry-run validado",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583174521228099604/sb-keyvalues-receipt.json",
+      "state": "meta e sb concluídas para 098, 099, 100, 101, 102; 6 anúncios em análise e 4 em processamento no corte; entrega não verificada",
       "thread_id": "1558131644135637163",
-      "updated_at": "2026-12-17T17:32:25+00:00"
+      "updated_at": "2026-12-17T17:39:10+00:00"
     },
     {
       "agent": "ares",
@@ -15539,5 +15539,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T17:32:25+00:00"
+  "updated_at": "2026-12-17T17:41:02+00:00"
 }
