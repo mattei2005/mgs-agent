@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-17T21:43:21.491496+00:00",
+    "updated_at": "2026-12-17T22:08:53.638940+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1189,6 +1189,17 @@
     }
   ],
   "runtime_artifacts": [
+    {
+      "id": "finance-november-networks-review-1583241630234976407",
+      "agent": "zeus",
+      "type": "read-only-financial-reconciliation",
+      "authority_message_id": "1583241630234976407",
+      "period": "2026-11",
+      "status": "reviewed_waiting_approval",
+      "report": "reports/finance-november-networks-review-1583241630234976407.md",
+      "evidence": "apps/finance-system/private/november-network-review-1583241630234976407",
+      "validation": "2439 Rede1 rows/35 sites;584 Rede2 rows/3 sites;all native traces reconcile with live cards. Source and financial readback unchanged. Proposed native gross correction and Cliquet attribution transfer await approval."
+    },
     {
       "id": "finance-november-reference-1583228897514749974",
       "type": "finance-source-registration",
@@ -81926,6 +81937,31 @@
         "/root/mgs-agent/reports/finance-november-facebook-complete-1583233140846104577.md": "237b4b41c7b894353348b42ced5b7cf55d79bd130fad55328edbafc77f957a70",
         "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/adops-monthly-source-reconciliation.md": "68a2ddee82a816ea864d107d452660f610761977f42db3d40f5a31546a82b084"
       }
+    },
+    {
+      "id": "finance-november-google-1583241542339141633",
+      "type": "financial-closing-daily-cent-alignment",
+      "agent": "zeus",
+      "authority_message_id": "1583241542339141633",
+      "updated_at": "2026-12-17T22:08:53.638940+00:00",
+      "status": "completed_validated",
+      "period": "2026-11",
+      "proof": {
+        "pass": true,
+        "google_after_brl": "65743.570000000000000000",
+        "facebook_preserved_usd": "674318.160000000000000000",
+        "controls": 60,
+        "changed": 58,
+        "original_api_amounts_micros_preserved": true,
+        "automatic_reversal_blocked": 58,
+        "source_unchanged": true,
+        "replay_noop": true,
+        "workspace_revision": 1842,
+        "spend_revision": 34
+      },
+      "evidence": "/root/mgs-agent/apps/finance-system/private/november-googleclose-1583241542339141633",
+      "report": "reports/finance-november-google-complete-1583241542339141633.md",
+      "backup": "/root/mgs-agent/apps/finance-system/private/november-googleclose-1583241542339141633/backup-receipt.json"
     }
   ],
   "profile_skill_references": [

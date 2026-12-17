@@ -8647,32 +8647,32 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-EXPENSES-1583228897514749974",
-      "next_step": "Etapa de gastos encerrada:FacebookUSD674318.16 igual àplanilha;Googlepreservado na precisãoAPI conforme proposta aceita.52alvos/50contas/1500controles conferidos;workspace1840/import33,audit10144;replay no-op e API/DOM PASS. Não repetir importação. Receitas fora desta etapa, dependem do próximo escopo de Rodolfo.",
-      "objective": "Conferir gastos novembro e aplicar correção Facebook+USD48.92 autorizada; Google e receitas preservados",
-      "source": "reports/finance-november-facebook-complete-1583233140846104577.md",
+      "next_step": "Nada pendente nos gastos. FacebookUSD674318.16;GoogleBRL65743.57 após supersessão1583241542339141633. Não repetir correções. Receitas Rede1/Rede2 agora em checkpoint1583241630234976407, somente leitura até aprovação.",
+      "objective": "Gastos novembro alinhados à planilha: Facebook e Google conforme decisões separadas",
+      "source": "reports/finance-november-google-complete-1583241542339141633.md",
       "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T21:42:38+00:00"
+      "updated_at": "2026-12-17T22:14:35+00:00"
     },
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-GOOGLE-1583241542339141633",
-      "next_step": "Revalidar fonte e snapshot, manifestar arredondamentos diários, backup/restore/ensaio, transação com closing_override e guard antirreversão; readback financeiro/API/DOM. Esta autorização supersede manter Google original somente neste fechamento de novembro.",
-      "objective": "Alinhar Google Ads novembro à planilha por conta/dia; totalBRL65743.57; preservar Facebook já corrigido e valores API originais na auditoria",
-      "source": "docs/finance-monthly-closing-reference-sheets.md",
-      "state": "in_progress",
+      "next_step": "Concluído:GoogleBRL65743.57,58writes/60controles;FacebookUSD674318.16 preservado. Backup/restore/ensaio/replay/API/DOM e reporte conferidos. Prosseguir apenas na conferênciaRede1/Rede2 autorizada em1583241630234976407.",
+      "objective": "Google novembro igual à planilha por conta/dia; preservar Facebook corrigido e originaisAPI",
+      "source": "reports/finance-november-google-complete-1583241542339141633.md",
+      "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T21:57:13+00:00"
+      "updated_at": "2026-12-17T22:08:54+00:00"
     },
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-REDE1-REDE2-1583241630234976407",
-      "next_step": "Na mesma execução, finalizar/readback do Google do checkpoint1583241542339141633; depois capturar abas rede1SB e rede2SB, reconciliar totais nativos por domínio/país/gestor/data com o workspace novembro; não importar nem alterar atribuições sem escopo comprovado e autorização.",
-      "objective": "Após concluir Google, conferir receitas Rede1CAD e Rede2USD novembro da planilha contra a Dash, somente leitura até diagnóstico",
-      "source": "docs/finance-monthly-closing-reference-sheets.md",
-      "state": "queued_after_google",
+      "next_step": "Pedir confirmação de alinhar gross por data à fonte:Rede1CAD1235745.90 versusDash1235941.00;Rede2USD92166.14 versus92168.64. Confirmar explicitamente3parcelasCliquet02/03nov,GB/US,CAD10.39701566771505015 deIsliago paraMGS/G002. Preservar estratégias/verticais/regras vigentes, gastos corrigidos, taxas e pagamentos. Sem decisão prévia deNov paraCliquet; não usar aprovação deoutubro. Fonte e snapshot1842 relidos idênticos.",
+      "objective": "Conferir Rede1CAD/Rede2USD novembro contra a planilha; sem aplicação de receita",
+      "source": "reports/finance-november-networks-review-1583241630234976407.md",
+      "state": "waiting_approval",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T21:57:30+00:00"
+      "updated_at": "2026-12-17T22:14:35+00:00"
     },
     {
       "agent": "zeus",
@@ -15649,5 +15649,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:57:30+00:00"
+  "updated_at": "2026-12-17T22:14:35+00:00"
 }
