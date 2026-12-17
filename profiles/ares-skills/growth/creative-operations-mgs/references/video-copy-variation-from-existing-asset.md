@@ -34,6 +34,8 @@ Metadata                     clean=true antes da entrega final.
 
 Se o gestor aprovar o visual e pedir só a nova voz, preserve roteiro e trilha quando não forem o alvo da revisão. Gere tomadas curtas de voz, valide o stem isolado e sincronize sem acelerar o vídeo. Substitua somente a trilha de áudio com `-map 0:v:0 -c:v copy`; com o MP4 sanitizado, prove a faixa de vídeo idêntica via `ffmpeg -v error -i <arquivo> -map 0:v:0 -an -f hash -hash sha256 -`, confira duração/picos e verifique que o hash da faixa de áudio mudou. Use uma revisão separada, sem sobrescrever a referência. Métricas e ASR não comprovam naturalidade; deixe a avaliação auditiva com o gestor.
 
+Se o alvo da revisão incluir música, compare primeiro a mesma voz com o novo mix, depois uma locução redirecionada com a mesma proposta de trilha. Meça a última atividade do stem contra o início do CTA e o fim do vídeo: silêncio entre frases e ausência de fala no fechamento são problemas diferentes. Faça a trilha recuar sob a voz e acentuar as viradas sem depender de volume mestre. Valide roteiro em mono com banda reduzida, margem de pico após AAC e quadros idênticos. Se o STT local recusar o caminho de arquivo por incompatibilidade do PyAV, decodifique via FFmpeg para PCM mono 16 kHz e passe o buffer ao modelo já instalado; não altere o provider. QA com casos negativos: sem sobreposição do convite com o CTA, com diferença insuficiente de nível entre fala e música e com pico sem margem. Defina limites por peça, não como regra criativa nem como previsão de desempenho.
+
 ## Observações práticas
 
 - Para criativos automotivos BR, usar frases curtas em caixa alta funciona bem: `COMPRE SEM ENTRADA`, `PARCELAS A PARTIR DE R$299`, `MESMO COM SCORE BAIXO`, `TOQUE EM SAIBA MAIS`.
