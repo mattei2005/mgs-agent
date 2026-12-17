@@ -8656,6 +8656,26 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-NOVEMBER-GOOGLE-1583241542339141633",
+      "next_step": "Revalidar fonte e snapshot, manifestar arredondamentos diários, backup/restore/ensaio, transação com closing_override e guard antirreversão; readback financeiro/API/DOM. Esta autorização supersede manter Google original somente neste fechamento de novembro.",
+      "objective": "Alinhar Google Ads novembro à planilha por conta/dia; totalBRL65743.57; preservar Facebook já corrigido e valores API originais na auditoria",
+      "source": "docs/finance-monthly-closing-reference-sheets.md",
+      "state": "in_progress",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-17T21:57:13+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-FINANCE-NOVEMBER-REDE1-REDE2-1583241630234976407",
+      "next_step": "Na mesma execução, finalizar/readback do Google do checkpoint1583241542339141633; depois capturar abas rede1SB e rede2SB, reconciliar totais nativos por domínio/país/gestor/data com o workspace novembro; não importar nem alterar atribuições sem escopo comprovado e autorização.",
+      "objective": "Após concluir Google, conferir receitas Rede1CAD e Rede2USD novembro da planilha contra a Dash, somente leitura até diagnóstico",
+      "source": "docs/finance-monthly-closing-reference-sheets.md",
+      "state": "queued_after_google",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-17T21:57:30+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-OCT-AUDIT-1569026622227615826",
       "next_step": "Nao reaplicar;a continuidade esta no checkpointZEUS-FINANCE-OCT-FIX-1569031159805911112;pagamentos eoutrosmesespreservados",
       "objective": "AuditoriaFacebookoutubro e resolucao dos achados autorizados",
@@ -15629,5 +15649,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:42:38+00:00"
+  "updated_at": "2026-12-17T21:57:30+00:00"
 }
