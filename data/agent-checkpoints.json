@@ -8286,6 +8286,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549",
+      "next_step": "Validar mapeamento e preservação, publicar pelo controlador canônico e conferir runtime; não reimportar datas concluídas",
+      "objective": "Corrigir classificação Eggbev US-CC-EN: medium -d BOT, -s direto, vazio g006-d; superseder override integral direto sem reprocessamento histórico",
+      "source": "docs/finance-gam-email-automation.md",
+      "state": "in_progress; autoridade e fonte anterior verificadas; preparando candidato isolado e testes",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-17T19:31:21+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-EXPENSE-CHARGES-1553040522287784077",
       "next_step": "Nenhuma pendência desta entrega; preservar vigências no onboarding de novas competências e não reexecutar migrations antigas",
       "objective": "Cobranças por data desde setembro e exclusões com vigência",
@@ -15589,5 +15599,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:21:45+00:00"
+  "updated_at": "2026-12-17T19:31:21+00:00"
 }
