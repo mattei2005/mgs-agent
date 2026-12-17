@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "policy_id": "yolokfx-01-g002-standing-feature-omissions-1583188429993279670",
+  "status": "ACTIVE",
+  "owner": "Rodolfo Mattei",
+  "canonical_key": "acquisition.shein.yolokfx-01-g002.copy.video-uncrop-api-omission-standing-acceptance",
+  "effective_at": "2026-12-17T18:25:35.929000+00:00",
+  "authority": {
+    "approved_by": "344196393512075265",
+    "guild_id": "1185714635991679006",
+    "origin_id": "1557917403822956698",
+    "prompt_id": "1583177246959734880",
+    "prompt_digest": "bfd761a991c9eea04ed7620e81853f5ff2c9fa153829efd23c8dd4195cb1ddea",
+    "approval_id": "1583188429993279670",
+    "approval_digest": "c347436be8135edcaab1684ac30760732c0b8b5e0151807e46f665240e9f78dd",
+    "statement": "pode fazer e nao precisa mais pedir autorizacao pra mim pra fazer isso !!!!",
+    "manager_request_id": "1583175402744971336",
+    "candidate_id": "KCI-a3659291b9364402",
+    "supersedes_pending_candidates": ["KCI-a3659291b9364402", "KCI-007974db78685740"]
+  },
+  "scope": {
+    "operation": "SHEIN-US-DIRECT",
+    "account_id": "7840111366055613",
+    "account_name": "Yolokfx-US-SHEIN-EN-01-G002",
+    "source_channel_id": "1548149300826079333",
+    "source_thread_id": "1557917403822956698",
+    "mode": "pure_clone",
+    "requires_independent_authorized_campaign_request": true
+  },
+  "accepted_absent_opt_in_features": ["video_uncrop"],
+  "missing_features_must_equal_accepted_set": true,
+  "repeat_human_approval_required": false,
+  "mechanism": "ares_campaign_v3.reviewed_copy_omissions",
+  "application": "For independently authorized subsequent pure clones in the exact account and origin, reconcile complete live source and existing PAUSED target ad slots before applying this policy. Each affected slot must omit exactly video_uncrop in Meta readback, while the true source and sealed effective payload carry the supported plain OPT_IN. Unaffected slots must pass the strict comparison. Make a fresh schema_version=2 request receipt with accepted_omissions mapping only affected ad IDs to [video_uncrop], using the original clock, source, seals, creative digests and live IDs. Authenticate the exact Ares/CEO dialogue and digests in this record, and index/validate only the new exact receipt before the central runner rechecks QA and activates the same IDs if requested. No new human approval solely for this omission. Do not reuse a historical receipt or grant.",
+  "invariants": [
+    "Absence is not evidence of preservation or of OPT_OUT. Do not modify the feature in the payload.",
+    "An explicit mode change, added enabled feature, other omission, other drift or uncertainty about exact identities is outside this acceptance.",
+    "Independent live campaign authority, account scope, strategy, budget, schedule, original clock, pre-activation semantic/rendered QA, UTM tracking and final verification remain mandatory.",
+    "Do not broaden to other accounts, channels, threads, modes or systems; no automatic campaign creation, recurring job, or activation outside the original request.",
+    "The individual review and completed campaign state for C182-C185 remain historical and unchanged."
+  ],
+  "historical_individual_request": "shein-1583166098084200629"
+}

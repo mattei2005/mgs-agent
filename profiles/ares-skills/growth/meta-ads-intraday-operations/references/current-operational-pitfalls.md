@@ -105,6 +105,11 @@
    **Recalcule as fronteiras ao trocar o dia.** Construa as fixtures de dia anterior, dia autorizado e dia seguinte por aritmética de datas no fuso resolvido; derive também a expiração da próxima meia-noite civil. Evite encadear substituições globais de strings de datas, pois elas podem transformar a fixture negativa de amanhã em hoje e fazer o teste validar outra condição. Confira em conjunto `request.date`, asserts do runner, título/rodapé, expressão cron, slots e expiração; exija uma admissão positiva conhecida e as exclusões dos dois dias adjacentes antes do dry-run live.
 4. **Preserve a semântica de início e término.** Execute uma leitura inicial real independentemente do próximo slot e só depois aguarde a agenda. Calcule a meia-noite seguinte como data civil no `ZoneInfo` live, não somando 24 horas a um offset fixo; em transição DST, os offsets de criação e expiração podem diferir. Combine repetição finita com guarda absoluta antes de API para impedir execução tardia ou anual, e valide o wrapper fora de um slot como no-op silencioso.
 
+### Regressões na adaptação local
+
+- Ao suprimir grupos vazios no relatório compacto, adicione o grupo ao renderer uma única vez, fora do loop das campanhas. Compare a multiplicidade das linhas em todas as partes com a seleção (uma linha por campanha), além do limite UTF-16. Um relatório duplicado pode passar no limite por parte e numa comparação de conjuntos; teste também o snapshot real revisado antes do primeiro POST.
+- Se um novo job de uptime preencher todos os minutos e o auditor histórico não o reconhecer, confira a entrada executada e o código antes de classificá-lo como baseline apenas na auditoria do pedido. Registre estado, locks, APIs, bot/destino e o atraso em segundos já existente, se houver. Use essa evidência somente para a sonda independente verificada; não reclassifique jobs operacionais nem altere a agenda de terceiros.
+
 ### Wrapper determinístico no runtime Hermes vigente
 
 1. Resolva o launcher pelo `ExecStart` do gateway e obtenha seu comando estruturado com `<launcher> --print-runtime-command`; use o array JSON retornado em vez de reconstruir argumentos a partir de uma linha de shell. O bootstrap pode preparar imports e ambiente que o executável Python isolado não fornece.

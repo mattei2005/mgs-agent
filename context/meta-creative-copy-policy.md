@@ -46,6 +46,12 @@ Rodolfo `1582768450194120845` confirmou a pergunta `1582768158429675531` na thre
 
 Conserve os enrollments no payload, a leitura integral da fonte e dos alvos, o receipt individual por pedido e todos os gates de QA. Não estenda a outras origens, contas, subconjuntos de omissões, mudanças explícitas ou novos recursos. O aceite individual do lote histórico permanece intacto.
 
+## Aceite permanente — expansão automática de vídeo em Yolokfx Conta 01 G002
+
+Rodolfo autorizou em `1583188429993279670`, em reply à confirmação de escopo `1583177246959734880` na origem `1557917403822956698`: em duplicações puras **já autorizadas** de `Yolokfx-US-SHEIN-EN-01-G002`, não exigir novo aceite quando a única omissão de readback no anúncio afetado for `video_uncrop` (expansão automática de vídeo). Fonte única do recorte: `data/ares/meta-ads/policies/yolokfx-01-g002-standing-feature-omissions.json`. A decisão resolve os candidatos específicos e não reabre o lote C182–C185.
+
+Confirme o OPT_IN na fonte viva e no payload selado, preserve o valor, rejeite alteração explícita ou outra divergência, e vincule cada novo pedido ao diálogo autenticado e aos próprios IDs/selos pelo mecanismo `reviewed_copy_omissions`. Anúncio sem omissão segue comparação estrita. Não estenda a outra origem, conta ou modo e não dispense autoridade da campanha, QA, readback ou tracking. A ausência no retorno não comprova preservação nem desligamento do recurso.
+
 ## Implementação e evidência
 
 A política aprovada não equivale a implantação: o executor precisa aplicar a resolução nos caminhos centrais de construção, retomada, materialização e QA e exercitar testes negativos/de preservação. Cada pedido só está concluído após readback da quantidade integral, URLs, recursos e estado final aprovado e entrega na origem. O checkpoint Zeus `zeus-shein-background-1568656839132971009` acompanha a conclusão, sem writer Meta paralelo.

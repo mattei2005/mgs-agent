@@ -134,20 +134,35 @@ async def get_sb(*, read_messenger=None):
 async def _get_sb_leased(*, read_messenger=None):
     from playwright.async_api import async_playwright
     required_companies={'digital-trust','digital-trust-2'}
+    page = None
+    queue_header = lambda req: None
+    header_tasks = set()
     async with async_playwright() as p:
         browser=await p.chromium.launch(headless=False,args=['--disable-blink-features=AutomationControlled'])
         try:
             ctx=await browser.new_context(storage_state=SB_STATE, viewport={'width':1600,'height':1000}, user_agent='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36')
             page=await ctx.new_page(); headers={}; auth_ready=asyncio.Event()
             async def on_req(req):
+                if auth_ready.is_set():
+                    return
                 if 'api.jbfdigital.com.br' in req.url:
                     headers.update(await req.all_headers())
                     if any(k.lower() == 'authorization' and v for k,v in headers.items()):
                         auth_ready.set()
-            page.on('request', on_req)
+            # Stop accepting callbacks and drain their awaited CDP reads before
+            # closing Chromium. Do not leave pyee tasks racing browser teardown.
+            header_tasks = set()
+            def queue_header(req):
+                task = asyncio.create_task(on_req(req))
+                header_tasks.add(task)
+            page.on('request', queue_header)
             await page.goto('https://app.smartbiddingdigital.com/accounts', wait_until='domcontentloaded', timeout=60000)
             await page.wait_for_timeout(5000)
             rc,h=await company_probe(ctx, page, headers, auth_ready)
+            page.remove_listener('request', queue_header)
+            if header_tasks:
+                await asyncio.gather(*header_tasks)
+                header_tasks.clear()
             if rc.status != 200:
                 raise RuntimeError(f'SB /company bad response {rc.status}; authenticated header received, scope not committed')
             companies=await rc.json(); pubs=[]; company_counts=[]
@@ -189,6 +204,13 @@ async def _get_sb_leased(*, read_messenger=None):
             os.replace(tmp_state, state_path)
             os.chmod(state_path, 0o600)
         finally:
+            if page is not None and queue_header is not None:
+                page.remove_listener('request', queue_header)
+                for task in header_tasks:
+                    if not task.done():
+                        task.cancel()
+                if header_tasks:
+                    await asyncio.gather(*header_tasks, return_exceptions=True)
             await browser.close()
     return pubs, rows
 

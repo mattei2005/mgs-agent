@@ -15,6 +15,8 @@ import argparse
 import asyncio
 import importlib.util
 import json
+import os
+import hashlib
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -162,10 +164,81 @@ def discord_http_status(result):
     return None
 
 
+OUTBOX_DIR = BASE / 'data/dtr-sb-restricted-summary-outbox'
+
+
+def save_outbox(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + f'.{os.getpid()}.tmp')
+    temp.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+    os.chmod(temp, 0o600)
+    os.replace(temp, path)
+
+
+def deliver_summary(path, day, *, blocks=None, result=None, sync=None, transport=None):
+    """One frozen daily delivery under the existing cron flock; no blind POST retry."""
+    if transport is None:
+        from mgs_alert_transport import post_verified
+        transport = post_verified
+    if path.exists():
+        state = json.loads(path.read_text())
+        if (state.get('version'), state.get('day'), state.get('channel_id')) != (1, day, TARGET_CHANNEL_ID):
+            raise RuntimeError('Summary outbox scope mismatch; reconciliation required')
+        if not state.get('parts') or not isinstance(state.get('result'), dict):
+            raise RuntimeError('Incomplete summary outbox; reconciliation required')
+    else:
+        if not blocks or result is None or sync is None:
+            raise RuntimeError('Missing frozen summary input')
+        parts = []
+        for index, block in enumerate(blocks):
+            content = f'{sync.TEAM_MENTIONS}\n{block}' if index == 0 else block
+            if len(content) > 2000:
+                raise RuntimeError('Summary exceeds Discord limit')
+            payload = {
+                'content': content,
+                'allowed_mentions': {'parse': [], 'roles': list(sync.TEAM_ROLE_IDS) if index == 0 else [], 'users': [], 'replied_user': False},
+                'nonce': hashlib.sha256(f'sb-restricted-summary:{day}:{index}'.encode()).hexdigest()[:24],
+                'enforce_nonce': True,
+            }
+            parts.append({'payload': payload, 'stage': 'pending'})
+        state = {'version': 1, 'day': day, 'channel_id': TARGET_CHANNEL_ID,
+                 'result': result, 'parts': parts}
+        save_outbox(path, state)
+    statuses = []
+    for part in state['parts']:
+        mid = part.get('message_id')
+        if part['stage'] in ('posting', 'ambiguous') and not mid:
+            raise RuntimeError('Ambiguous summary POST; reconcile Discord before retry')
+        if not mid:
+            part['stage'] = 'posting'
+            save_outbox(path, state)
+        def accepted(message_id):
+            part.update(message_id=message_id, stage='accepted')
+            save_outbox(path, state)
+        try:
+            mid = transport(part['payload'], channel=TARGET_CHANNEL_ID,
+                            prior_id=mid, on_created=accepted)
+        except Exception:
+            if not part.get('message_id'):
+                part['stage'] = 'ambiguous'
+                save_outbox(path, state)
+            raise
+        part.update(message_id=mid, stage='verified')
+        save_outbox(path, state)
+        statuses.append({'status': 200, 'message_id': mid, 'readback_ok': True})
+    final = {**state['result'], 'post_statuses': statuses, 'outbox': str(path)}
+    return final
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--no-post', '--dry-run', action='store_true', dest='no_post')
     args = parser.parse_args()
+    day = datetime.now(NY).date().isoformat()
+    outbox = OUTBOX_DIR / (day + '.json')
+    if not args.no_post and outbox.exists():
+        print(json.dumps(deliver_summary(outbox, day), ensure_ascii=False))
+        return
 
     daily = load_module('dtr_sb_daily_match_audit', DAILY_AUDIT_PATH)
     audit = daily.load_audit_mod()
@@ -181,18 +254,9 @@ def main():
     snapshot = build_snapshot(raw_rows, active_users, daily, sync)
     blocks = render_blocks(snapshot)
 
-    post_statuses = []
     if args.no_post:
         for block in blocks:
             print(block)
-    else:
-        for block in blocks:
-            post_statuses.append(sync.post_discord(block, mention_roles=not post_statuses))
-        if not post_statuses or any(
-            discord_http_status(result) not in (200, 201)
-            for result in post_statuses
-        ):
-            raise RuntimeError(f'Discord delivery failed: statuses={post_statuses}')
 
     result = {
         'ok': True,
@@ -202,10 +266,15 @@ def main():
         'active_users': len(active_users),
         'blocks': len(blocks),
         'block_lengths': [len(block) for block in blocks],
-        'post_statuses': post_statuses,
+        'post_statuses': [],
         **snapshot,
     }
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    if not args.no_post:
+        if datetime.now(NY).date().isoformat() != day:
+            raise RuntimeError('Summary crossed day boundary; no publication')
+        result = deliver_summary(outbox, day, blocks=blocks, result=result, sync=sync)
+    # One complete JSON line is the watchdog's verified-success boundary.
+    print(json.dumps(result, ensure_ascii=False))
 
 
 if __name__ == '__main__':
