@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-17T13:39:03-05:00",
+    "updated_at": "2026-12-17T19:59:43.259563+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -81785,6 +81785,59 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T1402/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1583202620502319286"
+    },
+    {
+      "id": "finance-eggbev-suffix-1583204768309055549",
+      "type": "finance-gam-source-medium-clarification",
+      "authority": [
+        "1583204018648256614",
+        "1583204768309055549"
+      ],
+      "agent": "zeus",
+      "updated_at": "2026-12-17T19:59:43.259563+00:00",
+      "status": "published_verified",
+      "files": {
+        "apps/finance-system/gam_revenue.py": "3fd7572dc08cdd9a53650ea1320438b6b0e1145783d07b54e4081f805e4aa805",
+        "apps/finance-system/gam-revenue-core.mjs": "35618d07e7b6f27b199a1451769c6d2796a65e5e252e66e8387b6cdc7f051923",
+        "apps/finance-system/tests/test_gam_revenue.py": "910290cbeeaa0167f35980bc9c8e1d9222e935807c053c6302ee8454b70ae497",
+        "data/finance-gam-revenue-rules.json": "e54b081bb63515b7be49951b9babf8dd5d54f57d9aa1374fe18f0602cb3f7292",
+        "docs/finance-gam-email-automation.md": "922c77881726ba06785cb1986a4fb0ad374b9ab51b2c1013bedbc54a99958ef3",
+        "reports/finance-eggbev-suffix-1583204768309055549.md": "96abeaf0c71082eef3e893276f7e42d85c34ee075033f9784b4719a8d8a5b0ad"
+      },
+      "skills": {
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/revenue-manager-attribution-and-sequential-daily-flow.md": "9c28d42242ef9434e7f9bc6532317466a4a4da69c74beec0c380a41926955cdb",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/SKILL.md": "67f3c18e3bed149babfb8425872ed62d4d13f041f7bb1ee1f66b83a3b2b222c9"
+      },
+      "remote_files": {
+        "gam-revenue-core.mjs": "35618d07e7b6f27b199a1451769c6d2796a65e5e252e66e8387b6cdc7f051923",
+        "finance-gam-revenue-rules.json": "f9f610af058370b377de1ddcfc7edd04fbc8d0a546a3891e34fcc782fca910d6"
+      },
+      "report_path": "reports/finance-eggbev-suffix-1583204768309055549.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/eggbev-suffix-1583204768309055549",
+      "tests": 603,
+      "rule": {
+        "domain_country": "eggbev.com|us",
+        "vertical": "us-cc-en",
+        "media": "source -d BOT; source -s direct; blank g006-d; explicit manager and raw lineage preserved",
+        "from_date": "2026-12-14",
+        "operation": "source -d/-s",
+        "fallback": "Nicolas/g006-d"
+      },
+      "supersedes_future_policy": "finance-eggbev-direct-1582051553483952129",
+      "preserved": [
+        "all financial additions and overrides",
+        "12/12 and13/12 original source entries IDs totals and lineage",
+        "other countries and subdomains",
+        "catalog network and rateio",
+        "source manager identity"
+      ],
+      "cutoff": "2026-12-16",
+      "financial_revision": 668,
+      "financial_writes": 0,
+      "new_date_not_imported": true,
+      "synthetic_future_fixture_explicit": true,
+      "rollback": "apps/finance-system/private/releases/eggbev-suffix-1583204768309055549",
+      "deletions": 0
     }
   ],
   "profile_skill_references": [

@@ -8287,12 +8287,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549",
-      "next_step": "Consumir gate Python; publicar manifesto pelo controlador; readback local/remoto, API e UI; fechar inventário/report. 16/12 tem CAD5.372940579292717825 em 15 linhas cujo remapeamento seria BOT, somente preview; não aplicar retroativo.",
-      "objective": "Corrigir Eggbev US: -d BOT, -s direto, vazio g006-d; sem reprocessamento histórico",
-      "source": "apps/finance-system/private/eggbev-suffix-1583204768309055549",
-      "state": "decision_registered; candidato e ensaio isolado pass; 47 regressões de mapeamento pass; gate node 332 pass; gate python em execução silenciosa proc_6b14b9fbf0ef; zero escrita financeira",
+      "next_step": "Regra publicada e conferida;603testes completos,47regressões runtime,API/6checks UI,logout401,zero escrita financeira. REPORT-INFRA1583212121389408299 GET confirmado. Proposta separada aguarda Rodolfo: revisar/corrigir14–16/12; preview16/12 tem CAD5.372940579292717825 em15linhas direto→BOT, ainda não aplicado.",
+      "objective": "Eggbev US: -d BOT, -s direto, vazio g006-d; substituir override integral, sem reprocessamento histórico",
+      "source": "reports/finance-eggbev-suffix-1583204768309055549.md",
+      "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T19:47:58+00:00"
+      "updated_at": "2026-12-17T20:00:03+00:00"
     },
     {
       "agent": "zeus",
@@ -15599,5 +15599,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T19:54:35+00:00"
+  "updated_at": "2026-12-17T20:00:04+00:00"
 }
