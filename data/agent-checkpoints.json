@@ -7085,12 +7085,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Autoridade 1583171304666833068: trabalhar sem pedido de retomada. Testar prova no produtor e organizar continuação executável; nenhum descarte ou alteração de produção antes de escopo congelado e confirmação crítica.",
+      "next_step": "Dono Zeus: consumidor único c7faea114b0b, 18–24/12 10:13 ET, destino thread de origem. QA canário isolado real passou; Meta 2 positivos históricos por hash e 3 slots atuais; Atena 99 comprovantes/19 clones; GAM 3/19 em leitura. Fechar integração por unidade, provar rollback e congelar pacote único. Nenhuma exclusão autorizada. Parar novas escritas quando entrar em confirmação. Rodolfo não precisa mandar continuar.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-consolidated-readback-1583164756703842327.md",
-      "state": "multi_producer_native_proof_preparation_in_progress",
+      "source": "reports/storage-prevention-continuation-1583171304666833068.md",
+      "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-17T17:20:17+00:00"
+      "updated_at": "2026-12-17T17:26:21+00:00"
     },
     {
       "agent": "zeus",
@@ -14560,12 +14560,22 @@
     {
       "agent": "ares",
       "id": "shein-1583170575646461983",
-      "next_step": "Aguardar aceite explicitamente limitado aos três anúncios com omissão de comentários isolada; validar receipt por slot e retomar o mesmo request sem recriar, com QA/readback Meta e cadastro SB.",
+      "next_step": "Nenhuma ação pendente no pedido. Horário futuro; não inferir veiculação de status ACTIVE. Cadastro confirmado pelo serviço, sem rota de reconferência independente disponível.",
       "objective": "Duplicar a campanha 157 em 3 cópias na Yolokfx Conta 06 G003, USD 100/dia cada, 18/12/2026 00:00 America/New_York",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583170575646461983/paused-readback-feature-diff.json",
-      "state": "postprocess_pending: 171, 172, 173 confirmadas paused; seis anúncios e qa renderizado preservados. api omite inline_comment nos seis e video_uncrop em três; o par está coberto pela política, mas inline_comment sozinho em três slots não está.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583170575646461983/sb-key-values-receipt.json",
+      "state": "complete_future_active; 171/172/173 active nos ids originais, 6 anúncios, orçamento e início confirmados, aceites por slot validados; smart bidding respondeu 201 nas duas chaves com gaminsert=ok.",
       "thread_id": "1558127055282110526",
-      "updated_at": "2026-12-17T17:21:06+00:00"
+      "updated_at": "2026-12-17T17:30:44+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1583174521228099604",
+      "next_step": "Conferir execução, QA e ativação dos mesmos IDs; cadastrar UTMs na SB",
+      "objective": "Duplicar 021 cinco vezes com início imediato na Mavroa Conta 04",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583174521228099604/request.json",
+      "state": "intake registrado e dry-run validado",
+      "thread_id": "1558131644135637163",
+      "updated_at": "2026-12-17T17:32:25+00:00"
     },
     {
       "agent": "ares",
@@ -15529,5 +15539,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T17:21:29+00:00"
+  "updated_at": "2026-12-17T17:32:25+00:00"
 }
