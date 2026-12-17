@@ -10767,10 +10767,28 @@
       "kind": "decision",
       "owner": "Rodolfo",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "FINANCE-EGGBEV-US-SUFFIX-1583204768309055549",
+      "title": "Eggbev US-CC-EN: toda receita em tráfego direto desde 14/12/2026; histórico preservado",
+      "updated_at": "2026-12-17T19:43:00+00:00"
+    },
+    {
+      "canonical_key": "finance.gam.eggbev-us.unidentified-operation",
+      "canonical_source": "docs/finance-gam-email-automation.md",
+      "consumers": [
+        "finance-gam-revenue-sync",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-17",
+      "id": "FINANCE-EGGBEV-US-SUFFIX-1583204768309055549",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Eggbev US-CC-EN: toda receita em tráfego direto desde 14/12/2026; histórico preservado",
-      "updated_at": "2026-12-14T15:13:41+00:00"
+      "title": "Eggbev US: utm_medium -d BOT, -s direto, vazio g006-d; supersede override integral",
+      "updated_at": "2026-12-17T19:43:00+00:00"
     },
     {
       "canonical_key": "finance.gam.eggbev-us.unidentified-operation",
@@ -19915,5 +19933,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T18:27:45+00:00"
+  "updated_at": "2026-12-17T19:43:00+00:00"
 }

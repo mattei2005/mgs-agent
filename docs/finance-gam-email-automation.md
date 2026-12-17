@@ -123,9 +123,11 @@ Autoridade: Rodolfo `1581723327616122921`, thread `1545426987756298340`, em resp
 - Regra executável: `unidentified_operation_by_domain_country.eggbev.com|us` em `data/finance-gam-revenue-rules.json`. Publicação e aplicação somente após candidato/gates/ensaio/backup; estado real e evidências no checkpoint `ZEUS-FINANCE-EGGBEV-BOT-1581723327616122921`. Nova instrução de início deve preservar a vigência histórica desta decisão, sem reinterpretar imports anteriores.
 - Publicação e complemento concluídos:597testes (332Node/265Python), fonte494linhas/51grupos,50grupos anteriores preservados, revisão477/audit9744, último dia completo12/12, zero pendências e replay `already_applied`. API e6checks desktop/mobile passaram; primeira falha de ambiente Python recuperada sem alterar código/testes. Evidência: `reports/finance-eggbev-bot-1581723327616122921.md`.
 
-## Eggbev US — tráfego direto desde 14/12/2026
+## Eggbev US — histórico supersedido: override integral direto desde 14/12/2026
 
 Autoridade: Rodolfo `1582051553483952129`, thread `1545426987756298340`; início das campanhas informado em 14/12/2026.
+
+**Interpretação supersedida pelas correções explícitas `1583204018648256614` e `1583204768309055549`.** A descrição abaixo registra o que foi implantado, não a regra vigente. Não converter media `-d` ou vazios para direto. A correção canônica é a seção seguinte; dados já lançados não são automaticamente reprocessados.
 
 - A partir da **data financeira 14/12/2026, inclusive**, toda receita de `eggbev.com` / US / `us-cc-en` entra como **tráfego direto** (`-s`). A regra não depende do dia de chegada do e-mail: relatórios atrasados de 12–13/12 preservam a classificação histórica.
 - A instrução abrange receita identificada e sem identificação, inclusive etiquetas antigas de BOT (`-d`). Preservar o medium original na linhagem, mas classificar a operação como direta. Não limitar o novo pedido à antiga exceção de medium vazio.
@@ -134,6 +136,18 @@ Autoridade: Rodolfo `1582051553483952129`, thread `1545426987756298340`; início
 - Regra executável: `operation_override_by_domain_country.eggbev.com|us`, com `from_date=2026-12-14`, `suffix=s`, autoridade `1582051553483952129`. Tem precedência de operação sobre etiquetas da fonte e sobre a antiga exceção BOT somente a partir da nova vigência; a regra antiga permanece para reprodução histórica.
 - Publicação/validação pertencem ao checkpoint `ZEUS-FINANCE-EGGBEV-DIRECT-1582051553483952129`. Registrar a decisão não significa que a receita do dia corrente já foi recebida ou lançada; o fluxo diário continua usando o dia financeiro completo anterior.
 - **Publicação concluída e conferida:** release `eggbev-direct-1582051553483952129`, 600 testes completos (332 Node/268 Python) e 44 regressões de mapeamento no código ativo. Readback local/remoto, fontes reais de 12–13/12 preservadas, ensaio isolado da nova vigência e API/6 checks desktop/mobile passaram. Nenhuma escrita financeira; último dia completo permanece 13/12, revisão507 na conferência. A fonte real de 14/12 ainda não foi importada nesta tarefa. Evidência: `reports/finance-eggbev-direct-1582051553483952129.md`.
+
+## Eggbev US — regra vigente por `utm_medium`
+
+Autoridade: Rodolfo `1583204018648256614` (sufixos) e `1583204768309055549` (vazio), thread `1545426987756298340`.
+
+- Escopo: domínio principal `eggbev.com` / US / `us-cc-en`. Corrige a interpretação da decisão de 14/12; não altera outros países, subdomínios, redes, moedas ou gestores explícitos.
+- `utm_medium` terminado em **`-d` = BOT**; terminado em **`-s` = tráfego direto**. Não inferir a operação apenas pela data de início das campanhas.
+- **Medium vazio/ausente usa `g006-d` = Nicolas/BOT**, inclusive se o relatório também contiver linhas de tráfego direto. O marcador de ausência `-` segue o mesmo tratamento existente.
+- Preservar gestor canônico explícito e medium bruto na linhagem. Medium não canônico com sufixo explícito usa o responsável já cadastrado, Nicolas/G006; ex.: `q1-s` → `g006-s`, `q1-d` → `g006-d`. Valor não vazio sem sufixo reconhecido não é sinônimo de ausência e mantém os gates existentes.
+- Executável candidato: retirar somente `operation_override_by_domain_country.eggbev.com|us`; manter o fallback BOT de ausência e a identidade histórica de suas parcelas. `source_medium_by_domain_country.eggbev.com|us` registra a autoridade corretiva para relatórios desde `2026-12-14`, sem o override integral. O fallback de 12–13/12 permanece reproduzível.
+- **Separar regra de lançamentos:** esta entrega publica a classificação para o processamento subsequente, sem reimportar nem reclassificar automaticamente fatos já gravados de 14–16/12. Uma revisão histórica deve ter escopo e evidências próprios; nenhuma perda/duplicação de receita é autorizada.
+- Estado de execução: checkpoint `ZEUS-FINANCE-EGGBEV-SUFFIX-1583204768309055549`; candidato e ensaio isolado aprovados, publicação aguarda gates completos e readback. Fonte do dia corrente não foi antecipada.
 
 ## Fontes obrigatórias
 
