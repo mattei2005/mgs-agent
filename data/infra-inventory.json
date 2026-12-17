@@ -1190,6 +1190,19 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "finance-november-reference-1583228897514749974",
+      "type": "finance-source-registration",
+      "agent": "zeus",
+      "authority_message_ids": ["1583228858847596658", "1583228897514749974"],
+      "path": "docs/finance-monthly-closing-reference-sheets.md",
+      "source_spreadsheet_id": "1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4",
+      "source_gid": "869925501",
+      "period": "2026-11",
+      "scope": "Facebook and Google Ads expense reconciliation",
+      "status": "blocked_source_access",
+      "validation": "Canonical SA: Drive HTTP404; Sheets HTTP403 PERMISSION_DENIED. No financial or permission writes."
+    },
+    {
       "id": "sb-recovery-1583187076784988284",
       "owner": "zeus",
       "type": "script-tests-data-recovery",

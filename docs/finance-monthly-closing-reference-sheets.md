@@ -31,6 +31,15 @@ Este documento registra links e sua finalidade; não é cópia dos dados, nova a
 - Autoridade: Rodolfo1575041627167391744. Ordem: gastosFB/Google →M2 →Rede2 →Rede1. AV sem movimento confirmado explicitamente para outubro.
 - Contrato/estado: `docs/finance-october-closing.md`; checkpoint `ZEUS-FINANCE-OCTOBER-CLOSING-1575041627167391744`. Referência somente leitura; decisões de agosto/setembro não se estendem automaticamente a este mês.
 
+## Novembro de 2026
+
+- Link exato fornecido: https://docs.google.com/spreadsheets/d/1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4/edit?gid=869925501#gid=869925501
+- Spreadsheet ID: `1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4`; gid solicitado: `869925501`. Nome do arquivo e título da aba ainda não verificados.
+- Rodolfo identificou o arquivo como a planilha de conferência do mês anterior em 17/12/2026 (`1583228858847596658`), portanto novembro/2026. Em `1583228897514749974`, determinou começar pelos gastos de Facebook e Google Ads.
+- Acesso verificado pela SA canônica: Drive HTTP404 e Sheets HTTP403/PERMISSION_DENIED. Bloqueio de acesso à fonte; não significa arquivo inexistente. A planilha deve ser compartilhada com `mgsagent@mgs-core-prod.iam.gserviceaccount.com` antes da leitura. Nenhum login pessoal ou alteração de permissão foi executado.
+- Escopo atual: conferência de gastos Facebook/Google Ads de novembro/2026; receitas não iniciadas. Não alterar a planilha-fonte nem valores da Dash sem divergências comprovadas e escopo de correção definido.
+- Checkpoint: `ZEUS-FINANCE-NOVEMBER-EXPENSES-1583228897514749974`.
+
 ## Recuperação futura
 
 Consultar o mês correto, os relatórios de conciliação e as decisões posteriores antes de comparar ou propor correção. Usar exclusivamente a Service Account corporativa pelo helper `/root/mgs-agent/scripts/mgs_google_workspace_auth.py` para leituras no Google Sheets. Preservar competências, moedas e atribuições aprovadas; uma consulta não reabre automaticamente um fechamento.
