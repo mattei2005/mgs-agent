@@ -8,6 +8,8 @@ import asyncio
 import hashlib
 import json
 import os
+import re
+import shlex
 import subprocess
 import tempfile
 import urllib.request
@@ -15,9 +17,11 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
+from mgs_sb_session import session_lease
 
 BASE = Path('/root/mgs-agent')
 SB_STATE = Path('/root/.local/share/mgs/smartbidding_state_headed.json')
@@ -33,6 +37,33 @@ SSH_ITEM = 'Runcloud Server 02 - 162.55.28.179- zeus Acesso'
 ALERT_CHANNEL = '1498132022634483894'
 NY = ZoneInfo('America/New_York')
 SP = ZoneInfo('America/Sao_Paulo')
+
+
+class SmartBiddingLoginRequired(RuntimeError):
+    pass
+
+
+def login_wall(url):
+    location = urlsplit(url)
+    path = location.path.rstrip('/').lower()
+    if location.hostname == 'jbfdigital.us.auth0.com':
+        return path in ('/login', '/u/login') or path.startswith(('/u/login/', '/u/mfa', '/u/challenge'))
+    return location.hostname == 'app.smartbiddingdigital.com' and path == '/login'
+
+
+async def wait_for_report_request(page, future, timeout=120):
+    # An interactive login does not issue the SMS request. Do not treat it as
+    # a transient network timeout or start a second browser against that wall.
+    deadline = asyncio.get_running_loop().time() + timeout
+    while True:
+        if login_wall(page.url):
+            raise SmartBiddingLoginRequired('Smart Bidding canonical login required before the SMS report')
+        if future.done():
+            return future.result()
+        remaining = deadline - asyncio.get_running_loop().time()
+        if remaining <= 0:
+            raise TimeoutError('Smart Bidding SMS report request not observed after navigation')
+        await asyncio.wait((future,), timeout=min(.5, remaining))
 
 
 def cents(value):
@@ -99,7 +130,7 @@ def aggregate_rows(rows, target_date):
 async def fetch_day(target_date):
     if not SB_STATE.exists() or SB_STATE.stat().st_size < 1000:
         raise RuntimeError('Smart Bidding authenticated state is unavailable')
-    async with async_playwright() as p:
+    async with session_lease(SB_STATE), async_playwright() as p:
         browser = await p.chromium.launch(headless=False, args=['--disable-blink-features=AutomationControlled'])
         try:
             ctx = await browser.new_context(
@@ -111,12 +142,17 @@ async def fetch_day(target_date):
             future = asyncio.get_running_loop().create_future()
 
             async def capture(req):
-                if '/report/performance_per_sms' in req.url and not future.done():
+                if req.url.split('?', 1)[0] == API and req.method == 'POST' and not future.done():
                     future.set_result(req)
 
             page.on('request', capture)
-            await page.goto(DASHBOARD, wait_until='domcontentloaded', timeout=120000)
-            request = await asyncio.wait_for(future, timeout=120)
+            try:
+                await page.goto(DASHBOARD, wait_until='domcontentloaded', timeout=120000)
+            except PlaywrightTimeoutError:
+                if login_wall(page.url):
+                    raise SmartBiddingLoginRequired('Smart Bidding canonical login required before the SMS report') from None
+                raise
+            request = await wait_for_report_request(page, future)
             headers = await request.all_headers()
             safe_headers = {k: v for k, v in headers.items() if k.lower() in {'authorization', 'content-type', 'origin', 'referer', 'user-agent'}}
             payload = {
@@ -147,6 +183,37 @@ def get_ssh_password():
     if proc.returncode != 0 or not password:
         raise RuntimeError('Could not resolve RunCloud SSH credential from 1Password')
     return password
+
+
+def readback_remote(target_date):
+    # SQL SELECT on the exact WordPress report partition; never stage a payload.
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', target_date):
+        raise ValueError('Invalid readback date')
+    php = r'''global $wpdb;
+        $table = $wpdb->prefix . 'mgs_quiz_sms_revenue';
+        $row = $wpdb->get_row($wpdb->prepare(
+            "SELECT COUNT(*) AS groups_count, COUNT(DISTINCT utm_campaign) AS unique_campaigns,
+                COALESCE(SUM(source_rows),0) AS source_rows, COALESCE(SUM(revenue_cents),0) AS revenue_cents,
+                COALESCE(SUM(net_revenue_cents),0) AS net_revenue_cents,
+                COALESCE(SUM(investment_cents),0) AS investment_cents, MAX(synced_at) AS newest_sync
+            FROM {$table} WHERE revenue_date=%s AND publisher=%s AND domain=%s", __SCOPE_ARGS__), ARRAY_A);
+        if (!is_array($row) || $wpdb->last_error) { exit(2); }
+        echo wp_json_encode($row), PHP_EOL;'''
+    # The three literals are pinned ASCII scope/date values, not SQL fragments.
+    php = php.replace('__SCOPE_ARGS__', ', '.join(json.dumps(x) for x in (target_date, PUBLISHER, DOMAIN)))
+    remote = f'sudo -u runcloud2 wp --path={REMOTE_WP} eval --skip-themes ' + shlex.quote(php)
+    env = dict(os.environ, SSHPASS=get_ssh_password())
+    run = subprocess.run([
+        'sshpass', '-e', 'ssh', '-o', 'PreferredAuthentications=password', '-o', 'PubkeyAuthentication=no',
+        '-o', 'StrictHostKeyChecking=yes', '-o', 'UserKnownHostsFile=/root/.ssh/known_hosts_mgs',
+        '-o', 'ConnectTimeout=12', f'{REMOTE_USER}@{REMOTE_HOST}', remote,
+    ], text=True, capture_output=True, env=env, timeout=30)
+    if run.returncode:
+        raise RuntimeError(f'WordPress revenue readback failed (SSH/WP-CLI exit {run.returncode})')
+    row = json.loads(run.stdout.strip().splitlines()[-1])
+    fields = ('unique_campaigns', 'source_rows', 'revenue_cents', 'net_revenue_cents', 'investment_cents')
+    return {'status': 'WORDPRESS_READBACK', 'target_date': target_date, 'publisher': PUBLISHER, 'domain': DOMAIN,
+            'groups': int(row['groups_count']), 'newest_sync': row['newest_sync'], **{key: int(row[key]) for key in fields}}
 
 
 def import_remote(payload):
@@ -216,6 +283,8 @@ def discord_alert(message):
 
 
 def is_retryable_error(exc):
+    if isinstance(exc, SmartBiddingLoginRequired):
+        return False
     if isinstance(exc, (TimeoutError, asyncio.TimeoutError, PlaywrightTimeoutError, subprocess.TimeoutExpired, ConnectionError)):
         return True
     text = str(exc).upper()
@@ -230,7 +299,9 @@ def parse_args():
     default_date = (datetime.now(SP).date() - timedelta(days=1)).isoformat()
     ap = argparse.ArgumentParser()
     ap.add_argument('--date', default=default_date, help='closed SB date YYYY-MM-DD; default yesterday in America/Sao_Paulo')
-    ap.add_argument('--fetch-only', action='store_true', help='fetch and validate without WordPress write')
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument('--fetch-only', action='store_true', help='fetch and validate without WordPress write')
+    mode.add_argument('--verify-wordpress', action='store_true', help='read exact WordPress date only; no browser or writes')
     ap.add_argument('--no-alert', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--defer-retryable-alert', action='store_true', help=argparse.SUPPRESS)
     return ap.parse_args()
@@ -240,6 +311,9 @@ def main():
     args = parse_args()
     try:
         datetime.strptime(args.date, '%Y-%m-%d')
+        if args.verify_wordpress:
+            print(json.dumps(readback_remote(args.date), ensure_ascii=False))
+            return 0
         rows = asyncio.run(fetch_day(args.date))
         payload = aggregate_rows(rows, args.date)
         if args.fetch_only:
@@ -254,7 +328,7 @@ def main():
         safe = f'{type(exc).__name__}: {error_text[-1000:]}'
         print(json.dumps({'status': 'SYNC_FAILED', 'target_date': args.date, 'retryable': retryable, 'error': safe}, ensure_ascii=False))
         alert_deferred = args.defer_retryable_alert and retryable
-        if not args.no_alert and not args.fetch_only and not alert_deferred:
+        if not args.no_alert and not args.fetch_only and not args.verify_wordpress and not alert_deferred:
             try:
                 discord_alert(safe)
             except Exception:
@@ -265,5 +339,5 @@ def main():
 if __name__ == '__main__':
     import sys
     from mgs_browser_budget import scheduled_browser_job
-    with scheduled_browser_job(__file__, enabled=not any(arg in ('-h', '--help') for arg in sys.argv[1:])):
+    with scheduled_browser_job(__file__, enabled=not any(arg in ('-h', '--help', '--verify-wordpress') for arg in sys.argv[1:])):
         raise SystemExit(main())

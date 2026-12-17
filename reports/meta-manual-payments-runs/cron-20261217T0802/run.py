@@ -156,10 +156,12 @@ elif sys.argv[1]=='worker':
   if chips:
    assert created and prior_query and len(chips)==1 and chips[0]['label']=='Clear Name contains '+prior_query,'unknown_filter_do_not_clear'
    result=call({'action':'click','element':chips[0]['index']});assert result.get('ok') is True and not result.get('code') and not result.get('error'),'filter_clear_failed'
-   for _ in range(4):
+   for _ in range(12):
     time.sleep(1);cap();gate()
-    if len(search())==1 and not any(e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ') for e in es):break
-   else:raise RuntimeError('owned_filter_clear_unconfirmed')
+    if len(search())==1 and any(e.get('role')=='DataItem' and ' ID: ' in e.get('label','') for e in es) and not any(e.get('label','').startswith('Clear Name contains ') for e in es):
+     time.sleep(1);cap();gate()
+     if len(search())==1 and any(e.get('role')=='DataItem' and ' ID: ' in e.get('label','') for e in es):break
+   else:raise RuntimeError('owned_filter_rerender_not_ready')
   t=lookup[aid];prior_query=t['name'];ss=search()'''
   assert src.count(anchor)==1;src=src.replace(anchor,replacement)
   if os.environ.get('MGS_OCCURRENCE_SEARCH')=='uia_owned':
