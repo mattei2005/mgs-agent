@@ -5965,12 +5965,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-1583166098084200629",
-      "next_step": "Validar e executar pelo engine central com QA e readback",
+      "next_step": "Apos aceite exato na origem ou politica ativa do recorte, vincular recibo ao mesmo pedido e terminar QA, ativacao central e SB sem recriar.",
       "objective": "Duplicar campanha 162 quatro vezes na Yolokfx Conta 01 G002 com inicio imediato",
-      "source": "discord:message:1583166098084200629",
-      "state": "preflight; duplicacao restrita a fonte viva da conta indicada",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583166098084200629/paused-feature-readback.json",
+      "state": "postprocess_pending; c182-c185 e 8 anuncios pausados. usd 100/dia cada, cost_cap usd 0.75, omissao exclusiva video_uncrop em 8/8. aceite anterior cobre ids antigos; pedido de dispensa futura confirmado em leitura, sem politica permanente ativa para esta origem/conta/recurso. nenhum write de ativacao ou sb.",
       "thread_id": "1557917403822956698",
-      "updated_at": "2026-12-17T16:57:56+00:00"
+      "updated_at": "2026-12-17T17:03:23+00:00"
     },
     {
       "agent": "ares",
@@ -10640,12 +10640,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-wigs-v4-1583166230896967885",
-      "next_step": "Analisar stems, renderizar alternativa e validar antes da entrega",
+      "next_step": "Concluir o arquivo e a entrega da mesma revisão, validar por readback e apresentar a análise",
       "objective": "Aprimorar áudio do Free Wigs do Nicolas e apresentar análise comparativa da V3 e revisão",
       "source": "discord:1582792518280417400:1583166230896967885",
-      "state": "em andamento: v3 e pedido autenticados na thread, revisão de áudio sem mudanças de imagem ou campanha",
+      "state": "v4 renderizada e validada; três frases intactas em mono, 240 quadros iguais à v3 e destino validado em dry-run",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-17T16:58:34+00:00"
+      "updated_at": "2026-12-17T17:06:09+00:00"
     },
     {
       "agent": "zeus",
@@ -14540,12 +14540,12 @@
     {
       "agent": "ares",
       "id": "shein-1583116719168163971",
-      "next_step": "Obter aceite específico do solicitante para a omissão; vincular à mesma origem e IDs, revalidar horário selado e retomar somente QA/ativação e cadastro SB pelo fluxo canônico",
-      "objective": "Duplicar campanha 049 da Mavroa Conta 03 G003 em três cópias com USD 100/dia cada e início em 17/12/2026 09:00 America/New_York",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583116719168163971/activation-feature-diff.json",
-      "state": "activation_pending: c051, c052 e c053 criadas e confirmadas paused; 6 anúncios, mídia verificada; ads_with_benefits ausente no retorno da meta em 3 de 6 anúncios, sem valor alterado observado; ativação e cadastro sb pendentes",
+      "next_step": "Obter autorização para manutenção técnica separada e validar o aceite por slot exato, sem afrouxar QA. Retomar mesmos IDs pelo fluxo canônico após readback, preservar horário original e concluir cadastro SB. Sem novo aceite comercial.",
+      "objective": "Duplicar a 049 em 051, 052 e 053 na Mavroa Conta 03; USD 100/dia cada; 17/12/2026 09:00 ET.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583116719168163971/feature-omission-decision-audit.json",
+      "state": "activation_pending: aceite de isliago confirmado em 1583167482989121588; meta confirma as mesmas 3 campanhas paused e 6 anúncios; omissão de ads_with_benefits somente nos 3 slots opt_in, demais preservam opt_out; validador compartilhado rejeita o recorte, zero write meta nesta retomada; sb pendente.",
       "thread_id": "1558127210966032385",
-      "updated_at": "2026-12-17T13:48:31+00:00"
+      "updated_at": "2026-12-17T17:06:01+00:00"
     },
     {
       "agent": "ares",
@@ -15519,5 +15519,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T16:58:34+00:00"
+  "updated_at": "2026-12-17T17:06:09+00:00"
 }
