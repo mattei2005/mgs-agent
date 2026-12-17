@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
 import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
+import mgs_sb_sms_revenue_continuity as sms_revenue
 from mgs_report_scheduler_health import WEEKLY, WEEKLY_SCRIPT, WEEKLY_BOT, weekly_receipt, weekly_slot
 
 
@@ -56,6 +57,8 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
+    if operation==sms_revenue.KEY or (alert_id or source.get('alert_id'))==sms_revenue.ALERT:
+        return sms_revenue.matches(source,observation,operation=operation,alert_id=alert_id)
     if operation==CPV13_RECOVERY:
         receipt=observation.get('receipt')
         return bool(source.get('contract_hash')==CPV13_CONTRACT and source.get('thread_id')==CPV13_ORIGIN
@@ -535,6 +538,13 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
 def build_prompt(row,mode,base=BASE):
     source=json.loads(row['source'])
     original=''
+    if row['key']==sms_revenue.KEY and row['source_key']==sms_revenue.SOURCE:
+        original=(f'Ocorrência congelada: receita SMS líquida {sms_revenue.DAY}, publisher {sms_revenue.PUBLISHER}, '
+                  f'WordPress {sms_revenue.DOMAIN}, alerta {sms_revenue.ALERT}. '
+                  'Autoridade do fluxo: Discord 1525642730141777960/1525643710254022747. '
+                  'Checkpoint em /root/.hermes/shared/automation-continuity/runs/' + sms_revenue.KEY + '/checkpoint.json. '
+                  'Nunca usar data relativa; se o resultado já existir, somente readback com --verify-wordpress. '
+                  'Para probe_only, exigir leitura autenticada desse mesmo relatório, data e publisher.')
     if source.get('kind')=='native' and source.get('profile') in ('zeus','atena','ares'):
         path=PROFILES/source['profile']/'cron/jobs.json'
         jobs=json.loads(path.read_text()).get('jobs',[])
@@ -756,6 +766,19 @@ def reconcile_cpv13_intraday(q, observations, get_message, *, active=original_ac
     observations[CPV13_SOURCE]={'status':'OK','verified':True,'target':CPV13_SOURCE,'at':now,'source':source,'receipt':receipt}
 
 
+def reconcile_sb_sms_revenue(q, observations, *, active=original_active, base=BASE, now=None, readback=sms_revenue.wordpress_readback):
+    row=q.get(sms_revenue.KEY)
+    now=time.time() if now is None else now
+    if (not row or row['source_key']!=sms_revenue.SOURCE or row['owner']
+            or row['state'] in ('running','blocked_decision','completed_validated','cancelled_owner')
+            or row['due']>now):return
+    source=json.loads(row['source']); source['continuity_key']=row['key']
+    evidence=sms_revenue.observation(source,base=base,active=active,now=now,readback=readback)
+    if evidence:
+        observations[sms_revenue.SOURCE]=evidence
+        q.observe(sms_revenue.SOURCE,'OK',evidence,now=now)
+
+
 def main(resolver):
     parser=argparse.ArgumentParser();parser.add_argument('--dry-run',action='store_true');parser.add_argument('--init',action='store_true');parser.add_argument('--limit',type=int,default=50);args=parser.parse_args()
     observations,inventory=collect()
@@ -841,6 +864,7 @@ def main(resolver):
             return message if status==200 else {}
         reconcile_shein_weekly(q,observations,weekly_message)
         reconcile_cpv13_intraday(q,observations,weekly_message)
+        reconcile_sb_sms_revenue(q,observations)
         from mgs_alert_transport import post_verified
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'dispatching'})
         drive(q,observations,run_worker,pc1_busy,original_active,lambda r,t:notify_result(q,r,t,post_verified),max_jobs=2)
