@@ -81535,6 +81535,59 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261216T2102/final-surface/probe.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1582946642301296764"
+    },
+    {
+      "id": "shein-1582991178616275107-reviewed-omission",
+      "agent": "ares",
+      "type": "shein_request_scoped_review",
+      "path": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582991178616275107/reviewed-feature-omissions.json",
+      "paths": [
+        "/root/mgs-agent/data/ares/meta-ads/policies/reviewed-copy-feature-omissions.json"
+      ],
+      "source_thread_id": "1557917403822956698",
+      "authority_message_id": "1582993142972547083",
+      "status": "completed_verified",
+      "purpose": "Aceite individual de video_uncrop não confirmado. Não modifica o comparador nem ativa dispensa permanente.",
+      "verification": {
+        "slots": 4,
+        "campaigns": [
+          "165",
+          "166"
+        ],
+        "campaign_replay": false,
+        "key_values_gam_ok": 2,
+        "approval_receipt_digest": "5b5b6c041fb73f9f8be25b337dd40d49ab8040291491a6cc8b0513b63870bc03"
+      },
+      "knowledge_candidate": "KCI-007974db78685740",
+      "updated_at": "2026-12-17T05:34:50.193568+00:00"
+    },
+    {
+      "id": "shein-1582994669376114721-reviewed-omission",
+      "agent": "ares",
+      "type": "shein_request_scoped_review",
+      "path": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1582994669376114721/reviewed-feature-omissions.json",
+      "paths": [
+        "/root/mgs-agent/data/ares/meta-ads/policies/reviewed-copy-feature-omissions.json"
+      ],
+      "source_thread_id": "1557917403822956698",
+      "authority_message_id": "1582995597906935925",
+      "status": "completed_verified",
+      "purpose": "Aceite individual de video_uncrop não confirmado. Não modifica o comparador nem ativa dispensa permanente.",
+      "verification": {
+        "slots": 4,
+        "campaigns": [
+          "167",
+          "168"
+        ],
+        "campaign_replay": false,
+        "key_values_gam_ok": 2,
+        "approval_receipt_digest": "3e6abe407675d9042b72d3733ddba8f8e22b38bb357ed18ede4d4697de192a33",
+        "ad_effective_status": {
+          "ACTIVE": 3,
+          "PENDING_REVIEW": 1
+        }
+      },
+      "updated_at": "2026-12-17T05:42:46.269547+00:00"
     }
   ],
   "profile_skill_references": [
