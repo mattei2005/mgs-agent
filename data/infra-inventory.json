@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-17T20:56:28.442065+00:00",
+    "updated_at": "2026-12-17T21:43:21.491496+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1193,16 +1193,20 @@
       "id": "finance-november-reference-1583228897514749974",
       "type": "finance-source-registration",
       "agent": "zeus",
-      "authority_message_ids": ["1583228858847596658", "1583228897514749974"],
+      "authority_message_ids": [
+        "1583228858847596658",
+        "1583228897514749974"
+      ],
       "path": "docs/finance-monthly-closing-reference-sheets.md",
       "source_spreadsheet_id": "1_CujU1xmZDeBbFhM-ekesEmOkGje30lbJAzHJlv1_T4",
       "source_gid": "869925501",
       "period": "2026-11",
       "scope": "Facebook and Google Ads expense reconciliation",
-      "status": "reviewed_waiting_facebook_correction_approval",
+      "status": "spend_phase_completed_validated",
       "audit_evidence": "apps/finance-system/private/november-spend-review-1583228897514749974/",
       "report": "reports/finance-november-spend-review-1583228897514749974.md",
-      "validation": "SA Drive/Sheets200 after owner share; 50 FB+2 Google accounts freshly queried. FB delta+USD48.92; Google BRL0.03 display rounding only. Source reread identical. API/manager/DOM checks PASS. No financial or source writes."
+      "validation": "Owner-authorized Facebook correction applied:USD674318.16,delta48.92. Google preserved. Exact account/day/month readback, backup/restore, replay and API/DOM passed. No revenue phase started.",
+      "final_report": "reports/finance-november-facebook-complete-1583233140846104577.md"
     },
     {
       "id": "sb-recovery-1583187076784988284",
@@ -81888,6 +81892,40 @@
         "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/revenue-manager-attribution-and-sequential-daily-flow.md": "85f50bec7a525265e24b7899289276a5859aad5f9644f0ab4a286f1fac573846"
       },
       "report": "reports/finance-eggbev-retro-1583223720795709662.md"
+    },
+    {
+      "id": "finance-november-facebook-1583233140846104577",
+      "agent": "zeus",
+      "type": "financial-closing-data-correction",
+      "updated_at": "2026-12-17T21:43:21.491496+00:00",
+      "authority_message_id": "1583233140846104577",
+      "source_thread_id": "1545426987756298340",
+      "period": "2026-11",
+      "status": "completed_validated",
+      "scope": "Facebook +USD48.92; Google/receipts/other periods preserved",
+      "facebook_after": "674318.16",
+      "changed_records": 52,
+      "changed_accounts": 32,
+      "account_day_controls": 1500,
+      "audit_id": 10144,
+      "workspace_revision": 1840,
+      "spend_revision": 33,
+      "evidence": "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577",
+      "report": "reports/finance-november-facebook-complete-1583233140846104577.md",
+      "backup": "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577/backup-receipt.json",
+      "recovery_ids": [
+        "recovery-fbclose-1583233140846104577",
+        "recovery-fbclose-1583233140846104577-spend"
+      ],
+      "hashes": {
+        "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577/apply-plan.json": "9f86dad7ff618e932b5610398b03d797cd25113225de971f18787f8555ea29d5",
+        "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577/runner.mjs": "780a4c2e5b1ecac5f43287c5b0383b96b215e35353f8c75f89ff55257e6ec6b6",
+        "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577/run.py": "7a9c2f8679e932306ecbf519803c00fe3789426fac15c6c738626171de99ae16",
+        "/root/mgs-agent/apps/finance-system/private/november-fbclose-1583233140846104577/independent-readback.json": "3cefc89dc27ac82597f81a311df91721304611f0ee2e49bb54f2e5fcce22fb6c",
+        "/root/mgs-agent/docs/finance-monthly-closing-reference-sheets.md": "72372215c72c6243f927e747afb65de005e81ed840926bc55e0fe14b02a11bb9",
+        "/root/mgs-agent/reports/finance-november-facebook-complete-1583233140846104577.md": "237b4b41c7b894353348b42ced5b7cf55d79bd130fad55328edbafc77f957a70",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/adops-monthly-source-reconciliation.md": "68a2ddee82a816ea864d107d452660f610761977f42db3d40f5a31546a82b084"
+      }
     }
   ],
   "profile_skill_references": [

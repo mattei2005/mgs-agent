@@ -8647,12 +8647,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-NOVEMBER-EXPENSES-1583228897514749974",
-      "next_step": "Autoridade1583233140846104577 confirmada. Revalidar fonte,IDs e baseline; passar planSpend; backup/ensaio; transação workspace+ledger deimportação; replay e readback decontas/gestores/API/DOM. Fonte somente leitura; Google preservado conforme proposta aceita.",
-      "objective": "Aplicar correção aprovada Facebook novembro+USD48.92 em52conta/dia de32contas; preservar Google e receitas",
-      "source": "reports/finance-november-spend-review-1583228897514749974.md",
-      "state": "in_progress",
+      "next_step": "Etapa de gastos encerrada:FacebookUSD674318.16 igual àplanilha;Googlepreservado na precisãoAPI conforme proposta aceita.52alvos/50contas/1500controles conferidos;workspace1840/import33,audit10144;replay no-op e API/DOM PASS. Não repetir importação. Receitas fora desta etapa, dependem do próximo escopo de Rodolfo.",
+      "objective": "Conferir gastos novembro e aplicar correção Facebook+USD48.92 autorizada; Google e receitas preservados",
+      "source": "reports/finance-november-facebook-complete-1583233140846104577.md",
+      "state": "completed_validated",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-17T21:23:42+00:00"
+      "updated_at": "2026-12-17T21:42:38+00:00"
     },
     {
       "agent": "zeus",
@@ -15629,5 +15629,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T21:23:42+00:00"
+  "updated_at": "2026-12-17T21:42:38+00:00"
 }
