@@ -57,22 +57,47 @@ def _reviewable_opt_in(key, value):
     })
 
 
+def _omission_keys(keys):
+    return (isinstance(keys, list) and bool(keys)
+            and all(isinstance(k, str) and k and k != 'image_background_gen' for k in keys)
+            and len(set(keys)) == len(keys))
+
+
+def _validate_enrollments(receipt, state):
+    accepted = receipt['accepted_omissions']
+    if receipt['schema_version'] == 1:
+        if not _omission_keys(accepted):
+            raise ValueError('review omissions must be exact distinct non-background fields')
+        ads = [(ad, accepted) for c in state['manifest']['campaigns'] for ad in c['ads']]
+    else:
+        if (state['manifest'].get('operation') != 'SHEIN-US-DIRECT'
+                or not isinstance(accepted, dict) or not accepted
+                or not all(_omission_keys(keys) for keys in accepted.values())):
+            raise ValueError('review omissions must be bound to exact SHEIN ad slots')
+        slots = {slot['ad_id']: slot for slot in receipt['binding']['slots']}
+        if set(accepted) - set(slots):
+            raise ValueError('review omission slot is not bound')
+        source_specs = {(c['idempotency_key'], ad['source_ad_id']): ad
+                        for c in state['manifest']['campaigns'] for ad in c['ads']}
+        ads = [(source_specs[(slots[aid]['key'], slots[aid]['source_ad_id'])], keys)
+               for aid, keys in accepted.items()]
+    for ad, keys in ads:
+        f = ad['creative_payload'].get('degrees_of_freedom_spec', {}).get('creative_features_spec', {})
+        if any(not _reviewable_opt_in(k, f.get(k)) for k in keys):
+            raise ValueError('review source enrollment scope changed')
+
+
 def validate(receipt,state,checkpoint,*,get_message):
     index=json.loads(POLICY_INDEX.read_text()).get('requests',{})
     grant=index.get(state['request']['request_id']) or {}
     if (grant.get('receipt_digest')!=content_digest(receipt) or grant.get('approval_id')!=receipt.get('approval_id')
             or grant.get('account_id')!=checkpoint.get('account_id') or grant.get('approved_by')!=receipt.get('approved_by')):
         raise ValueError('review receipt not registered for this exact request/account/approval')
-    if set(receipt)!={'schema_version','binding','accepted_omissions','prompt_id','approval_id','prompt_digest','approval_digest','approved_by','origin_id'} or receipt['schema_version']!=1:
+    if (set(receipt)!={'schema_version','binding','accepted_omissions','prompt_id','approval_id','prompt_digest','approval_digest','approved_by','origin_id'}
+            or type(receipt['schema_version']) is not int or receipt['schema_version'] not in {1, 2}):
         raise ValueError('review receipt fields invalid')
     if receipt['binding']!=binding(state,checkpoint):raise ValueError('review request/seals/IDs/source/clock changed')
-    keys=receipt['accepted_omissions']
-    if not isinstance(keys,list) or not keys or len(set(keys))!=len(keys) or 'image_background_gen' in keys:
-        raise ValueError('review omissions must be exact distinct non-background fields')
-    for c in state['manifest']['campaigns']:
-        for ad in c['ads']:
-            f=ad['creative_payload'].get('degrees_of_freedom_spec',{}).get('creative_features_spec',{})
-            if any(not _reviewable_opt_in(k, f.get(k)) for k in keys):raise ValueError('review source enrollment scope changed')
+    _validate_enrollments(receipt, state)
     origin=state['request']['source_thread_id']
     if receipt['origin_id']!=origin:raise ValueError('review exact origin required')
     if receipt['approved_by']!='344196393512075265':
@@ -128,7 +153,9 @@ def expected_degrees(actual,expected):
     if len(matches)!=1:raise ValueError('review creative/payload not in approved existing slots')
     desired=copy.deepcopy(expected.get('degrees_of_freedom_spec') or {})
     observed=(actual.get('degrees_of_freedom_spec') or {}).get('creative_features_spec') or {}
-    wanted=desired.get('creative_features_spec') or {};accepted=set(receipt['accepted_omissions'])
+    wanted=desired.get('creative_features_spec') or {}
+    omissions=receipt['accepted_omissions']
+    accepted=set(omissions if receipt['schema_version']==1 else omissions.get(matches[0]['ad_id'], ()))
     missing=set(wanted)-set(observed)
     if missing and missing!=accepted:raise ValueError('review omission set changed')
     for key in missing:

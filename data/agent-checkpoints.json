@@ -7085,12 +7085,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Última leitura: GAM 3 de 19 em simulação; Meta 3 fechamentos válidos sem retry; Financeiro 6 novos QA preservados, com encerramento da entrega e sem processo observado, mas falta recibo por ambiente; Atena 0 novo clone no recorte. Fechar prova por item, integração e rollback antes de um único gate. GAM isolado segue suspenso; não reabrir lotes. Nada a confirmar ou executar do lado do Rodolfo agora.",
-      "objective": "Concluir saneamento cumulativo antes de configurar prevenção automática",
+      "next_step": "Autoridade 1583171304666833068: trabalhar sem pedido de retomada. Testar prova no produtor e organizar continuação executável; nenhum descarte ou alteração de produção antes de escopo congelado e confirmação crítica.",
+      "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
       "source": "reports/storage-consolidated-readback-1583164756703842327.md",
-      "state": "multi_producer_preview_validated_native_integration_pending",
+      "state": "multi_producer_native_proof_preparation_in_progress",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-17T16:56:39+00:00"
+      "updated_at": "2026-12-17T17:20:17+00:00"
     },
     {
       "agent": "zeus",
@@ -14540,12 +14540,12 @@
     {
       "agent": "ares",
       "id": "shein-1583116719168163971",
-      "next_step": "Obter autorização para manutenção técnica separada e validar o aceite por slot exato, sem afrouxar QA. Retomar mesmos IDs pelo fluxo canônico após readback, preservar horário original e concluir cadastro SB. Sem novo aceite comercial.",
+      "next_step": "Nenhuma operação pendente. Não repetir criação/ativação/cadastro.",
       "objective": "Duplicar a 049 em 051, 052 e 053 na Mavroa Conta 03; USD 100/dia cada; 17/12/2026 09:00 ET.",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583116719168163971/feature-omission-decision-audit.json",
-      "state": "activation_pending: aceite de isliago confirmado em 1583167482989121588; meta confirma as mesmas 3 campanhas paused e 6 anúncios; omissão de ads_with_benefits somente nos 3 slots opt_in, demais preservam opt_out; validador compartilhado rejeita o recorte, zero write meta nesta retomada; sb pendente.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583116719168163971/sb-key-values-receipt.json",
+      "state": "complete: 051/052/053 e seis anúncios efetivamente active no get de 12:20 et; mesmos ids, qa/render e utm comparados; usd 300/dia no lote, cost cap usd 1,10. 09:00 et mantido como horário configurado, ativação confirmada depois. aceite em três anúncios; sb confirmou as duas chaves e gam, sem reconferência independente.",
       "thread_id": "1558127210966032385",
-      "updated_at": "2026-12-17T17:06:01+00:00"
+      "updated_at": "2026-12-17T17:21:29+00:00"
     },
     {
       "agent": "ares",
@@ -14556,6 +14556,16 @@
       "state": "completo: 10 campanhas 403–412 active, 18 anúncios habilitados, 12 efetivos active, 4 em análise, 2 em processamento. meta confirmou início 17/12 12:00 et e us$300/dia no lote. smart bidding confirmou ambas as chaves (10 valores cada) com gaminsert ok.",
       "thread_id": "1558134300325716050",
       "updated_at": "2026-12-17T16:50:29+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1583170575646461983",
+      "next_step": "Aguardar aceite explicitamente limitado aos três anúncios com omissão de comentários isolada; validar receipt por slot e retomar o mesmo request sem recriar, com QA/readback Meta e cadastro SB.",
+      "objective": "Duplicar a campanha 157 em 3 cópias na Yolokfx Conta 06 G003, USD 100/dia cada, 18/12/2026 00:00 America/New_York",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583170575646461983/paused-readback-feature-diff.json",
+      "state": "postprocess_pending: 171, 172, 173 confirmadas paused; seis anúncios e qa renderizado preservados. api omite inline_comment nos seis e video_uncrop em três; o par está coberto pela política, mas inline_comment sozinho em três slots não está.",
+      "thread_id": "1558127055282110526",
+      "updated_at": "2026-12-17T17:21:06+00:00"
     },
     {
       "agent": "ares",
@@ -15519,5 +15529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T17:11:09+00:00"
+  "updated_at": "2026-12-17T17:21:29+00:00"
 }

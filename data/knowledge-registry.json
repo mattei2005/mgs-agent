@@ -16952,6 +16952,23 @@
       "updated_at": "2026-10-13T14:28:49+00:00"
     },
     {
+      "canonical_key": "ares.shein.reviewed-copy-omissions-maintenance",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-17",
+      "id": "ares-shein-reviewed-copy-omissions-maintenance",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN: correção técnica do aceite de omissões por anúncio",
+      "updated_at": "2026-12-17T17:16:19+00:00"
+    },
+    {
       "canonical_key": "ares.shein.reviewed-device-004-005",
       "canonical_source": "scripts/ares_campaign_v3/shein_reviewed_targeting.py",
       "consumers": [
@@ -19880,5 +19897,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-16T20:53:04+00:00"
+  "updated_at": "2026-12-17T17:16:19+00:00"
 }

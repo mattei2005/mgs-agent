@@ -1,5 +1,5 @@
 """Offline tests: exact two approved reviews, no Meta or Discord network."""
-import copy,json,unittest
+import copy,json,tempfile,unittest
 from pathlib import Path
 from unittest.mock import patch
 from ares_campaign_v3 import reviewed_copy_omissions as r
@@ -81,4 +81,34 @@ class ReviewedCopyOmissionsTests(unittest.TestCase):
   with self.assertRaises(ValueError):r.validate(changed,s,cp,get_message=self.get(msgs))
   changed=copy.deepcopy(s);changed['request']['request_id']='another-request'
   with self.assertRaises(ValueError):r.validate(receipt,changed,cp,get_message=self.get(msgs))
+ def test_v2_mixed_enrollments_allow_only_named_ad_ids(self):
+  receipt,s,cp,msgs=self.fixture()
+  key='ads_with_benefits'
+  slots=r.binding(s,cp)['slots']; waived,strict=slots[:2]
+  def spec(slot):
+   return next(a['creative_payload'] for c in s['manifest']['campaigns'] if c['idempotency_key']==slot['key'] for a in c['ads'] if a['source_ad_id']==slot['source_ad_id'])
+  for slot,choice in [(waived,'OPT_IN'),(strict,'OPT_OUT')]:
+   spec(slot)['degrees_of_freedom_spec']['creative_features_spec'][key]={'enroll_status':choice}
+  receipt.update(schema_version=2,binding=r.binding(s,cp),accepted_omissions={waived['ad_id']:[key]})
+  with tempfile.TemporaryDirectory() as tmp:
+   index=Path(tmp)/'index.json'
+   def validate(receipt):
+    index.write_text(json.dumps({'requests':{s['request']['request_id']:{'receipt_digest':content_digest(receipt),'approval_id':receipt['approval_id'],'account_id':cp['account_id'],'approved_by':receipt['approved_by']}}}))
+    with patch.object(r,'POLICY_INDEX',index):return r.validate(receipt,s,cp,get_message=self.get(msgs))
+   proof=validate(receipt); self.assertTrue(proof['verified'])
+   for bad_map in ({'foreign':[key]},{strict['ad_id']:[key]},{waived['ad_id']:[key,key]},{waived['ad_id']:['image_background_gen']},{waived['ad_id']:[]}):
+    with self.subTest(map=bad_map),self.assertRaises(ValueError):validate({**receipt,'accepted_omissions':bad_map})
+  marker=r.CURRENT.set(proof)
+  try:
+   for slot in (waived,strict):
+    expected=effective(spec(slot)); actual={**copy.deepcopy(expected),'id':slot['creative_id']}
+    verify_creative(actual,expected)
+    features=actual['degrees_of_freedom_spec']['creative_features_spec']; features.pop(key)
+    if slot==strict:
+     with self.assertRaises(ValueError):verify_creative(actual,expected)
+    else:
+     verify_creative(actual,expected)
+     features[key]={'enroll_status':'OPT_OUT'}
+     with self.assertRaises(ValueError):verify_creative(actual,expected)
+  finally:r.CURRENT.reset(marker)
 if __name__=='__main__':unittest.main()
