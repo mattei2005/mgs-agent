@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261216T2102/verify.py", line 51, in <module>
+    assert len(clean)==len(h_batches)+len(prior) and all(load(p)=={'closed_only_own_tab':True,'preserved_count':len(orig)} for p in clean)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
