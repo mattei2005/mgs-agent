@@ -14579,6 +14579,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583178275499282503",
+      "next_step": "Nenhum write pendente; acompanhar revisão e entrega pela Meta quando solicitado",
+      "objective": "Duplicar 044 cinco vezes com início imediato na Mavroa Conta 04",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583178275499282503/sb-keyvalues-receipt.json",
+      "state": "meta e sb concluídas para 103, 104, 105, 106, 107; estados efetivos conferidos: {'active': 2, 'pending_review': 4, 'in_process': 4}; veiculação não verificada",
+      "thread_id": "1558131644135637163",
+      "updated_at": "2026-12-17T17:52:38+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -14696,6 +14706,16 @@
       "state": "complete_get_verified_and_reconciled; 7 intradays, 7 resumos; 17/12/2026 09:52 est usd; zero alterações meta ou agenda",
       "thread_id": "1567162580273729629",
       "updated_at": "2026-12-17T14:56:11+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-intraday-g006-1583178345552814254",
+      "next_step": "Concluído; não reenviar. Boostingecon e Escalatepower sem atividade. Atraso GAM/SB n/d em Boostingecon e 44–47 min nas demais.",
+      "objective": "Sete Intradays SHEIN G006 e resumo financeiro em cada thread, sem alterações",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1583178345552814254/final-reconciliation.json",
+      "state": "complete_get_verified_and_reconciled; 7 intradays, 7 resumos; 17/12/2026 12:46 est usd; zero alterações meta ou agenda",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-17T17:50:34+00:00"
     },
     {
       "agent": "zeus",
@@ -15539,5 +15559,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-17T17:41:02+00:00"
+  "updated_at": "2026-12-17T17:52:38+00:00"
 }
