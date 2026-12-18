@@ -3743,12 +3743,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583554860731605173",
-      "next_step": "Corrigir só classificação dos quatro assets com lock e audit; prepare-media, dry-run, verificação por slot, execute e readback.",
-      "objective": "Duplicar 2x a fonte 144, Yolokfx 08, USD 35/dia por cópia e COCAP USD 0,90; quatro vídeos Plasma Globe em dois grupos; início 18/12 14:00 Nova York conforme edição autenticada",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583554860731605173/request.json",
-      "state": "intake original congelado; quatro vídeos únicos na pasta e linhagens/recibos confirmados. vertical ausente no inventário, hashes e metadata validados. aguardando lock para conciliar somente vertical; não preparado ou criado.",
+      "next_step": "Não repetir criação, mídia, ativação ou POST na SB. Consultar entrega por Insights apenas se solicitada.",
+      "objective": "Duplicar 2x a fonte 144, Yolokfx 08, USD 35/dia por cópia e COCAP USD 0,90, Plasma Globe 001–004",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583554860731605173/sb-key-values-receipt.json",
+      "state": "concluído: 247/248 e 4 anúncios verificados, active configurado; início 18/12 14h nova york conforme edição de nicolas. qa renderizado 4/4; scope, ids de criação, pós-processamento e valores preservados; sb retornou 201/gam ok para ambas as chaves. entrega não medida.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T18:45:31+00:00"
+      "updated_at": "2026-12-18T18:55:39+00:00"
     },
     {
       "agent": "ares",
@@ -15909,5 +15909,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:45:31+00:00"
+  "updated_at": "2026-12-18T18:55:39+00:00"
 }
