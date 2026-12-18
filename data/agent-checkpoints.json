@@ -2632,6 +2632,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1583514366920228865",
+      "next_step": "Nenhuma pendência; não reenviar",
+      "objective": "Entregar sete Intradays SHEIN G006 atualizados, com resumo financeiro ao final de cada um, sem alteração de campanhas ou agenda",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1583514366920228865/final-reconciliation.json",
+      "state": "concluído: sete relatórios e sete resumos verificados no discord; 100 campanhas no recorte das 11:01–11:02 est; evidência arquivada; zero writes meta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-18T16:05:31+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -14840,12 +14850,12 @@
     {
       "agent": "ares",
       "id": "shein-1583489293647872021",
-      "next_step": "Aceite dos dois deltas de público somente para os IDs deste recibo, seguido de QA e ativação dos mesmos IDs.",
-      "objective": "Duplicar campanha 005 em Vizioid Conta 06 G006 conforme mensagem 1583489293647872021",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583489293647872021/targeting-readback-pending-review.json",
-      "state": "aguardando revisão de público: 023, 024, 025, 026, 027 pausadas; 10 anúncios; usd 35/dia por campanha; início configurado 18/12/2026 10:00 est; device=1 omitido e user_age_unknown false→true nos cinco conjuntos",
+      "next_step": "Nenhum write pendente; entrega não aferida neste pedido. Recibo preserva aprovação e provas Meta/SB.",
+      "objective": "Duplicar campanha 005 em Vizioid Conta 06 G006",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583489293647872021/operator-completion.json",
+      "state": "concluído: 023, 024, 025, 026, 027 ativas; 10 anúncios ativos com qa; mesmos ids; início configurado 10:00 est e ativação confirmada depois; utms confirmadas pelo serviço sb/gam",
       "thread_id": "1558134653242703935",
-      "updated_at": "2026-12-18T14:27:00+00:00"
+      "updated_at": "2026-12-18T16:08:46+00:00"
     },
     {
       "agent": "ares",
@@ -15849,5 +15859,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T15:23:44+00:00"
+  "updated_at": "2026-12-18T16:08:46+00:00"
 }
