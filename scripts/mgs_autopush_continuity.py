@@ -19,12 +19,24 @@ BASE = Path('/root/mgs-agent')
 INDEX_KEY = '3e1e5a580dd9f2151ef142e8'
 INDEX_ALERT = '1572894488660017277'
 DECEMBER_08_INDEX_ALERT = '1580047874794983435'
+DECEMBER_18_INDEX_ALERT = '1583573603423752263'
 INDEX_RECOVERIES = {
     INDEX_KEY: INDEX_ALERT,
     '5372f4df6089c7f3c6810be5': '1573981654010036305',
     '86efe843bbb6734a0efbc5b4': '1574619607724072962',
     'ae6dff3c0d514b3f8976d1a2': '1575450070235619379',
     '035b519109b680bfbc526681': DECEMBER_08_INDEX_ALERT,
+    'e7b7e1e2bd5db78dfd727dd6': DECEMBER_18_INDEX_ALERT,
+}
+INDEX_FAILURE_BOUNDS = {
+    DECEMBER_08_INDEX_ALERT: (
+        '[2026-12-08 21:25:50] Flush do auto-commit: ',
+        '[2026-12-08 21:26:03] ERRO no commit (talvez nada novo)',
+    ),
+    DECEMBER_18_INDEX_ALERT: (
+        '[2026-12-18 14:54:45] Flush do auto-commit: ',
+        '[2026-12-18 14:54:47] ERRO no commit: staging falhou; lote preservado para retry',
+    ),
 }
 
 
@@ -96,13 +108,12 @@ def observation(base=BASE, root=ROOT, queue_path=DB, reader=None, now=None):
 
 def index_lock_failure_matches(log, alert_id):
     lock_error = "Unable to create '/root/mgs-agent/.git/index.lock': File exists."
-    if alert_id != DECEMBER_08_INDEX_ALERT:
+    if alert_id not in INDEX_FAILURE_BOUNDS:
         return lock_error in log
-    start = '[2026-12-08 21:25:50] Flush do auto-commit: '
-    end = '[2026-12-08 21:26:03] ERRO no commit (talvez nada novo)'
+    start, end = INDEX_FAILURE_BOUNDS[alert_id]
     before, ended, _ = log.partition(end)
     _, started, incident = before.rpartition(start)
-    return bool(started and ended and lock_error in incident)
+    return bool(started and ended and 'Flush do auto-commit:' not in incident and lock_error in incident)
 
 
 def index_lock_live_check(base, receipt):

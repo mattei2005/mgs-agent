@@ -1,0 +1,49 @@
+{
+  "operation_key": "f445c773f0d3a42db522b26d",
+  "mode": "probe_only",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-18T14:02:00-05:00",
+  "captured_at": "2026-12-18T14:51:11.511302-05:00",
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "supervisor_claim_owner": "supervisor:379719",
+  "native_fire_claim_present": false,
+  "financial_writer_lock_present": false,
+  "pc1_lease_free_before_and_after_capture": true,
+  "surface": {
+    "chrome_profile_rodolfo_in_ax": true,
+    "pid": 17252,
+    "window_id": 197698,
+    "host": "business.facebook.com",
+    "path": "/latest/billing_hub/accounts/",
+    "business_id": "155263197283282",
+    "header": "Outstanding balance",
+    "challenge_visible_in_existing_tab": false,
+    "native_auth_dialog_observed": false,
+    "navigation_performed": false,
+    "fresh_authenticated_load_proved": false
+  },
+  "evidence": {
+    "capture_path_ephemeral": "/root/.hermes/profiles/zeus/cache/scratch/meta1402-probe-e3o82kfd/accounts.png",
+    "capture_sha256": "1a231e64621770c5a958840d097b45ba892c6411280f59f2371be966a234af3c",
+    "baseline_path_relative_to_run": "surface.png",
+    "baseline_sha256": "d4a896d2197fd917bd436f7e9f1612013e752e3014a7f079c0efdf4c222c9c27",
+    "changed_pixels": 27,
+    "changed_pixels_bbox_exclusive": [1995, 66, 2000, 73],
+    "image_rows_y100_to_bottom_identical": true,
+    "prior_passkey_evidence_relative_to_run": "auth-visual.json"
+  },
+  "pending": {
+    "checkpoint_relative_to_run": "partial-financial-validation.json",
+    "h_count": 39,
+    "d_count": 3,
+    "both_id_sets_match_checkpoint_and_queue": true
+  },
+  "delivery": {
+    "original_notice_thread_id": "1563926766286803004",
+    "original_notice_message_id": "1583561357759090861",
+    "get_readback_verified": true,
+    "duplicate_sent": false
+  },
+  "auth_ready": false,
+  "next_gate": "Confirmar carregamento novo de Accounts da mesma BM no Chrome Rodolfo/PC1, sem desafio após eventual passkey humana."
+}
