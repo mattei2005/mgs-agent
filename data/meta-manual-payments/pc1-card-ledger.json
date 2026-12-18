@@ -233,10 +233,16 @@
       "account_id": "1543098427832443",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-17T08:28:49.273623-05:00",
-      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T0802/d/1543098427832443/verified-1543098427832443.png",
-      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T0802/d/1543098427832443/verified-activity-receipt.json",
+      "read_at": "2026-12-17T21:22:33.066016-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T2102/d/1543098427832443/verified-1543098427832443.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261217T2102/d/1543098427832443/verified-activity-receipt.json",
       "rows": [
+        {
+          "date": "Dec 17, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 17, 2026",
           "method": "Ad credit",
@@ -257,9 +263,9 @@
         }
       ],
       "latest_card": {
-        "date": "Dec 15, 2026",
+        "date": "Dec 17, 2026",
         "method": "American Express ···· 4173",
-        "amount": "621.28",
+        "amount": "2000.00",
         "status": "Paid"
       },
       "status": "verified_card",
