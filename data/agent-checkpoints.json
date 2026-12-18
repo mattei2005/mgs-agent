@@ -11029,13 +11029,23 @@
     },
     {
       "agent": "ares",
-      "id": "ares-plasma-real-footage-1583491979894071489",
-      "next_step": "Inspecionar timecodes e textos/atribuição originais, montar cada fonte, validar balanço, sincronização e recortes. Entregar na thread.",
-      "objective": "Editar cinco vídeos reais enviados pelo Nicolas, aplicando áudio e textos G-D-M-R-Q-C; sem recriação visual ou vídeo gerado.",
-      "source": "discord:1582792518280417400#1583491979894071489; lote 1583389529837011026",
-      "state": "em andamento: correção explícita de escopo; usar o lote original de cinco vídeos, preservar cada arquivo e separar a referência de estilo da library. prévia de revisão, sem inferir licença de veiculação.",
+      "id": "ares-plasma-free-1583495892730777794",
+      "next_step": "Reutilizar cortes e stems aprovados, trocar apenas falas e textos necessários, comparar o render e a faixa de áudio, validar os cinco arquivos e enviar as prévias.",
+      "objective": "Revisar áudio e overlays das cinco prévias reais: oferta gratuita informada no briefing, elegibilidade sem recebimento garantido, sem menções a custos nem falso depoimento; separar selo interno de crédito original.",
+      "source": "discord:1582792518280417400#1583495892730777794; checkpoint ares-plasma-real-footage-1583491979894071489",
+      "state": "em revisão: cinco versões-base verificadas. a gratuidade é a informação do briefing do gestor, não verificação de termos comerciais ou direitos. manter como prévias e usar linguagem de elegibilidade.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-18T14:32:03+00:00"
+      "updated_at": "2026-12-18T14:48:24+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-plasma-real-footage-1583491979894071489",
+      "next_step": "Entregar as cinco prévias na thread. Antes de versão comercial, validar direitos, SKU e termos.",
+      "objective": "Editar cinco vídeos reais enviados pelo Nicolas, aplicando áudio e textos G-D-M-R-Q-C; sem recriação visual ou vídeo gerado.",
+      "source": "/root/.hermes/profiles/ares/work/shein-real-1583491979894071489/manifest.json",
+      "state": "edição concluída como prévia: cinco fontes originais do lote, cinco mp4 distintos de 15 s; hashes dos originais preservados, locução en-us verificada, recorte central 4:5 e 9:16 revisados, clean=true. sem quadros gerados, upload ao drive ou execução de campanha.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-18T14:41:33+00:00"
     },
     {
       "agent": "ares",
@@ -15809,5 +15819,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:32:03+00:00"
+  "updated_at": "2026-12-18T14:48:24+00:00"
 }

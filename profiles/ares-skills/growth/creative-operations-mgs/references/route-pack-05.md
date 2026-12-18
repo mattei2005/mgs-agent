@@ -68,7 +68,7 @@ Compare o SHA-256 de cada anexo com os demais e com o **RAW** do recibo/manifest
 
 ### Variação de vídeo não é só legenda/overlay
 
-Quando o pedido for “faça uma variação desse criativo/vídeo”, trate como recriação criativa, não como edição superficial, salvo se o usuário pedir explicitamente apenas trocar legenda/copy no mesmo vídeo.
+Quando o pedido for “faça uma variação desse criativo/vídeo”, trate como recriação criativa, não como edição superficial, **salvo quando o solicitante pedir para usar os próprios vídeos enviados e aplicar locução, textos, cortes ou trilha**. Nesse caso, parta dos takes reais, sem substituir o visual por cenas geradas; siga `references/video-copy-variation-from-existing-asset.md` e não tire licença comercial do simples envio.
 
 ```text
 Pedido/sinal do usuário                         Interpretação operacional
