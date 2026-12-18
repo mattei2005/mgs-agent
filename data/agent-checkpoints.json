@@ -3712,6 +3712,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-1583385448670175263",
+      "next_step": "Reconciliar o guard com os IDs já excluídos da coorte histórica 206–215 sem restaurar nem editar campanhas/anúncios. Após admissão suportada, seguir 036, 144, 139, 083, 115 e 096 com QA e readback por linha; manter início humano original no histórico.",
+      "objective": "Yolokfx 08 G006: 18 duplicações em seis fontes, USD 55/dia por cópia e início 18/12/2026 03:30 ET",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/batch-coordination-block.json",
+      "state": "waiting_historical_coordination_before_meta_write",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-18T07:39:19+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-ALL36-BU-CONFIRMATION-1561845294080204821",
       "next_step": "Proximos relatorios com novos snapshots usam B.U.%; manter demais colunas e preferencias existentes. Nenhum envio em lote solicitado",
       "objective": "Aplicar B.U.% como padrao nas36contas SHEIN apos OK de Rodolfo",
@@ -14730,12 +14740,12 @@
     {
       "agent": "ares",
       "id": "shein-1583378330856595589",
-      "next_step": "Concluir 86 e 242, validar o horário real sem mudar o pedido, reler a coorte completa e cadastrar UTMs verificadas na SB.",
+      "next_step": "Nenhuma campanha ou cadastro pendente deste pedido; análise assíncrona da Meta em 431–433, sem ação adicional solicitada.",
       "objective": "Duplicar 3 vezes cada uma das 7 fontes da conta Yolokfx 02 G006 a USD 55 por campanha, início 18/12/2026 às 02:30 America/New_York",
       "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583378330856595589/multi-source.json",
-      "state": "15 de 21 cópias com qa e active confirmados (fontes 245, 404, 123, 309 e 411; alvos 413–427). a fonte 86 está na rota sequencial; a 242 aguarda a conclusão da anterior.",
+      "state": "21 cópias verificadas e active (413–433) com us$ 1.155/dia; qa completo. meta: 45 anúncios habilitados, 36 efetivamente ativos e 9 em análise (431–433). sb aceitou as duas chaves, com 21 valores exatos cada e confirmação gam. horários e casos de atraso preservados no recibo.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-18T07:26:34+00:00"
+      "updated_at": "2026-12-18T07:38:29+00:00"
     },
     {
       "agent": "ares",
@@ -15719,5 +15729,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:26:34+00:00"
+  "updated_at": "2026-12-18T07:39:19+00:00"
 }
