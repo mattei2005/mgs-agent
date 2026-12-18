@@ -51,6 +51,20 @@ def make_manual_batch(plan,sources,execution,audit,requester):
 def bind_execution(root,plan,batch):
     """Keep the initial thread receipt; a revision owns its confirmed message slot."""
     origin=plan.get('native_origin') or {};revision=origin.get('revision')
+    if origin.get('schema')=='mgs.manual.native.discord.batch.v1':
+        request=origin.get('destination_confirmed');offer=origin.get('destination_offer');source=origin.get('source_message_id')
+        require(revision is None and plan['operation']=='SHEIN_US_EN'
+                and all(isinstance(x,str) and re.fullmatch(r'[0-9]{17,20}',x) for x in (request,offer,source))
+                and int(batch['thread_id'])<int(source)<int(offer)<int(request)
+                and origin.get('requester_id')==batch['requested_by_discord_id']
+                and origin.get('thread_id')==batch['thread_id'] and root.name=='intake-'+request
+                and re.fullmatch(r'[a-f0-9]{64}',str(origin.get('body_sha256','')))
+                and re.fullmatch(r'[A-Za-z0-9_-]{8,}',str(plan.get('requested_manager_final_parent',''))),
+                'MANUAL_NATIVE_BATCH_EXECUTION_BINDING')
+        batch['request_message_id']=request
+        batch.pop('batch_id')
+        batch['batch_id']=hashlib.sha256(b.canonical(batch)).hexdigest()[:32]
+        return
     if revision is None:
         require(root.name=='intake-'+batch['thread_id'],'MANUAL_EXECUTION_REQUEST_MISMATCH')
         return
@@ -89,6 +103,38 @@ def verify_revision_inventory(plan,batch,rows,row,source):
             and all(row.get(k)==parent.get(k) for k in ('operation','format','source_manager','requested_by_discord_id','thread_id')),
             'MANUAL_REVISION_INVENTORY_BINDING')
 
+def verify_native_batch_origin(plan,batch):
+    origin=plan.get('native_origin') or {}
+    if origin.get('schema')!='mgs.manual.native.discord.batch.v1':return
+    import ares_flat_intake as flat
+    requester=batch['requested_by_discord_id']; thread=batch['thread_id']
+    auth=b.read_json(b.BASE/'data/authorized-users.json',{})
+    require(requester in auth.get('agents',{}).get('ares',{}).get('authorized_user_discord_ids',[])
+            and not any(str(x.get('discord_id'))==requester for x in auth.get('blocklist',[]) if isinstance(x,dict)),
+            'MANUAL_NATIVE_BATCH_UNAUTHORIZED')
+    ch=flat.discord_get('channels/'+thread)
+    require(ch.get('id')==thread and ch.get('guild_id')=='1185714635991679006' and ch.get('parent_id')=='1549404457157140601','MANUAL_NATIVE_BATCH_ORIGIN')
+    def msg(mid, uid, bot):
+        m=flat.discord_get('channels/'+thread+'/messages/'+mid)
+        require(m.get('id')==mid and m.get('channel_id')==thread and m.get('author',{}).get('id')==uid
+                and bool(m['author'].get('bot'))==bot,'MANUAL_NATIVE_BATCH_AUTHOR')
+        return m
+    offer=msg(origin['destination_offer'],'1508864261504630925',True)
+    msg(origin['source_message_id'],requester,False)
+    m=msg(batch['request_message_id'],requester,False)
+    require((plan['manager'].upper()+' - Exclusivos').casefold() in offer.get('content','').casefold()
+            and hashlib.sha256(m.get('content','').encode()).hexdigest()==origin['body_sha256'],
+            'MANUAL_NATIVE_BATCH_PROOF_CHANGED')
+
+def verify_native_batch_inventory(plan,batch,row,source):
+    if (plan.get('native_origin') or {}).get('schema')!='mgs.manual.native.discord.batch.v1':return
+    import ares_manager_delivery as delivery
+    receipt=b.read_json(delivery.RECEIPTS/('delivery-'+source['clean_source_id']+'.json'),{})
+    require(row.get('request_message_id')==batch['request_message_id'] and row.get('source_manager')==plan['manager']
+            and receipt.get('status')=='verified' and receipt.get('destination_parent_id')==plan['requested_manager_final_parent']
+            and receipt.get('request')=={'requester_id':batch['requested_by_discord_id'],'thread_id':batch['thread_id'],'message_id':batch['request_message_id']},
+            'MANUAL_NATIVE_BATCH_INVENTORY_BINDING')
+
 def record_completion(state,batch,proofs,evidence_sha,evidence_path):
     """Pure transactional transition, using the unchanged canonical completion gate."""
     candidate=copy.deepcopy(state);bid=batch['batch_id'];expected={s['source_id'] for s in batch['sources']}
@@ -122,6 +168,7 @@ def verify_delivery(d,plan,batch,index,rows):
         row=next(r for r in selected if r['source_drive_id']==source['source_id']);item=next(r for r in plan['items'] if r['id']==source['source_id'])
         require(row.get('thread_id')==batch['thread_id'] and row.get('requested_by_discord_id')==batch['requested_by_discord_id'] and row.get('canonical_filename')==item['final_name'] and row.get('asset_drive_id')==source['clean_source_id'] and row.get('clean_checksum')==item['clean_sha256'],'MANUAL_INVENTORY_BINDING')
         verify_revision_inventory(plan,batch,rows,row,source)
+        verify_native_batch_inventory(plan,batch,row,source)
         proof=next(p for p in proofs if p['source_id']==source['source_id']);require(proof['clean_sha256']==item['clean_sha256'],'MANUAL_CLEAN_HASH_CHANGED')
         original=index['mappings'][source['source_id']];clean=index['mappings'][source['clean_source_id']]
         require(original['jobId']==clean['jobId'],'MANUAL_PAIR_JOB_CHANGED')
@@ -155,6 +202,7 @@ def run(execution_dir,requester,apply=False):
         if old:
             record_completion(state,batch,old['proofs'],evidence_sha,str((root/'final-audit.json').relative_to(b.BASE)))
             return {'status':'already_complete','batch_id':batch['batch_id'],'sources':len(batch['sources']),'state_changed':False,'remote_writes':0,'media_deletes':0}
+        verify_native_batch_origin(plan,batch)
         with b.queue_lock():
             lockpath=b.BASE/'data/ares/creative-ops/inventory/assets.jsonl.lock'
             with lockpath.open('a+') as lock:

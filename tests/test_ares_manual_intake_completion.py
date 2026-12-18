@@ -130,6 +130,26 @@ class ManualCompletionIntegrationTests(unittest.TestCase):
   for name,value in [('plan.json',p),('sources.json',[self.source]),('state.json',self.execution),('final-audit.json',self.audit)]: (rev/name).write_text(json.dumps(value))
   self.assertEqual(self.m.run(rev,b['requested_by_discord_id'],True)['status'],'complete')
   self.assertEqual(previous.read_bytes(),b'unrelated immutable receipt');self.assertTrue((rev/'intake-completion.json').is_file())
+ def test_native_batch_exact_confirmation_and_verified_receipt(self):
+  import hashlib
+  p,b,request,*_=self.revision(); origin=p['native_origin']; origin.pop('revision'); origin.update(schema='mgs.manual.native.discord.batch.v1',body_sha256=hashlib.sha256(b'pode').hexdigest()); root=self.execroot/('intake-'+request)
+  b['sources'].append({**b['sources'][0],'source_id':'rawOffline002','clean_source_id':'cleanOffline002'})
+  with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_NATIVE_BATCH_EXECUTION_BINDING'): self.m.bind_execution(self.execution_dir,p,b)
+  self.m.bind_execution(root,p,b); self.assertEqual(b['request_message_id'],request)
+  row={'request_message_id':request,'source_manager':p['manager']}; receipt={'status':'verified','destination_parent_id':p['requested_manager_final_parent'],'request':{'message_id':request,'thread_id':self.thread,'requester_id':b['requested_by_discord_id']}}
+  with patch.object(self.m.b,'read_json',return_value=receipt):self.m.verify_native_batch_inventory(p,b,row,b['sources'][1])
+  with patch.object(self.m.b,'read_json',return_value={**receipt,'destination_parent_id':'wrongParent'}),self.assertRaisesRegex(self.m.CompletionError,'MANUAL_NATIVE_BATCH_INVENTORY_BINDING'): self.m.verify_native_batch_inventory(p,b,row,b['sources'][1])
+  authorized={'agents':{'ares':{'authorized_user_discord_ids':[b['requested_by_discord_id']]}}}
+  ch={'id':self.thread,'guild_id':'1185714635991679006','parent_id':'1549404457157140601'}
+  def native(path):
+   if '/messages/' not in path:return ch
+   mid=path.split('/')[-1]; bot=mid==origin['destination_offer']
+   return {'id':mid,'channel_id':self.thread,'author':{'bot':bot,'id':'1508864261504630925' if bot else b['requested_by_discord_id']},'content':p['manager']+' - Exclusivos' if bot else 'pode'}
+  with patch.object(self.m.b,'read_json',return_value=authorized),patch('ares_flat_intake.discord_get',side_effect=native):
+   self.m.verify_native_batch_origin(p,b)
+   with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_NATIVE_BATCH_PROOF_CHANGED'):self.m.verify_native_batch_origin({**p,'native_origin':{**origin,'body_sha256':'a'*64}},b)
+   ch['parent_id']='1548149087206121613'
+   with self.assertRaisesRegex(self.m.CompletionError,'MANUAL_NATIVE_BATCH_ORIGIN'):self.m.verify_native_batch_origin(p,b)
  def test_active_flat_releases_only_verified_pairs_without_delete_gate(self):
   before=self.statepath.read_bytes(); binding={'phase':'active','same_id_source_preservation':True}; cfg={'delete_source':False,'queue_enabled':True,'prefer_archive_reads':True,'include_historical':False}
   with patch('ares_flat_intake.policy',return_value=binding),patch.object(self.m.b,'config_load',return_value=cfg),patch('ares_archive_retirement.candidate_ready',side_effect=AssertionError('destructive readiness is unrelated')):
