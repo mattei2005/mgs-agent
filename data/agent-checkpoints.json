@@ -3713,12 +3713,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583385448670175263",
-      "next_step": "Reconciliar o guard com os IDs já excluídos da coorte histórica 206–215 sem restaurar nem editar campanhas/anúncios. Após admissão suportada, seguir 036, 144, 139, 083, 115 e 096 com QA e readback por linha; manter início humano original no histórico.",
-      "objective": "Yolokfx 08 G006: 18 duplicações em seis fontes, USD 55/dia por cópia e início 18/12/2026 03:30 ET",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/batch-coordination-block.json",
-      "state": "waiting_historical_coordination_before_meta_write",
+      "next_step": "Autoridade existente para encerrar coordenação confirmada em 1580923901532438641; Nicolas reiterou execução em 1583403935920685097. Falta autorização delimitada para adaptar o validador compartilhado do histórico 206–215; não excluir, restaurar, consumir fila histórica, apagar a trava nem reiniciar o pedido. Após validação técnica, imediato após QA conforme política de horário vencido.",
+      "objective": "Yolokfx 08 G006: criar e ativar as 18 cópias originais, USD55/dia cada",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/authority-reconciliation-1583403935920685097.json",
+      "state": "blocked_on_scoped_coordination_validator_maintenance",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T07:39:19+00:00"
+      "updated_at": "2026-12-18T08:43:10+00:00"
     },
     {
       "agent": "ares",
@@ -10699,6 +10699,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-creative-plasma-preview-1583401605514920120",
+      "next_step": "Aguardar feedback; antes de uma versão de veiculação, confirmar SKU e oferta. Eventual comparativo surpresa é um novo render com o mesmo corpo e CTA.",
+      "objective": "Produzir a primeira prévia de globo de plasma SHEIN US, ângulo nostalgia, para revisão de Nicolas.",
+      "source": "/root/.hermes/profiles/ares/work/shein-plasma-preview-1583401605514920120/SHEIN_US_EN_VID_PLASMA_GLOBE_NOSTALGIA_PREVIEW.review.metadata-clean.mp4",
+      "state": "prévia original renderizada e verificada: 12 s, 9:16, texto/cta no recorte 4:5, sha256 4ab3363bd796a3dc7a3a2fb2771f8a10483480d26bb30deb3df3fb7221c84b18, clean=true. reação simulada; oferta, sku e referência retrotechlab não confirmados. sem estoque ou campanha.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-18T08:45:58+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-creative-wigs-pilot-1582792518280417400",
       "next_step": "Nenhuma ação pendente neste pedido; eventual uso requer pedido de Campaign Ops separado.",
       "objective": "Editar e entregar o piloto Free Wigs aprovado: um mestre 9:16 com textos preservados no recorte 4:5",
@@ -15729,5 +15739,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:39:19+00:00"
+  "updated_at": "2026-12-18T08:45:58+00:00"
 }

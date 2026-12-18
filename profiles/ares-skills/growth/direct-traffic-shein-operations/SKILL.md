@@ -13,8 +13,7 @@ metadata:
 
 # Direct Traffic SHEIN Operations — MGS/Ares
 
-SHEIN≠CAR; headline≠CTA; Usados≠`source_account`. Preserve IDs/relógio/selos/URL; renumere UTMs. Aceite pontual não espera dispensa. Só dispense com política ativa na conta/origem/campos.
-QA antes de ativar; retome só o saldo após checar fase/IDs/lease. Revalide o início por fonte. Pausa condicionada só após readback. Separe criação, ativação, aptidão e entrega. Intraday sem writes/cron. Fecho: links, corte/fuso, moeda e ressalvas.
+Preserve IDs/relógio/selos/URL; renumere UTMs. Headline≠CTA; Usados≠`source_account`. Retome só o saldo; QA antes de ativar. Separe criação, ativação e entrega; Intraday só leitura. Em bloqueio, informe o efeito Meta primeiro; consulte a delegação vigente e peça só a decisão técnica que faltar, sem repetir o OK comercial.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 
