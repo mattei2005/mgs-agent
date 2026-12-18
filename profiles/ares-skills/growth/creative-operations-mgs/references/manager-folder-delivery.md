@@ -4,6 +4,10 @@
 
 Consultar a autoridade vigente em `/root/mgs-agent/data/ares/creative-ops/manager-delivery-policy.json`; manter IDs de aprovação e histórico nessa fonte, não duplicá-los no procedimento. Pedidos explícitos equivalentes de usuários Ares Creative Ops autorizados não precisam de novo OK do CEO quando cobertos pela política ativa. Isso inclui recuperar a mesma rota delimitada; não inclui credenciais, ACL/permissões, nova estrutura, exclusão, campanhas, budget, billing, migração histórica ou relaxar guards globais.
 
+## Aprovação de produção e entrega do Nicolas
+
+Quando Nicolas (`1055570806945620030`) aprovar explicitamente a produção de um lote próprio identificado e o destino canônico estiver inequívoco, trate essa aprovação como pedido de entrega do mesmo lote após QA em `NICOLAS - Exclusivos`, sem uma segunda confirmação de upload. Preferência operacional autenticada em `1583279113865789521` na thread `1582792518280417400`. Vincule cada execução à aprovação humana daquele lote e ao binding vivo da operação/formato; a preferência não é aprovação de lote futuro, não cobre mera análise ou autorização de uso de referência, não altera acessos e não autoriza campanha. Se a aprovação limitar a produção a prévia, preservar essa limitação.
+
 ## Execução
 
 ### Padrão de destino supersedente
