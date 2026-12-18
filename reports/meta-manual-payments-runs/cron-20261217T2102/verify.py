@@ -54,7 +54,11 @@ for p in h_batches:
     assert result['status'] in ('account_search_batch_captured','blocked')
     ids=[x['account_id'] for x in ls if 'account_id' in x]; captured.extend(ids)
     if result['status']=='blocked':
-        assert result['reason']=='uia_owned_search_failed' and result['completed']==len(ids) and Path(result['screenshot']).is_file()
+        reason=result['reason']; assert result['completed']==len(ids) and Path(result['screenshot']).is_file()
+        if reason.startswith('searched_row_not_ready_'):
+            pending_id=reason.removeprefix('searched_row_not_ready_'); assert pending_id in fresh_h and pending_id not in ids
+            assert any(pending_id in [r.get('account_id') for r in map(json.loads,q.read_text().splitlines())] for q in h_batches if q!=p)
+        else: assert reason=='uia_owned_search_failed'
     else:assert result['accounts']==len(ids)
 assert len(captured)==len(set(captured)) and set(captured)==fresh_h
 final=load(B/'final-surface/probe.log'); fv=load(B/'final-surface/visual.json'); assert final['profile_rodolfo'] and final['accounts'] and not final['passkey_gate'] and not final['native_gate'] and not any(x['save_dialog'] or x['native_credential'] for x in final['windows']); assert fv['business_id']==C['business_id'] and fv['balance_header']=='Outstanding balance' and not fv['page_error'] and not fv['authentication_gate'] and fv['browser_tabs']==len(orig)
