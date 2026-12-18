@@ -3703,12 +3703,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583294300282953779",
-      "next_step": "Validar todos os slots e o lance no target, confirmar admissão fresca e acionar somente o executor central",
-      "objective": "Yolokfx 08 G006: duplicar 036 em cinco campanhas, US$35 cada, custo por resultado de US$0,90, com ativação imediata após QA",
-      "source": "Discord 1583294300282953779, brief 1583376234786721854 e início imediato 1583377187367817217",
-      "state": "immediate_amendment_dry_run_ok",
+      "next_step": "Nenhum write pendente. Não reexecutar. Entrega e gasto não medidos.",
+      "objective": "Yolokfx 08 G006: duplicar 036 em cinco campanhas e ativar imediatamente com o brief revisado",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583294300282953779/completion-receipt.json",
+      "state": "complete: 242 a 246, cinco campanhas e dez anúncios active; usd 175/dia; custo alvo usd 0,90; dez atalhos conferidos; duas chaves sb confirmadas pelo serviço",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T07:03:17+00:00"
+      "updated_at": "2026-12-18T07:18:41+00:00"
     },
     {
       "agent": "ares",
@@ -14730,12 +14730,12 @@
     {
       "agent": "ares",
       "id": "shein-1583378330856595589",
-      "next_step": "Verificar ativação/QA de C245 sem replay, prosseguir em ordem com as fontes 404, 123, 309, 411, 86 e 242 e cadastrar UTMs verificadas na SB.",
+      "next_step": "Verificar a fonte 309 e prosseguir em ordem com 411, 86 e 242; validar o saldo final e cadastrar UTMs na SB.",
       "objective": "Duplicar 3 vezes cada uma das 7 fontes da conta Yolokfx 02 G006 a USD 55 por campanha, início 18/12/2026 às 02:30 America/New_York",
       "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583378330856595589/multi-source.json",
-      "state": "c245: cópias 413, 414 e 415 criadas pausadas; seis anúncios relidos; definição e posts confirmados; em retomada de qa/renderização e ativação dos mesmos ids. seis fontes ainda não iniciadas.",
+      "state": "9 de 21 cópias com qa e active confirmados (fontes 245, 404 e 123; alvos 413–421). fonte 309 em execução sequencial no writer original; não iniciar outro executor.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-18T07:07:08+00:00"
+      "updated_at": "2026-12-18T07:18:48+00:00"
     },
     {
       "agent": "ares",
@@ -15719,5 +15719,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:07:08+00:00"
+  "updated_at": "2026-12-18T07:18:48+00:00"
 }
