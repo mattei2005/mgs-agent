@@ -2622,6 +2622,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-G006-INTRADAY-1583484892614758483",
+      "next_step": "Nenhuma pendência; não reenviar",
+      "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro ao final de cada thread; sem alteração de campanhas ou agenda",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1583484892614758483/final-reconciliation.json",
+      "state": "concluído: sete relatórios e sete resumos verificados no discord; 100 campanhas no recorte; evidência arquivada; zero writes meta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-18T14:09:46+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-GLOBAL-BUDGET-LIMIT-HOLD-20260905",
       "next_step": "Nenhum; manter inativo sem expiração até nova instrução explícita de Rodolfo com os novos limites",
       "objective": "Desativar temporariamente limites internos de budget em toda conta de anúncio, inclusive Eggbev e Creditoparaveiculo, preservando autorização, budget explícito, billing, pre-read e readback",
@@ -3713,12 +3723,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583385448670175263",
-      "next_step": "Solicitação técnica ao Rodolfo já na origem em 1583404282768654357. Tentativa manual relatada em 1583406429648191582: 6 fontes e 9 CTAs GET_OFFER, sem campo de telefone retornado. Nenhum novo objeto de campanha visível por API desde a abertura; possível rascunho não confirmado pela Graph, sem publicação/remoção autorizada do rascunho. Após manutenção autorizada e validada, reconciliar novos efeitos, retomar mesmo pedido, imediato após QA pela política vigente; aprovação é da Meta.",
-      "objective": "Yolokfx 08 G006: concluir as 18 cópias originais a US$55/dia por cópia, sem duplicar tentativa manual",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/manual-attempt-readback-1583406429648191582.json",
-      "state": "blocked_on_scoped_coordination_validator_maintenance",
+      "next_step": "Rodolfo 1583488175303561217 dispensou novo OK para reparos equivalentes. Fazer prova live, backup/regressão e manutenção separada; preservar lote histórico e retomar somente saldo autorizado depois do gate e QA.",
+      "objective": "Yolokfx 08 G006: concluir 18 cópias do pedido original a US$55/dia por cópia, sem duplicar tentativa manual",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/batch-intake.json",
+      "state": "maintenance_authorized_readback_first",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T08:53:30+00:00"
+      "updated_at": "2026-12-18T14:18:39+00:00"
     },
     {
       "agent": "ares",
@@ -11019,6 +11029,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-plasma-synonyms-1583486603576217714",
+      "next_step": "Inspecionar arquivos reais, preparar variantes para revisão e validar áudio, imagem e alegações sem enviar referências externas à produção.",
+      "objective": "Aplicar estrutura de locução aprovada às referências restantes do lote de vídeos do globo, com variação verbal e demonstração original.",
+      "source": "discord:1582792518280417400#1583486603576217714; referências 1583389529837011026",
+      "state": "em andamento: lote e autoria confirmados na thread; primeira prévia preservada; conferir material exato das quatro referências restantes e identificação da luminária retrotechlab.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-18T14:10:59+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-report-repair-1558146725376557126-1562126829337313431",
       "next_step": "Nenhuma republicacao pendente. Proximos envios devem usar partes exatas do recibo canônico, sem splitter secundario; nao alterar ou excluir outros relatorios.",
       "objective": "Corrigir entrega truncada do report YolokfxG002 na thread1558146725376557126; reenviar e remover somente2mensagens quebradas conforme Rodolfo1562126829337313431",
@@ -15769,5 +15789,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:06:04+00:00"
+  "updated_at": "2026-12-18T14:18:39+00:00"
 }

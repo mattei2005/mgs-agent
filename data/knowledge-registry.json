@@ -17026,6 +17026,23 @@
       "updated_at": "2026-10-09T14:42:07+00:00"
     },
     {
+      "canonical_key": "ares.shein.historical-ad-readback-maintenance",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-18",
+      "id": "ares-shein-historical-ad-readback-maintenance",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN: autonomia na correção localizada de leitura histórica de anúncios excluídos",
+      "updated_at": "2026-12-18T14:18:39+00:00"
+    },
+    {
       "canonical_key": "ares.shein.page-delegation-repair.717431928129946",
       "canonical_source": "/root/mgs-agent/data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
       "consumers": [
@@ -20058,5 +20075,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:04:26+00:00"
+  "updated_at": "2026-12-18T14:18:39+00:00"
 }

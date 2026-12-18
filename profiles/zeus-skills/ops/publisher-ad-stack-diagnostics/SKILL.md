@@ -211,6 +211,11 @@ Lead with:
 
 For comparable identifiers, use one compact monospaced block rather than multiple fragmented tables. Do not overstate “fully migrated” until production slots and requests use the intended network after cache clearing. Lead binary clarification questions with the current state first. When asked for source code to forward to AdOps, say first what was changed in production, if anything. Label each minimal, exact excerpt as live page HTML, provider-served configuration, or local-only test; identify existing unrelated routes as preexisting and why they appear before showing them. End with the exact URL/format and the one action needed from the provider, not a snippet that could be mistaken for deployment.
 
+## Rewarded: closure and unavailable ad
+
+- Verify three distinct outcomes: the Rewarded is not visible before opt-in (preloading is allowed unless the contract forbids requests), appears after a trusted tap, and releases the same article after the provider's close action. Where the publisher uses GPT, record `rewardedSlotGranted` and `rewardedSlotClosed` separately and verify the article can scroll. If the provider's close control is not in the accessible DOM, identify its X visually in the *current* full-screen frame after grant before tapping; do not use a guessed corner or click the creative.
+- Test fallback separately in a fresh, browser-local session by intercepting only the ad request that carries the exact Rewarded unit. If the GAM request batches units, note the shared request. Confirm interception, no ad shown, and that the article scrolls after opt-in. Report this as simulated unavailability, not a real GAM no-fill response.
+
 ## Pitfalls
 
 - Searching only for old provider domains and declaring the network clean.
