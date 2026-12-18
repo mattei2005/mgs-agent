@@ -14730,12 +14730,12 @@
     {
       "agent": "ares",
       "id": "shein-1583378330856595589",
-      "next_step": "Verificar a fonte 309 e prosseguir em ordem com 411, 86 e 242; validar o saldo final e cadastrar UTMs na SB.",
+      "next_step": "Concluir 86 e 242, validar o horário real sem mudar o pedido, reler a coorte completa e cadastrar UTMs verificadas na SB.",
       "objective": "Duplicar 3 vezes cada uma das 7 fontes da conta Yolokfx 02 G006 a USD 55 por campanha, início 18/12/2026 às 02:30 America/New_York",
       "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583378330856595589/multi-source.json",
-      "state": "9 de 21 cópias com qa e active confirmados (fontes 245, 404 e 123; alvos 413–421). fonte 309 em execução sequencial no writer original; não iniciar outro executor.",
+      "state": "15 de 21 cópias com qa e active confirmados (fontes 245, 404, 123, 309 e 411; alvos 413–427). a fonte 86 está na rota sequencial; a 242 aguarda a conclusão da anterior.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-18T07:18:48+00:00"
+      "updated_at": "2026-12-18T07:26:34+00:00"
     },
     {
       "agent": "ares",
@@ -15719,5 +15719,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T07:18:48+00:00"
+  "updated_at": "2026-12-18T07:26:34+00:00"
 }
