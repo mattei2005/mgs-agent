@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    762887,
     762911,
     762930,
     762941,
@@ -1029,7 +1028,8 @@
     820105,
     820126,
     820149,
-    820172
+    820172,
+    820702
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -2101,9 +2101,9 @@
     "digital-trust|eggbev|12|1825": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-17T00:02:52.000Z",
+        "created_at": "2026-12-18T00:03:13.000Z",
         "domain": "eggbev",
-        "notification_id": 818638,
+        "notification_id": 820702,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 13,
@@ -2144,7 +2144,8 @@
         809565,
         811884,
         814239,
-        818638
+        818638,
+        820702
       ],
       "opened_at": "2026-11-20T07:12:11-05:00",
       "repeat_count": 0,
@@ -8623,42 +8624,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-17T18:57:10-05:00",
+  "last_check": "2026-12-17T19:12:10-05:00",
   "last_delivery": {
-    "at": "2026-12-17T07:12:31-05:00",
+    "at": "2026-12-17T19:12:10-05:00",
     "cursor_ids": [
-      819596,
-      819620,
-      819643,
-      819666,
-      819689,
-      819712,
-      819736,
-      819758,
-      819785,
-      819804,
-      819827,
-      819864,
-      819873,
-      819896,
-      819919,
-      819942,
-      819964,
-      819987,
-      820011,
-      820043,
-      820074,
-      820080,
-      820105,
-      820126,
-      820149,
-      820172
+      820702
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 820172,
+  "last_seen_id": 820702,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
