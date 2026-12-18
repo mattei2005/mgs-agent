@@ -163,22 +163,51 @@ def assert_available(base, account, resume_request=None):
         raise ValueError('manual takeover foreign or unretired writer lease')
 
 
-def capture_live(base, rec, common, token, *, account=ACCOUNT):
+def capture_live(base, rec, common, token, *, account=ACCOUNT, historical_bindings=None):
     """GET-only identity/media/status projection; external deltas remain external."""
     from . import shein_single_clone as driver
     from .shein_source_media import primary_media
+    ad_fields = 'id,account_id,campaign_id,adset_id,status,effective_status,issues_info,ad_review_feedback,creative{id,object_story_spec,asset_feed_spec}'
     queries = []
     for cid in rec['campaign_ids']:
         for kind, endpoint, fields in [
             ('campaign', cid, 'id,account_id,name,status,effective_status,daily_budget,bid_strategy,start_time'),
             ('adsets', cid+'/adsets', 'id,account_id,campaign_id,status,effective_status,bid_amount,start_time'),
-            ('ads', cid+'/ads', 'id,account_id,campaign_id,adset_id,status,effective_status,issues_info,ad_review_feedback,creative{id,object_story_spec,asset_feed_spec}')]:
+            ('ads', cid+'/ads', ad_fields)]:
             queries.append({'name':cid+'_'+kind,'path':endpoint,'params':{'fields':fields,**({'limit':50} if kind!='campaign' else {})}})
     raw = driver._batch(common, token, queries)
+    ads_by_campaign = {cid: driver._complete_edge(raw[cid+'_ads']) for cid in rec['campaign_ids']}
+    if historical_bindings is not None:
+        pending = {}
+        for cid, ads in ads_by_campaign.items():
+            pinned = {x['id']: x for x in historical_bindings[cid]}
+            seen = {x['id']: x for x in ads}
+            if len(seen) != len(ads) or seen.keys() - pinned.keys():
+                raise ValueError('manual takeover unexpected or duplicate historical ad')
+            for aid, original in pinned.items():
+                edge = seen.get(aid)
+                if edge is None or 'DELETED' in (edge.get('status'), edge.get('effective_status')):
+                    if aid in pending:
+                        raise ValueError('manual takeover duplicate historical binding')
+                    pending[aid] = (cid, original)
+            ads_by_campaign[cid] = [x for x in ads if x['id'] not in pending]
+        if pending:
+            objects = driver._batch(common, token, [
+                {'name': aid, 'path': aid, 'params': {'fields': ad_fields}} for aid in pending
+            ])
+            for aid, (cid, original) in pending.items():
+                row = objects[aid]
+                creative = row.get('creative') or {}
+                if ((row.get('id'), row.get('account_id'), row.get('campaign_id'), row.get('adset_id'),
+                     row.get('status'), row.get('effective_status'), creative.get('id')) !=
+                        (aid, account, cid, original['adset_id'], 'DELETED', 'DELETED', original['creative_id'])
+                        or primary_media(creative) != {tuple(i) for i in original['primary_media']}):
+                    raise ValueError('manual takeover deleted historical ad is not independently verified')
+                ads_by_campaign[cid].append(row)
     result = []
     for cid in rec['campaign_ids']:
         c = raw[cid+'_campaign']
-        sets = driver._complete_edge(raw[cid+'_adsets']); ads = driver._complete_edge(raw[cid+'_ads'])
+        sets = driver._complete_edge(raw[cid+'_adsets']); ads = ads_by_campaign[cid]
         if (c.get('id') != cid or c.get('account_id') != account or not sets or not ads
                 or any(x.get('account_id') != account or x.get('campaign_id') != cid for x in sets+ads)
                 or any(a.get('adset_id') not in {x['id'] for x in sets} for a in ads)):
@@ -193,18 +222,22 @@ def capture_live(base, rec, common, token, *, account=ACCOUNT):
     return sorted(result, key=lambda c:c['id'])
 
 
-def scheduling_identity(campaigns):
+def scheduling_identity(campaigns, *, verified_deleted_ads=frozenset()):
     """Historical replay fence is not a freeze of external delivery/review state.
 
     Compare all pinned configuration, IDs and actual media. Preserve both live
     and baseline status/review facts separately; this is never a QA certificate.
-    Deleted/archived objects or changed identity/configuration still fail closed.
+    Only independently verified deleted ads may count as historical coverage.
+    All other terminal objects or changed identity/configuration fail closed.
     """
     result = copy.deepcopy(campaigns)
     for campaign in result:
         objects = [campaign] + campaign['adsets'] + campaign['ads']
         for obj in objects:
-            if obj.get('status') not in {'ACTIVE', 'PAUSED'}:
+            deleted_history = (obj in campaign['ads'] and obj['id'] in verified_deleted_ads
+                               and obj.get('status') == obj.get('effective_status') == 'DELETED')
+            if not deleted_history and (obj.get('status') not in {'ACTIVE', 'PAUSED'}
+                                       or obj.get('effective_status') in {'DELETED', 'ARCHIVED'}):
                 raise ValueError('manual takeover historical object no longer live')
             for key in ('status', 'effective_status', 'issue_codes', 'ad_review_feedback'):
                 obj.pop(key, None)
@@ -214,9 +247,23 @@ def scheduling_identity(campaigns):
 def verify_live(base, rid, common, token, *, resume_request=None):
     rec = validate(base, rid)
     scope = {} if rid == REQUEST else {'account':rec['account_id']}
+    if rid != REQUEST and resume_request is not None:
+        from .shein_activation_coordination import policy
+        contract = policy(base)
+        lane = contract['scope']
+        if (contract.get('historical_ad_readback', {}).get('enabled') is True
+                and rec['policy_id'] == contract['policy_id']
+                and (rec['account_id'], str(resume_request.get('account')), resume_request.get('source_channel_id'),
+                     resume_request.get('source_thread_id')) ==
+                    (lane['account_id'], lane['account_id'], lane['parent_channel_id'], lane['thread_id'])
+                and resume_request.get('request_id') != rid):
+            scope['historical_bindings'] = {c['id']: c['ads'] for c in rec['campaigns']}
     current = capture_live(base, {'campaign_ids':[c['id'] for c in rec['campaigns']]}, common, token, **scope)
+    deleted = frozenset(a['id'] for c in current for a in c['ads'] if a['status'] == 'DELETED') if 'historical_bindings' in scope else frozenset()
     observation_sha256 = None
-    if scheduling_identity(current) != scheduling_identity(rec['campaigns']):
+    if scheduling_identity(current, verified_deleted_ads=deleted) != scheduling_identity(rec['campaigns']):
+        if deleted:
+            raise ValueError('manual takeover has material drift beyond verified historical deletions')
         if resume_request is None:
             raise ValueError('manual takeover historical live facts changed; dependency retained')
         from . import shein_manual_observation as observation
@@ -225,6 +272,7 @@ def verify_live(base, rid, common, token, *, resume_request=None):
     if rid != REQUEST:
         paths = [next(p for p in paths if p.name == 'state.json'), None, next(p for p in paths if p.parent.name == 'checkpoints')]
     return {'classification':STATUS, 'coordination_observation_sha256':observation_sha256,
+            **({'verified_deleted_ad_ids': sorted(deleted)} if deleted else {}),
             'state_sha256':rec['pins'][str(paths[0].relative_to(base))],
             'record_sha256':sha(path(base,rid)),
             'checkpoint_sha256':rec['pins'][str(paths[2].relative_to(base))],

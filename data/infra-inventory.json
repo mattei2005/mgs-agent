@@ -82102,6 +82102,39 @@
         "billing_changes": 0
       },
       "report_infra_status": "pending_due_to_cron_no_manual_delivery"
+    },
+    {
+      "id": "ares-shein-historical-ad-readback-1583488175303561217",
+      "agent": "ares",
+      "authority_message_id": "1583488175303561217",
+      "source_thread_id": "1570857869790945455",
+      "account_id": "1663268201836138",
+      "predecessor_request": "shein-1580373514584588329",
+      "successor_request": "shein-1583385448670175263",
+      "status": "installed_live_readback_validated",
+      "verified_deleted_ads": 18,
+      "meta_writes": 0,
+      "drive_writes": 0,
+      "restart": false,
+      "regressions_passed": 131,
+      "preexisting_adjacent_fixture_errors": 2,
+      "updated_at": "2026-12-18T14:28:31.568715+00:00",
+      "path": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/installed-validator-readback.json",
+      "paths": [
+        "context/routes.md",
+        "scripts/ares_campaign_v3/shein_manual_takeover.py",
+        "data/ares/meta-ads/policies/shein-activation-pending-coordination.json",
+        "tests/test_shein_historical_ad_readback.py"
+      ],
+      "installed_hashes": {
+        "context/routes.md": "78b61c20057642550caa28e73bd980ba80d2d8834a22a87638badb25c91ef43a",
+        "scripts/ares_campaign_v3/shein_manual_takeover.py": "2279226b463450bd93fdd3770cb046305b1b3495de851eef9997d3bca01bce7a",
+        "data/ares/meta-ads/policies/shein-activation-pending-coordination.json": "9dd68c6872edb1afd9019eb6374447d9e902f99e7afa261c09c86b9ceb155d33",
+        "tests/test_shein_historical_ad_readback.py": "3740bb1d67071d3ebe3b83e7c6e7fcc3509b96c11817e645819a00089e0b36f5"
+      },
+      "backup": "/root/.hermes/profiles/ares/cache/scratch/shein-1583488175303561217-backup",
+      "report_infra_message_id": "1583490631198572545",
+      "report_infra_get_verified": true
     }
   ],
   "profile_skill_references": [

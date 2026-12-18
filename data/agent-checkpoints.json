@@ -11030,12 +11030,12 @@
     {
       "agent": "ares",
       "id": "ares-plasma-synonyms-1583486603576217714",
-      "next_step": "Inspecionar arquivos reais, preparar variantes para revisão e validar áudio, imagem e alegações sem enviar referências externas à produção.",
+      "next_step": "Enviar as quatro prévias na thread para avaliação de direção. Antes de versão para veicular, reconciliar SKU e termos da oferta.",
       "objective": "Aplicar estrutura de locução aprovada às referências restantes do lote de vídeos do globo, com variação verbal e demonstração original.",
-      "source": "discord:1582792518280417400#1583486603576217714; referências 1583389529837011026",
-      "state": "em andamento: lote e autoria confirmados na thread; primeira prévia preservada; conferir material exato das quatro referências restantes e identificação da luminária retrotechlab.",
+      "source": "/root/.hermes/profiles/ares/work/shein-locucao-1583486603576217714/manifest.json",
+      "state": "prévia concluída: quatro mp4 originais e distintos, 15 s cada, locuções en-us validadas, legibilidade no mestre e no recorte 4:5, clean=true, reprodução progressiva e hashes conferidos. retrotechlab inspirou só a visualização do efeito, sem peças intercambiáveis. pilotos anteriores preservados. sem upload ao drive ou alteração de campanha.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-18T14:10:59+00:00"
+      "updated_at": "2026-12-18T14:29:02+00:00"
     },
     {
       "agent": "ares",
@@ -14809,6 +14809,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583489293647872021",
+      "next_step": "Aceite dos dois deltas de público somente para os IDs deste recibo, seguido de QA e ativação dos mesmos IDs.",
+      "objective": "Duplicar campanha 005 em Vizioid Conta 06 G006 conforme mensagem 1583489293647872021",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583489293647872021/targeting-readback-pending-review.json",
+      "state": "aguardando revisão de público: 023, 024, 025, 026, 027 pausadas; 10 anúncios; usd 35/dia por campanha; início configurado 18/12/2026 10:00 est; device=1 omitido e user_age_unknown false→true nos cinco conjuntos",
+      "thread_id": "1558134653242703935",
+      "updated_at": "2026-12-18T14:27:00+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15789,5 +15799,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:18:39+00:00"
+  "updated_at": "2026-12-18T14:29:02+00:00"
 }

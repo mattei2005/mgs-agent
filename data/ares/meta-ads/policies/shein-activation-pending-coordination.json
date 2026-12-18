@@ -23,6 +23,12 @@
     "content": "sim. vou fazer a solicitacao de outro lote",
     "cohort": "206–215"
   },
+  "historical_ad_readback": {
+    "enabled": true,
+    "authority_message_id": "1583488175303561217",
+    "policy_key": "ares.shein.historical-ad-readback-maintenance",
+    "scope": "Read-only admission of a successor in the same delegated account and thread. Only deleted ads with direct Meta identity, hierarchy and media proof. No predecessor replay, QA, or writes."
+  },
   "invariants": {
     "require_effects_readback": true,
     "allow_meta_writes": false,
