@@ -4,7 +4,14 @@
 
 Use para gerar, corrigir ou validar relatórios financeiros SHEIN, tanto agendados quanto avulsos, e para investigar diferenças entre o relatório e a dashboard Smart Bidding. Consulte a regra e sua vigência em `SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout/financial_source_standard`; autoridade, IDs e estado do rollout pertencem ao contrato/audit, não a esta receita.
 
-## Procedimento
+## Contagem pontual de ativas com ROI negativo
+
+1. Autentique pedido e origem. Resolva o universo autorizado no catálogo de contas da operação, não no índice de threads ou no cron. Aplique `mgs-ares-asset-scope.py check-account <ID> --json` a cada conta e `mgs-domain-scope.py check --agent ares <host> --json` a cada host dos publishers. Confirme identidade, moeda e fuso por `graph_batch_get` com a identidade corporativa da operação; derive a data civil atual por conta, agrupando apenas datas e moedas coincidentes.
+2. Após o preflight, pagine `act_<id>/campaigns` (`id,account_id,status,effective_status`) e `act_<id>/insights` no nível campanha para o dia (`campaign_id,account_id,spend,impressions,date_start,date_stop`). Em paralelo, use `ares-smartbidding-common.api_request` para `POST /report/performance_per_campaigns` (consulta read-only) com datas, moeda e lista dos publishers exatos. Persista os retornos sanitizados e seus horários. Confira sucesso por conta e por resposta de batch, siga cada cursor e reconcilie individualmente fontes ou publishers materiais ausentes antes de concluir cobertura. Filtre `DATE` pela data civil pedida mesmo em consultas de um único dia: a API pode trazer também a data adjacente. Não use o retorno SB para determinar a cobertura Meta.
+3. Parta dos IDs Meta `status=ACTIVE` e preserve `effective_status`. No total de campanhas rodando, exija `effective_status=ACTIVE` e Insights com gasto ou impressões positivos no dia. Cruze conta, ID de campanha, data e publisher/domínio esperados. Use `scoped_evidence`, `sum_metric` e `roi` de `shein_financial_source.py`: some `NET_REVENUE` e `INVESTIMENT` por campanha antes de dividir e classifique pelo sinal exato, antes de arredondar. Use gasto Meta só para confirmar entrega, não como denominador. Uma linha SB sem entrega Meta não prova veiculação no dia; mantenha-a no total de habilitadas quando houver ROI válido.
+4. Valide contas previstas versus lidas, IDs únicos e a partição **negativo / não negativo / n/d** nos grupos com e sem entrega confirmada. A soma dos negativos dos dois grupos deve fechar com o total de habilitadas com ROI negativo. Se faltarem dados financeiros entre as que entregaram, diga quantas ficaram sem ROI determinado; não as inclua como negativas nem não negativas. Informe data parcial, fuso, cortes Meta/SB e atraso SB confirmado, quando material. Entregue a contagem na origem, sem coleta DOM/RPS, histórico, renderer integral ou publicação nas threads das contas quando não solicitados.
+
+## Procedimento de relatório financeiro integral
 
 ### 1. Resolver escopo, janela e semântica
 
