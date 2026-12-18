@@ -3,6 +3,8 @@
 Each receipt distinguishes restored current protection from an original snapshot.
 Never uploads, changes scheduler history, deletes, or sends a business report.
 """
+from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 import time
@@ -27,6 +29,13 @@ MD5 = '3f200bc9de63f9301dc18ac55d5b03d1'
 SIZE = '1892829458'
 REPORT = '1571476086137819247'
 CHANNEL = '1498132022634483894'
+CONTENTION_KEY = 'e6b15b0aa03e535f63851355'
+CONTENTION_SLOT = '2026-12-18T04:23:00-05:00'
+CONTENTION_NEXT = '2026-12-18T05:23:00-05:00'
+CONTENTION_SOURCE = 'native:zeus:' + JOB
+CONTENTION_KIND = 'dr_hourly_current_protection_after_contention'
+CONTENTION_FAILURE_OUTPUT = '2026-12-18_04-53-09.md'
+CONTENTION_FAILURE_SHA = '3d6cefd424cfe00f53d66602f65089b27d392e52826ea421da0c6912311217b6'
 
 
 def scope(job):
@@ -55,6 +64,62 @@ def drive_reader():
         with urllib.request.urlopen(req, timeout=30) as response:
             return json.load(response)
     return get
+
+
+def contention_success(job, profile, *, base=BASE, reader=None):
+    """Verify current protection from a natural hourly run, never the missed snapshot."""
+    try:
+        slot = job['last_dispatch']['scheduled_at']
+        finished = datetime.fromisoformat(job['last_run_at'])
+        dispatched = datetime.fromisoformat(job['last_dispatch']['dispatched_at'])
+        planned = datetime.fromisoformat(slot)
+        if (job['id'] != JOB or job['enabled'] is not True or job['state'] != 'scheduled'
+                or job['no_agent'] is not True or job['last_status'] != 'ok' or job.get('fire_claim')
+                or native_contract_hash(job) != CONTRACT
+                or not datetime.fromisoformat(CONTENTION_NEXT) <= planned <= dispatched <= finished
+                or not 0 <= (finished-dispatched).total_seconds() < 3600):
+            return None
+        out = profile / 'cron/output' / JOB
+        if hashlib.sha256((out / CONTENTION_FAILURE_OUTPUT).read_bytes()).hexdigest() != CONTENTION_FAILURE_SHA:
+            return None
+        output = out / (finished.strftime('%Y-%m-%d_%H-%M-%S') + '.md')
+        raw = output.read_text()
+        header, sep, payload = raw.partition('\n---\n')
+        if not sep or f'**Job ID:** {JOB}' not in header or '**Mode:** no_agent (script)' not in header:
+            return None
+        state = base / 'data/mgs-offsite-backup-state.json'
+        result = json.loads(state.read_text())['last_success']['quick']
+        emitted = json.loads(payload)
+        if (any(emitted[k] != result[k] for k in ('remote_file_id', 'remote_name', 'remote_size_bytes', 'duration_seconds'))
+                or not dispatched <= datetime.fromisoformat(result['created_at_utc']) <= finished
+                or any(v['status'] != 'PASS' or v['tier'] != 'hourly' or v['mode'] != 'quick'
+                       or v['retention_applied'] is not False or v['retention_trashed_count'] != 0 for v in (result, emitted))
+                or result['archive_sha256_stream_verified'] is not True or result['tier_folder_id'] != PARENT):
+            return None
+        file_id, name, size = result['remote_file_id'], result['remote_name'], str(result['remote_size_bytes'])
+        sha, md5, ack = result['encrypted_sha256'], result['encrypted_md5'], result['archive_native_ack']
+        reader = reader or drive_reader()
+        remote, ack_meta, ack_body = reader(file_id), reader(ack['file_id']), reader(ack['file_id'], True)
+        expected_remote = {'id': file_id, 'name': name, 'size': size, 'parents': [PARENT],
+                           'trashed': False, 'md5Checksum': md5, 'sha256Checksum': sha}
+        expected_ack = {'schema': 'mgs.backup.direct.archive.ack.v1', 'status': 'verified', 'tier': 'hourly',
+                        'file_id': file_id, 'parent_id': PARENT, 'archive_root_id': result['archive_root_id'],
+                        'size': size, 'md5': md5, 'sha256': sha, 'canonical_sa_upload': True,
+                        'independent_sa_stream_verified': True, 'archive_trash_enabled': False}
+        if (any(remote.get(k) != v for k, v in expected_remote.items()) or ack_meta['id'] != ack['file_id']
+                or ack_meta['parents'] != [ACK_PARENT] or ack_meta['trashed'] is not False
+                or ack_meta['sha256Checksum'] != ack['sha256']
+                or ack_meta['properties']['mgsArchiveType'] != 'backup_direct_ack'
+                or any(ack_body.get(k) != v for k, v in expected_ack.items())
+                or json.loads(state.read_text())['last_success']['quick'] != result or output.read_text() != raw):
+            return None
+        return {'status': 'OK', 'verified': True, 'target': CONTENTION_SOURCE, 'at': finished.timestamp(),
+                'source': {'kind': 'native', 'profile': 'zeus', 'job_id': JOB, 'thread_id': THREAD, 'contract_hash': CONTRACT},
+                'receipt': {'kind': CONTENTION_KIND, 'operation': CONTENTION_KEY, 'missed_slot': CONTENTION_SLOT,
+                            'native_success_slot': slot, 'archive_id': file_id, 'ack_id': ack['file_id'],
+                            'archive_and_ack_get_verified': True, 'historical_snapshot_recovered': False}}
+    except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
+        return None
 
 
 def observation(job, *, base=BASE, reader=None, getter=None):

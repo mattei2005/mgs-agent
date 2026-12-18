@@ -958,12 +958,14 @@ def apply_retention(drive: Drive, folder_id: str, keep: int) -> list[str]:
     return trashed
 
 
-def acquire_lock(config: dict[str, Any], *, timeout_seconds: float = 1800.0):
-    """Serialize overlaps, allowing the 18-minute full backup to finish.
+# Hourly :23 overlapped the daily 04:15 run for about 1854s on 2026-12-18.
+# Allow a 35-minute wait while leaving 25 minutes in the native 3600s
+# window for quick collection, encryption, upload, full-stream check and ACK.
+QUICK_LOCK_WAIT_SECONDS = 2100.0
 
-    Keep the wait bounded and below the native cron's 3600-second script
-    budget; the hourly backup still has 1800 seconds left to execute.
-    """
+
+def acquire_lock(config: dict[str, Any], *, timeout_seconds: float = 1800.0):
+    """Wait for the shared backup/restore lock, without taking over its owner."""
     if timeout_seconds < 0:
         raise ValueError("lock timeout must be non-negative")
     path = Path(config["lock_path"])
@@ -990,7 +992,8 @@ def acquire_lock(config: dict[str, Any], *, timeout_seconds: float = 1800.0):
 
 def backup(mode: str, *, apply_retention_policy: bool = True, private_archive_canary: bool = False) -> dict[str, Any]:
     config = load_config()
-    lock = acquire_lock(config)
+    lock = (acquire_lock(config, timeout_seconds=QUICK_LOCK_WAIT_SECONDS)
+            if mode == "quick" else acquire_lock(config))
     started = time.monotonic()
     try:
         now = utcnow()

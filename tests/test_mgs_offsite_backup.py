@@ -264,6 +264,45 @@ class OffsiteBackupTests(unittest.TestCase):
                     mod.acquire_lock({'lock_path': str(Path(raw) / 'backup.lock')})
             self.assertEqual(clock[0], 1800.0)
 
+    def test_quick_backup_waits_out_measured_full_overlap(self) -> None:
+        class CollectionReached(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as raw:
+            config = {'lock_path': str(Path(raw) / 'backup.lock')}
+            for release_at in (1854.0, 2101.0):
+                with self.subTest(release_at=release_at):
+                    clock = [0.0]
+
+                    def try_lock(handle, flags):
+                        self.assertEqual(flags, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        if clock[0] < release_at:
+                            raise BlockingIOError('full backup owns lock')
+
+                    def advance(seconds):
+                        clock[0] += seconds
+
+                    with patch.object(mod, 'load_config', return_value=config), \
+                            patch.object(mod.time, 'monotonic', side_effect=lambda: clock[0]), \
+                            patch.object(mod.time, 'sleep', side_effect=advance), \
+                            patch.object(mod.fcntl, 'flock', side_effect=try_lock), \
+                            patch.object(mod.tempfile, 'TemporaryDirectory') as workspace, \
+                            patch.object(mod, 'build_bundle', side_effect=CollectionReached) as collect, \
+                            patch.object(mod, 'drive_client') as drive, patch.object(mod, 'append_event'):
+                        workspace.return_value.__enter__.return_value = raw
+                        if release_at == 1854.0:
+                            with self.assertRaises(CollectionReached):
+                                mod.backup('quick', apply_retention_policy=False)
+                            self.assertEqual(clock[0], 1854.0)
+                            collect.assert_called_once()
+                        else:
+                            with self.assertRaisesRegex(RuntimeError, 'lock wait exceeded 2100s'):
+                                mod.backup('quick', apply_retention_policy=False)
+                            self.assertEqual(clock[0], 2100.0)
+                            workspace.assert_not_called()
+                            collect.assert_not_called()
+                        drive.assert_not_called()
+
     def test_lock_waits_for_real_holder_without_truncating(self) -> None:
         with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as raw:
             lock_path = Path(raw) / 'backup.lock'
