@@ -19798,6 +19798,23 @@
         "supersedes_active_lock_budget_of": "lock_contention_recovery",
         "verification": "Canonical Google SA helper exact GET readback quick/full: HTTP 200, ID, size, MD5, SHA256 property, placement, not trashed PASS; producer independent SA stream verification true; DR healthy=true issues=[]."
       },
+      "lock_contention_recovery_20261218": {
+        "operation": "e6b15b0aa03e535f63851355",
+        "authority_message_id": "1569193434189668453",
+        "native_job_id": "3ff8bd8ca40d",
+        "missed_slot": "2026-12-18T04:23:00-05:00",
+        "observed_cause": "The daily full run occupied the shared lock beyond the hourly runner's 1800s wait; the hourly attempt failed before staging.",
+        "quick_wait_seconds": 2100,
+        "native_script_timeout_seconds": 3600,
+        "next_native_slot": "2026-12-18T05:23:00-05:00",
+        "original_snapshot_recreated": false,
+        "paths": ["scripts/mgs-offsite-backup.py", "scripts/mgs_dr_recovery_continuity.py", "scripts/mgs_automation_supervisor.py", "tests/test_mgs_offsite_backup.py", "tests/test_dr_contention_continuity.py", "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/dr-resumable-upload-recovery.md"],
+        "receipt": "/root/.hermes/shared/automation-continuity/runs/e6b15b0aa03e535f63851355/dr-recovery-checkpoint.json",
+        "targeted_tests_passed": 75,
+        "report_infra_message_id": "1583425794246574091",
+        "report_infra_get_verified": true,
+        "status": "prevention_tested_native_current_protection_readback_pending"
+      },
       "monitor_latest_attempt_fail_closed": true,
       "owner": "Zeus/Infra",
       "paths": {
