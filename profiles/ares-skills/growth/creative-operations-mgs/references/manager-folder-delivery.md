@@ -8,6 +8,8 @@ Consultar a autoridade vigente em `/root/mgs-agent/data/ares/creative-ops/manage
 
 Quando Nicolas (`1055570806945620030`) aprovar explicitamente a produção de um lote próprio identificado e o destino canônico estiver inequívoco, trate essa aprovação como pedido de entrega do mesmo lote após QA em `NICOLAS - Exclusivos`, sem uma segunda confirmação de upload. Preferência operacional autenticada em `1583279113865789521` na thread `1582792518280417400`. Vincule cada execução à aprovação humana daquele lote e ao binding vivo da operação/formato; a preferência não é aprovação de lote futuro, não cobre mera análise ou autorização de uso de referência, não altera acessos e não autoriza campanha. Se a aprovação limitar a produção a prévia, preservar essa limitação.
 
+Na thread operacional de Nicolas (`1055570806945620030`), quando ele enviar um vídeo ou indicar o arquivo e pedir uma ação de tratamento, use o próprio pedido autenticado como confirmação de que ele já validou a fonte para essa ação (`1583546890572795947`). Não repita a pergunta de prontidão ou autorização de tratamento para os arquivos inequívocos. Vincule o aceite a pedido, IDs e hashes; não estenda a referências de estilo, a envios sem ação clara, a outro gestor ou a novos usos. Diante de contradição objetiva ou restrição expressa, preserve a pendência e peça somente o que faltar. Essa confirmação operacional não comprova licença independentemente, não confirma termos da oferta nem autoriza veiculação ou alteração de campanha.
+
 ## Execução
 
 ### Padrão de destino supersedente

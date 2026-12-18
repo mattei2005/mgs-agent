@@ -4241,6 +4241,23 @@
       "updated_at": "2026-10-27T15:05:07+00:00"
     },
     {
+      "canonical_key": "creative.manager.nicolas.source-treatment-attestation",
+      "canonical_source": "/root/.hermes/profiles/ares/skills/growth/creative-operations-mgs/references/manager-folder-delivery.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "creative-operations",
+      "effective_at": "2026-12-18T18:12:24+00:00",
+      "id": "ARES-NICOLAS-CREATIVE-SOURCE-ATTESTATION",
+      "kind": "procedure",
+      "owner": "Ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Nicolas: pedido autenticado de tratamento já valida as fontes indicadas para a ação",
+      "updated_at": "2026-12-18T18:12:24+00:00"
+    },
+    {
       "canonical_key": "growth.openzedfinanzas.es-cc-es-03.discord-route",
       "canonical_source": "context/ares-operational-map.md",
       "consumers": [
@@ -9194,6 +9211,23 @@
       "superseded_by": null,
       "title": "Item5 downloads autorizados e instalados; CTA/SMS/exclusoes preservados",
       "updated_at": "2026-10-05T00:13:04+00:00"
+    },
+    {
+      "canonical_key": "acquisition.eggbev.quiz_sms.simpletexting_compliance",
+      "canonical_source": "plugins/mgs-eggbev-quiz-sms/README.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-18T18:12:54+00:00",
+      "id": "DEC-EGGBEV-SMS-COMPLIANCE-1583547623690866801",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev US/EN: aprovação SimpleTexting para o SMS informativo da quiz",
+      "updated_at": "2026-12-18T18:13:30+00:00"
     },
     {
       "canonical_key": "finance.gam_daily_classification_overrides",
@@ -20075,5 +20109,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:18:39+00:00"
+  "updated_at": "2026-12-18T18:13:30+00:00"
 }

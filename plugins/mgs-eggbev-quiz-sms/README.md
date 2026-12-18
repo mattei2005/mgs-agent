@@ -1,5 +1,13 @@
 # Eggbev US/EN quiz SMS
 
+## SimpleTexting compliance clearance — 2026-12-18
+
+**Primary evidence:** In the [SimpleTexting email of December 18, 2026](https://discord.com/channels/1185714635991679006/1582148778738061353/1583548430553325578), Rob Pineda explicitly confirms that the account is active, complies with SimpleTexting policies, and that the number appears in the account without restrictions after the requested changes. The [earlier email](https://discord.com/channels/1185714635991679006/1582148778738061353/1583546779125686322) identifies the attached sender as **(614) 401-3508**. [Rodolfo Mattei confirmed the review context and approval](https://discord.com/channels/1185714635991679006/1582148778738061353/1583547623690866801) as account owner and direct participant. Historical candidate `KCI-b6e062a085f8403b` is resolved.
+
+Scope: the existing Eggbev US/EN quiz's single requested article SMS, following explicit consent, using this sender. Do not extend this record to Account Alerts, marketing, broadcasts, another sender, or another brand. A production test separately proved API acceptance and [handset delivery confirmed by Rodolfo](https://discord.com/channels/1185714635991679006/1582148778738061353/1583546692802973837). No production change follows from this documentation update.
+
+## Runtime
+
 - Public: `https://eggbev.com/quiz/us/cc-v2-form/`. The previous `cc-v2-form-preview` forward was retired after explicit confirmation and returns HTTP 404; backup at `MatteiInc01:/home/runcloud/backups/eggbev-preview-retired-1582429751702978786/cc-v2-form-preview`. Do not touch `cc-v2`.
 - MatteiInc01: `/home/runcloud/webapps/eggbev/quiz/us/cc-v2-form/submit-sms.php` → encrypted spool in `/var/lib/php/session/mgs-eggbev-quiz-sms`. This is an existing PHP-FPM open_basedir allowance, used without changing FPM configuration. Keep endpoint readable by the `runcloud` FPM UID and the private spool outside the webroot. The API secret and queue decryption key do not reside on MatteiInc01.
 - Zeus: persistent user service `mgs-eggbev-quiz-sms.service`; the canonical service-account helper resolves the existing SimpleTexting item in memory. The service uses the existing strict-host-key SSH binding to a single spool consumer on MatteiInc01. Status and result metadata only: `/root/.hermes/profiles/zeus/state/eggbev-quiz-sms/{health,last-result}.json`. Do not export raw phones, request data, queues or credentials.
