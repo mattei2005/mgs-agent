@@ -3703,12 +3703,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583294300282953779",
-      "next_step": "Preparar os cinco grupos revisados (WIGS, KNIT SETS e FAUX FUR COATS), dry-run e execução central; não executar a versão anterior",
-      "objective": "Yolokfx 08 G006: duplicar 036 em cinco campanhas, US$35 cada, custo por resultado de US$0,90, e submeter à revisão da Meta preservando 18/12/2026 12h30 EST",
-      "source": "Discord 1583294300282953779, revisão imediata 1583373917559590934, brief final 1583376234786721854",
-      "state": "preparing_media_revised_brief",
+      "next_step": "Validar todos os slots e o lance no target, confirmar admissão fresca e acionar somente o executor central",
+      "objective": "Yolokfx 08 G006: duplicar 036 em cinco campanhas, US$35 cada, custo por resultado de US$0,90, com ativação imediata após QA",
+      "source": "Discord 1583294300282953779, brief 1583376234786721854 e início imediato 1583377187367817217",
+      "state": "immediate_amendment_dry_run_ok",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T06:55:04+00:00"
+      "updated_at": "2026-12-18T07:03:17+00:00"
     },
     {
       "agent": "ares",
@@ -14729,6 +14729,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583378330856595589",
+      "next_step": "Verificar ativação/QA de C245 sem replay, prosseguir em ordem com as fontes 404, 123, 309, 411, 86 e 242 e cadastrar UTMs verificadas na SB.",
+      "objective": "Duplicar 3 vezes cada uma das 7 fontes da conta Yolokfx 02 G006 a USD 55 por campanha, início 18/12/2026 às 02:30 America/New_York",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583378330856595589/multi-source.json",
+      "state": "c245: cópias 413, 414 e 415 criadas pausadas; seis anúncios relidos; definição e posts confirmados; em retomada de qa/renderização e ativação dos mesmos ids. seis fontes ainda não iniciadas.",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-18T07:07:08+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15709,5 +15719,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T06:55:04+00:00"
+  "updated_at": "2026-12-18T07:07:08+00:00"
 }
