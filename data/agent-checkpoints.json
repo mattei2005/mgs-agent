@@ -3723,12 +3723,12 @@
     {
       "agent": "ares",
       "id": "ARES-SHEIN-1583385448670175263",
-      "next_step": "Rodolfo 1583488175303561217 dispensou novo OK para reparos equivalentes. Fazer prova live, backup/regressão e manutenção separada; preservar lote histórico e retomar somente saldo autorizado depois do gate e QA.",
-      "objective": "Yolokfx 08 G006: concluir 18 cópias do pedido original a US$55/dia por cópia, sem duplicar tentativa manual",
-      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/batch-intake.json",
-      "state": "maintenance_authorized_readback_first",
+      "next_step": "Nicolas pode confirmar explicitamente avançar primeiro as 9 cópias das fontes 144, 139 e 115, mantendo pausado o saldo com reservas, ou indicar fontes alternativas autorizadas. Sem alterar reservas ou usar outra conta. Revalidar a admissão, QA e Meta antes de cada execução. Sem alterar orçamento ou dados históricos.",
+      "objective": "Yolokfx 08 G006: concluir 18 cópias a US$55/dia, sem duplicar tentativa manual",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583385448670175263/post-maintenance-reservation-readback.json",
+      "state": "validador corrigido e verificado pela meta: 18 excluídos reconhecidos, 20 ids/mídia históricos e trava de replay preservados; 131 regressões aprovadas; report-infra 1583490631198572545. lote novo: 0 criadas ou ativadas. admissão da primeira linha continua bloqueada por reserva não terminal; leitura das seis fontes detectou reservas em 036, 083 e 96; 144, 139 e 115 sem esse bloqueio. pedido e ordem intactos.",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-18T14:18:39+00:00"
+      "updated_at": "2026-12-18T14:31:24+00:00"
     },
     {
       "agent": "ares",
@@ -11029,6 +11029,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-plasma-real-footage-1583491979894071489",
+      "next_step": "Inspecionar timecodes e textos/atribuição originais, montar cada fonte, validar balanço, sincronização e recortes. Entregar na thread.",
+      "objective": "Editar cinco vídeos reais enviados pelo Nicolas, aplicando áudio e textos G-D-M-R-Q-C; sem recriação visual ou vídeo gerado.",
+      "source": "discord:1582792518280417400#1583491979894071489; lote 1583389529837011026",
+      "state": "em andamento: correção explícita de escopo; usar o lote original de cinco vídeos, preservar cada arquivo e separar a referência de estilo da library. prévia de revisão, sem inferir licença de veiculação.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-18T14:32:03+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-plasma-synonyms-1583486603576217714",
       "next_step": "Enviar as quatro prévias na thread para avaliação de direção. Antes de versão para veicular, reconciliar SKU e termos da oferta.",
       "objective": "Aplicar estrutura de locução aprovada às referências restantes do lote de vídeos do globo, com variação verbal e demonstração original.",
@@ -15799,5 +15809,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:29:02+00:00"
+  "updated_at": "2026-12-18T14:32:03+00:00"
 }
