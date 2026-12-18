@@ -3742,6 +3742,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-SHEIN-1583554860731605173",
+      "next_step": "Corrigir só classificação dos quatro assets com lock e audit; prepare-media, dry-run, verificação por slot, execute e readback.",
+      "objective": "Duplicar 2x a fonte 144, Yolokfx 08, USD 35/dia por cópia e COCAP USD 0,90; quatro vídeos Plasma Globe em dois grupos; início 18/12 14:00 Nova York conforme edição autenticada",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583554860731605173/request.json",
+      "state": "intake original congelado; quatro vídeos únicos na pasta e linhagens/recibos confirmados. vertical ausente no inventário, hashes e metadata validados. aguardando lock para conciliar somente vertical; não preparado ou criado.",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-18T18:45:31+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-SHEIN-ALL36-BU-CONFIRMATION-1561845294080204821",
       "next_step": "Proximos relatorios com novos snapshots usam B.U.%; manter demais colunas e preferencias existentes. Nenhum envio em lote solicitado",
       "objective": "Aplicar B.U.% como padrao nas36contas SHEIN apos OK de Rodolfo",
@@ -15899,5 +15909,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:35:58+00:00"
+  "updated_at": "2026-12-18T18:45:31+00:00"
 }
