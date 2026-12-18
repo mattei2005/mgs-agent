@@ -13,7 +13,7 @@ metadata:
 
 # Direct Traffic SHEIN Operations — MGS/Ares
 
-Preserve IDs/relógio/selos/URL; renumere UTMs. Headline≠CTA; Usados≠`source_account`. Retome só o saldo; QA antes de ativar. Separe criação, ativação e entrega; Intraday só leitura. Em bloqueio, informe o efeito Meta primeiro; consulte a delegação vigente e peça só a decisão técnica que faltar, sem repetir o OK comercial.
+Preserve IDs, relógio, selos e URL; renumere UTMs. Headline≠CTA; Usados≠`source_account`. Retome só o saldo; QA antes de ativar. Intraday só leitura. Em bloqueio, informe o efeito Meta e peça só a decisão pendente, delimitando delta, cópias e ativação. Separe início configurado, ACTIVE confirmado e entrega.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.
 
