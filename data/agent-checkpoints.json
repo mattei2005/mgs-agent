@@ -14699,6 +14699,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583294300282953779",
+      "next_step": "Aguardar substituto explícito para PV_008 ou restauração do mesmo atalho por quem tem permissão; validar apenas o saldo e retomar o mesmo pedido",
+      "objective": "Duplicar 5 vezes a 036 na Yolokfx 08 G006; USD 35 por campanha; COCAP USD 0,90; início 18/12/2026 12:30 EST; preservar grupos e copy emendada da origem",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583294300282953779/media-preflight-block.json",
+      "state": "bloqueado antes da preparação; fonte 036 validada na meta; 9 de 10 vídeos em exclusivos; pv_008 com atalho na lixeira e sem capacidade de restauração pela sa; não criado nem agendado",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-18T01:31:15+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15679,5 +15689,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T01:10:39+00:00"
+  "updated_at": "2026-12-18T01:31:15+00:00"
 }
