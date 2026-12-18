@@ -7135,12 +7135,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Dono Zeus: consumidor único c7faea114b0b, 18–24/12 10:13 ET, destino thread de origem. QA canário isolado real passou; Meta 2 positivos históricos por hash e 3 slots atuais; Atena 99 comprovantes/19 clones; GAM 3/19 em leitura. Fechar integração por unidade, provar rollback e congelar pacote único. Nenhuma exclusão autorizada. Parar novas escritas quando entrar em confirmação. Rodolfo não precisa mandar continuar.",
+      "next_step": "18/12: QA três fechamentos PGlite em staging com retenedor em leitura (9 nativos preservados), falta integrar emissão com teste nativo completo; Meta 2 retries históricos por identidade/hash e fechamento, slot 18/12 08:02 parcial sem recibos finais, falta binding prospectivo por retry; Atena 2 recibos em staging/99 membros, falta adapter de saída/fechamento nativo; GAM 21/4 em leitura com rollback CAS simulado e seleção divergente do canário histórico. Recibo integrado 3e3e969ebe81d7ec7b309799ee3a57d6ab63486921b938127884cfedc17d19a9. Zeus, consumidor c7faea114b0b: avançar staging dos pontos nativos, revalidar ocorrências/provas e congelar pacote único somente após rollback exato de todas. Não ativar, apagar nem pedir confirmação antes disso.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
       "source": "reports/storage-prevention-continuation-1583171304666833068.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-17T17:26:21+00:00"
+      "updated_at": "2026-12-18T15:23:44+00:00"
     },
     {
       "agent": "zeus",
@@ -15849,5 +15849,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T15:17:43+00:00"
+  "updated_at": "2026-12-18T15:23:44+00:00"
 }
