@@ -1,7 +1,7 @@
 {
   "status": "updated_metrics_pending_card_history",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261218T080434019877",
-  "collected_at": "2026-12-18T08:04:29.891582-05:00",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261218T140433920401",
+  "collected_at": "2026-12-18T14:04:28.660657-05:00",
   "accounts": 56,
   "pending_ui": [
     {
@@ -12,6 +12,11 @@
     {
       "account_id": "1062446663435585",
       "name": "Escalatepower-US-SHEIN-EN-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "2852476828464907",
+      "name": "Mavroa-US-SHEIN-ES-04-G004",
       "reason": "new_generic_payment_since_pc1_proof"
     }
   ]
