@@ -1451,7 +1451,18 @@
       "request_message_id": "1582115305222574162",
       "rollback": "MatteiInc01:/home/runcloud2/backups/wanta-adinserter-1582115305222574162; restore the effective extract first, then the exact block scope, both with guarded readback",
       "scope": "wantabrand.com post 61943 only; Ad Inserter block 6 and its effective extract entry. Mobile Facebook explicit QA link; no change to campaign, quiz, content, existing slots or PubGuru settings.",
-      "status": "mobile_facebook_modal_public_verified_vendor_rewarded_pending",
+      "rewarded_live_validation": {
+        "ad_unit": "pg_rewarded_wantabrand.com",
+        "evidence": "/root/.hermes/profiles/zeus/artifacts/wantabrand-m2-live-1583483709863100468/browser-receipt.json",
+        "evidence_sha256": "6492c5fef4815b633851be71685a45946d45d3b3df9f9bd34be832fb2a9935c7",
+        "network": "23081961,23308462443",
+        "report_infra_message_id": "1583485535551496253",
+        "report_infra_status": "sent_verified",
+        "request_message_id": "1583483709863100468",
+        "skill_reference": "publisher-ad-stack-diagnostics#rewarded-closure-and-unavailable-ad",
+        "validation": "Read-only mobile Chromium: quiz Yes/No preserve Facebook UTM; article modal opens before opt-in, live Rewarded shows only after the green button, GPT confirms grant and close, same article scrolls. Desktop and mobile without Facebook UTM have no modal. Browser-local blocked-request fallback releases the article; genuine GAM no-fill not observed. No changes to the site."
+      },
+      "status": "mobile_facebook_modal_and_live_rewarded_verified",
       "thread_id": "1579566940211388467",
       "type": "wordpress_ad_inserter_m2_modal",
       "visual_revision": {

@@ -15310,12 +15310,12 @@
     {
       "agent": "zeus",
       "id": "wantabrand-m2-rewarded-1580936415468986393",
-      "next_step": "The pop-up is live on mobile with utm_source=facebook, independently of ad eligibility. M2 must allow the exact SHEIN REC with campaign UTMs and bind #mgs-wanta-shein-watch-ad (.pg-rewarded) in block 6. Then validate real opt-in playback, no fill and dismissal on the same article.",
+      "next_step": "Fluxo principal comprovado no REC em produção. Nenhuma ação do Rodolfo. Fallback comprovado com pedido do ad bloqueado só no navegador; não houve ocorrência natural de GAM no-fill no teste.",
       "objective": "Aplicar e validar o Rewarded M2 apenas no REC SHEIN do Wantabrand, mantendo a quiz sem anúncios.",
-      "source": "discord:1579566940211388467#1580936415468986393; preview #1582115305222574162; explicitly authorized production modal #1582732296770027653; inventário wanta-adinserter-1582115305222574162",
-      "state": "mobile_facebook_modal_public_verified_rewarded_waiting_m2",
+      "source": "discord:1579566940211388467#1583483709863100468; /root/.hermes/profiles/zeus/artifacts/wantabrand-m2-live-1583483709863100468/browser-receipt.json",
+      "state": "live_mobile_opt_in_grant_close_verified",
       "thread_id": "1579566940211388467",
-      "updated_at": "2026-12-16T12:13:05+00:00"
+      "updated_at": "2026-12-18T14:06:04+00:00"
     },
     {
       "agent": "zeus",
@@ -15769,5 +15769,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T13:09:41+00:00"
+  "updated_at": "2026-12-18T14:06:04+00:00"
 }

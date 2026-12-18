@@ -83,7 +83,7 @@ Pontos que assumi
 - [estilo de referência]
 ```
 
-Se o pedido já vier claro, não trave: gere e valide. Se o pedido vier com referência/libraries, primeiro analise a referência e transforme em linguagem visual/audiovisual concreta.
+Se o pedido já vier claro, não trave: gere e valide. Se o pedido vier com referência/libraries, primeiro analise a referência e transforme em linguagem visual/audiovisual concreta. Ao criar ou revisar copy, roteiro ou criativo, considere aprendizados do mesmo recorte pela seção **Reputação de técnicas criativas por evidência** de `references/route-pack-05.md`; feedback de estilo e QA não equivalem a resultado de campanha.
 
 ### Correção operacional: referência antes de criação
 
