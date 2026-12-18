@@ -13300,12 +13300,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Após autenticação no mesmo Chrome Rodolfo/PC1, provar acesso ao alvo em leitura; reconciliar receipts e retomar apenas H e D ativos faltantes, depois API final e readback. Não reaplicar fases confirmadas, não usar histórico como fresco e não certificar outro slot.",
+      "next_step": "Após autenticação no mesmo Chrome Rodolfo/PC1, provar acesso real e fresco à lista Accounts da BM correta; a aba antiga carregada neste preflight não impediu o desafio em navegação nova. Não declarar AUTH_READY por página já aberta sem evidência de acesso fresco. Enquanto faltar prova, retorno interno: Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1. Reconciliar receipts e retomar somente H e D ativos faltantes, depois API final e readback. Não reaplicar fases confirmadas, não usar histórico como fresco e não certificar outro slot.",
       "objective": "Atualização financeira recorrente Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T0802/partial-financial-validation.json",
-      "state": "rodada 2026-12-18t08:02:00-05:00: funding, invoices de novembro e métricas api verificadas para 56 contas ativas. h/d preservados; 39 h e 2 eventos d pendentes por passkey meta comprovada no chrome rodolfo do pc1. todas as abas fora do alvo preservadas. lease livre; nenhum pagamento ou alteração de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T1402/partial-financial-validation.json",
+      "state": "rodada 2026-12-18t14:02:00-05:00: funding, invoices da competência 2026-11-01 e métricas api verificadas para 56 contas ativas. h/d preservados; 39 h e 3 eventos d pendentes por passkey meta comprovada no chrome rodolfo do pc1. todas as abas fora do alvo preservadas. lease livre; nenhum pagamento ou alteração de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-18T13:09:41+00:00"
+      "updated_at": "2026-12-18T19:06:36+00:00"
     },
     {
       "agent": "zeus",
@@ -15909,5 +15909,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:55:39+00:00"
+  "updated_at": "2026-12-18T19:06:36+00:00"
 }
