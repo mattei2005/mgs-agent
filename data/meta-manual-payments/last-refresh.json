@@ -1,7 +1,18 @@
 {
-  "status": "updated_validated",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261217T212353469859",
-  "collected_at": "2026-12-17T21:23:49.057358-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261218T080434019877",
+  "collected_at": "2026-12-18T08:04:29.891582-05:00",
   "accounts": 56,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "1481815942722118",
+      "name": "Eggbev-US-CC-EN-03 (FAX-US-02)",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1062446663435585",
+      "name": "Escalatepower-US-SHEIN-EN-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }
