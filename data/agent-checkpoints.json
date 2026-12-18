@@ -14709,6 +14709,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583324675373797387",
+      "next_step": "Obter aceite pontual na origem; vincular diálogo, IDs e selos do mesmo pedido, completar QA/ativação e readback; então cadastrar tracking SB. Não recriar campanhas.",
+      "objective": "Duplicar C240 em cinco novas campanhas na Yolokfx-US-SHEIN-EN-03-G005, USD 150/dia cada, Cost per result goal USD 0.85; pedido Discord 1583324675373797387",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1583324675373797387/paused-readback.json",
+      "state": "aguardando aceite de omissões de recursos. c393-c397 paused relidas na meta com orçamento e lance corretos, início configurado 18/12/2026 00:00 est. em 5/5 anúncios, meta não retornou image_animation, image_brightness_and_contrast, image_uncrop, video_uncrop; fonte opt_in. prova renderizada cobre 3/5. sem ativação ou cadastro sb.",
+      "thread_id": "1558126286826774711",
+      "updated_at": "2026-12-18T03:34:13+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15689,5 +15699,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T02:25:07+00:00"
+  "updated_at": "2026-12-18T03:34:13+00:00"
 }
