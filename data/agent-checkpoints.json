@@ -10840,12 +10840,12 @@
     {
       "agent": "ares",
       "id": "ares-free-wigs-batch-1583272322767396864",
-      "next_step": "Vincular e processar somente os oito arquivos via intake flat e arquivo permanente com readback de estoque e preservação",
+      "next_step": "Nenhum saldo. Em nova aprovação explícita de produção do Nicolas, entregar o mesmo lote próprio validado no destino canônico conforme preferência registrada. Uso em campanha sujeito a pedido separado.",
       "objective": "Entregar 8 mestres Free Wigs em 4 pares A/B, preservando referências e piloto",
-      "source": "/root/.hermes/profiles/ares/work/creative-free-wigs-1583272322767396864/verified-batch.json",
-      "state": "autorização explícita de entrega 1583279113865789521 autenticada, 8 masters e destino canônico conciliados; sem envio nesta etapa. regra de aprovação de produção do nicolas preservada na skill.",
+      "source": "/root/mgs-agent/data/ares/creative-ops/executions/intake-1583279113865789521/final-audit.json",
+      "state": "concluído: 8 finais pv_013–pv_020 em nicolas - exclusivos com recibos, ack, bytes e parent conferidos; 8 originais técnicos preservados por mesmo id após manutenção, v4 intacta e nenhuma campanha alterada. recuperação nativa manteve gate flat, permissões e limites. report-infra 1583281738132754503 verificado.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-18T00:28:07+00:00"
+      "updated_at": "2026-12-18T01:02:08+00:00"
     },
     {
       "agent": "ares",
@@ -14828,6 +14828,16 @@
       "updated_at": "2026-12-17T17:50:34+00:00"
     },
     {
+      "agent": "ares",
+      "id": "shein-intraday-g006-1583288684609015889",
+      "next_step": "Confirmar identidade e data civil das sete contas; coletar Meta/SB e RPS",
+      "objective": "Sete Intradays avulsos SHEIN G006 nas respectivas threads, cada um seguido do resumo financeiro; sem alterar campanhas ou agenda",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-g006-1583288684609015889/request.json",
+      "state": "pedido autenticado; sete pares ativos verificados; handoff para preflight read-only",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-18T01:05:28+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "shein-messenger-flow-research-20260810",
       "next_step": "Workbook completo entregue: /root/.hermes/profiles/zeus/artifacts/SHEIN_Messenger_Fluxos_Completos_2026-08-10.xlsx; 54 mensagens por página, M01-M30 completos, 8 criativos, 60 URLs HTTP 200",
@@ -15669,5 +15679,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T00:52:54+00:00"
+  "updated_at": "2026-12-18T01:05:28+00:00"
 }
