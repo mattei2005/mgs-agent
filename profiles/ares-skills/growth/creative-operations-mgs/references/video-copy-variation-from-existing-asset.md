@@ -44,4 +44,4 @@ Se o alvo da revisão incluir música, compare primeiro a mesma voz com o novo m
 
 - Para criativos automotivos BR, usar frases curtas em caixa alta funciona bem: `COMPRE SEM ENTRADA`, `PARCELAS A PARTIR DE R$299`, `MESMO COM SCORE BAIXO`, `TOQUE EM SAIBA MAIS`.
 - Ao usar `ffmpeg drawtext`, valide o símbolo de moeda no preview/contact sheet. Escaping incorreto pode remover `$` ou dígitos e alterar a oferta.
-- Se a edição for apenas overlay/copy, deixe o status como `needs_review`/`precisa_revisao` até aprovação humana; não marque como aprovado.
+- Se a edição for apenas overlay/copy, deixe o status como `needs_review`/`precisa_revisao` até aprovação humana; não marque como aprovado. Identifique uma prévia sem selo interno no filename, no manifesto e na entrega. Ao retirar um selo que o Ares adicionou, exporte da composição original com a camada desativada; preserve marcas-d’água, créditos e avisos da fonte. Compare frames da abertura, re-hook e CTA no mestre e no recorte para confirmar que saiu só o selo próprio.

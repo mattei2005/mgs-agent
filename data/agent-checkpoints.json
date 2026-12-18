@@ -11029,13 +11029,23 @@
     },
     {
       "agent": "ares",
-      "id": "ares-plasma-free-1583495892730777794",
-      "next_step": "Reutilizar cortes e stems aprovados, trocar apenas falas e textos necessários, comparar o render e a faixa de áudio, validar os cinco arquivos e enviar as prévias.",
-      "objective": "Revisar áudio e overlays das cinco prévias reais: oferta gratuita informada no briefing, elegibilidade sem recebimento garantido, sem menções a custos nem falso depoimento; separar selo interno de crédito original.",
-      "source": "discord:1582792518280417400#1583495892730777794; checkpoint ares-plasma-real-footage-1583491979894071489",
-      "state": "em revisão: cinco versões-base verificadas. a gratuidade é a informação do briefing do gestor, não verificação de termos comerciais ou direitos. manter como prévias e usar linguagem de elegibilidade.",
+      "id": "ares-plasma-buttons-1583497898966908970",
+      "next_step": "Renderizar empilhamento, conferir presença nos 450 frames, legibilidade em 9:16/4:5, integridade da faixa de áudio e créditos originais.",
+      "objective": "Revisar as cinco prévias reais com FREE + nome do item em destaque e uma linha secundária de elegibilidade, ambos persistentes.",
+      "source": "discord:1582792518280417400#1583497898966908970; checkpoint ares-plasma-free-1583495892730777794",
+      "state": "em andamento: pedido e lote verificados; escopo é overlay. preservar os mesmos originais, cortes, duração e faixa aac. oferta e direitos seguem como prévia.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-18T14:48:24+00:00"
+      "updated_at": "2026-12-18T14:56:08+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-plasma-free-1583495892730777794",
+      "next_step": "Entregar as prévias na thread. Para liberar a versão veiculável, confirmar os termos reais, SKU e direito de uso do material.",
+      "objective": "Revisar áudio e overlays das cinco prévias reais: oferta gratuita informada no briefing, elegibilidade sem recebimento garantido, sem menções a custos nem falso depoimento; separar selo interno de crédito original.",
+      "source": "/root/.hermes/profiles/ares/work/shein-free-1583495892730777794/manifest.json",
+      "state": "cinco prévias verificadas: mesmas tomadas e cortes, free offer informado no briefing, elegibilidade visível e audível, sem menções a custos/frete, falso depoimento ou garantia de receber. selo interno retirado, créditos originais preservados. clean=true; sem drive ou campanha.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-18T14:51:39+00:00"
     },
     {
       "agent": "ares",
@@ -14839,6 +14849,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583493569887342634",
+      "next_step": "Reconciliar somente utm_adgroup por leitura autorizada dos 10 valores no GAM/SB; não repetir POST enquanto o efeito for desconhecido. Nenhum replay Meta.",
+      "objective": "Duplicar 177 em 10 campanhas com início imediato e Cost per result goal USD 0.75, Yolokfx Conta 01 G002",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1583493569887342634/completion-receipt.json",
+      "state": "meta: campanhas 186–195 active, 20 anúncios active, qa e mesmos ids verificados, orçamento usd 150.00/dia por campanha. sb: 10 utm_campaign aceitos com confirmação gam; utm_adgroup com efeito incerto após timeout sem resposta, 10 valores congelados.",
+      "thread_id": "1557917403822956698",
+      "updated_at": "2026-12-18T14:56:34+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -15819,5 +15839,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T14:48:24+00:00"
+  "updated_at": "2026-12-18T14:56:34+00:00"
 }
