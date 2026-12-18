@@ -109,20 +109,7 @@ Se o usuário disser que “os fundos ficaram bons” mas criticar foto/texto, p
 
 ### Variação rápida de copy em vídeo existente
 
-Quando o usuário enviar um vídeo base/anexo e pedir uma **variação mantendo o mesmo carro/produto**, trate o asset original como referência obrigatória antes de editar.
-
-Fluxo mínimo:
-
-```text
-1. Baixar/importar o anexo real.
-2. Gerar contact sheet do original e analisar produto, cenas, textos e áreas seguras.
-3. Trocar apenas a copy/overlay quando o pedido for variação rápida, sem alterar o carro/produto.
-4. Gerar contact sheet da variação e validar visualmente a oferta exata antes de entregar.
-5. Se houver valores monetários, confirmar no preview que `R$299`, `R$399` etc. não perderam símbolo/dígito por escaping de ferramenta.
-6. Sanitizar metadata e entregar somente `.metadata-clean.*`.
-```
-
-Ver detalhe em `references/video-copy-variation-from-existing-asset.md`.
+Se o pedido mantiver o vídeo real como base e mudar somente uma camada, use `references/video-copy-variation-from-existing-asset.md`: ali estão o roteiro de edição e as verificações de oferta, overlays, pulso e áudio no MP4 exportado. Não confunda esse fluxo com recriação da mídia.
 
 ### Gate obrigatório para vídeo com referência externa ou backend específico
 
