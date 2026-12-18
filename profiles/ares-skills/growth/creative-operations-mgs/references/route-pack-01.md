@@ -105,7 +105,7 @@ Língua                 EN, PT, ES.
 Material base          anexo, link, print, página, card, criativo anterior.
 ```
 
-Regra aprovada por Rodolfo para intake operacional Creative Ops/Campaign Ops: Kelly/humano não precisa informar formato, ângulo, status nem risco. O Ares deve detectar tipo/formato pelo arquivo e dimensão, identificar o ângulo olhando o vídeo/imagem, usar esse ângulo na nomenclatura correta do criativo e colocar o asset em `READY` dentro da vertical/pasta correspondente para que o Ares saiba quais pegar quando iniciar campanha. Não incluir campo `risco` no intake normal; o ângulo será usado futuramente pelo Ares para relacionar criativos e feedback de conversão.
+No intake, não peça ao solicitante para preencher formato, ângulo, status ou risco. Detecte formato pelo arquivo e dimensões; derive o ângulo do vídeo/imagem e use-o na nomenclatura e no histórico de testes. Determine o destino pelo pedido: distribuição geral vai para `01_READY`, entrega própria vai para a pasta `Exclusivos` registrada, e prévias ficam fora do estoque de produção. `READY` técnico não aprova o criativo para campanha nem libera sua reserva.
 
 Se só houver dados parciais, prossiga com premissas explícitas em vez de travar o fluxo:
 
