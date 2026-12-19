@@ -20,6 +20,7 @@ INDEX_KEY = '3e1e5a580dd9f2151ef142e8'
 INDEX_ALERT = '1572894488660017277'
 DECEMBER_08_INDEX_ALERT = '1580047874794983435'
 DECEMBER_18_INDEX_ALERT = '1583573603423752263'
+DECEMBER_18_EVENING_INDEX_ALERT = '1583660423142449185'
 INDEX_RECOVERIES = {
     INDEX_KEY: INDEX_ALERT,
     '5372f4df6089c7f3c6810be5': '1573981654010036305',
@@ -27,6 +28,7 @@ INDEX_RECOVERIES = {
     'ae6dff3c0d514b3f8976d1a2': '1575450070235619379',
     '035b519109b680bfbc526681': DECEMBER_08_INDEX_ALERT,
     'e7b7e1e2bd5db78dfd727dd6': DECEMBER_18_INDEX_ALERT,
+    '4e691155f9cebe06191d0dd8': DECEMBER_18_EVENING_INDEX_ALERT,
 }
 INDEX_FAILURE_BOUNDS = {
     DECEMBER_08_INDEX_ALERT: (
@@ -36,6 +38,10 @@ INDEX_FAILURE_BOUNDS = {
     DECEMBER_18_INDEX_ALERT: (
         '[2026-12-18 14:54:45] Flush do auto-commit: ',
         '[2026-12-18 14:54:47] ERRO no commit: staging falhou; lote preservado para retry',
+    ),
+    DECEMBER_18_EVENING_INDEX_ALERT: (
+        '[2026-12-18 20:40:51] Flush do auto-commit: ',
+        '[2026-12-18 20:40:52] ERRO no commit: staging falhou; lote preservado para retry',
     ),
 }
 
@@ -120,8 +126,9 @@ def index_lock_live_check(base, receipt):
     """Only read the native retry and existing delivery; never remove a lock."""
     from mgs_alert_transport import request, collection_url
     commit = receipt['native_retry_commit']
+    notice_commit = receipt.get('recovery_notice_commit', commit)
     import re
-    if not re.fullmatch(r'[a-f0-9]{40}', commit):
+    if not all(re.fullmatch(r'[a-f0-9]{40}', item) for item in (commit, notice_commit)):
         raise ValueError('Invalid retry identity')
     if (base / '.git/index.lock').exists():
         raise ValueError('Git index still occupied')
@@ -133,10 +140,10 @@ def index_lock_live_check(base, receipt):
     if f'[main {commit[:10]}]' not in log:
         raise ValueError('Native retry commit missing')
     push = (base / 'logs/auto-push.log').read_text()
-    if f'auto-push OK commit={commit[:10]} branch=main' not in push:
-        raise ValueError('Native push missing')
     remote = subprocess.check_output(['git', '-C', str(base), 'ls-remote', 'origin', 'refs/heads/main'], timeout=25).decode().split()[0]
-    subprocess.run(['git', '-C', str(base), 'merge-base', '--is-ancestor', commit, remote], check=True, capture_output=True, timeout=10)
+    pairs = [(commit, remote)] if notice_commit == commit else [(commit, notice_commit), (notice_commit, remote)]
+    for ancestor, descendant in pairs:
+        subprocess.run(['git', '-C', str(base), 'merge-base', '--is-ancestor', ancestor, descendant], check=True, capture_output=True, timeout=10)
     source = request('GET', collection_url('1498132022634483894') + '/' + receipt['alert_id'])
     if str(source.get('id')) != receipt['alert_id']:
         raise ValueError('Source alert identity mismatch')
@@ -151,9 +158,6 @@ def index_lock_live_check(base, receipt):
     source_at = datetime.fromisoformat(source['timestamp'].replace('Z', '+00:00')).timestamp()
     if receipt['recovery_not_before'] < source_at:
         raise ValueError('Receipt predates source')
-    push_times = re.findall(r'^\[([^]]+)\] auto-push OK commit=' + commit[:10] + r' branch=main$', push, re.M)
-    if not any(datetime.fromisoformat(stamp).timestamp() >= source_at for stamp in push_times):
-        raise ValueError('Retry predates incident')
     notice = request('GET', collection_url('1498132022634483894') + '/' + receipt['recovery_notice_id'])
     if str(notice.get('id')) != receipt['recovery_notice_id']:
         raise ValueError('Recovery notice identity mismatch')
@@ -162,12 +166,18 @@ def index_lock_live_check(base, receipt):
         raise ValueError('Untrusted recovery notice')
     if embeds[0].get('title') != 'Auto-push restabelecido' or embeds[0].get('color') != 3066993:
         raise ValueError('Recovery delivery mismatch')
-    if datetime.fromisoformat(notice['timestamp'].replace('Z', '+00:00')).timestamp() < source_at:
+    notice_at = datetime.fromisoformat(notice['timestamp'].replace('Z', '+00:00')).timestamp()
+    if notice_at < source_at:
         raise ValueError('Recovery notice predates incident')
     fields = {f['name']: f['value'] for f in embeds[0].get('fields', [])}
-    if fields.get('Último commit OK', '').strip('`') != commit[:10]:
+    if fields.get('Último commit OK', '').strip('`') != notice_commit[:10]:
         raise ValueError('Recovery notice commit mismatch')
-    return {'remote_main': remote, 'native_retry_commit': commit, 'recovery_notice_get_verified': notice['id']}
+    for item in {commit, notice_commit}:
+        push_times = re.findall(r'^\[([^]]+)\] auto-push OK commit=' + item[:10] + r' branch=main$', push, re.M)
+        if not any(source_at <= datetime.fromisoformat(stamp).timestamp() <= notice_at for stamp in push_times):
+            raise ValueError('Native push outside incident delivery window')
+    return {'remote_main': remote, 'native_retry_commit': commit, 'recovery_notice_commit': notice_commit,
+            'recovery_notice_get_verified': notice['id']}
 
 
 def index_lock_observation(base=BASE, root=None, queue_path=DB, reader=None, now=None,

@@ -319,5 +319,60 @@ class December18IndexLockContinuityTests(RepeatedIndexLockContinuityTests):
                 self.assertFalse(target.index_lock_failure_matches(log, self.alert_id))
 
 
+class December18EveningIndexLockContinuityTests(RepeatedIndexLockContinuityTests):
+    operation_key = '4e691155f9cebe06191d0dd8'
+    alert_id = '1583660423142449185'
+    failure_start = '[2026-12-18 20:40:51] Flush do auto-commit: reason=batch_target batches=10 elapsed=357s\n'
+    failure_end = '[2026-12-18 20:40:52] ERRO no commit: staging falhou; lote preservado para retry\n'
+
+    def test_later_flush_cannot_supply_original_lock_error(self):
+        lock_error = "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+        later = '[2026-12-18 20:44:52] Flush do auto-commit: reason=batch_target\n'
+        self.assertFalse(target.index_lock_failure_matches(
+            self.failure_start + 'fatal: unrelated\n' + self.failure_end + later + lock_error,
+            self.alert_id))
+
+    def test_later_notice_commit_needs_native_push_before_notice_and_ancestry(self):
+        from subprocess import CalledProcessError
+        from unittest.mock import patch
+        first, latest, remote = 'a' * 40, 'b' * 40, 'c' * 40
+        logs = self.base / 'logs'
+        logs.mkdir()
+        (logs / 'auto-commit-watcher.log').write_text(
+            self.failure_start + "Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+            + self.failure_end + f'[main {first[:10]}] native retry\n')
+        push_log = logs / 'auto-push.log'
+        source = {'id': self.alert_id, 'author': {'id': '1496296175014252634'},
+                  'content': '', 'timestamp': '1970-01-01T00:01:30Z', 'embeds': [{
+                      'title': 'Auto-push falhando', 'color': 15158332, 'fields': [{
+                          'name': 'Último erro',
+                          'value': 'auto-commit falhou [commit/push não iniciou; consultar auto-commit-watcher.log]'}]}]}
+        notice = {'id': 'notice', 'author': source['author'], 'content': '',
+                  'timestamp': '1970-01-01T00:02:15Z', 'embeds': [{
+                      'title': 'Auto-push restabelecido', 'color': 3066993, 'fields': [{
+                          'name': 'Último commit OK', 'value': f'`{latest[:10]}`'}]}]}
+        receipt = dict(self.receipt, alert_id=self.alert_id, native_retry_commit=first,
+                       recovery_notice_commit=latest, recovery_notice_id='notice')
+
+        def run(latest_time, ancestry_fail=False):
+            push_log.write_text(f'[1970-01-01T00:02:00Z] auto-push OK commit={first[:10]} branch=main\n'
+                                f'[{latest_time}] auto-push OK commit={latest[:10]} branch=main\n')
+            with patch.object(target.subprocess, 'check_output', side_effect=[b'active', remote.encode()]), \
+                 patch.object(target.subprocess, 'run') as ancestry, \
+                 patch('mgs_alert_transport.request', side_effect=[source, notice]):
+                if ancestry_fail:
+                    ancestry.side_effect = CalledProcessError(1, 'merge-base')
+                evidence = target.index_lock_live_check(self.base, receipt)
+            self.assertEqual([c.args[0][-2:] for c in ancestry.call_args_list],
+                             [[first, latest], [latest, remote]])
+            return evidence
+
+        self.assertEqual(run('1970-01-01T00:02:10Z')['recovery_notice_commit'], latest)
+        with self.assertRaisesRegex(ValueError, 'push outside'):
+            run('1970-01-01T00:02:20Z')
+        with self.assertRaises(CalledProcessError):
+            run('1970-01-01T00:02:10Z', ancestry_fail=True)
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -82237,6 +82237,29 @@
       "recovery_notice_get_verified": "1583577379878609027"
     },
     {
+      "id": "autopush-index-lock-recovery-4e691155f9cebe06191d0dd8",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1583660423142449185",
+      "cause": "The 20:40:51–20:40:52 ET native staging failed on an existing index lock; a later native batch hit the same unchanged lock. Historical creator not attributed.",
+      "correction": "Preserved the aged, empty, unowned lock inode by an atomic no-overwrite same-filesystem rename, without changing the real index. Bound the read-only observer to the exact occurrence and checked ancestry when the monitor cites a later commit. No change to native writer or cadence.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "1b3b2c2a6a1e2d08b0ff08581a99415c4838220acf714c45dd628f3efcc539c1",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "82a6deaf45cd9fffc2b34c84f70f3ca60b057aee28364feee4c7f5d24420ab97",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "d4bec5e69cb5d0a2d1ec8478627aef249c8eb48971b721065fa0d36a5dca0f04"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/4e691155f9cebe06191d0dd8/rollback",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/4e691155f9cebe06191d0dd8/quarantine-receipt.json",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/4e691155f9cebe06191d0dd8/recovery-checkpoint.json",
+      "status": "quarantine_verified_waiting_native_retry_and_delivery",
+      "tests_passed": 136
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",
