@@ -1,0 +1,31 @@
+{
+  "operation_key": "5b539c4c31f6a7612d4538c4",
+  "scheduled_at": "2026-12-18T21:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-19T16:40:48.158557-05:00",
+  "verified_at": "2026-12-19T16:41:10.655058-05:00",
+  "capture_receipt": "capture.json",
+  "screenshot": "surface.png",
+  "status": "blocked_meta_passkey",
+  "profile_rodolfo_ax": true,
+  "challenge_confirmed_in_ax_and_pixels": true,
+  "challenge": "Confirm it's you with your passkey",
+  "observed_host_and_path": "business.facebook.com/security/twofactor/reauth/",
+  "accounts_list_visible": false,
+  "outstanding_balance_visible": false,
+  "native_dialog_or_cooldown_visible": false,
+  "fresh_authenticated_access_proven": false,
+  "lease_release_verified": true,
+  "native_notice_get_id": "1583667138156044290",
+  "notice_resent": false,
+  "business_writes": 0,
+  "counts": {
+    "pending_h": 39,
+    "pending_d": 5
+  },
+  "remaining_after_ui": [
+    "final_api_reconciliation",
+    "workbook_readback"
+  ],
+  "next_gate": "Rodolfo conclui a passkey no mesmo Chrome do PC1; a retomada exige um novo carregamento verificado da lista Accounts da Digital Trust sem desafio."
+}
