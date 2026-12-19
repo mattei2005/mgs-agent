@@ -1198,10 +1198,21 @@
       "request_message_id": "1583714485481508935",
       "confirmation_message_id": "1583879504626196634",
       "status": "script_and_request_validated",
-      "paths": ["scripts/ares_manual_intake_completion.py", "tests/test_ares_manual_native_mixed_delivery.py"],
+      "paths": [
+        "scripts/ares_manual_intake_completion.py",
+        "tests/test_ares_manual_native_mixed_delivery.py"
+      ],
       "evidence": "data/ares/creative-ops/executions/intake-1583879504626196634/delivery-verification.json",
       "validation": "35 offline closure, 25 manager delivery, 18 autonomous intake cases PASS; exact live batch 14 delivered, 14 native originals permanent, 28 items consolidated, canonical receipt complete; no ACL, credential, campaign, cadence, limit or flat-channel policy change",
-      "report_infra": {"channel_id": "1498132022634483894", "message_id": "1583882671409463297", "content_empty": true, "mentions": 0, "embed_count": 1, "thread_created": false, "readback_exact": true}
+      "report_infra": {
+        "channel_id": "1498132022634483894",
+        "message_id": "1583882671409463297",
+        "content_empty": true,
+        "mentions": 0,
+        "embed_count": 1,
+        "thread_created": false,
+        "readback_exact": true
+      }
     },
     {
       "id": "finance-november-networks-review-1583241630234976407",
@@ -82509,6 +82520,36 @@
         "billing_changes": 0
       },
       "report_infra_status": "pending_due_to_cron_no_manual_delivery"
+    },
+    {
+      "id": "shein-budget-1583895344528359505",
+      "type": "meta_campaign_budget_adjustment",
+      "agent": "ares",
+      "status": "COMPLETE",
+      "account_id": "1583000095650153",
+      "source_thread_id": "1558134300325716050",
+      "source_message_id": "1583895344528359505",
+      "approved_message_id": "1583895344528359505",
+      "inherited_metric_choice_message_id": "1583644496607060052",
+      "linked_report_message_id": "1583876428364259420",
+      "currency": "USD",
+      "campaign_count": 22,
+      "before_cents": 129867,
+      "after_cents": 168827,
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-budget-1583895344528359505/budget.json",
+      "updated_at": "2026-12-19T12:22:32.022750-05:00",
+      "files": [
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-budget-1583895344528359505/adapter-snapshot.py",
+          "size_bytes": 12541,
+          "sha256": "1b5c553f7e9e9432956eaa4d9250fc4f5210971417bb57579fb673167647fd99"
+        },
+        {
+          "path": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-budget-1583895344528359505/offline-tests.txt",
+          "size_bytes": 143,
+          "sha256": "1c2c4877b6f65787536da606c4266d3342748feef696a17ae5473c0a0db3e7bd"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
