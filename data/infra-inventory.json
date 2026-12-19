@@ -82550,6 +82550,31 @@
           "sha256": "1c2c4877b6f65787536da606c4266d3342748feef696a17ae5473c0a0db3e7bd"
         }
       ]
+    },
+    {
+      "id": "shein-yolokfx-g007-1583924821907996723",
+      "agent": "zeus",
+      "type": "wordpress_exact_shein_landing_publication",
+      "status": "public_validated",
+      "host": "yolokfx.com",
+      "url": "https://yolokfx.com/quiz/us/sh2-g007/",
+      "rec": "https://yolokfx.com/rec-us-app-shein-circle-of-style/",
+      "path": "/home/runcloud/webapps/yolokfx/quiz/us/sh2-g007/index.html",
+      "landing_id": "yolokfx-us-sh2-g007",
+      "manager": "Ihaby",
+      "manager_code": "G007",
+      "model": "V2",
+      "plugin": "mgs-direct-quiz 1.2.0",
+      "html_sha256": "9f2c8178181f6ba413ee9bb9618ea28b8f8c9d211537b448eabc110f7dc93632",
+      "non_target_configurations_unchanged": 18,
+      "thread_id": "1583924821907996723",
+      "request_message_id": "1583924821907996723",
+      "rollback": "MatteiInc03JBF:/home/runcloud/.mgs-yolokfx-shein-g007-1583924821907996723",
+      "evidence": "/root/.hermes/profiles/zeus/artifacts/shein-yolokfx-g007-1583924821907996723/browser-receipt.json",
+      "evidence_sha256": "cfc94f67158663ca0c37ee81e763e7f76469542bd7e2c13b68f9979c0dfd65ff",
+      "skill_reference": "/root/.hermes/profiles/zeus/skills/ops/landing-page-shein/SKILL.md",
+      "report_infra_message_id": "1583926442167635969",
+      "report_infra_status": "sent_verified"
     }
   ],
   "profile_skill_references": [
