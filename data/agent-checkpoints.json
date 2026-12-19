@@ -15040,12 +15040,12 @@
     {
       "agent": "ares",
       "id": "shein-1583707751786483800",
-      "next_step": "C249–C253 verificadas ACTIVE às 00:08. C254–C258 PAUSED com QA integral; retomar somente pós-processamento/ativação canônica e conferir horário efetivo e UTMs SB dos mesmos IDs.",
+      "next_step": "Pedido de duplicação concluído: 10 campanhas ACTIVE, 20 anúncios verificados, 18 rejeitados em 9 campanhas; somente C252 tem anúncios efetivamente ativos. C248 processada após horário original pela política de início vencido. UTMs SB aceitas nas duas chaves, GAM ok; sem ação de revisão autorizada.",
       "objective": "Duplicar C247 e C248 separadamente, cinco por fonte na Yolokfx Conta 08, USD 45 por campanha; intenção original 19/12/2026 00:08 ET",
       "source": "https://discord.com/channels/1185714635991679006/1570857869790945455/1583707751786483800",
-      "state": "recovery_pending",
+      "state": "complete_with_ad_review_issues",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-19T05:15:17+00:00"
+      "updated_at": "2026-12-19T05:26:42+00:00"
     },
     {
       "agent": "ares",
@@ -16049,5 +16049,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T05:17:28+00:00"
+  "updated_at": "2026-12-19T05:26:42+00:00"
 }
