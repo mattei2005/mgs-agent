@@ -109,7 +109,7 @@ Se o usuário disser que “os fundos ficaram bons” mas criticar foto/texto, p
 
 ### Variação rápida de copy em vídeo existente
 
-Se o pedido mantiver o vídeo real como base e mudar somente uma camada, use `references/video-copy-variation-from-existing-asset.md`: ali estão o roteiro de edição e as verificações de oferta, overlays, pulso e áudio no MP4 exportado. Não confunda esse fluxo com recriação da mídia.
+Se o pedido usar o vídeo real como base, consulte `references/video-copy-variation-from-existing-asset.md` para montagem em quadro nativo, troca integral de áudio quando solicitada e QA do MP4. Distinga transformar takes em novos anúncios de trocar só uma camada: na revisão pontual, preserve o que não foi pedido; na transformação, siga o padrão da operação definido na SKILL.md. Nenhuma dessas rotas implica recriar a mídia com cenas geradas.
 
 ### Gate obrigatório para vídeo com referência externa ou backend específico
 

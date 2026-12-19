@@ -7045,22 +7045,22 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1583640429985796107",
-      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "next_step": "GET integral confirmou 4/4 campanhas configuradas ACTIVE; aviso idempotente na origem",
       "objective": "Pausar 4 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583640429985796107/activation.json",
-      "state": "scheduled:4/4 paused por get integral; 4 aptas; reativação 2026-12-19t00:00:00-05:00; one-shot e auditoria pos-write validados",
+      "state": "complete_activated",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-19T00:27:38+00:00"
+      "updated_at": "2026-12-19T05:01:07+00:00"
     },
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1583640601486696449",
-      "next_step": "Executar one-shot dos IDs congelados no horário e confirmar na Meta antes de notificar",
+      "next_step": "Readback integral: 10 de 10 campanhas confirmadas com status ativo",
       "objective": "Yolokfx 02 G006: pausa nominal, ativação imediata separada e retorno à meia-noite das coortes autorizadas",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583640601486696449/activation.json",
-      "state": "scheduled",
+      "state": "complete_activated",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-19T00:32:14+00:00"
+      "updated_at": "2026-12-19T05:02:02+00:00"
     },
     {
       "agent": "ares",
@@ -10820,12 +10820,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-tablets-rollout-1583708502201868330",
-      "next_step": "Enviar na thread se solicitado; para finalizar os dois claims, confirmar se Amazon oferta tablet ou assinatura e identificar o aparelho iLend. Antes de estoque/Meta, validar SKU, oferta, condições e direitos de todas as peças.",
-      "objective": "Aplicar o visual FREE aprovado no piloto aos demais criativos identificáveis, locução EN-US única e sem zoom-out.",
-      "source": "discord:message:1583708502201868330; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/manifest.json",
-      "state": "13 v3 locais verificadas (9 mp4 com locução en-us individual sem áudio da fonte e 4 jpg no quadrado original). 11 levam free para revisão de oferta com cta/subtítulo; 2 permanecem neutras: amazon kids+ (hardware vs assinatura) e ilend (produto/função não comprovados). #ad de amazon preservado no 9:16 e recorte 4:5. todas as 13 clean=true. piloto ipad intacto. sem envio discord, drive, estoque ou meta nesta revisão.",
+      "next_step": "Aguardar feedback ou solicitação das demais prévias; conferir SKU, termos materiais e direitos antes do uso comercial.",
+      "objective": "Aplicar o padrão FREE aos criativos de Nicolas sem zoom-out e com locuções próprias.",
+      "source": "discord:message:1583711483924054130; discord:message:1583711646809981100; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/discord-delivery-1583711483924054130.json",
+      "state": "14 prévias verificadas, 10 mp4 e 4 jpg. as duas últimas revisões free storytime tablet (amazon, tablet físico, #ad preservado) e free compact tablet (ilend) enviadas nesta thread e verificadas pela api/cdn na mensagem 1583711646809981100. outras 12 prévias desta revisão permanecem locais. nenhum envio da revisão ao drive ou meta.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-19T04:57:17+00:00"
+      "updated_at": "2026-12-19T05:04:51+00:00"
     },
     {
       "agent": "ares",
@@ -16029,5 +16029,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T04:57:17+00:00"
+  "updated_at": "2026-12-19T05:04:51+00:00"
 }
