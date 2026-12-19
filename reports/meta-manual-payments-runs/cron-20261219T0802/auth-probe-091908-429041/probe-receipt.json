@@ -1,0 +1,56 @@
+{
+  "operation": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "slot": "2026-12-19T08:02:00-05:00",
+  "probe_only": true,
+  "target": {
+    "pid": 17252,
+    "window_id": 197698
+  },
+  "business_id_expected": "155263197283282",
+  "began_at": "2026-12-19T09:19:08.501013-05:00",
+  "ui_actions": [
+    {
+      "action": "click",
+      "ok": true,
+      "effect": "unverifiable",
+      "code": null,
+      "foreground_unavailable": false
+    },
+    {
+      "action": "set_value",
+      "ok": true,
+      "effect": "unverifiable",
+      "code": null,
+      "foreground_unavailable": false
+    },
+    {
+      "action": "click",
+      "ok": true,
+      "effect": "unverifiable",
+      "code": null,
+      "foreground_unavailable": false
+    }
+  ],
+  "pending_h_count": 39,
+  "pending_d_count": 5,
+  "remaining_financial_layers": [
+    "H",
+    "D",
+    "API final",
+    "readback final"
+  ],
+  "meta_writes": 0,
+  "sheet_writes": 0,
+  "prior_probe": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/auth-probe-091810-949873/probe-receipt.json",
+  "profile_rodolfo_ax": true,
+  "baseline_tabs": 7,
+  "fresh_owned_tab_confirmed": true,
+  "submitted_at": "2026-12-19T09:19:23.704242-05:00",
+  "status": "auth_challenge",
+  "same_new_tab_prefix": true,
+  "pixels": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/auth-probe-091908-429041/after-navigation.png",
+  "own_tab_preserved_for_gate": true,
+  "own_lease_released": true,
+  "finished_at": "2026-12-19T09:19:32.946671-05:00"
+}

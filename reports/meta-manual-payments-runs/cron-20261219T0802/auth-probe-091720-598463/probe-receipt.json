@@ -1,0 +1,37 @@
+{
+  "operation": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "slot": "2026-12-19T08:02:00-05:00",
+  "probe_only": true,
+  "target": {
+    "pid": 17252,
+    "window_id": 197698
+  },
+  "business_id_expected": "155263197283282",
+  "began_at": "2026-12-19T09:17:20.674670-05:00",
+  "ui_actions": [
+    {
+      "action": "click",
+      "ok": true,
+      "effect": "unverifiable",
+      "code": null,
+      "foreground_unavailable": false
+    }
+  ],
+  "pending_h_count": 39,
+  "pending_d_count": 5,
+  "remaining_financial_layers": [
+    "H",
+    "D",
+    "API final",
+    "readback final"
+  ],
+  "meta_writes": 0,
+  "sheet_writes": 0,
+  "profile_rodolfo_ax": true,
+  "baseline_tabs": 7,
+  "status": "probe_inconclusive",
+  "reason": "target_ax_unavailable",
+  "own_lease_released": true,
+  "finished_at": "2026-12-19T09:17:35.828755-05:00"
+}
