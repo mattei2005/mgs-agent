@@ -10820,12 +10820,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-tablets-drive-1583714485481508935",
-      "next_step": "Obter do gestor confirmação explícita de autorização de uso publicitário para todas as 14 fontes exatas, ou identificar subconjunto autorizado/substitutos. Sem novo aceite visual. Se autorizado, executar a rota canônica de arquivo e entrega, verificando os mesmos hashes e preservando o crédito da V4.",
-      "objective": "Entregar no Drive corporativo nas pastas registradas NICOLAS - Exclusivos os 14 criativos atuais, sem campanha.",
-      "source": "discord:message:1583714485481508935; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/drive-preflight-1583714485481508935.json",
-      "state": "pedido autenticado e lote congelado: 10 vídeos, 4 imagens, 1 reupload raw excluído. verificados sha e clean de cada export, amazon v4 mantém crédito/#ad e ipad piloto incluído. bindings vid e img de nicolas resolvidos. preflight sem writes: nenhuma autorização de uso publicitário vinculada aos originais encontrada; o aceite de upload não comprova direitos para mídia de terceiros. nenhum upload, registro de estoque, alteração de campanha ou exclusão.",
+      "next_step": "Reconciliar os 14 RAWs, validar fechamento nativo por destino de cada formato sem ampliar permissões, e executar exclusivamente esta entrega no fluxo de arquivo existente.",
+      "objective": "Entregar os 10 vídeos e 4 imagens aprovados do mesmo lote em NICOLAS - Exclusivos, sem campanha.",
+      "source": "discord:message:1583879504626196634; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/drive-preflight-1583714485481508935.json",
+      "state": "sim autenticado de nicolas à pergunta específica de direitos das 14 fontes, atestação do gestor; pedido original conferido, 14 finais passam metadata, destinos vid/img nativos confirmados, zero registros remotos de intake/inventário desse pedido. fluxo flat não admite canal geral; fechamento nativo anterior só prevê pasta final única.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-19T05:17:28+00:00"
+      "updated_at": "2026-12-19T16:13:54+00:00"
     },
     {
       "agent": "ares",
@@ -16059,5 +16059,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T16:00:35+00:00"
+  "updated_at": "2026-12-19T16:13:54+00:00"
 }
