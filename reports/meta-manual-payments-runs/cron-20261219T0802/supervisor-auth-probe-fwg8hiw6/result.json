@@ -1,0 +1,32 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "mode": "probe_only",
+  "status": "waiting_human",
+  "observed_at": "2026-12-19T14:00:15.760092-05:00",
+  "scope": "Digital Trust / Accounts",
+  "same_bound_chrome_confirmed": true,
+  "meta_passkey_gate_ax_and_pixels": true,
+  "meta_gate_path_pixels": "/security/twofactor/reauth/",
+  "accounts_grid_visible": false,
+  "fresh_authenticated_accounts_load_verified": false,
+  "native_original_notice_get": "1583833158028239010",
+  "admin_embed_get": "1583833074662379552",
+  "notice_resent": false,
+  "pending_h_count": 39,
+  "pending_d_count": 5,
+  "exact_pending_ids_checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/partial-financial-validation.json",
+  "pending_post_ui": [
+    "final_api_reconciliation",
+    "final_workbook_readback"
+  ],
+  "ui_input_count": 0,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "native_writer_restarted": false,
+  "evidence": [
+    "capture.json",
+    "chrome.png"
+  ]
+}
