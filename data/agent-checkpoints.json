@@ -7033,6 +7033,26 @@
       "updated_at": "2026-12-17T15:39:11+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1583640429985796107",
+      "next_step": "Aguardar one-shot dos mesmos IDs;GET integral antes de confirmar ACTIVE;sem recorrencia",
+      "objective": "Pausar 4 campanhas nominais Yolokfx08 G006 e reativar na próxima meia-noite no fuso da conta",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583640429985796107/activation.json",
+      "state": "scheduled:4/4 paused por get integral; 4 aptas; reativação 2026-12-19t00:00:00-05:00; one-shot e auditoria pos-write validados",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-19T00:27:38+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1583640601486696449",
+      "next_step": "Pausa e ação imediata lidas na Meta; preparar coortes para 00h00",
+      "objective": "Yolokfx 02 G006: pausa nominal, ativação imediata separada e retorno à meia-noite das coortes autorizadas",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583640601486696449/activation.json",
+      "state": "preparation_pending",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-19T00:26:43+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SNAP-CORE22-AUTO-1566497067512369283",
       "next_step": "Nenhum:2987 ativa;2955 retida para rollback; Livepatch saudável; PIDs dos agentes iguais; sem reboot; Snap sem candidatos. Observadores d476a2649595 e f17da87f7d57 concluídos/desabilitados sem próximo disparo; histórico automático supersedido pela execução manual.",
@@ -15949,5 +15969,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:15:10+00:00"
+  "updated_at": "2026-12-19T00:27:38+00:00"
 }
