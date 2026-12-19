@@ -1,0 +1,17 @@
+{
+  "key": "368d7440cc09300e5cdbace5",
+  "source_key": "native:zeus:2ee720363d7d:20261219T0802",
+  "status": "waiting_human",
+  "cause": "facebook_passkey_reauthentication_required",
+  "due": 1797685905.5803208,
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/partial-financial-validation.json",
+  "resolver_cadence_verified": true,
+  "heartbeat": {
+    "at": 1797685379.0670373,
+    "open": 47,
+    "phase": "idle",
+    "pid": 1351849
+  },
+  "probe_only_until_auth_ready": true,
+  "original_cron_claim": "srv1767265:3230635:631b9e52aa0d444188e28bb498bc0226"
+}
