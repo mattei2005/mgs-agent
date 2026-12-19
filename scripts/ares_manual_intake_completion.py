@@ -23,6 +23,22 @@ def resolve_execution(value):
     require(p.parent==EXECUTIONS.resolve() and re.fullmatch(r'intake-[0-9]{17,20}',p.name),'MANUAL_EXECUTION_SCOPE')
     return p
 
+def manual_media_format(mime):
+    return {'image':'IMG','video':'VID'}.get(str(mime).split('/',1)[0])
+
+def mixed_native_targets(plan,batch):
+    targets=plan.get('requested_manager_final_parents_by_format')
+    if targets is None:return None
+    from ares_manager_storage_standard import destination
+    require((plan.get('native_origin') or {}).get('schema')=='mgs.manual.native.discord.batch.v1'
+            and not plan.get('requested_manager_final_parent') and isinstance(targets,dict)
+            and set(targets)=={manual_media_format(s.get('mime_type')) for s in batch['sources']}=={'IMG','VID'}
+            and len(set(str(x) for x in targets.values()))==2
+            and all(isinstance(fid,str) and re.fullmatch(r'[A-Za-z0-9_-]{8,}',fid)
+                    and fid==destination(plan['operation'],fmt,plan['manager'],'exclusive') for fmt,fid in targets.items()),
+            'MANUAL_NATIVE_MIXED_DESTINATIONS')
+    return targets
+
 def make_manual_batch(plan,sources,execution,audit,requester):
     require(plan.get('schema')=='mgs.manual.intake.plan.v1','MANUAL_PLAN_SCHEMA')
     require(re.fullmatch(r'[0-9]{17,20}',str(plan.get('thread_id',''))) is not None and re.fullmatch(r'[0-9]{17,20}',requester) is not None,'MANUAL_REQUEST_IDENTITY')
@@ -43,7 +59,11 @@ def make_manual_batch(plan,sources,execution,audit,requester):
         clean=entry.get('dest_id');require(re.fullmatch(r'[A-Za-z0-9_-]{8,}',str(clean)) is not None and clean not in ids and clean not in clean_ids,'MANUAL_CLEAN_IDENTITY');clean_ids.add(clean)
         require(next(p for p in audit_proofs if p['source_id']==r['id']).get('dest_id')==clean,'MANUAL_AUDIT_CLEAN_IDENTITY')
         require(re.fullmatch(r'[a-f0-9]{64}',str(r.get('raw_sha256',''))) is not None and re.fullmatch(r'[a-f0-9]{64}',str(r.get('clean_sha256',''))) is not None,'MANUAL_HASH_FORMAT')
-        descriptors.append({'source_id':r['id'],'clean_source_id':clean,'name':r['name'],'mime_type':r['mimeType'],'size':str(r['size']),'md5':r['md5Checksum'],'sha256':r['raw_sha256'],'created_at':r['createdTime'],'source_parent_id':plan['source_parent'],'operation':op,'manager_code':codes[0],'manager_name':manager})
+        parent=plan.get('source_parent')
+        if plan.get('requested_manager_final_parents_by_format') is not None:
+            fmt=manual_media_format(r['mimeType']); parent=(plan.get('source_parents_by_format') or {}).get(fmt)
+            require(parent and r.get('parents')==[parent],'MANUAL_NATIVE_MIXED_SOURCE_PARENT')
+        descriptors.append({'source_id':r['id'],'clean_source_id':clean,'name':r['name'],'mime_type':r['mimeType'],'size':str(r['size']),'md5':r['md5Checksum'],'sha256':r['raw_sha256'],'created_at':r['createdTime'],'source_parent_id':parent,'operation':op,'manager_code':codes[0],'manager_name':manager})
     batch={'schema':'mgs.intake.batch.v1','scope_type':'explicit_manual_request','operation':op,'manager_code':codes[0],'manager_name':manager,'thread_id':plan['thread_id'],'request_message_id':plan['thread_id'],'requested_by_discord_id':requester,'sources':sorted(descriptors,key=lambda r:r['source_id'])}
     batch['batch_id']=hashlib.sha256(b.canonical(batch)).hexdigest()[:32]
     return batch
@@ -51,6 +71,7 @@ def make_manual_batch(plan,sources,execution,audit,requester):
 def bind_execution(root,plan,batch):
     """Keep the initial thread receipt; a revision owns its confirmed message slot."""
     origin=plan.get('native_origin') or {};revision=origin.get('revision')
+    targets=mixed_native_targets(plan,batch)
     if origin.get('schema')=='mgs.manual.native.discord.batch.v1':
         request=origin.get('destination_confirmed');offer=origin.get('destination_offer');source=origin.get('source_message_id')
         require(revision is None and plan['operation']=='SHEIN_US_EN'
@@ -59,7 +80,7 @@ def bind_execution(root,plan,batch):
                 and origin.get('requester_id')==batch['requested_by_discord_id']
                 and origin.get('thread_id')==batch['thread_id'] and root.name=='intake-'+request
                 and re.fullmatch(r'[a-f0-9]{64}',str(origin.get('body_sha256','')))
-                and re.fullmatch(r'[A-Za-z0-9_-]{8,}',str(plan.get('requested_manager_final_parent',''))),
+                and (targets or re.fullmatch(r'[A-Za-z0-9_-]{8,}',str(plan.get('requested_manager_final_parent','')))),
                 'MANUAL_NATIVE_BATCH_EXECUTION_BINDING')
         batch['request_message_id']=request
         batch.pop('batch_id')
@@ -130,8 +151,10 @@ def verify_native_batch_inventory(plan,batch,row,source):
     if (plan.get('native_origin') or {}).get('schema')!='mgs.manual.native.discord.batch.v1':return
     import ares_manager_delivery as delivery
     receipt=b.read_json(delivery.RECEIPTS/('delivery-'+source['clean_source_id']+'.json'),{})
+    targets=mixed_native_targets(plan,batch)
+    fmt=manual_media_format(source.get('mime_type'));target=targets[fmt] if targets else plan['requested_manager_final_parent']
     require(row.get('request_message_id')==batch['request_message_id'] and row.get('source_manager')==plan['manager']
-            and receipt.get('status')=='verified' and receipt.get('destination_parent_id')==plan['requested_manager_final_parent']
+            and (not targets or row.get('format')==fmt) and receipt.get('status')=='verified' and receipt.get('destination_parent_id')==target
             and receipt.get('request')=={'requester_id':batch['requested_by_discord_id'],'thread_id':batch['thread_id'],'message_id':batch['request_message_id']},
             'MANUAL_NATIVE_BATCH_INVENTORY_BINDING')
 
@@ -188,7 +211,12 @@ def verify_delivery(d,plan,batch,index,rows):
             result=subprocess.run([str(b.BASE/'scripts/clean-creative-metadata.sh'),'verify',str(path),'--json'],capture_output=True,text=True,timeout=60)
             require(result.returncode==0 and json.loads(result.stdout).get('clean') is True,'MANUAL_CLEAN_METADATA')
     import ares_manager_delivery as manager_delivery
-    manager_delivery.verify_plan(d,plan,selected,index)
+    targets=mixed_native_targets(plan,batch)
+    if targets:
+        for fmt,target in targets.items():
+            items=[i for i in plan['items'] if manual_media_format(i['mimeType'])==fmt]
+            manager_delivery.verify_plan(d,{**plan,'items':items,'requested_manager_final_parent':target},selected,index)
+    else:manager_delivery.verify_plan(d,plan,selected,index)
     return proofs
 
 def run(execution_dir,requester,apply=False):
