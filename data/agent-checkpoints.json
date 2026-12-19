@@ -7045,12 +7045,32 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1583640601486696449",
-      "next_step": "Pausa e ação imediata lidas na Meta; preparar coortes para 00h00",
+      "next_step": "Executar one-shot dos IDs congelados no horário e confirmar na Meta antes de notificar",
       "objective": "Yolokfx 02 G006: pausa nominal, ativação imediata separada e retorno à meia-noite das coortes autorizadas",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583640601486696449/activation.json",
-      "state": "preparation_pending",
+      "state": "scheduled",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-19T00:26:43+00:00"
+      "updated_at": "2026-12-19T00:32:14+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1583641026160107662",
+      "next_step": "Nenhuma ação adicional.",
+      "objective": "Ativar 021 imediatamente na Vizioid Conta 06",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583641026160107662/immediate.json",
+      "state": "active_verified: 021 status configurado e efetivo active por get; alteração exclusivamente de status.",
+      "thread_id": "1558134653242703935",
+      "updated_at": "2026-12-19T00:33:55+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1583641150927929571",
+      "next_step": "Reativar somente os mesmos cinco IDs e reler os estados; sem recorrência.",
+      "objective": "Pausar 017, 025, 023, 026, 024 e reativar à meia-noite na Vizioid Conta 06",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1583641150927929571/activation.json",
+      "state": "scheduled: cinco paused por get e retorno 19/12/2026 00h00 america/new_york; uma execução confirmada.",
+      "thread_id": "1558134653242703935",
+      "updated_at": "2026-12-19T00:33:55+00:00"
     },
     {
       "agent": "zeus",
@@ -10776,6 +10796,16 @@
       "state": "prévia original renderizada e verificada: 12 s, 9:16, texto/cta no recorte 4:5, sha256 4ab3363bd796a3dc7a3a2fb2771f8a10483480d26bb30deb3df3fb7221c84b18, clean=true. reação simulada; oferta, sku e referência retrotechlab não confirmados. sem estoque ou campanha.",
       "thread_id": "1582792518280417400",
       "updated_at": "2026-12-18T08:45:58+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-creative-tablets-1583643475767730331",
+      "next_step": "Renderizar com layout 9:16 e recorte 4:5, preservar áudio/créditos, neutralizar promessa de oferta, verificar mídia sanitizada. Sem estoque ou campanha.",
+      "objective": "Aplicar estilo visual aprovado ao novo lote de 7 vídeos e 1 foto de tablets, preservando originais e separando os modelos.",
+      "source": "discord:message:1583643475767730331; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/manifest.json",
+      "state": "pedido e oito fontes conferidos, prévia local em edição. há amazon kids+ com #ad e outros tablets distintos do wintouch k717 da foto. sem prova desta oferta gratuita ou de uso comercial para o novo lote.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-19T00:36:39+00:00"
     },
     {
       "agent": "ares",
@@ -15969,5 +15999,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:27:38+00:00"
+  "updated_at": "2026-12-19T00:36:39+00:00"
 }
