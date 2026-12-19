@@ -1197,10 +1197,10 @@
       "origin_thread_id": "1582792518280417400",
       "request_message_id": "1583714485481508935",
       "confirmation_message_id": "1583879504626196634",
-      "status": "script_validated_request_in_progress",
+      "status": "script_and_request_validated",
       "paths": ["scripts/ares_manual_intake_completion.py", "tests/test_ares_manual_native_mixed_delivery.py"],
-      "evidence": "data/ares/creative-ops/executions/intake-1583879504626196634/delivery-journal.json",
-      "validation": "34 offline closure, 25 manager delivery, 18 autonomous intake cases PASS; file and diff verified; exact native origin and both registered folders verified; no ACL, credential, campaign, cadence, limit or flat-channel policy change",
+      "evidence": "data/ares/creative-ops/executions/intake-1583879504626196634/delivery-verification.json",
+      "validation": "35 offline closure, 25 manager delivery, 18 autonomous intake cases PASS; exact live batch 14 delivered, 14 native originals permanent, 28 items consolidated, canonical receipt complete; no ACL, credential, campaign, cadence, limit or flat-channel policy change",
       "report_infra": {"channel_id": "1498132022634483894", "message_id": "1583882671409463297", "content_empty": true, "mentions": 0, "embed_count": 1, "thread_created": false, "readback_exact": true}
     },
     {
