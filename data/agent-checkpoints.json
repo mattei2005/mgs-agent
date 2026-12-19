@@ -10819,13 +10819,23 @@
     },
     {
       "agent": "ares",
-      "id": "ares-creative-tablets-rollout-1583708502201868330",
-      "next_step": "Aguardar feedback ou solicitação das demais prévias; conferir SKU, termos materiais e direitos antes do uso comercial.",
-      "objective": "Aplicar o padrão FREE aos criativos de Nicolas sem zoom-out e com locuções próprias.",
-      "source": "discord:message:1583711483924054130; discord:message:1583711646809981100; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/discord-delivery-1583711483924054130.json",
-      "state": "14 prévias verificadas, 10 mp4 e 4 jpg. as duas últimas revisões free storytime tablet (amazon, tablet físico, #ad preservado) e free compact tablet (ilend) enviadas nesta thread e verificadas pela api/cdn na mensagem 1583711646809981100. outras 12 prévias desta revisão permanecem locais. nenhum envio da revisão ao drive ou meta.",
+      "id": "ares-creative-tablets-drive-1583714485481508935",
+      "next_step": "Obter do gestor confirmação explícita de autorização de uso publicitário para todas as 14 fontes exatas, ou identificar subconjunto autorizado/substitutos. Sem novo aceite visual. Se autorizado, executar a rota canônica de arquivo e entrega, verificando os mesmos hashes e preservando o crédito da V4.",
+      "objective": "Entregar no Drive corporativo nas pastas registradas NICOLAS - Exclusivos os 14 criativos atuais, sem campanha.",
+      "source": "discord:message:1583714485481508935; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/drive-preflight-1583714485481508935.json",
+      "state": "pedido autenticado e lote congelado: 10 vídeos, 4 imagens, 1 reupload raw excluído. verificados sha e clean de cada export, amazon v4 mantém crédito/#ad e ipad piloto incluído. bindings vid e img de nicolas resolvidos. preflight sem writes: nenhuma autorização de uso publicitário vinculada aos originais encontrada; o aceite de upload não comprova direitos para mídia de terceiros. nenhum upload, registro de estoque, alteração de campanha ou exclusão.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-19T05:04:51+00:00"
+      "updated_at": "2026-12-19T05:17:28+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-creative-tablets-rollout-1583708502201868330",
+      "next_step": "Se solicitado, enviar somente o Amazon V4 na thread. Para uma peça sem menção à Amazon, usar material com autorização e sem patrocínio/atribuição Amazon; validar termos da oferta e direitos antes da Meta.",
+      "objective": "Aplicar o padrão FREE aos criativos de Nicolas sem zoom-out e com locuções próprias.",
+      "source": "discord:message:1583713519298412677; /root/.hermes/profiles/ares/work/shein-revisao-1583652497883537612/rollout_offer/amazon_v4/manifest.json",
+      "state": "14 prévias verificadas. v3 de amazon e ilend publicadas antes na mensagem 1583711646809981100; nenhuma publicação adicional neste pedido. revisão v4 local do amazon: abertura repetitiva e catálogo amazon kids+ retirados por seleção de takes do próprio raw; crédito de origem e #ad legíveis numa linha acima da headline; 9:16 e recorte 4:5 conferidos. áudio en-us idêntico à v3 e clean=true. ilend e demais arquivos preservados.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-19T05:13:57+00:00"
     },
     {
       "agent": "ares",
@@ -15029,6 +15039,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1583707751786483800",
+      "next_step": "C249–C253 verificadas ACTIVE às 00:08. C254–C258 PAUSED com QA integral; retomar somente pós-processamento/ativação canônica e conferir horário efetivo e UTMs SB dos mesmos IDs.",
+      "objective": "Duplicar C247 e C248 separadamente, cinco por fonte na Yolokfx Conta 08, USD 45 por campanha; intenção original 19/12/2026 00:08 ET",
+      "source": "https://discord.com/channels/1185714635991679006/1570857869790945455/1583707751786483800",
+      "state": "recovery_pending",
+      "thread_id": "1570857869790945455",
+      "updated_at": "2026-12-19T05:15:17+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -16029,5 +16049,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T05:04:51+00:00"
+  "updated_at": "2026-12-19T05:17:28+00:00"
 }
