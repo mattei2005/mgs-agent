@@ -10810,12 +10810,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-tablets-1583643475767730331",
-      "next_step": "Aguardar pedido de envio das prévias nesta thread. Para promover ao estoque ou campanha, manter os gates do SKU/oferta/proveniência e autorização de uso e campanha; não reprocessar 14 saídas válidas.",
-      "objective": "Aplicar visual aprovado à nova leva de duas mensagens de Nicolas, mantendo originais e distinção por produto.",
-      "source": "discord:message:1583643475767730331; discord:message:1583644144121946152; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/manifest.json",
-      "state": "prévia local concluída e verificada: 15 anexos, 14 saídas únicas (10 mp4 e 4 jpg), 1 mp4 duplicado por sha-256 e reaproveitado. 9:16 com recorte 4:5 verificado, aac idêntico e cta 1,5 s nos mp4, todas clean=true. amazon kids+ com #ad preservado; capa, brinquedo e gadget separados. gratuidade, destino comercial e direitos não verificados para esta leva. sem anexos publicados, drive, estoque ou meta.",
+      "next_step": "Aguardar feedback de Nicolas; não repetir upload. Uma promoção para estoque ou Meta depende dos gates de SKU, oferta, direitos e pedido de campanha.",
+      "objective": "Aplicar visual aprovado à nova leva de duas mensagens de Nicolas e entregar na própria thread quando solicitado.",
+      "source": "discord:message:1583648307081904138; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/manifest.json; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/discord-preview-delivery.json",
+      "state": "discord concluído: 14 prévias únicas (10 mp4, 4 jpg) publicadas em 11 mensagens nesta thread e validadas por get exato e download cdn; para mp4 normalizados, mudança limitada à remoção de meta e streams idênticos, clean=true. uma duplicata raw reaproveitada. nenhum envio ao drive, estoque ou meta; sem liberação comercial.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-19T00:46:55+00:00"
+      "updated_at": "2026-12-19T00:56:39+00:00"
     },
     {
       "agent": "ares",
@@ -16009,5 +16009,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:46:55+00:00"
+  "updated_at": "2026-12-19T00:56:39+00:00"
 }
