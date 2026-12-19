@@ -6054,6 +6054,16 @@
     },
     {
       "agent": "ares",
+      "id": "SHEIN-BUDGET-1583641811837260046",
+      "next_step": "Todos os 27 orçamentos diários confirmados via Graph Batch; nenhum outro campo escrito",
+      "objective": "Ajuste avulso de 30% nos budgets diários USD das campanhas da Yolokfx 02 com ROI estimado maior que 40% no Intraday confirmado",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-budget-1583641811837260046/budget.json",
+      "state": "complete",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-19T00:46:46+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "SHEIN-C092-LATE-REVIEW-1560656571212505109",
       "next_step": "Nenhuma pendencia deste pedido; nao repetir criacao ou ativacao. Responder confirmacao nativa na origem.",
       "objective": "Concluir C092 nos mesmos IDs com USD75/dia e COCAP1.05",
@@ -10800,12 +10810,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-tablets-1583643475767730331",
-      "next_step": "Renderizar com layout 9:16 e recorte 4:5, preservar áudio/créditos, neutralizar promessa de oferta, verificar mídia sanitizada. Sem estoque ou campanha.",
-      "objective": "Aplicar estilo visual aprovado ao novo lote de 7 vídeos e 1 foto de tablets, preservando originais e separando os modelos.",
-      "source": "discord:message:1583643475767730331; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/manifest.json",
-      "state": "pedido e oito fontes conferidos, prévia local em edição. há amazon kids+ com #ad e outros tablets distintos do wintouch k717 da foto. sem prova desta oferta gratuita ou de uso comercial para o novo lote.",
+      "next_step": "Aguardar pedido de envio das prévias nesta thread. Para promover ao estoque ou campanha, manter os gates do SKU/oferta/proveniência e autorização de uso e campanha; não reprocessar 14 saídas válidas.",
+      "objective": "Aplicar visual aprovado à nova leva de duas mensagens de Nicolas, mantendo originais e distinção por produto.",
+      "source": "discord:message:1583643475767730331; discord:message:1583644144121946152; /root/.hermes/profiles/ares/work/shein-batch-1583643475767730331/manifest.json",
+      "state": "prévia local concluída e verificada: 15 anexos, 14 saídas únicas (10 mp4 e 4 jpg), 1 mp4 duplicado por sha-256 e reaproveitado. 9:16 com recorte 4:5 verificado, aac idêntico e cta 1,5 s nos mp4, todas clean=true. amazon kids+ com #ad preservado; capa, brinquedo e gadget separados. gratuidade, destino comercial e direitos não verificados para esta leva. sem anexos publicados, drive, estoque ou meta.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-19T00:36:39+00:00"
+      "updated_at": "2026-12-19T00:46:55+00:00"
     },
     {
       "agent": "ares",
@@ -15999,5 +16009,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-19T00:36:39+00:00"
+  "updated_at": "2026-12-19T00:46:55+00:00"
 }

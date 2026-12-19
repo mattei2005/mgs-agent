@@ -82369,6 +82369,36 @@
           "sha256": "ceb0807dbe340d9307ff3e104d0dcced3917796f2af4df62bdb05431b7617116"
         }
       ]
+    },
+    {
+      "id": "shein-budget-1583641811837260046",
+      "type": "meta_campaign_budget_adjustment",
+      "agent": "ares",
+      "status": "COMPLETE",
+      "account_id": "1583000095650153",
+      "source_thread_id": "1558134300325716050",
+      "source_message_id": "1583641811837260046",
+      "approved_message_id": "1583644496607060052",
+      "linked_report_message_id": "1583638403315015785",
+      "currency": "USD",
+      "campaign_count": 27,
+      "before_cents": 137175,
+      "after_cents": 178329,
+      "tests_passed": 15,
+      "evidence": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-budget-1583641811837260046/budget.json",
+      "updated_at": "2026-12-18T19:46:53.294055-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-budget-1583641811837260046.py",
+          "size_bytes": 13768,
+          "sha256": "60724db38425a564bf45375f096950644be169d0009bf2569fae8fe971b3d240"
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-budget-1583641811837260046-verify.py",
+          "size_bytes": 6597,
+          "sha256": "9374134ed87a2ea0886a625e1dca52c1dc2fae2241d86e1b642408535f5b9986"
+        }
+      ]
     }
   ],
   "profile_skill_references": [
