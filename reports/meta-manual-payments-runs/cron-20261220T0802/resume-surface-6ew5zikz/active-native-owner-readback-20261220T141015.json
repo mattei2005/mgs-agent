@@ -1,0 +1,17 @@
+{
+  "operation_key": "0dbd13ae6bc7b393ff500880",
+  "source_key": "native:zeus:2ee720363d7d:20261220T0802",
+  "status": "waiting_resource",
+  "cause": "original_writer_active",
+  "observed_at": "2026-12-20T14:10:15-05:00",
+  "scope": {"native_contract_matches": true, "sheet_id": 794137639, "active_account_ids_exact": true},
+  "native_owner": {"scheduled_at": "2026-12-20T14:02:00-05:00", "heartbeat_at": "2026-12-20T14:10:07.807487-05:00", "gateway_and_adopted_process_live": true},
+  "desktop_lease_locked": false,
+  "queue_owner": "supervisor:3095523",
+  "resume_checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/resume-surface-6ew5zikz/resume-checkpoint.json",
+  "sheets_get": {"active_tab_exact_or_sort_only": true, "three_other_tabs_exact": true, "comparison_baseline": "partial-full-workbook-readback.json"},
+  "pending": {"h_verified_unpublished": 5, "h_uncollected": 34, "d_history": 6, "final_api_reconciliation": true, "final_workbook_validation": true, "canonical_delivery": true},
+  "original_notice": {"message_id": "1584195260442087596", "prior_get_verified_receipt": "resume-readback.json", "this_round_get_http_status": 429, "resent": false},
+  "writes": {"sheets": 0, "meta": 0, "discord_posts": 0},
+  "resume_condition": "Supervisor must recheck live native claim and PC1 admission, then reconcile writes and receipts by ID before resuming only missing stages. Do not replay the original notice, funding, invoices or initial publication."
+}

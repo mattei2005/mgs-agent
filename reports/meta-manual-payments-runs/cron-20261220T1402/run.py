@@ -17,8 +17,15 @@ def save(name,d):
   return
  with path.open('x') as f:json.dump(d,f,ensure_ascii=False,indent=2)
 def job():return next(x for x in json.loads(Path('/root/.hermes/profiles/zeus/cron/jobs.json').read_text())['jobs'] if x['id']=='2ee720363d7d')
+def owner_guard(c):
+ import sqlite3
+ db=sqlite3.connect('file:/root/.hermes/shared/automation-continuity/queue.sqlite3?mode=ro',uri=True)
+ try:
+  owners=[(key,state,cause) for key,source,state,cause in db.execute('SELECT source_key,source,state,cause FROM requests WHERE owner IS NOT NULL') if (lambda v: v.get('job_id')==c['cron_job_id'] or str(v.get('origin_thread_id') or v.get('thread_id'))==c['thread_id'])(json.loads(source))]
+ finally: db.close()
+ assert not owners, 'finance_recovery_owner_active:'+str(owners)
 if sys.argv[1]=='preflight':
- c=json.loads((H/'digital-trust-workbook-contract.json').read_text());assert c['recurring_scope']['mode']=='active_tab_only' and not c['balance_views']['enabled'] and c['sheet_id']==794137639 and set(c['account_ids'])==set(c['recurring_scope']['account_ids']) and c['business_id']=='155263197283282' and not c['payments_authorized'];save('contract-before.json',c)
+ c=json.loads((H/'digital-trust-workbook-contract.json').read_text());assert c['recurring_scope']['mode']=='active_tab_only' and not c['balance_views']['enabled'] and c['sheet_id']==794137639 and set(c['account_ids'])==set(c['recurring_scope']['account_ids']) and c['business_id']=='155263197283282' and not c['payments_authorized']; owner_guard(c); save('contract-before.json',c)
  j=job();assert j['last_dispatch']['scheduled_at']=='2026-12-20T14:02:00-05:00' and j['fire_claim']['by'] and os.environ.get('HERMES_CRON_SESSION')=='1' and os.environ.get('HERMES_CRON_AUTO_DELIVER_THREAD_ID')==c['thread_id'];pid=os.getpid(); ancestry=set()
  while pid>1:
   ancestry.add(pid); pid=int(Path(f'/proc/{pid}/stat').read_text().split(') ',1)[1].split()[1])
@@ -46,6 +53,7 @@ if sys.argv[1]=='preflight':
   save(name,d)
  print(json.dumps({'status':'preflight_pass','accounts':len(c['account_ids']),'h_targets':len(c['pay_now_account_ids']),'all_tabs_baseline':True,'concurrent_recovery_owners':0}))
 elif sys.argv[1]=='surface':
+ owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
  os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
  from tools.computer_use.tool import handle_computer_use,release_computer_use_session
  from tools.computer_use import cua_backend
@@ -68,6 +76,7 @@ elif sys.argv[1]=='surface':
  finally:release_computer_use_session(session);subprocess.run([sys.executable,lock,'release','--agent','zeus','--session-id',session],capture_output=True,text=True)
 elif sys.argv[1]=='worker':
  name=sys.argv[2];j=job();bj=json.loads((B/'job-before.json').read_text());assert j['enabled'] and j['last_dispatch']==bj['last_dispatch'] and j['fire_claim']['by']==bj['fire_claim']['by'],'claim_changed'
+ owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
  if name in {'regroup_funding.py','refresh_september_invoices.py','refresh_workbook.py'}:
   from urllib.parse import urlparse
   import requests
