@@ -244,7 +244,15 @@
         },
         "evidence": "logs/events-audit.jsonl:ares_shein_lp_publication:f70e0c42df6b2fa8cc6e46ec:g005:published_verified; exact literal observed in Meta source 018"
       },
-      "require_source_contextual_multi_ads": true
+      "require_source_contextual_multi_ads": true,
+      "pure_clone_link_naming_standing": {
+        "enabled": true,
+        "approved_by": "344196393512075265",
+        "source_message_id": "1584281572172103681",
+        "account_id": "1619565326512341",
+        "destination_base": "https://yolokfx.com/quiz/us/sh2-g005/",
+        "name_regex": "[0-9]{3} - [0-9]{2}/[0-9]{2} - LINK - .+ - (?:MAXVOL|COCAP|BIDCAP) - \\(b01fb013c[0-9]+\\) - COPY C[1-9][0-9]* - \\(US_APP\\) - event_add_to_wishlist"
+      }
     },
     "1770569568407466": {
       "account_id": "1770569568407466",

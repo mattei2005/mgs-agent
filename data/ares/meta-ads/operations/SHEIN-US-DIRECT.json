@@ -19,11 +19,24 @@
       "account_name_declared": "Yolokfx-US-SHEIN-EN-10-G001",
       "business_id": "155263197283282",
       "system_user_id": "122095869861482193",
-      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "required_tasks": [
+        "ADVERTISE",
+        "ANALYZE"
+      ],
       "only_task_to_add": "ADVERTISE",
       "repeat_approval_required": false,
       "scope": "Durable minimum ADVERTISE on the existing corporate System User assignment for this exact account, preserving ANALYZE and other existing tasks. Permit the frozen rejected-ad cleanup now. Future operational actions remain separately authorized and subject to account and execution gates.",
-      "exclusions": ["other assets", "MANAGE", "credentials or apps", "ownership", "billing", "budget", "pixel", "automatic campaigns or deletion", "registration in unrelated writers or workflows"]
+      "exclusions": [
+        "other assets",
+        "MANAGE",
+        "credentials or apps",
+        "ownership",
+        "billing",
+        "budget",
+        "pixel",
+        "automatic campaigns or deletion",
+        "registration in unrelated writers or workflows"
+      ]
     },
     "1667350644977659": {
       "enabled": true,
@@ -38,11 +51,24 @@
       "account_name_declared": "Yolokfx-US-SHEIN-EN-11-G003",
       "business_id": "155263197283282",
       "system_user_id": "122095869861482193",
-      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "required_tasks": [
+        "ADVERTISE",
+        "ANALYZE"
+      ],
       "only_task_to_add": "ADVERTISE",
       "repeat_approval_required": false,
       "scope": "Durable minimum ADVERTISE on the existing corporate System User assignment for this exact account, preserving ANALYZE and other existing tasks. Permit the frozen rejected-ad cleanup now. Future operational actions remain separately authorized and subject to account and execution gates.",
-      "exclusions": ["other assets", "MANAGE", "credentials or apps", "ownership", "billing", "budget", "pixel", "automatic campaigns or deletion", "registration in unrelated writers or workflows"]
+      "exclusions": [
+        "other assets",
+        "MANAGE",
+        "credentials or apps",
+        "ownership",
+        "billing",
+        "budget",
+        "pixel",
+        "automatic campaigns or deletion",
+        "registration in unrelated writers or workflows"
+      ]
     },
     "1492168699397108": {
       "enabled": true,
@@ -57,12 +83,31 @@
       "account_name_declared": "Yolokfx-US-SHEIN-EN-07-G002",
       "business_id": "155263197283282",
       "system_user_id": "122095869861482193",
-      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "required_tasks": [
+        "ADVERTISE",
+        "ANALYZE"
+      ],
       "only_task_to_add": "ADVERTISE",
       "repeat_approval_required": false,
       "scope": "Add only ADVERTISE to the existing corporate System User assignment for this exact account, preserving ANALYZE and all existing tasks. Applies to the current and future separately authorized Campaign Ops requests in this exact account and origin; does not grant automatic campaign execution.",
-      "requirements": ["authenticate CEO approval in the exact origin", "positive account scope and live administrative account/business identity", "paginated administrative pre-read and reconciliation under the account provisioning lock", "single minimal write with earlier journal and digest of other assignments", "administrative and original corporate readbacks", "respect all campaign gates and preserve original request, source, budget, bid and schedule"],
-      "exclusions": ["other accounts or Pages", "MANAGE", "credentials or apps", "ownership", "billing", "account_spend_limit", "pixel or CAPI configuration", "automatic campaigns or recurrence"]
+      "requirements": [
+        "authenticate CEO approval in the exact origin",
+        "positive account scope and live administrative account/business identity",
+        "paginated administrative pre-read and reconciliation under the account provisioning lock",
+        "single minimal write with earlier journal and digest of other assignments",
+        "administrative and original corporate readbacks",
+        "respect all campaign gates and preserve original request, source, budget, bid and schedule"
+      ],
+      "exclusions": [
+        "other accounts or Pages",
+        "MANAGE",
+        "credentials or apps",
+        "ownership",
+        "billing",
+        "account_spend_limit",
+        "pixel or CAPI configuration",
+        "automatic campaigns or recurrence"
+      ]
     },
     "2392553118185242": {
       "enabled": true,
@@ -73,17 +118,37 @@
       "approval_prompt_message_id": "1580595240644124713",
       "approval_context_message_id": "1580597342854324400",
       "initial_request_id": "shein-1580594695032275165",
-      "additional_pending_request_ids": ["shein-1580597088914247823"],
+      "additional_pending_request_ids": [
+        "shein-1580597088914247823"
+      ],
       "execution_owner": "ares",
       "account_id": "2392553118185242",
       "account_name_declared": "Yolokfx-US-SHEIN-EN-09-G004",
       "business_id": "155263197283282",
       "system_user_id": "122095869861482193",
-      "required_tasks": ["ADVERTISE", "ANALYZE"],
+      "required_tasks": [
+        "ADVERTISE",
+        "ANALYZE"
+      ],
       "repeat_approval_required": false,
       "scope": "Add only ADVERTISE to the existing corporate assignment for this exact account, preserving ANALYZE. Covers the current requests and the same access for future separately authorized requests from Joe in the original scope; no automatic campaign or account expansion.",
-      "requirements": ["authenticated CEO approval in origin", "paginated administrative assignment pre-read", "single minimal write with prior journal", "administrative and original corporate readback", "preserve original campaign request IDs and independently validate campaign and media gates"],
-      "exclusions": ["other accounts or Pages", "MANAGE", "credential or app changes", "ownership", "billing", "account_spend_limit", "pixel or CAPI configuration", "recurrence"]
+      "requirements": [
+        "authenticated CEO approval in origin",
+        "paginated administrative assignment pre-read",
+        "single minimal write with prior journal",
+        "administrative and original corporate readback",
+        "preserve original campaign request IDs and independently validate campaign and media gates"
+      ],
+      "exclusions": [
+        "other accounts or Pages",
+        "MANAGE",
+        "credential or app changes",
+        "ownership",
+        "billing",
+        "account_spend_limit",
+        "pixel or CAPI configuration",
+        "recurrence"
+      ]
     },
     "1770569568407466": {
       "enabled": true,
@@ -981,6 +1046,17 @@
       "destination_base": "https://lp-yolo.com/quiz/us/sh2-2-g004/",
       "non_verified_quiz_naming_label": "LINK",
       "scope": "Current and future explicitly authorized same-account pure clones in this thread preserving this exact alternate Meta destination from the live source. No renewed approval solely for this link. No change to standard profile, other destinations, sites, existing objects, accounts, or Critical Subset. Preserve all existing intake, tracking, QA, activation, and SB gates."
+    },
+    "1619565326512341": {
+      "enabled": true,
+      "approved_by": "344196393512075265",
+      "source_message_id": "1584281572172103681",
+      "account_id": "1619565326512341",
+      "destination_base": "https://yolokfx.com/quiz/us/sh2-g005/",
+      "parent_channel_id": "1548150015275438220",
+      "thread_id": "1579504932736868435",
+      "non_verified_quiz_naming_label": "LINK",
+      "scope": "Current and future explicitly authorized same-account pure clones in the Yolokfx Conta 13 creation thread preserving this exact live alternate Meta destination. No repeated Rodolfo approval solely for this destination. No change to other sites, destinations, modes, profiles, existing objects or other accounts; preserve tracking, authorization, QA, activation and SB gates."
     }
   },
   "inherited_destination_pure_clone_policy": {

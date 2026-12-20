@@ -11728,6 +11728,24 @@
       "updated_at": "2026-09-08T22:26:50+00:00"
     },
     {
+      "canonical_key": "finance.payroll.ihaby-g007",
+      "canonical_source": "docs/finance-ihaby-g007.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-01",
+      "id": "FINANCE-IHABY-1584283857266675753",
+      "kind": "policy",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Ihaby G007 sem salário:7%/10% USD17000 desde dezembro2026",
+      "updated_at": "2026-12-20T18:59:52+00:00"
+    },
+    {
       "canonical_key": "finance.august-2026.effective-invalid-settlement",
       "canonical_source": "/root/mgs-agent/reports/finance-invalid-close-1554187234725462097.md",
       "consumers": [
@@ -17390,6 +17408,23 @@
       "updated_at": "2026-12-11T18:50:20+00:00"
     },
     {
+      "canonical_key": "SHEIN-US-DIRECT.inherited_destination_pure_clone_by_account.1619565326512341",
+      "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-20T18:49:21.334000+00:00",
+      "id": "ares-yolo13-destino-herdado-1584281572172103681",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Yolokfx Conta 13 G005: manter o destino alternativo já comprovado da fonte nas duplicações puras autorizadas nesta thread",
+      "updated_at": "2026-12-20T18:52:28+00:00"
+    },
+    {
       "canonical_key": "SHEIN-US-DIRECT.account_delegation_repair_authorizations.2392553118185242",
       "canonical_source": "data/ares/meta-ads/operations/SHEIN-US-DIRECT.json",
       "consumers": [
@@ -20109,5 +20144,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:13:30+00:00"
+  "updated_at": "2026-12-20T18:59:52+00:00"
 }
