@@ -15090,12 +15090,12 @@
     {
       "agent": "ares",
       "id": "shein-1584240771064922113",
-      "next_step": "Confirmar na origem o uso do destino alternativo da 074 para este pedido e obter o vínculo técnico restrito, sem mudar o padrão da conta; revalidar o mesmo pedido, prazo e QA antes de executar.",
-      "objective": "Duplicar a 074 da Yolokfx Conta 13 G005 cinco vezes, US$150/dia por cópia, Cost per result goal US$0,70, início imediato em 20/12 no fuso da conta.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1584240771064922113/preflight.json",
-      "state": "bloqueio pré-write no validador local: dois anúncios-fonte com destino alternativo único e tracking consistente; a 018 confirma que o destino padrão continua em uso. zero writes meta e sem job do pedido.",
+      "next_step": "Obter na thread somente a autorização de Rodolfo para instalar o vínculo técnico restrito do destino da 074 no pedido original, sem mudar padrão, fonte, budget ou lance. Após o vínculo validado, revalidar o prazo e prosseguir pelo executor central.",
+      "objective": "Duplicar a 074 da Yolokfx Conta 13 G005 cinco vezes, US$150/dia por cópia, Cost per result goal US$0,70 e início imediato em 20/12 no fuso da conta.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1584240771064922113/destination-confirmation-1584269285323440240.json",
+      "state": "kelly confirmou na origem manter o destino vivo da 074 neste lote. origem e dry-run revalidados: rota exige vínculo técnico exato com autoridade de rodolfo e ele ainda não existe. zero writes meta e sem job.",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-20T16:10:57+00:00"
+      "updated_at": "2026-12-20T18:02:23+00:00"
     },
     {
       "agent": "ares",
@@ -16129,5 +16129,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T16:10:57+00:00"
+  "updated_at": "2026-12-20T18:02:23+00:00"
 }
