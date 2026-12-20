@@ -175,6 +175,8 @@ class OffsiteBackupTests(unittest.TestCase):
                 with zipfile.ZipFile(path, 'w') as archive:
                     if name == 'mgs-agent':
                         archive.writestr('mgs-agent/context/mgs-os-map.md', 'fixture map')
+                        archive.writestr('mgs-agent/data/knowledge-registry.json', '{"entries": []}')
+                        archive.writestr('mgs-agent/data/knowledge-regression-cases.json', '{"cases": []}')
                     else:
                         archive.writestr('config.yaml', 'model: {}')
                 components.append({'component': name, 'filename': path.name,
@@ -449,6 +451,41 @@ class OffsiteBackupTests(unittest.TestCase):
             if resolved.is_relative_to(mod.REPO) and 'reports' in resolved.relative_to(mod.REPO).parts[:-1]:
                 with self.subTest(source=str(source)):
                     self.assertIn(resolved, selected)
+
+    def test_full_backup_captures_registered_plugin_readme_and_rejects_missing_source(self) -> None:
+        with tempfile.TemporaryDirectory(dir=os.environ.get('TMPDIR')) as raw:
+            root = Path(raw)
+            repo = root / 'repo'
+            readme = Path('plugins/test-plugin/README.md')
+            unregistered = Path('plugins/unregistered/README.md')
+            implementation = readme.with_name('plugin.php')
+            for rel in (readme, unregistered, implementation):
+                path = repo / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text('fixture source')
+            registry = repo / 'data/knowledge-registry.json'
+            registry.parent.mkdir()
+            registry.write_text(json.dumps({'entries': [
+                {'canonical_source': readme.as_posix()},
+                {'canonical_source': str(repo / readme)},
+                {'canonical_source': 'https://example.org/reference'},
+                {'canonical_source': str(root / 'other-component')},
+            ]}))
+            (registry.parent / 'knowledge-regression-cases.json').write_text('{"cases": []}')
+            output = root / 'full.zip'
+            with patch.object(mod, 'REPO', repo), patch.object(mod, 'add_runtime_metadata'):
+                mod.build_mgs_zip('full', output, root)
+                with zipfile.ZipFile(output) as archive:
+                    self.assertEqual(archive.read(f'mgs-agent/{readme}'), b'fixture source')
+                    self.assertNotIn(f'mgs-agent/{unregistered}', archive.namelist())
+                    self.assertNotIn(f'mgs-agent/{implementation}', archive.namelist())
+                # Reproduce an archive missing the registered README while the live file exists.
+                with patch.object(mod, 'iter_mgs_files', return_value=(
+                    (src, member) for src, member in mod.iter_mgs_files('full') if src != repo / readme
+                )):
+                    with self.assertRaisesRegex(RuntimeError, 'missing 1 repository knowledge source.*README.md'):
+                        mod.build_mgs_zip('full', output, root)
+                self.assertTrue((repo / readme).is_file())
 
     def test_archive_skips_file_deleted_after_inventory(self) -> None:
         import tempfile

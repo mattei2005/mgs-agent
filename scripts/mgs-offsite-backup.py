@@ -616,7 +616,12 @@ def iter_mgs_files(mode: str) -> Iterable[tuple[Path, Path]]:
                     relative = path.relative_to(REPO.resolve())
                 except ValueError:
                     continue
-                if "reports" not in relative.parts[:-1]:
+                registered_report = "reports" in relative.parts[:-1]
+                registered_plugin_readme = (
+                    len(relative.parts) == 3 and relative.parts[0] == "plugins"
+                    and relative.name == "README.md"
+                )
+                if not (registered_report or registered_plugin_readme):
                     continue
                 if path.is_file() and not path.is_symlink() and path.suffix.lower() in {".md", ".json", ".txt"} and path.stat().st_size <= 10 * 1024 * 1024:
                     candidates.append(path)
@@ -659,6 +664,37 @@ def add_runtime_metadata(archive: zipfile.ZipFile) -> None:
             archive_write_if_present(archive, unit, "mgs-agent/runtime/systemd/" + unit.name)
 
 
+def validate_mgs_archive_sources(path: Path) -> None:
+    """Check the frozen knowledge references against the component, not the VPS."""
+    prefix = "mgs-agent/"
+    stores = (
+        ("data/knowledge-registry.json", "entries", "canonical_source"),
+        ("data/knowledge-regression-cases.json", "cases", "source"),
+    )
+    with zipfile.ZipFile(path) as archive:
+        members = {member.filename for member in archive.infolist() if not member.is_dir()}
+        missing: set[str] = set()
+        for filename, rows_key, source_key in stores:
+            member = prefix + filename
+            if member not in members:
+                missing.add(filename)
+                continue
+            for row in json.loads(archive.read(member))[rows_key]:
+                source = row[source_key]
+                if re.match(r"^[a-z][a-z0-9+.-]*:", source, re.IGNORECASE):
+                    continue
+                relative = Path(source)
+                if relative.is_absolute():
+                    if not relative.is_relative_to(REPO):
+                        continue  # Other components and live paths are not certified here.
+                    relative = relative.relative_to(REPO)
+                if ".." in relative.parts or prefix + relative.as_posix() not in members:
+                    missing.add(relative.as_posix())
+        if missing:
+            sample = ", ".join(sorted(missing)[:3])[:320]
+            raise RuntimeError(f"MGS archive missing {len(missing)} repository knowledge source(s): {sample}")
+
+
 def build_mgs_zip(mode: str, output: Path, scratch: Path) -> dict[str, Any]:
     entries = list(iter_mgs_files(mode))
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
@@ -681,6 +717,8 @@ def build_mgs_zip(mode: str, output: Path, scratch: Path) -> dict[str, Any]:
             json.dumps({"created_at_utc": iso_now(), "mode": mode, "git_head": git_head}, indent=2) + "\n",
         )
     safe_zip(output)
+    if mode == "full":
+        validate_mgs_archive_sources(output)
     return {
         "component": "mgs-agent",
         "filename": output.name,
@@ -1302,6 +1340,8 @@ def restore_test(remote_id: str | None = None, *, finance_database: str | None =
                         raise RuntimeError("restored finance infrastructure archive member mismatch")
                 else:
                     safe_zip(path)
+                    if component["component"] == "mgs-agent" and manifest.get("mode") == "full":
+                        validate_mgs_archive_sources(path)
             isolated = work / "isolated"
             isolated.mkdir()
             for profile in config["profiles"]:
