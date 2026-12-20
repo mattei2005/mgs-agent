@@ -1,0 +1,32 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-20T05:01:50.011-05:00",
+  "status": "blocked_meta_passkey",
+  "target_business_id": "155263197283282",
+  "visual_tool": "vision_analyze",
+  "visual": {
+    "site": "business.facebook.com",
+    "path": "/security/twofactor/reauth/",
+    "passkey_challenge_visible": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_header_visible": false,
+    "provider_cooldown_visible": false
+  },
+  "capture_receipt": "capture.json",
+  "screenshot": "surface.png",
+  "pending_ids_evidence": "capture.json",
+  "pending_h_count": 39,
+  "pending_d_count": 5,
+  "pending_after_ui": ["final_api_reconciliation", "final_workbook_readback"],
+  "pc1_lease_released": true,
+  "checkpoint_unchanged": true,
+  "auth_ready": false,
+  "browser_input": false,
+  "navigation_performed": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "notice_resent": false
+}
