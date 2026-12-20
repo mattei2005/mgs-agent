@@ -1,0 +1,110 @@
+{
+  "mode": "probe_only",
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "captured_at": "2026-12-19T20:50:17.769760-05:00",
+  "chrome": {
+    "pid": 17252,
+    "window_id": 197698,
+    "profile_rodolfo_in_ax": true
+  },
+  "passkey_marker_ax": true,
+  "windows_security_ax": false,
+  "accounts_route_ax": false,
+  "screenshot_sha256": "523e6f8732abbc39e76e50df232a94ca2cbb2d864d8f8a74a8f23b85d4fd8014",
+  "pc1_lease_inactive_after_capture": true,
+  "inputs_performed": false,
+  "status": "blocked_meta_passkey",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "job_id": "2ee720363d7d",
+  "owner": "supervisor:2113488",
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/partial-financial-validation.json",
+  "checkpoint_sha256": "e6ca98c50787135f225891eae301ddc8e5934282370a15b02f387910e2f26bb0",
+  "completed_layers": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_account_ids": [
+    "1062446663435585",
+    "1414197490675732",
+    "1481815942722118",
+    "1543098427832443",
+    "2852476828464907"
+  ],
+  "ledger_reads_at_or_after_slot": {
+    "H": [],
+    "D": []
+  },
+  "pending_after_ui": [
+    "final_api_reconciliation",
+    "final_workbook_readback"
+  ],
+  "visual": {
+    "route": "business.facebook.com/security/twofactor/reauth/",
+    "prompt": "Confirm it's you with your passkey",
+    "accounts_visible": false,
+    "cooldown_visible": false,
+    "native_dialog_visible": false
+  },
+  "auth_ready": false,
+  "next_gate": "human passkey in same PC1 Chrome, then fresh Digital Trust Accounts list without challenge",
+  "original_notice_verified_by_prior_receipt": {
+    "id": "1583833158028239010",
+    "channel_id": "1563926766286803004",
+    "expected_phrase_present": true
+  },
+  "same_notice_fresh_get_http": 429,
+  "notice_resent": false,
+  "admin_embed_get_verified": "1583833074662379552",
+  "authority_gets_verified": [
+    "1569193434189668453",
+    "1563960055504838767",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989"
+  ],
+  "business_mutations": false
+}
