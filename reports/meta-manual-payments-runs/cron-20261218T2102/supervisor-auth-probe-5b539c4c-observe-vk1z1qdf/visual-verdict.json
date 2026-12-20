@@ -1,0 +1,19 @@
+{
+  "operation_key": "5b539c4c31f6a7612d4538c4",
+  "mode": "probe_only",
+  "observed_at": "2026-12-20T10:33:24.869626-05:00",
+  "status": "blocked_meta_passkey",
+  "capture_receipt": "capture.json",
+  "title": "Confirm it's you with your passkey",
+  "observed_host": "business.facebook.com",
+  "observed_route": "/security/twofactor/reauth/",
+  "accounts_grid_visible": false,
+  "outstanding_balance_visible": false,
+  "explicit_cooldown_visible": false,
+  "fresh_authenticated_load_proven": false,
+  "native_notice_get_verified": "1583667138156044290",
+  "admin_audit_get_verified": "1583667054777606165",
+  "next_gate": "Rodolfo completes passkey in the same Chrome on PC1; verify a fresh successful read of the Digital Trust Accounts list for BM 155263197283282 before authorizing any retry.",
+  "business_writes": 0,
+  "messages_sent": 0
+}
