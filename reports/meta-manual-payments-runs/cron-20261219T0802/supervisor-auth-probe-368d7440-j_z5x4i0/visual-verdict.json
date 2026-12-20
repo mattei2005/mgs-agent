@@ -1,0 +1,26 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "mode": "probe_only",
+  "status": "blocked_meta_passkey",
+  "observed_at": "2026-12-20T07:16:31.011-05:00",
+  "capture_receipt": "capture.json",
+  "visual_tool": "vision_analyze",
+  "visual": {
+    "visible_site": "business.facebook.com",
+    "visible_path_without_query": "/security/twofactor/reauth/",
+    "passkey_challenge_visible": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_header_visible": false,
+    "native_security_dialog_visible": false,
+    "provider_cooldown_visible": false
+  },
+  "auth_ready": false,
+  "checkpoint_unchanged": true,
+  "native_notice_get_verified": "1583833158028239010",
+  "admin_audit_readback_verified": "1583833074662379552",
+  "authority_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989"],
+  "notice_resent": false,
+  "remaining_gate": "Rodolfo must complete the Meta passkey verification in the same Chrome on PC1. Release only the next authorized retry after a fresh load of the exact Digital Trust Accounts list without a challenge."
+}
