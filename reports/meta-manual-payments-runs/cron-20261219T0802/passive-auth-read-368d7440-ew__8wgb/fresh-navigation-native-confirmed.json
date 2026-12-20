@@ -1,0 +1,24 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "source_key": "native:zeus:2ee720363d7d:20261219T0802",
+  "supervisor_owner": "supervisor:3066430",
+  "mode": "probe_only",
+  "target": "https://business.facebook.com/latest/billing_hub/accounts/?business_id=155263197283282",
+  "window": {
+    "pid": 17252,
+    "window_id": 197698
+  },
+  "started_at": "2026-12-20T13:45:45.618-05:00",
+  "checkpoint_sha256": "e6ca98c50787135f225891eae301ddc8e5934282370a15b02f387910e2f26bb0",
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "payments": 0,
+  "notice_resent": false,
+  "ui_actions": [],
+  "auth_acknowledgement_id": "1584279162795856065",
+  "lease_acquired": true,
+  "status": "probe_interrupted",
+  "reason": "approved_current_page_not_proved",
+  "lease_released": true,
+  "finished_at": "2026-12-20T13:45:50.035-05:00"
+}

@@ -4385,6 +4385,23 @@
     },
     {
       "agent": "zeus",
+      "authority_message_id": "1584279162795856065",
+      "correction": "Reconcile a passkey-only classifier false hold; require fresh same-target pixels and AX, preserve the exact request and resume via the existing executor only.",
+      "cron_changes": 0,
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/owner-auth-1584279162795856065/receipt.json",
+      "id": "finance-20261220T0802-owner-auth-resume",
+      "paths": [
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md",
+        "profiles/zeus-skills/ops/meta-manual-payments-planning/references/recurring-refresh.md"
+      ],
+      "report_infra_GET_verified": true,
+      "report_infra_message_id": "1584280504482398291",
+      "skill_sha256": "141b6c0773755e9e3dfd53a02e28fb04fe86d4e64acc0d3bd154f255b29bb3b2",
+      "state_at_change": "authentication_validated_exact_occurrence_readmitted_without_financial_completion",
+      "type": "financial_recovery_runbook_and_queue_transition"
+    },
+    {
+      "agent": "zeus",
       "authority_message_id": "1569193434189668453",
       "business_writes": 0,
       "cause": "Canonical green Cron recuperado notice matched failure regex through failed in its script filename.",

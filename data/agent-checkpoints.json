@@ -13449,6 +13449,16 @@
     },
     {
       "agent": "zeus",
+      "id": "meta-manual-payments-digital-trust-20261220T0802-auth-resume",
+      "next_step": "Consumidor único: conferir claim e lease, reconciliar H/D por ID, executar somente etapas pendentes e a conciliação API e readback da mesma aba. Não repetir funding/invoices/publicação inicial nem certificar outro slot.",
+      "objective": "Retomar somente a rodada Digital Trust das 08:02 ET após autenticação confirmada pelo dono",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/owner-auth-1584279162795856065/receipt.json",
+      "state": "acesso ao accounts/bm correto confirmado no mesmo chrome do pc1, sem input ou desafio; ocorrência original readmitida no consumidor existente. 39 saldos h e seis pendências d da rodada original ainda não validados nesta retomada.",
+      "thread_id": "1563926766286803004",
+      "updated_at": "2026-12-20T18:44:30+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "meta-manual-payments-manual-1579207862499155989",
       "next_step": "Preservar a recorrência na aba ativa; aguardar apenas o próximo ciclo normal. Sem redescoberta automatizada.",
       "objective": "Conferir todas as contas Meta nas duas abas e identificar responsáveis pelas linhas",
@@ -16129,5 +16139,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T18:02:23+00:00"
+  "updated_at": "2026-12-20T18:44:30+00:00"
 }
