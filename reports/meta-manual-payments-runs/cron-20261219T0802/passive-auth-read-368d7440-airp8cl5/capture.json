@@ -1,0 +1,38 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "source_key": "native:zeus:2ee720363d7d:20261219T0802",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "observed_at": "2026-12-20T13:30:21-05:00",
+  "mode": "probe_only",
+  "window": {
+    "pid": 17252,
+    "window_id": 197698
+  },
+  "expected_business_id": "155263197283282",
+  "ax": {
+    "profile_rodolfo": false,
+    "passkey": true,
+    "bm_id_visible": false,
+    "accounts_route": false,
+    "outstanding_balance": false,
+    "explicit_cooldown": false,
+    "native_dialog_in_ax": false
+  },
+  "active_native_auth_candidate": false,
+  "supervisor_owner": "supervisor:3060083",
+  "worker_pid": 3060585,
+  "screenshot": "surface.png",
+  "dimensions": [
+    2558,
+    1390
+  ],
+  "screenshot_sha256": "4660d6b4cb51a29072d29111c127ea529f28d1eb664ba2b40b2b6fd8813e3659",
+  "checkpoint_sha256": "e6ca98c50787135f225891eae301ddc8e5934282370a15b02f387910e2f26bb0",
+  "browser_input": false,
+  "navigation_performed": false,
+  "pc1_lease_acquired": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "notice_resent": false
+}
