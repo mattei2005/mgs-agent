@@ -1,0 +1,31 @@
+{
+  "operation_key": "5b539c4c31f6a7612d4538c4",
+  "mode": "probe_only",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-18T21:02:00-05:00",
+  "observed_at": "2026-12-20T07:26:43-05:00",
+  "status": "blocked_meta_passkey",
+  "capture_receipt": "capture.json",
+  "screenshot": "surface.png",
+  "visual": {
+    "hostname": "business.facebook.com",
+    "route_prefix": "/security/twofactor/reauth/",
+    "passkey_required": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_header_visible": false,
+    "native_dialog_visible": false,
+    "cooldown_visible": false
+  },
+  "human_authority_verified_by_exact_discord_get": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989"],
+  "native_notice_readback": {"message_id": "1583667138156044290", "exact_target": true, "authentication_notice_present": true},
+  "admin_embed_readback": {"message_id": "1583667054777606165", "exact_target": true, "embed_count": 1},
+  "own_lease_released": true,
+  "checkpoint_unchanged": true,
+  "fresh_authenticated_load_proven": false,
+  "retry_released_by_probe": false,
+  "business_refresh_complete": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "notice_resent": false,
+  "next_stage": "Rodolfo conclui a passkey no mesmo Chrome do PC1. O supervisor só libera nova tentativa após prova de carregamento novo da lista Accounts da Digital Trust (BM 155263197283282), sem desafio. A ocorrência mantém os conjuntos H/D de capture.json, a conciliação final pela API e o readback da planilha."
+}
