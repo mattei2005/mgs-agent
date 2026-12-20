@@ -1,0 +1,28 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "mode": "probe_only",
+  "status": "blocked_meta_passkey",
+  "observed_at": "2026-12-20T07:49:48-05:00",
+  "capture_receipt": "capture.json",
+  "visual_tool": "vision_analyze",
+  "visual": {
+    "visible_host": "business.facebook.com",
+    "visible_path_without_query": "/security/twofactor/reauth/",
+    "meta_passkey_prompt": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_visible": false,
+    "native_security_dialog_visible": false,
+    "provider_cooldown_visible": false
+  },
+  "auth_ready": false,
+  "checkpoint_unchanged": true,
+  "lease_released_and_readback_free": true,
+  "native_notice_get_verified": "1583833158028239010",
+  "native_notice_contains_expected_text": true,
+  "admin_audit_get_verified": "1583833074662379552",
+  "authority_get_verified": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+  "notice_resent": false,
+  "remaining_gate": "Rodolfo deve concluir a autenticação da Meta por passkey no mesmo Chrome do PC1. O supervisor só deve liberar a próxima tentativa autorizada após prova de um novo carregamento da lista Accounts da Digital Trust sem desafio."
+}
