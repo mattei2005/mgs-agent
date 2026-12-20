@@ -19877,6 +19877,20 @@
         "source_message_id": "1556244505953574952",
         "status": "replacement_full_backup_and_native_restore_retry_in_progress"
       },
+      "restore_knowledge_source_recovery_20261220": {
+        "operation": "d5d881be08408d981e100bcc",
+        "authority_message_id": "1569193434189668453",
+        "native_job_id": "940e9827b1ac",
+        "failed_archive_id": "1NESBBKJE0O2Ed1CFeahNG86tj2Ih5T3Q",
+        "status": "prevention_tested_original_restore_failed_successor_decision_required",
+        "cause_reproduced": "Capture-time registry referenced plugins/mgs-eggbev-quiz-sms/README.md, outside the old full capture selection; exact remote metadata checked, remote contents not re-extracted.",
+        "correction": "Capture only bounded registered plugin READMEs, and compare repository knowledge sources to actual ZIP members before full backup upload and before isolated restore imports.",
+        "validation": "31 targeted tests; projected capture-time membership rejected at 365/366; corrected membership and README byte readback passed at 366/366.",
+        "native_schedule_changed": false,
+        "report_infra_message_id": "1584169346547187753",
+        "report_infra_get_verified": true,
+        "checkpoint": "/root/.hermes/shared/automation-continuity/runs/d5d881be08408d981e100bcc/dr-restore-checkpoint.json"
+      },
       "restore_recovery_1568943185458110531": {
         "cleanup_allocated_file_bytes": 18731167744,
         "cleanup_approval_message_id": "1569014414605295618",
