@@ -1,0 +1,30 @@
+{
+  "operation_key": "5b539c4c31f6a7612d4538c4",
+  "job_id": "2ee720363d7d",
+  "mode": "probe_only",
+  "scheduled_at": "2026-12-18T21:02:00-05:00",
+  "observed_at": "2026-12-20T06:09:00.634-05:00",
+  "status": "blocked_meta_passkey",
+  "capture_receipt": "capture.json",
+  "screenshot": "surface.png",
+  "visual": {
+    "hostname": "business.facebook.com",
+    "route_prefix": "/security/twofactor/reauth/",
+    "passkey_required": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_header_visible": false,
+    "native_dialog_visible": false,
+    "cooldown_visible": false
+  },
+  "human_authority_verified_by_exact_discord_get": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+  "existing_native_notice_verified_by_get": "1583667138156044290",
+  "existing_admin_embed_verified_by_get": "1583667054777606165",
+  "required_human_action": "Complete the Meta passkey in Rodolfo's existing Chrome session on PC1.",
+  "next_probe_gate": "Fresh authenticated load of the exact Digital Trust Accounts list, without a challenge.",
+  "fresh_authenticated_load_proven": false,
+  "retry_released_by_probe": false,
+  "business_refresh_complete": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "notice_resent": false
+}
