@@ -7235,12 +7235,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "19/12: QA supervisor PGlite 3 provas/34 recusas, 9 preservados; falta invocação nativa completa em cópia de staging sem dependências reais. Meta 2 envelopes históricos e 10 recusas do vínculo; 3 slots abertos sem financial-validation.json nem retries; falta ligação prospectiva nativa, sem replay. Atena 2 recibos pós-saída em loopback/22 recusas, 99 membros validados; falta encadeamento nativo warm-edit/boot. GAM 22/5, recibo exato e rollback CAS do baseline vivo em simulação, sem drift de código; alvos diferem do canário histórico. Recibo integrado 1f7278cb11d6334b82ebbdd4d9b6005ac84c73acd6c6f41c8ce67f115b5c0267. Zeus via c7faea114b0b: testar limites nativos não destrutivos e o rollback exato dos três restantes; reaproveitar staging para não gerar dados pesados. Sem instalação/exclusão/confirmar. Última janela 24/12 10:13 ET: se incompleto, conciliação única e iniciativa aberta.",
+      "next_step": "20/12: QA três invocações Node/PGlite isoladas via Landlock, 43 negativas e 9 preservados; falta ligar recibo ao chamador nativo e rollback exato. Meta dois handoffs históricos reais e 10 negativas novas; os 3 slots não têm retries nem recibos finais, falta fechamento nativo do retry individual. Atena 2 fronteiras projetadas/5 novas recusas e 99 membros rehash; falta recibo prospectivo após retorno dos produtores. GAM 23/5, 14 provas e rollback de dois corpos e monitor sem drift; seleção atual difere do canário histórico. Recibo aebe929a2aa963c7a97f2d20a057ea5699c288a7a60b6590f16dee98238a6e86. Zeus via c7faea114b0b: reaproveitar staging, validar encaixe e retorno nativos sem mudanças/replay. Nenhuma confirmação pronta, instalação ou exclusão. Última janela 24/12 10:13 ET: conciliação única se incompleto, pai aberto.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
       "source": "reports/storage-prevention-continuation-1583171304666833068.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-19T15:20:54+00:00"
+      "updated_at": "2026-12-20T15:22:36+00:00"
     },
     {
       "agent": "zeus",
@@ -16119,5 +16119,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T13:06:07+00:00"
+  "updated_at": "2026-12-20T15:22:36+00:00"
 }

@@ -1,0 +1,34 @@
+{
+  "operation_key": "5b539c4c31f6a7612d4538c4",
+  "mode": "probe_only",
+  "observed_at": "2026-12-20T10:23:31.847347-05:00",
+  "verified_at": "2026-12-20T10:24:34.745607-05:00",
+  "status": "blocked_meta_passkey",
+  "capture_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T2102/supervisor-auth-probe-5b539c4c-l969zf8s/capture.json",
+  "image_sha256_verified": true,
+  "title": "Confirm it's you with your passkey",
+  "observed_host": "business.facebook.com",
+  "observed_route": "/security/twofactor/reauth/",
+  "visible_return_scope": "billing_hub/accounts",
+  "business_id_independently_visible_in_pixels": false,
+  "bound_profile_verified_in_ax": true,
+  "accounts_grid_visible": false,
+  "outstanding_balance_visible": false,
+  "explicit_cooldown_visible": false,
+  "ax_extra": {
+    "tree_business_id_literal": true,
+    "tree_reauth_route": true
+  },
+  "fresh_authenticated_load_proven": false,
+  "keep_waiting_human": true,
+  "pending_h": 39,
+  "pending_d": 5,
+  "pending_final_layers": [
+    "api_reconciliation",
+    "workbook_readback"
+  ],
+  "checkpoint_sha256_verified": true,
+  "pc1_lease_free_at_readback": true,
+  "business_writes": 0,
+  "messages_sent": 0
+}
