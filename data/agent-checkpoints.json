@@ -7235,12 +7235,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "Confirmação de continuidade 1584283075104219390 (resposta a 1584281777114194171); sem autorização destrutiva. Urgência 1584279548550316133: 83%/33,2 GiB; 7,02 GiB a menos livres desde 14/12. QA encaixe no chamador em staging passou (4 positivos,23 recusas); falta prova por diretório na execução real e integração reversível. Meta três slots incompletos sem retries; falta vínculo nativo de retry fechado. Atena zero clone novo; falta prova pós-retorno nativa. GAM seis locais/1,53 GiB ensaiados sem exclusão, sete rechecks de backup, não reabrir gate isolado. Reusar provas com c7faea114b0b, próxima 21/12 10:13 ET, não repetir projeção como avanço; janela final 24/12, pai aberto. Trazer só gate consolidado ou impedimento real.",
+      "next_step": "Rodolfo 1584283075104219390 e 1584289160599175333: prosseguir no preparo, sem gate de exclusão. QA readback de três bases reais geradas em staging, diagnóstico TAP corrigido, consumidor real recusado; falta emissão/retorno no produtor nativo. Atena bind e teardown reais em namespace, dois positivos/quatro recusas, dois seeds históricos ausentes sem origem atribuída; não restaurar nem refazer teste histórico. Meta 20/12 14h02 e slots anteriores sem retry fechado; GAM 23/6 simulação. Falta execução e desligamento integrados antes do único gate. Excluir zero; não repetir alocações. Reutilizar prova com c7faea114b0b em 21/12 10:13 ET. Separar pico temporário do backup quick e validar recibo/retorno da reserva pelo fluxo nativo.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-urgency-1584279548550316133.md",
+      "source": "reports/storage-native-proof-1584289160599175333.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-20T18:56:49+00:00"
+      "updated_at": "2026-12-20T19:35:24+00:00"
     },
     {
       "agent": "zeus",
@@ -16149,5 +16149,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T19:20:05+00:00"
+  "updated_at": "2026-12-20T19:35:24+00:00"
 }

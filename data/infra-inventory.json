@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "STORAGE-NATIVE-PROOF-1584289160599175333",
+      "agent": "zeus",
+      "type": "storage-prevention-staging",
+      "origin_thread_id": "1578246901164150859",
+      "request_message_id": "1584289160599175333",
+      "status": "staging_boundaries_exercised_native_activation_pending",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-proof-1584289160599175333/",
+      "evidence": "reports/storage-native-proof-1584289160599175333.md",
+      "validation": "Financeiro: 3 clusters existentes relidos e fechados, consumidor real recusado, sem nova alocação de cluster no readback; Atena: 2 positivos/4 recusas com bind/processo reais em isolamento; Meta sem retry fechado; GAM 23/6 em simulação; zero exclusões, mudança produtiva ou cron novo",
+      "report_infra": {
+        "channel_id": "1498132022634483894",
+        "message_id": "1584293256412405862",
+        "status": "sent_verified",
+        "readback_exact": true
+      }
+    },
+    {
       "id": "STORAGE-URGENCY-1584279548550316133",
       "agent": "zeus",
       "type": "storage-prevention-staging",
