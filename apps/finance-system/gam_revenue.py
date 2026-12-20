@@ -16,7 +16,7 @@ from openpyxl import load_workbook
 getcontext().prec = 50
 ROOT = Path(__file__).resolve().parent
 RULES_PATH = Path("/root/mgs-agent/data/finance-gam-revenue-rules.json")
-VALID_MANAGER = re.compile(r"^(g00[1-6])-(d|s)$")
+VALID_MANAGER = re.compile(r"^(g00[1-7])-(d|s)$")
 PLACEMENT = re.compile(r"^pl_digital-trust_(.+)_([a-z]{2})$")
 VERTICAL = re.compile(r"^[a-z]{2}-[a-z]+-[a-z]{2}$")
 
@@ -61,6 +61,7 @@ def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
         assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
         assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
         assert rule["authority"] in data["authority"].values()
+    data['manager_identity']['g007']='ihaby'
     return data
 
 
@@ -204,7 +205,7 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
     for report in reports:
         for row in report["rows"]:
             match = PLACEMENT.fullmatch(row["placement"])
-            if not match or not VALID_MANAGER.fullmatch(row["medium"]):
+            if not match or not VALID_MANAGER.fullmatch(row["medium"]) or row["medium"].startswith('g007-') and period<'2026-12':
                 continue
             domain = rules["brand_domains"].get(match.group(1))
             if domain:
@@ -255,7 +256,7 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                 applied_operation_authorities.add(source_policy["authority"])
             operation_authority = ""
             forced = rules.get("force_manager_tag_by_domain", {}).get(domain)
-            source_manager = original_medium if VALID_MANAGER.fullmatch(original_medium) else None
+            source_manager = original_medium if VALID_MANAGER.fullmatch(original_medium) and (not original_medium.startswith('g007-') or period>='2026-12') else None
             missing_override = rules.get("missing_manager_tag_by_domain", {}).get(domain) if not source_manager else None
             manager_tag = forced or source_manager or missing_override
             route = "forced_domain_exception" if forced else ("source" if source_manager else "domain_missing_override")

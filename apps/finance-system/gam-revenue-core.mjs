@@ -43,7 +43,8 @@ export function validatePlan(plan){
   assert.equal(entry.date,plan.date);
   assert.match(entry.currency,/^(USD|CAD)$/);
   assert.match(entry.source_vertical,/^[a-z]{2}-[a-z]+-[a-z]{2}$/);
-  assert.match(entry.source_manager_tag,/^g00[1-6]-[ds]$/);
+  assert.match(entry.source_manager_tag,/^g00[1-7]-[ds]$/);
+  if(entry.source_manager_tag.startsWith('g007-')){assert.ok(plan.period>='2026-12');assert.equal(entry.manager,'ihaby');}
   assert.match(String(entry.gross),/^\d+(?:\.\d+)?$/);
   assert.ok(!ids.has(entry.id),'duplicate entry id');ids.add(entry.id);
   entryTotals[entry.currency]+=number(entry.gross);
@@ -78,6 +79,7 @@ function effectiveSimple(entry,additions){const result=simple(entry),pairs=addit
 
 export function prepareChange(row,plan,{spendUntil=null}={}){
  const entries=enrichEntries(row,plan);
+ if(entries.some(e=>e.manager==='ihaby'))assert.ok(row.additions.some(a=>a.kind==='expense'&&(a.target||a.id)==='personnel|ihaby-g007'&&a.authorization==='1584283857266675753'),'Ihaby registration missing');
  assert.equal(row.id,plan.scenario_id);assert.equal(row.state,'draft');
  const sameDate=row.additions.filter(item=>item.source_import_type==='gam_email_daily'&&item.source_date===plan.date);
  const cutoffRows=row.additions.filter(item=>item.kind==='data_cutoff');assert.equal(cutoffRows.length,1,'exactly one cutoff required');
@@ -111,6 +113,7 @@ export function prepareChange(row,plan,{spendUntil=null}={}){
 
 export function prepareReclassification(row,plan){
  const entries=enrichEntries(row,plan);
+ if(entries.some(e=>e.manager==='ihaby'))assert.ok(row.additions.some(a=>a.kind==='expense'&&(a.target||a.id)==='personnel|ihaby-g007'&&a.authorization==='1584283857266675753'),'Ihaby registration missing');
  assert.equal(row.id,plan.scenario_id);assert.equal(row.state,'draft');
  const current=row.additions.filter(item=>item.source_import_type==='gam_email_daily'&&item.source_date===plan.date);
  assert.ok(current.length,'daily source to reclassify is absent');

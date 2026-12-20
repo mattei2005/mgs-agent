@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {managerView,managerCardSummary} from '../manager-view.mjs';
+import {accountManager} from '../accounts.mjs';
+
+test('Ihaby G007 begins in December with no guaranteed minimum',()=>{
+ const s={id:'workspace-2026-12',revision:1,additions:[],result:{results:{'principal|Agosto 2026|F1':{actual:'5'}},domain:{managers:[{manager:'ihaby',row:12,label:'Total',profit:'0',invalid:'0'}],expenses:[{id:'personnel|ihaby-g007',category:'personnel',manager:'ihaby',mode:'COMMISSION_FLOOR',brl:'0',usd:'0',floor_brl:'0',activity:'ATIVO'}],facts:[],native_manager_spend:[],realized:{cutoff_date:'2026-12-19',elapsed_days:19}}}};
+ const view=managerView(s,null,'2026-12','ihaby');assert.equal(view.display_name,'Ihaby');assert.equal(view.summary_control.pass,true);assert.equal(view.card_summary.remuneration.status,'commission_only');assert.equal(view.card_summary.remuneration.due.usd,'0');assert.equal(view.card_summary.remuneration.floor.brl,'0');assert.equal(view.blocks.length,0);
+ assert.throws(()=>managerView(s,null,'2026-11','ihaby'),e=>e.status===404);
+ for(const period of ['2026-11','2026-12','2027-01'])assert.equal(accountManager({name:'TEST-US-CC-EN-01-G007'},period)?.key??null,period<'2026-12'?null:'ihaby');
+ for(const profit of [0,100,16999.99,17000,17000.01]){const rate=profit>=17000?.1:.07;const card=managerCardSummary({profit:String(profit)},'5',{id:'2026-12',days:31},{elapsed_days:19},{brl:String(-profit*rate*5),usd:String(-profit*rate),floor_brl:'0',activity:'ATIVO'});assert.equal(card.remuneration.status,'commission_only');assert.equal(Number(card.current.commission.rate),rate);}
+});
 
 
 test('exceptional remuneration changes due and status without fabricating the normal commission band',()=>{const ex={id:'joe-october-10pct-1575202919324844063',authority:'1575202919324844063',period:'2026-10',manager:'joe',rate:'0.10',normal_brl:'6915.10',normal_usd:'1383.02',complement_brl:'2963.61',complement_usd:'592.722'},payroll={brl:'-9878.71',usd:'-1975.742',floor_brl:'3000',activity:'ATIVO',payroll_rule:'monthly-v1',commission_exception:ex},r=managerCardSummary({profit:'19757.422'},'5',{id:'2026-10',days:31},{cutoff_date:'2026-10-31',elapsed_days:31},payroll);assert.equal(r.remuneration.status,'exception10');assert.equal(r.remuneration.due.brl,'9878.71');assert.equal(r.current.commission.rate,'0.07');assert.equal(Number(r.current.result.brl).toFixed(2),'98787.11');assert.deepEqual(r.remuneration.exception,ex);const normal=managerCardSummary({profit:'19757.422'},'5',{id:'2026-10',days:31},{cutoff_date:'2026-10-31',elapsed_days:31},{...payroll,commission_exception:undefined,brl:'-6915.10'});assert.equal(normal.remuneration.status,'commission7');assert.ok(!('exception'in normal.remuneration));});

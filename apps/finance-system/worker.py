@@ -59,6 +59,14 @@ def run(payload):
  if explicit_cutoff:data,overrides=materialize_manager_totals(data,overrides,calculation_as_of)
  w,r=export(data,overrides,calculation_as_of)
  domain=project(data,w);new=[];expense=migrate_expenses(w)
+ # Native G007 has no legacy workbook or inherited salary; approved December onward.
+ ihaby_configs=[a for a in payload.get('additions',[]) if a.get('kind')=='expense' and (a.get('target') or a.get('id'))=='personnel|ihaby-g007']
+ if len(ihaby_configs)>1:raise ValueError('Duplicate Ihaby payroll configuration')
+ native_ihaby=bool(ihaby_configs)
+ if native_ihaby and (period<'2026-12' or ihaby_configs[0].get('authorization')!='1584283857266675753'):raise ValueError('Ihaby outside approved effective period or authority')
+ if any(a.get('manager')=='ihaby' or a.get('manager_key')=='ihaby' for a in payload.get('additions',[])) and not native_ihaby:raise ValueError('Ihaby financial registration missing')
+ if native_ihaby:
+  for row,label in [(12,'Total'),(14,'Projeção')]:domain['managers'].append({'manager':'ihaby','label':label,'row':row,'profit':num(0),'invalid':num(0),'commission7':num(0),'commission10':num(0)})
  annotate_pairs(domain['facts'],model,gross_pairs,gross_currencies,w)
  if gross_pairs:domain['legacy_gross_origins']=legacy_origins(domain['facts'],model,gross_pairs,gross_currencies,w)
  domain['expenses']=expense['rows'];domain['summary']['expense_checks']=expense['summary']['checks'];domain['summary']['expense_failures']=expense['summary']['failures']
@@ -91,7 +99,7 @@ def run(payload):
  native_costs=native_manager_costs(payload.get('additions',[]),sites,w,domain['facts']);domain['native_manager_spend']=native_costs;newcost.extend(native_costs)
  if new or newcost:
   fx=w.get('principal','Agosto 2026','F1');personnel=domain['cash']['personnel']
-  for manager in data['manager_mapping']:
+  for manager in list(data['manager_mapping'])+(['ihaby'] if native_ihaby else []):
    extras=[f for f in new+newcost if f['manager']==manager and (not explicit_cutoff or not f.get('date') or f.get('monthly_closing') or explicit_cutoff['cutoff_date'] and f['date']<=explicit_cutoff['cutoff_date'])]
    if not extras:continue
    delta=sum((num(f['profit']) for f in extras),num(0));invalid_delta=sum((num(f['invalid']) for f in extras),num(0))

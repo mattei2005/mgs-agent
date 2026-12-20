@@ -10,11 +10,11 @@ def native_manager_costs(additions, sites, w, facts=None):
     quotes={'USDBRL':w.get('principal','Agosto 2026','F1'),'USDCAD':w.get('principal','Agosto 2026','H1'),'GBPUSD':w.get('principal','Agosto 2026','I1')}
     rows=[]
     for a in additions:
-        if a.get('kind')!='account_spend' or a.get('site') not in enabled or a.get('manager_key') not in ('joe','nicolas','kelly','isliago','george'):continue
+        if a.get('kind')!='account_spend' or a.get('site') not in enabled or a.get('manager_key') not in ('joe','nicolas','kelly','isliago','george','ihaby'):continue
         rows.append({'site':a['site'],'manager':a['manager_key'],'account_id':a['account_id'],'date':a['date'],'currency':a['currency'],'amount':a['amount'],'profit':-abs(num(fx_convert(a['amount'],a['currency'],quotes))),'invalid':num(0),'spend_only':True})
     # Explicit monthly opt-in for formerly unassigned legacy sites. The cost
     # already exists in company/site facts; this only bridges manager results.
-    aliases={k:k for k in ('joe','nicolas','kelly','isliago','george')}
+    aliases={k:k for k in ('joe','nicolas','kelly','isliago','george','ihaby')}
     aliases.update({'icaro':'george','ícaro':'george'})
     owners={s['name']:aliases[str(s.get('manager','')).strip().lower()] for s in sites
             if s['name'] in enabled and str(s.get('manager','')).strip().lower() in aliases}

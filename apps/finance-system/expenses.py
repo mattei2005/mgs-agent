@@ -32,6 +32,9 @@ def apply_payroll_policy(rows,changes,managers,fx,period=None):
   cfg=configs.get(row['id'])
   if not cfg:continue
   if row['category']!='personnel':raise ValueError('Payroll policy on non-personnel row')
+  if row['id']=='personnel|ihaby-g007':
+   if not period or period<'2026-12' or cfg.get('authorization')!='1584283857266675753' or not cfg.get('manager_role') or 'amount' in cfg:raise ValueError('Invalid Ihaby commission-only configuration')
+   row.update(manager='ihaby',mode='COMMISSION_FLOOR',floor_brl=D(0),commission_only=True)
   activity=cfg.get('activity','ATIVO')
   if activity not in ('ATIVO','INATIVO'):raise ValueError('Invalid employee activity')
   if cfg.get('commission_exception') and row.get('manager')!='joe':raise ValueError('Exceptional remuneration manager mismatch')
@@ -44,14 +47,15 @@ def apply_payroll_policy(rows,changes,managers,fx,period=None):
    profit=num(totals[0]['profit']);base=profit*fx
    usd_policy=period is not None and period>='2026-11'
    rate=D('.10') if (profit>=D(17000) if usd_policy else base>=D(100000)) else D('.07')
-   brl=(-max(D(3000),base*rate) if usd_policy else compensation(profit,fx)*fx).quantize(D('.01'),rounding=ROUND_HALF_UP)
+   floor=D(0) if row.get('commission_only') else D(3000)
+   brl=(-max(floor,base*rate) if usd_policy else compensation(profit,fx)*fx).quantize(D('.01'),rounding=ROUND_HALF_UP)
    normal_brl=brl
    exception=cfg.get('commission_exception')
    if exception:
     target=max(D(0),base*D('.10')).quantize(D('.01'),rounding=ROUND_HALF_UP)
     brl=-max(abs(normal_brl),target)
     row['commission_exception']={**exception,'normal_brl':abs(normal_brl),'normal_usd':abs(normal_brl)/fx,'complement_brl':abs(brl)-abs(normal_brl),'complement_usd':(abs(brl)-abs(normal_brl))/fx}
-   row.update(usd=brl/fx,brl=brl,commission_base_brl=base,commission_rate=D('.10') if exception else rate,floor_brl=D(3000))
+   row.update(usd=brl/fx,brl=brl,commission_base_brl=base,commission_rate=D('.10') if exception else rate,floor_brl=floor)
   elif cfg.get('manager_role'):
    raise ValueError('Active manager requires an explicit result mapping')
  return output

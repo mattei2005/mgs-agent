@@ -39,7 +39,7 @@ def direct_monthly_costs(additions, sites, workbook, period):
         if not site:
             raise ValueError('Site ativo do custo direto não encontrado')
         manager = addition.get('manager')
-        if manager not in _ALLOWED_MANAGERS:
+        if manager not in _ALLOWED_MANAGERS and not (manager=='ihaby' and period>='2026-12'):
             raise ValueError('Gestor do custo direto inválido')
         if addition.get('currency') != 'BRL':
             raise ValueError('Custo direto deve permanecer em BRL')
@@ -121,7 +121,7 @@ def direct_daily_costs(additions, sites, workbook, period):
         if not site:
             raise ValueError('Site ativo do custo direto diário não encontrado')
         manager = addition.get('manager')
-        if manager not in _ALLOWED_MANAGERS:
+        if manager not in _ALLOWED_MANAGERS and not (manager=='ihaby' and period>='2026-12'):
             raise ValueError('Gestor do custo direto diário inválido')
         if addition.get('currency') != 'BRL':
             raise ValueError('Custo direto diário deve permanecer em BRL')

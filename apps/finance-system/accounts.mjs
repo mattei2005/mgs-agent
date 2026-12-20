@@ -8,8 +8,8 @@ import {verifiedAccount,installMetaLookup} from './meta-lookup.mjs';
 import {googleId,verifiedGoogleAccount,installGoogleLookup} from './google-lookup.mjs';
 export const MASTER='master-ad-accounts';
 // Rodolfo1547048317853114438 confirmed1547052028663169105. Historical inputs stay unchanged.
-export const managerCodes=Object.freeze({G001:{key:'george',label:'Ícaro'},G002:{key:'SEM_COMISSAO',label:'MGS'},G003:{key:'isliago',label:'Isliago'},G004:{key:'joe',label:'Joe'},G005:{key:'kelly',label:'Kelly'},G006:{key:'nicolas',label:'Nicolas'}});
-export function accountManager(account,period){if(period<'2026-09')return null;const explicit=account.manager_bindings?.[period];if(explicit)return explicit;const code=String(account.name||'').match(/(?:^|[-\s])(G00[1-6])$/i)?.[1]?.toUpperCase();return code?{code,...managerCodes[code]}:null;}
+export const managerCodes=Object.freeze({G001:{key:'george',label:'Ícaro'},G002:{key:'SEM_COMISSAO',label:'MGS'},G003:{key:'isliago',label:'Isliago'},G004:{key:'joe',label:'Joe'},G005:{key:'kelly',label:'Kelly'},G006:{key:'nicolas',label:'Nicolas'},G007:{key:'ihaby',label:'Ihaby'}});
+export function accountManager(account,period){if(period<'2026-09')return null;const explicit=account.manager_bindings?.[period];if(explicit)return explicit;const code=String(account.name||'').match(/(?:^|[-\s])(G00[1-7])$/i)?.[1]?.toUpperCase();return code&&(code!=='G007'||period>='2026-12')?{code,...managerCodes[code]}:null;}
 
 export async function revenueAttributionDocument(){
  const paths=['/root/mgs-agent/data/finance-gam-revenue-rules.json',new URL('./finance-gam-revenue-rules.json',import.meta.url)];let rules=null;

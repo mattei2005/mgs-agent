@@ -20,6 +20,15 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_ihaby_g007_from_december_preserves_earlier_attribution(self):
+        for day in ['2026-11-30','2026-12-01','2027-01-01']:
+            with self.subTest(day=day),tempfile.TemporaryDirectory() as td:
+                plan=self.pair(td,[[day,'pl_digital-trust_creditoparaveiculo_br','g007-s','c','x',1]],[[day,'pl_digital-trust_yolokfx_us','g007-d','c','x',2]],load_rules())
+                self.assertFalse(plan['blockers'])
+                self.assertEqual({e['manager'] for e in plan['entries']},{'ihaby'} if day>='2026-12-01' else {'SEM_COMISSAO'})
+                self.assertEqual(plan['source_totals'],plan['mapped_totals'])
+                self.assertEqual(plan['entries'],self.replan(td,plan,load_rules())['entries'])
+
     def test_games_always_direct_source_tags_not_operation(self):
         rules=load_rules()
         for day in ['2026-09-01','2026-12-15','2027-01-01']:

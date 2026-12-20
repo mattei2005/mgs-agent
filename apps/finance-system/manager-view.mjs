@@ -87,7 +87,7 @@ const optionalNumber=value=>value===null||value===undefined||String(value).trim(
 function managerRemunerationSummary(payroll,current,rateFx,period){
  if(!payroll||rateFx===null||rateFx<=0)return null;
  const floor=Math.abs(optionalNumber(payroll.floor_brl)??3000),lowRate=.07,highRate=.10,highThreshold=period.id>='2026-11'?17000*rateFx:100000,resultBrl=optionalNumber(current.result.brl),dueBrl=Math.abs(optionalNumber(payroll.brl)??0),dueUsd=Math.abs(optionalNumber(payroll.usd)??0),rate=optionalNumber(current.commission.rate),floorSwitch=ceilCent((floor+.005)/lowRate),remainingFloor=resultBrl===null?null:Math.max(0,floorSwitch-resultBrl),remainingHigh=resultBrl===null?null:Math.max(0,highThreshold-resultBrl);
- const exception=payroll.commission_exception;const status=payroll.activity==='INATIVO'?'inactive':exception?'exception10':rate===highRate?'commission10':dueBrl>floor?'commission7':'floor';
+ const exception=payroll.commission_exception;const status=payroll.activity==='INATIVO'?'inactive':floor===0?'commission_only':exception?'exception10':rate===highRate?'commission10':dueBrl>floor?'commission7':'floor';
  return {status,due:{brl:cardDecimal(dueBrl),usd:cardDecimal(dueUsd)},floor:{brl:cardDecimal(floor),usd:cardDecimal(floor/rateFx)},current_result_brl:resultBrl===null?'':cardDecimal(resultBrl),calculated_commission:current.commission,floor_switch_result_brl:cardDecimal(floorSwitch),remaining_to_floor_switch_brl:remainingFloor===null?'':cardDecimal(remainingFloor),high_threshold_brl:cardDecimal(highThreshold),remaining_to_high_threshold_brl:remainingHigh===null?'':cardDecimal(remainingHigh),payroll_rule:payroll.payroll_rule||'monthly-v1',...(period.id>='2026-11'?{high_threshold_usd:'17000',remaining_to_high_threshold_usd:cardDecimal(Math.max(0,17000-Number(current.result.usd))),threshold_currency:'USD',threshold_authority:'1576973117417586710'}:{}),...(exception?{exception}:{})};
 }
 export function managerCardSummary(total,fx,period,realized={},payroll=null){
@@ -98,7 +98,9 @@ export function managerCardSummary(total,fx,period,realized={},payroll=null){
 }
 
 export function managerView(s,source,period,key='nicolas',context={}){
- const definition=managerDefinition(key),book=definition.book,p=periodInfo(period),legacy=legacyBlocks(s,definition,period);
+ const definition=managerDefinition(key),book=definition.book,p=periodInfo(period);
+ if(definition.effective_from&&period<definition.effective_from)throw Object.assign(Error('Gestor ainda não cadastrado nesta competência'),{status:404});
+ const legacy=legacyBlocks(s,definition,period);
  const sourceSummaries=s.result.domain.managers.filter(x=>x.manager===book).map(({label,row,invalid,profit,commission7,commission10})=>({label,row,invalid,profit,commission7,commission10}));
  const mergeNative=period>='2026-09'||(period==='2026-08'&&s.id==='workspace-2026-08'&&(s.additions||[]).some(a=>a.kind==='reconciliation_policy'&&a.id==='august-adops-cpv16-1551324490271695064')&&(s.result.domain.facts||[]).some(f=>f.native_addition));
  const blocks=mergeNative?currentBlocks(s,definition,period,legacy,sourceSummaries):legacy;

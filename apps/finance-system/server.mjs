@@ -111,7 +111,7 @@ export async function createApp(db,options={}) {
  app.post('/api/scenarios/:id/entries',async(req,res)=>mutate(req,res,async s=>{
   const b=req.body;const row={id:randomUUID()};
   for(const k of ['site','partner','manager','country'])row[k]=validateText(b[k],k,80);
-  if(!['joe','nicolas','kelly','isliago','george','SEM_COMISSAO'].includes(row.manager))throw Object.assign(new Error('Selecione gestor mapeado ou SEM_COMISSAO explicitamente'),{status:400});
+  if(!['joe','nicolas','kelly','isliago','george','SEM_COMISSAO',...(periodFromId(s.id)>='2026-12'?['ihaby']:[])].includes(row.manager))throw Object.assign(new Error('Selecione gestor mapeado ou SEM_COMISSAO explicitamente'),{status:400});
   if(!/^[A-Z]{2}$/.test(row.country))throw Object.assign(new Error('País exige código de duas letras'),{status:400});
   if(!validDate(periodFromId(s.id),b.date))throw Object.assign(new Error('Data fora do mês selecionado ou inexistente'),{status:400});row.date=b.date;
   if(!['USD','CAD','GBP','BRL'].includes(b.currency))throw Object.assign(new Error('Moeda inválida'),{status:400});row.currency=b.currency;

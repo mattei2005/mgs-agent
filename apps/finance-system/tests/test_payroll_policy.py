@@ -71,4 +71,26 @@ class PayrollPolicyTests(unittest.TestCase):
    out=apply_payroll_policy(rows,cfg,[dict(manager='joe',row=12,profit=D('17000'))],D('5.7519'),period='2026-11')
    self.assertTrue(all(x['usd']==0 for x in out))
 
+class IhabyCommissionOnlyTests(unittest.TestCase):
+ def cfg(self):return dict(kind='expense',id='personnel|ihaby-g007',category='personnel',label='Ihaby - Gestor:',payroll_rule='monthly-v1',manager_role=True,activity='ATIVO',authorization='1584283857266675753')
+ def calc(self,profit,fx='5',period='2026-12',inactive=False,archived=False):
+  cfg=self.cfg();cfg['activity']='INATIVO' if inactive else 'ATIVO'
+  rows=[dict(id=cfg['id'],category='personnel',manager=None,mode='EXTRA',usd=D(0),brl=D(0),archived=archived)]
+  return apply_payroll_policy(rows,[cfg],[dict(manager='ihaby',row=12,profit=D(profit))],D(fx),period)[0]
+ def test_boundaries_no_floor_and_fx_independence(self):
+  from decimal import ROUND_HALF_UP
+  for period in ['2026-12','2027-01']:
+   for fx in ['4','5.7519','7']:
+    for profit in ['-100','0','0.01','100','16999.99','17000','17000.01']:
+     with self.subTest(period=period,fx=fx,profit=profit):
+      p=D(profit);rate=D('.10') if p>=17000 else D('.07');row=self.calc(profit,fx,period)
+      expected=-max(D(0),p*rate*D(fx)).quantize(D('.01'),rounding=ROUND_HALF_UP)
+      self.assertEqual(row['brl'],expected);self.assertEqual(row['usd'],expected/D(fx));self.assertEqual(row['floor_brl'],0);self.assertEqual(row['commission_rate'],rate);self.assertEqual(row['manager'],'ihaby')
+ def test_inactive_archived_and_invalid_scope(self):
+  self.assertEqual(self.calc('17000',inactive=True)['brl'],0);self.assertEqual(self.calc('17000',archived=True)['brl'],0)
+  with self.assertRaises(ValueError):self.calc('100',period='2026-11')
+  for field,value in [('authorization','wrong'),('amount','3000'),('manager_role',False)]:
+   cfg=self.cfg();cfg[field]=value
+   with self.assertRaises(ValueError):apply_payroll_policy([dict(id=cfg['id'],category='personnel',manager=None)],[cfg],[dict(manager='ihaby',row=12,profit=100)],D(5),'2026-12')
+
 if __name__=='__main__':unittest.main()

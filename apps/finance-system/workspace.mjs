@@ -327,6 +327,7 @@ export async function installWorkspace(app,db,mutate){
    if(activity==='ATIVO'&&prior?.manager_role&&!existing?.manager)throw Object.assign(Error('Gestor sem vínculo de resultado: cadastre o vínculo antes de ativar'),{status:400});
    Object.assign(row,{activity,payroll_rule:prior?.payroll_rule||'monthly-v1',manager_role:prior?.manager_role??!!existing?.manager});
    if(prior?.commission_exception)row.commission_exception=structuredClone(prior.commission_exception);
+   if(existing?.id==='personnel|ihaby-g007')row.authorization=prior.authorization;
   }
   if(prior&&row.amount===undefined&&prior.amount!==undefined){row.amount=prior.amount;row.currency=prior.currency;}
   if(chargeSet)row.charges=chargeSet.charges;else if(prior?.charges)row.charges=structuredClone(prior.charges);
@@ -350,7 +351,7 @@ export async function installWorkspace(app,db,mutate){
   else{
    const name=validateText(b.name,'Site',100);if(sites.some(x=>x.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR')))throw Object.assign(Error('Este site já está cadastrado'),{status:400});
    if(!Array.isArray(b.countries)||!b.countries.length||b.countries.length>30||b.countries.some(c=>typeof c!=='string'||! /^[A-Z]{2}$/.test(c))||new Set(b.countries).size!==b.countries.length)throw Object.assign(Error('Informe países distintos com duas letras'),{status:400});
-   if(!['joe','nicolas','kelly','isliago','george','SEM_COMISSAO'].includes(b.manager))throw Object.assign(Error('Escolha o gestor ou SEM_COMISSAO'),{status:400});
+   if(!['joe','nicolas','kelly','isliago','george','SEM_COMISSAO',...(periodFromId(s.id)>='2026-12'?['ihaby']:[])].includes(b.manager))throw Object.assign(Error('Escolha o gestor ou SEM_COMISSAO'),{status:400});
    const invalid=networks[network].invalid_source;if(!invalid||!['USD','CAD','GBP','BRL'].includes(b.currency))throw Object.assign(Error('Parceiro ou moeda inválidos'),{status:400});
    row={kind:'site',id:'newsite-'+randomUUID(),new:true,name,status:b.status,countries:b.countries,manager:b.manager,partner:network,network,currency:b.currency,invalid_source:invalid};
   }
