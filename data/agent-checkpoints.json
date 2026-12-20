@@ -15110,12 +15110,12 @@
     {
       "agent": "ares",
       "id": "shein-1584240771064922113",
-      "next_step": "Obter na thread somente a autorização de Rodolfo para instalar o vínculo técnico restrito do destino da 074 no pedido original, sem mudar padrão, fonte, budget ou lance. Após o vínculo validado, revalidar o prazo e prosseguir pelo executor central.",
-      "objective": "Duplicar a 074 da Yolokfx Conta 13 G005 cinco vezes, US$150/dia por cópia, Cost per result goal US$0,70 e início imediato em 20/12 no fuso da conta.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1584240771064922113/destination-confirmation-1584269285323440240.json",
-      "state": "kelly confirmou na origem manter o destino vivo da 074 neste lote. origem e dry-run revalidados: rota exige vínculo técnico exato com autoridade de rodolfo e ele ainda não existe. zero writes meta e sem job.",
+      "next_step": "Não executar novamente nem contestar automaticamente. Para anúncios reprovados, aguardar decisão de revisão no Gerenciador, substituição ou contestação explícita.",
+      "objective": "Duplicar a 074 cinco vezes na Yolokfx Conta 13, com US$150/dia e US$0,70 por resultado e início imediato em 20/12.",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1584240771064922113/completion-receipt.json",
+      "state": "conclusão meta/sb com revisão editorial pendente: 083, 084, 085, 086, 087 ativas, 10 anúncios com qa e habilitados, 6 efetivamente ativos, 4 reprovados sem motivo retornado; us$150/dia por cópia e cocap us$0,70. fonte preservada e as duas chaves retornaram gam ok; sem readback independente sb.",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-20T18:02:23+00:00"
+      "updated_at": "2026-12-20T19:03:10+00:00"
     },
     {
       "agent": "ares",
@@ -16149,5 +16149,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T18:59:52+00:00"
+  "updated_at": "2026-12-20T19:03:10+00:00"
 }

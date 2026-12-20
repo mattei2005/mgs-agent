@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T1402/run.py", line 34, in <module>
+    q=Queue();active_recoveries=[x for x in q.open() if (c['cron_job_id'] in str(x.get('source','')) or c['thread_id'] in str(x.get('source',''))) and x['owner']];assert all(x.get('cause')=='waiting_human' and x.get('state')=='running' for x in active_recoveries),'finance_recovery_writer_active'
+                                                                                                                                                                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: finance_recovery_writer_active

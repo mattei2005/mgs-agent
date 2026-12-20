@@ -111,6 +111,8 @@ Faça essa releitura em Graph Batch, limitada à conta e aos IDs congelados, com
 
 Em pedidos NOW, valide o horário de cada campanha antes de gravar o recibo: até campanhas do mesmo bundle podem receber da Meta um início diferente do timestamp técnico selado. Compare instantes, não strings, e não aceite tolerância genérica em segundos. Se houver divergência, procure primeiro `schedule-normalization-<campaign_id>.json` ao lado do `state.json`. Reutilize a prova já persistida somente quando `verified=true`, `schedule_writes=0`, request/campanha/conjunto e digests identificarem o mesmo slot e os instantes esperado/observado coincidirem com o target manifest e o readback. Exija ainda que todos os conjuntos tenham o mesmo instante da campanha. O arquivo por si só não prova o horário de outra cópia nem o instante em que ela foi ativada.
 
+Na verificação de selos do recibo NOW, use o SHA-256 da serialização JSON integral (`sort_keys=True, separators=(',', ':')`) de `state.manifest` e `state.target_manifest`: é o formato produzido por `shein_copy_schedule.proven_now_copy_time`. Não compare esses campos com `Manifest.digest` nem com os digests do recibo de ativação, que pertencem a outra projeção. Confira IDs, instantes e, como controle independente read-only, `normalized_schedule_proof` sobre o checkpoint original. Não reescreva os selos para fazer o auditor passar.
+
 Se a prova não estiver gravada, use o validador puro `ares_campaign_v3.shein_copy_schedule.normalized_schedule_proof` com state, checkpoint e identidade exatos; ele exige o início observado no readback original e dentro da janela auditada de `adset_copy` daquele bundle. Essa validação não exige rede, write de schedule ou nova execução do writer:
 
 ```python
