@@ -115,6 +115,18 @@ elif sys.argv[1]=='worker':
     return d['meta']
    return d
   tool.handle_computer_use=capture_metadata
+ if name=='read_pc1_billing_history.py' and os.environ.get('MGS_D_ACTIVITY')=='1':
+  from datetime import timedelta
+  from zoneinfo import ZoneInfo
+  assert sys.argv[sys.argv.index('--account-id')+1]=='1481815942722118'
+  src=(S/name).read_text()
+  url_anchor=" url='https://business.facebook.com/latest/billing_hub/accounts/details/?business_id=155263197283282&asset_id='+args.account_id+'&payment_account_id='+args.account_id"
+  eastern=ZoneInfo('America/New_York'); start=datetime(2026,12,1,tzinfo=eastern); end=datetime.now(eastern).replace(hour=0,minute=0,second=0,microsecond=0)+timedelta(days=1)
+  new=" url='https://business.facebook.com/latest/billing_hub/payment_activity/?business_id=155263197283282&asset_id='+args.account_id+'&payment_account_id='+args.account_id+'&date="+str(int(start.timestamp()))+'_'+str(int(end.timestamp()))+"'"
+  ready="  if ('\\nDate\\nPayment method\\nAmount\\nStatus\\n'in text or 'No payment activity'in text or 'No transactions'in text or 'You have no recent spending.'in text):break"
+  assert src.count(url_anchor)==1 and src.count(ready)==1
+  src=src.replace(url_anchor,new).replace(ready,"  if 'Transaction ID'in text or 'No transactions'in text:break")
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
  if name=='refresh_september_invoices.py':
   c=current
   # The BM index alone authorizes outside-account attribution (no individual lookup).
