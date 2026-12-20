@@ -1190,6 +1190,27 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "STORAGE-URGENCY-1584279548550316133",
+      "agent": "zeus",
+      "type": "storage-prevention-staging",
+      "origin_thread_id": "1578246901164150859",
+      "request_message_id": "1584279548550316133",
+      "status": "live_rehearsal_validated_no_activation",
+      "path": "/root/.hermes/profiles/zeus/artifacts/storage-urgency-1584279548550316133/",
+      "evidence": "reports/storage-urgency-1584279548550316133.md",
+      "validation": "GAM seis cópias locais em ensaio inerte, sete rechecks remotos; QA Node 4 positivos e 23 recusas em staging; monitor VPS e observador c7faea114b0b preservados; zero exclusões, agenda ou produção alteradas; pacote consolidado não pronto",
+      "skill_reference": "vps-maintenance-and-backup-governance/references/producer-retention-sidecar.md",
+      "report_infra": {
+        "channel_id": "1498132022634483894",
+        "message_id": "1584281636994814034",
+        "status": "sent_verified",
+        "readback_exact": true,
+        "content_empty": true,
+        "mentions": 0,
+        "embed_count": 1
+      }
+    },
+    {
       "id": "ares-creative-native-mixed-delivery-1583879504626196634",
       "agent": "ares",
       "type": "creative-ops-local-recovery",
