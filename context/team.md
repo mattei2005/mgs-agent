@@ -77,7 +77,12 @@ Isliago    g003                 Gestor de tráfego.
 Joe        g004                 Gestor de tráfego.
 Kelly      g005                 Gestora e responsável humana por criativos.
 Nicolas    g006                 Gestor de tráfego.
+Ihaby      g007                 Gestor de tráfego; ingresso financeiro em dezembro/2026.
 ```
+
+### Ihaby / G007 — ingresso confirmado
+
+Fonte: Rodolfo1584279838062026763; moeda corrigida em1584283235590869137 e início confirmado em1584283857266675753, thread1545426987756298340. Novo gestor, códigoG007, com vigência financeira desde dezembro/2026. Contrato de remuneração: `docs/finance-ihaby-g007.md`; estado de publicação no checkpoint correspondente. Não concede acesso a agentes/Discord ou login financeiro por inferência.
 
 ### Identidade Ícaro / George — confirmação de Rodolfo
 
