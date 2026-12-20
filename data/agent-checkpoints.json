@@ -15120,12 +15120,12 @@
     {
       "agent": "ares",
       "id": "shein-1584320537667047515",
-      "next_step": "Executar somente o request original pelo runner central; conferir IDs, QA, ativação e SB.",
-      "objective": "Duplicar a 082 cinco vezes na Yolokfx Conta 13, US$150/dia por cópia, Cost per result goal de US$0,75.",
-      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1584320537667047515/state.json",
-      "state": "prepared com guarda de placement e escopo aprovadas; sem writes meta. início selado 21/12 às 00:00 nova york.",
+      "next_step": "Nenhum write pendente. Acompanhar análise da Meta quando solicitado. Não reenviar cadastro SB nem executar novamente.",
+      "objective": "Duplicar a campanha 082 da Yolokfx Conta 13 cinco vezes com US$ 150/dia e Cost per result goal de US$ 0,75.",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1584320537667047515/completion-receipt.json",
+      "state": "meta: 088, 089, 090, 091, 092 habilitadas, início 21/12 00:00 nova york, usd 150/dia e cocap usd 0,75 em cada. qa 10/10; efetivos {'pending_review': 9, 'active': 1}. fonte preservada. sb: duas chaves cadastradas com gam ok por resposta da api, sem leitura independente.",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-20T21:26:07+00:00"
+      "updated_at": "2026-12-20T21:32:25+00:00"
     },
     {
       "agent": "ares",
@@ -16159,5 +16159,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T21:26:07+00:00"
+  "updated_at": "2026-12-20T21:32:25+00:00"
 }
