@@ -82314,6 +82314,32 @@
       "tests_passed": 136
     },
     {
+      "id": "autopush-index-lock-recovery-8cacc0ffc66c19007ab9cc58",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1584056783582928967",
+      "cause": "Native staging failed at 22:41:30–22:41:32 ET on an existing index.lock; four subsequent native flushes failed against the same unchanged inode. No historical creator attributed.",
+      "correction": "Preserved the aged empty unowned lock by atomic same-filesystem no-overwrite rename; verified unchanged Git index. Bound the read-only observer to the exact alert and original flush. No writer or schedule change.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "7ce478d60829db4c21eb2bd122cbbdcbeacc2f510ed38c3a03a2e8a7794a835b",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "0f15e4ed3e5d18bdfba88f18e212fc4aa487599bc6076e582896bd95edebe8cd"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/8cacc0ffc66c19007ab9cc58/rollback",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/8cacc0ffc66c19007ab9cc58/quarantine-receipt.json",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/8cacc0ffc66c19007ab9cc58/recovery-checkpoint.json",
+      "status": "target_and_delivery_validated_original_supervisor_closure_pending",
+      "report_infra_get_verified": "1584060159741788361",
+      "tests_passed": 137,
+      "subtests_passed": 6,
+      "first_native_retry_commit": "19b794db4f9e110d56f046bb9c395d9d0722f15e",
+      "verified_push_commit": "19b794db4f9e110d56f046bb9c395d9d0722f15e",
+      "recovery_notice_get_verified": "1584060555092824246"
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",
