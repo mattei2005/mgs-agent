@@ -1,0 +1,43 @@
+{
+  "operation": "0dbd13ae6bc7b393ff500880",
+  "mode": "probe_only",
+  "slot": "2026-12-20T08:02:00-05:00",
+  "supervisor_owner": "supervisor:2784713",
+  "pc1_inputs": 0,
+  "exact_pending_h_count": 39,
+  "exact_pending_d_count": 6,
+  "windows": [
+    {
+      "pid": 17252,
+      "window_id": 197698,
+      "chrome": true,
+      "native_auth": false,
+      "save_dialog": false,
+      "minimized": false
+    }
+  ],
+  "pid": 17252,
+  "window_id": 197698,
+  "ax": {
+    "profile_rodolfo": true,
+    "meta_reauth_url": false,
+    "meta_accounts_url_and_exact_bm": false,
+    "accounts_marker": false,
+    "outstanding_balance": false,
+    "pending_rows_ax": [],
+    "ax_count": 80,
+    "passkey": true,
+    "login": false,
+    "cooldown": false,
+    "native_security": false
+  },
+  "captured_at": "2026-12-20T08:45:50.514921-05:00",
+  "capture": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/supervisor-auth-probe-0dbd13ae-a2825pcb/capture.png",
+  "width": 2558,
+  "height": 1390,
+  "dialog_checks": [],
+  "dialog_list_stable": true,
+  "lease_released": true,
+  "lease_free_at_readback": true,
+  "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/supervisor-auth-probe-0dbd13ae-a2825pcb/probe-receipt.json"
+}
