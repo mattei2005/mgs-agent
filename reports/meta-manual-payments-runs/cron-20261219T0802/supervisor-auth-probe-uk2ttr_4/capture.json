@@ -1,0 +1,131 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "slot": "2026-12-19T08:02:00-05:00",
+  "owner": "supervisor:2043734",
+  "mode": "probe_only",
+  "began_at": "2026-12-19T19:30:42.403435-05:00",
+  "navigation_performed": false,
+  "notice_resent": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "auth_ready": false,
+  "pending_ids_checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/partial-financial-validation.json",
+  "checkpoint_sha256": "e6ca98c50787135f225891eae301ddc8e5934282370a15b02f387910e2f26bb0",
+  "pending_h_account_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_account_ids": [
+    "1062446663435585",
+    "1414197490675732",
+    "1481815942722118",
+    "1543098427832443",
+    "2852476828464907"
+  ],
+  "completed_layers": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "remaining_layers": [
+    "H",
+    "D",
+    "final_api_reconciliation",
+    "final_workbook_readback"
+  ],
+  "original_notice_readback": {
+    "channel_id": "1563926766286803004",
+    "message_id": "1583833158028239010",
+    "expected_notice_text_present": true
+  },
+  "admin_audit_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/report-infra-readback.json",
+  "dialog_candidates_before": [],
+  "captured_at": "2026-12-19T19:30:45.851746-05:00",
+  "target": {
+    "pid": 17252,
+    "window_id": 197698
+  },
+  "dialog_candidates_after": [],
+  "lease_release_verified": true,
+  "desktop_free_on_readback": true,
+  "ax": {
+    "elements": 80,
+    "profile_rodolfo": true,
+    "passkey_text": true,
+    "reauth_route": true,
+    "accounts_heading": false,
+    "outstanding_balance": false,
+    "target_bm": true,
+    "cooldown": false,
+    "windows_security": false,
+    "pending_h_ids_visible": []
+  },
+  "pixel_capture": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/supervisor-auth-probe-uk2ttr_4/surface.png",
+    "width": 2558,
+    "height": 1390,
+    "sha256": "6180a64f536f276ca5ac28849fff87e3b8dd2875fbf53a325710b995880c455e"
+  },
+  "status": "blocked_meta_passkey",
+  "visual": {
+    "inspected": true,
+    "passkey_challenge": true,
+    "visible_prompt": "Confirm it's you with your passkey",
+    "reauthentication_route_visible": true,
+    "accounts_visible": false,
+    "outstanding_balance_visible": false,
+    "cooldown_visible": false,
+    "native_dialog_visible": false
+  },
+  "admin_embed_readback": {
+    "channel_id": "1498132022634483894",
+    "message_id": "1583833074662379552",
+    "id_channel_and_embed_verified": true
+  },
+  "later_slot_reconciliation": {
+    "scheduled_at": "2026-12-19T14:02:00-05:00",
+    "business_refresh_complete": false,
+    "access_status": "blocked_meta_passkey",
+    "does_not_certify_0802": true
+  },
+  "human_dependency": "Rodolfo completes the existing Meta passkey in the same Chrome on PC1; only a fresh read of the exact Digital Trust Accounts target without a challenge can clear this gate."
+}
