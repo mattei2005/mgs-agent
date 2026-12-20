@@ -1,0 +1,52 @@
+{
+  "operation_key": "368d7440cc09300e5cdbace5",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-19T08:02:00-05:00",
+  "mode": "probe_only",
+  "owner": "supervisor:2519570",
+  "worker_pid": 2520443,
+  "observed_at": "2026-12-20T03:56:08.150-05:00",
+  "verified_at": "2026-12-20T03:56:46.536-05:00",
+  "status": "blocked_meta_passkey",
+  "target_business_id": "155263197283282",
+  "visual_tool": "vision_analyze",
+  "visual": {
+    "site": "business.facebook.com",
+    "path": "/security/twofactor/reauth/",
+    "passkey_title": "Confirm it's you with your passkey",
+    "passkey_challenge_visible": true,
+    "accounts_list_visible": false,
+    "outstanding_balance_header_visible": false,
+    "provider_cooldown_visible": false
+  },
+  "capture_receipt": "capture.json",
+  "capture_receipt_sha256": "283d48f7be56af6ac6ca281e9ce8fd45f5863d71154c5b32d046879c3daf9b3c",
+  "screenshot_sha256": "6180a64f536f276ca5ac28849fff87e3b8dd2875fbf53a325710b995880c455e",
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261219T0802/partial-financial-validation.json",
+  "checkpoint_sha256": "e6ca98c50787135f225891eae301ddc8e5934282370a15b02f387910e2f26bb0",
+  "pending_h_count": 39,
+  "pending_d_count": 5,
+  "pending_ids_evidence": "capture.json",
+  "pending_after_ui": [
+    "final_api_reconciliation",
+    "final_workbook_readback"
+  ],
+  "authority_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989"
+  ],
+  "native_notice_get_verified": "1583833158028239010",
+  "admin_embed_get_verified": "1583833074662379552",
+  "pc1_free_on_readback": true,
+  "native_window_discovery_verified": true,
+  "operational_artifacts_unchanged": true,
+  "auth_ready": false,
+  "browser_input": false,
+  "navigation_performed": false,
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "notice_resent": false
+}
