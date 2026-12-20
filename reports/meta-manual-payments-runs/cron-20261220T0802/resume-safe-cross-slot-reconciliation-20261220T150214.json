@@ -1,0 +1,251 @@
+{
+  "schema": "mgs-finance-cross-slot-reconciliation/v1",
+  "kind": "cross_slot_readback_not_historical_completion",
+  "state_recommended_to_supervisor": "blocked_decision",
+  "operation_key": "0dbd13ae6bc7b393ff500880",
+  "source_key": "native:zeus:2ee720363d7d:20261220T0802",
+  "recorded_at": "2026-12-20T15:02:14-05:00",
+  "recorded_by": "zeus",
+  "supervisor_owner_seen": "supervisor:3217580",
+  "worker_pid_seen": 3224804,
+  "job_id": "2ee720363d7d",
+  "original_authority_verified_by_discord_get": [
+    {
+      "id": "1563960345826037821",
+      "channel_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "sha256": "3c494e8fbef8ffea2bffd222612d1017e931d354681decd4fbc2ee2fb0d9d726"
+    },
+    {
+      "id": "1575022093777637377",
+      "channel_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "sha256": "155123168ace49924d230628aae017b5c4efea7447ee782d5ccda01a04ca27bb"
+    },
+    {
+      "id": "1575252034100138135",
+      "channel_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "sha256": "cd06338dbec5e627bd346cf64786203fbc863cf59fd8197b0c63e82675a924cc"
+    },
+    {
+      "id": "1579207862499155989",
+      "channel_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "sha256": "caad9a4e30e4077457c2ed3e94366d5fff114af21ef7fb857b081f0928c9da5f"
+    },
+    {
+      "id": "1570815017794674749",
+      "channel_id": "1563926766286803004",
+      "author_id": "344196393512075265",
+      "sha256": "2e39781c25d345d6a0ce0553ab0e81ea4df3bd4b78138f458d697ee8e028cbed"
+    },
+    {
+      "id": "1569193434189668453",
+      "channel_id": "1569185140502954077",
+      "author_id": "344196393512075265",
+      "sha256": "e6d18270360ef2126b834648c385e673024159c15bf01469ba2fc9b4318fdd6e"
+    }
+  ],
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "approved_active_sheet_gid": 794137639,
+  "next_native_slot_unchanged": "2026-12-20T21:02:00-05:00",
+  "native_fire_claim_present": false,
+  "pc1_lease_locked": false,
+  "sheets_writer_lock_held_at_observation": false,
+  "original": {
+    "slot": "2026-12-20T08:02:00-05:00",
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/gate-financial-validation.json",
+    "checkpoint_sha256": "2a7174d1f18645b73dd5ed4a0c970d37fc28caad472cc0bec21c5211604b9b16",
+    "progress_checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T0802/resume-surface-6ew5zikz/resume-checkpoint.json",
+    "progress_checkpoint_sha256": "cdc5edd1a47b1159b71903c537c2f740952205d19d85a50378048267c8b07f85",
+    "native_delivery": {
+      "slot_et": "08:02",
+      "native_execution": {
+        "id": "8f9af5f6c8be4e958fbed1fadc2b2e7e",
+        "scheduled_instant": "2026-12-20T13:02:00+00:00",
+        "delivery_outcome": "delivered",
+        "status": "completed",
+        "finished_at": "2026-12-20T08:06:22.016759-05:00"
+      },
+      "message_id": "1584195260442087596",
+      "channel_id": "1563926766286803004",
+      "posted_at": "2026-12-20T13:06:23.014000+00:00",
+      "get_verified_exact_payload_with_native_envelope": true,
+      "content_sha256": "32f732f832fb596b7a4359bfa690289d2b180b1990de5209b92d34263dc239c0",
+      "native_response_sha256": "cc31b75cf5f097f846e21096f78068b396072c0861027f2dd8af06f86cfaabaf"
+    },
+    "partial_only": true,
+    "funding_invoices_api_initial_and_frozen_readback_preserved": true,
+    "h_original_verified_but_unpublished": [
+      "1193600879907304",
+      "1492168699397108",
+      "1667350644977659",
+      "1929541528211413",
+      "2392553118185242"
+    ],
+    "h_original_never_collected": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1245683183659911",
+      "1419148446852410",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "2031917360813819",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "h_already_verified_for_original_but_different_from_later": [
+      "1492168699397108",
+      "2392553118185242"
+    ],
+    "d_original_pending_ids": [
+      "1046241194533786",
+      "1062446663435585",
+      "1414197490675732",
+      "1481815942722118",
+      "1543098427832443",
+      "2852476828464907"
+    ],
+    "remaining": [
+      "H publication for original run; do not overwrite newer H",
+      "Original D pending-event proof and final API reconciliation are not validated for this slot",
+      "Original slot has no completed workbook readback or successful business delivery"
+    ],
+    "business_refresh_complete": false,
+    "request_closed": false
+  },
+  "later_separate_occurrence": {
+    "slot": "2026-12-20T14:02:00-05:00",
+    "financial_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T1402/financial-validation.json",
+    "financial_receipt_sha256": "2ce15c96fd113661047419b437b142243fb86798dda629d72e94aaf69bd00e3e",
+    "workbook_readback_sha256": "d3e01f867f1e0c43d20dc164ea38fc7132e3a06f16a830c4aeb342a17110f3be",
+    "api_final_receipt_sha256": "2515218087364608aa65533e6887b14a52da6dcec28a37e8c06d70f11308b8f0",
+    "api_collected_at": "2026-12-20T14:49:22.809923-05:00",
+    "H_original_read_times_span": [
+      "2026-12-20T14:13:05.302993-05:00",
+      "2026-12-20T14:35:27.909737-05:00"
+    ],
+    "live_workbook_http": 200,
+    "live_active_exact_in_authored_and_calculated_cells": true,
+    "live_still_matches_partial_original": false,
+    "frozen_tabs_identical_to_both_snapshots": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "active_accounts": 56,
+    "same_pending_H_now_covered_by_later_by_id": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "same_pending_D_now_covered_by_later_by_id": [
+      "1046241194533786",
+      "1062446663435585",
+      "1414197490675732",
+      "1481815942722118",
+      "1543098427832443",
+      "2852476828464907"
+    ],
+    "later_D_paid_transaction_dates_by_id_not_original_event_attribution": {
+      "1046241194533786": "2026-12-20",
+      "1062446663435585": "2026-12-18",
+      "1414197490675732": "2026-12-18",
+      "1481815942722118": "2026-12-07",
+      "1543098427832443": "2026-12-20",
+      "2852476828464907": "2026-12-18"
+    },
+    "native_delivery": {
+      "slot_et": "14:02",
+      "native_execution": {
+        "id": "40afb4b32de34fd287fcbc093f1374c9",
+        "scheduled_instant": "2026-12-20T19:02:00+00:00",
+        "delivery_outcome": "delivered",
+        "status": "completed",
+        "finished_at": "2026-12-20T14:52:14.626241-05:00"
+      },
+      "message_id": "1584297402355941449",
+      "channel_id": "1563926766286803004",
+      "posted_at": "2026-12-20T19:52:15.544000+00:00",
+      "get_verified_exact_payload_with_native_envelope": true,
+      "content_sha256": "10395badda2ead9ff3ef1289f5f7e84810c691fb040e2309b3752579f86dcb16",
+      "native_response_sha256": "c17a93580cd0c4ca48e0e69a3111a08a5f1ba582823c8e31b5e845c5d0e1533f"
+    }
+  },
+  "gate": {
+    "reason": "The canonical 14:02 execution is already published and GET-verified on the same destination. Live differs from the partial 08:02 snapshot, including two of the five older collected H amounts. Original exact result cannot be produced safely by replay, backdating or replacing later proofs. Later coverage is not certification of the original occurrence.",
+    "recommended": "Preserve the partial original receipts; close only as owner-authorized cancellation of that occurrence, after explicit decision. Until then remain blocked_decision. No auth probe, UI retry, API refresh writer or report duplicate.",
+    "exact_owner_question": "Você autoriza encerrar somente a ocorrência das 08h02 como parcial, sem alterar a planilha nem a rotina?"
+  },
+  "actions_this_attempt": {
+    "meta_writes": 0,
+    "sheets_writes": 0,
+    "pc1_ui_actions": 0,
+    "messages_posted": 0,
+    "queue_writes": 0,
+    "cron_changes": 0,
+    "infra_changes": 0
+  }
+}

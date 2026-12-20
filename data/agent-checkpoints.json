@@ -8647,12 +8647,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-IHABY-1584283857266675753",
-      "next_step": "Freeze candidate; full release gates; backup; publish; apply December registration; live UI readback",
-      "objective": "Incluir Ihaby G007 desde dezembro, sem salário/piso e sem login",
-      "source": "docs/finance-ihaby-g007.md;apps/finance-system/private/ihaby-1584283857266675753/isolated-proof.json",
-      "state": "isolated validated:24views/2payments;transaction apply/replay;next month;metadata edit;production not changed",
+      "next_step": "Nenhum neste escopo. Ihaby incluído desde dezembro; login não criado nem autorizado. Preservar política nos próximos meses.",
+      "objective": "Ihaby G007 desde dezembro, comissão sem salário/piso e sem login",
+      "source": "docs/finance-ihaby-g007.md;reports/finance-ihaby-1584283857266675753.md;apps/finance-system/private/ihaby-1584283857266675753/closure-receipt.json",
+      "state": "completed_verified:release-r2;dez733to734/audit10292;30hashes;333node274python;24views2payments6roles;replay0writes;logout401;report1584299749975130233readback",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-20T19:20:05+00:00"
+      "updated_at": "2026-12-20T20:02:16+00:00"
     },
     {
       "agent": "zeus",
@@ -16149,5 +16149,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-20T19:51:20+00:00"
+  "updated_at": "2026-12-20T20:02:16+00:00"
 }
