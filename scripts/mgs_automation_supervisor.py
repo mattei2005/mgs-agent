@@ -28,6 +28,8 @@ class ScopeBlocked(RuntimeError):pass
 BASE=Path('/root/mgs-agent')
 PROFILES=Path('/root/.hermes/profiles')
 AUTHORITY='1569193434189668453'
+DTR_DAILY_SCRIPT='dtr-sb-daily-match-audit.sh'
+DTR_DAILY_SOURCE='producer:'+DTR_DAILY_SCRIPT
 
 # Existing incident whose original full backup did not land. A later PASS can
 # prove current producer health, but not delivery of this frozen occurrence.
@@ -183,8 +185,7 @@ def blocking_output(text):
 
 def dtr_observation(base=BASE,root=Path('/root/.hermes/shared/automation-continuity/dtr-delivery'),now=None):
     now=time.time() if now is None else now
-    key='producer:dtr-sb-daily-match-audit.sh'
-    result={'status':'ERROR','verified':False,'target':key,'receipt':'DTR daily report delivery not independently verified','at':now,'source':{'kind':'producer','script':'dtr-sb-daily-match-audit.sh'}}
+    result={'status':'ERROR','verified':False,'target':DTR_DAILY_SOURCE,'receipt':'DTR daily report delivery not independently verified','at':now,'source':{'kind':'producer','script':DTR_DAILY_SCRIPT}}
     try:
         published=json.loads((base/'data/dtr-sb-daily-match-audit-state.json').read_text())
         summary=published['last_summary'];stamp=epoch(summary['started_at_et'])
@@ -207,7 +208,7 @@ def collect(base=BASE,profiles=PROFILES):
     now=time.time()
     result=subprocess.run([str(base/'scripts/monitor-cron-stale-logs.sh'),'--dry-run'],capture_output=True,text=True,timeout=90)
     observations=monitor_observations(result.stdout if result.returncode==0 else '',now)
-    observations['producer:dtr-sb-daily-match-audit.sh']=dtr_observation(base=base,now=now)
+    observations[DTR_DAILY_SOURCE]=dtr_observation(base=base,now=now)
     # Verify this exact alert's delivered Sheet effect, without replaying sync.
     from mgs_sb_revenue_continuity import RECOVERIES as REVENUE_RECOVERIES, observation as revenue_observation
     for key in REVENUE_RECOVERIES:
@@ -465,6 +466,11 @@ def reconcile_watchdog_dec10(q, observations, get_message, *, active=original_ac
                     observation='Pendente: watchdog corrigido; somente readback do próximo slot original, sem repetir wrapper ou avisos.')
 
 
+def defer_active_writer(q,row,now):
+    state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
+    q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now))
+
+
 def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
     fixed_clock=now is not None
     now=time.time() if now is None else now
@@ -480,8 +486,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             q.enqueue(row['source_key'],source,row['cause'],now=clock())
         if row['state']=='running':continue  # claim() reconciles an expired owner.
         if active(source) or (row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE | watchdog.DEC16_SCOPE) and active({'kind':'native','profile':'zeus','job_id':watchdog.JOB})):
-            state=row['state'] if row['state'] in ('waiting_human','blocked_decision','needs_diagnosis','verifying','reconciling','retry_scheduled') else 'waiting_resource'
-            q.defer(row['key'],state,'original_writer_active',now=now,delay=max(300,row['due']-now));continue
+            defer_active_writer(q,row,now);continue
         matching_scope=completion_scope_matches(source,obs,operation=row['key'])
         if row['source_key']==WEEKLY_SOURCE and source.get('script')!=WEEKLY_SCRIPT:matching_scope=False
         if matching_scope and verified_observation(obs) and float(obs.get('at',0))>=row['created']:
@@ -511,6 +516,14 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         streak=q.db.execute("SELECT value FROM service WHERE key='worker_failure_streak'").fetchone()
         if streak and int(json.loads(streak[0]))>=5:break
         claim_at=clock()
+        # An earlier worker in this tick may outlive the original DTR deferral.
+        # Refresh ownership before claiming so a live run never spends a retry.
+        for pending in q.open():
+            if (pending['source_key']!=DTR_DAILY_SOURCE or pending['due']>claim_at
+                    or pending['state'] in ('running','blocked_decision','needs_diagnosis')):continue
+            dtr_source=json.loads(pending['source'])
+            dtr_source['continuity_key']=pending['key']
+            if active(dtr_source):defer_active_writer(q,pending,claim_at)
         row=q.claim('supervisor:'+str(os.getpid()),now=claim_at,ttl=1200,
                     exclude_key=CPV13_RECOVERY if claim_at>=epoch(CPV13_HOUR_END) else None)
         if not row:break
@@ -603,7 +616,7 @@ def run_worker(row,mode,base=BASE,timeout=900):
             if len(matches)!=1:raise ScopeBlocked('Original financial job unavailable')
             result=resume(matches[0],base=base,verify_only=mode=='verify_only',key=row['key'])
             return 'Resolvido: resultado financeiro e entrega na origem validados por GET; recibo '+result['receipt']
-    if row['source_key']=='producer:dtr-sb-daily-match-audit.sh' and mode in ('resume_safe','reconcile_first'):
+    if row['source_key']==DTR_DAILY_SOURCE and mode in ('resume_safe','reconcile_first'):
         from mgs_dtr_continuity import latest_snapshot,resume_delivery
         snapshot,_=latest_snapshot(base)
         if snapshot is not None:return resume_delivery(base)

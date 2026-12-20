@@ -5901,6 +5901,19 @@
       "updated_at": "2026-11-09T05:54:17.846578+00:00"
     },
     {
+      "id": "dtr-daily-owner-recheck-7057157058097aa7af83be51",
+      "type": "continuity-producer-ownership-guard",
+      "authority_message_id": "1569193434189668453",
+      "source_key": "producer:dtr-sb-daily-match-audit.sh",
+      "operation_key": "7057157058097aa7af83be51",
+      "scope": "Recheck DTR writer before each due claim; preserve existing deferral, gates and retry counts. No scheduler or business changes.",
+      "supervisor_sha256": "ba11ba3ef5946e024bb5127097f1736b46ec657d8d24fc9c0ae9579c974a6acd",
+      "report_infra_message_id": "1584174325945073735",
+      "report_infra_readback": true,
+      "tests_passed": 64,
+      "deployed_at": "2026-12-20T06:41:59-05:00"
+    },
+    {
       "backup": "/root/.hermes/profiles/zeus/cache/scratch/dtr-daily-recovery-1569188551139004499",
       "checkpoint_id": "ZEUS-DTR-DAILY-RECOVERY-1569188551139004499",
       "command": "scripts/dtr-sb-daily-match-audit.sh --no-post",
@@ -86760,8 +86773,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 66629,
-      "modified_at": "2026-12-18T05:05:06-05:00"
+      "size_bytes": 67257,
+      "modified_at": "2026-12-20T06:41:59-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",

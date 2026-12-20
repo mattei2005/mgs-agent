@@ -62,6 +62,7 @@ DTR page-health finalization is distinct from the daily audit. If a complete sam
 
 DTR daily audit uses `scripts/mgs_dtr_continuity.py`:
 
+- Recheck the original DTR writer before each supervisor claim once the wait is due; another worker in the same tick can outlive the first deferral. While the original writer is active, preserve the phase and cooldown without spending a retry. A fresh same-slot receipt after the writer exits can close without replay.
 - Cache only complete per-user collections, scoped by target list/date/account limit. Do not reuse partial login/account results or expired checkpoints.
 - A restarted collector reuses valid completed users and collects only missing users. Persist raw scope-complete data before publication.
 - Validate unique user coverage, successful logins, raw page totals and zero nested collection errors before publication.

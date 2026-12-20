@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 BASE=Path('/root/mgs-agent');sys.path.insert(0,str(BASE/'scripts'))
 from mgs_automation_continuity import Queue
@@ -56,6 +57,32 @@ class SupervisorTests(unittest.TestCase):
     def test_active_original_writer_prevents_duplicate(self):
         j=self.add();self.run_drive(active=True)
         self.assertFalse(self.calls);self.assertEqual(self.q.get(j['key'])['state'],'waiting_resource')
+
+    def test_dtr_owner_is_rechecked_after_another_worker_outlives_deferral(self):
+        source_key='producer:dtr-sb-daily-match-audit.sh'
+        other=self.add()
+        dtr=self.q.enqueue(source_key,dict(kind='producer',script='dtr-sb-daily-match-audit.sh'),
+                           'unhealthy_observation',now=101)
+        tick=[200]
+        dtr_active=[True]
+        def run(row,mode):
+            self.calls.append((row['key'],mode))
+            if row['key']==other['key']:tick[0]=600
+            return 'Pendente: aguardando validação.'
+        def active(source):return source.get('continuity_key')==dtr['key'] and dtr_active[0]
+        with patch.object(self.m.time,'time',side_effect=lambda:tick[0]):
+            self.m.drive(self.q,{},run,lambda:False,active,lambda r,t:None,max_jobs=2)
+        row=self.q.get(dtr['key'])
+        self.assertEqual(self.calls,[(other['key'],'resume_safe')])
+        self.assertEqual((row['state'],row['cause'],row['attempts'],row['failures'],row['due']),
+                         ('waiting_resource','original_writer_active',0,0,900))
+        dtr_active[0]=False
+        tick[0]=900
+        verified={'status':'OK','verified':True,'target':source_key,'receipt':'same-slot DTR fixture','at':850}
+        with patch.object(self.m.time,'time',side_effect=lambda:tick[0]):
+            self.m.drive(self.q,{source_key:verified},run,lambda:False,active,lambda r,t:None,max_jobs=0)
+        self.assertEqual(self.q.get(dtr['key'])['state'],'completed_validated')
+        self.assertEqual(self.calls,[(other['key'],'resume_safe')])
 
     def test_llm_claim_cannot_close_without_real_validator(self):
         j=self.add();self.run_drive(result='Resolvido: tudo passou.')
