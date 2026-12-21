@@ -3,9 +3,9 @@
 **⏱️ ATRASO GAM/SB: 1h 12min**
 Financeiro: investimento e receitas da mesma fonte SB, com ajuste de calendário já aplicado; sem novo deslocamento de horas.
 Financeiro: 21/12 14:11 EST. Bid: Meta 21/12 14:11 EST.
-B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 21/12 14:25 EST.
+B.U.% operacional: gasto bruto Meta do dia ÷ orçamento diário vigente; não usa o Gasto financeiro SB. Orçamento: 21/12 14:37 EST.
 RPS: coluna da dash SB, consultada em 21/12 14:15 EST.
-Status dos blocos: Meta 21/12 14:25 EST.
+Status dos blocos: Meta 21/12 14:37 EST.
 Blocos por status configurado: ativas primeiro, pausadas separadas; demais estados sem mistura. Ordenação dentro de cada bloco.
 Gasto **31,33** · Rev **34,66** · Saldo **+3,33** · ROI **10,63%** · ROI E. **15,42%**.
 Padrão salvo nesta conta: ROI E. do maior para o menor; sem base ao final.
