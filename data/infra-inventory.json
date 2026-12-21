@@ -82493,6 +82493,29 @@
       "recovery_notice_get_verified": "1584060555092824246"
     },
     {
+      "id": "autopush-index-lock-recovery-b7f51adcb71a47f22d8f0bc8",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1584536213774143643",
+      "cause": "Native staging failed at 06:38:44–06:38:45 ET on a persistent index.lock; an earlier and a later native attempt also failed. Historical creator not attributed.",
+      "correction": "Preserved the aged empty unowned lock in same-filesystem quarantine by atomic no-overwrite rename; the real index was unchanged. Bound the existing independent read-only observer to the exact alert and failed flush. No writer, watcher service or schedule change.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "630823168da20accfde94ce860ff80e78fa449c32f17fa80de3aa88be00e8083",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "b807bcd18c35fe2be51760fb2c476870030fb2e989794012dc29b9cb0f06e80f"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/b7f51adcb71a47f22d8f0bc8/rollback",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/b7f51adcb71a47f22d8f0bc8/quarantine-receipt.json",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/b7f51adcb71a47f22d8f0bc8/recovery-checkpoint.json",
+      "status": "native_retry_and_remote_source_hashes_verified_monitor_delivery_pending",
+      "first_native_retry_commit": "52d1db738f961ed14a779c8450873036320e3013",
+      "report_infra_get_verified": "1584538636949524561",
+      "tests_passed": 143
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",
