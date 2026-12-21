@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    766166,
     766188,
     766211,
     766233,
@@ -1029,7 +1028,8 @@
     825678,
     825699,
     825723,
-    825747
+    825747,
+    825951
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -4965,40 +4965,33 @@
     "digital-trust|newsounde|15|290": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-08-29T20:09:46.000Z",
+        "created_at": "2026-12-21T12:02:14.000Z",
         "domain": "newsounde",
-        "notification_id": 676665,
+        "notification_id": 825951,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
-          "Broadcast": 19,
-          "On-hold": 32
+          "Broadcast": 4,
+          "On-hold": 47
         },
         "pages": 51,
         "segurador_id": "290",
         "segurador_name": "Maricel Taruc Ronquillo",
-        "source": "canary",
+        "source": "page_token",
         "user_email": "disparosnewsounde@gmail.com",
         "user_id": "15",
         "user_name": "Disparos Newsoun ALE-CC-DE"
       },
-      "last_sent_at": "2026-09-03T13:39:54-04:00",
+      "last_sent_at": "2026-12-21T07:12:09-05:00",
       "message_ids": [
-        "1543352632087683157",
-        "1543473516853207072",
-        "1543835901841375334",
-        "1544198284971610155",
-        "1544560685420126330",
-        "1544923084610347019",
-        "1545126350396854343"
+        "1584544000801767506"
       ],
       "notification_ids": [
-        676665
+        825951
       ],
-      "opened_at": "2026-08-29T16:12:14-04:00",
+      "opened_at": "2026-12-21T07:12:09-05:00",
       "repeat_count": 0,
-      "resolution_reason": "rodolfo_explicit_cleanup_after_fresh_live_dtr_sb_verification",
-      "resolved_at": "2026-09-03T17:30:07-04:00",
-      "status": "resolved"
+      "resolved_at": null,
+      "status": "active"
     },
     "digital-trust|newsounfinanzas|91|929": {
       "alert": {
@@ -8684,40 +8677,21 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-21T06:57:09-05:00",
+  "last_check": "2026-12-21T07:12:09-05:00",
   "last_delivery": {
-    "at": "2026-12-20T19:12:27-05:00",
+    "at": "2026-12-21T07:12:09-05:00",
     "cursor_ids": [
-      825312,
-      825333,
-      825356,
-      825377,
-      825403,
-      825425,
-      825447,
-      825470,
-      825493,
-      825516,
-      825541,
-      825561,
-      825584,
-      825609,
-      825633,
-      825653,
-      825678,
-      825699,
-      825723,
-      825747
+      825951
     ],
     "message_ids": [
-      "1584362879627559065"
+      "1584544000801767506"
     ],
     "notification_ids": [
-      825493
+      825951
     ]
   },
   "last_error": null,
-  "last_seen_id": 825747,
+  "last_seen_id": 825951,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
