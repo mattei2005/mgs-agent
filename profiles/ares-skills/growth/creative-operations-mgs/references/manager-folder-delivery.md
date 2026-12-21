@@ -8,6 +8,8 @@ Consultar a autoridade vigente em `/root/mgs-agent/data/ares/creative-ops/manage
 
 Aplique a regra de tratamento e entrega do Nicolas no `SKILL.md`. Vincule pedido de Drive, aprovação visual e eventual confirmação específica de direitos às fontes e versões exatas. Quando a confirmação vier em resposta curta, releia a mensagem nativa, a pergunta que ela responde e o conjunto já congelado; se o contexto identificar todos os itens inequivocamente, registre o aceite por ID e hash sem pedir que o gestor repita a lista. Registre a declaração como atestação do gestor, não como licença verificada independentemente. Se o pedido limitar a saída a prévia, mantenha essa limitação.
 
+**Revisão de um lote já entregue:** compare o conjunto inteiro de SHA-256 dos RAWs do novo manifesto com os RAWs do plano anterior e releia a mensagem de atestação e a pergunta nativas. Quando forem as mesmas fontes e o uso estiver coberto, reaproveite essa evidência; não peça confirmação de direitos de novo e não clone os originais. Compare separadamente os hashes dos novos masters e o status da oferta. Aprovação do novo visual ou pedido de Drive não converte `preview_only` em estoque: preserve as versões aprovadas por hash e bloqueie apenas a entrega produtiva que ainda dependa de listagem, condições ou destino. Se o pedido só precisa de revisão, identifique a pasta corporativa de revisão autorizada antes de escrever; ausência dessa rota não libera `UPLOAD MANUAL`, `01_READY` nem `Exclusivos` como guarda temporária.
+
 ## Execução
 
 ### Padrão de destino supersedente
