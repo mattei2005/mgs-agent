@@ -43,7 +43,7 @@ class RecoveryTests(unittest.TestCase):
                            encrypted_md5='b'*32, encrypted_sha256='c'*64, tier_folder_id='parent', archive_root_id='root',
                            created_at_utc='2026-12-04T09:46:00+00:00', archive_sha256_stream_verified=True,
                            retention_trashed_count=0, retention_applied=False)
-        self.state = {'last_success': {'full': self.result}}
+        self.state: dict[str, Any] = {'last_success': {'full': self.result}}
         self.mod = SimpleNamespace(monitor=lambda: (True, []), load_config=lambda: {}, state_load=lambda _: self.state)
         self.adapter = dr.loader(Path(__file__).resolve().parents[1]/'scripts/mgs-dr-sla-alert.py', 'sla_fixture')
         self.load = lambda _, name: self.mod if name == 'dr_sla_canonical_monitor' else self.adapter
@@ -150,17 +150,20 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(self.gate(), (None, None))
         self.get_notice.assert_not_called()
 
-    def test_isolated_supervisor_main_closes_only_sla_without_replay_or_repost(self):
+    def assert_supervisor_closes_only_sla(self):
         q = Queue(self.db)
-        row = q.enqueue(dr.SOURCE, self.source, 'alert_unresolved', now=self.before)
-        q.db.execute('UPDATE requests SET key=? WHERE key=?', (dr.KEY, row['key']))
+        key, alert, source_key = self.row['key'], self.source['alert_id'], self.row['source_key']
+        row = q.enqueue(source_key, self.source, 'alert_unresolved', now=self.before)
+        q.db.execute('UPDATE requests SET key=? WHERE key=?', (key, row['key']))
+        if key == dr.COMBINED_KEY:
+            q.defer(key, 'verifying', 'waiting_native_dr_sla_recovery', now=self.before, delay=300)
         historical = q.enqueue('native:zeus:f0222c3bfcf0', {'kind': 'native', 'job_id': dr.FULL}, 'original', now=self.before)
         q.defer(historical['key'], 'blocked_decision', 'preserve', now=self.before, delay=300)
         q.close()
-        legacy = {'last_seen_id': dr.ALERT, 'processed': {dr.ALERT: {'status': 'continuity_owned', 'continuity_key': dr.KEY}}}
+        legacy = {'last_seen_id': alert, 'processed': {alert: {'status': 'continuity_owned', 'continuity_key': key}}}
         resolver = SimpleNamespace(CHANNEL_ID=dr.CHANNEL, load_token=lambda: 'fixture-transport',
             load_state=lambda: legacy, save_state=lambda _: None, fetch_messages=lambda *a, **kw: [],
-            discord_api=lambda _, method, path: (200, self.alert if path.endswith('/'+dr.ALERT) else self.notice),
+            discord_api=lambda _, method, path: (200, self.alert if path.endswith('/'+alert) else self.notice),
             is_candidate=lambda msg: msg == self.alert, recovered_cron_script=lambda _: None, message_url=lambda _: 'fixture')
         recon = supervisor.reconcile_dr_sla
         def actual(q, obs, message, get_notice, **kwargs):
@@ -169,6 +172,7 @@ class RecoveryTests(unittest.TestCase):
             return recon(q, obs, message, get_notice, base=self.base, profiles=self.base/'profiles',
                          now=self.after, read_gate=gate, **kwargs)
         with patch.dict(os.environ, MGS_CONTINUITY_DB=str(self.db)), patch.object(sys, 'argv', ['fixture']), \
+             patch.object(supervisor.time, 'time', return_value=self.after), \
              patch.object(supervisor, 'collect', return_value=({}, [])), patch.object(supervisor, 'original_active', return_value=False), \
              patch.object(supervisor, 'reconcile_dr_sla', side_effect=actual), patch.object(supervisor, 'run_worker') as worker, \
              patch('mgs_alert_transport.post_verified') as post:
@@ -177,7 +181,108 @@ class RecoveryTests(unittest.TestCase):
             # Only the unchanged separate historical decision reminder is eligible.
             self.assertFalse(any(call.kwargs.get('channel') == dr.CHANNEL for call in post.call_args_list))
         q = Queue(self.db)
-        self.assertEqual(q.get(dr.KEY)['state'], 'completed_validated')
+        self.assertEqual(q.get(key)['state'], 'completed_validated')
         self.assertEqual(q.get(historical['key'])['state'], 'blocked_decision')
-        self.assertEqual(legacy['processed'][dr.ALERT]['status'], 'done')
+        self.assertEqual(legacy['processed'][alert]['status'], 'done')
         q.close()
+
+    def test_isolated_supervisor_main_closes_only_sla_without_replay_or_repost(self):
+        self.assert_supervisor_closes_only_sla()
+
+    def combined_fixture(self):
+        self.before = dr.stamp('2026-12-21T17:20:00-05:00').timestamp()
+        self.after = dr.stamp('2026-12-27T06:35:00-05:00').timestamp()
+        self.alert.update(id=dr.COMBINED_ALERT, timestamp=dr.COMBINED_AT)
+        fields = self.alert['embeds'][0]['fields']
+        fields[:] = [dict(name='Estado', value=dr.COMBINED_ISSUES), dict(name='Último teste', value=dr.COMBINED_LAST_TEST)]
+        self.source['alert_id'] = dr.COMBINED_ALERT
+        self.row.update(key=dr.COMBINED_KEY, source_key=dr.COMBINED_SOURCE, source=json.dumps(self.source))
+        self.jobs[dr.RESTORE] = dict(id=dr.RESTORE, enabled=True, state='scheduled', no_agent=True,
+                                    script='restore.sh', schedule={'kind': 'cron'}, last_status='ok',
+                                    last_dispatch={'scheduled_at': '2026-12-27T05:45:00-05:00'},
+                                    last_run_at='2026-12-27T06:10:15-05:00', next_run_at='2027-01-03T05:45:00-05:00')
+        contract = patch.object(dr, 'RESTORE_CONTRACT', native_contract_hash(self.jobs[dr.RESTORE]))
+        contract.start()
+        self.addCleanup(contract.stop)
+        self.jobs[dr.FULL].update(last_run_at='2026-12-27T04:47:00-05:00',
+                                  last_dispatch={'scheduled_at': '2026-12-27T04:15:00-05:00'},
+                                  next_run_at='2026-12-28T04:15:00-05:00')
+        self.jobs[dr.SLA]['last_run_at'] = '2026-12-27T06:30:05-05:00'
+        self.sync_jobs()
+        name = 'mgs-dr-daily-20261227T091506Z.zip.gpg'
+        self.result.update(remote_name=name, created_at_utc='2026-12-27T09:46:00+00:00')
+        output = self.output.with_name('2026-12-27_04-47-00.md')
+        output.write_text(self.output.read_text().replace('fixture.zip.gpg', name))
+        self.event.update(ts_utc='2026-12-27T09:46:08+00:00')
+        self.log.write_text(json.dumps(self.event) + '\n')
+        self.drive['fixture-archive-id', False]['name'] = name
+        restored = dict(remote_file_id='fixture-archive-id', status='PASS', tested_at_utc='2026-12-27T11:10:14+00:00',
+                        remote_name=name, remote_size_bytes=123, download_sha256='c'*64, bundle_mode='full',
+                        isolated_only=True, knowledge_validation='PASS', finance_postgresql_archive_list='PASS')
+        self.state.update(last_restore_test=restored, last_restore_attempt={k: restored[k] for k in ('remote_file_id', 'status', 'tested_at_utc')})
+        self.restore_output = self.profile/'cron/output'/dr.RESTORE/'2026-12-27_06-10-15.md'
+        self.restore_output.parent.mkdir(parents=True)
+        self.sync_restore()
+        self.sla.update(last_check_at='2026-12-27T11:30:04+00:00')
+        self.sync_sla()
+        self.notice.update(self.adapter.payload(True, [], self.state), timestamp='2026-12-27T11:30:03+00:00')
+
+    def sync_restore(self):
+        self.restore_output.write_text(f'**Job ID:** {dr.RESTORE}\n**Mode:** no_agent (script)\n\n---\n\n'
+                                       + json.dumps(self.state['last_restore_test']))
+
+    def test_combined_preflight_defers_to_unmodified_native_full_slot(self):
+        self.combined_fixture()
+        self.jobs[dr.FULL].update(last_status='error', next_run_at='2026-12-22T04:15:00-05:00',
+                                  last_dispatch={'scheduled_at': '2026-12-21T04:15:00-05:00'})
+        self.sync_jobs()
+        q = Queue(self.db)
+        self.addCleanup(q.close)
+        row = q.enqueue(dr.COMBINED_SOURCE, self.source, 'test', now=self.before)
+        q.db.execute('UPDATE requests SET key=? WHERE key=?', (dr.COMBINED_KEY, row['key']))
+        supervisor.reconcile_dr_sla(q, {}, self.alert, self.get_notice, active=lambda _: False,
+                                    base=self.base, profiles=self.base/'profiles', now=self.before)
+        saved = q.get(dr.COMBINED_KEY)
+        self.assertEqual(saved['state'], 'verifying')
+        self.assertEqual(saved['due'], dr.stamp('2026-12-22T05:35:00-05:00').timestamp())
+        worker = Mock()
+        supervisor.drive(q, {}, worker, lambda: False, lambda _: False, Mock(), now=self.before)
+        worker.assert_not_called()
+        self.get_notice.assert_not_called()
+
+    def test_combined_requires_new_restore_and_matching_existing_delivery(self):
+        self.combined_fixture()
+        proof, due = self.gate()
+        self.assertIsNone(due)
+        self.assertTrue(dr.qualifies(proof, combined=True))
+        self.assertFalse(dr.qualifies(proof))
+        self.assertTrue(supervisor.completion_scope_matches(self.source, proof, operation=dr.COMBINED_KEY))
+        self.assertFalse(supervisor.completion_scope_matches(self.source, {'verified': True}, operation=dr.COMBINED_KEY))
+        post = Mock()
+        supervisor.notify_result(None, {'state': 'completed_validated', 'source': json.dumps(self.source),
+                                        'key': dr.COMBINED_KEY, 'evidence': json.dumps(proof)}, '', post)
+        post.assert_not_called()
+        for field, bad in [('isolated_only', False), ('remote_name', 'mgs-dr-weekly-20261220T091508Z.zip.gpg'),
+                           ('download_sha256', 'd'*64)]:
+            with self.subTest(field=field), patch.dict(self.state['last_restore_test'], {field: bad}):
+                self.sync_restore()
+                self.assertEqual(self.gate(), (None, None))
+        self.sync_restore()
+        self.notice['timestamp'] = '2026-12-27T10:30:03+00:00'
+        self.assertEqual(self.gate(), (None, None))
+
+    def test_combined_full_pass_waits_for_restore_without_reading_delivery(self):
+        self.combined_fixture()
+        self.jobs[dr.RESTORE].update(last_status='error', next_run_at='2026-12-27T05:45:00-05:00',
+                                     last_dispatch={'scheduled_at': '2026-12-20T05:45:00-05:00'})
+        self.jobs[dr.SLA]['last_run_at'] = '2026-12-27T05:00:04-05:00'
+        self.sync_jobs()
+        proof, due = self.gate(now=dr.stamp('2026-12-27T05:10:00-05:00').timestamp())
+        self.assertIsNone(proof)
+        self.assertEqual(due, dr.stamp('2026-12-27T07:15:00-05:00').timestamp())
+        self.get_notice.assert_not_called()
+        self.make_drive.assert_not_called()
+
+    def test_combined_supervisor_main_closes_only_current_health_without_repost(self):
+        self.combined_fixture()
+        self.assert_supervisor_closes_only_sla()

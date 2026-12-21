@@ -72,6 +72,9 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
                     and receipt.get('get_verified') is True)
     if operation==dr_sla.KEY or (alert_id or source.get('alert_id'))==dr_sla.ALERT:
         return dr_sla.qualifies(observation)
+    if operation==dr_sla.COMBINED_KEY or (alert_id or source.get('alert_id'))==dr_sla.COMBINED_ALERT:
+        return (operation in (None,dr_sla.COMBINED_KEY) and (alert_id or source.get('alert_id'))==dr_sla.COMBINED_ALERT
+                and dr_sla.qualifies(observation,combined=True))
     if operation==dr_recovery.CONTENTION_KEY:
         receipt=observation.get('receipt')
         return bool(observation.get('target')==dr_recovery.CONTENTION_SOURCE
@@ -535,7 +538,8 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         elif previous=='verifying':mode='verify_only'
         if row['key']==dr_recovery.CONTENTION_KEY and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # The missing historical snapshot never entered collection.
-        if row['key']==dr_sla.KEY and source.get('alert_id')==dr_sla.ALERT and mode in ('resume_safe','reconcile_first'):
+        if ((row['key'],source.get('alert_id')) in ((dr_sla.KEY,dr_sla.ALERT),(dr_sla.COMBINED_KEY,dr_sla.COMBINED_ALERT))
+                and mode in ('resume_safe','reconcile_first')):
             mode='verify_only'  # SLA diagnosis does not authorize another full backup.
         if row['source_key']==WEEKLY_SOURCE and mode in ('resume_safe','reconcile_first'):
             if row['key']==WEEKLY_RECOVERY or weekly_slot(row['created'])[0]!=weekly_slot(clock())[0]:
@@ -552,7 +556,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         try:
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
-            if ((row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE | watchdog.DEC16_SCOPE) and previous=='verifying') or row['key'] in (dr_sla.KEY,dr_recovery.CONTENTION_KEY)) and state=='retry_scheduled':state='verifying'
+            if ((row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE | watchdog.DEC16_SCOPE) and previous=='verifying') or row['key'] in (dr_sla.KEY,dr_sla.COMBINED_KEY,dr_recovery.CONTENTION_KEY)) and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
             q.defer(row['key'],state,state,now=clock(),delay=delay,observation=text[:8000])
         except ScopeBlocked as exc:
@@ -661,8 +665,8 @@ def notify_result(q,row,text,transport):
         evidence=json.loads(row['evidence'])
         if completion_scope_matches(source,evidence,operation=row['key']):
             return  # Existing recovery embed was GET-verified by this observer.
-    if row['key']==dr_sla.KEY and row['state']=='completed_validated' and row.get('evidence'):
-        if dr_sla.qualifies(json.loads(row['evidence'])):
+    if row['key'] in (dr_sla.KEY,dr_sla.COMBINED_KEY) and row['state']=='completed_validated' and row.get('evidence'):
+        if completion_scope_matches(source,json.loads(row['evidence']),operation=row['key']):
             return  # The native SLA monitor already delivered the verified embed.
     key='notice:'+row['key']+':'+row['state']
     r=q.db.execute('SELECT value FROM service WHERE key=?',(key,)).fetchone()
@@ -738,18 +742,24 @@ def reconcile_dr_contention(q, observations, *, active=original_active, base=BAS
 
 def reconcile_dr_sla(q, observations, original_message, get_notice, *, active=original_active,
                      base=BASE, profiles=PROFILES, now=None, read_gate=dr_sla.read_gate):
-    row=q.get(dr_sla.KEY)
-    if not original_message or not row or row['owner'] or active({'continuity_key':dr_sla.KEY}):
+    if not original_message:
+        return
+    key={dr_sla.ALERT:dr_sla.KEY,dr_sla.COMBINED_ALERT:dr_sla.COMBINED_KEY}.get(original_message.get('id'))
+    if not key:
+        return
+    row=q.get(key)
+    if not row or row['owner'] or active({'continuity_key':key}):
         return
     now=time.time() if now is None else now
     recovered, due=read_gate(row,original_message,base=base,profile=profiles/'zeus',
                             get_notice=get_notice,active=active,now=now)
     if recovered:
-        observations[dr_sla.SOURCE]=recovered
-        q.observe(dr_sla.SOURCE,'OK',recovered,now=now)
+        observations[row['source_key']]=recovered
+        q.observe(row['source_key'],'OK',recovered,now=now)
     elif due and due>row['due']:
-        q.defer(dr_sla.KEY,'verifying','waiting_native_dr_sla_recovery',now=now,delay=due-now,
-                observation='Pendente: aguardar execução nativa do backup completo, recibo no Drive e aviso canônico de recuperação SLA. Não repetir o backup histórico.')
+        text=('Pendente: aguardar backup completo e teste isolado pelos jobs nativos, recibos no Drive e aviso canônico de recuperação SLA. Não repetir o backup de 21/12 nem substituir o teste de 20/12.'
+              if key==dr_sla.COMBINED_KEY else 'Pendente: aguardar execução nativa do backup completo, recibo no Drive e aviso canônico de recuperação SLA. Não repetir o backup histórico.')
+        q.defer(key,'verifying','waiting_native_dr_sla_recovery',now=now,delay=due-now,observation=text)
 
 
 def reconcile_shein_weekly(q, observations, get_message, *, active=original_active, base=BASE, now=None):
@@ -938,6 +948,7 @@ def main(resolver):
         reconcile_watchdog_dec10(q,observations,watchdog_receipt,active=original_active)
         reconcile_watchdog_dec10(q,observations,watchdog_receipt,active=original_active,dec16=True)
         reconcile_dr_sla(q,observations,indexed.get(dr_sla.ALERT),watchdog_receipt,active=original_active)
+        reconcile_dr_sla(q,observations,indexed.get(dr_sla.COMBINED_ALERT),watchdog_receipt,active=original_active)
         reconcile_dr_contention(q,observations)
         def weekly_message(channel,mid):
             status,message=resolver.discord_api(token,'GET',f'/channels/{channel}/messages/{mid}')

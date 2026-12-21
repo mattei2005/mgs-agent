@@ -1,9 +1,9 @@
-"""Read-only recovery proof for the Dec 3 current full-backup SLA alert.
+"""Read-only recovery proof for frozen current DR SLA alerts.
 
 This is not evidence for the missed 04:15 snapshot. No backup, notice or
 scheduler operation is executed here.
 """
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 import re
@@ -21,8 +21,16 @@ KIND = 'dr_current_sla_recovered'
 ISSUE = 'backup completo atrasado'
 ALERT_AT = '2026-12-03T22:00:14.577000+00:00'
 NEXT_SLOT = '2026-12-04T04:15:00-05:00'
+COMBINED_KEY = 'b0c09ef5a2700d3e2322990a'
+COMBINED_ALERT = '1584691993966149686'
+COMBINED_SOURCE = 'alert:' + COMBINED_ALERT
+COMBINED_AT = '2026-12-21T22:00:13.515000+00:00'
+COMBINED_ISSUES = 'backup completo atrasado; restore test vencido; restore test mais recente falhou'
+COMBINED_LAST_TEST = 'FAIL · 2026-12-20T11:10:22.278323+00:00'
 FULL = 'f0222c3bfcf0'
 SLA = '453bfdd275b0'
+RESTORE = '940e9827b1ac'
+RESTORE_CONTRACT = '39007c90f079fc6bcc52bf0add93d50d42de8d69a0c5b4b1fba460805b8fce35'
 CONTRACTS = {
     FULL: 'c6127586210aaa2a260e37101c838afc2177211756b2f35b7b9ace9c074a3498',
     SLA: '63aafd2897ad58ec425d6a7e078bb5f1b75056525d4b6377cc846b065ea810cc',
@@ -37,28 +45,35 @@ def stamp(value):
 
 
 def identity(row, message):
-    if not row or row['key'] != KEY or row['source_key'] != SOURCE:
+    if not row:
         return False
+    alert = {KEY: ALERT, COMBINED_KEY: COMBINED_ALERT}.get(row['key'])
+    if not alert or row['source_key'] != 'alert:' + alert:
+        return False
+    combined = alert == COMBINED_ALERT
     source = json.loads(row['source'])
     embeds = message.get('embeds') or []
-    return (source.get('alert_id') == ALERT and source.get('alert_channel') == CHANNEL
+    return (source.get('alert_id') == alert and source.get('alert_channel') == CHANNEL
             and source.get('kind') == 'alert' and source.get('profile') == 'zeus'
-            and message.get('id') == ALERT and message.get('channel_id') == CHANNEL
+            and message.get('id') == alert and message.get('channel_id') == CHANNEL
             and message.get('author', {}).get('id') == BOT
-            and message.get('timestamp') == ALERT_AT and len(embeds) == 1
+            and message.get('timestamp') == (COMBINED_AT if combined else ALERT_AT) and len(embeds) == 1
             and embeds[0].get('title') == 'Backups MGS — verificação com falha'
             and embeds[0].get('color') == 15158332
-            and [f['value'] for f in embeds[0].get('fields', []) if f.get('name') == 'Estado'] == [ISSUE])
+            and [f['value'] for f in embeds[0].get('fields', []) if f.get('name') == 'Estado'] == [COMBINED_ISSUES if combined else ISSUE]
+            and (not combined or [f['value'] for f in embeds[0].get('fields', [])
+                                  if f.get('name') == 'Último teste'] == [COMBINED_LAST_TEST]))
 
 
-def jobs_at(profile):
+def jobs_at(profile, combined=False):
+    contracts = CONTRACTS | ({RESTORE: RESTORE_CONTRACT} if combined else {})
     jobs = json.loads((profile/'cron/jobs.json').read_text())['jobs']
-    matches = [j for j in jobs if j.get('id') in CONTRACTS]
-    if len(matches) != len(CONTRACTS) or {j['id'] for j in matches} != set(CONTRACTS):
+    matches = [j for j in jobs if j.get('id') in contracts]
+    if len(matches) != len(contracts) or {j['id'] for j in matches} != set(contracts):
         raise ValueError('native jobs not unique')
     for j in matches:
         if (j.get('enabled') is not True or j.get('state') != 'scheduled' or j.get('fire_claim')
-                or j.get('no_agent') is not True or native_contract_hash(j) != CONTRACTS[j['id']]):
+                or j.get('no_agent') is not True or native_contract_hash(j) != contracts[j['id']]):
             raise ValueError('native job disabled, active or changed')
     return {j['id']: j for j in matches}
 
@@ -72,23 +87,60 @@ def loader(path, name):
     return mod
 
 
+def native_output(profile, job, finished):
+    output = profile/'cron/output'/job/(finished.astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d_%H-%M-%S')+'.md')
+    header, sep, stdout = output.read_text().partition('\n---\n')
+    if not sep or f'**Job ID:** {job}' not in header or '**Mode:** no_agent (script)' not in header:
+        raise ValueError('native output not bound to job')
+    return json.loads(stdout)
+
+
+def native_wait(job, now, *, max_days, grace_minutes):
+    slot = stamp(job['next_run_at']).timestamp()
+    if now < slot <= now + max_days * 86400:
+        return slot + grace_minutes * 60
+    return None
+
+
+def restore_proof(state, job, profile, after):
+    receipt = state['last_restore_test']
+    attempt = state['last_restore_attempt']
+    keys = ('remote_file_id', 'status', 'tested_at_utc')
+    tested = stamp(receipt['tested_at_utc'])
+    finished = stamp(job['last_run_at'])
+    name = re.fullmatch(r'mgs-dr-(?:daily|weekly|monthly)-([0-9]{8}T[0-9]{6}Z)\.zip\.gpg', receipt['remote_name'])
+    captured = (datetime.strptime(name[1], '%Y%m%dT%H%M%SZ').replace(tzinfo=timezone.utc) if name else None)
+    if (job['last_status'] != 'ok' or not after < stamp(job['last_dispatch']['scheduled_at']) <= tested <= finished
+            or not captured or not after < captured < tested
+            or any(receipt[k] != attempt[k] for k in keys)
+            or (receipt['status'], receipt['bundle_mode'], receipt['knowledge_validation']) != ('PASS', 'full', 'PASS')
+            or receipt.get('isolated_only') is not True or receipt.get('finance_postgresql_archive_list') != 'PASS'
+            or native_output(profile, RESTORE, finished) != receipt):
+        raise ValueError('no matching new isolated native restore')
+    return receipt, finished
+
+
 def read_gate(row, message, *, base, profile, get_notice, active, now,
               make_drive=drive_reader, load=loader):
-    """Return (verified observation, wait-until) for the one frozen alert."""
+    """Return (verified observation, wait-until) for the exact frozen alert."""
     try:
         if not identity(row, message) or row['owner'] or row['state'] == 'running':
             return None, None
         if row['state'] in ('blocked_decision', 'waiting_human', 'completed_validated', 'cancelled_owner'):
             return None, None
-        if any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in CONTRACTS):
+        combined = row['key'] == COMBINED_KEY
+        tracked_jobs = (*CONTRACTS, RESTORE) if combined else CONTRACTS
+        if any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in tracked_jobs):
             return None, None
-        jobs = jobs_at(profile)
+        jobs = jobs_at(profile, combined)
         full_job, sla_job = jobs[FULL], jobs[SLA]
-        failed_at = stamp(ALERT_AT)
+        failed_at = stamp(COMBINED_AT if combined else ALERT_AT)
         native_slot = stamp(full_job['last_dispatch']['scheduled_at'])
+        may_wait = (not row['needs_reconciliation'] and row['state'] in ('queued', 'retry_scheduled', 'verifying'))
+        if combined and (native_slot <= failed_at or full_job['last_status'] != 'ok'):
+            return None, native_wait(full_job, now, max_days=1, grace_minutes=80) if may_wait else None
         if native_slot <= failed_at:
-            if (full_job['next_run_at'] == NEXT_SLOT and not row['needs_reconciliation']
-                    and row['state'] in ('queued', 'retry_scheduled', 'verifying')
+            if (full_job['next_run_at'] == NEXT_SLOT and may_wait
                     and now < stamp(NEXT_SLOT).timestamp()):
                 # Allow the configured full runner and next SLA tick to finish.
                 return None, (stamp(NEXT_SLOT) + timedelta(minutes=80)).timestamp()
@@ -99,20 +151,30 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
         check_finished = stamp(sla_job['last_run_at'])
         if not native_slot < full_finished < check_finished or check_finished.timestamp() > now:
             return None, None
+        monitor = load(base/'scripts/mgs-offsite-backup.py', 'dr_sla_canonical_monitor')
+        config = monitor.load_config()
+        state = monitor.state_load(config)
+        restore = None
+        notice_after = full_finished
+        if combined:
+            restore_job = jobs[RESTORE]
+            if (stamp(restore_job['last_dispatch']['scheduled_at']) <= failed_at
+                    or restore_job['last_status'] != 'ok'):
+                return None, native_wait(restore_job, now, max_days=7, grace_minutes=90) if may_wait else None
+            restore, notice_after = restore_proof(state, restore_job, profile, failed_at)
+            if not notice_after < check_finished:
+                return None, None
         sla_path = base/'data/mgs-dr-sla-alert-state.json'
         sla_state = json.loads(sla_path.read_text())
         checked_at = stamp(sla_state['last_check_at'])
         mid = sla_state['last_message_id']
         if (sla_state.get('active') is not False or sla_state.get('issues') != []
                 or sla_state.get('pending_delivery') or sla_state.get('pending_transition')
-                or not re.fullmatch(r'[0-9]{17,20}', mid) or mid == ALERT
+                or not re.fullmatch(r'[0-9]{17,20}', mid) or mid == (COMBINED_ALERT if combined else ALERT)
                 or not full_finished < checked_at <= check_finished):
             return None, None
-        monitor = load(base/'scripts/mgs-offsite-backup.py', 'dr_sla_canonical_monitor')
         if monitor.monitor() != (True, []):
             return None, None
-        config = monitor.load_config()
-        state = monitor.state_load(config)
         result = state['last_success']['full']
         finished = stamp(result['created_at_utc'])
         if not native_slot <= finished <= full_finished:
@@ -125,11 +187,7 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
                 or result.get('retention_trashed_count') != 0 or result.get('retention_applied') is not False
                 or type(size) is not int or size <= 0):
             return None, None
-        output = profile/'cron/output'/FULL/(full_finished.astimezone(ZoneInfo('America/New_York')).strftime('%Y-%m-%d_%H-%M-%S')+'.md')
-        header, sep, stdout = output.read_text().partition('\n---\n')
-        if not sep or f'**Job ID:** {FULL}' not in header or '**Mode:** no_agent (script)' not in header:
-            return None, None
-        emitted = json.loads(stdout)
+        emitted = native_output(profile, FULL, full_finished)
         if any(emitted.get(k) != result[k] for k in ('status', 'mode', 'tier', 'remote_file_id', 'remote_name', 'remote_size_bytes', 'duration_seconds', 'retention_trashed_count', 'retention_applied')):
             return None, None
         expected_event = {'event': 'backup_success', 'mode': 'full', 'tier': result['tier'],
@@ -152,7 +210,7 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
                 or notice.get('author', {}).get('id') != BOT or notice.get('content') != ''
                 or notice.get('mentions') != [] or notice.get('mention_roles') != [] or notice.get('mention_everyone') is not False
                 or len(embeds) != 1 or any(embeds[0].get(k) != embed[k] for k in ('title', 'color', 'fields'))
-                or not full_finished < stamp(notice['timestamp']) <= checked_at):
+                or not notice_after < stamp(notice['timestamp']) <= checked_at):
             return None, None
         reader = make_drive()
         archive, ack_meta, ack_body = reader(fid), reader(ack['file_id']), reader(ack['file_id'], True)
@@ -168,24 +226,37 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
                 or ack_meta.get('properties', {}).get('mgsArchiveType') != 'backup_direct_ack'
                 or any(ack_body.get(k) != v for k, v in expected_ack.items())):
             return None, None
-        if (jobs_at(profile) != jobs or json.loads(sla_path.read_text()) != sla_state
-                or monitor.state_load(config)['last_success']['full'] != result or monitor.monitor() != (True, [])
-                or any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in CONTRACTS)):
+        if restore:
+            restored_id = restore['remote_file_id']
+            restored = archive if restored_id == fid else reader(restored_id)
+            if (any(restored.get(k) != v for k, v in {'id': restored_id, 'name': restore['remote_name'],
+                    'trashed': False, 'size': str(restore['remote_size_bytes']), 'sha256Checksum': restore['download_sha256']}.items())):
+                return None, None
+        final_state = monitor.state_load(config)
+        if (jobs_at(profile, combined) != jobs or json.loads(sla_path.read_text()) != sla_state
+                or final_state['last_success']['full'] != result or monitor.monitor() != (True, [])
+                or (restore and any(final_state.get(k) != state.get(k) for k in ('last_restore_test', 'last_restore_attempt')))
+                or any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in tracked_jobs)):
             return None, None
-        return {'status': 'OK', 'verified': True, 'target': SOURCE, 'at': check_finished.timestamp(),
-                'receipt': {'kind': KIND, 'operation': KEY, 'alert_id': ALERT,
-                            'native_full_slot': native_slot.isoformat(), 'archive_id': fid, 'ack_id': ack['file_id'],
-                            'archive_and_ack_get_verified': True, 'recovery_notice_get_verified': mid,
-                            'historical_snapshot_recovered': False}}, None
+        receipt = {'kind': KIND, 'operation': row['key'], 'alert_id': COMBINED_ALERT if combined else ALERT,
+                   'native_full_slot': native_slot.isoformat(), 'archive_id': fid, 'ack_id': ack['file_id'],
+                   'archive_and_ack_get_verified': True, 'recovery_notice_get_verified': mid,
+                   'historical_snapshot_recovered': False}
+        if restore:
+            receipt.update(restore_archive_id=restore['remote_file_id'], restore_tested_at=restore['tested_at_utc'],
+                           native_isolated_restore_and_archive_get_verified=True)
+        return {'status': 'OK', 'verified': True, 'target': row['source_key'], 'at': check_finished.timestamp(), 'receipt': receipt}, None
     except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         return None, None  # Unknown remains pending; no default green or replay.
 
 
-def qualifies(observation):
+def qualifies(observation, *, combined=False):
     receipt = observation.get('receipt')
-    return (observation.get('target') == SOURCE and isinstance(receipt, dict)
-            and receipt.get('kind') == KIND and receipt.get('operation') == KEY
-            and receipt.get('alert_id') == ALERT and bool(receipt.get('archive_id')) and bool(receipt.get('ack_id'))
+    return (observation.get('target') == (COMBINED_SOURCE if combined else SOURCE) and isinstance(receipt, dict)
+            and receipt.get('kind') == KIND and receipt.get('operation') == (COMBINED_KEY if combined else KEY)
+            and receipt.get('alert_id') == (COMBINED_ALERT if combined else ALERT) and bool(receipt.get('archive_id')) and bool(receipt.get('ack_id'))
             and receipt.get('archive_and_ack_get_verified') is True
             and bool(receipt.get('recovery_notice_get_verified'))
-            and receipt.get('historical_snapshot_recovered') is False)
+            and receipt.get('historical_snapshot_recovered') is False
+            and (not combined or (bool(receipt.get('restore_archive_id')) and bool(receipt.get('restore_tested_at'))
+                                 and receipt.get('native_isolated_restore_and_archive_get_verified') is True)))
