@@ -11530,12 +11530,12 @@
     {
       "agent": "ares",
       "id": "ares-shein-intraday-1584635525971841109",
-      "next_step": "Publicar somente os relatórios revisados nas sete threads, reconciliar via GET e arquivar",
+      "next_step": "Nenhum; não reenviar este pedido",
       "objective": "Sete Intradays SHEIN G006 com resumo por conta; nenhuma alteração em campanha ou agenda",
       "source": "discord:1185714635991679006/1558147364450074734/1567162580273729629/1584635525971841109",
-      "state": "fontes_qa_e_conteudo_validados",
+      "state": "concluido_setes_relatorios_reconciliados_e_arquivados",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-21T18:20:02+00:00"
+      "updated_at": "2026-12-21T18:21:25+00:00"
     },
     {
       "agent": "ares",
@@ -11556,6 +11556,16 @@
       "state": "entregues e verificadas no discord/cdn: 10 vídeos e 4 imagens em 10 mensagens; pedido de visualização 1584635463434637395. tablet rosa free trial é prévia interna em 1584635678803886171. nenhum write drive/meta.",
       "thread_id": "1582792518280417400",
       "updated_at": "2026-12-21T18:17:06+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-shein-nicolas-free-trial-batch-1584636460852580413",
+      "next_step": "Pedir uma confirmação consolidada dos itens exatos do lote no Free Trial US, distinguindo tablet, capa, variação e assinatura. Retomar só as peças cobertas pela confirmação e validar o saldo; não substituir por versões neutras nem pedir novo OK da copy.",
+      "objective": "Corrigir o lote inteiro para o padrão Free Trial + nome do produto por peça, abertura central, CTA e condição.",
+      "source": "/root/.hermes/profiles/ares/work/shein-free-trial-pilot-1584335670871330867/free-trial-batch-1584636460852580413/review-scope.json",
+      "state": "pedido autenticado. auditoria e matriz confirmaram 1 vídeo interno já conforme (tablet rosa, confirmação separada do gestor, mensagem de prévia 1584635678803886171); 9 vídeos e 4 imagens não foram corrigidos por falta de confirmação dos itens exatos. catálogo público retornou apenas um suporte avulso como correspondência ao termo tablet. procedimento reutilizável de cobertura total atualizado; sem novo upload ou write drive/meta.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-21T18:21:07+00:00"
     },
     {
       "agent": "ares",
@@ -11626,6 +11636,16 @@
       "state": "prévia interna concluída após confirmação do produto pelo nicolas (1584616053235912766), entregue e validada na mensagem 1584617215129296986. qa 9:16/4:5 e áudio, 15 s. confirmação do gestor é insumo desta prévia, não prova independente de sku. sem write drive/estoque/meta.",
       "thread_id": "1582792518280417400",
       "updated_at": "2026-12-21T17:03:14+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-shein-tablet-synonyms-1584637435739111620",
+      "next_step": "Mostrar a variação se solicitado. Não reaplicar oferta a outros itens sem confirmação.",
+      "objective": "Variar o texto do piloto interno do tablet rosa com o mesmo padrão de Free Trial, centralizado.",
+      "source": "/root/.hermes/profiles/ares/work/shein-free-trial-pilot-1584335670871330867/tablet-free-trial-synonyms-1584637435739111620/manifest.json",
+      "state": "prévia local de 15 s concluída e revisada em 9:16 e 4:5. abertura free trial: tablet for kids / apply to try / not all applicants are selected. áudio e cortes preservados. confirmado somente o tablet rosa para prévia interna. as 13 peças restantes continuam sob o checkpoint de lote, sem confirmação. sem novo upload ou operação drive/meta.",
+      "thread_id": "1582792518280417400",
+      "updated_at": "2026-12-21T18:25:16+00:00"
     },
     {
       "agent": "ares",
@@ -16219,5 +16239,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T18:20:02+00:00"
+  "updated_at": "2026-12-21T18:25:16+00:00"
 }
