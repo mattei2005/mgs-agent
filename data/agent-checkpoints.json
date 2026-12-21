@@ -7235,12 +7235,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "20/12 15h57 ET, 1584313354837565673/1584313404938788906: horário não é pré-condição. 3 provas individuais nativas QA vinculadas aos diretórios (333/333 Node, 0,63 GiB, release manda preservar, 12 protegidos); falta integração de futuros recibos/reversão. Meta 14h02 verde, zero retries logo ainda sem prova positiva de duplicata no fluxo atual. Atena zero novo; usar ensaio real namespace anterior e obter comprovante do produtor. GAM 23/6, sem gate isolado. Não repetir testes já feitos. Único c7faea114b0b permanece como retomada automática; agir antes quando houver prova, sem replay/produção/ativação/exclusão. Trazer decisão única somente após integração e reversão comprovadas.",
+      "next_step": "21/12: QA ligou o ramo Node do chamador em staging a três provas PGlite retidas, com rollback do ponto exato; 12 protegidos (6 legados). Meta: dois handoffs históricos lidos separadamente; falta retry nativo com identidade, original e fechamento. Atena: dois recibos por clone com seed e teardown de namespace, falta emissão prospectiva dos produtores. GAM selado recusou recibo parcial 20261221T094118-0500 antes do transporte; linha eggbev.com/GB/CAD sem classificação, já solicitada no Financeiro 1584560599893807155; não propagar a regra US. Revalidar com novo recibo completo, sem replay. Único c7faea114b0b, próxima janela confirmada 22/12 10:13 ET. Sem gate congelado, alteração de agenda/produção ou exclusão; manter pai aberto.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-native-readback-sameday-1584313354837565673.md",
+      "source": "reports/storage-native-proof-round-20261221.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-20T20:58:00+00:00"
+      "updated_at": "2026-12-21T15:22:16+00:00"
     },
     {
       "agent": "zeus",
@@ -16199,5 +16199,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T14:07:46+00:00"
+  "updated_at": "2026-12-21T15:22:16+00:00"
 }
