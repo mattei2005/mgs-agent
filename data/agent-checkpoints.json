@@ -11529,6 +11529,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-shein-intraday-1584635525971841109",
+      "next_step": "Publicar somente os relatórios revisados nas sete threads, reconciliar via GET e arquivar",
+      "objective": "Sete Intradays SHEIN G006 com resumo por conta; nenhuma alteração em campanha ou agenda",
+      "source": "discord:1185714635991679006/1558147364450074734/1567162580273729629/1584635525971841109",
+      "state": "fontes_qa_e_conteudo_validados",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-21T18:20:02+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-shein-intraday-36-1562168260043210784",
       "next_step": "Nenhum envio pendente. Preservar recibos e historico; nova atualizacao exige novo pedido.",
       "objective": "Coletar Intraday atual e entregar nas36threads SHEIN dos6gestores; somente leitura Meta/SB e publicacao dos relatorios",
@@ -11540,12 +11550,12 @@
     {
       "agent": "ares",
       "id": "ares-shein-nicolas-centered-batch-1584617723240120442",
-      "next_step": "Se Nicolas solicitar visualização, enviar somente os 14 masters desse manifesto; manter o piloto Free Trial como prévia interna.",
-      "objective": "Centralizar textos nas 14 prévias únicas do lote SHEIN US de Nicolas.",
-      "source": "/root/.hermes/profiles/ares/work/shein-free-trial-pilot-1584335670871330867/centered-1584617723240120442/manifest.json",
-      "state": "prévia local concluída e auditada: 10 vídeos, 4 imagens, uma duplicata raw vinculada; cada linha de texto adicionada no eixo horizontal central. visual 9:16/4:5 e imagens nativas verificados; faixas de áudio dos 10 vídeos idênticas; free trial preservado somente na prévia interna do tablet rosa. procedimento registrado e validado. sem novo envio discord nem write em drive/meta.",
+      "next_step": "Sem saldo de entrega. Reutilizar os links conferidos do recibo em vez de republicar. Validação e autorização comercial continuam separadas.",
+      "objective": "Entregar as 14 prévias únicas do lote SHEIN US de Nicolas com textos centralizados.",
+      "source": "/root/.hermes/profiles/ares/work/shein-free-trial-pilot-1584335670871330867/centered-1584617723240120442/discord-delivery-1584635463434637395.json",
+      "state": "entregues e verificadas no discord/cdn: 10 vídeos e 4 imagens em 10 mensagens; pedido de visualização 1584635463434637395. tablet rosa free trial é prévia interna em 1584635678803886171. nenhum write drive/meta.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-21T17:15:15+00:00"
+      "updated_at": "2026-12-21T18:17:06+00:00"
     },
     {
       "agent": "ares",
@@ -16209,5 +16219,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T17:15:15+00:00"
+  "updated_at": "2026-12-21T18:20:02+00:00"
 }
