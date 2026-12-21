@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "day": "2026-12-21",
+  "channel_id": "1522442220903337984",
+  "result": {
+    "ok": true,
+    "mode": "posted",
+    "channel_id": "1522442220903337984",
+    "publishers": 54,
+    "active_users": 73,
+    "blocks": 1,
+    "block_lengths": [
+      269
+    ],
+    "post_statuses": [],
+    "sb_rows_scoped": 2879,
+    "globally_ignored_rows": 20,
+    "restricted_total": 0,
+    "broadcast_restricted": 0,
+    "on_hold_ignored": 0,
+    "other_status_restricted": 0,
+    "dates": {}
+  },
+  "parts": [
+    {
+      "payload": {
+        "content": "<@&1496256346994249912> <@&1496260941787168848>\n```\n📊 PÁGINAS RESTRITAS — RESUMO OPERACIONAL\nAtualizado em: 2026-12-21 08:05 EST\nEscopo: somente Status SB = Broadcast\n\nBroadcast restritas: 0\nOn-hold ignoradas: 0\n\nData saída   Páginas  Sites\n-----------  -------  --------------------------------------------------\n```",
+        "allowed_mentions": {
+          "parse": [],
+          "roles": [
+            "1496256346994249912",
+            "1496260941787168848"
+          ],
+          "users": [],
+          "replied_user": false
+        },
+        "nonce": "ff227f557624bb0ded904133",
+        "enforce_nonce": true
+      },
+      "stage": "verified",
+      "message_id": "1584557370300829707"
+    }
+  ]
+}
