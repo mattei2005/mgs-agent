@@ -11560,12 +11560,12 @@
     {
       "agent": "ares",
       "id": "ares-shein-nicolas-free-trial-batch-1584636460852580413",
-      "next_step": "Pedir uma confirmação consolidada dos itens exatos do lote no Free Trial US, distinguindo tablet, capa, variação e assinatura. Retomar só as peças cobertas pela confirmação e validar o saldo; não substituir por versões neutras nem pedir novo OK da copy.",
-      "objective": "Corrigir o lote inteiro para o padrão Free Trial + nome do produto por peça, abertura central, CTA e condição.",
+      "next_step": "Validar os 14 arquivos por ID, áudio, alinhamento, leitura, arquivo limpo e status de prévia.",
+      "objective": "Aplicar padrão do piloto de Free Trial a todas as 14 fontes únicas do lote.",
       "source": "/root/.hermes/profiles/ares/work/shein-free-trial-pilot-1584335670871330867/free-trial-batch-1584636460852580413/review-scope.json",
-      "state": "pedido autenticado. auditoria e matriz confirmaram 1 vídeo interno já conforme (tablet rosa, confirmação separada do gestor, mensagem de prévia 1584635678803886171); 9 vídeos e 4 imagens não foram corrigidos por falta de confirmação dos itens exatos. catálogo público retornou apenas um suporte avulso como correspondência ao termo tablet. procedimento reutilizável de cobertura total atualizado; sem novo upload ou write drive/meta.",
+      "state": "nicolas confirmou todos os itens em 1584641800633581700. escopo de prévia interna, sem confirmação independente ou liberação comercial. piloto do tablet rosa preservado; preparar 13 variantes com nomes do item demonstrado, texto e subtítulo centralizados, condição e locução por peça.",
       "thread_id": "1582792518280417400",
-      "updated_at": "2026-12-21T18:21:07+00:00"
+      "updated_at": "2026-12-21T18:42:30+00:00"
     },
     {
       "agent": "ares",
@@ -16239,5 +16239,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-21T18:25:16+00:00"
+  "updated_at": "2026-12-21T18:42:30+00:00"
 }
