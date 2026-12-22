@@ -4973,6 +4973,16 @@
     },
     {
       "agent": "ares",
+      "id": "EGGBEV-DIRECT-CLONE-1584999569706451112",
+      "next_step": "Na origem operacional de Campanhas Conta 03 (1580936751915077752), confirmar se a 306 é modelo Direto aprovado (ID/link Meta inequívoco) ou obter modelo aprovado; validar Page, pixel, evento, quiz, tracking e habilitação formal da rota de duplicação/ativação. O pedido não é retomado automaticamente; se 14:00 passar, confirmar novo horário antes de qualquer write.",
+      "objective": "Duplicar 2 vezes a campanha 306, US$45 por cópia, início solicitado em 22/12/2026 às 14:00 America/New_York, Eggbev G006 Conta 03 1481815942722118, tráfego direto via quiz",
+      "source": "discord:1185714635991679006/1580936809259733066/1584999569706451112; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/engine-v3/config.json",
+      "state": "pedido humano de nicolas autenticado na thread intraday. conta allowed. a origem é de relatórios, não de campanhas. binding direto verificado em plan_only, write_enabled=false, sem suporte a cópia/ativação. sem ação meta, reserva, fila ou agendamento; campanha-fonte não verificada. isolamento bot/messenger preservado.",
+      "thread_id": "1580936809259733066",
+      "updated_at": "2026-12-22T18:23:56+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "EGGBEV-DIRECT-RECOVERY-1580950695098720277",
       "next_step": "Titular do perfil vinculado conclui a verificação de login no Facebook. Revalidar o mesmo vínculo e a conta exata, comprovar o filtro do quiz direto separado de BOT e testar coleta/entrega sem postagem. Auditar os agendadores e separar minuto de preparação dos cinco horários de entrega sem mudar os cortes aprovados; ativar somente após prova live e conferência do cron; preservar SHEIN, D-1 e BOT.",
       "objective": "Ativar somente relatórios Intraday automáticos Eggbev G006 Conta 01 1034081997659047, tráfego direto US-CC-EN via quiz, nesta thread.",
@@ -16319,5 +16329,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T18:18:48+00:00"
+  "updated_at": "2026-12-22T18:23:56+00:00"
 }
