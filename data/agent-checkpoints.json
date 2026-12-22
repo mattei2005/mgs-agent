@@ -15299,6 +15299,26 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1585018047939219581",
+      "next_step": "nenhum write pendente; reconferência independente do cadastro indisponível na rota documentada",
+      "objective": "Duplicação imediata da 352 em 3 cópias, Yolokfx Conta 04 G004",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585018047939219581/sb-preregistration.json",
+      "state": "complete: c353,c354,c355 ativas na meta e cadastro sb/gam confirmado",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-22T19:49:32+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1585018584558735563",
+      "next_step": "obter aceite na thread somente para ausência de video_uncrop nos 6 anúncios; retomar QA/ativação pelos mesmos IDs; finalizar SB",
+      "objective": "Duplicação imediata da 351 em 3 cópias, Yolokfx Conta 04 G004",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585018584558735563/verified-meta-readback.json",
+      "state": "pausadas c356,c357,c358, 6 anúncios; aceite de omissão video_uncrop pendente",
+      "thread_id": "1558131278589460584",
+      "updated_at": "2026-12-22T19:49:32+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -16339,5 +16359,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T19:06:26+00:00"
+  "updated_at": "2026-12-22T19:49:32+00:00"
 }
