@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-22T12:36:02-05:00",
+    "updated_at": "2026-12-22T18:18:49.271522+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -83338,6 +83338,33 @@
       "deployments": 0,
       "restarts": 0,
       "financial_writes": 1
+    },
+    {
+      "id": "finance-sms-reconcile-1584995970280853504",
+      "type": "finance_sms_readonly_reconciliation",
+      "agent": "zeus",
+      "authority_message_ids": [
+        "1584995970280853504"
+      ],
+      "thread_id": "1545426987756298340",
+      "status": "november_verified_wallet_detail_blocked",
+      "updated_at": "2026-12-22T18:18:49.271522+00:00",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/sms-reconcile-1584995970280853504",
+      "report_path": "reports/finance-sms-reconcile-1584995970280853504.md",
+      "source_rows": 21,
+      "positive_recharges": 20,
+      "closed_dates": 216,
+      "financial_writes": 0,
+      "november_brl": "34065.60",
+      "recharges_brl": "280950",
+      "consumption_brl": "264054.56",
+      "wallet_brl": "17248.4",
+      "unexplained_after_known_effects_brl": "382.96",
+      "as_of": "2026-12-22T13:14:35.206682-05:00",
+      "skill_sha256": "41d8fde72c41e8515f89c65db6bd1be866b94b75ba8ef643fd67c11d00e72143",
+      "blocker": "SMS Funnel wallet detailed ledger503 CONNECTION_ERROR; alternative consumption report partial and unusable as total",
+      "next_step": "Zeus: obtain complete vendor wallet migration/adjustment/refund entries and reconcile with homogeneous cutoff; no financial writes authorized",
+      "retry_scheduled": false
     }
   ],
   "profile_skill_references": [
