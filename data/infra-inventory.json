@@ -81538,6 +81538,28 @@
         "deletions": 0,
         "scheduler_changes": 0
       },
+      "staging_20261222_foreground_1584957117234679911": {
+        "status": "native_qa_retroactive_closure_validated_recurring_activation_blocked",
+        "source_message_id": "1584957117234679911",
+        "checkpoint_id": "STORAGE-FULL-CLEANUP-1578445043558129675",
+        "evidence": "reports/storage-native-closure-1584957117234679911.md",
+        "reader": "/root/.hermes/profiles/zeus/artifacts/storage-activation-1583171304666833068/qa-native-release-readonly-1584957117234679911.py",
+        "reader_sha256": "de024f09966dd34eb218f9dfc2addf8f04d9afc8ce76553b2a3d7c62b59bada8",
+        "receipt": "/root/.hermes/profiles/zeus/artifacts/storage-activation-1583171304666833068/qa-native-release-readback-1584957117234679911.json",
+        "receipt_sha256": "fef7472949399f80328b1c96518006fb33e63b3c654f18f3cb98d376094efa06",
+        "qa_native_green_tests": 333,
+        "qa_native_bound_families": 3,
+        "qa_native_held": 15,
+        "meta_native_retry_proven": false,
+        "atena_native_individual_closure_proven": false,
+        "observer_job_id": "c7faea114b0b",
+        "report_infra_status": "posted_readback_verified",
+        "report_infra_channel_id": "1498132022634483894",
+        "report_infra_message_id": "1584962529111711745",
+        "activation_authorized": false,
+        "deletions": 0,
+        "scheduler_changes": 0
+      },
       "latest_readback": {
         "source": "reports/storage-consolidated-readback-1583164756703842327.md",
         "source_message_id": "1583164756703842327",
@@ -82675,6 +82697,28 @@
       "report_infra_get_verified": "1584954838825959488",
       "recovery_notice_get_verified": "1584955210927837357",
       "tests_passed": 151
+    },
+    {
+      "id": "autopush-index-lock-recovery-b4f2a779b346a1ecc0d4a231",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1584966530859532299",
+      "cause": "The 11:09:48–11:09:50 ET native staging batch failed on a persistent empty Git index.lock, a different inode from the earlier incident. Historical creator not attributed.",
+      "correction": "Preserved the unowned lock inode by same-filesystem no-overwrite rename; verified that the real index was unchanged. Bound the existing read-only observer to this exact alert and failure window; no staging, commit, push or replay by Zeus.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "bb5c5cdc087f8feba93ab9eed3255ea822e1ce81db3b81c3896b6c0f9a902986",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "a791cf4448ddb9a1c4dbf5ad4e77b3e4175bf3524b7e3af7c5a562940bc7d9cf"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/b4f2a779b346a1ecc0d4a231/rollback",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/b4f2a779b346a1ecc0d4a231/quarantine-receipt.json",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/b4f2a779b346a1ecc0d4a231/recovery-evidence.json",
+      "status": "lock_quarantined_waiting_native_retry_and_verified_delivery",
+      "report_infra_get_verified": "1584968540073754756",
+      "tests_passed": 174
     },
     {
       "id": "shein-status-1583640429985796107",

@@ -7235,12 +7235,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "22/12: QA ligou ui-test/PGlite ao chamador real em staging e ao retenedor; 15 preservados inclusive seis legados; ampliar catalog/API. Meta dois históricos reconstruídos no leitor independente; três slots sem retry/fechamentos finais. Atena dois fechamentos por clone revalidados; ainda falta emissão no produtor. GAM: release financeira concorrente terminou; recibo 20261222T102120-0500 validado, 8 cópias somente em simulação; rollback do watchdog rebaseado em staging sem tocar Spend. DR full bloqueado por espaço em 21 e 22/12 (32,10 GiB requeridos; faltaram 3,51 GiB na rodada de 22/12); revalidar espaço fora da janela rápida e o recibo nativo do full, sem tocar agenda. Consumidor único c7faea114b0b, 23/12 às 10h13 ET. Sem gate de ativação, exclusão ou replay; pai aberto.",
+      "next_step": "22/12 — Rodolfo 1584957117234679911 pediu avanço imediato. QA: o leitor sob admissão conferiu a publicação nativa Eggbev (333/333) e fechamentos vinculados a UI/catálogo/API; preservar as 15 árvores nativas. Reusar leitor e exercitar observador sem exclusão por ocorrência, sem replay de suíte nem promover ensaio incompleto. Meta: três slots sem retry ou provas finais; último slot com passkey pendente na fila nativa, preservar executor e não reexecutar. Atena: sem clone novo, seeds históricas ausentes; qualificar canário novo em lab com seed exata em vez de repetir projeção. GAM: recibo 20261222T102120-0500 validado e 8 candidatas em preview; nunca reabrir aprovação isolada. DR: full de 22/12 bloqueado por espaço (32,10 GiB requeridos), rápido 10h35 ET validado; manter agenda. Consumidor único c7faea114b0b, próxima leitura 23/12 às 10h13 ET. Sem ativação, exclusão ou replay; pai aberto.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-native-proof-round-20261222.md",
+      "source": "reports/storage-native-closure-1584957117234679911.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-22T15:28:23+00:00"
+      "updated_at": "2026-12-22T15:53:55+00:00"
     },
     {
       "agent": "zeus",
