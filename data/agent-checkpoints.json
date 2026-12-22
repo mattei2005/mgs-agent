@@ -4984,12 +4984,12 @@
     {
       "agent": "ares",
       "id": "EGGBEV-DIRECT-CLONE-1584999569706451112",
-      "next_step": "Na origem operacional de Campanhas Conta 03 (1580936751915077752), confirmar se a 306 é modelo Direto aprovado (ID/link Meta inequívoco) ou obter modelo aprovado; validar Page, pixel, evento, quiz, tracking e habilitação formal da rota de duplicação/ativação. O pedido não é retomado automaticamente; se 14:00 passar, confirmar novo horário antes de qualquer write.",
-      "objective": "Duplicar 2 vezes a campanha 306, US$45 por cópia, início solicitado em 22/12/2026 às 14:00 America/New_York, Eggbev G006 Conta 03 1481815942722118, tráfego direto via quiz",
-      "source": "discord:1185714635991679006/1580936809259733066/1584999569706451112; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/engine-v3/config.json",
-      "state": "pedido humano de nicolas autenticado na thread intraday. conta allowed. a origem é de relatórios, não de campanhas. binding direto verificado em plan_only, write_enabled=false, sem suporte a cópia/ativação. sem ação meta, reserva, fila ou agendamento; campanha-fonte não verificada. isolamento bot/messenger preservado.",
+      "next_step": "Não retomar este pedido. Eventual novo pedido na thread de Campanhas é independente e permanece sujeito aos gates do tráfego direto.",
+      "objective": "Duplicar 2 vezes a campanha 306, US$45 por cópia, início originalmente solicitado em 22/12/2026 às 14:00 America/New_York, Eggbev G006 Conta 03, tráfego direto via quiz",
+      "source": "discord:1185714635991679006/1580936809259733066/1584999569706451112; discord:1185714635991679006/1580936809259733066/1585026409833963625",
+      "state": "encerrado sem execução a pedido de nicolas nesta thread de intraday (1585026409833963625). nenhuma cópia, ativação, agendamento ou reserva foi feita.",
       "thread_id": "1580936809259733066",
-      "updated_at": "2026-12-22T18:23:56+00:00"
+      "updated_at": "2026-12-22T20:09:14+00:00"
     },
     {
       "agent": "ares",
@@ -12699,6 +12699,16 @@
     },
     {
       "agent": "ares",
+      "id": "eggbev-direct-1585026769281360065",
+      "next_step": "Reconciliar a lease anterior na sua própria origem e obter validação/liberação estrutural da duplicação Direct isolada do BOT. Depois verificar em leitura a campanha 306 na Conta 03, identidade Website/quiz e ativos/tracking; confirmar novo início com Nicolas se o horário pedido já passou. Preservar mesma origem e não reexecutar pedido anterior.",
+      "objective": "Eggbev Conta 03 1481815942722118 G006 US-CC-EN tráfego direto via quiz: Nicolas solicitou teste com 1 duplicação da campanha 306, budget USD 45 e início 2026-12-22 15:30 America/New_York.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585026769281360065; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/engine-v3/config.json#/operation_accounts/Eggbev-US-CC-EN-DIRECT",
+      "state": "bloqueio pré-write; origem humana verificada. rota direct plan_only e write_enabled=false; validação aceita apenas plano do zero paused, sem clone ou ativação. leitura meta da fonte não admitida: lease de recuperação de pedido bot anterior; sem alterar esse pedido. nenhuma campanha criada, modificada, reservada, enfileirada ou agendada.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-22T20:13:13+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "eggbev-direct-conta01-ready-1580957287529455800",
       "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
       "objective": "Preparar Campaign Ops Direto Conta 01",
@@ -16359,5 +16369,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T19:49:32+00:00"
+  "updated_at": "2026-12-22T20:13:13+00:00"
 }
