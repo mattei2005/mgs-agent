@@ -1,0 +1,76 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "attempt": 89,
+  "owner": "supervisor:1664781",
+  "observed_at": "2026-12-22T13:52:25.737336-05:00",
+  "mode": "probe_only",
+  "result": "inconclusive_no_authenticated_reload",
+  "recommended_state": "waiting_human",
+  "authenticated_reload_proven": false,
+  "checkpoint": "../gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authority_discord_get": {
+    "author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "operation_messages": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749"],
+    "recovery_policy_thread_id": "1569185140502954077",
+    "recovery_policy_message": "1569193434189668453",
+    "later_owner_messages_after_original_notice": []
+  },
+  "ownership_readback": {
+    "supervisor_worker_matches_operation_and_mode": true,
+    "native_fire_claim_present": false,
+    "other_finance_recovery_owner_present": false,
+    "writer_lock_held": false,
+    "pc1_lease_present": false
+  },
+  "target": {
+    "chrome_pid": 17252,
+    "chrome_window_id": 197698,
+    "browser_profile_rodolfo_ax": true,
+    "business_id": "155263197283282",
+    "route": "business.facebook.com/latest/billing_hub/accounts/",
+    "outstanding_balance_header_ax_and_pixels": true,
+    "visible_account_example_in_ax_and_pixels": "1492168699397108",
+    "challenge_visible": false,
+    "challenge_ax": false,
+    "cooldown_visible": false,
+    "cooldown_ax": false,
+    "windows_before_after": [4, 4],
+    "native_dialog_candidates_before_after": [[], []]
+  },
+  "screenshot": "/root/.hermes/shared/automation-continuity/probe-1ae37902058212361e866174-attempt89/accounts.png",
+  "screenshot_sha256": "5bf20a0ea6685d2c18a295f238bb0e601cad96c64b400731908bc86b01283996",
+  "comparison": {
+    "prior_receipt": "../auth-probe-attempt88-20261222T133620.json",
+    "prior_observed_at": "2026-12-22T13:36:20.136178-05:00",
+    "dimensions": [2558, 1390],
+    "differing_pixels": 33,
+    "differing_pixel_bbox": [1994, 66, 2000, 73],
+    "difference_confined_to_browser_chrome": true,
+    "accounts_content_pixel_diff": false
+  },
+  "original_notice": {
+    "message_id": "1584753968167260162",
+    "exact_message_and_thread_get_verified": true,
+    "expected_gate_text_present": true,
+    "other_slot_notice_id": "1584919983253618883",
+    "reposted": false
+  },
+  "completed_layers": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+  "pending_h_account_ids": [
+    "1542257646409395", "1062887799996139", "814915838330687", "1034081997659047", "1498990138663094", "1526280818302320", "1877104513669062", "2031917360813819", "1419148446852410", "1018267074603840", "897046653487466", "1754588462350629", "1492168699397108", "1736068407518263", "536294549227786", "1085117577390237", "908704754163659", "1753257812779707", "869857549542755", "4511685129081248", "1744611463000838", "1001115192056600", "1245683183659911", "1851640026221079", "1663268201836138", "2633813727134360", "937846586033361", "1829406761389732", "1107653168698121", "7840111366055613", "781612907182683", "787796726891306", "1583000095650153", "1600310064116258", "2429758060563333", "1193600879907304", "1667350644977659", "1929541528211413", "2392553118185242"
+  ],
+  "pending_d_account_ids": [],
+  "h_ledger_entries_after_original_slot": 0,
+  "latest_h_ledger_read_at": "2026-12-20T21:26:11.812776-05:00",
+  "later_slot_reconciled_separately": {"scheduled_at": "2026-12-22T08:02:00-05:00", "fresh_h_count": 0, "d_pending_count": 1, "merge_with_original": false},
+  "final_api_reconciliation_pending": true,
+  "workbook_final_readback_pending": true,
+  "capture_input_count": 0,
+  "lease_writes": 0,
+  "business_or_queue_writes": false,
+  "next_gate": "Rodolfo recarrega esta mesma aba Accounts no Chrome do PC1, conclui a passkey se solicitada e deixa a lista carregada e aberta; exigir evidência fresca antes de AUTH_READY."
+}
