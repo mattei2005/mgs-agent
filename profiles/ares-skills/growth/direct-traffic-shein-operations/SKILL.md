@@ -41,7 +41,7 @@ Atraso SB: exiba n/d para `totalMinutes=0` junto de `currentFillTime=null` e `co
 
 Corrija o executor compartilhado, preservando padrões/decisões. Exija regressão e readback de recursos/novas UTMs na rota normal; informe pendências.
 
-QA antigo não basta: confira issues e recursos de toda a coorte antes do aceite/ativação seletiva. Receita: `references/review-disapproved-and-selective-activation.md`.
+Releia recursos e estado de todos os anúncios antes de retomar. Aceite de omissão, ativação seletiva e revisão editorial exigem autorizações distintas. No fechamento, separe ativação da campanha, estado dos anúncios e entrega. Receita: `references/review-disapproved-and-selective-activation.md`.
 
 Relatório com complemento só termina após reconciliar remotamente ambos, inclusive em conta única: conferir partes, intents, resumo e ordem pelos IDs exatos, não apenas o `COMPLETE` do adaptador. Receita em `references/canonical-report-renderer.md`, seção `Resumo complementar persistido por conta`.
 

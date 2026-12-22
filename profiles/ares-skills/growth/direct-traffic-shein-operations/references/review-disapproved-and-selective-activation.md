@@ -2,7 +2,11 @@
 
 ## Escopo e autoridade
 
-Use somente após pedido explícito de revisão e/ou de habilitar os anúncios permitidos de um lote já criado. Uma ordem posterior de gestão parcial não é autorização para trocar mídia/copy, criar cópias, reenviar anúncio como novo, mudar budget/lance/início ou relaxar a barreira de criação. Preserve request/IDs, os manifests selados, clock e QA renderizada. Registre o novo escopo em recibo de gestão separado; não marque o runner antigo COMPLETE integral se anúncios continuam pausados/reprovados.
+Escolha a rota pelo alcance do pedido autenticado:
+
+- **Retomar a ativação do lote original após aceite de omissão:** use `reviewed_copy_omissions` e retome o runner central do mesmo request, conforme `campaign-runtime-recovery.md`, sem trocar IDs, manifests, relógio, budget, lance ou início. Reprovação editorial é observação separada sob `meta-ad-review-observation-policy.json`, não um veto local automático ao status autorizado da campanha nem autorização para contornar recusa da Meta. Preserve os gates técnicos; não converta a retomada em ativação seletiva, não altere o anúncio para tentar passar na revisão e não solicite recurso sem ordem própria.
+- **Ordem explícita para habilitar somente parte dos anúncios:** siga a ativação seletiva abaixo. Preserve IDs, manifests, relógio e QA renderizada; registre o recorte em recibo de gestão separado. Não converta a conclusão seletiva em sucesso integral do pedido anterior nem use essa ordem para recriar, editar mídia/copy ou alterar budget, lance ou início.
+- **Ordem explícita de revisão editorial:** siga a seção de revisão na interface. Um aceite de omissão de recurso de criativo não autoriza esse envio.
 
 ## Ativação status-only dos objetos existentes
 

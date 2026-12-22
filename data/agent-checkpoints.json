@@ -15320,12 +15320,12 @@
     {
       "agent": "ares",
       "id": "shein-1585018584558735563",
-      "next_step": "obter aceite na thread somente para ausência de video_uncrop nos 6 anúncios; retomar QA/ativação pelos mesmos IDs; finalizar SB",
-      "objective": "Duplicação imediata da 351 em 3 cópias, Yolokfx Conta 04 G004",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585018584558735563/verified-meta-readback.json",
-      "state": "pausadas c356,c357,c358, 6 anúncios; aceite de omissão video_uncrop pendente",
+      "next_step": "preservar os ids e a pausa do anúncio reprovado; sem nova ativação, revisão ou troca de mídia sem pedido explícito",
+      "objective": "Duplicação da 351 e ativação das cópias 356–358 após aceite de omissão video_uncrop",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585018584558735563/closure-1585034490919522447.json",
+      "state": "c356,c357,c358 ativos sem recriação; 5 ads ativos, 1 da c358 reprovado e pausado; sb/gam confirmado por resposta do serviço",
       "thread_id": "1558131278589460584",
-      "updated_at": "2026-12-22T19:49:32+00:00"
+      "updated_at": "2026-12-22T20:49:15+00:00"
     },
     {
       "agent": "ares",
@@ -16369,5 +16369,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T20:13:13+00:00"
+  "updated_at": "2026-12-22T20:49:15+00:00"
 }
