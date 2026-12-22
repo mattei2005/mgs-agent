@@ -6032,6 +6032,23 @@
       "updated_at": "2026-11-09T05:54:17.846578+00:00"
     },
     {
+      "id": "finance-spend-watchdog-6f5a839e0c081bb8ce70fb0d",
+      "type": "continuity-producer-structured-receipt",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1584937326830821397",
+      "scope": "Only classify the canonical spend JSON receipt for monitoring; no financial reimport, cron or GAM changes.",
+      "artifacts": {
+        "scripts/monitor-cron-stale-logs.sh": "fbe30a4bb29d351ae0ce8c113ea48a245ffe1b430e58876b7aeddebe426bc84e",
+        "tests/test_alert_remediation_postupdate.py": "517d4ac3d42535c16cb7a272bf679ffaf9cb5866c0280a44bab75cea0cf8688e",
+        "profiles/zeus-skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "f05a6f25872f58a31fc298423f8ef31dc221f7b0f0061e604f4a1928551e9df3"
+      },
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/6f5a839e0c081bb8ce70fb0d/recovery-evidence.json",
+      "tests_passed": 35,
+      "report_infra_message_id": "1584939644041044223",
+      "report_infra_readback": true,
+      "report_infra_status": "sent_verified"
+    },
+    {
       "id": "dtr-daily-owner-recheck-7057157058097aa7af83be51",
       "type": "continuity-producer-ownership-guard",
       "authority_message_id": "1569193434189668453",
@@ -87473,8 +87490,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/monitor-cron-stale-logs.sh",
-      "size_bytes": 18760,
-      "modified_at": "2026-11-25T23:23:41-05:00"
+      "size_bytes": 20546,
+      "modified_at": "2026-12-22T09:20:41-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/monitor-discord-thread-archive-warnings.py",
