@@ -7255,12 +7255,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "22/12 — Rodolfo 1584957117234679911 pediu avanço imediato. QA: o leitor sob admissão conferiu a publicação nativa Eggbev (333/333) e fechamentos vinculados a UI/catálogo/API; preservar as 15 árvores nativas. Reusar leitor e exercitar observador sem exclusão por ocorrência, sem replay de suíte nem promover ensaio incompleto. Meta: três slots sem retry ou provas finais; último slot com passkey pendente na fila nativa, preservar executor e não reexecutar. Atena: sem clone novo, seeds históricas ausentes; qualificar canário novo em lab com seed exata em vez de repetir projeção. GAM: recibo 20261222T102120-0500 validado e 8 candidatas em preview; nunca reabrir aprovação isolada. DR: full de 22/12 bloqueado por espaço (32,10 GiB requeridos), rápido 10h35 ET validado; manter agenda. Consumidor único c7faea114b0b, próxima leitura 23/12 às 10h13 ET. Sem ativação, exclusão ou replay; pai aberto.",
-      "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-native-closure-1584957117234679911.md",
-      "state": "scheduled_finite_native_proof_continuation",
+      "next_step": "Rodolfo 1585048129915322539: lote de 22/12, ID 2026-12-22-163828-707763, oito dumps GAM locais, 2203643904 bytes potenciais. Não apagar sem confirmação crítica específica; após resposta, revalidar o manifesto exato sob locks, sem ampliar. Recorrência somente leitura d258bfd8a20d, sexta 25/12 às 10h ET nesta thread, job diário c7faea114b0b pausado. Zero exclusão automática. O lote não resolve a reserva do backup completo; manter monitores e reavaliar insuficiência antes da próxima sexta se o risco subir.",
+      "objective": "Auditar a VPS semanalmente e propor somente lotes de descarte manual comprovados, sem ativar exclusão automática",
+      "source": "reports/storage-weekly-audit-1585048129915322539.md",
+      "state": "weekly_readonly_audit_scheduled",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-22T15:53:55+00:00"
+      "updated_at": "2026-12-22T21:40:03+00:00"
     },
     {
       "agent": "zeus",
@@ -16369,5 +16369,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T20:49:15+00:00"
+  "updated_at": "2026-12-22T21:40:03+00:00"
 }

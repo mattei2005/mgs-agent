@@ -16250,10 +16250,10 @@
       "kind": "decision",
       "owner": "zeus",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "STORAGE-WEEKLY-MANUAL-1585048129915322539",
       "title": "Concluir etapa autorizada e entregar sempre a próxima decisão; saneamento antes de prevenção",
-      "updated_at": "2026-12-11T13:16:40+00:00"
+      "updated_at": "2026-12-22T21:38:59+00:00"
     },
     {
       "canonical_key": "storage.reports.1580929758554751148.recovery",
@@ -16339,6 +16339,23 @@
       "superseded_by": "STORAGE-COMPLETED-NO-BLOCK-1580657023065006143",
       "title": "Somente material local útil; cópias temporárias até sete dias, sem acúmulo permanente",
       "updated_at": "2026-12-10T18:48:53+00:00"
+    },
+    {
+      "canonical_key": "storage.full-cleanup.1578445043558129675.execution-mode",
+      "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-22T21:35:22.942000+00:00",
+      "id": "STORAGE-WEEKLY-MANUAL-1585048129915322539",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Auditoria VPS às sextas, com exclusão manual confirmada por lote e sem ativação automática",
+      "updated_at": "2026-12-22T21:38:59+00:00"
     },
     {
       "canonical_key": "team.icaro.identity",
@@ -20196,5 +20213,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T14:53:20+00:00"
+  "updated_at": "2026-12-22T21:38:59+00:00"
 }
