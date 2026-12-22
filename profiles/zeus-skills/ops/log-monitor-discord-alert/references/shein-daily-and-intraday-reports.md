@@ -29,6 +29,7 @@
 ## Recuperação de fontes arquivadas
 
 - Se Insights selecionar uma campanha que gastou no período, mas o edge da conta omitir seus conjuntos/anúncios por estarem arquivados, consultar somente os IDs selecionados na campanha exata com `effective_status=["ARCHIVED"]`. Validar campaign_id e account_id, ausência de IDs duplicados e preservar a observação e a origem da recuperação. Não excluir a linha financeira, inferir lance/quiz, mudar status ou usar um vazio como configuração válida. O coletor compartilhado `recover_archived_configuration` deve valer tanto para D-1 quanto intraday e continuar fail-closed se o conjunto permanecer indisponível.
+- Uma campanha **pausada** também pode ter somente anúncios arquivados, mesmo com conjuntos disponíveis. Se não houver anúncios no cache do recorte, consultar apenas o edge de anúncios da campanha selecionada com `effective_status=["ARCHIVED"]`, validar cada filho e seu CTA e não reutilizar cursor do edge de conta. No D-1 corrente com snapshot completo e sem intents, `--run-date <D-1> --resume-render --recover-archived-ads-for <ACCOUNT_ID:CAMPAIGN_ID>` permite só essa leitura faltante sob os locks originais e exige um quiz inequívoco. Comparar o render em cópia isolada antes de publicar: os valores financeiros, o Nº de largura fixa, a origem COPY e os relatórios já validados devem permanecer intactos. Com intents, retomar sem a opção de reparo de fonte e reconciliar somente a entrega congelada.
 
 ## Quiz de entrada versus domínio de receita
 
