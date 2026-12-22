@@ -132,6 +132,35 @@ def test_cron_finance_outside_scripts_prefix_is_observed(tmp_path, monkeypatch):
     assert p.returncode == 0 and 'apps/finance-system/finance_media_spend_sync.py' in p.stdout and 'problems=0' in p.stdout
 
 
+@pytest.mark.parametrize(('change', 'trailing', 'expected'), [
+    ({}, '', 'OK'),
+    ({}, '\n[after] ERROR: real failure after the receipt', 'ERROR'),
+    ({'readback': False}, '', 'ERROR'),
+    ({'dry_run': True}, '', 'ERROR'),
+    ({'exceptions': [{'reason': 'binding_required'}]}, '', 'ERROR'),
+    ({'source_errors': 1}, '', 'ERROR'),
+    ({'api_query_errors': 1}, '', 'ERROR'),
+    ({'discovery_errors': ['failed account scan']}, '', 'ERROR'),
+    ({'unassigned': {'USD': '0.01'}}, '', 'ERROR'),
+    ({'unassigned': {'USD': '0.00'}}, '', 'OK'),
+    ({'unassigned': {'USD': 'invalid'}}, '', 'ERROR'),
+    ({}, '\n{"pass":false,"step":"source_collection","since":"2026-12-01","until":"2026-12-21"}', 'ERROR'),
+])
+def test_spend_monitor_uses_structured_receipt_not_exception_keyword(tmp_path, monkeypatch, change, trailing, expected):
+    script = 'apps/finance-system/finance_media_spend_sync.py'
+    log = tmp_path / 'finance.log'
+    receipt = {'kind': 'media_spend_import', 'pass': True, 'readback': True, 'dry_run': False,
+               'since': '2026-12-01', 'until': '2026-12-21', 'source_errors': 0,
+               'discovery_errors': [], 'api_query_errors': 0, 'exceptions': [], 'unassigned': {}}
+    log.write_text('Traceback: old failure\n' + json.dumps(receipt | change) + trailing + '\n')
+    cron_env(tmp_path, monkeypatch, f'3 9 * * * /root/mgs-agent/{script} >> {log} 2>&1\n')
+    p = subprocess.run(['bash', str(SCRIPTS / 'monitor-cron-stale-logs.sh'), '--dry-run'],
+                       capture_output=True, text=True, timeout=30)
+    assert p.returncode == 0, p.stderr
+    row, = (line for line in p.stdout.splitlines() if line.startswith(script))
+    assert row.split('|', 2)[1].strip() == expected, row
+
+
 def test_native_delivery_failures_overdue_and_paused_are_distinct(tmp_path):
     now = time.time()
     for profile in ('zeus','atena','ares'):

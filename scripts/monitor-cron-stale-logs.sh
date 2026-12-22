@@ -23,6 +23,7 @@ mkdir -p "$(dirname "$STATE")" "$(dirname "$LOG")"
 
 python3 - "$STATE" "$DRY_RUN" <<'PY'
 import json, os, re, subprocess, sys, time, urllib.request
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 BASE = Path('/root/mgs-agent')
@@ -44,8 +45,9 @@ SKIP = {
 }
 
 # Logs custom quando o crontab não tem redirect explícito.
+FINANCE_SPEND = 'apps/finance-system/finance_media_spend_sync.py'
 CANONICAL_PRODUCER_STATE = {
-    'apps/finance-system/finance_media_spend_sync.py': BASE / 'data/finance-media-spend-state.json',
+    FINANCE_SPEND: BASE / 'data/finance-media-spend-state.json',
     'apps/finance-system/finance_gam_revenue_sync.py': BASE / 'data/finance-gam-revenue-state.json',
 }
 
@@ -60,6 +62,27 @@ SEMANTIC_ERROR_RE = re.compile(
     r'(syntax error|traceback|exception|fatal:|critical|erro crítico|(^|\b)(error|erro):|error token|command not found|permission denied|no such file or directory|\bEND\b[^\n]*\brc=(?:-[1-9]\d*|[1-9]\d*)\b|"execution_complete"\s*:\s*false)',
     re.I,
 )
+
+def spend_log_receipt(row):
+    if not isinstance(row, dict):
+        return None
+    if row.get('kind') != 'media_spend_import':
+        if row.get('pass') is False and all(isinstance(row.get(key), str) for key in ('step', 'since', 'until')):
+            return 'ERROR'
+        return None
+    # The runner logs structured diagnostics even on success (notably
+    # exceptions: []). Require a complete production receipt, not a keyword.
+    unassigned = row.get('unassigned')
+    try:
+        complete = (
+            row.get('pass') is True and row.get('readback') is True and row.get('dry_run') is False
+            and row.get('source_errors') == 0 and row.get('api_query_errors') == 0
+            and row.get('discovery_errors') == [] and row.get('exceptions') == []
+            and isinstance(unassigned, dict) and all(Decimal(str(value)).is_zero() for value in unassigned.values())
+        )
+    except InvalidOperation:
+        complete = False
+    return 'OK' if complete else 'ERROR'
 
 def run(cmd):
     return subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, check=False).stdout
@@ -255,6 +278,7 @@ for job in parse_crons():
             # de um "OK" final ser classificado incorretamente como erro atual. Monitores
             # de uma linha por execução também usam "status=ok" como fronteira saudável.
             last_boundary = None
+            spend_receipts = {}
             for idx, tline in enumerate(tail_lines):
                 is_start = re.search(r'(start|iniciando|===)', tline, re.I)
                 is_success = re.search(
@@ -265,6 +289,12 @@ for job in parse_crons():
                 is_json_success = False
                 try:
                     parsed_line = json.loads(tline)
+                    spend_receipt = spend_log_receipt(parsed_line) if script == FINANCE_SPEND else None
+                    if spend_receipt is not None:
+                        spend_receipts[idx] = spend_receipt
+                        if spend_receipt == 'OK':
+                            last_boundary = idx
+                        continue
                     is_json_success = isinstance(parsed_line, dict) and (
                         parsed_line.get('ok') is True
                         or (
@@ -277,9 +307,14 @@ for job in parse_crons():
                     pass
                 if is_start or is_success or is_json_success:
                     last_boundary = idx
-            if last_boundary is not None:
-                tail_lines = tail_lines[last_boundary:]
-            for line in reversed(tail_lines):
+            for idx in range(len(tail_lines) - 1, (last_boundary or 0) - 1, -1):
+                if idx in spend_receipts:
+                    status = spend_receipts[idx]
+                    detail = (('recibo de gastos completo com readback' if status == 'OK' else
+                               'recibo de gastos falhou ou está incompleto')
+                              + f' | age={age//60}min path={log_path}')
+                    break
+                line = tail_lines[idx]
                 if SEMANTIC_ERROR_RE.search(line):
                     clean = line.strip()
                     if len(clean) > 700:
