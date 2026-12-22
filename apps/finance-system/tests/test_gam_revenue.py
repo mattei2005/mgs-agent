@@ -20,6 +20,55 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_eggbev_gb_unidentified_bot_immutable_supplement(self):
+        rules = load_rules()
+        authority = '1584946603188424796'
+        self.assertEqual(rules['unidentified_operation_by_domain_country']['eggbev.com|gb'], {'suffix':'d','from_date':'2026-12-20','authority':authority})
+        for day in ['2026-12-20','2026-12-21','2027-01-01']:
+            with self.subTest(day=day), tempfile.TemporaryDirectory() as td:
+                old_rules = deepcopy(rules)
+                old_rules['unidentified_operation_by_domain_country'].pop('eggbev.com|gb')
+                usd = [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]]
+                cad = [[day,'pl_digital-trust_eggbev_gb',m,'-','x',v] for m,v in [('g006-d',2),('g006-s',3),('q1-s',4),('-',0.6399883879470376),('g001-s',5)]]
+                old = self.pair(td,usd,cad,old_rules)
+                self.assertEqual(old['blockers'][0]['type'],'ambiguous_missing_manager_operation')
+                plan = self.replan(td,old,rules)
+                self.assertEqual(plan['blockers'],[])
+                self.assertEqual(plan['mapping_authority_message_id'],authority)
+                current = {e['id']:e for e in plan['entries']}
+                for entry in old['entries']:
+                    self.assertEqual(current[entry['id']],entry)
+                delta = [e for e in plan['entries'] if e['id'] not in {x['id'] for x in old['entries']}]
+                self.assertEqual(len(delta),1)
+                self.assertEqual((delta[0]['country'],delta[0]['source_vertical'],delta[0]['manager'],delta[0]['source_manager_tag']),('GB','gb-cc-en','nicolas','g006-d'))
+                self.assertTrue(delta[0]['id'].endswith('|unidentified-'+authority))
+                self.assertEqual(Decimal(delta[0]['gross']),Decimal(old['blockers'][0]['revenue']))
+                for key in ['source_totals','source_import_id','source_bundle_sha256','source_hashes']:
+                    self.assertEqual(plan[key],old[key])
+                self.assertEqual(plan['entries'],self.replan(td,plan,rules)['entries'])
+                self.assertEqual(next(x for x in plan['lineage'] if x['source_medium']=='-')['manager_route'],'confirmed_unidentified_operation')
+
+    def test_eggbev_gb_rule_preserves_other_scopes_and_history(self):
+        rules = load_rules()
+        previous = deepcopy(rules)
+        previous['unidentified_operation_by_domain_country'].pop('eggbev.com|gb')
+        previous['authority'].pop('eggbev_gb_unidentified_bot')
+        cases = [('2026-12-19','pl_digital-trust_eggbev_gb'),('2026-12-20','pl_digital-trust_eggbev_us'),('2026-12-20','pl_digital-trust_eggbev_br'),('2026-12-20','pl_digital-trust_eggbevfinanzas_us'),('2026-12-20','pl_digital-trust_eggbev_ca')]
+        for day,placement in cases:
+            with self.subTest(day=day,placement=placement),tempfile.TemporaryDirectory() as td:
+                old = self.pair(td,[[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]],[[day,placement,m,'c','x',1] for m in ['g006-d','g006-s','-']],previous)
+                plan = self.replan(td,old,rules)
+                for key in ['entries','lineage','blockers','source_totals','source_import_id','mapping_authority_message_id']:
+                    self.assertEqual(plan[key],old[key])
+
+    def test_eggbev_gb_unknown_nonempty_medium_stays_blocked(self):
+        with tempfile.TemporaryDirectory() as td:
+            day='2026-12-20'
+            plan=self.pair(td,[[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]],[[day,'pl_digital-trust_eggbev_gb',m,'c','x',1] for m in ['g006-d','g006-s','unknown']],load_rules())
+            self.assertEqual(len(plan['blockers']),1)
+            self.assertEqual(plan['blockers'][0]['medium'],'unknown')
+            self.assertEqual(plan['blockers'][0]['type'],'ambiguous_missing_manager_operation')
+
     def test_ihaby_g007_from_december_preserves_earlier_attribution(self):
         for day in ['2026-11-30','2026-12-01','2027-01-01']:
             with self.subTest(day=day),tempfile.TemporaryDirectory() as td:

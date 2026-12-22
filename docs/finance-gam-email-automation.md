@@ -151,6 +151,15 @@ Autoridade: Rodolfo `1583204018648256614` (sufixos) e `1583204768309055549` (vaz
 
 - **Execução retroativa posterior, autorizada por Rodolfo `1583223720795709662`:** em 17/12, as fontes originais de 14–16/12 foram revisadas e corrigidas somente em Eggbev/US/us-cc-en. CAD `27.430671637183965284` passaram de direto para BOT/Nicolas; totais nativos, câmbio/taxas, demais fatos, catálogo e cutoff16/12 foram preservados. Transação revisão670→671, audit10133, recovery `recovery-eggbev-retro-1583223720795709662`; replay da migração e do intake16/12 sem duplicação. API e seis checks desktop/mobile passaram. Evidência: `reports/finance-eggbev-retro-1583223720795709662.md`. Supersede somente a pendência de revisão14–16 indicada acima; a política por sufixo permanece a mesma.
 
+## Eggbev GB — receita sem identificação em BOT desde 20/12/2026
+
+Autoridade: Rodolfo `1584946603188424796`, thread `1545426987756298340`, em resposta à linha pendente de 20/12.
+
+- Para `pl_digital-trust_eggbev_gb` / `eggbev.com|gb`, medium vazio/`-` usa **BOT/Nicolas (`g006-d`)** desde a data financeira `2026-12-20`. Regra permanente para essa mesma combinação, conforme a política `1564993480487342243`; não exige nova confirmação em relatórios futuros.
+- Preservar media explícitos, inclusive `-s`, outros gestores canônicos, Eggbev US/BR, subdomínios, valores/moedas, vertical existente `gb-cc-en`, rede, catálogo, rateio e histórico anterior. Não alterar tracking ou campanhas na origem.
+- Complemento autorizado: uma linha de 20/12, CAD `0.6399883879470376`, medium e campaign brutos `-`. Conservar os grupos já aplicados e usar parcela complementar determinística sob a mesma identidade da fonte, sem sobrescrever um grupo anterior.
+- Regra executável prevista: `unidentified_operation_by_domain_country.eggbev.com|gb`. Publicação e conclusão devem ser verificadas no checkpoint `ZEUS-FINANCE-EGGBEV-GB-BOT-1584946603188424796`; este registro da decisão não afirma implantação ou importação concluídas.
+
 ## Fontes obrigatórias
 
 O par diário é completo somente com:
