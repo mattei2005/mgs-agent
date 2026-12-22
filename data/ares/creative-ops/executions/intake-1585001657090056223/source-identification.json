@@ -1,0 +1,640 @@
+{
+  "schema": "mgs.intake.source-identification.snapshot.v1",
+  "origin": {
+    "id": "1585001657090056223",
+    "channel_id": "1516887105543077949",
+    "timestamp": "2026-12-22T18:30:42.957000+00:00"
+  },
+  "execution_thread_id": "1585001657090056223",
+  "requester_id": "1055570806945620030",
+  "operation": "SHEIN_US_EN",
+  "destination_mode_if_confirmed": "exclusive",
+  "destination_manager_if_confirmed": "Nicolas",
+  "state": "awaiting_exact_source_identification",
+  "known_recent_batch_in_other_request": {
+    "folder": "NICOLAS - Exclusivos / VID",
+    "filenames": [
+      "1.mp4",
+      "2.mp4",
+      "3.mp4",
+      "4.mp4",
+      "5.mp4"
+    ],
+    "note": "Pedido distinto; não são candidatos atribuídos a este pedido."
+  },
+  "candidate_snapshot": [
+    {
+      "id": "109ocnijh5sBPUSKGn5_IsOs4gSU2kzJo",
+      "name": "3_3080 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3369015",
+      "md5Checksum": "cd1262491df01b1923a5d6603c6d39c5",
+      "sha256Checksum": "b6161f3f991a8e786d20bf0bf399b4168781f78eeb82a60e01f58eca7260273e",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:02.026Z"
+    },
+    {
+      "id": "12fd53g6hoXcS3WIXRmXvYFfvPBAs-4Om",
+      "name": "9_3065 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "4081512",
+      "md5Checksum": "7c12c000f04ff68799775ad1304f6e34",
+      "sha256Checksum": "13684e065c63d8e234398381fac632d8e86288d2869508d8326a4e13556b45e5",
+      "version": "9",
+      "createdTime": "2026-12-22T08:40:44.613Z"
+    },
+    {
+      "id": "14Dhj9c2li-XPaUDhnNEov3OjLkeR8GhP",
+      "name": "4_3093 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5839589",
+      "md5Checksum": "6091040314baf39251b48df6a8b7d8c4",
+      "sha256Checksum": "36d431ab71af0e661d4360a4ac9f69a1310e1c0559ae28dffd7ba4c4b34f929d",
+      "version": "9",
+      "createdTime": "2026-12-22T08:38:18.015Z"
+    },
+    {
+      "id": "14JBYLhO0pu4ZyQg4YgrJVzD0dc0a9KuB",
+      "name": "17_3061 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3674832",
+      "md5Checksum": "b0407d58d2c0158b637e184ff0e19ed4",
+      "sha256Checksum": "ed74936a5d39e706dda8874080e044e1b4361fc3cd15743b8762dcee5e2b0f46",
+      "version": "10",
+      "createdTime": "2026-12-22T08:41:22.214Z"
+    },
+    {
+      "id": "15H3ndQWg53qnWyZHYL9kJGN9WM86jn4T",
+      "name": "12_3053 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3011821",
+      "md5Checksum": "308343b1d0e3bf8858f3a73804babc99",
+      "sha256Checksum": "32564889637d16e402ac919a74fbb9c50ae3b4a1e5082e88c8c0f812e2a86e9e",
+      "version": "9",
+      "createdTime": "2026-12-22T08:41:04.048Z"
+    },
+    {
+      "id": "15VzejhvrsP3qByiZaUAbFspY22Qb1m0X",
+      "name": "7_3064 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3359643",
+      "md5Checksum": "42602fc658954e467e0fec1ec91e5b87",
+      "sha256Checksum": "443c25b485082b2ae54b44518dd73719ba9ea3867ab93c764e0b7f5aebd0e8b7",
+      "version": "9",
+      "createdTime": "2026-12-22T08:40:34.898Z"
+    },
+    {
+      "id": "15uKWgcTyJxd5WG5-v8_GIkHTxNeQdQKR",
+      "name": "1_Cópia de 3072 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3680049",
+      "md5Checksum": "ada2c6a14110ac373e7ed7f0fc19d7be",
+      "sha256Checksum": "536fd1b4acd36ec5e057c8589ab70c78d7d79fe9b67b6bbdbb66a570f239b530",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:32.570Z"
+    },
+    {
+      "id": "18Vz-6x46vR3C8UucHoeO58rbB4OmYUEM",
+      "name": "4_3083 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3481606",
+      "md5Checksum": "78ef6d4c41ed69a7644e477a8550fc6d",
+      "sha256Checksum": "dbbe328404f11cb3d8f679a4a7d3b0976884abb4d0404c430d4892699649fc3a",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:07.198Z"
+    },
+    {
+      "id": "19UJ77Vr04PTfDjBD9oK2XEDHZJGcu40G",
+      "name": "3_3088 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5724683",
+      "md5Checksum": "10a5b83a41e1db2d5ca1d682efaf41e5",
+      "sha256Checksum": "7d0a3ce4cef1a408b0c430752cf208c35ea7fdd0bb4b6c049e7db5defa8fd4dc",
+      "version": "9",
+      "createdTime": "2026-12-22T08:38:04.681Z"
+    },
+    {
+      "id": "1B7Phz1riA004LA_6YTjpgbbBadJJ9xRu",
+      "name": "15_3069 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3501386",
+      "md5Checksum": "30d4e65998a00911ba18e2ae457719b4",
+      "sha256Checksum": "aee7ed650bf5c56042dacc8d032287a2a7558d4581fc43ddb5cc1aafde588b68",
+      "version": "10",
+      "createdTime": "2026-12-22T08:41:08.749Z"
+    },
+    {
+      "id": "1GF7MH-ywZbN6PZUhtPSSx-3hsowBlKIt",
+      "name": "2_3078 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3537416",
+      "md5Checksum": "ddd105cdd1e68c37edd31536fbe1f30c",
+      "sha256Checksum": "94a960fabd48e2b6c20265860b13234d76be6ab7790daa2cc99288625bc72e23",
+      "version": "11",
+      "createdTime": "2026-12-22T08:39:37.567Z"
+    },
+    {
+      "id": "1N2vXckHF_wqgn54nIYu8rwDvzD1cHGEp",
+      "name": "22_3070 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3529540",
+      "md5Checksum": "71bb8269dc3bf57645856f652b373b44",
+      "sha256Checksum": "be5fd2cc37996328d1a6092adb25b420ec0afb1b2726831756a2f322a2f3a76a",
+      "version": "10",
+      "createdTime": "2026-12-22T08:41:57.139Z"
+    },
+    {
+      "id": "1OBG4LOGyXoXgHwEkVG7Pt3Nes9iXqorp",
+      "name": "2_3091 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5425947",
+      "md5Checksum": "11fc429c19e05b536ef9d1cbf6727069",
+      "sha256Checksum": "a1e8c2fa902c06ebb4e9676efdceaeaec507c9e8d3a6cc0163a6abafe85b53b4",
+      "version": "11",
+      "createdTime": "2026-12-22T08:37:58.515Z"
+    },
+    {
+      "id": "1OgK38AicdjCw0SaCGUMeYqAT2QE8HzF5",
+      "name": "6_3072 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3573792",
+      "md5Checksum": "ad62833116c8fb543714d9693fd3f0a1",
+      "sha256Checksum": "89077a68658797f4fa5f2f2ac2bf0396837a5684ff70bad028ec779d24905d1a",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:30.538Z"
+    },
+    {
+      "id": "1OrqpVXGFOng5dM5JKO4ezgeoS2Hd2azm",
+      "name": "5_3079 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3264455",
+      "md5Checksum": "b79bf1a92ded98bfd99f87d4bcf72c9c",
+      "sha256Checksum": "fecaf80da5d2264376de7d30224224fb22b937f17d84fc9348470a879da5d67d",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:12.009Z"
+    },
+    {
+      "id": "1Ovatx4VJxQHPjCViMYAuOcTXxSGGR0nR",
+      "name": "1_3087 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5137343",
+      "md5Checksum": "5e6b78f8a1d056dda58878841ab32ff1",
+      "sha256Checksum": "872ff4c84f43e729479dad6316368c39f05311bf2fdcc2dc264bdaadb5a0edd8",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:11.720Z"
+    },
+    {
+      "id": "1P_zRjyewHv9wJK5KgBQGNAs_pSAXOalc",
+      "name": "3_3074 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3703509",
+      "md5Checksum": "12656c0b5082907b5ceeef2ca1659b93",
+      "sha256Checksum": "60fff642c4b1a30e6c1a919e5189dbc0e41d447777d5bfaa401120e02b3248fb",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:42.396Z"
+    },
+    {
+      "id": "1Qb-L06O5mvPFal0ibMQzbGJ7Hfmrtqbh",
+      "name": "8_3060 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3078981",
+      "md5Checksum": "440f583b117ab28d94fce2ea13a4a7d8",
+      "sha256Checksum": "7fd44ee22dc56905ebf45866670aea0af24848045b3a7f6b6db80f259ff22587",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:39.222Z"
+    },
+    {
+      "id": "1RhQPodrL8tiZ7k0NbtQpwwm4bNHcpiDd",
+      "name": "1_3055 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2596608",
+      "md5Checksum": "f8f562fb1c935ca7a57721508aa25e3d",
+      "sha256Checksum": "f258acd5bec58984fe1879b57c0d5b4eba77d7afe71866cc62e1f2328cda4c4d",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:05.865Z"
+    },
+    {
+      "id": "1V1EExU-Vasn6fqIYGJtjfwl8Fu39A2Zh",
+      "name": "16_3057 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2511173",
+      "md5Checksum": "026ec056824f2e009f217f3f50d96dc2",
+      "sha256Checksum": "a046873501cc7dccf2875e074e4965a685e6adb80d94cf92312df505d59c79a2",
+      "version": "11",
+      "createdTime": "2026-12-22T08:41:17.509Z"
+    },
+    {
+      "id": "1WzDlImmxXr76eA1PwyZ87auN4CBhv0_2",
+      "name": "23_3052 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2507474",
+      "md5Checksum": "a210a7fc3df9fa80e7893bed25cb31de",
+      "sha256Checksum": "8ff981afb22dea42cbe9ac5bfb70f4aad5a48b25ea29b0532adecab44955b0da",
+      "version": "10",
+      "createdTime": "2026-12-22T08:42:01.342Z"
+    },
+    {
+      "id": "1ZPv0kgTGtlLyMpxM1v1G03PDa8RyNyu7",
+      "name": "2_3071 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3641269",
+      "md5Checksum": "fad55403d9c2a52991a6ec3f74129500",
+      "sha256Checksum": "1ab9a91de44bc3d49bf174d45d270b1078a499536974a3994437e6ecae83c3cb",
+      "version": "9",
+      "createdTime": "2026-12-22T08:40:10.428Z"
+    },
+    {
+      "id": "1_HU7FYqdyrPEsW8banzJZazMZS6s1-sE",
+      "name": "3_3058 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2845136",
+      "md5Checksum": "f457c537799e37d8fd31a6b9622ff2a9",
+      "sha256Checksum": "7e672e4c9ae92356850fb8f54eba476dd5047ab3aa739a980ae40d9cad57cd9b",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:15.258Z"
+    },
+    {
+      "id": "1_iqm-bhO0f4qaLvQbDmT-3v7pLVMElcL",
+      "name": "5_3094 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "6352025",
+      "md5Checksum": "dcede5a21fccbab2a97aeeea52f2deb9",
+      "sha256Checksum": "e63d0b5aea947882c1dccc1e983aa307d777bf422ebe85a1868c94b9ed33eddb",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:25.576Z"
+    },
+    {
+      "id": "1a0y_Rr2BY4zxmHU5OMnw_RhIkvhh90a8",
+      "name": "19_3062 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3396120",
+      "md5Checksum": "4eaec57b88ac481cac2019c331032946",
+      "sha256Checksum": "0d9f6accfbebb82b37492e5ecb34fe77f6f2b4a802b4d98f06bb1163bdb02064",
+      "version": "9",
+      "createdTime": "2026-12-22T08:41:43.906Z"
+    },
+    {
+      "id": "1cBr1vgGfiHJnIy4sVJS_IY95AJJQrz7z",
+      "name": "7_3076 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3413207",
+      "md5Checksum": "f5e65fc0c9e14041f318e74207f2213a",
+      "sha256Checksum": "c30adfa7ee86cd93b8d7603ea0044aa3191a0cd021b28d67d7ff7c1b494c022a",
+      "version": "11",
+      "createdTime": "2026-12-22T08:40:01.690Z"
+    },
+    {
+      "id": "1eH_2ikgjXMH6RpVVTa22BJ_FsX6KYuej",
+      "name": "10_3066 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3744307",
+      "md5Checksum": "21b42a9c0261ae56b3f1e74f8521a660",
+      "sha256Checksum": "ddd3b6d1d7fed816749617e5d5fb8d566f89d13cbc952925d05a4b42c87b11ee",
+      "version": "11",
+      "createdTime": "2026-12-22T08:40:49.580Z"
+    },
+    {
+      "id": "1eKW2d3JmXGA6at5gx-Givi67Z9d8absV",
+      "name": "14_3054 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2890968",
+      "md5Checksum": "d545b760d557f6d4a839ae475fbdec26",
+      "sha256Checksum": "ad928bf39d66022d457bf34492ceb82dffb364139a375f6085e6f0da438533ca",
+      "version": "10",
+      "createdTime": "2026-12-22T08:41:12.975Z"
+    },
+    {
+      "id": "1eYq98p57mZ3xCws-O-e2QyRVriT6Dwyk",
+      "name": "8_3081 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3382142",
+      "md5Checksum": "01e0054ddee9fd7ab7ba8b92c965d12e",
+      "sha256Checksum": "4d9f107c87c4887f25c06e43c32c93b93626e4347ce66857c698042e3948b7b1",
+      "version": "9",
+      "createdTime": "2026-12-22T08:39:27.654Z"
+    },
+    {
+      "id": "1fmAoLnFDmU-ZaPmMwMovOLtY-Pyrp-1b",
+      "name": "2_3082 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3451953",
+      "md5Checksum": "8072c29f490ae25cfafc70873f774fa7",
+      "sha256Checksum": "ee7bf4683759b382b07200eab85adbf40e6e5b17469ab9a24d035fb30b5f3fa6",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:57.308Z"
+    },
+    {
+      "id": "1g7nQw_AUT5Ncf8RDJVL1_C3hBHLbUArV",
+      "name": "5_3061 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3673738",
+      "md5Checksum": "0b3116f0a53b4805ab224426c13a1039",
+      "sha256Checksum": "9da0ecd8a6e8b44e3edb6548cfc0da687a32f55470f91428706bd95c62d2fee6",
+      "version": "11",
+      "createdTime": "2026-12-22T08:40:25.731Z"
+    },
+    {
+      "id": "1haWHhqyijAb_1V_nyBABIIsCDtTXor16",
+      "name": "24_3059 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3158185",
+      "md5Checksum": "93623553f0ff7f298da1f0cce6295292",
+      "sha256Checksum": "4c473fc567bbe9efbb52308d857a4470ecd22db3472aadfa5cd2f9fff6e220d6",
+      "version": "10",
+      "createdTime": "2026-12-22T08:42:05.110Z"
+    },
+    {
+      "id": "1hwk-pC9Q__nhfWSeGaTsdEg-OvnCURUq",
+      "name": "11_3063 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3566362",
+      "md5Checksum": "9b662489a6a7ba0f08033fe718c5283f",
+      "sha256Checksum": "930f9b151a51207faa2eafb73fbdf50bb99e8fba050b5643c19c71c4a78b905b",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:54.625Z"
+    },
+    {
+      "id": "1kjlQS8V7QqCSQQ7hQQ2qiFldPibqx80f",
+      "name": "20_3051 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2788849",
+      "md5Checksum": "1cca74d6d9921a3af5ef34462fa70382",
+      "sha256Checksum": "532b7ae8b660599a060e544058ab63c4832cb9c41a600097e79807ccc0b0c1de",
+      "version": "11",
+      "createdTime": "2026-12-22T08:41:47.854Z"
+    },
+    {
+      "id": "1nAxSAPAr9beAbd_RpxErN8wQoYRcoKkg",
+      "name": "5_3077 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3450744",
+      "md5Checksum": "8bf4c03ea347d1b0cb85bd64edb933f2",
+      "sha256Checksum": "94148a839c10fe2dba8d56b2f66a04f23346d8cd224ffbe27d3e626eb500cac4",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:51.842Z"
+    },
+    {
+      "id": "1obJp22kgQY-DUgMIJUASBMGA_6SNF8Uy",
+      "name": "6_3092 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5719073",
+      "md5Checksum": "ba513d25258d5b119f8a6179c5d82ae2",
+      "sha256Checksum": "32496160088ba948e55d5895f5e160fd87ebe4d3ae62f84b9b7560e23b7bdd11",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:33.909Z"
+    },
+    {
+      "id": "1p0XwJNPhbgj3QBqHxYjr-xEWfJqszoNr",
+      "name": "7_3090 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "5371338",
+      "md5Checksum": "36c601529bbc88ec914bd0cf72c46140",
+      "sha256Checksum": "c6607210ed1093130ad7721c64a385ff276c2d4208d6774fd8eaceccde84006f",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:39.917Z"
+    },
+    {
+      "id": "1rP3cPbGeASf2RqbmcAv7Zaec7P1UmXAH",
+      "name": "8_3089 US_SHEIN_EN_20-12 - E-Bike - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "6642702",
+      "md5Checksum": "d295c6cd407d081c4bd8e9c539d8f0e9",
+      "sha256Checksum": "6a955babc1e7e366c44ec564efe24a503e35b2058b631fe59b85e1f7ecb27a79",
+      "version": "10",
+      "createdTime": "2026-12-22T08:38:46.839Z"
+    },
+    {
+      "id": "1sDLef2TRvx9lkfyBrMkVfsTblcJ4Lkhs",
+      "name": "18_3056 US_SHEIN_EN_16-12 - Smart Rings - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "2752679",
+      "md5Checksum": "74ab608cd538f111c7d0be039e091870",
+      "sha256Checksum": "bb2405609fb5679d5b216520caa47f1ee3d578c7fae9ba3d6eb79b7c7f050f17",
+      "version": "9",
+      "createdTime": "2026-12-22T08:41:39.826Z"
+    },
+    {
+      "id": "1tMD6aHpC79nj8Swngr3lQSJAR3IlPuxH",
+      "name": "21_3068 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3625169",
+      "md5Checksum": "8f5c25c0188058f0a9dc8e84e63e743e",
+      "sha256Checksum": "2aca51c8a10853784369fc7010696f1e1a888b608b2b836cbf04584ce9384495",
+      "version": "9",
+      "createdTime": "2026-12-22T08:41:52.378Z"
+    },
+    {
+      "id": "1tViz7lzAb6g88ambIEz39lv7o98X3dbs",
+      "name": "13_3062 US_SHEIN_EN_16-12 - AI Smart Glasses - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3765101",
+      "md5Checksum": "f3a9d765879b59fd1e5e138aaa1e971f",
+      "sha256Checksum": "492bd145270e6243313ec249adbcbb2e0b91fd81cc53b72ef0818043a9dd765b",
+      "version": "10",
+      "createdTime": "2026-12-22T08:40:59.709Z"
+    },
+    {
+      "id": "1tYR-pCaBY1TmHbiWOe_1f2OONkoznEWw",
+      "name": "6_3073 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3372048",
+      "md5Checksum": "bc5d5e4b69317819990bfc80235e9f45",
+      "sha256Checksum": "949a3d21cac80d5a077293ffdcf3e74c1348803b695575cda404b7e67875b0c9",
+      "version": "9",
+      "createdTime": "2026-12-22T08:39:56.891Z"
+    },
+    {
+      "id": "1v00slJcY9pKHOQe7oRzoMFQ_SrGlPkOm",
+      "name": "4_3075 US_SHEIN_EN_20-12 - Mini Laptops- K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3228343",
+      "md5Checksum": "7f8f8e3ff8d31a0129ce69006e514165",
+      "sha256Checksum": "a8b74b831f1b2c622721aa0977523db782f9e82edc44c6cbff7a657ae6b85611",
+      "version": "10",
+      "createdTime": "2026-12-22T08:39:47.105Z"
+    },
+    {
+      "id": "1vNu372hbTnklpcD8SCtGyrYR9WqawDja",
+      "name": "6_3084 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3595171",
+      "md5Checksum": "e71200ff57307bc136c4ca61f3d369b1",
+      "sha256Checksum": "551ccc7592c5b71d39d13c7d181efcf1f10facad55b7cf7fe8079b5a809e34da",
+      "version": "11",
+      "createdTime": "2026-12-22T08:39:17.145Z"
+    },
+    {
+      "id": "1vhkrcQoQqtAb2KnRYAHLw3Zrblvw1bcZ",
+      "name": "1_3086 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3783656",
+      "md5Checksum": "e184541431607d22a9584f141d96543c",
+      "sha256Checksum": "2a37252457e9d5b6f7c6e185ad081bd1af2d67d77662e1b50ea67806293d9a75",
+      "version": "9",
+      "createdTime": "2026-12-22T08:38:52.435Z"
+    },
+    {
+      "id": "1wXB4zjJ7UsbOVUHXXMCWk3btp-mMoAHP",
+      "name": "4_3067 US_SHEIN_EN_16-12 - Pocket E-Readers - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3494188",
+      "md5Checksum": "107f5ac3d2ebf2fb5717f069c827a0a5",
+      "sha256Checksum": "d5eec3316d1ccc2187fe0fcee63003ac634aa522f5f7ba9d856526d5e4a38b8f",
+      "version": "11",
+      "createdTime": "2026-12-22T08:40:20.173Z"
+    },
+    {
+      "id": "1y6dMxbKFHxPbn2KIZraptv7LdxauSLvt",
+      "name": "7_3085 US_SHEIN_EN_20-12 - E-Ink Notebooks - K. (INGLES).mp4",
+      "mimeType": "video/mp4",
+      "parents": [
+        "1ARBvLammWUHuAclNmcriwkkgeedKryBd"
+      ],
+      "size": "3577871",
+      "md5Checksum": "57e39dc35fc21bb17b4eb48cd66d709d",
+      "sha256Checksum": "7abad9babc403e570b8d5371d71509523adaddbf82457c46cee4365cf2cb2a32",
+      "version": "9",
+      "createdTime": "2026-12-22T08:39:22.454Z"
+    }
+  ],
+  "candidate_note": "Grupo de uploads mais recente e estável, sem request vinculado. Padrão - K. observado em pedidos autenticados de Kelly; candidato não atribuído. Não registrar, tratar ou mover sem esclarecer a origem.",
+  "remote_writes": 0
+}

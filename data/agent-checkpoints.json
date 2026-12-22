@@ -2842,6 +2842,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-INTAKE-1585001657090056223",
+      "next_step": "Resolver pelos links, nomes ou confirmação inequívoca do lote feita pelo solicitante; reconciliar IDs e hashes no snapshot antes do gate de proveniência e do registro flat.",
+      "objective": "Tratar e arquivar os criativos próprios SHEIN US em inglês solicitados por Nicolas; preservar os originais e reservas.",
+      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/source-identification.json",
+      "state": "aguardando_identificacao_do_lote: três leituras estáveis; 47 mp4 candidatos com padrão histórico - k. e autoria não atribuída; os cinco vídeos numerados em exclusivos pertencem a pedido anterior distinto. nenhuma alteração no drive ou na meta.",
+      "thread_id": "1585001657090056223",
+      "updated_at": "2026-12-22T18:34:00+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-INTAKE-KELLY-1562496628559188109",
       "next_step": "Nenhum novo tratamento/upload/move neste lote. Transporte de arquivo pelo produtor canonico apos heartbeat saudavel, validar receipts ACK atalhos sem alterar reserva ou duplicar linhagens",
       "objective": "Tratar e mover 30 imagens US SHEIN EN de Kelly",
@@ -16329,5 +16339,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T18:23:56+00:00"
+  "updated_at": "2026-12-22T18:34:00+00:00"
 }

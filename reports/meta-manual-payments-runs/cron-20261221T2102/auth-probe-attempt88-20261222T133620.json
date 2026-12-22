@@ -1,0 +1,134 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261221T2102/gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "observed_at": "2026-12-22T13:36:20.136178-05:00",
+  "attempt": 88,
+  "owner": "supervisor:1627319",
+  "worker_pid": 1627795,
+  "target": [
+    17252,
+    197698
+  ],
+  "report_path_scratch": "/root/.hermes/profiles/zeus/cache/scratch/probe-1ae37902058212361e866174-blu_fnmb/capture.json",
+  "screenshot": "/root/.hermes/profiles/zeus/cache/scratch/probe-1ae37902058212361e866174-blu_fnmb/accounts.png",
+  "screenshot_sha256": "687b27b6f943df67873dd34eb273364e666519d420adcee4179e2f6983615be9",
+  "dimensions": [
+    2558,
+    1390
+  ],
+  "windows_counts": [
+    4,
+    4
+  ],
+  "native_dialog_candidates_before_after": [
+    [],
+    []
+  ],
+  "capture_input_count": 0,
+  "lease_writes": 0,
+  "native_fire_claim_present": false,
+  "other_finance_recovery_active": false,
+  "writer_lock_available": true,
+  "business_id": "155263197283282",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "ax": {
+    "profile_rodolfo_ax": true,
+    "accounts_ax": true,
+    "business_id_ax": true,
+    "outstanding_balance_ax": true,
+    "challenge_ax": false,
+    "cooldown_ax": false,
+    "pending_h_ids_in_ax": [
+      "1492168699397108",
+      "1193600879907304",
+      "1667350644977659",
+      "1929541528211413",
+      "2392553118185242"
+    ]
+  },
+  "completed_layers": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [],
+  "mode": "probe_only",
+  "result": "inconclusive_no_authenticated_reload",
+  "recommended_state": "waiting_human",
+  "authenticated_reload_proven": false,
+  "same_target_prior_capture": {
+    "different_occurrence": "native:zeus:2ee720363d7d:20261222T0802",
+    "observed_at": "2026-12-22T13:29:17.053083-05:00",
+    "byte_identical": true
+  },
+  "visual_readback": {
+    "exact_business_id": "155263197283282",
+    "visible_portfolio_label": "FAX.",
+    "billing_payments_accounts_route": true,
+    "outstanding_balance_header": true,
+    "accounts_rendered": true,
+    "visible_challenge": false,
+    "visible_cooldown": false
+  },
+  "authority_verified_by_discord_exact_get": [
+    "1563960345826037821",
+    "1569193434189668453",
+    "1575022093777637377",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "original_notice": {
+    "exact_get_verified": true,
+    "message_id": "1584753968167260162",
+    "later_owner_message_ids": [],
+    "reposted": false
+  },
+  "business_or_queue_writes": false,
+  "final_api_reconciliation_pending": true,
+  "workbook_final_readback_pending": true,
+  "next_gate": "Rodolfo recarrega a mesma aba Accounts da BM contratada no Chrome do PC1, conclui a passkey se a Meta solicitar e deixa a lista aberta; novo probe exige evidência fresca da carga autenticada."
+}
