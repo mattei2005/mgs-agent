@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-22T05:00:02-05:00",
+    "updated_at": "2026-12-22T15:29:33.646789+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -5612,7 +5612,11 @@
       "id": "shein-d1-archived-ads-119bc0bcae4f3a9cc572b403",
       "meta_writes": 0,
       "operation": "119bc0bcae4f3a9cc572b403",
-      "original_authority_message_ids": ["1562060116717736078", "1562060468074455082", "1570858841023713285"],
+      "original_authority_message_ids": [
+        "1562060116717736078",
+        "1562060468074455082",
+        "1570858841023713285"
+      ],
       "path": "/root/.hermes/profiles/ares/scripts/shein-daily-report.py",
       "procedure": "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/shein-daily-and-intraday-reports.md",
       "reason": "Resolve archived ads of selected paused SHEIN campaigns from the exact campaign edge without altering the report grid. Resume the original D-1 snapshot without recollecting financial sources or replaying frozen publication.",
@@ -5622,7 +5626,13 @@
       "sha256": "084ed90dafd67fecbe2aa7c95139cc63f925f315c9e8cf5be26c79f19bac6dfa",
       "source_alert_id": "1584922233741254781",
       "status": "canonical_business_delivery_and_independent_get_verified",
-      "tests": ["tests/test_shein_daily_archived_ads.py", "tests/test_shein_daily_single_refresh.py", "tests/test_shein_reporting_quiz_hosts.py", "tests/test_report_recovery_receipt.py", "tests/test_shein_observer_policy_membership.py"],
+      "tests": [
+        "tests/test_shein_daily_archived_ads.py",
+        "tests/test_shein_daily_single_refresh.py",
+        "tests/test_shein_reporting_quiz_hosts.py",
+        "tests/test_report_recovery_receipt.py",
+        "tests/test_shein_observer_policy_membership.py"
+      ],
       "tests_passed": 29,
       "type": "shared-shein-archived-ads-read-and-d1-resume",
       "validation": "25 exact accounts/threads, 234 campaigns, 108 parts independently GET-verified. Preserved seven valid renders, original failure receipts and crontab. Canonical same-period observer OK."
@@ -81499,6 +81509,35 @@
         "deletions": 0,
         "scheduler_changes": 0
       },
+      "staging_20261222": {
+        "status": "staging_advanced_activation_blocked_native_proofs",
+        "source_message_id": "1583171304666833068",
+        "checkpoint_id": "STORAGE-FULL-CLEANUP-1578445043558129675",
+        "evidence": "reports/storage-native-proof-round-20261222.md",
+        "receipt": "/root/.hermes/profiles/zeus/artifacts/storage-activation-1583171304666833068/integrated-stage-native-complete-20261222.json",
+        "receipt_sha256": "621319b25349c1b93d676abcd6f55f31a8c0b1c4f044d121198248c3f367bfd2",
+        "gam_contention_receipt_sha256": "6b8599b74eecb58886e6ec7c0583e185c6494e1017304294e47b3c23b7560784",
+        "gam_watchdog_rebase_receipt_sha256": "72551e3835e7eb4b7e31570c6b13170151aa7e9a26b51dfde8b53f11546d1f44",
+        "qa_linked_pglite_stage_proofs": 1,
+        "qa_native_held": 15,
+        "qa_scratch_allocated_bytes": 120233984,
+        "meta_independently_reconstructed_historical_retries": 2,
+        "meta_live_retry_proven": false,
+        "atena_stage_closures_independently_verified": 2,
+        "atena_live_individual_closure_proven": false,
+        "gam_native_receipt_run": "20261222T102120-0500",
+        "gam_preview_only_copies_scanned": 36,
+        "gam_preview_only_candidates": 8,
+        "gam_preview_only_candidate_allocated_bytes": 2203643904,
+        "dr_full_required_stage_bytes": 34468700107,
+        "dr_full_available_bytes_at_last_failure": 30704201728,
+        "report_infra_status": "posted_readback_verified",
+        "report_infra_channel_id": "1498132022634483894",
+        "report_infra_message_id": "1584955834876563621",
+        "activation_authorized": false,
+        "deletions": 0,
+        "scheduler_changes": 0
+      },
       "latest_readback": {
         "source": "reports/storage-consolidated-readback-1583164756703842327.md",
         "source_message_id": "1583164756703842327",
@@ -82613,6 +82652,31 @@
       "tests_passed": 143
     },
     {
+      "id": "autopush-index-lock-recovery-9de9a869dcc0651303ac0aca",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1584951440999190529",
+      "cause": "Native staging at 10:05:51–10:05:53 ET failed on the empty persistent Git index.lock. The first failed flush and later retries hit the same lock; historical creator not attributed.",
+      "correction": "Preserved the aged unowned inode by same-filesystem atomic no-overwrite rename, with the real index unchanged. Bound the existing independent read-only observer to the exact alert and pre-alert flush. Native writer, scheduler and supervisor unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "cbffc905470f434146cf3ca616bc2b662010da30e668ab2ad44216100e27f559",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "10aba0c85d5a2434bb2f340cce5d3d11c4cb6d8b120100f1de17a4b17c5cb0d9"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/9de9a869dcc0651303ac0aca/rollback",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/9de9a869dcc0651303ac0aca/quarantine-receipt.json",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/9de9a869dcc0651303ac0aca/recovery-evidence.json",
+      "status": "target_and_delivery_validated_original_supervisor_closure_pending",
+      "first_native_retry_commit": "a09a75297d342acc0b25a25d20e1e7ee99a7528c",
+      "verified_push_commit": "a09a75297d342acc0b25a25d20e1e7ee99a7528c",
+      "report_infra_get_verified": "1584954838825959488",
+      "recovery_notice_get_verified": "1584955210927837357",
+      "tests_passed": 151
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",
@@ -83125,6 +83189,67 @@
       "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261220T2102/final-surface/surface.log",
       "pc1_binding_changed": false,
       "report_infra_message_id": "1584397662512226365"
+    },
+    {
+      "id": "finance-eggbev-gb-bot-1584946603188424796",
+      "type": "finance-gam-unidentified-operation",
+      "authority": [
+        "1584946603188424796"
+      ],
+      "agent": "zeus",
+      "updated_at": "2026-12-22T15:29:33.646789+00:00",
+      "status": "published_verified",
+      "files": {
+        "apps/finance-system/gam-revenue-core.mjs": "1244caed8c1d7837ed6eff16f503884405ba1fb1efa0bb2a89f06dc1ed5a6e13",
+        "apps/finance-system/tests/test_gam_revenue.py": "c23014eaacbd57a70b9674ec0daed1be9c25bfc1c55938fe0cd9e845f14d181c",
+        "data/finance-gam-revenue-rules.json": "3baf31ff4645ab3f1e41c325f6aa9ec420bec0c7ea9e7c1d7c92b93c86b8ce32",
+        "docs/finance-gam-email-automation.md": "038017a75ca0d53df2bb2389c42928b8feab007a02483fd3fa552cd2cf15b6a6",
+        "reports/finance-eggbev-gb-bot-1584946603188424796.md": "b024098372b33f5f3b801ce011635b34ca6e9d5b57ec3d239a60ff872fb3edcb"
+      },
+      "skills": {
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/revenue-manager-attribution-and-sequential-daily-flow.md": "61aef97f6c0553ef1464ea8ba6337e9625730739fc6449b9d65dcc3ce9ee5321"
+      },
+      "remote_files": {
+        "gam-revenue-core.mjs": "1244caed8c1d7837ed6eff16f503884405ba1fb1efa0bb2a89f06dc1ed5a6e13",
+        "finance-gam-revenue-rules.json": "05655581c81e8a851bf2f802cbfcb56490d9c99ca1ef5f7ca59d0ecc057c1021"
+      },
+      "report_path": "reports/finance-eggbev-gb-bot-1584946603188424796.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/eggbev-gb-bot-1584946603188424796",
+      "tests": 610,
+      "rule": {
+        "domain_country": "eggbev.com|gb",
+        "medium": [
+          "",
+          "-"
+        ],
+        "from_date": "2026-12-20",
+        "assignment": "BOT/Nicolas/g006-d",
+        "validity": "permanent same domain/country for missing medium; explicit media preserved"
+      },
+      "preserved": [
+        "explicit media including g006-s and q1-s",
+        "other countries and subdomains",
+        "closed periods",
+        "48 previously imported groups",
+        "source hashes and totals",
+        "catalog and rates"
+      ],
+      "cutoff": "2026-12-20",
+      "financial_revision": 812,
+      "financial_audit": "10478",
+      "idempotent_replay": true,
+      "ui_financial_writes": 0,
+      "rollback": "apps/finance-system/private/releases/eggbev-gb-bot-1584946603188424796",
+      "deletions": 0,
+      "subsequent_day": {
+        "date": "2026-12-21",
+        "cutoff": "2026-12-21",
+        "revision": 814,
+        "audit": "10482",
+        "groups": 52,
+        "idempotent_replay": true,
+        "browser_verified": true
+      }
     }
   ],
   "profile_skill_references": [

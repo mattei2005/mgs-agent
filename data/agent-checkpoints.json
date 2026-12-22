@@ -7235,12 +7235,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "21/12: QA ligou o ramo Node do chamador em staging a três provas PGlite retidas, com rollback do ponto exato; 12 protegidos (6 legados). Meta: dois handoffs históricos lidos separadamente; falta retry nativo com identidade, original e fechamento. Atena: dois recibos por clone com seed e teardown de namespace, falta emissão prospectiva dos produtores. GAM selado recusou recibo parcial 20261221T094118-0500 antes do transporte; linha eggbev.com/GB/CAD sem classificação, já solicitada no Financeiro 1584560599893807155; não propagar a regra US. Revalidar com novo recibo completo, sem replay. Único c7faea114b0b, próxima janela confirmada 22/12 10:13 ET. Sem gate congelado, alteração de agenda/produção ou exclusão; manter pai aberto.",
+      "next_step": "22/12: QA ligou ui-test/PGlite ao chamador real em staging e ao retenedor; 15 preservados inclusive seis legados; ampliar catalog/API. Meta dois históricos reconstruídos no leitor independente; três slots sem retry/fechamentos finais. Atena dois fechamentos por clone revalidados; ainda falta emissão no produtor. GAM: release financeira concorrente terminou; recibo 20261222T102120-0500 validado, 8 cópias somente em simulação; rollback do watchdog rebaseado em staging sem tocar Spend. DR full bloqueado por espaço em 21 e 22/12 (32,10 GiB requeridos; faltaram 3,51 GiB na rodada de 22/12); revalidar espaço fora da janela rápida e o recibo nativo do full, sem tocar agenda. Consumidor único c7faea114b0b, 23/12 às 10h13 ET. Sem gate de ativação, exclusão ou replay; pai aberto.",
       "objective": "Concluir saneamento cumulativo e ativar prevenção das quatro famílias com um único gate",
-      "source": "reports/storage-native-proof-round-20261221.md",
+      "source": "reports/storage-native-proof-round-20261222.md",
       "state": "scheduled_finite_native_proof_continuation",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-21T15:22:16+00:00"
+      "updated_at": "2026-12-22T15:28:23+00:00"
     },
     {
       "agent": "zeus",
@@ -8417,12 +8417,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-GB-BOT-1584946603188424796",
-      "next_step": "Consumir proc_e50a72f020a6; validar gate Python, publicar publish.py e completar fonte20/12; candidato em private/eggbev-gb-bot-1584946603188424796; nenhuma escrita financeira",
+      "next_step": "Nenhuma ação humana. Regra publicada610testes;20/12 completo revisão812/audit10478 e21/12 revisão814/audit10482; replays idempotentes, API/browser desktop/mobile; próximo22/12 ainda corrente. Evidências private/eggbev-gb-bot-1584946603188424796",
       "objective": "Eggbev GB sem medium g006-d: regra permanente e complemento20/12",
-      "source": "docs/finance-gam-email-automation.md",
-      "state": "staged_node_gate_passed_python_running",
+      "source": "reports/finance-eggbev-gb-bot-1584946603188424796.md",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-22T15:08:04+00:00"
+      "updated_at": "2026-12-22T15:29:34+00:00"
     },
     {
       "agent": "zeus",
@@ -16289,5 +16289,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-22T15:08:04+00:00"
+  "updated_at": "2026-12-22T15:29:34+00:00"
 }

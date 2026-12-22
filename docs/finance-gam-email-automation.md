@@ -158,7 +158,8 @@ Autoridade: Rodolfo `1584946603188424796`, thread `1545426987756298340`, em resp
 - Para `pl_digital-trust_eggbev_gb` / `eggbev.com|gb`, medium vazio/`-` usa **BOT/Nicolas (`g006-d`)** desde a data financeira `2026-12-20`. Regra permanente para essa mesma combinação, conforme a política `1564993480487342243`; não exige nova confirmação em relatórios futuros.
 - Preservar media explícitos, inclusive `-s`, outros gestores canônicos, Eggbev US/BR, subdomínios, valores/moedas, vertical existente `gb-cc-en`, rede, catálogo, rateio e histórico anterior. Não alterar tracking ou campanhas na origem.
 - Complemento autorizado: uma linha de 20/12, CAD `0.6399883879470376`, medium e campaign brutos `-`. Conservar os grupos já aplicados e usar parcela complementar determinística sob a mesma identidade da fonte, sem sobrescrever um grupo anterior.
-- Regra executável prevista: `unidentified_operation_by_domain_country.eggbev.com|gb`. Publicação e conclusão devem ser verificadas no checkpoint `ZEUS-FINANCE-EGGBEV-GB-BOT-1584946603188424796`; este registro da decisão não afirma implantação ou importação concluídas.
+- Regra executável publicada: `unidentified_operation_by_domain_country.eggbev.com|gb`. Release `eggbev-gb-bot-1584946603188424796`, 610 testes completos (333 Node/277 Python), ensaio real, backup e hashes local/remoto validados. Complemento de20/12 aplicado:457linhas/49grupos,48grupos anteriores preservados, revisão812/audit10478, zero pendências e replay idempotente.
+- Cadeia diária retomada para21/12:445linhas/52grupos, revisão814/audit10482, zero pendências; novo replay sem duplicação. Gastos e receita completos até21/12, próxima data22/12 ainda corrente. API e seis checks desktop/mobile passaram em cada data; sessões temporárias encerradas. Fonte: `reports/finance-eggbev-gb-bot-1584946603188424796.md`; checkpoint `ZEUS-FINANCE-EGGBEV-GB-BOT-1584946603188424796`.
 
 ## Fontes obrigatórias
 
