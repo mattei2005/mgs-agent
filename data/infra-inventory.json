@@ -83029,6 +83029,29 @@
       "report_infra_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T1402/report-infra-readback.json"
     },
     {
+      "id": "autopush-index-lock-recovery-457d8b591d644123e2cdb0c4",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585336470766485636",
+      "cause": "Native staging at 11:39:38–11:39:40 ET and retry at 11:49:43–11:49:46 ET were blocked by the same aged, empty Git index lock; historical creator unproven.",
+      "correction": "Preserved inode 2168565 by atomic no-overwrite quarantine after two holder checks; the real index was unchanged. Bound the read-only observer to the exact alert and failed flush; native watcher, guardrails and cron cadence unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "691df73de0b3237e3a48c3b7c9078201459268a407e6a17c9c49e37a04df9771",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "707b2f1cc5b263767336f9fb6dde70ac2b7dd1ee3d2253b6170cf73d2ab5a61c"
+      },
+      "rollback_baseline_commit": "debd689bba5bd8f725142010a7820980925f3581",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/457d8b591d644123e2cdb0c4/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/457d8b591d644123e2cdb0c4/quarantine-receipt.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/457d8b591d644123e2cdb0c4/recovery-evidence.json",
+      "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/457d8b591d644123e2cdb0c4/report-infra-get.json",
+      "status": "stale_lock_quarantined_scoped_observer_deployed_native_receipts_pending",
+      "tests_passed": 291
+    },
+    {
       "id": "autopush-index-lock-recovery-6fa5ed9375b8e2e143134e57",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
