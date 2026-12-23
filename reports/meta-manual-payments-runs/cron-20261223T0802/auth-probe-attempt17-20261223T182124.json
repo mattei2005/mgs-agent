@@ -1,0 +1,101 @@
+{
+  "operation_key": "b2bbfd7acaf9f2e3c9e96304",
+  "source_key": "native:zeus:2ee720363d7d:20261223T0802",
+  "job_id": "2ee720363d7d",
+  "mode": "probe_only",
+  "attempt": 17,
+  "owner": "supervisor:3681806",
+  "scheduled_at": "2026-12-23T08:02:00-05:00",
+  "verified_at": "2026-12-23T18:22:32.790434-05:00",
+  "origin_thread_id": "1563926766286803004",
+  "business_id": "155263197283282",
+  "sheet_id": 794137639,
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "b33a765373e841c44272618fe8564db930a271bd57e282560d1cf175cc223a0d",
+  "authority_actor": "344196393512075265",
+  "authority_discord_get_verified_this_probe": [
+    "1569193434189668453",
+    "1563960055504838767",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989"
+  ],
+  "discord_rate_limited_using_prior_verified_receipt": [
+    "1570815017794674749",
+    "1585282929934733444"
+  ],
+  "original_notice": {
+    "message_id": "1585282929934733444",
+    "get_status": 200,
+    "exact_thread_and_notice_verified": true,
+    "reposted": false
+  },
+  "completed_layers_do_not_replay": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_ids_ref": "gate-financial-validation.json#/pending_h_account_ids",
+  "pending_d_ids_ref": "gate-financial-validation.json#/pending_ui",
+  "pending_counts": {
+    "h": 39,
+    "d": 3
+  },
+  "new_ledger_reads_since_slot_for_pending": {
+    "h": 0,
+    "d": 0
+  },
+  "later_slot_readback": {
+    "scheduled_at": "2026-12-23T14:02:00-05:00",
+    "same_pending_sets": true,
+    "certifies_original_slot": false
+  },
+  "remaining_after_ui": [
+    "final_api_reconciliation",
+    "workbook_readback",
+    "independent_delivery_verification"
+  ],
+  "native_fire_claim_present_before_or_after": false,
+  "writer_lock_busy_before_or_after": false,
+  "pc1_active_lease_before_or_after": false,
+  "surface": {
+    "requested_window": {
+      "pid": 17252,
+      "window_id": 197698
+    },
+    "captured_at": "2026-12-23T18:21:24.926498-05:00",
+    "profile_rodolfo_ax": true,
+    "adblock_marker_ax": true,
+    "meta_tab_marker_ax": true,
+    "accounts_exact_route_ax": false,
+    "outstanding_balance_marker_ax": false,
+    "auth_marker_ax": false,
+    "cooldown_marker_ax": false,
+    "screenshot_sha256": "c89309b98a1c2e32271c6bbb18b9b7e13e51671788b523855b02c025789a0588",
+    "screenshot_dimensions": [
+      2558,
+      1390
+    ],
+    "pc1_busy_after_capture": false,
+    "same_chrome_window_live_after": true,
+    "adblock_window_title_after": true,
+    "native_gate_candidates_after": 0,
+    "capture_pixels_match_prior_receipt": true,
+    "active_tab_pixels": "What's new in AdBlock",
+    "inactive_meta_business_suite_tab_pixels": true,
+    "accounts_digital_trust_visible": false,
+    "outstanding_balance_visible": false,
+    "new_auth_challenge_observed": false,
+    "visible_cooldown": false
+  },
+  "browser_input_or_navigation": false,
+  "business_write": false,
+  "queue_mutation_by_probe": false,
+  "status": "probe_inconclusive_keep_previous_auth_gate",
+  "auth_ready": false,
+  "business_refresh_complete": false,
+  "next_gate": "Deixar a lista Accounts da Digital Trust ativa e visível no mesmo Chrome de Rodolfo no PC1 e autenticar diretamente apenas se a Meta solicitar. Exigir leitura positiva fresca antes de liberar a retomada."
+}
