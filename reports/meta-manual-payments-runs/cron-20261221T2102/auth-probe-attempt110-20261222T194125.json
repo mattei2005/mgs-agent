@@ -1,0 +1,58 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "mode": "probe_only",
+  "attempt": 110,
+  "scheduled_at": "2026-12-21T21:02:00-05:00",
+  "observed_at": "2026-12-22T19:41:25.474925-05:00",
+  "status": "inconclusive_preexisting_page_no_authenticated_reload_proven",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "auth_ready": false,
+  "fresh_authenticated_load_proven": false,
+  "authority": {
+    "discord_owner_id": "344196393512075265",
+    "exact_messages_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_contract_hash_matches_queue": true,
+    "origin_thread_id": "1563926766286803004",
+    "human_confirmation_after_slot_found": false
+  },
+  "runtime": {
+    "supervisor_owner": "supervisor:2071643",
+    "native_fire_claim_present": false,
+    "finance_writer_lock_held": false,
+    "pc1_lease_active_before_and_after_probe": false,
+    "business_delivery_id": null
+  },
+  "target": {
+    "business_id": "155263197283282",
+    "sheet_id": 794137639,
+    "window_pid": 17252,
+    "window_id": 197698,
+    "profile_rodolfo_in_ax": true,
+    "business_id_in_pixels": true,
+    "outstanding_balance_header_in_ax_and_pixels": true,
+    "pending_h_id_in_pixels": "2392553118185242",
+    "passkey_prompt_visible": false,
+    "native_dialog_candidates": 0
+  },
+  "visual_evidence": {
+    "screenshot_sha256": "23734b963f2a5d7b6fa98459733ae55bb354bf9b160b6f2b3e58e641caec62de",
+    "byte_identical_to": "auth-probe-attempt100-20261222T170120/surface.png",
+    "last_proven_new_navigation_at": "2026-12-22T14:05:04.504322-05:00",
+    "last_proven_new_navigation_result": "meta_passkey_challenge",
+    "last_proven_new_navigation_receipt": "../cron-20261222T1402/auth-visual.json",
+    "later_slot_is_not_this_occurrence_delivery": true
+  },
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "pending_ids_match_queue_exactly": true,
+  "pending_h_count": 39,
+  "pending_d_count_at_original_checkpoint": 0,
+  "completed_layers_do_not_replay": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+  "pending_after_authentication": ["reconcile pending H and only newly evidenced D events by ID", "final API reconciliation", "final workbook readback", "independent verification of this occurrence delivery"],
+  "original_cron_gate_notice_get_verified": "1584753968167260162",
+  "original_cron_gate_notice_reposted": false,
+  "browser_input_or_navigation": false,
+  "business_writes": false,
+  "queue_or_checkpoint_writes": false
+}
