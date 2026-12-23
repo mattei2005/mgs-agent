@@ -1,0 +1,61 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "mode": "probe_only",
+  "attempt": 117,
+  "observed_at": "2026-12-22T22:01:27.298741-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "auth_ready": false,
+  "result": "inconclusive_fresh_capture_of_unrelated_tab_not_fresh_load_of_target",
+  "authority": {
+    "rodolfo_exact_discord_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "native_job_active_and_contract_hash_matches": true,
+    "origin_thread_id": "1563926766286803004",
+    "latest_origin_message_id": "1585116935446597665",
+    "original_native_notice_get_verified": "1584753968167260162",
+    "owner_confirmation_since_last_confirmed_challenge": false
+  },
+  "ownership": {
+    "supervisor": "supervisor:2193058",
+    "worker_pid": 2193544,
+    "worker_pid_start_and_operation_verified": true,
+    "native_fire_claim_present": false,
+    "finance_writer_lock_held": false,
+    "finance_business_worker_found": false,
+    "pc1_lease_present_before_or_after": false,
+    "business_delivery_id": null
+  },
+  "target": {"business_id": "155263197283282", "sheet_id": 794137639, "scope": "active_tab_only"},
+  "surface": {
+    "pid": 17252,
+    "window_id": 197698,
+    "snapshot_id": "s00001e64",
+    "ax_profile_rodolfo": true,
+    "observed_visual_surface": "AdBlock update page",
+    "accounts_route_bm_and_outstanding_balance_visible": false,
+    "challenge_visible_in_current_ax_or_pixels": false,
+    "candidate_native_auth_or_save_dialogs_found": false,
+    "screenshot_sha256": "dccfe7daa162a3a1b75d82b02ce6690a794879151805c3251722902060e4097a",
+    "matches_recent_passive_capture_of_same_other_surface": true,
+    "fresh_authenticated_load_proven": false
+  },
+  "last_fresh_accounts_attempt": {
+    "observed_at": "2026-12-22T21:07:37.434586-05:00",
+    "source": "../cron-20261222T2102/auth-visual.json",
+    "passkey_challenge_confirmed_in_historical_pixels": true,
+    "certifies_original_occurrence_completion": false
+  },
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "pending_h_ids_source": "gate-financial-validation.json#/pending_h_account_ids",
+  "pending_h_ids_match_queue_and_live_contract": true,
+  "pending_h_count": 39,
+  "pending_d_count_at_original_checkpoint": 0,
+  "completed_layers_do_not_replay": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+  "pending_after_authentication": ["reconcile H and only newly evidenced D events by exact ID", "final Meta API reconciliation", "final workbook readback", "independent original delivery verification"],
+  "browser_input_or_navigation": false,
+  "business_writes": false,
+  "queue_or_checkpoint_writes": false,
+  "original_notice_reposted": false,
+  "next_gate": "Rodolfo reloads the exact Digital Trust Accounts list in his same PC1 Chrome profile, completes the passkey if prompted and confirms the fresh load in the origin thread; supervisor requires positive independent read-only proof."
+}
