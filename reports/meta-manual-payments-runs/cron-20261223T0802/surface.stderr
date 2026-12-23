@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T0802/run.py", line 64, in <module>
+    owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T0802/run.py", line 34, in owner_guard
+    assert not owners, 'finance_recovery_owner_active:'+str(owners)
+           ^^^^^^^^^^
+AssertionError: finance_recovery_owner_active:[('1ae37902058212361e866174', 'running', 'waiting_human')]
