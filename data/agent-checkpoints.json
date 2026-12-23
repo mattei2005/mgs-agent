@@ -2843,12 +2843,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1585001657090056223",
-      "next_step": "Writer canônico executa o claim e o mesmo complete em blocos do request; não concorrer. Em retomada, validar claims, ACK/atalhos/recibos e preservação RAW por ID antes de publicar mapa ou declarar pasta limpa. Verificar origem/autorização somente de 18_3056, sem travar as outras 46.",
+      "next_step": "Não concorrer com a execução canônica. Reconciliar progresso por ID no mesmo request, completar fases pendentes, auditar preservação RAW/estoque com audit.py e publicar mapa auditado na origem. Para 18_3056, confirmar origem e autorização de uso antes de registrar; não incluir arquivos vizinhos.",
       "objective": "Organizar os 47 vídeos SHEIN_US_EN confirmados por Nicolas, preservando originais e reservas",
       "source": "data/ares/creative-ops/executions/intake-1585001657090056223/preparation.json",
-      "state": "46 fontes com qa local e registro confirmado em 8c25275210f4e3a6b40ba7e2599746a1. worker canônico ativo e dono do primeiro batch 539020b0eb27802db502b9e874f9a883. último readback: 47 na entrada, 0 entregues. fonte 18_3056 retida por marca-d’água tiktok visível em frames nativos.",
+      "state": "46 tratados e verificados localmente e registrados em 8c25275210f4e3a6b40ba7e2599746a1. job canônico ativo, claim e staging isolado do primeiro batch 539020b0eb27802db502b9e874f9a883 confirmados. readback 14:17z: todos os 47 ainda na entrada, 0 entregas permanentes. fonte 18_3056 retida por watermark tiktok comprovado.",
       "thread_id": "1585001657090056223",
-      "updated_at": "2026-12-23T14:14:52+00:00"
+      "updated_at": "2026-12-23T14:17:22+00:00"
     },
     {
       "agent": "ares",
@@ -16459,5 +16459,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T14:14:52+00:00"
+  "updated_at": "2026-12-23T14:17:22+00:00"
 }
