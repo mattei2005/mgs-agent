@@ -1,0 +1,45 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "mode": "probe_only",
+  "capture_reference": "capture.json",
+  "capture_finished_at": "2026-12-23T14:11:49.369103-05:00",
+  "classification": "inconclusive_off_target_no_fresh_authenticated_accounts_load",
+  "auth_ready": false,
+  "recommended_state": "waiting_human",
+  "capture_visual_review": {
+    "active_tab": "What's new in AdBlock",
+    "site": "getadblock.com",
+    "accounts_list_visible": false,
+    "authentication_challenge_visible": false,
+    "native_dialog_visible": false,
+    "fresh_authenticated_accounts_load_proven": false
+  },
+  "separate_native_occurrence": {
+    "scheduled_at": "2026-12-23T14:02:00-05:00",
+    "evidence": "reports/meta-manual-payments-runs/pay-now-20261223T140453058082/blocked.png",
+    "gate_visually_verified": "business.facebook.com/security/twofactor/reauth/ — passkey",
+    "business_refresh_complete": false,
+    "used_to_close_or_extend_original_occurrence": false
+  },
+  "discord_get": {
+    "origin_thread_id": "1563926766286803004",
+    "owner_id": "344196393512075265",
+    "original_notice_id": "1585010691289382973",
+    "owner_followups_after_notice": [],
+    "owner_authority_messages_verified": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749", "1569193434189668453"]
+  },
+  "reconciliation": {
+    "pending_h": 39,
+    "pending_d": 2,
+    "exact_pending_id_sets": "capture.json and the original gate checkpoint",
+    "newer_h_or_d_ledger_writes_observed": false,
+    "final_api_and_sheet_readback_pending": true,
+    "initial_capture_decoder": "Expected PNG under the wrong key; the corrected decoder read screenshot_png_b64 and the second read-only capture was visually verified."
+  },
+  "next_condition": "Rodolfo opens or reloads the exact Digital Trust Accounts list in the same PC1 Chrome, completes the passkey if requested, confirms a new load in the original thread and leaves the list visible for a passive probe.",
+  "browser_input": false,
+  "meta_or_sheets_writes": false,
+  "queue_or_checkpoint_mutation": false,
+  "notice_reposted": false
+}
