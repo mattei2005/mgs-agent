@@ -81,6 +81,13 @@ For the requested quote strip in Conference from August onward, project each sel
 
 Before a Python release gate, probe the actual interpreter's imports, especially `openpyxl`: Hermes's current `python3` can lack dependencies that `/usr/bin/python3` already provides. Use the verified dependency-complete interpreter rather than installing into or modifying the active Hermes environment. If the foreground transport stops a long gate, prove that no child survived before one silent tracked rerun; consume its actual result and rerun the full failed suite after fixing the harness. Never count a partial discovery run as the full gate.
 
+## Owner-confirmed closed labels in the period selector
+
+- Separate the owner's financial sign-off, selector presentation, imported-history semantics and write locks. A request to show `· Fechado` does not authorize marking a native workspace `historical`, changing permissions, locking edits or recalculating results. Project only the label for the explicit owner-approved period set in `/api/periods`; preserve IDs, days, ordering and every other field, without mutating `PERIODS`/`periodInfo` used by the engine. Do not infer future closure from the calendar.
+- Keep the source decision in `docs/finance-owner-closed-months-2026.md`; publication state comes from its verified release/report, not from a screenshot or approval alone. Preserve the original January–July historical behavior and December/future options unless explicitly included.
+- Verify the actual per-screen selector contract: Dashboard/Payments can include historical months, while Conference intentionally filters to August onward. Check exact expected options for each screen, selected-period stability, owner/partner previews and desktop/mobile. A harness expecting all historical months in Conference is wrong; do not expand the product scope to make that test pass.
+- Publish via the coordinated release controller with both unchanged full gates, independent stage/production UI proof, and financial/state/ledger/history fingerprints inside the cutover boundary. Describe a label-only delivery as identification, not immutable month closure.
+
 ## Monthly review boundary
 
 - Current main screen: six items only — Rede1 CAD, Rede2 USD, AV USD, M2 USD, Facebook and Google — via `/review.html?period=YYYY-MM`, exclusively Rodolfo. It is read-only and does not close, freeze, settle, approve or reopen a financial month. The older expense/payroll/balance/provenance combined UI is historical; retained internal APIs below are regression controls, not instructions to restore that UI.

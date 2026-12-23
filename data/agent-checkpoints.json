@@ -7174,6 +7174,16 @@
     },
     {
       "agent": "zeus",
+      "id": "STORAGE-CLAUDE-REVIEW-1585179405834260612",
+      "next_step": "Medir todas as partições e qualificar candidatos com recuperação/dependências verificadas; Claude apenas sem ferramentas e sem envio de arquivos/segredos, sem rota paga nem alteração de gateway.",
+      "objective": "Auditar em leitura a VPS inteira e testar Claude com inventário sanitizado sob Max sem custo extra; não apagar nem alterar agentes",
+      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "state": "read_only_live_audit_started",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-23T06:20:15+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "STORAGE-CONSOLIDATED-1578450581545156739",
       "next_step": "Encerrado somente este lote. Confirmação1578484597778292748;19017nós locais+68dumpsremotos ausentes comjournalexato;38hashes,25clusters,52GAM,79outrosdumps,63DBpreservados;mesmosPIDs;HTTP200. ResultadoSHA2567c69a994b2e904d5dda9a0f5b57da4515b2ca153186ac8cb870e9c525ff1c85f;REPORT1578486172517142730 relido. Replay bloqueado; usar somente post/status para conferir. Pai integral segue aberto sem reaproveitar esta autorização.",
       "objective": "Executar somente lote consolidado qualificado:18clusters locais encerrados+140JSONcopiados+68dumpsGAMremotos; preservar produção e recuperação delimitada.",
@@ -7927,12 +7937,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-CLAUDE-PILOT-1585172518585634868",
-      "next_step": "Autorização 1585172518585634868 e política ZEUS-GPT-DEFAULT-CLAUDE-OPTIN-1585172518585634868. Sandbox 2.1.357/plugin0.5.10 verificado; Claude Code ainda loggedIn=false. Rodolfo roda sh /root/.hermes/profiles/zeus/claude-max-pilot/claude-max-auth.sh login no terminal privado da VPS. Não receber código/senha via Discord. Depois executar verify-max-usage.py, validar assinatura Max e cobrança extra desligada, modelos em sessão isolada, e tratar ativação/restart separadamente sem mexer em outros agentes.",
-      "objective": "Conectar Claude Max para piloto isolado do Zeus, Opus 5.6 e Fable 5.2 por pedido, sem API paga e sem trocar GPT padrão",
+      "next_step": "Rodolfo 1585176939264479294 concluiu login. Max oficial, créditos extras desligados e picker do CLI com Opus 5.6/Fable 5.2 validados sem inferência. Manter apenas sandbox e GPT produtivo até obter confirmação oficial para a integração Hermes/Claude Code (subscription), nos dois modelos, de que consome somente cota do Max sem créditos. Não trocar caller, não habilitar billing, não fazer inferência até esse gate; sem novo login necessário.",
+      "objective": "Conectar Claude Max ao Zeus sob demanda, preservando GPT e proibindo API paga ou créditos extras",
       "source": "reports/zeus-claude-max-pilot-1585172518585634868.md",
-      "state": "blocked_owner_claude_login_sandbox_validated",
+      "state": "max_login_and_account_overage_off_verified_hermes_billing_entitlement_unconfirmed",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-23T05:57:51+00:00"
+      "updated_at": "2026-12-23T06:12:21+00:00"
     },
     {
       "agent": "zeus",
@@ -9557,12 +9567,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-JOE-CLOSED-LABEL-1585170704662536233",
-      "next_step": "Joe audit10594 e2vistasPASS. UIstage8vistas/12periodosPASS. Consumir processos silenciosos proc_435cb587dac1(Node) e proc_0593c59a2943(Python); depois publish-ui.py e run-ui-browser.py live, reportinventario. Candidato imutavel em private/joe-closed-label-1585170704662536233/candidate.",
-      "objective": "Joe novembro quitado; publicar somente etiquetasFechado agosto-novembro no seletor",
-      "source": "discord:1545426987756298340/1585170704662536233",
-      "state": "joe_verified_ui_stage_pass_full_gates_running",
+      "next_step": "Nada pendente:Joeaudit10594saldozeroConferido semlinha/nota; releaseclosed-labels-1585170704662536233committed612testes,8liveviewsPASS,12opcoes preservadas salvo4labels. Fontecanonica atualizada; sem locks de competencia.",
+      "objective": "Joe novembro quitado e selectoragosto-novembroFechado publicado, sem alterar valores/locks pela UI",
+      "source": "reports/finance-joe-closed-label-1585170704662536233.md",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-23T05:56:27+00:00"
+      "updated_at": "2026-12-23T06:12:42+00:00"
     },
     {
       "agent": "zeus",
@@ -16429,5 +16439,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:57:51+00:00"
+  "updated_at": "2026-12-23T06:20:15+00:00"
 }

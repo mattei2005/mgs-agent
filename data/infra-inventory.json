@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-23T01:02:37-05:00",
+    "updated_at": "2026-12-23T06:12:42.969163+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -15050,7 +15050,8 @@
       "id": "zeus-claude-max-isolated-pilot-1585172518585634868",
       "agent": "zeus",
       "type": "isolated_model_provider_pilot",
-      "status": "sandbox_runtime_verified_blocked_on_owner_login",
+      "status": "max_login_and_account_overage_off_verified_hermes_billing_entitlement_unconfirmed",
+      "login_confirmation_message_id": "1585176939264479294",
       "authority_message_id": "1585172518585634868",
       "thread_id": "1578246901164150859",
       "checkpoint_id": "ZEUS-CLAUDE-PILOT-1585172518585634868",
@@ -15060,18 +15061,22 @@
       "cli_sha256": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62",
       "plugin_version": "0.5.10",
       "plugin_catalog_pin": "4ee5f2e99f354acd93753763439c268fa40af808",
-      "usage_guard_sha256": "704ce8671902e4b84978e789e8495f33d06a6b7a005789a5c601f7c78a7f8352",
+      "usage_guard_sha256": "ca42c6984d1628647569aecd3d2a8b9fecefc24ddb8c27c1b8fe1be333ac5b92",
       "model_ids": [
         "claude-opus-5-6",
         "claude-fable-5-2"
       ],
       "production_default_unchanged": "openai-codex/gpt-6.2-sol",
-      "owner_login_verified": false,
+      "owner_login_verified": true,
+      "extra_usage_enabled_on_account": false,
+      "cli_catalog_target_models_verified": true,
+      "hermes_included_quota_entitlement_verified": false,
       "inference_calls": 0,
       "gateway_changes": 0,
       "report_path": "reports/zeus-claude-max-pilot-1585172518585634868.md",
       "report_infra_channel_id": "1498132022634483894",
-      "report_infra_message_id": "1585174580442431489",
+      "report_infra_initial_message_id": "1585174580442431489",
+      "report_infra_message_id": "1585178398521557094",
       "report_infra_status": "posted_readback_verified"
     },
     {
@@ -84020,6 +84025,76 @@
       "skill_sha256": "a1ca6fedbae91f9b5aba551ab18d930bc5def46ca34bece4ff1acfeacaeb1300",
       "deployments": 0,
       "restarts": 0
+    },
+    {
+      "id": "finance-joe-closed-label-1585170704662536233",
+      "agent": "zeus",
+      "type": "finance_single_payment_and_selector_presentation",
+      "authority_message_ids": [
+        "1585170704662536233",
+        "1585163860493602846",
+        "1585165340856418417",
+        "1585165970362867806"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T06:12:42.969163+00:00",
+      "status": "completed_verified",
+      "report_path": "reports/finance-joe-closed-label-1585170704662536233.md",
+      "canonical_source": "docs/finance-owner-closed-months-2026.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/joe-closed-label-1585170704662536233",
+      "joe": {
+        "pass": true,
+        "scope": "November2026 Joe exact settlement",
+        "count": 1,
+        "results": [
+          {
+            "payee": "personnel|148",
+            "label": "Joe - Gestor:",
+            "entry_id": "4d544f53-c1bb-4b0d-bb01-b1124ba87a9d",
+            "amount_brl": "12045.44",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          }
+        ],
+        "audit_ids": [
+          "10594"
+        ],
+        "all_scenarios_preserved": 396,
+        "other_ledger_rows_preserved": true,
+        "new_ledger_rows": 0,
+        "new_notes": 0,
+        "dates_descriptions_preserved": true,
+        "financial_results_preserved_by_edits": true,
+        "concurrent_quote_refresh_reconciled": null,
+        "changed_scenarios_before_resumption": []
+      },
+      "selector_release": "closed-labels-1585170704662536233",
+      "selector_periods": [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "labels_only": true,
+      "scenario_locks_unchanged": true,
+      "files": {
+        "apps/finance-system/tests/period-preview.test.mjs": "81f857b07a13d80b4d5a2bd2b769a914bdb17298d4b7e0c6e255f65d8a971198",
+        "apps/finance-system/workspace.mjs": "f23d247347b93dc68231162952d201b4cda3c0834671aba8d34a9e15505aa2c9"
+      },
+      "skills": {
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/payments-approvals-nicolas-pilot.md": "5566c7c99584bba961e2cfbfd2b6ea6e1f762ea593412759d6f74d8e747f5171",
+        "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/preventive-release-gate-and-review.md": "132039937adb8eda77fb8357779a6f91e6bc461c4c3a88f01291ca87b66d52b3"
+      },
+      "tests": 612,
+      "ui_views": 8,
+      "ledger_edits": 1,
+      "new_ledger_rows": 0,
+      "new_payment_notes": 0,
+      "selector_financial_writes": 0,
+      "gateway_restarts": 0
     }
   ],
   "profile_skill_references": [

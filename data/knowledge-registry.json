@@ -12641,15 +12641,33 @@
         "zeus"
       ],
       "domain": "finance",
-      "effective_at": "2026-12-23T05:19:59+00:00",
-      "id": "FINANCE-OWNER-CLOSED-MONTHS-1585163860493602846",
+      "effective_at": "2026-12-23T06:12:42+00:00",
+      "id": "FINANCE-OWNER-CLOSED-LABELS-1585170704662536233",
       "kind": "decision",
       "owner": "Rodolfo",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Agosto-novembro2026 fechados pelo owner; identificacao visual publicada, sem lock",
+      "updated_at": "2026-12-23T06:12:42+00:00"
+    },
+    {
+      "canonical_key": "finance.owner-closed-months.2026-08-through-11",
+      "canonical_source": "docs/finance-owner-closed-months-2026.md",
+      "consumers": [
+        "finance-dashboard",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-23T05:19:59+00:00",
+      "id": "FINANCE-OWNER-CLOSED-MONTHS-1585163860493602846",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "FINANCE-OWNER-CLOSED-LABELS-1585170704662536233",
       "title": "Owner confirma agosto-novembro2026 fechados; status aplicativo ainda pendente",
-      "updated_at": "2026-12-23T05:19:59+00:00"
+      "updated_at": "2026-12-23T06:12:42+00:00"
     },
     {
       "canonical_key": "finance.sheets.owner-visual-reference",
@@ -20283,5 +20301,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:52:14+00:00"
+  "updated_at": "2026-12-23T06:12:42+00:00"
 }
