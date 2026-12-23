@@ -3192,6 +3192,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-REJECTED-ADS-1585172894517043232",
+      "next_step": "Aguardar reautenticação do acesso anunciante BOT já vinculado à Eggbev 01; depois reler os 15 IDs congelados, comprovar ADVERTISE, adquirir os locks canônicos e retomar apenas o saldo. Não usar o vínculo de tráfego direto para anúncios Messenger.",
+      "objective": "Excluir apenas os 275 anúncios identificados no relatório e ainda DISAPPROVED, sem alterar campanhas ou conjuntos",
+      "source": "data/ares/meta-ads/audit/delete-ads-1585172894517043232/manifest.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/summary.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/eggbev-readonly-diagnosis.json; discord:1585172894517043232; discord:1585173035025965108",
+      "state": "partial_validated: 260/275 deleted por id em 19 contas; 257 shein, 3 cpv. os mesmos 15 da eggbev-us-cc-en-01 seguem disapproved e são messenger; a autenticação bot vigente recusou 190/460 após reler o cofre. sem write em campanha, conjunto, orçamento ou permissões. as 289 contas não consultadas não fazem parte do lote.",
+      "thread_id": "1565084013763371009",
+      "updated_at": "2026-12-23T06:31:32+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-ROI-SHEIN-CPV-20261018-1561388893558014103",
       "next_step": "Entregar dois blocos na thread com lucro de aquisicao, sem SMS e diferenca SB×Meta explicita; futuras atualizacoes exigem novo snapshot.",
       "objective": "Apurar investimento USD e lucro SHEIN/CPV em 18/10/2026 nas faixas 0 a 15% e negativas com conciliacao Meta.",
@@ -7175,12 +7185,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-CLAUDE-REVIEW-1585179405834260612",
-      "next_step": "Medir todas as partições e qualificar candidatos com recuperação/dependências verificadas; Claude apenas sem ferramentas e sem envio de arquivos/segredos, sem rota paga nem alteração de gateway.",
-      "objective": "Auditar em leitura a VPS inteira e testar Claude com inventário sanitizado sob Max sem custo extra; não apagar nem alterar agentes",
-      "source": "context/storage-full-cleanup-daily-prevention-20261204.md",
-      "state": "read_only_live_audit_started",
+      "next_step": "Censo final sem erros e Opus 5.6 real no Claude Code nativo; plugin Hermes segue indisponível para produção. Potencial 2,64 GiB Meta verificado byte a byte; qualificar leitores, fechamento por ocorrência, preservação e mecanismo Git antes de qualquer manifesto. Ensaios QA de 1,61 GiB continuam preservados com falha/timeout. Não interromper o backup observado nem alterar agendas.",
+      "objective": "Auditar em leitura todas as partições persistentes da VPS dos agentes e testar Claude no Max sem alterações operacionais",
+      "source": "reports/storage-claude-review-1585179405834260612.md",
+      "state": "filesystem_census_and_direct_claude_smoke_verified_no_delete_gate",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-23T06:20:15+00:00"
+      "updated_at": "2026-12-23T06:28:32+00:00"
     },
     {
       "agent": "zeus",
@@ -7201,6 +7211,16 @@
       "state": "completed_validated",
       "thread_id": "1578246901164150859",
       "updated_at": "2026-12-08T15:12:40+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "STORAGE-CONSOLIDATED-CLAUDE-1585182917330608304",
+      "next_step": "Uma única confirmação para o manifesto 29116f4c6111e8df59aaf3d71ac1ec105c8188f1d58bc86f7fb68fde284ea623: 1357 arquivos históricos Meta + 6 clusters de QA concluídos, 5073297408 bytes. Após confirmação, reler a pergunta/resposta, revalidar manifesto e leitores, preparar executor restrito auditável, coordenar watcher Git para os arquivos rastreados e validar efeitos. Não tocar em exclusões, backup ou recorrência sem o gate. Claude Opus direto sob Max nesta thread, sem plugin/global.",
+      "objective": "Concluir revisão integral em uma entrega e executar somente o lote se Rodolfo confirmar; adotar Claude nesta thread por revisão direta isolada",
+      "source": "reports/storage-consolidated-claude-1585182917330608304.md",
+      "state": "unified_exact_manifest_readonly_verified_awaiting_single_critical_confirmation",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-23T06:46:32+00:00"
     },
     {
       "agent": "zeus",
@@ -16439,5 +16459,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T06:20:15+00:00"
+  "updated_at": "2026-12-23T06:46:32+00:00"
 }

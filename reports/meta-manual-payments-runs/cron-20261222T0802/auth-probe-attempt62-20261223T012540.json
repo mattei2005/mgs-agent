@@ -1,0 +1,131 @@
+{
+  "operation_key": "3d06d183235ab5fafa66e24f",
+  "source_key": "native:zeus:2ee720363d7d:20261222T0802",
+  "mode": "probe_only",
+  "supervisor_attempt": 62,
+  "owner_observed": "supervisor:2516032",
+  "worker_pid": 2519620,
+  "worker_pid_start_ticks_parent_and_operation_env_verified": true,
+  "scheduled_at": "2026-12-22T08:02:00-05:00",
+  "authority": {
+    "author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "discord_get_verified_ids": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_contract_hash_matches_queue": true,
+    "native_enabled": true,
+    "native_claim_present": false,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T0802/gate-financial-validation.json",
+  "checkpoint_sha256": "824a358c76ebe140128bcd12c7292155f6758b6fadd762f4597af922e3a6914d",
+  "completed_layers_not_replayed": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118"
+  ],
+  "pending_ids_match_queue_checkpoint_and_active_scope": true,
+  "reconciliation": {
+    "concurrent_finance_workers": 0,
+    "writer_lock_held": false,
+    "later_native_slots_reviewed": [
+      "2026-12-22T14:02:00-05:00",
+      "2026-12-22T21:02:00-05:00"
+    ],
+    "later_slots_all_blocked_meta_passkey_with_zero_fresh_h": true
+  },
+  "pc1": {
+    "captured_at": "2026-12-23T01:25:40.928511-05:00",
+    "browser_pid": 17252,
+    "browser_window_id": 197698,
+    "approved_profile_marker_in_ax": true,
+    "target_business_id": "155263197283282",
+    "accounts_target_visible_in_ax_or_pixels": false,
+    "different_active_page_confirmed_in_pixels": true,
+    "visible_challenge_in_ax": false,
+    "native_challenge_window_detected": false,
+    "cooldown_signal_in_ax": false,
+    "fresh_authenticated_load_proven": false,
+    "capture_sha256": "dccfe7daa162a3a1b75d82b02ce6690a794879151805c3251722902060e4097a",
+    "capture_sha256_matches_attempt61": true,
+    "methods": [
+      "list_windows",
+      "get_window_state",
+      "vision_analyze"
+    ],
+    "pc1_lease_acquired": false,
+    "input_or_navigation": false,
+    "unrelated_page_image_not_persisted_in_operation_report": true
+  },
+  "delivery": {
+    "original_notice_id_thread_and_gate_phrase_verified_via_get": "1584919983253618883",
+    "no_new_thread_messages_after": "1585116935446597665",
+    "new_confirmation_observed": false,
+    "notice_reposted": false
+  },
+  "remaining_after_auth": [
+    "H_only_for_checkpoint_pending_ids_after_reconciliation",
+    "D_only_for_still_pending_or_new_proven_events",
+    "final_api_reconciliation",
+    "exact_workbook_readback",
+    "independent_delivery_verification"
+  ],
+  "result": "inconclusive_active_tab_not_target_no_authenticated_reload_proven",
+  "recommended_state": "waiting_human",
+  "auth_ready": false,
+  "business_or_delivery_writes": 0,
+  "queue_or_checkpoint_writes": false
+}
