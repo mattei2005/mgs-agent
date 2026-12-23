@@ -1,0 +1,53 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "mode": "probe_only",
+  "attempt": 62,
+  "classification": "inconclusive_off_target_no_fresh_authenticated_accounts_load",
+  "auth_ready": false,
+  "recommended_state": "waiting_human",
+  "capture_finished_at": "2026-12-23T14:45:40.389565-05:00",
+  "owner": "supervisor:3499751",
+  "probe_worker_pid": 3500673,
+  "pc1": {
+    "chrome_pid": 17252,
+    "chrome_window_id": 197698,
+    "same_profile_confirmed_in_ax": true,
+    "active_tab": "AdBlock",
+    "accounts_list_visible": false,
+    "authentication_challenge_visible": false,
+    "fresh_authenticated_accounts_load_proven": false,
+    "native_dialog_candidates": 0,
+    "native_fire_claim_present": false,
+    "desktop_lease_active": false,
+    "desktop_and_writer_guards_held_readonly": true,
+    "screenshot": "surface.png",
+    "screenshot_sha256": "7cd83a0eac12abe5404cfcebabbc6705557ab5267dea345889838fc713ce25bf",
+    "screenshot_dimensions": [2558, 1390]
+  },
+  "target": {"business_id": "155263197283282", "sheet_id": 794137639},
+  "discord_get": {
+    "original_notice_id": "1585010691289382973",
+    "origin_thread_id": "1563926766286803004",
+    "verified_owner_id": "344196393512075265",
+    "authority_message_ids": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749", "1569193434189668453"],
+    "owner_followup_after_notice": false
+  },
+  "reconciliation": {
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+    "checkpoint_sha256": "9319821a65197b03fb3ae3248d7683bf434db4bb05294e9e495d56b8e21f59ef",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "completed_layers_not_replayed": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+    "pending_h_count": 39,
+    "pending_d_count": 2,
+    "exact_pending_id_sets": "Original checkpoint and original continuity source matched; retain those lists without expansion",
+    "sheets_snapshot_comparison": "The two persisted Sheets GET readbacks show all 39 original H cells and both original D cells preserved by ID, including values and notes; no fresh final Sheets GET claimed",
+    "pending_final_steps": ["api_final_reconciliation", "sheet_exact_readback"],
+    "separate_later_occurrence": "cron-20261223T1402: auth-visual.json recorded the Meta passkey at 14:05 ET; that occurrence was not used to close or expand the original"
+  },
+  "next_condition": "Rodolfo opens or reloads Digital Trust Accounts in the same Chrome on PC1, completes the Meta passkey if prompted, confirms the new load in the original thread, and leaves Accounts visible for a passive probe",
+  "browser_input": false,
+  "business_writes": false,
+  "queue_or_checkpoint_mutation": false,
+  "notice_reposted": false
+}
