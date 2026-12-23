@@ -1,4 +1,4 @@
-"""Exact archived children of a paused campaign can prove its report quiz."""
+"""Exact archived children can prove a report quiz independently of parent status."""
 import importlib.util
 import json
 import os
@@ -26,16 +26,17 @@ class ArchivedAds(unittest.TestCase):
         self.runner.domains = {'11': 'yolokfx.com'}
         self.runner.policy, self.runner.bindings, self.runner.day = {}, [], '2026-12-21'
         self.parents = {'21': {'id': '21', 'account_id': '11', 'status': 'PAUSED'},
-                        '22': {'id': '22', 'account_id': '11', 'status': 'ACTIVE'}}
+                        '22': {'id': '22', 'account_id': '11', 'status': 'ACTIVE'},
+                        '23': {'id': '23', 'account_id': '11', 'status': 'DELETED'}}
         self.ad = {'id': '31', 'account_id': '11', 'campaign_id': '21', 'effective_status': 'ARCHIVED',
                    'creative': {'link_url': 'https://yolokfx.com/quiz/us/sh2-g002/'}}
-        for file, value in [('selected', ['21', '22']), ('campaigns', list(self.parents.values())),
+        for file, value in [('selected', ['21', '22', '23']), ('campaigns', list(self.parents.values())),
                             ('adsets', []), ('ads', [])]:
             daily.save(self.account / (file + '.json'), value)
         self.runner.graph = Mock(return_value={'data': [self.ad]})
 
-    def test_paused_parent_uses_exact_archived_ads_not_adsets_or_active_parent(self):
-        self.runner.recover_archived_configuration(self.account, '11', ['21', '22'], self.parents)
+    def test_paused_parent_uses_exact_archived_ads_not_adsets_or_deleted_parent(self):
+        self.runner.recover_archived_configuration(self.account, '11', ['21', '23'], self.parents)
         self.runner.graph.assert_called_once()
         path, params = self.runner.graph.call_args.args
         self.assertEqual(path, '21/ads')
@@ -43,6 +44,19 @@ class ArchivedAds(unittest.TestCase):
         self.assertEqual(daily.load(self.account / 'ads.json'), [self.ad])
         self.assertEqual(daily.reporting_quiz([self.ad], '11', 'yolokfx.com'), 'v2')
         self.runner.recover_archived_configuration(self.account, '11', ['21'], self.parents)
+        self.runner.graph.assert_called_once()
+
+    def test_active_parent_with_no_ads_uses_only_the_exact_archived_ads_edge(self):
+        archived = dict(self.ad, campaign_id='22')
+        self.runner.graph.return_value = {'data': [archived]}
+        self.runner.recover_archived_configuration(self.account, '11', ['22'], self.parents)
+        path, params = self.runner.graph.call_args.args
+        self.assertEqual(path, '22/ads')
+        self.assertEqual(json.loads(params['effective_status']), ['ARCHIVED'])
+        self.assertEqual(daily.load(self.account / 'ads.json'), [archived])
+        self.assertEqual(daily.load(self.account / 'adsets.json'), [])
+        self.assertEqual(daily.reporting_quiz([archived], '11', 'yolokfx.com'), 'v2')
+        self.runner.recover_archived_configuration(self.account, '11', ['22'], self.parents)
         self.runner.graph.assert_called_once()
 
     def test_cross_campaign_account_duplicate_or_unarchived_result_does_not_write(self):
@@ -69,7 +83,7 @@ class ArchivedAds(unittest.TestCase):
 
     def test_cached_repair_only_uses_frozen_binding_and_selection(self):
         with patch.object(daily, 'Runner', return_value=self.runner) as factory:
-            for invalid in ('11:99', '12:21', '11:22', 'act_11:21'):
+            for invalid in ('11:99', '12:21', '11:23', 'act_11:21'):
                 with self.subTest(target=invalid), self.assertRaises(AssertionError):
                     self.runner.recover_cached_archived_ads(invalid)
             factory.assert_not_called()
@@ -77,6 +91,15 @@ class ArchivedAds(unittest.TestCase):
             self.runner.recover_cached_archived_ads('11:21')
             factory.assert_called_once()
             self.runner.graph.assert_called_once()
+
+    def test_cached_repair_active_parent_checks_quiz_without_repeating_get(self):
+        self.runner.graph.return_value = {'data': [dict(self.ad, campaign_id='22')]}
+        with patch.object(daily, 'Runner', return_value=self.runner) as factory:
+            self.runner.recover_cached_archived_ads('11:22')
+            self.runner.recover_cached_archived_ads('11:22')
+        factory.assert_called_once()
+        self.runner.graph.assert_called_once()
+        self.assertEqual(self.runner.graph.call_args.args[0], '22/ads')
 
     def test_cached_repair_empty_edge_preserves_unknown(self):
         self.runner.graph.return_value = {'data': []}
