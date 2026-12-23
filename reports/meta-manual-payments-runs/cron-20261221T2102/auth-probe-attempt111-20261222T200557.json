@@ -1,0 +1,62 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "scheduled_at": "2026-12-21T21:02:00-05:00",
+  "mode": "probe_only",
+  "attempt": 111,
+  "observed_at": "2026-12-22T20:05:57.709045-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "status": "inconclusive_preexisting_page_no_authenticated_reload_proven",
+  "auth_ready": false,
+  "authority": {
+    "owner_id": "344196393512075265",
+    "exact_discord_get_verified": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_contract_hash_matches_queue": true,
+    "origin_thread_id": "1563926766286803004",
+    "owner_confirmation_after_last_proven_challenge": false
+  },
+  "runtime": {
+    "owner": "supervisor:2095303",
+    "state_observed": "running",
+    "cause_observed": "waiting_human",
+    "native_fire_claim_present": false,
+    "finance_writer_lock_held_at_preflight": false,
+    "pc1_lease_held_at_capture_checks": false,
+    "business_delivery_id": null
+  },
+  "target": {
+    "business_id": "155263197283282",
+    "sheet_id": 794137639,
+    "window_pid": 17252,
+    "window_id": 197698,
+    "rodolfo_profile_marker_in_ax": true,
+    "exact_accounts_bm_in_ax_and_pixels": true,
+    "outstanding_balance_header_in_ax_and_pixels": true,
+    "checkpoint_h_rows_matched_in_ax": 5,
+    "checkpoint_h_id_verified_in_pixels": "2392553118185242",
+    "challenge_in_current_ax_or_pixels": false,
+    "native_dialog_candidates": 0
+  },
+  "freshness": {
+    "screenshot_sha256": "23734b963f2a5d7b6fa98459733ae55bb354bf9b160b6f2b3e58e641caec62de",
+    "byte_identical_to": "auth-probe-attempt100-20261222T170120/surface.png",
+    "last_proven_new_navigation_at": "2026-12-22T14:05:04.504322-05:00",
+    "last_proven_new_navigation_result": "meta_passkey_challenge",
+    "last_proven_new_navigation_receipt": "../cron-20261222T1402/auth-visual.json",
+    "fresh_authenticated_load_proven": false,
+    "no_more_identical_passive_captures_in_this_turn": true
+  },
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "checkpoint_pending_ids_match_queue_exactly": true,
+  "pending_h_count": 39,
+  "pending_d_count_at_original_checkpoint": 0,
+  "completed_layers_do_not_replay": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+  "pending_after_authentication": ["reconcile existing H proofs and newly evidenced D events by exact ID", "final Meta API reconciliation", "final workbook readback", "independent verification of this occurrence delivery"],
+  "original_cron_gate_notice_get_verified": "1584753968167260162",
+  "original_cron_gate_notice_reposted": false,
+  "human_step": "Recarregar Accounts da Digital Trust no mesmo Chrome do PC1, concluir a passkey se solicitada, deixar a lista aberta e confirmar o novo carregamento na thread de origem.",
+  "browser_input_or_navigation": false,
+  "business_writes": false,
+  "queue_or_checkpoint_writes": false
+}
