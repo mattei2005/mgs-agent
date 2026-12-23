@@ -82894,6 +82894,31 @@
       "report_infra_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T1402/report-infra-readback.json"
     },
     {
+      "id": "autopush-index-lock-recovery-c7339933493cb32f0689e6f4",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585238330222579739",
+      "cause": "Abandoned empty Git index.lock blocked native staging at 05:08:52–05:08:54 ET and additional flushes; historical creator unproven.",
+      "correction": "Quarantined exact inode 2154231 without deletion or mutation of the real index. Bound the read-only supervisor verifier to the old alert and exact flush. Retained the original Git writer and cadence.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "78ceb164015861fba7534fc7377b969078c642fb38ab28686f3150b2d43ed2ca",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "be707b46e8f72ff03c9825a45a6fdfd50d9692175bdd4952a02a4837f5732438",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "7ea327026f5214ff2340d6130b518472e49955ca6e2a2914cffefcbff682f731"
+      },
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/c7339933493cb32f0689e6f4/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/c7339933493cb32f0689e6f4/quarantine-receipt.json",
+      "first_native_retry_commit": "779c2f397890667c97d7881d085d17d9ae096e53",
+      "native_push_at": "2026-12-23T05:35:02-05:00",
+      "status": "native_push_verified_awaiting_canonical_recovery_notice",
+      "report_infra_get_verified": "1585244804743434241",
+      "tests_passed": 274
+    },
+    {
       "id": "autopush-index-lock-recovery-bb5ca9e7ed9704cde4212df2",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
