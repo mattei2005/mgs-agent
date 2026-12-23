@@ -13732,10 +13732,10 @@
       "id": "meta-manual-payments-digital-trust",
       "next_step": "Após autenticação no mesmo Chrome de Rodolfo no PC1, confirmar acesso fresco à lista Accounts da BM do contrato, em probe_only sem escrever/navegar; a aba própria com desafio foi fechada, a aba original de novidades do AdBlock continuou ativa e a aba Meta ficou inativa, portanto essa superfície não prova liberação nem um desafio atual no probe. Exigir leitura fresca do alvo, após autenticação confirmada, antes de AUTH_READY. Retomar somente os H pendentes e os eventos D ainda abertos segundo o checkpoint e a reconciliação atual, reconciliar evidências já publicadas por ID e fazer API final/readback. Não reaplicar funding, invoices ou a publicação inicial; não reabrir contas arquivadas, não certificar outro slot e não duplicar o aviso do cron. Para o consumidor em probe_only: se o desafio persistir, começar o retorno interno com a frase exata Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1. Se o probe for inconclusivo, retornar internamente Pendente: probe inconclusivo, manter o gate de autenticação humana anterior, sem alegar desafio novo. Não repetir navegação, não alterar abas preexistentes e não repostar aviso do cron original.",
       "objective": "Atualização financeira recorrente Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T0802/gate-financial-validation.json",
-      "state": "rodada 2026-12-23t08:02:00-05:00: invoices e métricas api validadas para 56 contas ativas; 39 saldos h e 3 eventos d pendentes por passkey meta comprovada em ax e pixels no chrome de rodolfo no pc1. abas não alvo preservadas. nenhum pagamento ou alteração de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T1402/gate-financial-validation.json",
+      "state": "rodada 2026-12-23t14:02:00-05:00: invoices e métricas api validadas para 56 contas ativas; 39 saldos h e 3 eventos d pendentes por passkey meta comprovada em ax e pixels no chrome de rodolfo no pc1. abas não alvo preservadas. nenhum pagamento ou alteração de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-23T13:08:15+00:00"
+      "updated_at": "2026-12-23T19:06:45+00:00"
     },
     {
       "agent": "zeus",
@@ -16529,5 +16529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T16:03:24+00:00"
+  "updated_at": "2026-12-23T19:06:45+00:00"
 }
