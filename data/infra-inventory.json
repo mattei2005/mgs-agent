@@ -82867,6 +82867,30 @@
       "report_infra_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T1402/report-infra-readback.json"
     },
     {
+      "id": "autopush-index-lock-recovery-bb5ca9e7ed9704cde4212df2",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585211898595508255",
+      "cause": "Abandoned empty Git index.lock blocked the 03:21:52–03:21:54 ET native flush; historical creator unproven.",
+      "correction": "Atomically quarantined exact inode 2100901 without deletion; real index unchanged. Added exact incident scope to the read-only verifier. Retained original watcher, Git index, supervisor and schedules.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "ff38504438ae1575ba173ead3fd5f01eb74f7d577ebc1278bc8cb2407573a56a",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "19c17f9c6f757359112c36ce1ad84cf3cb28f76646dffd69832f45f52746a042",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "c1f3ece49ca56eb8d3e5e71314e71ef9a8c3134c69fe3d6715c99eb7d79f30a8"
+      },
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/quarantine-receipt.json",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/checkpoint.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/rollback",
+      "status": "quarantine_and_infra_report_verified_awaiting_native_retry",
+      "report_infra_get_verified": "1585215465150619659",
+      "tests_passed": 235
+    },
+    {
       "id": "autopush-index-lock-recovery-4ec30c557e3c3c58e8582241",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
