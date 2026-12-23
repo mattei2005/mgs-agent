@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "active",
+  "status": "completed",
   "outbox": {
     "initial:1": {
       "payload": {
@@ -9601,6 +9601,646 @@
       "message_id": "1585082895259803728",
       "verified": true,
       "verified_at": "2026-12-22T23:53:32Z"
+    },
+    "day-30:1": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — tráfego diário por país · 1/5",
+            "color": 3447003,
+            "description": "Dia 30/30 · 2026-12-22T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nMesmo grupo de 38 domínios e subdomínios do ranking; países por IP, não pessoas.\nCobertura: 38/38 domínios. Total: 3.082.864 requisições estimadas.",
+            "fields": [
+              {
+                "name": "yolokfx.com · 1.891.960 req.",
+                "value": "Estados Unidos (US): 1.885.833 · 99.7%\nAlemanha (DE): 2.040 · 0.1%\nBrasil (BR): 657 · 0.0%\nPaíses Baixos (NL): 539 · 0.0%\nPR: 430 · 0.0%\nCanadá (CA): 391 · 0.0%\nMéxico (MX): 300 · 0.0%\nFrança (FR): 168 · 0.0%\nIrlanda (IE): 131 · 0.0%\nPH: 111 · 0.0%\nOutros (58 países/categorias): 1.360 · 0.1%",
+                "inline": false
+              },
+              {
+                "name": "mavroa.com · 194.871 req.",
+                "value": "Estados Unidos (US): 189.361 · 97.2%\nAlemanha (DE): 1.586 · 0.8%\nMéxico (MX): 624 · 0.3%\nPaíses Baixos (NL): 576 · 0.3%\nPR: 570 · 0.3%\nCanadá (CA): 348 · 0.2%\nDO: 270 · 0.1%\nCO: 223 · 0.1%\nBrasil (BR): 154 · 0.1%\nEspanha (ES): 140 · 0.1%\nOutros (39 países/categorias): 1.019 · 0.5%",
+                "inline": false
+              },
+              {
+                "name": "creditoparaveiculo.com · 345.024 req.",
+                "value": "Brasil (BR): 326.128 · 94.5%\nEstados Unidos (US): 13.639 · 4.0%\nAlemanha (DE): 1.689 · 0.5%\nSingapura (SG): 1.321 · 0.4%\nPaíses Baixos (NL): 705 · 0.2%\nChina (CN): 410 · 0.1%\nFrança (FR): 340 · 0.1%\nReino Unido (GB): 314 · 0.1%\nIndonésia (ID): 63 · 0.0%\nCL: 61 · 0.0%\nOutros (49 países/categorias): 354 · 0.1%",
+                "inline": false
+              },
+              {
+                "name": "gamezonead.com · 251.225 req.",
+                "value": "Brasil (BR): 239.087 · 95.2%\nEstados Unidos (US): 6.271 · 2.5%\nPaíses Baixos (NL): 2.506 · 1.0%\nAlemanha (DE): 1.697 · 0.7%\nItália (IT): 276 · 0.1%\nAE: 242 · 0.1%\nBélgica (BE): 177 · 0.1%\nIndonésia (ID): 172 · 0.1%\nPL: 165 · 0.1%\nSingapura (SG): 97 · 0.0%\nOutros (43 países/categorias): 535 · 0.2%",
+                "inline": false
+              },
+              {
+                "name": "dicasfinancas.info · 9.994 req.",
+                "value": "Estados Unidos (US): 3.483 · 34.9%\nPaíses Baixos (NL): 3.055 · 30.6%\nAlemanha (DE): 1.557 · 15.6%\nBrasil (BR): 500 · 5.0%\nSingapura (SG): 226 · 2.3%\nBT: 203 · 2.0%\nNZ: 166 · 1.7%\nChina (CN): 92 · 0.9%\nReino Unido (GB): 90 · 0.9%\nAustrália (AU): 85 · 0.9%\nOutros (65 países/categorias): 537 · 5.4%",
+                "inline": false
+              },
+              {
+                "name": "growpowerhub.com · 14.954 req.",
+                "value": "Estados Unidos (US): 10.009 · 66.9%\nPaíses Baixos (NL): 1.952 · 13.1%\nBélgica (BE): 1.342 · 9.0%\nAlemanha (DE): 482 · 3.2%\nBrasil (BR): 287 · 1.9%\nAustrália (AU): 277 · 1.9%\nRússia (RU): 144 · 1.0%\nChina (CN): 129 · 0.9%\nIndonésia (ID): 122 · 0.8%\nÍndia (IN): 89 · 0.6%\nOutros (22 países/categorias): 121 · 0.8%",
+                "inline": false
+              },
+              {
+                "name": "vizioid.com · 13.954 req.",
+                "value": "Estados Unidos (US): 10.265 · 73.6%\nBélgica (BE): 1.316 · 9.4%\nPaíses Baixos (NL): 1.019 · 7.3%\nAlemanha (DE): 720 · 5.2%\nÍndia (IN): 354 · 2.5%\nSingapura (SG): 59 · 0.4%\nReino Unido (GB): 41 · 0.3%\nFrança (FR): 35 · 0.3%\nBrasil (BR): 28 · 0.2%\nRússia (RU): 23 · 0.2%\nOutros (33 países/categorias): 94 · 0.7%",
+                "inline": false
+              },
+              {
+                "name": "escalatepower.com · 24.746 req.",
+                "value": "Estados Unidos (US): 21.591 · 87.3%\nAlemanha (DE): 887 · 3.6%\nBélgica (BE): 673 · 2.7%\nPaíses Baixos (NL): 591 · 2.4%\nBrasil (BR): 276 · 1.1%\nIL: 270 · 1.1%\nNZ: 69 · 0.3%\nSingapura (SG): 55 · 0.2%\nÍndia (IN): 37 · 0.1%\nFrança (FR): 35 · 0.1%\nOutros (37 países/categorias): 262 · 1.1%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:day-30:1 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "770742674626432433",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:25Z",
+      "message_id": "1585445259989487691",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:27Z"
+    },
+    "day-30:2": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — tráfego diário por país · 2/5",
+            "color": 3447003,
+            "description": "Dia 30/30 · 2026-12-22T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nMesmo grupo de 38 domínios e subdomínios do ranking; países por IP, não pessoas.\nCobertura: 38/38 domínios. Total: 3.082.864 requisições estimadas.",
+            "fields": [
+              {
+                "name": "cliquet.com · 13.628 req.",
+                "value": "Estados Unidos (US): 9.605 · 70.5%\nPaíses Baixos (NL): 667 · 4.9%\nSingapura (SG): 550 · 4.0%\nAlemanha (DE): 515 · 3.8%\nJapão (JP): 445 · 3.3%\nChina (CN): 432 · 3.2%\nBrasil (BR): 423 · 3.1%\nItália (IT): 302 · 2.2%\nReino Unido (GB): 281 · 2.1%\nRússia (RU): 57 · 0.4%\nOutros (52 países/categorias): 351 · 2.6%",
+                "inline": false
+              },
+              {
+                "name": "openzed.com · 13.240 req.",
+                "value": "Estados Unidos (US): 8.577 · 64.8%\nPaíses Baixos (NL): 1.486 · 11.2%\nChina (CN): 541 · 4.1%\nBrasil (BR): 498 · 3.8%\nSingapura (SG): 472 · 3.6%\nAlemanha (DE): 410 · 3.1%\nReino Unido (GB): 229 · 1.7%\nBélgica (BE): 134 · 1.0%\nFrança (FR): 117 · 0.9%\nIndonésia (ID): 104 · 0.8%\nOutros (74 países/categorias): 672 · 5.1%",
+                "inline": false
+              },
+              {
+                "name": "eggbev.com · 33.091 req.",
+                "value": "Estados Unidos (US): 17.138 · 51.8%\nPaíses Baixos (NL): 7.812 · 23.6%\nBélgica (BE): 1.575 · 4.8%\nAlemanha (DE): 1.531 · 4.6%\nSingapura (SG): 1.260 · 3.8%\nPE: 1.068 · 3.2%\nReino Unido (GB): 609 · 1.8%\nBrasil (BR): 589 · 1.8%\nIL: 278 · 0.8%\nÍndia (IN): 250 · 0.8%\nOutros (52 países/categorias): 981 · 3.0%",
+                "inline": false
+              },
+              {
+                "name": "seuprimeiroempregoam.com · 14.699 req.",
+                "value": "Estados Unidos (US): 8.587 · 58.4%\nAlemanha (DE): 1.267 · 8.6%\nSingapura (SG): 1.101 · 7.5%\nBrasil (BR): 792 · 5.4%\nPaíses Baixos (NL): 788 · 5.4%\nIL: 276 · 1.9%\nÍndia (IN): 225 · 1.5%\nIndonésia (ID): 213 · 1.4%\nChina (CN): 160 · 1.1%\nCanadá (CA): 126 · 0.9%\nOutros (82 países/categorias): 1.164 · 7.9%",
+                "inline": false
+              },
+              {
+                "name": "zytiva.com · 16.455 req.",
+                "value": "Estados Unidos (US): 9.240 · 56.2%\nAlemanha (DE): 1.157 · 7.0%\nPaíses Baixos (NL): 820 · 5.0%\nChina (CN): 805 · 4.9%\nReino Unido (GB): 609 · 3.7%\nBrasil (BR): 526 · 3.2%\nBélgica (BE): 454 · 2.8%\nSingapura (SG): 408 · 2.5%\nÍndia (IN): 369 · 2.2%\nPK: 271 · 1.6%\nOutros (72 países/categorias): 1.796 · 10.9%",
+                "inline": false
+              },
+              {
+                "name": "financeadx.com · 19.070 req.",
+                "value": "Estados Unidos (US): 7.727 · 40.5%\nFrança (FR): 2.247 · 11.8%\nBD: 1.358 · 7.1%\nAlemanha (DE): 1.187 · 6.2%\nPaíses Baixos (NL): 1.070 · 5.6%\nBrasil (BR): 1.018 · 5.3%\nÍndia (IN): 790 · 4.1%\nMZ: 685 · 3.6%\nSingapura (SG): 604 · 3.2%\nChina (CN): 591 · 3.1%\nOutros (107 países/categorias): 1.793 · 9.4%",
+                "inline": false
+              },
+              {
+                "name": "newsoun.com · 15.417 req.",
+                "value": "Estados Unidos (US): 9.459 · 61.4%\nBélgica (BE): 1.578 · 10.2%\nPaíses Baixos (NL): 1.132 · 7.3%\nAlemanha (DE): 841 · 5.5%\nBrasil (BR): 625 · 4.1%\nPH: 409 · 2.7%\nÍndia (IN): 321 · 2.1%\nSingapura (SG): 265 · 1.7%\nReino Unido (GB): 156 · 1.0%\nFrança (FR): 74 · 0.5%\nOutros (59 países/categorias): 557 · 3.6%",
+                "inline": false
+              },
+              {
+                "name": "conectageral.com · 11.699 req.",
+                "value": "Estados Unidos (US): 7.529 · 64.4%\nPaíses Baixos (NL): 1.122 · 9.6%\nBrasil (BR): 646 · 5.5%\nAlemanha (DE): 445 · 3.8%\nItália (IT): 383 · 3.3%\nReino Unido (GB): 334 · 2.9%\nSingapura (SG): 293 · 2.5%\nTW: 186 · 1.6%\nChina (CN): 171 · 1.5%\nFrança (FR): 82 · 0.7%\nOutros (69 países/categorias): 508 · 4.3%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:day-30:2 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "464038311829415035",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:27Z",
+      "message_id": "1585445266528542791",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:28Z"
+    },
+    "day-30:3": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — tráfego diário por país · 3/5",
+            "color": 3447003,
+            "description": "Dia 30/30 · 2026-12-22T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nMesmo grupo de 38 domínios e subdomínios do ranking; países por IP, não pessoas.\nCobertura: 38/38 domínios. Total: 3.082.864 requisições estimadas.",
+            "fields": [
+              {
+                "name": "gamingadx.com · 28.415 req.",
+                "value": "Estados Unidos (US): 8.519 · 30.0%\nÍndia (IN): 7.144 · 25.1%\nReino Unido (GB): 3.881 · 13.7%\nNG: 1.341 · 4.7%\nAlemanha (DE): 1.189 · 4.2%\nPaíses Baixos (NL): 1.039 · 3.7%\nCanadá (CA): 927 · 3.3%\nJapão (JP): 599 · 2.1%\nÁfrica do Sul (ZA): 590 · 2.1%\nSA: 353 · 1.2%\nOutros (118 países/categorias): 2.833 · 10.0%",
+                "inline": false
+              },
+              {
+                "name": "lyzmo.com · 13.548 req.",
+                "value": "Estados Unidos (US): 7.344 · 54.2%\nSingapura (SG): 1.672 · 12.3%\nPaíses Baixos (NL): 1.060 · 7.8%\nBélgica (BE): 678 · 5.0%\nAlemanha (DE): 633 · 4.7%\nIndonésia (ID): 356 · 2.6%\nBrasil (BR): 326 · 2.4%\nCanadá (CA): 239 · 1.8%\nReino Unido (GB): 201 · 1.5%\nJapão (JP): 196 · 1.4%\nOutros (53 países/categorias): 843 · 6.2%",
+                "inline": false
+              },
+              {
+                "name": "topfeed.fun · 18.242 req.",
+                "value": "Estados Unidos (US): 10.727 · 58.8%\nAlemanha (DE): 2.430 · 13.3%\nPaíses Baixos (NL): 1.600 · 8.8%\nBélgica (BE): 880 · 4.8%\nBrasil (BR): 872 · 4.8%\nChina (CN): 423 · 2.3%\nTW: 307 · 1.7%\nCH: 278 · 1.5%\nSingapura (SG): 249 · 1.4%\nReino Unido (GB): 101 · 0.6%\nOutros (57 países/categorias): 375 · 2.1%",
+                "inline": false
+              },
+              {
+                "name": "xyvlov.com · 6.645 req.",
+                "value": "Estados Unidos (US): 4.829 · 72.7%\nAlemanha (DE): 456 · 6.9%\nBrasil (BR): 322 · 4.8%\nPaíses Baixos (NL): 269 · 4.0%\nCH: 136 · 2.0%\nChina (CN): 101 · 1.5%\nSingapura (SG): 89 · 1.3%\nJapão (JP): 46 · 0.7%\nGR: 44 · 0.7%\nFI: 43 · 0.6%\nOutros (63 países/categorias): 310 · 4.7%",
+                "inline": false
+              },
+              {
+                "name": "portalrelevante.com · 11.336 req.",
+                "value": "Estados Unidos (US): 7.726 · 68.2%\nPaíses Baixos (NL): 818 · 7.2%\nBrasil (BR): 643 · 5.7%\nAlemanha (DE): 462 · 4.1%\nSingapura (SG): 179 · 1.6%\nChina (CN): 154 · 1.4%\nNZ: 138 · 1.2%\nÍndia (IN): 135 · 1.2%\nAO: 125 · 1.1%\nMéxico (MX): 107 · 0.9%\nOutros (60 países/categorias): 849 · 7.5%",
+                "inline": false
+              },
+              {
+                "name": "wavesbee.com · 10.675 req.",
+                "value": "Estados Unidos (US): 6.418 · 60.1%\nPaíses Baixos (NL): 1.353 · 12.7%\nAlemanha (DE): 581 · 5.4%\nBrasil (BR): 568 · 5.3%\nChina (CN): 250 · 2.3%\nSingapura (SG): 197 · 1.8%\nNP: 154 · 1.4%\nReino Unido (GB): 106 · 1.0%\nJapão (JP): 97 · 0.9%\nÍndia (IN): 91 · 0.9%\nOutros (65 países/categorias): 860 · 8.1%",
+                "inline": false
+              },
+              {
+                "name": "jobscana.com · 7.379 req.",
+                "value": "Estados Unidos (US): 3.229 · 43.8%\nPaíses Baixos (NL): 930 · 12.6%\nAlemanha (DE): 866 · 11.7%\nBrasil (BR): 647 · 8.8%\nIndonésia (ID): 356 · 4.8%\nReino Unido (GB): 334 · 4.5%\nFrança (FR): 201 · 2.7%\nRússia (RU): 132 · 1.8%\nChina (CN): 118 · 1.6%\nCD: 85 · 1.2%\nOutros (50 países/categorias): 481 · 6.5%",
+                "inline": false
+              },
+              {
+                "name": "zuout.com · 12.176 req.",
+                "value": "Estados Unidos (US): 7.042 · 57.8%\nAlemanha (DE): 1.114 · 9.1%\nBrasil (BR): 711 · 5.8%\nPaíses Baixos (NL): 394 · 3.2%\nRS: 375 · 3.1%\nReino Unido (GB): 339 · 2.8%\nTT: 306 · 2.5%\nChina (CN): 304 · 2.5%\nEspanha (ES): 251 · 2.1%\nPK: 240 · 2.0%\nOutros (43 países/categorias): 1.100 · 9.0%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:day-30:3 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "1025801388880419762",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:28Z",
+      "message_id": "1585445272392306810",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:29Z"
+    },
+    "day-30:4": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — tráfego diário por país · 4/5",
+            "color": 3447003,
+            "description": "Dia 30/30 · 2026-12-22T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nMesmo grupo de 38 domínios e subdomínios do ranking; países por IP, não pessoas.\nCobertura: 38/38 domínios. Total: 3.082.864 requisições estimadas.",
+            "fields": [
+              {
+                "name": "cephyric.com · 6.696 req.",
+                "value": "Estados Unidos (US): 3.034 · 45.3%\nBélgica (BE): 1.524 · 22.8%\nBrasil (BR): 557 · 8.3%\nPaíses Baixos (NL): 548 · 8.2%\nCanadá (CA): 280 · 4.2%\nAlemanha (DE): 151 · 2.3%\nIndonésia (ID): 114 · 1.7%\nSingapura (SG): 88 · 1.3%\nFrança (FR): 78 · 1.2%\nItália (IT): 54 · 0.8%\nOutros (33 países/categorias): 268 · 4.0%",
+                "inline": false
+              },
+              {
+                "name": "wantabrand.com · 11.690 req.",
+                "value": "Estados Unidos (US): 6.551 · 56.0%\nBélgica (BE): 1.348 · 11.5%\nPaíses Baixos (NL): 1.212 · 10.4%\nAlemanha (DE): 1.037 · 8.9%\nSingapura (SG): 355 · 3.0%\nHK: 144 · 1.2%\nCanadá (CA): 141 · 1.2%\nChina (CN): 121 · 1.0%\nReino Unido (GB): 97 · 0.8%\nAustrália (AU): 87 · 0.7%\nOutros (56 países/categorias): 597 · 5.1%",
+                "inline": false
+              },
+              {
+                "name": "zyclor.com · 6.002 req.",
+                "value": "Estados Unidos (US): 3.180 · 53.0%\nPaíses Baixos (NL): 936 · 15.6%\nBrasil (BR): 673 · 11.2%\nPH: 304 · 5.1%\nAlemanha (DE): 277 · 4.6%\nChina (CN): 115 · 1.9%\nPL: 86 · 1.4%\nBélgica (BE): 69 · 1.1%\nItália (IT): 57 · 0.9%\nKR: 55 · 0.9%\nOutros (28 países/categorias): 250 · 4.2%",
+                "inline": false
+              },
+              {
+                "name": "infinitynexx.com · 6.118 req.",
+                "value": "Estados Unidos (US): 3.091 · 50.5%\nSingapura (SG): 1.091 · 17.8%\nPaíses Baixos (NL): 723 · 11.8%\nBrasil (BR): 404 · 6.6%\nAlemanha (DE): 293 · 4.8%\nEspanha (ES): 274 · 4.5%\nMéxico (MX): 52 · 0.8%\nReino Unido (GB): 40 · 0.7%\nHK: 23 · 0.4%\nFrança (FR): 19 · 0.3%\nOutros (22 países/categorias): 108 · 1.8%",
+                "inline": false
+              },
+              {
+                "name": "carcreditad.com · 4.402 req.",
+                "value": "Estados Unidos (US): 2.401 · 54.5%\nPaíses Baixos (NL): 1.015 · 23.1%\nAustrália (AU): 277 · 6.3%\nAlemanha (DE): 169 · 3.8%\nCanadá (CA): 111 · 2.5%\nChina (CN): 77 · 1.7%\nReino Unido (GB): 65 · 1.5%\nPL: 45 · 1.0%\nSingapura (SG): 39 · 0.9%\nRússia (RU): 38 · 0.9%\nOutros (33 países/categorias): 165 · 3.7%",
+                "inline": false
+              },
+              {
+                "name": "financiarveiculo.com · 4.330 req.",
+                "value": "Estados Unidos (US): 2.172 · 50.2%\nSingapura (SG): 1.233 · 28.5%\nPaíses Baixos (NL): 506 · 11.7%\nÍndia (IN): 139 · 3.2%\nAlemanha (DE): 106 · 2.4%\nCanadá (CA): 31 · 0.7%\nPL: 30 · 0.7%\nFrança (FR): 14 · 0.3%\nRússia (RU): 14 · 0.3%\nChina (CN): 10 · 0.2%\nOutros (24 países/categorias): 75 · 1.7%",
+                "inline": false
+              },
+              {
+                "name": "marevelx.com · 9.043 req.",
+                "value": "Estados Unidos (US): 5.754 · 63.6%\nSingapura (SG): 1.164 · 12.9%\nBrasil (BR): 580 · 6.4%\nPaíses Baixos (NL): 430 · 4.8%\nChina (CN): 274 · 3.0%\nAlemanha (DE): 242 · 2.7%\nCH: 124 · 1.4%\nNO: 92 · 1.0%\nFrança (FR): 45 · 0.5%\nReino Unido (GB): 42 · 0.5%\nOutros (36 países/categorias): 296 · 3.3%",
+                "inline": false
+              },
+              {
+                "name": "ducapes.com · 10.716 req.",
+                "value": "Estados Unidos (US): 7.184 · 67.0%\nPaíses Baixos (NL): 1.945 · 18.2%\nBrasil (BR): 456 · 4.3%\nSA: 245 · 2.3%\nAlemanha (DE): 193 · 1.8%\nAT: 104 · 1.0%\nReino Unido (GB): 83 · 0.8%\nSingapura (SG): 73 · 0.7%\nBélgica (BE): 70 · 0.7%\nIndonésia (ID): 57 · 0.5%\nOutros (39 países/categorias): 306 · 2.9%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:day-30:4 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "1090688839818537327",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:29Z",
+      "message_id": "1585445277186392205",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:30Z"
+    },
+    "day-30:5": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — tráfego diário por país · 5/5",
+            "color": 3447003,
+            "description": "Dia 30/30 · 2026-12-22T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nMesmo grupo de 38 domínios e subdomínios do ranking; países por IP, não pessoas.\nCobertura: 38/38 domínios. Total: 3.082.864 requisições estimadas.",
+            "fields": [
+              {
+                "name": "helixenit.net · 6.572 req.",
+                "value": "Estados Unidos (US): 4.286 · 65.2%\nBrasil (BR): 682 · 10.4%\nAlemanha (DE): 555 · 8.4%\nPaíses Baixos (NL): 516 · 7.9%\nMéxico (MX): 162 · 2.5%\nSingapura (SG): 84 · 1.3%\nIndonésia (ID): 83 · 1.3%\nReino Unido (GB): 28 · 0.4%\nBélgica (BE): 23 · 0.3%\nFrança (FR): 19 · 0.3%\nOutros (35 países/categorias): 134 · 2.0%",
+                "inline": false
+              },
+              {
+                "name": "autocreditadx.com · 5.232 req.",
+                "value": "Estados Unidos (US): 3.827 · 73.1%\nPaíses Baixos (NL): 454 · 8.7%\nÍndia (IN): 282 · 5.4%\nAlemanha (DE): 180 · 3.4%\nPL: 112 · 2.1%\nReino Unido (GB): 69 · 1.3%\nFI: 47 · 0.9%\nBrasil (BR): 33 · 0.6%\nFrança (FR): 24 · 0.5%\nHK: 23 · 0.4%\nOutros (44 países/categorias): 181 · 3.5%",
+                "inline": false
+              },
+              {
+                "name": "boostingecon.com · 6.993 req.",
+                "value": "Estados Unidos (US): 2.805 · 40.1%\nFrança (FR): 2.222 · 31.8%\nPaíses Baixos (NL): 750 · 10.7%\nBrasil (BR): 406 · 5.8%\nAlemanha (DE): 124 · 1.8%\nJapão (JP): 108 · 1.5%\nReino Unido (GB): 97 · 1.4%\nChina (CN): 94 · 1.3%\nSingapura (SG): 94 · 1.3%\nPL: 59 · 0.8%\nOutros (31 países/categorias): 234 · 3.3%",
+                "inline": false
+              },
+              {
+                "name": "autolendpro.com · 4.356 req.",
+                "value": "Estados Unidos (US): 2.086 · 47.9%\nBélgica (BE): 667 · 15.3%\nPaíses Baixos (NL): 547 · 12.6%\nÍndia (IN): 280 · 6.4%\nSingapura (SG): 259 · 5.9%\nHK: 147 · 3.4%\nAlemanha (DE): 126 · 2.9%\nTW: 112 · 2.6%\nRússia (RU): 29 · 0.7%\nReino Unido (GB): 20 · 0.5%\nOutros (22 países/categorias): 83 · 1.9%",
+                "inline": false
+              },
+              {
+                "name": "financiamentoautoadx.com · 3.891 req.",
+                "value": "Estados Unidos (US): 2.549 · 65.5%\nPaíses Baixos (NL): 517 · 13.3%\nÍndia (IN): 427 · 11.0%\nAlemanha (DE): 118 · 3.0%\nCanadá (CA): 110 · 2.8%\nReino Unido (GB): 87 · 2.2%\nSingapura (SG): 35 · 0.9%\nBrasil (BR): 7 · 0.2%\nChina (CN): 7 · 0.2%\nFrança (FR): 5 · 0.1%\nOutros (21 países/categorias): 29 · 0.7%",
+                "inline": false
+              },
+              {
+                "name": "gamehubad.com · 4.380 req.",
+                "value": "Estados Unidos (US): 2.730 · 62.3%\nBélgica (BE): 685 · 15.6%\nSingapura (SG): 281 · 6.4%\nItália (IT): 172 · 3.9%\nAlemanha (DE): 157 · 3.6%\nTW: 109 · 2.5%\nReino Unido (GB): 58 · 1.3%\nPL: 48 · 1.1%\nPaíses Baixos (NL): 41 · 0.9%\nBrasil (BR): 12 · 0.3%\nOutros (27 países/categorias): 87 · 2.0%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:day-30:5 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "394243149770500327",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:30Z",
+      "message_id": "1585445281275846833",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:31Z"
+    },
+    "final:1": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — fechamento dos 30 dias · 1/5",
+            "color": 3447003,
+            "description": "2026-11-23T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nCobertura completa: 30/30 períodos de 24h × 38 domínios, coletados e entregues. Referência inicial excluída. Monitor encerrado.\nCobertura: 38/38 domínios. Total: 76.493.050 requisições estimadas.",
+            "fields": [
+              {
+                "name": "yolokfx.com · 33.215.262 req.",
+                "value": "Estados Unidos (US): 33.022.832 · 99.4%\nAlemanha (DE): 56.484 · 0.2%\nBélgica (BE): 21.150 · 0.1%\nPaíses Baixos (NL): 10.093 · 0.0%\nCanadá (CA): 8.984 · 0.0%\nFrança (FR): 7.317 · 0.0%\nBrasil (BR): 6.739 · 0.0%\nSingapura (SG): 6.563 · 0.0%\nMéxico (MX): 6.555 · 0.0%\nPL: 5.972 · 0.0%\nOutros (154 países/categorias): 62.573 · 0.2%",
+                "inline": false
+              },
+              {
+                "name": "mavroa.com · 8.425.790 req.",
+                "value": "Estados Unidos (US): 8.162.858 · 96.9%\nMéxico (MX): 62.594 · 0.7%\nAlemanha (DE): 50.761 · 0.6%\nBélgica (BE): 16.213 · 0.2%\nPR: 13.772 · 0.2%\nCO: 9.578 · 0.1%\nDO: 9.411 · 0.1%\nVE: 8.367 · 0.1%\nPaíses Baixos (NL): 7.357 · 0.1%\nFrança (FR): 7.322 · 0.1%\nOutros (130 países/categorias): 77.557 · 0.9%",
+                "inline": false
+              },
+              {
+                "name": "creditoparaveiculo.com · 15.035.931 req.",
+                "value": "Brasil (BR): 14.410.842 · 95.8%\nEstados Unidos (US): 441.982 · 2.9%\nAlemanha (DE): 57.294 · 0.4%\nPaíses Baixos (NL): 27.066 · 0.2%\nBélgica (BE): 20.744 · 0.1%\nFrança (FR): 11.508 · 0.1%\nSingapura (SG): 8.534 · 0.1%\nReino Unido (GB): 6.853 · 0.0%\nPL: 5.903 · 0.0%\nÍndia (IN): 4.832 · 0.0%\nOutros (121 países/categorias): 40.373 · 0.3%",
+                "inline": false
+              },
+              {
+                "name": "gamezonead.com · 8.506.537 req.",
+                "value": "Brasil (BR): 8.161.515 · 95.9%\nEstados Unidos (US): 188.259 · 2.2%\nAlemanha (DE): 50.933 · 0.6%\nPaíses Baixos (NL): 34.220 · 0.4%\nBélgica (BE): 17.557 · 0.2%\nFrança (FR): 10.140 · 0.1%\nSingapura (SG): 8.356 · 0.1%\nChina (CN): 3.325 · 0.0%\nCH: 3.270 · 0.0%\nCL: 2.378 · 0.0%\nOutros (121 países/categorias): 26.584 · 0.3%",
+                "inline": false
+              },
+              {
+                "name": "dicasfinancas.info · 204.631 req.",
+                "value": "Estados Unidos (US): 77.713 · 38.0%\nAlemanha (DE): 45.774 · 22.4%\nBélgica (BE): 17.925 · 8.8%\nPaíses Baixos (NL): 12.224 · 6.0%\nSingapura (SG): 11.353 · 5.5%\nFrança (FR): 6.774 · 3.3%\nChina (CN): 3.542 · 1.7%\nÍndia (IN): 3.478 · 1.7%\nBrasil (BR): 2.466 · 1.2%\nAustrália (AU): 2.366 · 1.2%\nOutros (123 países/categorias): 21.016 · 10.3%",
+                "inline": false
+              },
+              {
+                "name": "growpowerhub.com · 801.383 req.",
+                "value": "Estados Unidos (US): 709.481 · 88.5%\nAlemanha (DE): 24.552 · 3.1%\nBélgica (BE): 16.992 · 2.1%\nPaíses Baixos (NL): 10.442 · 1.3%\nFrança (FR): 9.840 · 1.2%\nÍndia (IN): 3.294 · 0.4%\nBrasil (BR): 2.715 · 0.3%\nIndonésia (ID): 2.684 · 0.3%\nSingapura (SG): 2.020 · 0.3%\nAustrália (AU): 1.705 · 0.2%\nOutros (116 países/categorias): 17.658 · 2.2%",
+                "inline": false
+              },
+              {
+                "name": "vizioid.com · 495.171 req.",
+                "value": "Estados Unidos (US): 408.508 · 82.5%\nAlemanha (DE): 21.580 · 4.4%\nBélgica (BE): 17.823 · 3.6%\nPaíses Baixos (NL): 10.332 · 2.1%\nFrança (FR): 8.280 · 1.7%\nBrasil (BR): 3.217 · 0.6%\nSingapura (SG): 3.135 · 0.6%\nNZ: 2.381 · 0.5%\nChina (CN): 2.220 · 0.4%\nReino Unido (GB): 1.751 · 0.4%\nOutros (127 países/categorias): 15.944 · 3.2%",
+                "inline": false
+              },
+              {
+                "name": "escalatepower.com · 913.362 req.",
+                "value": "Estados Unidos (US): 822.714 · 90.1%\nAlemanha (DE): 26.285 · 2.9%\nBélgica (BE): 14.581 · 1.6%\nFrança (FR): 8.430 · 0.9%\nSingapura (SG): 6.600 · 0.7%\nBrasil (BR): 6.447 · 0.7%\nPaíses Baixos (NL): 3.653 · 0.4%\nJapão (JP): 2.932 · 0.3%\nÍndia (IN): 2.488 · 0.3%\nNZ: 2.319 · 0.3%\nOutros (110 países/categorias): 16.913 · 1.9%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:final:1 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "888455739406608779",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:31Z",
+      "message_id": "1585445286837227531",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:32Z"
+    },
+    "final:2": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — fechamento dos 30 dias · 2/5",
+            "color": 3447003,
+            "description": "2026-11-23T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nCobertura completa: 30/30 períodos de 24h × 38 domínios, coletados e entregues. Referência inicial excluída. Monitor encerrado.\nCobertura: 38/38 domínios. Total: 76.493.050 requisições estimadas.",
+            "fields": [
+              {
+                "name": "cliquet.com · 388.405 req.",
+                "value": "Estados Unidos (US): 254.448 · 65.5%\nSingapura (SG): 28.277 · 7.3%\nFrança (FR): 14.735 · 3.8%\nPaíses Baixos (NL): 14.291 · 3.7%\nAlemanha (DE): 12.008 · 3.1%\nÍndia (IN): 9.927 · 2.6%\nChina (CN): 9.663 · 2.5%\nBélgica (BE): 7.209 · 1.9%\nReino Unido (GB): 5.354 · 1.4%\nJapão (JP): 3.727 · 1.0%\nOutros (132 países/categorias): 28.766 · 7.4%",
+                "inline": false
+              },
+              {
+                "name": "openzed.com · 377.314 req.",
+                "value": "Estados Unidos (US): 258.521 · 68.5%\nSingapura (SG): 21.115 · 5.6%\nChina (CN): 12.061 · 3.2%\nPaíses Baixos (NL): 10.658 · 2.8%\nÍndia (IN): 8.247 · 2.2%\nAlemanha (DE): 7.241 · 1.9%\nFrança (FR): 7.110 · 1.9%\nBélgica (BE): 5.499 · 1.5%\nBrasil (BR): 4.667 · 1.2%\nReino Unido (GB): 4.609 · 1.2%\nOutros (146 países/categorias): 37.586 · 10.0%",
+                "inline": false
+              },
+              {
+                "name": "eggbev.com · 539.367 req.",
+                "value": "Estados Unidos (US): 339.113 · 62.9%\nAlemanha (DE): 33.143 · 6.1%\nPE: 23.362 · 4.3%\nBélgica (BE): 21.176 · 3.9%\nPaíses Baixos (NL): 19.988 · 3.7%\nFrança (FR): 17.413 · 3.2%\nSingapura (SG): 16.056 · 3.0%\nBrasil (BR): 9.431 · 1.7%\nÍndia (IN): 8.264 · 1.5%\nReino Unido (GB): 5.462 · 1.0%\nOutros (140 países/categorias): 45.959 · 8.5%",
+                "inline": false
+              },
+              {
+                "name": "seuprimeiroempregoam.com · 444.271 req.",
+                "value": "Estados Unidos (US): 251.445 · 56.6%\nAlemanha (DE): 34.515 · 7.8%\nBélgica (BE): 28.065 · 6.3%\nSingapura (SG): 26.436 · 6.0%\nFrança (FR): 14.367 · 3.2%\nPaíses Baixos (NL): 9.829 · 2.2%\nBrasil (BR): 8.847 · 2.0%\nChina (CN): 7.651 · 1.7%\nReino Unido (GB): 6.228 · 1.4%\nIndonésia (ID): 3.497 · 0.8%\nOutros (154 países/categorias): 53.391 · 12.0%",
+                "inline": false
+              },
+              {
+                "name": "zytiva.com · 451.540 req.",
+                "value": "Estados Unidos (US): 237.874 · 52.7%\nAlemanha (DE): 28.767 · 6.4%\nPaíses Baixos (NL): 23.045 · 5.1%\nBélgica (BE): 23.008 · 5.1%\nReino Unido (GB): 18.224 · 4.0%\nFrança (FR): 18.069 · 4.0%\nSingapura (SG): 17.800 · 3.9%\nÍndia (IN): 13.628 · 3.0%\nChina (CN): 12.292 · 2.7%\nBrasil (BR): 6.221 · 1.4%\nOutros (148 países/categorias): 52.612 · 11.7%",
+                "inline": false
+              },
+              {
+                "name": "financeadx.com · 403.414 req.",
+                "value": "Estados Unidos (US): 169.827 · 42.1%\nAlemanha (DE): 29.254 · 7.3%\nIndonésia (ID): 25.675 · 6.4%\nSingapura (SG): 21.342 · 5.3%\nPaíses Baixos (NL): 17.441 · 4.3%\nBélgica (BE): 17.393 · 4.3%\nFrança (FR): 16.498 · 4.1%\nBD: 16.166 · 4.0%\nChina (CN): 13.612 · 3.4%\nÍndia (IN): 11.694 · 2.9%\nOutros (159 países/categorias): 64.512 · 16.0%",
+                "inline": false
+              },
+              {
+                "name": "newsoun.com · 446.162 req.",
+                "value": "Estados Unidos (US): 261.476 · 58.6%\nBélgica (BE): 31.401 · 7.0%\nAlemanha (DE): 24.281 · 5.4%\nPaíses Baixos (NL): 19.406 · 4.3%\nSingapura (SG): 13.852 · 3.1%\nNG: 13.463 · 3.0%\nFrança (FR): 10.087 · 2.3%\nÍndia (IN): 9.883 · 2.2%\nBrasil (BR): 6.926 · 1.6%\nReino Unido (GB): 6.826 · 1.5%\nOutros (151 países/categorias): 48.561 · 10.9%",
+                "inline": false
+              },
+              {
+                "name": "conectageral.com · 376.990 req.",
+                "value": "Estados Unidos (US): 213.813 · 56.7%\nBélgica (BE): 25.584 · 6.8%\nSingapura (SG): 25.504 · 6.8%\nAlemanha (DE): 17.708 · 4.7%\nPaíses Baixos (NL): 17.158 · 4.6%\nFrança (FR): 11.045 · 2.9%\nBrasil (BR): 6.159 · 1.6%\nChina (CN): 5.399 · 1.4%\nCanadá (CA): 4.726 · 1.3%\nReino Unido (GB): 4.098 · 1.1%\nOutros (145 países/categorias): 45.796 · 12.1%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:final:2 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "475304431275069403",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:32Z",
+      "message_id": "1585445290872148049",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:33Z"
+    },
+    "final:3": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — fechamento dos 30 dias · 3/5",
+            "color": 3447003,
+            "description": "2026-11-23T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nCobertura completa: 30/30 períodos de 24h × 38 domínios, coletados e entregues. Referência inicial excluída. Monitor encerrado.\nCobertura: 38/38 domínios. Total: 76.493.050 requisições estimadas.",
+            "fields": [
+              {
+                "name": "gamingadx.com · 611.154 req.",
+                "value": "Estados Unidos (US): 133.831 · 21.9%\nReino Unido (GB): 111.247 · 18.2%\nÍndia (IN): 73.029 · 11.9%\nAustrália (AU): 47.497 · 7.8%\nCanadá (CA): 40.973 · 6.7%\nAlemanha (DE): 28.059 · 4.6%\nÁfrica do Sul (ZA): 24.334 · 4.0%\nBélgica (BE): 22.976 · 3.8%\nNG: 20.856 · 3.4%\nSA: 18.735 · 3.1%\nOutros (195 países/categorias): 89.617 · 14.7%",
+                "inline": false
+              },
+              {
+                "name": "lyzmo.com · 340.197 req.",
+                "value": "Estados Unidos (US): 193.398 · 56.8%\nSingapura (SG): 21.577 · 6.3%\nBélgica (BE): 20.398 · 6.0%\nAlemanha (DE): 18.095 · 5.3%\nPaíses Baixos (NL): 15.288 · 4.5%\nFrança (FR): 10.507 · 3.1%\nChina (CN): 7.028 · 2.1%\nReino Unido (GB): 5.772 · 1.7%\nÍndia (IN): 4.704 · 1.4%\nBrasil (BR): 4.510 · 1.3%\nOutros (153 países/categorias): 38.920 · 11.4%",
+                "inline": false
+              },
+              {
+                "name": "topfeed.fun · 471.306 req.",
+                "value": "Estados Unidos (US): 260.456 · 55.3%\nAlemanha (DE): 66.224 · 14.1%\nBélgica (BE): 28.446 · 6.0%\nPaíses Baixos (NL): 22.261 · 4.7%\nSingapura (SG): 17.547 · 3.7%\nFrança (FR): 15.113 · 3.2%\nReino Unido (GB): 7.399 · 1.6%\nChina (CN): 6.551 · 1.4%\nBrasil (BR): 5.340 · 1.1%\nAustrália (AU): 4.622 · 1.0%\nOutros (144 países/categorias): 37.347 · 7.9%",
+                "inline": false
+              },
+              {
+                "name": "xyvlov.com · 222.872 req.",
+                "value": "Estados Unidos (US): 122.226 · 54.8%\nAlemanha (DE): 18.809 · 8.4%\nBélgica (BE): 16.346 · 7.3%\nFrança (FR): 10.818 · 4.9%\nÍndia (IN): 6.986 · 3.1%\nBD: 6.287 · 2.8%\nSingapura (SG): 6.193 · 2.8%\nPaíses Baixos (NL): 5.692 · 2.6%\nBrasil (BR): 4.234 · 1.9%\nIndonésia (ID): 2.929 · 1.3%\nOutros (142 países/categorias): 22.352 · 10.0%",
+                "inline": false
+              },
+              {
+                "name": "portalrelevante.com · 405.881 req.",
+                "value": "Estados Unidos (US): 211.919 · 52.2%\nAE: 49.462 · 12.2%\nBélgica (BE): 28.635 · 7.1%\nAlemanha (DE): 17.109 · 4.2%\nPaíses Baixos (NL): 15.914 · 3.9%\nSingapura (SG): 12.205 · 3.0%\nFrança (FR): 11.757 · 2.9%\nChina (CN): 6.132 · 1.5%\nBrasil (BR): 4.780 · 1.2%\nReino Unido (GB): 3.883 · 1.0%\nOutros (148 países/categorias): 44.085 · 10.9%",
+                "inline": false
+              },
+              {
+                "name": "wavesbee.com · 310.767 req.",
+                "value": "Estados Unidos (US): 184.074 · 59.2%\nBélgica (BE): 17.919 · 5.8%\nPaíses Baixos (NL): 16.041 · 5.2%\nAlemanha (DE): 15.087 · 4.9%\nChina (CN): 11.137 · 3.6%\nFrança (FR): 8.689 · 2.8%\nSingapura (SG): 7.608 · 2.4%\nBrasil (BR): 6.075 · 2.0%\nÍndia (IN): 4.802 · 1.5%\nReino Unido (GB): 4.732 · 1.5%\nOutros (151 países/categorias): 34.603 · 11.1%",
+                "inline": false
+              },
+              {
+                "name": "jobscana.com · 250.851 req.",
+                "value": "Estados Unidos (US): 110.179 · 43.9%\nPaíses Baixos (NL): 36.162 · 14.4%\nAlemanha (DE): 22.562 · 9.0%\nBélgica (BE): 19.199 · 7.7%\nChina (CN): 11.894 · 4.7%\nFrança (FR): 11.284 · 4.5%\nHK: 6.098 · 2.4%\nSingapura (SG): 3.636 · 1.4%\nJapão (JP): 3.401 · 1.4%\nBrasil (BR): 2.663 · 1.1%\nOutros (122 países/categorias): 23.773 · 9.5%",
+                "inline": false
+              },
+              {
+                "name": "zuout.com · 343.648 req.",
+                "value": "Estados Unidos (US): 182.617 · 53.1%\nBélgica (BE): 25.959 · 7.6%\nAlemanha (DE): 24.239 · 7.1%\nPaíses Baixos (NL): 15.345 · 4.5%\nSingapura (SG): 12.999 · 3.8%\nChina (CN): 9.034 · 2.6%\nÍndia (IN): 6.383 · 1.9%\nReino Unido (GB): 5.912 · 1.7%\nFrança (FR): 5.782 · 1.7%\nRS: 4.168 · 1.2%\nOutros (142 países/categorias): 51.210 · 14.9%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:final:3 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "470024766869227638",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:33Z",
+      "message_id": "1585445295645528149",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:35Z"
+    },
+    "final:4": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — fechamento dos 30 dias · 4/5",
+            "color": 3447003,
+            "description": "2026-11-23T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nCobertura completa: 30/30 períodos de 24h × 38 domínios, coletados e entregues. Referência inicial excluída. Monitor encerrado.\nCobertura: 38/38 domínios. Total: 76.493.050 requisições estimadas.",
+            "fields": [
+              {
+                "name": "cephyric.com · 177.749 req.",
+                "value": "Estados Unidos (US): 94.746 · 53.3%\nBélgica (BE): 17.067 · 9.6%\nFrança (FR): 11.109 · 6.2%\nAlemanha (DE): 9.267 · 5.2%\nPaíses Baixos (NL): 7.484 · 4.2%\nSingapura (SG): 5.025 · 2.8%\nBrasil (BR): 3.664 · 2.1%\nÍndia (IN): 3.019 · 1.7%\nPL: 2.922 · 1.6%\nAustrália (AU): 2.460 · 1.4%\nOutros (138 países/categorias): 20.986 · 11.8%",
+                "inline": false
+              },
+              {
+                "name": "wantabrand.com · 292.441 req.",
+                "value": "Estados Unidos (US): 168.173 · 57.5%\nAlemanha (DE): 22.814 · 7.8%\nBélgica (BE): 22.768 · 7.8%\nPaíses Baixos (NL): 14.061 · 4.8%\nFrança (FR): 10.143 · 3.5%\nSingapura (SG): 8.469 · 2.9%\nBrasil (BR): 6.853 · 2.3%\nChina (CN): 4.968 · 1.7%\nPH: 3.178 · 1.1%\nReino Unido (GB): 2.961 · 1.0%\nOutros (145 países/categorias): 28.053 · 9.6%",
+                "inline": false
+              },
+              {
+                "name": "zyclor.com · 164.859 req.",
+                "value": "Estados Unidos (US): 85.345 · 51.8%\nBélgica (BE): 19.180 · 11.6%\nFrança (FR): 10.651 · 6.5%\nPaíses Baixos (NL): 9.046 · 5.5%\nAlemanha (DE): 6.223 · 3.8%\nSingapura (SG): 5.323 · 3.2%\nBrasil (BR): 3.131 · 1.9%\nReino Unido (GB): 2.629 · 1.6%\nNZ: 2.616 · 1.6%\nBD: 2.235 · 1.4%\nOutros (123 países/categorias): 18.480 · 11.2%",
+                "inline": false
+              },
+              {
+                "name": "infinitynexx.com · 230.305 req.",
+                "value": "Estados Unidos (US): 108.370 · 47.1%\nAE: 48.622 · 21.1%\nBélgica (BE): 13.946 · 6.1%\nFrança (FR): 8.347 · 3.6%\nAlemanha (DE): 7.726 · 3.4%\nPaíses Baixos (NL): 7.081 · 3.1%\nSingapura (SG): 6.347 · 2.8%\nÍndia (IN): 4.235 · 1.8%\nMéxico (MX): 3.030 · 1.3%\nBrasil (BR): 2.998 · 1.3%\nOutros (121 países/categorias): 19.603 · 8.5%",
+                "inline": false
+              },
+              {
+                "name": "carcreditad.com · 158.237 req.",
+                "value": "Estados Unidos (US): 64.318 · 40.6%\nBélgica (BE): 20.288 · 12.8%\nAlemanha (DE): 14.980 · 9.5%\nPaíses Baixos (NL): 10.779 · 6.8%\nSingapura (SG): 7.141 · 4.5%\nReino Unido (GB): 6.730 · 4.3%\nFrança (FR): 6.546 · 4.1%\nAustrália (AU): 4.888 · 3.1%\nPL: 3.637 · 2.3%\nÍndia (IN): 3.044 · 1.9%\nOutros (115 países/categorias): 15.886 · 10.0%",
+                "inline": false
+              },
+              {
+                "name": "financiarveiculo.com · 157.794 req.",
+                "value": "Estados Unidos (US): 83.674 · 53.0%\nBélgica (BE): 19.659 · 12.5%\nPaíses Baixos (NL): 11.577 · 7.3%\nSingapura (SG): 7.365 · 4.7%\nFrança (FR): 7.007 · 4.4%\nÍndia (IN): 5.333 · 3.4%\nAlemanha (DE): 4.630 · 2.9%\nReino Unido (GB): 2.001 · 1.3%\nBrasil (BR): 1.955 · 1.2%\nAustrália (AU): 1.586 · 1.0%\nOutros (99 países/categorias): 13.007 · 8.2%",
+                "inline": false
+              },
+              {
+                "name": "marevelx.com · 179.227 req.",
+                "value": "Estados Unidos (US): 109.013 · 60.8%\nBélgica (BE): 17.587 · 9.8%\nAlemanha (DE): 7.160 · 4.0%\nSingapura (SG): 5.871 · 3.3%\nPaíses Baixos (NL): 5.024 · 2.8%\nFrança (FR): 4.816 · 2.7%\nÍndia (IN): 3.853 · 2.1%\nBrasil (BR): 2.890 · 1.6%\nReino Unido (GB): 2.598 · 1.4%\nNZ: 2.014 · 1.1%\nOutros (127 países/categorias): 18.401 · 10.3%",
+                "inline": false
+              },
+              {
+                "name": "ducapes.com · 239.024 req.",
+                "value": "Estados Unidos (US): 153.520 · 64.2%\nBélgica (BE): 23.287 · 9.7%\nPaíses Baixos (NL): 11.416 · 4.8%\nAlemanha (DE): 7.792 · 3.3%\nSingapura (SG): 6.014 · 2.5%\nIndonésia (ID): 5.175 · 2.2%\nNZ: 3.117 · 1.3%\nReino Unido (GB): 2.953 · 1.2%\nBrasil (BR): 2.219 · 0.9%\nFrança (FR): 2.155 · 0.9%\nOutros (128 países/categorias): 21.376 · 8.9%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:final:4 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "740821526778000708",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:35Z",
+      "message_id": "1585445300288622654",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:36Z"
+    },
+    "final:5": {
+      "payload": {
+        "content": "",
+        "allowed_mentions": {
+          "parse": []
+        },
+        "embeds": [
+          {
+            "title": "Cloudflare — fechamento dos 30 dias · 5/5",
+            "color": 3447003,
+            "description": "2026-11-23T20:42:31Z → 2026-12-23T20:42:31Z UTC.\nCobertura completa: 30/30 períodos de 24h × 38 domínios, coletados e entregues. Referência inicial excluída. Monitor encerrado.\nCobertura: 38/38 domínios. Total: 76.493.050 requisições estimadas.",
+            "fields": [
+              {
+                "name": "helixenit.net · 179.238 req.",
+                "value": "Estados Unidos (US): 105.708 · 59.0%\nBélgica (BE): 17.082 · 9.5%\nAlemanha (DE): 8.202 · 4.6%\nMéxico (MX): 6.718 · 3.7%\nPaíses Baixos (NL): 6.061 · 3.4%\nSingapura (SG): 3.560 · 2.0%\nBrasil (BR): 3.347 · 1.9%\nNZ: 2.548 · 1.4%\nChina (CN): 2.397 · 1.3%\nÍndia (IN): 2.219 · 1.2%\nOutros (135 países/categorias): 21.396 · 11.9%",
+                "inline": false
+              },
+              {
+                "name": "autocreditadx.com · 173.575 req.",
+                "value": "Estados Unidos (US): 70.693 · 40.7%\nBélgica (BE): 22.102 · 12.7%\nPaíses Baixos (NL): 16.884 · 9.7%\nSingapura (SG): 12.087 · 7.0%\nAlemanha (DE): 9.451 · 5.4%\nFrança (FR): 7.740 · 4.5%\nAustrália (AU): 6.314 · 3.6%\nPL: 5.694 · 3.3%\nCanadá (CA): 4.901 · 2.8%\nÍndia (IN): 3.743 · 2.2%\nOutros (121 países/categorias): 13.966 · 8.0%",
+                "inline": false
+              },
+              {
+                "name": "boostingecon.com · 158.792 req.",
+                "value": "Estados Unidos (US): 75.153 · 47.3%\nBélgica (BE): 15.722 · 9.9%\nPaíses Baixos (NL): 14.592 · 9.2%\nSingapura (SG): 11.219 · 7.1%\nFrança (FR): 10.547 · 6.6%\nAlemanha (DE): 6.650 · 4.2%\nBrasil (BR): 4.030 · 2.5%\nReino Unido (GB): 2.810 · 1.8%\nNZ: 2.297 · 1.4%\nChina (CN): 2.268 · 1.4%\nOutros (113 países/categorias): 13.504 · 8.5%",
+                "inline": false
+              },
+              {
+                "name": "autolendpro.com · 126.665 req.",
+                "value": "Estados Unidos (US): 64.253 · 50.7%\nBélgica (BE): 19.971 · 15.8%\nPaíses Baixos (NL): 8.670 · 6.8%\nSingapura (SG): 7.699 · 6.1%\nAlemanha (DE): 4.773 · 3.8%\nÍndia (IN): 4.708 · 3.7%\nFrança (FR): 3.053 · 2.4%\nAustrália (AU): 1.329 · 1.0%\nNZ: 1.123 · 0.9%\nPL: 962 · 0.8%\nOutros (83 países/categorias): 10.124 · 8.0%",
+                "inline": false
+              },
+              {
+                "name": "financiamentoautoadx.com · 135.585 req.",
+                "value": "Estados Unidos (US): 62.706 · 46.2%\nBélgica (BE): 19.609 · 14.5%\nPaíses Baixos (NL): 11.712 · 8.6%\nAlemanha (DE): 10.651 · 7.9%\nSingapura (SG): 7.019 · 5.2%\nÍndia (IN): 4.961 · 3.7%\nFrança (FR): 4.464 · 3.3%\nReino Unido (GB): 1.977 · 1.5%\nQA: 1.101 · 0.8%\nChina (CN): 993 · 0.7%\nOutros (100 países/categorias): 10.392 · 7.7%",
+                "inline": false
+              },
+              {
+                "name": "gamehubad.com · 137.353 req.",
+                "value": "Estados Unidos (US): 62.203 · 45.3%\nBélgica (BE): 21.039 · 15.3%\nPaíses Baixos (NL): 15.314 · 11.1%\nAlemanha (DE): 8.577 · 6.2%\nSingapura (SG): 6.880 · 5.0%\nÍndia (IN): 3.964 · 2.9%\nBrasil (BR): 2.082 · 1.5%\nNZ: 1.460 · 1.1%\nReino Unido (GB): 1.454 · 1.1%\nQA: 1.380 · 1.0%\nOutros (100 países/categorias): 13.000 · 9.5%",
+                "inline": false
+              }
+            ],
+            "footer": {
+              "text": "CF-PORTFOLIO-20261123:final:5 | País pelo IP; inclui bots/arquivos. Não são visitantes. Analytics adaptativo; top10 + outros."
+            }
+          }
+        ],
+        "nonce": "517566279241040882",
+        "enforce_nonce": true
+      },
+      "prepared_at": "2026-12-23T23:53:36Z",
+      "message_id": "1585445304818213047",
+      "verified": true,
+      "verified_at": "2026-12-23T23:53:37Z"
     }
   },
   "delivered_days": [
@@ -9632,9 +10272,11 @@
     "26",
     "27",
     "28",
-    "29"
+    "29",
+    "30"
   ],
   "failure_streak": 0,
-  "last_check": "2026-12-23T22:52:27Z",
-  "activation_verified": true
+  "last_check": "2026-12-23T23:52:26Z",
+  "activation_verified": true,
+  "completed_at": "2026-12-23T23:52:26Z"
 }
