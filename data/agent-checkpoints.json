@@ -9679,6 +9679,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-NOV-PERSONNEL-REVIEW-1585153694050287646",
+      "next_step": "Conferir existentes, alterar somente status/data dos pendentes, validar valores e pagamentos preservados via API/banco/UI",
+      "objective": "Novembro2026: marcar os10gestores/funcionarios ativos da imagem como Conferido, data22/12/2026, sem alterar valores",
+      "source": "discord:1545426987756298340/1585153694050287646",
+      "state": "authorized_preflight",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T04:36:19+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-OPENZED-ICARO-1551714950781866035",
       "next_step": "Nenhuma correcao pendente deste item. Preservar excecao exata das4linhasAV em futurosrecalculosdeagosto;naoreaplicarplanoG003historico. Zeusmonitoraexcecoes.",
       "objective": "CorrigirUSD1.76Openzed agosto na dashboard de Isliago para Icaro, igualSheets",
@@ -9976,6 +9986,16 @@
       "state": "completed",
       "thread_id": "1545426987756298340",
       "updated_at": "2026-10-07T14:43:42+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-SMS-TARIFF-COST-1585153111952199814",
+      "next_step": "Auditar historico ativo de junho e despesas/ajustes posteriores; se ausente ensaiar linha BRL70 em despesas gerais dezembro, backup e API/readback sem recarga/consumo duplicado",
+      "objective": "Verificar reconhecimento anterior dos R$70 de tarifa SMS; se ausente registrar ajuste unico em dezembro2026, preservar novembro fechado",
+      "source": "discord:1545426987756298340/1585153111952199814",
+      "state": "authorized_conditional_audit",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T04:33:19+00:00"
     },
     {
       "agent": "zeus",
@@ -16369,5 +16389,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T03:11:37+00:00"
+  "updated_at": "2026-12-23T04:36:19+00:00"
 }
