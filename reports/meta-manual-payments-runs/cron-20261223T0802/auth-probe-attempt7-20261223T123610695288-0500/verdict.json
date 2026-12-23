@@ -1,0 +1,30 @@
+{
+  "operation": "b2bbfd7acaf9f2e3c9e96304",
+  "job_id": "2ee720363d7d",
+  "slot": "2026-12-23T08:02:00-05:00",
+  "probe_mode": "probe_only",
+  "captured_at": "2026-12-23T12:36:20.948667-05:00",
+  "classification": "pending_inconclusive_probe",
+  "prior_auth_gate_retained": true,
+  "auth_ready": false,
+  "fresh_meta_challenge_observed": false,
+  "cooldown_observed": false,
+  "visual_findings": {
+    "approved_chrome_profile": "Rodolfo",
+    "selected_tab": "What’s new in AdBlock",
+    "meta_business_suite_tab_is_inactive": true,
+    "digital_trust_accounts_list_visible": false,
+    "outstanding_balance_header_visible": false
+  },
+  "capture_receipt": "capture.json",
+  "pixel_evidence": "chrome.png",
+  "checkpoint": "../gate-financial-validation.json",
+  "pending_h": 39,
+  "pending_d": 3,
+  "pending_final_api_reconciliation": true,
+  "pending_final_workbook_readback": true,
+  "browser_input": false,
+  "business_writes": false,
+  "delivery_reposted": false,
+  "next_positive_proof": "Read the already visible Digital Trust Accounts list in the same approved Chrome, without input, matching the portfolio, Outstanding balance header and at least one pending row in AX and pixels. Rodolfo authenticates directly only if Meta prompts."
+}

@@ -1,0 +1,48 @@
+{
+  "operation": "b2bbfd7acaf9f2e3c9e96304",
+  "mode": "probe_only",
+  "started_at": "2026-12-23T12:36:10.695288-05:00",
+  "attempt": 7,
+  "no_browser_input": true,
+  "no_business_writes": true,
+  "pid": 17252,
+  "window_id": 197698,
+  "windows": [
+    {
+      "pid": 17252,
+      "window_id": 197698,
+      "approved": true,
+      "minimized": false,
+      "native_candidate": false
+    }
+  ],
+  "ax": {
+    "elements": 166,
+    "profile_rodolfo": true,
+    "accounts_exact_url": false,
+    "accounts_url_tree_hint": false,
+    "outstanding_balance_header": false,
+    "selected_tab_candidates": [
+      {
+        "markers": [
+          "meta business suite"
+        ],
+        "selected": null
+      },
+      {
+        "markers": [
+          "adblock"
+        ],
+        "selected": null
+      }
+    ],
+    "passkey_or_login_hint": false,
+    "cooldown_hint": false,
+    "pending_row_candidates": 0
+  },
+  "pixels": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T0802/auth-probe-attempt7-20261223T123610695288-0500/chrome.png",
+  "capture_at": "2026-12-23T12:36:20.948667-05:00",
+  "native_pixels": [],
+  "status": "surface_captured_pending_pixel_review",
+  "own_lease_released": true
+}
