@@ -1,0 +1,8 @@
+# Zeus — Claude por opção explícita, GPT por padrão
+
+> Decisão de Rodolfo Mattei, Discord `344196393512075265`, mensagem `1585172518585634868`, thread `1578246901164150859`. Escopo: Zeus. Atena, Ares e demais agentes fora do rollout.
+
+- Em qualquer tarefa/thread, nova ou existente, usar por padrão o GPT atual via assinatura ChatGPT/Codex. O padrão global do Zeus, os modelos auxiliares e as rotinas não mudam. Não trocar automaticamente para Claude.
+- Quando Rodolfo pedir explicitamente Claude no início da thread, usar somente naquela conversa, quando a rota estiver validada. Opus 5.6 é a primeira escolha para tarefas Claude; Fable 5.2 fica reservado para casos especialmente complexos dentro do uso aprovado. Não substituir silenciosamente por outro modelo. Não habilitar escopo global nem estender o pedido a uma thread diferente.
+- O análogo do Codex para essa conta é Claude Code, não o próprio Codex. A rota permitida para este piloto é o login oficial na conta Claude Max, via cliente oficial e integração Hermes `Claude Code (subscription)`. Não usar o provedor `anthropic` nativo, API key, extensão de cota, modo pago, proxy externo ou fallback faturado. Qualquer sessão deve comprovar que usa a assinatura e tem cobrança adicional desativada antes de uma inferência.
+- Decisão de roteamento ativa; conexão e modelos no Zeus são estados técnicos separados. Não declarar autenticação, cobrança ou seleção por thread validadas antes de readback e de teste isolado. Não criar hook/gateway, reiniciar serviços ou alterar outros agents por inferência. O `/model` nativo é a rota explícita por sessão quando habilitada; uma mensagem em linguagem natural só vale dentro da autoridade dessa thread, nunca como default global.

@@ -36,6 +36,12 @@ Este ramo cobre campanhas criadas em uma janela e/ou com início em outra, segui
 - Testar os casos de sobreposição de datas, paginação, valores repetidos, zeros literais, ausência de AFS, destino AFS divergente, macro não resolvida e conta indisponível. Fixtures não provam leitura live.
 - Declarar cobertura parcial quando houver conta sem binding, grant ou paginação completa; entregar a parte comprovada sem chamar o pedido global de integralmente concluído.
 
+## Total atual de reprovados em todas as contas
+
+- Quando o pedido diz “todas as contas” sem restringir à SHEIN, use o catálogo positivo inteiro da BM Digital Trust como denominador, mesmo se a thread hospeda o diário SHEIN. Conte a SHEIN separadamente dentro do total, para não confundir o subtotal do diário com a BM.
+- Reúna os vínculos vigentes por conta e operação antes da consulta, incluindo o bloco `operation_accounts.<operação>.credential` quando o contrato registra contas separadamente do vínculo e autoriza leitura/preflight. Use somente os IDs exatos desse bloco. Um contrato `PLAN_ONLY` não autoriza write. Não reutilize uma identidade administrativa de billing ou uma credencial exclusiva da Dash financeira como substituto do leitor operacional.
+- Confirme `id`, `account_id` e `business.id` pelo vínculo e pagine `act_<ID>/ads` com `effective_status=["DISAPPROVED"]` sem corte de data; valide cada anúncio e deduplique por ID. Ao recuperar acesso de uma partição pelo vínculo já autorizado, preserve as contas completas e retome só o saldo. Reporte subtotal confirmado, cobertura e contas sem leitura como desconhecidas, nunca zero; não apresente histórico como leitura atual.
+
 ## Pré-leitura de reprovados a partir de um relatório filtrado
 
 1. **Recupere as duas listas que o relatório identifica.** Resolva o ID exato da planilha/arquivo e recupere o recibo da leitura verificada e o snapshot estruturado de origem. Compare o SHA-256 do snapshot com o recibo antes de reaplicar o filtro original (com a precisão integral, não os valores formatados). Reconcilie contas, campanhas e anúncios únicos com os totais verificados, inclusive por aba quando houve repartição. Se a origem não corresponder ao recibo ou houver indício de edição posterior, confira diretamente os hyperlinks/IDs do arquivo atual antes de usá-lo como seleção. Não dependa do script temporário de exportação nem extraia IDs de rótulos visuais.

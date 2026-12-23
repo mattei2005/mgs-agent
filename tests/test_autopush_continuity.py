@@ -495,5 +495,26 @@ class December22EveningIndexLockContinuityTests(RepeatedIndexLockContinuityTests
             earlier + self.failure_start + locked + self.failure_end + later, self.alert_id))
 
 
+class December23IndexLockContinuityTests(RepeatedIndexLockContinuityTests):
+    operation_key = 'fe68fca08e9e1b36add0abc8'
+    alert_id = '1585170381893926957'
+    failure_start = '[2026-12-23 00:36:19] Flush do auto-commit: reason=batch_target batches=10 elapsed=380s\n'
+    failure_end = '[2026-12-23 00:36:20] ERRO no commit: staging falhou; lote preservado para retry\n'
+
+    def test_requires_failure_in_exact_pre_alert_flush(self):
+        locked = "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+        earlier_start = '[2026-12-23 00:29:57] Flush do auto-commit: reason=max_wait\n'
+        earlier_end = '[2026-12-23 00:29:59] ERRO no commit: staging falhou; lote preservado para retry\n'
+        later_start = '[2026-12-23 00:44:30] Flush do auto-commit: reason=batch_target\n'
+        later_end = '[2026-12-23 00:44:32] ERRO no commit: staging falhou; lote preservado para retry\n'
+        earlier, later = earlier_start + locked + earlier_end, later_start + locked + later_end
+        exact = self.failure_start + locked + self.failure_end
+        for log in (earlier + later, earlier + self.failure_start + self.failure_end + later,
+                    earlier + self.failure_start + later + self.failure_end):
+            with self.subTest(log=log):
+                self.assertFalse(target.index_lock_failure_matches(log, self.alert_id))
+        self.assertTrue(target.index_lock_failure_matches(earlier + exact + later, self.alert_id))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -12634,6 +12634,24 @@
       "updated_at": "2026-09-21T22:12:46+00:00"
     },
     {
+      "canonical_key": "finance.owner-closed-months.2026-08-through-11",
+      "canonical_source": "docs/finance-owner-closed-months-2026.md",
+      "consumers": [
+        "finance-dashboard",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2026-12-23T05:19:59+00:00",
+      "id": "FINANCE-OWNER-CLOSED-MONTHS-1585163860493602846",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Owner confirma agosto-novembro2026 fechados; status aplicativo ainda pendente",
+      "updated_at": "2026-12-23T05:19:59+00:00"
+    },
+    {
       "canonical_key": "finance.sheets.owner-visual-reference",
       "canonical_source": "reports/finance-september-visual-1555301641287114806.md",
       "consumers": [
@@ -16502,6 +16520,23 @@
       "updated_at": "2026-09-12T14:16:28+00:00"
     },
     {
+      "canonical_key": "zeus.model-routing.default-and-claude-optin",
+      "canonical_source": "context/zeus-model-routing.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-23T05:49:39.512000+00:00",
+      "id": "ZEUS-GPT-DEFAULT-CLAUDE-OPTIN-1585172518585634868",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Zeus: GPT padrão e Claude por pedido explícito na thread",
+      "updated_at": "2026-12-23T05:52:14+00:00"
+    },
+    {
       "canonical_key": "zeus.authorization.infra-dev.963808102891798649",
       "canonical_source": "data/authorized-users.json",
       "consumers": [
@@ -20248,5 +20283,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:12:11+00:00"
+  "updated_at": "2026-12-23T05:52:14+00:00"
 }

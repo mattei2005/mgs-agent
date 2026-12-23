@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-23T00:16:16-05:00",
+    "updated_at": "2026-12-23T00:43:42-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -15047,6 +15047,31 @@
       "updated_at": "2026-10-01T02:24:28Z"
     },
     {
+      "id": "zeus-claude-max-isolated-pilot-1585172518585634868",
+      "agent": "zeus",
+      "type": "isolated_model_provider_pilot",
+      "status": "sandbox_runtime_verified_blocked_on_owner_login",
+      "authority_message_id": "1585172518585634868",
+      "thread_id": "1578246901164150859",
+      "checkpoint_id": "ZEUS-CLAUDE-PILOT-1585172518585634868",
+      "routing_decision": "ZEUS-GPT-DEFAULT-CLAUDE-OPTIN-1585172518585634868",
+      "root": "/root/.hermes/profiles/zeus/claude-max-pilot",
+      "cli_version": "2.1.357",
+      "cli_sha256": "13a0a73b1ffac5dd027d6ae91715fe2d23f5c64d6a48ddf70b7012f9ece5dc62",
+      "plugin_version": "0.5.10",
+      "plugin_catalog_pin": "4ee5f2e99f354acd93753763439c268fa40af808",
+      "usage_guard_sha256": "704ce8671902e4b84978e789e8495f33d06a6b7a005789a5c601f7c78a7f8352",
+      "model_ids": ["claude-opus-5-6", "claude-fable-5-2"],
+      "production_default_unchanged": "openai-codex/gpt-6.2-sol",
+      "owner_login_verified": false,
+      "inference_calls": 0,
+      "gateway_changes": 0,
+      "report_path": "reports/zeus-claude-max-pilot-1585172518585634868.md",
+      "report_infra_channel_id": "1498132022634483894",
+      "report_infra_message_id": "1585174580442431489",
+      "report_infra_status": "posted_readback_verified"
+    },
+    {
       "agent": "zeus",
       "authority": "1553203177569132659",
       "cleanup": "No removable incident repair artifacts identified; no deletions",
@@ -18716,12 +18741,12 @@
     {
       "agent": "zeus",
       "effective_schedule": "*/3 0,8-23 * * * plus overnight job fb40054022fa at */10 1-7 * * *",
-      "enabled": true,
+      "enabled": false,
       "id": "zeus-hermes-cron-meta-app-roles-watch",
       "job_id": "0cc7ed1e587e",
       "last_observed_status": "ok_rem_acum_preserved_marked_32_updated_false_at_2026-09-05T12:37:50-04:00",
       "name": "meta-app-roles-watch",
-      "next_run_at": "2026-09-05T12:42:00-04:00",
+      "next_run_at": null,
       "overnight_job_id": "fb40054022fa",
       "previous_report": "discord:#alerts-infra/1545826494608187404",
       "purpose": "Shared Meta roles/Sheet monitor for B001–B012; preserves B013 markers, supports current Rem Acum column-A header and automatically skips restricted app routes while unaffected apps continue.",
@@ -18731,32 +18756,58 @@
       "script": "meta-app-roles-watch.sh",
       "source_path": "/root/.hermes/profiles/zeus/cron/jobs.json",
       "source_report": "discord:#alerts-infra/1545836604520669265",
-      "state": "scheduled",
+      "state": "paused",
       "timezone": "America/New_York",
       "type": "hermes_cron",
-      "updated_at": "2026-09-08T00:27:17-04:00",
-      "validation": "Scheduled cycle 2026-09-05T12:37:50-04:00 completed enabled/scheduled with errors=0, alerts=0, 32 total X markers and Sheet updated=false. This proves the generic route now reads Rem Acum and preserves the 30 B013-owned X values plus its two own current markers."
+      "updated_at": "2026-12-23T05:35:33.620358+00:00",
+      "validation": "Scheduled cycle 2026-09-05T12:37:50-04:00 completed enabled/scheduled with errors=0, alerts=0, 32 total X markers and Sheet updated=false. This proves the generic route now reads Rem Acum and preserves the 30 B013-owned X values plus its two own current markers.",
+      "last_run_at": "2026-12-23T00:33:10.643864-05:00",
+      "last_status": "ok",
+      "fleet_pause": {
+        "source_message_id": "1585167969292656810",
+        "source_thread_id": "1585167969292656810",
+        "authorized_by": "344196393512075265",
+        "verified_at": "2026-12-23T05:35:33.620358+00:00",
+        "already_paused": false,
+        "receipt": "/root/mgs-agent/backups/meta-app-cron-pause-1585167969292656810/verified-pause.json",
+        "job_definition_preserved": true,
+        "report_id": "1585169014060220528",
+        "report_status": "sent_verified"
+      }
     },
     {
       "agent": "zeus",
       "backup": "/root/mgs-agent/backups/meta-app-overnight-cadence-20260908T002516-0400",
-      "enabled": true,
+      "enabled": false,
       "id": "zeus-hermes-cron-meta-app-roles-watch-overnight",
       "job_id": "fb40054022fa",
       "lock": "/var/lock/meta-app-roles-watch.lock",
       "name": "meta-app-roles-watch overnight",
-      "next_run_at": "2026-09-08T01:00:00-04:00",
+      "next_run_at": null,
       "purpose": "Overnight continuation of the canonical B001-B012 app roles/Sheet monitor at a 10-minute cadence, preserving the daytime 3-minute job.",
       "requested_by": "Rodolfo Mattei",
       "schedule": "*/10 1-7 * * *",
       "script": "meta-app-roles-watch.sh",
       "source_message_id": "1546736381076840488",
       "source_path": "/root/.hermes/profiles/zeus/cron/jobs.json",
-      "state": "scheduled",
+      "state": "paused",
       "timezone": "America/New_York",
       "type": "hermes_cron",
-      "updated_at": "2026-09-08T00:27:17-04:00",
-      "validation": "Hermes atomic create/readback confirmed enabled=true, state=scheduled, no_agent=true, deliver=local, exact script and next run at 01:00 ET."
+      "updated_at": "2026-12-23T05:35:33.620358+00:00",
+      "validation": "Hermes atomic create/readback confirmed enabled=true, state=scheduled, no_agent=true, deliver=local, exact script and next run at 01:00 ET.",
+      "last_run_at": "2026-12-22T07:50:11.033399-05:00",
+      "last_status": "ok",
+      "fleet_pause": {
+        "source_message_id": "1585167969292656810",
+        "source_thread_id": "1585167969292656810",
+        "authorized_by": "344196393512075265",
+        "verified_at": "2026-12-23T05:35:33.620358+00:00",
+        "already_paused": false,
+        "receipt": "/root/mgs-agent/backups/meta-app-cron-pause-1585167969292656810/verified-pause.json",
+        "job_definition_preserved": true,
+        "report_id": "1585169014060220528",
+        "report_status": "sent_verified"
+      }
     },
     {
       "agent": "zeus",
@@ -18769,8 +18820,8 @@
         "paused_at": "2026-09-04T14:36:20.755349-04:00",
         "reason": "B013-4 restricted; held until B013-5 replacement validation."
       },
-      "last_run_at": "2026-11-13T21:49:53.830310-05:00",
-      "last_status": "ok",
+      "last_run_at": "2026-11-20T19:01:14.963800-05:00",
+      "last_status": "cancelled",
       "manual_pause": {
         "backup": "/root/mgs-agent/backups/b0139-pause-1573487823753977930",
         "evidence": "/root/.hermes/profiles/zeus/cache/scratch/b0139-cleanup-1573487823753977930-outcomes.json",
@@ -18780,7 +18831,7 @@
         "source_thread_id": "1573487823753977930"
       },
       "name": "b013-dtr-link-watch",
-      "next_run_at": "2026-11-13T21:56:00-05:00",
+      "next_run_at": null,
       "overnight_job_id": "f42618f5ced7",
       "pause_history": [
         {
@@ -18803,8 +18854,19 @@
       "state": "paused",
       "timezone": "America/New_York",
       "type": "hermes_cron",
-      "updated_at": "2026-11-13T21:50:55.310416-05:00",
-      "validation": "Both original jobs resumed on unchanged schedules; full native B013-8 cycle 21:49:53 EST: 105 targets, 10 linked, 95 unlinked, 0 unknown; capability healthy; zero Sheet updates and mismatches."
+      "updated_at": "2026-12-23T05:35:33.620358+00:00",
+      "validation": "Both original jobs resumed on unchanged schedules; full native B013-8 cycle 21:49:53 EST: 105 targets, 10 linked, 95 unlinked, 0 unknown; capability healthy; zero Sheet updates and mismatches.",
+      "fleet_pause": {
+        "source_message_id": "1585167969292656810",
+        "source_thread_id": "1585167969292656810",
+        "authorized_by": "344196393512075265",
+        "verified_at": "2026-12-23T05:35:33.620358+00:00",
+        "already_paused": true,
+        "receipt": "/root/mgs-agent/backups/meta-app-cron-pause-1585167969292656810/verified-pause.json",
+        "job_definition_preserved": true,
+        "report_id": "1585169014060220528",
+        "report_status": "sent_verified"
+      }
     },
     {
       "agent": "zeus",
@@ -18812,7 +18874,7 @@
       "enabled": false,
       "id": "zeus-hermes-cron-b013-dtr-link-watch-overnight",
       "job_id": "f42618f5ced7",
-      "last_run_at": "2026-11-13T21:39:47.959416-05:00",
+      "last_run_at": "2026-11-20T08:02:34.327837-05:00",
       "last_status": "ok",
       "lock": "/var/lock/b013-dtr-link-watch.lock",
       "manual_pause": {
@@ -18823,7 +18885,7 @@
         "source_thread_id": "1573487823753977930"
       },
       "name": "b013-dtr-link-watch overnight",
-      "next_run_at": "2026-11-14T01:02:00-05:00",
+      "next_run_at": null,
       "pause_history": [
         {
           "pause_reason": "Manual pause requested by Rodolfo for B013-7",
@@ -18844,8 +18906,19 @@
       "state": "paused",
       "timezone": "America/New_York",
       "type": "hermes_cron",
-      "updated_at": "2026-11-13T21:50:55.310416-05:00",
-      "validation": "Both original jobs resumed on unchanged schedules; full native B013-8 cycle 21:49:53 EST: 105 targets, 10 linked, 95 unlinked, 0 unknown; capability healthy; zero Sheet updates and mismatches."
+      "updated_at": "2026-12-23T05:35:33.620358+00:00",
+      "validation": "Both original jobs resumed on unchanged schedules; full native B013-8 cycle 21:49:53 EST: 105 targets, 10 linked, 95 unlinked, 0 unknown; capability healthy; zero Sheet updates and mismatches.",
+      "fleet_pause": {
+        "source_message_id": "1585167969292656810",
+        "source_thread_id": "1585167969292656810",
+        "authorized_by": "344196393512075265",
+        "verified_at": "2026-12-23T05:35:33.620358+00:00",
+        "already_paused": true,
+        "receipt": "/root/mgs-agent/backups/meta-app-cron-pause-1585167969292656810/verified-pause.json",
+        "job_definition_preserved": true,
+        "report_id": "1585169014060220528",
+        "report_status": "sent_verified"
+      }
     },
     {
       "agent": "zeus",
@@ -81694,6 +81767,53 @@
         "report_infra_message_id": "1585164827729330199",
         "report_infra_status": "posted_readback_verified"
       },
+      "gam_explicit_local_review_1585166240811454657": {
+        "status": "verified_manual_exception_proposal_before_confirmation",
+        "lot": "GAM-LOCAL-REVIEW-1585166240811454657",
+        "source_message_id": "1585166240811454657",
+        "checkpoint_id": "STORAGE-FULL-CLEANUP-1578445043558129675",
+        "evidence": "reports/storage-gam-local-review-1585166240811454657.md",
+        "manifest_sha256": "c6fea040b4ee1e9480e7b8553152fee9df86e9f29cce5f4e0413e72121725280",
+        "verifier_sha256": "767017b439a1d91fdc9d583780ba9d65aefd3ffbd870293db3c3d4b0dcbc85e9",
+        "local_count": 31,
+        "candidate_count": 28,
+        "candidate_allocated_bytes": 8331137024,
+        "candidate_recent_complete": 10,
+        "candidate_later_closure_same_source": 18,
+        "current_recovery_preserved": 1,
+        "remote_absent_local_preserved": 2,
+        "remote_unique_verified": 11,
+        "deletions": 0,
+        "retention_changes": 0,
+        "scheduler_changes": 0,
+        "report_infra_channel_id": "1498132022634483894",
+        "report_infra_message_id": "1585167242788868198",
+        "report_infra_status": "posted_readback_verified"
+      },
+      "gam_manual_28_retirement_1585168036137148498": {
+        "status": "completed_validated_do_not_reapply",
+        "lot": "GAM-LOCAL-REVIEW-1585166240811454657",
+        "proposal_message_id": "1585167444203544637",
+        "confirmation_message_id": "1585168036137148498",
+        "thread_id": "1578246901164150859",
+        "manifest_sha256": "c6fea040b4ee1e9480e7b8553152fee9df86e9f29cce5f4e0413e72121725280",
+        "executor_sha256": "2ceebb407298d9fc832bf1ba1cafb65240edfe383eac8f695df563178aa0665d",
+        "receipt_sha256": "dea02107a843e645fd6f4c645dd1ed50b6fcf17807c302c3cbd21ef2dde745e7",
+        "post_sha256": "5e8890a0db61860e9296dc564636476c2c396c69c4471f74eae04582618c2598",
+        "evidence": "reports/storage-gam28-local-execution-1585168036137148498.md",
+        "exact_local_removed": 28,
+        "local_preserved": 3,
+        "remote_unique_verified": 11,
+        "remote_writes": 0,
+        "observed_available_delta_bytes": 8331567104,
+        "post_available_bytes": 41577082880,
+        "post_used_pct": 80,
+        "automatic_deletion": false,
+        "scheduler_changes": 0,
+        "report_infra_channel_id": "1498132022634483894",
+        "report_infra_message_id": "1585168935446380545",
+        "report_infra_status": "posted_readback_verified"
+      },
       "latest_readback": {
         "source": "reports/storage-consolidated-readback-1583164756703842327.md",
         "source_message_id": "1583164756703842327",
@@ -82906,6 +83026,28 @@
       "tests_passed": 274
     },
     {
+      "id": "autopush-index-lock-recovery-fe68fca08e9e1b36add0abc8",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585170381893926957",
+      "cause": "The 00:36:19–00:36:20 ET native staging batch and three other flushes failed on a persistent empty .git/index.lock. Inode 2156035 had no live holder; historical creator not attributed.",
+      "correction": "Preserved the exact inode with a same-filesystem atomic no-overwrite rename and confirmed the actual Git index was unchanged. Scoped the read-only observer to the exact original alert and failed flush. Native writer and schedules unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "1b77efe4470fa048e81312bbd5a7737bcd170f15d37163c2443fcee8eea44c98",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "00b63e3fbe0a93adfebad7f572511d6bbab129bebd3e7bd3c8f0ba587f4e9e0b"
+      },
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/fe68fca08e9e1b36add0abc8/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/fe68fca08e9e1b36add0abc8/quarantine-receipt.json",
+      "status": "lock_quarantined_native_retry_and_delivery_pending",
+      "report_infra_get_verified": "1585174033970765825",
+      "next_natural_monitor_slot_et": "2026-12-23T01:11:00-05:00",
+      "tests_passed": 288
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",
@@ -83704,6 +83846,176 @@
       "skill_sha256": "07a5df643b5efa189bc22c338663d0ba74d33d9875327bacb6e77e210bd4f905",
       "deployments": 0,
       "restarts": 0
+    },
+    {
+      "id": "finance-close-label-rounding-1585163860493602846",
+      "agent": "zeus",
+      "type": "finance_readonly_diagnosis_and_owner_decision",
+      "authority_message_ids": [
+        "1585163860493602846",
+        "1585164334856802428"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T05:19:59.759081+00:00",
+      "status": "diagnosed_no_runtime_change",
+      "report_path": "reports/finance-close-label-and-payment-rounding-1585163860493602846.md",
+      "canonical_source": "docs/finance-owner-closed-months-2026.md",
+      "owner_closed_months": [
+        "2026-08",
+        "2026-09",
+        "2026-10",
+        "2026-11"
+      ],
+      "runtime_states": "draft; no technical closure applied",
+      "isliago_residual_brl": "0.03",
+      "payment_id": "c817cd43-ad6f-4635-be18-7dae65393064",
+      "financial_writes": 0,
+      "deployments": 0
+    },
+    {
+      "id": "finance-nov-payments-exact-1585165340856418417",
+      "type": "finance_ledger_exact_settlement_edits",
+      "agent": "zeus",
+      "authority_message_ids": [
+        "1585165340856418417",
+        "1585165970362867806"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T05:31:46.407709+00:00",
+      "status": "completed_verified",
+      "report_path": "reports/finance-nov-payments-exact-1585165340856418417.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/nov-payments-exact-1585165340856418417",
+      "proof": {
+        "pass": true,
+        "scope": "November2026 exact9",
+        "count": 9,
+        "results": [
+          {
+            "payee": "personnel|151",
+            "label": "Isliago - Gestor:",
+            "entry_id": "c817cd43-ad6f-4635-be18-7dae65393064",
+            "amount_brl": "15629.93",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true,
+            "readback_existing_write": true
+          },
+          {
+            "payee": "personnel|153",
+            "label": "Kelly - Gestor:",
+            "entry_id": "a4d15ed0-c6fc-40c3-8f6b-21631234d004",
+            "amount_brl": "10678.56",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|154",
+            "label": "George - Gestor:",
+            "entry_id": "f16a8375-6965-4747-ad12-2a3c281c1ff9",
+            "amount_brl": "3000.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|155",
+            "label": "Samuel - Criação de páginas:",
+            "entry_id": "4037b8b3-2150-4c62-9a5e-05aee8bc5a46",
+            "amount_brl": "1000.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|156",
+            "label": "Ially - Criaçao de pagina - Gerente Ofice:",
+            "entry_id": "415b8bd5-53f6-49ca-8b01-fbd3fa02de53",
+            "amount_brl": "7000.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|157",
+            "label": "Jislaine - conteudo:",
+            "entry_id": "07fd8a9b-0cff-4191-b128-21d1281ddaf9",
+            "amount_brl": "3000.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|158",
+            "label": "Raquel Gestor de Conteudo:",
+            "entry_id": "64beaf22-e8f0-49b1-b951-3ea40bc01486",
+            "amount_brl": "3500.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "personnel|159",
+            "label": "Kelly - Criação de Criativos:",
+            "entry_id": "4b01e23a-dd96-4bd9-b23d-8b5b94e6f5a8",
+            "amount_brl": "3000.00",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          },
+          {
+            "payee": "geizian",
+            "label": "Geizian · Sócio (50%)",
+            "entry_id": "fb777232-e848-46f2-a24a-a7a9530e5fdd",
+            "amount_brl": "282611.43",
+            "balance_cents": 0,
+            "status": "Conferido",
+            "kind": "payment",
+            "date_preserved": true,
+            "description_preserved": true
+          }
+        ],
+        "audit_ids": [
+          "10591",
+          "10590",
+          "10589",
+          "10588",
+          "10587",
+          "10586",
+          "10585",
+          "10584",
+          "10581"
+        ],
+        "all_scenarios_preserved": 396,
+        "other_ledger_rows_preserved": true,
+        "new_ledger_rows": 0,
+        "new_notes": 0,
+        "dates_descriptions_preserved": true,
+        "financial_results_preserved_by_edits": true,
+        "concurrent_quote_refresh_reconciled": 10579,
+        "changed_scenarios_before_resumption": [
+          "workspace-2026-12"
+        ]
+      },
+      "skill_sha256": "a1ca6fedbae91f9b5aba551ab18d930bc5def46ca34bece4ff1acfeacaeb1300",
+      "deployments": 0,
+      "restarts": 0
     }
   ],
   "profile_skill_references": [
@@ -83977,7 +84289,16 @@
       "source_report": "REPORT-INFRA Zeus app roles alert full user list 2026-07-04",
       "type": "skill",
       "updated_at": "2026-08-29T21:09:19-04:00",
-      "validation": "Runtime/versioned SKILL.md SHA-256 match; B013-4 route pack and scheduled production cycle validated."
+      "validation": "Runtime/versioned SKILL.md SHA-256 match; B013-4 route pack and scheduled production cycle validated.",
+      "fleet_pause_reference": {
+        "path": "/root/.hermes/profiles/zeus/skills/growth/meta-app-rate-limit-monitor/references/b013-replacement-validation.md",
+        "updated_at": "2026-12-23T05:35:33.620358+00:00",
+        "sha256": "81dda6c0c514802c0fd361765bc22c7877e42a8e26bc2d73213fed84c6bd5bf5",
+        "source_message_id": "1585167969292656810",
+        "validation": "Fleet-pause and absent-lock procedure read back in the runtime skill reference.",
+        "report_id": "1585169014060220528",
+        "report_status": "sent_verified"
+      }
     },
     {
       "modified_at": "2026-06-20T11:50:07-04:00",
@@ -91622,15 +91943,15 @@
   "data_files": [
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
-      "size_bytes": 1413100,
-      "md5": "60dc74c220c9602ed6a273ba40b58e4b",
-      "modified_at": "2026-12-23T00:15:56-05:00"
+      "size_bytes": 1413707,
+      "md5": "ece2e38dfbb52466d70405e0445b27df",
+      "modified_at": "2026-12-23T00:36:00-05:00"
     },
     {
       "path": "/root/mgs-agent/data/alerts-infra-failed-alert-resolver-state.json",
       "size_bytes": 252376,
-      "md5": "5cd8ec801f916468ef4ef45879379a08",
-      "modified_at": "2026-12-23T00:08:11-05:00"
+      "md5": "7ed72d9b5f28e7e27b9fd1ed5932efb5",
+      "modified_at": "2026-12-23T00:38:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/ares-discord-long-response-20261015.json",
@@ -91658,9 +91979,9 @@
     },
     {
       "path": "/root/mgs-agent/data/auto-push-monitor.json",
-      "size_bytes": 3208,
-      "md5": "8bc1c44eb62191864a843f5c4b23a5cf",
-      "modified_at": "2026-12-23T00:11:08-05:00"
+      "size_bytes": 3298,
+      "md5": "51f647f9088034b0faa9b53cb9bbb749",
+      "modified_at": "2026-12-23T00:41:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/b011-dtr-link-monitor-state.before-clean-20260704-071749.json",
@@ -91725,8 +92046,8 @@
     {
       "path": "/root/mgs-agent/data/cron-stale-logs-state.json",
       "size_bytes": 4320,
-      "md5": "d3de45a246e9e1336e53c6f624719ed5",
-      "modified_at": "2026-12-23T00:15:08-05:00"
+      "md5": "fd311868e3de5308b46ac7ff0f0b2fa2",
+      "modified_at": "2026-12-23T00:30:08-05:00"
     },
     {
       "path": "/root/mgs-agent/data/devday-2026-pilot-inventory.json",
@@ -91773,8 +92094,8 @@
     {
       "path": "/root/mgs-agent/data/drive-auth-unified-state.json",
       "size_bytes": 453,
-      "md5": "d17166040b86c5982665049d166e9879",
-      "modified_at": "2026-12-22T23:49:04-05:00"
+      "md5": "612b63751288529feda4dae8baa4fcf3",
+      "modified_at": "2026-12-23T00:19:04-05:00"
     },
     {
       "path": "/root/mgs-agent/data/dtr-cliquet-complete-1555626697917993032-state.json",
@@ -91941,8 +92262,8 @@
     {
       "path": "/root/mgs-agent/data/finance-readonly-health-state.json",
       "size_bytes": 458,
-      "md5": "1f6ac73ef35d3de8c6f26a3d2c1bbef3",
-      "modified_at": "2026-12-22T23:34:32-05:00"
+      "md5": "ce7435332fcd3cb90c82fc627022767c",
+      "modified_at": "2026-12-23T00:34:31-05:00"
     },
     {
       "path": "/root/mgs-agent/data/finance-sms-usage-contract.json",
@@ -92031,8 +92352,8 @@
     {
       "path": "/root/mgs-agent/data/hermes-memory-capacity-state.json",
       "size_bytes": 7190,
-      "md5": "4a4ed0fb9ad5720feb128469e5fee8bf",
-      "modified_at": "2026-12-23T00:14:02-05:00"
+      "md5": "7f4a990a57d79c482394ebb9d4895285",
+      "modified_at": "2026-12-23T00:44:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-mgs-patch-watchdog-state.json",
@@ -92043,20 +92364,20 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-state.json",
       "size_bytes": 99176,
-      "md5": "cb3ca8141832c8c135640547345ff80c",
-      "modified_at": "2026-12-23T00:15:03-05:00"
+      "md5": "1551f918a5c3e8eefdf8958fe2655424",
+      "modified_at": "2026-12-23T00:40:03-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 164810,
-      "md5": "ca46a0e7af8ead3a3e674a7ba7a59405",
-      "modified_at": "2026-12-23T00:16:02-05:00"
+      "md5": "ef61fa0c89c1ea38eed3b5fe235f421d",
+      "modified_at": "2026-12-23T00:44:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
       "size_bytes": 358,
-      "md5": "5f6ee776cb60764e398e5713853660ea",
-      "modified_at": "2026-12-23T00:16:02-05:00"
+      "md5": "679b0081136dd946e6855a1cae7a162a",
+      "modified_at": "2026-12-23T00:44:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -92108,9 +92429,9 @@
     },
     {
       "path": "/root/mgs-agent/data/honcho-billing-watch-state.json",
-      "size_bytes": 829,
-      "md5": "019fdd1e3ff6326553b3d9ee17ca55ee",
-      "modified_at": "2026-12-23T00:16:18-05:00"
+      "size_bytes": 830,
+      "md5": "d5ff382b8505475b161c723bd6d41418",
+      "modified_at": "2026-12-23T00:43:18-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-health-state.json",
@@ -92150,15 +92471,15 @@
     },
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
-      "size_bytes": 4476454,
-      "md5": "8e58213d8e54692e53646d92b48fa149",
-      "modified_at": "2026-12-23T00:16:14-05:00"
+      "size_bytes": 4488754,
+      "md5": "eabe151a98da7a534e51f77e7ed40fe4",
+      "modified_at": "2026-12-23T00:43:40-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
-      "size_bytes": 771864,
-      "md5": "ce6e67e9472f44f9a1235c280b910a64",
-      "modified_at": "2026-12-23T00:12:11-05:00"
+      "size_bytes": 772512,
+      "md5": "5bcf0b063657ff9618100ee973abed78",
+      "modified_at": "2026-12-23T00:19:59-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-regression-cases.json",
@@ -92186,9 +92507,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14283,
-      "md5": "ab1da4d7cc8104154263779fcbd2fc3e",
-      "modified_at": "2026-12-23T00:15:53-05:00"
+      "size_bytes": 14289,
+      "md5": "2b0f9c8a1413de193cd78ebb8558d6fc",
+      "modified_at": "2026-12-23T00:43:52-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -92217,8 +92538,8 @@
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.json",
       "size_bytes": 104733,
-      "md5": "fb75b9e59ee06cd3fd0bf67d3d4c1330",
-      "modified_at": "2026-12-23T00:15:11-05:00"
+      "md5": "f92223618ece5f0870d7943ce6713b6f",
+      "modified_at": "2026-12-23T00:33:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-role-monitor-state.pre-fix-20260629-162448.json",
@@ -92301,8 +92622,8 @@
     {
       "path": "/root/mgs-agent/data/mgs-dr-sla-alert-state.json",
       "size_bytes": 497,
-      "md5": "35e8a3da3e3b97b8503761254ec02448",
-      "modified_at": "2026-12-23T00:00:13-05:00"
+      "md5": "fbb3d8f60a79946a1ca2e452b278807c",
+      "modified_at": "2026-12-23T00:30:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/mgs-global-page-ignore-list.json",
@@ -92313,8 +92634,8 @@
     {
       "path": "/root/mgs-agent/data/mgs-offsite-backup-state.json",
       "size_bytes": 11645,
-      "md5": "c361fc87f9a1e7f1820f0c85efb03aca",
-      "modified_at": "2026-12-22T23:33:51-05:00"
+      "md5": "87b73e7c103122962ad7d14b98f28ee0",
+      "modified_at": "2026-12-23T00:34:18-05:00"
     },
     {
       "path": "/root/mgs-agent/data/mgs-ops-control-plane-latest.json",
@@ -92660,9 +92981,9 @@
     },
     {
       "path": "/root/mgs-agent/data/op-rate-limit-monitor.json",
-      "size_bytes": 1081,
-      "md5": "fedffac38f47dff97e6edda14ce013c6",
-      "modified_at": "2026-12-22T23:39:01-05:00"
+      "size_bytes": 1111,
+      "md5": "fdcdb04ce050b3bccb26292a6bc8024c",
+      "modified_at": "2026-12-23T00:39:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/pendencias.db.json",
@@ -92674,7 +92995,7 @@
       "path": "/root/mgs-agent/data/pending-reports-state.json",
       "size_bytes": 3378,
       "md5": "53529ce15b55d2395574004e457e71d8",
-      "modified_at": "2026-12-23T00:07:06-05:00"
+      "modified_at": "2026-12-23T00:37:07-05:00"
     },
     {
       "path": "/root/mgs-agent/data/post-p1-54241.json",
@@ -92763,8 +93084,8 @@
     {
       "path": "/root/mgs-agent/data/sb-messenger-token-invalid-monitor.json",
       "size_bytes": 214393,
-      "md5": "2c59c8208585710bdc653fed64826876",
-      "modified_at": "2026-12-23T00:14:57-05:00"
+      "md5": "8ef41dff8553fd5c741bf64a5fbd113d",
+      "modified_at": "2026-12-23T00:42:12-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-restricted-pages-monitor.json",
@@ -92781,8 +93102,8 @@
     {
       "path": "/root/mgs-agent/data/sb-restricted-transition-state.json",
       "size_bytes": 1222073,
-      "md5": "2dbae296abe30485ade0dd36f573cedb",
-      "modified_at": "2026-12-23T00:14:18-05:00"
+      "md5": "f49cc829d659eab42f815899db3a35ee",
+      "modified_at": "2026-12-23T00:29:21-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-utility-candidate-approval-config.json",
@@ -92854,7 +93175,7 @@
       "path": "/root/mgs-agent/data/service-restart-state.json",
       "size_bytes": 1785,
       "md5": "cd732e041fe6bd14fe7c351f94c8597b",
-      "modified_at": "2026-12-23T00:16:02-05:00"
+      "modified_at": "2026-12-23T00:41:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sites.json",
@@ -92864,9 +93185,9 @@
     },
     {
       "path": "/root/mgs-agent/data/sms-funnel-balance-state.json",
-      "size_bytes": 20557,
-      "md5": "7ca238744918a2288f0b3c9804e02092",
-      "modified_at": "2026-12-22T23:24:04-05:00"
+      "size_bytes": 20412,
+      "md5": "f9bf71fc41301af2ee1a0704f44b9c03",
+      "modified_at": "2026-12-23T00:24:05-05:00"
     },
     {
       "path": "/root/mgs-agent/data/tool-loops-state.json",
@@ -92900,9 +93221,9 @@
     },
     {
       "path": "/root/mgs-agent/data/vps-health-state.json",
-      "size_bytes": 3957,
-      "md5": "2271350f478d3123de3ff65d356fc91a",
-      "modified_at": "2026-12-23T00:15:10-05:00"
+      "size_bytes": 3944,
+      "md5": "34a9c2f9d0afd593ba58f7934f7a209f",
+      "modified_at": "2026-12-23T00:40:09-05:00"
     },
     {
       "path": "/root/mgs-agent/data/vps-hermes-update-20260919-cleanup-targets.json",
@@ -92936,9 +93257,9 @@
     },
     {
       "path": "/root/mgs-agent/data/zeus-learning-origin-state.json",
-      "size_bytes": 89621,
-      "md5": "111dcced02a04cf3ce5e796ff5fd897c",
-      "modified_at": "2026-12-23T00:16:15-05:00"
+      "size_bytes": 89930,
+      "md5": "a7820b2ad4b8c88a0c939d4a0446de8c",
+      "modified_at": "2026-12-23T00:43:41-05:00"
     },
     {
       "path": "/root/mgs-agent/data/zeus-startup-promotion-fix-state.json",

@@ -7255,12 +7255,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "FIN-HIST-LOCAL-1585161871055392801 executado sob 1585163678045437995: 47 ausências locais, 47 dumps íntegros guardados no MatteiInc01, 5770629120 bytes ganhos, recibo e REPORT-INFRA 1585164827729330199 relidos; não reaplicar. ZIP rápido de 24/11 também concluído e separado, confirmação 1585161871055392801. Sem meta de espaço para backup completo. Outros backups ficam fora; só abrir lote nova prova/consentimento exato. Auditoria d258bfd8a20d na sexta 25/12 às 10h ET, somente leitura, sem exclusão automática.",
+      "next_step": "GAM-LOCAL-REVIEW-1585166240811454657 concluído sob 1585168036137148498: 28 locais ausentes, 8331567104 bytes de ganho, 11 contrapartes remotas distintamente verificadas e três locais preservados (02/12, 03/12, recuperação atual 21/12). Não reaplicar, não excluir esses três sem novo conjunto de provas e gate. Finance47/ZIP/primeiro GAM concluídos. REPORT-INFRA 1585168935446380545 relido e zero exclusão automática. Próxima auditoria somente leitura d258bfd8a20d às 10h ET de sexta 25/12.",
       "objective": "Limpar backups locais dentro de lotes exatos confirmados, sem meta de capacidade para novo backup completo e sem alterar agendas por implicação",
-      "source": "reports/storage-finance47-local-1585163678045437995.md",
-      "state": "finance47_completed_weekly_readonly_no_approval_pending",
+      "source": "reports/storage-gam28-local-execution-1585168036137148498.md",
+      "state": "gam28_completed_weekly_readonly_no_approval_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-23T05:19:41+00:00"
+      "updated_at": "2026-12-23T05:36:00+00:00"
     },
     {
       "agent": "zeus",
@@ -7923,6 +7923,16 @@
       "state": "concluído escopo solicitado e governança:6plugins/20checksums;321retry imagify,487mídias e3500arquivos válidos;docs2restritos semexclusão;kernel194/bootnovo/17apps34probes/9serviços;214urls487imagens200;browser33 semdefeitos;sheets13readback;inventário/registry/skill1.3.11 validados. report-infra1556530628244017173 embedexato verificado. host journal continua não limpo:3erros usb/áudio semimpactowebobservado, não ocultados.",
       "thread_id": "1551768281688580096",
       "updated_at": "2026-10-05T04:58:52+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-CLAUDE-PILOT-1585172518585634868",
+      "next_step": "Autorização 1585172518585634868 e política ZEUS-GPT-DEFAULT-CLAUDE-OPTIN-1585172518585634868. Sandbox 2.1.357/plugin0.5.10 verificado; Claude Code ainda loggedIn=false. Rodolfo roda sh /root/.hermes/profiles/zeus/claude-max-pilot/claude-max-auth.sh login no terminal privado da VPS. Não receber código/senha via Discord. Depois executar verify-max-usage.py, validar assinatura Max e cobrança extra desligada, modelos em sessão isolada, e tratar ativação/restart separadamente sem mexer em outros agentes.",
+      "objective": "Conectar Claude Max para piloto isolado do Zeus, Opus 5.6 e Fable 5.2 por pedido, sem API paga e sem trocar GPT padrão",
+      "source": "reports/zeus-claude-max-pilot-1585172518585634868.md",
+      "state": "blocked_owner_claude_login_sandbox_validated",
+      "thread_id": "1578246901164150859",
+      "updated_at": "2026-12-23T05:57:51+00:00"
     },
     {
       "agent": "zeus",
@@ -9546,6 +9556,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-JOE-CLOSED-LABEL-1585170704662536233",
+      "next_step": "Joe audit10594 e2vistasPASS. UIstage8vistas/12periodosPASS. Consumir processos silenciosos proc_435cb587dac1(Node) e proc_0593c59a2943(Python); depois publish-ui.py e run-ui-browser.py live, reportinventario. Candidato imutavel em private/joe-closed-label-1585170704662536233/candidate.",
+      "objective": "Joe novembro quitado; publicar somente etiquetasFechado agosto-novembro no seletor",
+      "source": "discord:1545426987756298340/1585170704662536233",
+      "state": "joe_verified_ui_stage_pass_full_gates_running",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T05:56:27+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-KELLY-SUPERVISION-1567008464587456586",
       "next_step": "38/38do request460f5b805715f8acc9727823559da3bbconcluidos;76providersfullstreams,38metadadosclean,38IDsoriginaisbytespreservados,38protocolosrequest/receipt/ACK,10batches<=4,replayrealimutavel.177testesPASS;promptnativocarregado e4mirrorsiguais.Aresentregou38pares+2linkspermanentesnaorigem:1567037603189100556/1567037604925407323/1567037605856682147.NenhumapendenciaKelly.3labelsJoe01/02/04independentesaguardamdecisaono checkpointJOE-STOCK-LABELS-01-02-04-20261103.",
       "objective": "Corrigir rota mecanica e procedimento Ares autorizados1567021305822314609;concluir e verificar as38Kelly preservando executor/batch4/agendas/gates.",
@@ -9686,6 +9706,16 @@
       "state": "completed_validated",
       "thread_id": "1552344701515075755",
       "updated_at": "2026-09-23T21:31:48+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-NOV-PAYMENTS-EXACT-1585165340856418417",
+      "next_step": "Nada pendente:9IDs existentes editados, datas/descricoes preservadas,zero novos registros/notas,18vistas desktop/mobilePASS. Nenhuma mudanca de remuneracao/lucro. Refresh automatico dezembroaudit10579 reconciliado; retomada segura1+8 sem duplicacao.",
+      "objective": "9pagamentos de novembro quitados por valor BRL exato, saldozeroConferido, sem linhas/observacoes novas",
+      "source": "reports/finance-nov-payments-exact-1585165340856418417.md",
+      "state": "completed_verified",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T05:31:46+00:00"
     },
     {
       "agent": "zeus",
@@ -16399,5 +16429,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:19:41+00:00"
+  "updated_at": "2026-12-23T05:57:51+00:00"
 }
