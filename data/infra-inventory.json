@@ -82886,9 +82886,13 @@
       "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/quarantine-receipt.json",
       "checkpoint": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/checkpoint.json",
       "rollback": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/rollback",
-      "status": "quarantine_and_infra_report_verified_awaiting_native_retry",
+      "status": "target_and_delivery_validated_original_supervisor_closure_pending",
+      "first_native_retry_commit": "669d3b8dc42524d7a7bce43ed5931b564b874769",
+      "native_push_at": "2026-12-23T03:40:55-05:00",
       "report_infra_get_verified": "1585215465150619659",
-      "tests_passed": 235
+      "recovery_notice_get_verified": "1585215675553546261",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/bb5ca9e7ed9704cde4212df2/recovery-evidence.json",
+      "tests_passed": 249
     },
     {
       "id": "autopush-index-lock-recovery-4ec30c557e3c3c58e8582241",
