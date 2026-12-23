@@ -83052,6 +83052,29 @@
       "tests_passed": 291
     },
     {
+      "id": "autopush-index-lock-recovery-f058b5cda5eca29d9549aa5f",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585411972789440613",
+      "cause": "Native staging at 16:37:47–16:37:49 ET was blocked by an aged empty Git index lock; historical creator unproven.",
+      "correction": "Preserved inode 2175673 by atomic no-overwrite quarantine after two holder checks; the real index was unchanged. Bound the read-only observer to the exact alert and failed flush without changing the native writer or cadence.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "06176eb0d6555038a44e6dcb221b59ad8cfe3ee1975330593e62244ca4b981ef",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "dfdf6ce5ed9cdf4e32bdc3f9b4ee95861a7a2f786b698808cb1033e22d8d62f9"
+      },
+      "rollback_baseline_commit": "3f5b2c991d909bdf96338d10b34be0b4f3aaf76f",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/f058b5cda5eca29d9549aa5f/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/f058b5cda5eca29d9549aa5f/quarantine-receipt.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/f058b5cda5eca29d9549aa5f/recovery-evidence.json",
+      "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/f058b5cda5eca29d9549aa5f/report-infra-get.json",
+      "status": "stale_lock_quarantined_scoped_observer_deployed_native_receipts_pending",
+      "tests_passed": 348
+    },
+    {
       "id": "autopush-index-lock-recovery-6fa5ed9375b8e2e143134e57",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
