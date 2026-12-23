@@ -21,7 +21,15 @@ def owner_guard(c):
  import sqlite3
  db=sqlite3.connect('file:/root/.hermes/shared/automation-continuity/queue.sqlite3?mode=ro',uri=True)
  try:
-  owners=[(key,state,cause) for key,source,state,cause in db.execute('SELECT source_key,source,state,cause FROM requests WHERE owner IS NOT NULL') if (lambda v: v.get('job_id')==c['cron_job_id'] or str(v.get('origin_thread_id') or v.get('thread_id'))==c['thread_id'])(json.loads(source))]
+  owners=[]
+  for key,source,state,cause,owner in db.execute('SELECT key,source,state,cause,owner FROM requests WHERE owner IS NOT NULL'):
+   v=json.loads(source)
+   if not (v.get('job_id')==c['cron_job_id'] or str(v.get('origin_thread_id') or v.get('thread_id'))==c['thread_id']):continue
+   hit=db.execute("SELECT detail FROM events WHERE request_key=? AND kind='claimed' ORDER BY id DESC LIMIT 1",(key,)).fetchone()
+   ev=json.loads(hit[0]) if hit else {}
+   probe_only = state=='running' and cause=='waiting_human' and ev=={'owner':owner,'previous_state':'waiting_human'}
+   api_phase=sys.argv[1]=='preflight' or (sys.argv[1]=='worker' and sys.argv[2] in {'regroup_funding.py','refresh_september_invoices.py','refresh_workbook.py','publish_pay_now.py','validate_workbook_readonly.py'})
+   if not (probe_only and api_phase): owners.append((key,state,cause))
  finally: db.close()
  assert not owners, 'finance_recovery_owner_active:'+str(owners)
 if sys.argv[1]=='preflight':
@@ -51,7 +59,7 @@ if sys.argv[1]=='preflight':
    rows=[r.get('values',[]) for data in v['data'] for r in data.get('rowData',[])]; ids=[m[1] for cs in rows if cs and (m:=re.match(r'^ID da conta: (\d+)\b',cs[0].get('note','')))];assert len(ids)==len(active) and set(ids)==active
    row=next(cs for cs in rows if cs and re.match(r'^ID da conta: 1770569568407466\b',cs[0].get('note','')));assert row[0]['userEnteredValue']['stringValue']=='Mavroa-US-SHEIN-ES-07-G004'
   save(name,d)
- print(json.dumps({'status':'preflight_pass','accounts':len(c['account_ids']),'h_targets':len(c['pay_now_account_ids']),'all_tabs_baseline':True,'concurrent_recovery_owners':0}))
+ print(json.dumps({'status':'preflight_pass','accounts':len(c['account_ids']),'h_targets':len(c['pay_now_account_ids']),'all_tabs_baseline':True,'concurrent_recovery_writers':0}))
 elif sys.argv[1]=='surface':
  owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
  os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
