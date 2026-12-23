@@ -1,0 +1,173 @@
+{
+  "operation_key": "b2bbfd7acaf9f2e3c9e96304",
+  "source_key": "native:zeus:2ee720363d7d:20261223T0802",
+  "mode": "probe_only",
+  "scheduled_at": "2026-12-23T08:02:00-05:00",
+  "attempt": 9,
+  "owner": "supervisor:3428343",
+  "worker_pid": 3429136,
+  "worker_start_ticks": "255908069",
+  "original_authorized_actor": "344196393512075265",
+  "origin_thread_id": "1563926766286803004",
+  "job_id": "2ee720363d7d",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "next_native_tick": "2026-12-23T14:02:00-05:00",
+  "latest_native_executions": [
+    {
+      "id": "9f74eaf6e466417f8a6b675ddd0a886e",
+      "status": "completed",
+      "scheduled_instant": "2026-12-23T13:02:00+00:00",
+      "started_at": "2026-12-23T08:02:08.055905-05:00",
+      "finished_at": "2026-12-23T08:08:22.905180-05:00",
+      "delivery_outcome": "delivered"
+    },
+    {
+      "id": "9ad87a487e2240569ad54e921965cb1c",
+      "status": "completed",
+      "scheduled_instant": "2026-12-23T02:02:00+00:00",
+      "started_at": "2026-12-22T21:02:07.978692-05:00",
+      "finished_at": "2026-12-22T21:08:46.781597-05:00",
+      "delivery_outcome": "delivered"
+    },
+    {
+      "id": "c36d74a5e4a94ea083a2dd30465c2365",
+      "status": "completed",
+      "scheduled_instant": "2026-12-22T19:02:00+00:00",
+      "started_at": "2026-12-22T14:02:08.106581-05:00",
+      "finished_at": "2026-12-22T14:06:36.408586-05:00",
+      "delivery_outcome": "delivered"
+    }
+  ],
+  "consumer_heartbeat": {
+    "pid": 3428343,
+    "at": 1798050190.4710472,
+    "phase": "dispatching"
+  },
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T0802/gate-financial-validation.json",
+  "checkpoint_sha256": "b33a765373e841c44272618fe8564db930a271bd57e282560d1cf175cc223a0d",
+  "partial_readback_sha256": "cab7f380afd9c7e58b8c6fcd7ac8e253cfaf0d708abe3656b559762d894d850b",
+  "completed_layers_do_not_replay": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118",
+    "1414197490675732",
+    "1543098427832443"
+  ],
+  "newer_local_proof_ids": {
+    "h": [],
+    "d": []
+  },
+  "remaining_checks": [
+    "final_api_reconciliation",
+    "workbook_readback",
+    "independent_delivery_verification"
+  ],
+  "sheet_id": 794137639,
+  "business_id": "155263197283282",
+  "checked_at": "2026-12-23T13:26:18.629010-05:00",
+  "surface": {
+    "captured_at": "2026-12-23T13:26:16.891218-05:00",
+    "pid": 17252,
+    "window_id": 197698,
+    "snapshot_id": "s00001f16",
+    "screenshot_sha256": "7cd83a0eac12abe5404cfcebabbc6705557ab5267dea345889838fc713ce25bf",
+    "dimensions": [
+      2558,
+      1390
+    ],
+    "rodolfo_profile_ax": true,
+    "accounts_route_ax": false,
+    "target_bm_ax": false,
+    "header_ax": false,
+    "pending_h_ids_ax": [],
+    "challenge_ax": false,
+    "cooldown_ax": false,
+    "adblock_title": true,
+    "meta_tab_ax": true,
+    "pixels_checked": true,
+    "active_tab": "AdBlock",
+    "inactive_meta_business_suite_tab": true,
+    "accounts_digital_trust_visible": false,
+    "outstanding_balance_visible": false,
+    "fresh_authentication_proven": false,
+    "new_challenge_observed": false,
+    "visible_cooldown": false
+  },
+  "dialog_surfaces": [],
+  "dialog_candidates_before_after": [
+    0,
+    0
+  ],
+  "same_approved_handle_after": true,
+  "no_concurrent_native_or_writer_or_pc1_lease": true,
+  "pc1_lease_acquired": false,
+  "browser_input_or_navigation": false,
+  "business_write": false,
+  "queue_mutation": false,
+  "notice_reposted": false,
+  "authority_discord_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "original_native_notice_discord_get": {
+    "id": "1585282929934733444",
+    "thread_id": "1563926766286803004",
+    "timestamp": "2026-12-23T13:08:23.629000+00:00",
+    "is_auth_notice": true,
+    "messages_after": 0
+  },
+  "status": "probe_inconclusive_keep_previous_auth_gate",
+  "auth_ready": false,
+  "business_refresh_complete": false,
+  "delivery_id": null,
+  "next_gate": "No mesmo Chrome do Rodolfo no PC1, deixar a lista Accounts da Digital Trust visível; autenticar diretamente somente se a Meta pedir. Nenhuma navegação pelo probe."
+}
