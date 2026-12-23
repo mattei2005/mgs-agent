@@ -1,0 +1,77 @@
+{
+  "operation_key": "b2bbfd7acaf9f2e3c9e96304",
+  "source_key": "native:zeus:2ee720363d7d:20261223T0802",
+  "mode": "probe_only",
+  "attempt": 15,
+  "owner": "supervisor:3605641",
+  "captured_at": "2026-12-23T17:02:58.505652-05:00",
+  "source_job": "2ee720363d7d",
+  "scheduled_at": "2026-12-23T08:02:00-05:00",
+  "origin_thread_id": "1563926766286803004",
+  "business_id": "155263197283282",
+  "sheet_id": 794137639,
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authority_actor": "344196393512075265",
+  "authority_readback_ref": "auth-probe-attempt13-20261223T153047.json#/authority_discord_get_verified",
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "b33a765373e841c44272618fe8564db930a271bd57e282560d1cf175cc223a0d",
+  "completed_layers_do_not_replay": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_ids_ref": "gate-financial-validation.json#/pending_h_account_ids",
+  "pending_d_ids_ref": "gate-financial-validation.json#/pending_ui",
+  "pending_h_count": 39,
+  "pending_d_count": 3,
+  "new_ledger_read_at_since_slot": {
+    "h": 0,
+    "d": 0
+  },
+  "later_slot_readback": {
+    "slot": "2026-12-23T14:02:00-05:00",
+    "fresh_h_count": 0,
+    "exact_same_pending_h_ids": true,
+    "exact_same_pending_d_ids": true,
+    "certifies_original_slot": false
+  },
+  "remaining_after_ui": [
+    "final_api_reconciliation",
+    "workbook_readback",
+    "independent_delivery_verification"
+  ],
+  "surface": {
+    "pid": 17252,
+    "window_id": 197698,
+    "same_title_before_after": true,
+    "rodolfo_profile_label_ax": true,
+    "active_tab_pixels": "What's new in AdBlock",
+    "inactive_meta_business_suite_tab_pixels": true,
+    "accounts_digital_trust_visible": false,
+    "outstanding_balance_visible": false,
+    "pending_h_visible_ax_count": 0,
+    "native_dialogs_before": [],
+    "native_dialogs_after": [],
+    "new_auth_challenge_observed": false,
+    "visible_cooldown": false,
+    "ax_elements_complete": false,
+    "screenshot_sha256": "c89309b98a1c2e32271c6bbb18b9b7e13e51671788b523855b02c025789a0588",
+    "screenshot_dimensions": [
+      2558,
+      1390
+    ]
+  },
+  "original_notice": {
+    "message_id": "1585282929934733444",
+    "readback_ref": "auth-probe-attempt13-20261223T153047.json#/original_alert_discord_get",
+    "reposted": false
+  },
+  "browser_input_or_navigation": false,
+  "business_write": false,
+  "queue_mutation_by_probe": false,
+  "status": "probe_inconclusive_keep_previous_auth_gate",
+  "auth_ready": false,
+  "business_refresh_complete": false,
+  "next_gate": "Deixar ativa e visível a lista Accounts da Digital Trust no mesmo Chrome do Rodolfo no PC1; autenticar diretamente apenas se a Meta solicitar. Exigir uma leitura fresca do mesmo alvo antes de liberar a retomada."
+}
