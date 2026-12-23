@@ -27,6 +27,16 @@ COMBINED_SOURCE = 'alert:' + COMBINED_ALERT
 COMBINED_AT = '2026-12-21T22:00:13.515000+00:00'
 COMBINED_ISSUES = 'backup completo atrasado; restore test vencido; restore test mais recente falhou'
 COMBINED_LAST_TEST = 'FAIL · 2026-12-20T11:10:22.278323+00:00'
+RESTORE_ONLY_KEY = 'ad108b60aa602da66e555416'
+RESTORE_ONLY_ALERT = '1585235583616417933'
+RESTORE_ONLY_AT = '2026-12-23T10:00:15.387000+00:00'
+RESTORE_ONLY_ISSUES = 'restore test vencido; restore test mais recente falhou'
+ALERT_CONTRACTS = {
+    KEY: (ALERT, ALERT_AT, ISSUE, None),
+    COMBINED_KEY: (COMBINED_ALERT, COMBINED_AT, COMBINED_ISSUES, COMBINED_LAST_TEST),
+    RESTORE_ONLY_KEY: (RESTORE_ONLY_ALERT, RESTORE_ONLY_AT, RESTORE_ONLY_ISSUES, COMBINED_LAST_TEST),
+}
+ALERT_TO_KEY = {contract[0]: key for key, contract in ALERT_CONTRACTS.items()}
 FULL = 'f0222c3bfcf0'
 SLA = '453bfdd275b0'
 RESTORE = '940e9827b1ac'
@@ -45,24 +55,23 @@ def stamp(value):
 
 
 def identity(row, message):
-    if not row:
+    if not row or row['key'] not in ALERT_CONTRACTS:
         return False
-    alert = {KEY: ALERT, COMBINED_KEY: COMBINED_ALERT}.get(row['key'])
-    if not alert or row['source_key'] != 'alert:' + alert:
+    alert, alert_at, issues, last_test = ALERT_CONTRACTS[row['key']]
+    if row['source_key'] != 'alert:' + alert:
         return False
-    combined = alert == COMBINED_ALERT
     source = json.loads(row['source'])
     embeds = message.get('embeds') or []
     return (source.get('alert_id') == alert and source.get('alert_channel') == CHANNEL
             and source.get('kind') == 'alert' and source.get('profile') == 'zeus'
             and message.get('id') == alert and message.get('channel_id') == CHANNEL
             and message.get('author', {}).get('id') == BOT
-            and message.get('timestamp') == (COMBINED_AT if combined else ALERT_AT) and len(embeds) == 1
+            and message.get('timestamp') == alert_at and len(embeds) == 1
             and embeds[0].get('title') == 'Backups MGS — verificação com falha'
             and embeds[0].get('color') == 15158332
-            and [f['value'] for f in embeds[0].get('fields', []) if f.get('name') == 'Estado'] == [COMBINED_ISSUES if combined else ISSUE]
-            and (not combined or [f['value'] for f in embeds[0].get('fields', [])
-                                  if f.get('name') == 'Último teste'] == [COMBINED_LAST_TEST]))
+            and [f['value'] for f in embeds[0].get('fields', []) if f.get('name') == 'Estado'] == [issues]
+            and (last_test is None or [f['value'] for f in embeds[0].get('fields', [])
+                                      if f.get('name') == 'Último teste'] == [last_test]))
 
 
 def jobs_at(profile, combined=False):
@@ -128,16 +137,25 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
             return None, None
         if row['state'] in ('blocked_decision', 'waiting_human', 'completed_validated', 'cancelled_owner'):
             return None, None
-        combined = row['key'] == COMBINED_KEY
-        tracked_jobs = (*CONTRACTS, RESTORE) if combined else CONTRACTS
+        key = row['key']
+        alert, alert_at, _, last_test = ALERT_CONTRACTS[key]
+        needs_restore = last_test is not None
+        tracked_jobs = (*CONTRACTS, RESTORE) if needs_restore else CONTRACTS
         if any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in tracked_jobs):
             return None, None
-        jobs = jobs_at(profile, combined)
+        jobs = jobs_at(profile, needs_restore)
         full_job, sla_job = jobs[FULL], jobs[SLA]
-        failed_at = stamp(COMBINED_AT if combined else ALERT_AT)
+        failed_at = stamp(alert_at)
         native_slot = stamp(full_job['last_dispatch']['scheduled_at'])
         may_wait = (not row['needs_reconciliation'] and row['state'] in ('queued', 'retry_scheduled', 'verifying'))
-        if combined and (native_slot <= failed_at or full_job['last_status'] != 'ok'):
+        if key == RESTORE_ONLY_KEY:
+            # The full cycle was already healthy when this alert fired. Watch
+            # the unchanged weekly slot instead of dispatching a fresh backup.
+            restore_job = jobs[RESTORE]
+            if (stamp(restore_job['last_dispatch']['scheduled_at']) <= failed_at
+                    or restore_job['last_status'] != 'ok'):
+                return None, native_wait(restore_job, now, max_days=7, grace_minutes=90) if may_wait else None
+        if needs_restore and (native_slot <= failed_at or full_job['last_status'] != 'ok'):
             return None, native_wait(full_job, now, max_days=1, grace_minutes=80) if may_wait else None
         if native_slot <= failed_at:
             if (full_job['next_run_at'] == NEXT_SLOT and may_wait
@@ -156,7 +174,7 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
         state = monitor.state_load(config)
         restore = None
         notice_after = full_finished
-        if combined:
+        if needs_restore:
             restore_job = jobs[RESTORE]
             if (stamp(restore_job['last_dispatch']['scheduled_at']) <= failed_at
                     or restore_job['last_status'] != 'ok'):
@@ -170,7 +188,7 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
         mid = sla_state['last_message_id']
         if (sla_state.get('active') is not False or sla_state.get('issues') != []
                 or sla_state.get('pending_delivery') or sla_state.get('pending_transition')
-                or not re.fullmatch(r'[0-9]{17,20}', mid) or mid == (COMBINED_ALERT if combined else ALERT)
+                or not re.fullmatch(r'[0-9]{17,20}', mid) or mid == alert
                 or not full_finished < checked_at <= check_finished):
             return None, None
         if monitor.monitor() != (True, []):
@@ -233,12 +251,12 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
                     'trashed': False, 'size': str(restore['remote_size_bytes']), 'sha256Checksum': restore['download_sha256']}.items())):
                 return None, None
         final_state = monitor.state_load(config)
-        if (jobs_at(profile, combined) != jobs or json.loads(sla_path.read_text()) != sla_state
+        if (jobs_at(profile, needs_restore) != jobs or json.loads(sla_path.read_text()) != sla_state
                 or final_state['last_success']['full'] != result or monitor.monitor() != (True, [])
                 or (restore and any(final_state.get(k) != state.get(k) for k in ('last_restore_test', 'last_restore_attempt')))
                 or any(active({'kind': 'native', 'profile': 'zeus', 'job_id': j}) for j in tracked_jobs)):
             return None, None
-        receipt = {'kind': KIND, 'operation': row['key'], 'alert_id': COMBINED_ALERT if combined else ALERT,
+        receipt = {'kind': KIND, 'operation': key, 'alert_id': alert,
                    'native_full_slot': native_slot.isoformat(), 'archive_id': fid, 'ack_id': ack['file_id'],
                    'archive_and_ack_get_verified': True, 'recovery_notice_get_verified': mid,
                    'historical_snapshot_recovered': False}
@@ -250,13 +268,17 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
         return None, None  # Unknown remains pending; no default green or replay.
 
 
-def qualifies(observation, *, combined=False):
+def qualifies(observation, *, combined=False, operation=None):
+    key = operation or (COMBINED_KEY if combined else KEY)
+    if key not in ALERT_CONTRACTS:
+        return False
+    alert, _, _, last_test = ALERT_CONTRACTS[key]
     receipt = observation.get('receipt')
-    return (observation.get('target') == (COMBINED_SOURCE if combined else SOURCE) and isinstance(receipt, dict)
-            and receipt.get('kind') == KIND and receipt.get('operation') == (COMBINED_KEY if combined else KEY)
-            and receipt.get('alert_id') == (COMBINED_ALERT if combined else ALERT) and bool(receipt.get('archive_id')) and bool(receipt.get('ack_id'))
+    return (observation.get('target') == 'alert:' + alert and isinstance(receipt, dict)
+            and receipt.get('kind') == KIND and receipt.get('operation') == key
+            and receipt.get('alert_id') == alert and bool(receipt.get('archive_id')) and bool(receipt.get('ack_id'))
             and receipt.get('archive_and_ack_get_verified') is True
             and bool(receipt.get('recovery_notice_get_verified'))
             and receipt.get('historical_snapshot_recovered') is False
-            and (not combined or (bool(receipt.get('restore_archive_id')) and bool(receipt.get('restore_tested_at'))
-                                 and receipt.get('native_isolated_restore_and_archive_get_verified') is True)))
+            and (last_test is None or (bool(receipt.get('restore_archive_id')) and bool(receipt.get('restore_tested_at'))
+                                      and receipt.get('native_isolated_restore_and_archive_get_verified') is True)))

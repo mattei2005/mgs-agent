@@ -155,9 +155,10 @@ class RecoveryTests(unittest.TestCase):
         key, alert, source_key = self.row['key'], self.source['alert_id'], self.row['source_key']
         row = q.enqueue(source_key, self.source, 'alert_unresolved', now=self.before)
         q.db.execute('UPDATE requests SET key=? WHERE key=?', (key, row['key']))
-        if key == dr.COMBINED_KEY:
+        if key in (dr.COMBINED_KEY, dr.RESTORE_ONLY_KEY):
             q.defer(key, 'verifying', 'waiting_native_dr_sla_recovery', now=self.before, delay=300)
-        historical = q.enqueue('native:zeus:f0222c3bfcf0', {'kind': 'native', 'job_id': dr.FULL}, 'original', now=self.before)
+        historical_job = dr.RESTORE if key == dr.RESTORE_ONLY_KEY else dr.FULL
+        historical = q.enqueue(f'native:zeus:{historical_job}', {'kind': 'native', 'job_id': historical_job}, 'original', now=self.before)
         q.defer(historical['key'], 'blocked_decision', 'preserve', now=self.before, delay=300)
         q.close()
         legacy = {'last_seen_id': alert, 'processed': {alert: {'status': 'continuity_owned', 'continuity_key': key}}}
@@ -286,3 +287,57 @@ class RecoveryTests(unittest.TestCase):
     def test_combined_supervisor_main_closes_only_current_health_without_repost(self):
         self.combined_fixture()
         self.assert_supervisor_closes_only_sla()
+
+    def restore_only_fixture(self):
+        self.combined_fixture()
+        self.before = dr.stamp('2026-12-23T05:08:00-05:00').timestamp()
+        self.alert.update(id=dr.RESTORE_ONLY_ALERT, timestamp=dr.RESTORE_ONLY_AT)
+        self.alert['embeds'][0]['fields'][0]['value'] = dr.RESTORE_ONLY_ISSUES
+        self.source['alert_id'] = dr.RESTORE_ONLY_ALERT
+        self.row.update(key=dr.RESTORE_ONLY_KEY, source_key='alert:' + dr.RESTORE_ONLY_ALERT,
+                        source=json.dumps(self.source))
+
+    def test_restore_only_waits_for_native_restore_without_a_backup_replay(self):
+        self.restore_only_fixture()
+        self.jobs[dr.FULL].update(last_status='ok', last_run_at='2026-12-23T04:52:33-05:00',
+                                  last_dispatch={'scheduled_at': '2026-12-23T04:15:00-05:00'},
+                                  next_run_at='2026-12-24T04:15:00-05:00')
+        self.jobs[dr.RESTORE].update(last_status='error', next_run_at='2026-12-27T05:45:00-05:00',
+                                     last_dispatch={'scheduled_at': '2026-12-20T05:45:00-05:00'})
+        self.sync_jobs()
+        proof, due = self.gate(now=self.before)
+        self.assertIsNone(proof)
+        self.assertEqual(due, dr.stamp('2026-12-27T07:15:00-05:00').timestamp())
+        self.row.update(state='running', owner='supervisor:fixture')
+        self.assertEqual(self.gate(now=self.before), (None, None))
+        self.get_notice.assert_not_called()
+        self.make_drive.assert_not_called()
+
+    def test_restore_only_cannot_certify_older_alert_or_unverified_restore(self):
+        self.restore_only_fixture()
+        proof, _ = self.gate()
+        self.assertTrue(supervisor.completion_scope_matches(self.source, proof, operation=dr.RESTORE_ONLY_KEY))
+        self.assertFalse(supervisor.completion_scope_matches(self.source, proof, operation=dr.COMBINED_KEY))
+        self.assertFalse(dr.qualifies(proof, combined=True))
+        with patch.dict(self.state['last_restore_attempt'], {'status': 'FAIL'}):
+            self.assertEqual(self.gate(), (None, None))
+        self.alert['embeds'][0]['fields'][1]['value'] = 'different failed test'
+        self.assertEqual(self.gate(), (None, None))
+
+    def test_restore_only_supervisor_closes_after_receipts_without_replay_or_repost(self):
+        self.restore_only_fixture()
+        self.assert_supervisor_closes_only_sla()
+
+    def test_restore_only_worker_fallback_remains_read_only(self):
+        self.restore_only_fixture()
+        q = Queue(self.db)
+        self.addCleanup(q.close)
+        row = q.enqueue(self.row['source_key'], self.source, 'alert_unresolved', now=self.before)
+        q.db.execute('UPDATE requests SET key=? WHERE key=?', (dr.RESTORE_ONLY_KEY, row['key']))
+        worker = Mock(return_value='Pendente: recibo nativo ainda não disponível.')
+        notify = Mock()
+        supervisor.drive(q, {}, worker, lambda: False, lambda _: False, notify, now=self.before)
+        worker.assert_called_once()
+        self.assertEqual(worker.call_args.args[1], 'verify_only')
+        self.assertEqual(q.get(dr.RESTORE_ONLY_KEY)['state'], 'verifying')
+        notify.assert_not_called()
