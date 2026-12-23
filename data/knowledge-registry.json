@@ -16240,6 +16240,23 @@
       "updated_at": "2026-12-10T16:28:58+00:00"
     },
     {
+      "canonical_key": "storage.full-cleanup.1578445043558129675.backup-capacity-objective",
+      "canonical_source": "context/storage-full-cleanup-daily-prevention-20261204.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "infrastructure",
+      "effective_at": "2026-12-23T05:07:20.943000+00:00",
+      "id": "STORAGE-LOCAL-NO-FULL-TARGET-1585161871055392801",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Limpeza local sem condicionar a espaço para novo backup completo",
+      "updated_at": "2026-12-23T05:12:11+00:00"
+    },
+    {
       "canonical_key": "storage.reorganization.1570447435074109502.retention-direction",
       "canonical_source": "context/storage-minimal-local-direction-20261118.md",
       "consumers": [
@@ -20231,5 +20248,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T04:46:36+00:00"
+  "updated_at": "2026-12-23T05:12:11+00:00"
 }

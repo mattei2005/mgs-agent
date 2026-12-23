@@ -334,6 +334,10 @@ Rodolfo aprovou a proposta `1584996339102777446` e pediu auditoria imediata em 2
 
 Zeus audita GAM, Meta, QA Financeiro e Atena em leitura, sem replay de negócio, com escritor único e provas por ocorrência. Publica nesta thread os alvos exatos do lote identificado, o motivo da elegibilidade, o espaço alocado potencial e o que foi protegido; sem prova, preservar. Se houver proposta, a aprovação crítica adicional refere-se apenas ao manifesto exato, nunca à família toda, à recorrência ou a um manifesto histórico. Revalidar provas, locks e identidade imediatamente antes de eventual execução, preservar recuperação, medir depois. Se o backup ou a reserva já estiverem comprometidos, trazer o risco na origem sem esperar a próxima sexta; não autoriza descarte de emergência.
 
+## Prioridade atual: limpeza local sem meta de backup completo — `1585161871055392801`
+
+Rodolfo retirou a necessidade de recuperar uma quantidade de espaço calculada para um novo backup completo como objetivo desta limpeza. Não condicionar o descarte aprovado à execução ou criação de um novo backup completo. A estratégia futura de backup ficou pendente de decisão do dono. A ordem de limpar duplicados, desnecessários ou todos os arquivos locais orienta a preparação da retirada, mas só confirmou o ZIP de 24/11 que já tinha sido apresentado de modo exato. Novos lotes locais precisam de confirmação crítica delimitada, com descrição das rotas de recuperação que se perdem. Não inferir remoção no Drive, no MatteiInc01, alteração de jobs preexistentes ou remoção de dados vivos.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
