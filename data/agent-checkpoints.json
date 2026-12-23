@@ -2843,12 +2843,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1585001657090056223",
-      "next_step": "Resolver pelos links, nomes ou confirmação inequívoca do lote feita pelo solicitante; reconciliar IDs e hashes no snapshot antes do gate de proveniência e do registro flat.",
-      "objective": "Tratar e arquivar os criativos próprios SHEIN US em inglês solicitados por Nicolas; preservar os originais e reservas.",
+      "next_step": "Reconciliar os 47 IDs/hashes com Drive, requests e proveniência antes de registrar o lote; preservar vizinhos e reservas",
+      "objective": "Organizar os 47 vídeos SHEIN_US_EN confirmados por Nicolas, preservando originais e reservas",
       "source": "data/ares/creative-ops/executions/intake-1585001657090056223/source-identification.json",
-      "state": "aguardando_identificacao_do_lote: três leituras estáveis; 47 mp4 candidatos com padrão histórico - k. e autoria não atribuída; os cinco vídeos numerados em exclusivos pertencem a pedido anterior distinto. nenhuma alteração no drive ou na meta.",
+      "state": "identificação dos 47 candidatos confirmada por nicolas na mensagem 1585295609152278529; preflight read-only em andamento, sem mudança no drive",
       "thread_id": "1585001657090056223",
-      "updated_at": "2026-12-22T18:34:00+00:00"
+      "updated_at": "2026-12-23T14:00:23+00:00"
     },
     {
       "agent": "ares",
@@ -3193,12 +3193,12 @@
     {
       "agent": "ares",
       "id": "ARES-REJECTED-ADS-1585172894517043232",
-      "next_step": "Aguardar reautenticação do acesso anunciante BOT já vinculado à Eggbev 01; depois reler os 15 IDs congelados, comprovar ADVERTISE, adquirir os locks canônicos e retomar apenas o saldo. Não usar o vínculo de tráfego direto para anúncios Messenger.",
-      "objective": "Excluir apenas os 275 anúncios identificados no relatório e ainda DISAPPROVED, sem alterar campanhas ou conjuntos",
-      "source": "data/ares/meta-ads/audit/delete-ads-1585172894517043232/manifest.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/summary.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/eggbev-readonly-diagnosis.json; discord:1585172894517043232; discord:1585173035025965108",
-      "state": "partial_validated: 260/275 deleted por id em 19 contas; 257 shein, 3 cpv. os mesmos 15 da eggbev-us-cc-en-01 seguem disapproved e são messenger; a autenticação bot vigente recusou 190/460 após reler o cofre. sem write em campanha, conjunto, orçamento ou permissões. as 289 contas não consultadas não fazem parte do lote.",
+      "next_step": "Manter o mesmo lote e a autorização de exclusão. Aguardar renovação segura do acesso de anunciante BOT que já existe, depois validar conta, identidade, app e ADVERTISE; respeitar gate crítico de eventual troca produtiva. Reconciliar sob a mesma lane, excluir apenas os IDs do manifesto ainda DISAPPROVED e confirmar por GET. System User do Direto não é substituto do BOT.",
+      "objective": "Excluir somente os anúncios ainda reprovados entre os 275 IDs do manifesto, sem alterar campanhas, conjuntos e orçamento.",
+      "source": "data/ares/meta-ads/audit/delete-ads-1585172894517043232/manifest.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/summary.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/eggbev-recovery-readback-1585293471059804212.json; data/ares/meta-ads/audit/delete-ads-1585172894517043232/eggbev-strategy-readback-1585295488234688638.json; discord:1585172894517043232; discord:1585173035025965108; discord:1585293471059804212; discord:1585295488234688638",
+      "state": "partial_validated: 260 deleted já conferidos; 15/15 ids congelados eggbev 01 permanecem disapproved, com destino messenger no get de cada conjunto e hierarquia conferida; zero de tráfego direto no saldo. system user do direto válido para leitura da conta, sem write. rodolfo reafirmou a separação entre ana cunha/minibot no bot e system user no direto em 1585295488234688638. vínculo da ana preservado, sem mudança de credencial/app/grants; falha bot 190/460 comprovada na rodada anterior.",
       "thread_id": "1565084013763371009",
-      "updated_at": "2026-12-23T06:31:32+00:00"
+      "updated_at": "2026-12-23T13:59:44+00:00"
     },
     {
       "agent": "ares",
@@ -12790,12 +12790,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585026769281360065",
-      "next_step": "Reconciliar a lease anterior na sua própria origem e obter validação/liberação estrutural da duplicação Direct isolada do BOT. Depois verificar em leitura a campanha 306 na Conta 03, identidade Website/quiz e ativos/tracking; confirmar novo início com Nicolas se o horário pedido já passou. Preservar mesma origem e não reexecutar pedido anterior.",
-      "objective": "Eggbev Conta 03 1481815942722118 G006 US-CC-EN tráfego direto via quiz: Nicolas solicitou teste com 1 duplicação da campanha 306, budget USD 45 e início 2026-12-22 15:30 America/New_York.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585026769281360065; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/engine-v3/config.json#/operation_accounts/Eggbev-US-CC-EN-DIRECT",
-      "state": "bloqueio pré-write; origem humana verificada. rota direct plan_only e write_enabled=false; validação aceita apenas plano do zero paused, sem clone ou ativação. leitura meta da fonte não admitida: lease de recuperação de pedido bot anterior; sem alterar esse pedido. nenhuma campanha criada, modificada, reservada, enfileirada ou agendada.",
+      "next_step": "Validar a fonte 306 como Website/quiz em leitura quando a conta estiver no estado admitido e confirmar Page, pixel/evento, URL e tracking; preparar admissão de duplicação apenas da Conta 03 sem alterar BOT. Resolver a dependência antiga somente em sua origem e obter novo início explícito do solicitante antes de qualquer execução. Preservar request, US$45 e 1 cópia.",
+      "objective": "Eggbev Conta 03 1481815942722118 G006 US-CC-EN tráfego direto via quiz: Nicolas solicitou 1 duplicação da campanha 306, US$45, início original 2026-12-22 15:30 America/New_York.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585026769281360065; discord:1185714635991679006/1580936751915077752/1585294110615666690; context/routes.md; docs/ares-eggbev-direct-engine.md",
+      "state": "rodolfo 1585294110615666690 autorizou preparar e validar este pedido e equivalentes, sem novo ok para essa etapa. horário original vencido. conta positiva na bm digital trust; executor direto instalado admite somente plano website do zero paused, sem duplicação/ativação. lease recovery_pending do pedido bot anterior ainda barra a leitura meta da 306. sem writes meta, reserva ou agendamento.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-22T20:13:13+00:00"
+      "updated_at": "2026-12-23T13:55:55+00:00"
     },
     {
       "agent": "ares",
@@ -16459,5 +16459,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T13:08:15+00:00"
+  "updated_at": "2026-12-23T14:00:23+00:00"
 }

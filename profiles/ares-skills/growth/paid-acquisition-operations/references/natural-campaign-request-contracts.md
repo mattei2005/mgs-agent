@@ -31,6 +31,7 @@ Horário e status são parâmetros do pedido. Não promova um valor ilustrativo 
 - Emenda que altera somente o budget do lote novo: todos os alvos novos usam o valor aprovado, os demais campos e o relógio permanecem iguais e nenhum orçamento antigo é alterado.
 - Input atualizado com PREPARED ou fila ainda na versão anterior: o execute permanece bloqueado até a reconciliação suportada; o cache antigo nunca vira autorização para executar o budget supersedido.
 - Pedido de aviso na origem: existe um único dono da entrega e uma única conclusão vinculada ao lote completo, sem novo cron ou aviso de manutenção apresentado como resultado.
+- Dispensa permanente de aval limitada a preparar/validar, com início original vencido: confira o registro canônico e o checkpoint do pedido. Um equivalente autenticado e no mesmo recorte não dispara nova aprovação dessa etapa; uma conta, origem ou ação fora do recorte não herda a dispensa. Se o modo solicitado não estiver admitido, aceite como evidência apenas a recusa do modo exato: um dry-run de criação do zero não valida uma duplicação. O pedido sem write mantém fonte, quantidade e budget e não gera agendamento até novo início explícito e admissão da operação.
 
 ## Campos mínimos do pedido
 
