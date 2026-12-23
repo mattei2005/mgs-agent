@@ -76,6 +76,13 @@ export function expenseReviewUnchanged(existing,prior,next){
  if(existing.edit_amount===undefined||existing.edit_currency!==prior.currency||String(existing.edit_amount)!==String(prior.amount))return false;
  return ['kind','id','target','category','label','amount','currency'].every(k=>prior[k]===next[k])&&(prior.direction||'debit')===(next.direction||'debit')&&JSON.stringify(prior.charges??null)===JSON.stringify(next.charges??null);
 }
+// Owner sign-off: Rodolfo1585163860493602846; selector repair1585170704662536233.
+// Documentary presentation only: never changes scenario state, history, ACLs or calculations.
+const OWNER_CLOSED_SELECTOR_PERIODS=new Set(['2026-08','2026-09','2026-10','2026-11']);
+export function periodSelectorOption(period){
+ if(!OWNER_CLOSED_SELECTOR_PERIODS.has(period.id))return period;
+ return {...period,label:period.label.endsWith(' · Fechado')?period.label:period.label+' · Fechado'};
+}
 export const rates=[
  {key:'principal|Agosto 2026|C1',label:'Imposto',source:'C1',type:'percent',automatic:false},
  {key:'principal|Agosto 2026|D1',label:'Revshare Geral',source:'D1',type:'percent',automatic:false},
@@ -257,7 +264,7 @@ export async function installWorkspace(app,db,mutate){
   res.set('X-MGS-Annual-Cache','miss');res.json(result);
  });
  const responseCache=new Map(),cacheSet=(key,value)=>{responseCache.set(key,value);while(responseCache.size>4)responseCache.delete(responseCache.keys().next().value);};
- app.get('/api/periods',async(req,res)=>{const ids=new Set((await db.query("SELECT id FROM scenarios WHERE id LIKE 'workspace-%'")).rows.map(x=>x.id));res.json([...(await historyPeriods(db)),...PERIODS.filter(p=>p.id==='2026-08'||ids.has(workspaceId(p.id)))]);});
+ app.get('/api/periods',async(req,res)=>{const ids=new Set((await db.query("SELECT id FROM scenarios WHERE id LIKE 'workspace-%'")).rows.map(x=>x.id));res.json([...(await historyPeriods(db)),...PERIODS.filter(p=>p.id==='2026-08'||ids.has(workspaceId(p.id))).map(periodSelectorOption)]);});
  app.get('/api/workspace',async(req,res)=>{
   const started=Date.now();
   const period=String(req.query.period||'2026-08'),p=periodInfo(period),id=workspaceId(period);

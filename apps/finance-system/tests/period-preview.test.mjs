@@ -1,6 +1,29 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildPeriodPreview,ruleState,RULES} from '../period-preview.mjs';
+import {periodSelectorOption} from '../workspace.mjs';
+import {PERIODS,periodInfo} from '../periods.mjs';
+
+test('owner-closed August through November labels only the selector options',()=>{
+ const baseline=structuredClone(PERIODS),closed=new Set(['2026-08','2026-09','2026-10','2026-11']);
+ const options=PERIODS.map(periodSelectorOption);
+ assert.equal(options.filter(p=>p.label.endsWith(' · Fechado')).length,4);
+ for(let i=0;i<PERIODS.length;i++){
+  const source=PERIODS[i],option=options[i];
+  assert.deepEqual({...option,label:source.label},source);
+  assert.equal(option.label,source.label+(closed.has(source.id)?' · Fechado':''));
+  assert.equal(option.historical,undefined);assert.equal(option.read_only,undefined);
+  assert.deepEqual(periodInfo(source.id),baseline[i]);
+ }
+ assert.deepEqual(PERIODS,baseline);
+});
+test('closed label does not confer locks, history flags or match other scopes',()=>{
+ const a={id:'2026-11',label:'Novembro 2026',state:'draft',read_only:false,historical:false};
+ assert.deepEqual(periodSelectorOption(a),{...a,label:'Novembro 2026 · Fechado'});
+ assert.deepEqual(a,{id:'2026-11',label:'Novembro 2026',state:'draft',read_only:false,historical:false});
+ for(const id of ['2026-07','2026-12','2027-08','2026-11-extra']){const p={id,label:'Original'};assert.equal(periodSelectorOption(p),p);}
+ assert.equal(periodSelectorOption({id:'2026-11',label:'Novembro 2026 · Fechado'}).label,'Novembro 2026 · Fechado');
+});
 const scenario=(period,additions=[])=>({id:'workspace-'+period,revision:3,additions,result:{domain:{period:{id:period},site_catalog:[],expenses:[]}}});
 test('August exceptions expire; payroll continues; no business rule is applied',()=>{
  const a=scenario('2026-08'),b=scenario('2026-09'),before=JSON.stringify([a,b]),r=buildPeriodPreview(a,b);
