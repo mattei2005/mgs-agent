@@ -2852,6 +2852,16 @@
     },
     {
       "agent": "ares",
+      "id": "ARES-INTAKE-1585325614930465009",
+      "next_step": "Se Kelly confirmar os 86 reenvios, retomar o pedido humano 1582840983060742186 com o snapshot e a QA existentes, registrar a nova origem como continuação e reconciliar controles do writer; não repetir as 97 novas. Se informar outro lote, resolver apenas os nomes/links indicados.",
+      "objective": "Identificar e organizar o lote SHEIN_US_EN indicado por Kelly em common, preservando RAW e reservas",
+      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/frozen-discovery.json",
+      "state": "aguardando identificação do lote deste pedido. três listagens nativas estáveis: sem upload novo após 22/12. os 86 reenvios (70 img e 16 vid) na entrada conferem por id, parent, tamanho e hashes com o snapshot de 16/12; as 97 novas do pedido anterior têm prova canônica de conclusão. outros arquivos na entrada vinculados a pedidos prévios ou retenção de proveniência. nenhum registro ou movimento para esta origem.",
+      "thread_id": "1585325614930465009",
+      "updated_at": "2026-12-23T16:00:24+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ARES-INTAKE-KELLY-1562496628559188109",
       "next_step": "Nenhum novo tratamento/upload/move neste lote. Transporte de arquivo pelo produtor canonico apos heartbeat saudavel, validar receipts ACK atalhos sem alterar reserva ou duplicar linhagens",
       "objective": "Tratar e mover 30 imagens US SHEIN EN de Kelly",
@@ -10009,6 +10019,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-SHEIN-EDIT-1585326336220598507",
+      "next_step": "Nenhuma ação pendente. URL limpa, CTA e tracking validados; REPORT-INFRA 1585326909200404501 conferido.",
+      "objective": "Trocar título e remover pergunta apenas da cópia sh2-g003-v2.",
+      "source": "discord:1585317242399236147#1585326336220598507",
+      "state": "published_validated",
+      "thread_id": "1585317242399236147",
+      "updated_at": "2026-12-23T16:03:24+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-SHEIN-GEIZIAN-AUDIT-1558225355930861649",
       "next_step": "Nenhuma pendência deste pedido; não repetir criação/ativação. Autoridade ativa nos seis canais/threads, late_recovery_review verificado, 167 testes PASS, C007 e filhos ACTIVE USD100 COST_CAP80, C006 intacta; Ares PID3443710 readiness confirmado; prompt_pin consumido no canário G002 igual ao YAML normalizado.",
       "objective": "Auditoria independente concluída da autorização SHEIN Geizian, C007 existente e prompt runtime Ares",
@@ -16509,5 +16529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T15:42:57+00:00"
+  "updated_at": "2026-12-23T16:03:24+00:00"
 }

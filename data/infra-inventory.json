@@ -1190,6 +1190,27 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "zeus-yolokfx-quiz-edit-1585326336220598507",
+      "agent": "zeus",
+      "type": "wordpress_quiz_scoped_title_and_question_removal",
+      "authority_message_id": "1585326336220598507",
+      "source_thread_id": "1585317242399236147",
+      "host": "MatteiInc03JBF",
+      "destination": "https://yolokfx.com/quiz/us/sh2-g003-v2/",
+      "wordpress_id": "658cb63a-b028-4d97-82d9-eda3ad843c67",
+      "template_path": "/home/runcloud/webapps/yolokfx/wp-content/plugins/mgs-direct-quiz/templates/landing.php",
+      "template_sha256_before": "b75ede5ad3c2ec55b66825e4315cf982644501e2fe710ef9e71d7211b1dd55e6",
+      "template_sha256_after": "32392db22d7e655d31437f3f90213b8763498c28ea9befccef340d5d8a21cdd7",
+      "destination_sha256": "b33fb91199301f4a62bbde78abfc2c33222cba12d0f393a649ce071a9c8d9d99",
+      "supersedes_public_revision_from": "zeus-yolokfx-quiz-edit-1585319449576210624; preserves single CTA and no badge",
+      "backup": "/home/runcloud/.mgs-yolokfx-quiz-1585326336220598507",
+      "rollback": "Restore exact target title and question by CAS and restore pre-edit template and HTML only when current hashes match this deployment; verify original and copy.",
+      "validation": "Exact title and no question node/metadata; Show Me How preserved; 19 non-target configurations and previews and 18 other physical routes unchanged; HTTP 200 clean; mobile 320/390 and REC click 200 with tracking once.",
+      "report_infra_message_id": "1585326909200404501",
+      "report_infra_status": "sent_verified",
+      "status": "validated"
+    },
+    {
       "id": "zeus-yolokfx-quiz-edit-1585319449576210624",
       "agent": "zeus",
       "type": "wordpress_quiz_scoped_title_and_primary_cta",
