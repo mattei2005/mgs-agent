@@ -7255,12 +7255,12 @@
     {
       "agent": "zeus",
       "id": "STORAGE-FULL-CLEANUP-1578445043558129675",
-      "next_step": "ZIP rápido de 24/11 excluído e validado sob 1585161871055392801; lote DR-QUICK-LOCAL-1585155740077916243 encerrado, não reaplicar. FIN-HIST-LOCAL-1585161871055392801: 47 arquivos locais criptografados, 5770670080 bytes, manifesto 62ae314646543a40186c6e9a8bbb762a6f35ea1c2eab97a52ec1928b2a819146. Se houver confirmação exata na origem e nova validação, preservar cópia no MatteiInc01; sem confirmação não reduzir redundância. Demais classes não confirmadas, zero exclusão automática. Decisão STORAGE-LOCAL-NO-FULL-TARGET-1585161871055392801; REPORT-INFRA 1585163234347061403 relido.",
+      "next_step": "FIN-HIST-LOCAL-1585161871055392801 executado sob 1585163678045437995: 47 ausências locais, 47 dumps íntegros guardados no MatteiInc01, 5770629120 bytes ganhos, recibo e REPORT-INFRA 1585164827729330199 relidos; não reaplicar. ZIP rápido de 24/11 também concluído e separado, confirmação 1585161871055392801. Sem meta de espaço para backup completo. Outros backups ficam fora; só abrir lote nova prova/consentimento exato. Auditoria d258bfd8a20d na sexta 25/12 às 10h ET, somente leitura, sem exclusão automática.",
       "objective": "Limpar backups locais dentro de lotes exatos confirmados, sem meta de capacidade para novo backup completo e sem alterar agendas por implicação",
-      "source": "reports/storage-local-cleanup-1585161871055392801.md",
-      "state": "local_zip_done_finance47_awaiting_exact_confirmation",
+      "source": "reports/storage-finance47-local-1585163678045437995.md",
+      "state": "finance47_completed_weekly_readonly_no_approval_pending",
       "thread_id": "1578246901164150859",
-      "updated_at": "2026-12-23T05:13:23+00:00"
+      "updated_at": "2026-12-23T05:19:41+00:00"
     },
     {
       "agent": "zeus",
@@ -9457,12 +9457,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-GEIZIAN-DUPLICATE-1585162436179136556",
-      "next_step": "Backup local/remoto, ensaio rollback e CAS; API soft-delete exato; validaroutubrozero/novembrocarryzero, demais registros preservados e UI",
-      "objective": "Anular apenas duplicado210ad34d-2a15-4ca1-a674-977cb80c602d BRL49598.65 emsetembro; preservar quitacaooriginaloutubro e lucros",
-      "source": "discord:1545426987756298340/1585162436179136556",
-      "state": "critical_confirmation_received_preparing",
+      "next_step": "Nada pendente: audit10565, outubrosaldo0Conferido/novembroanterior0,396cenarios e demaisledgernotaspreservados. API/banco+8vistas desktop/mobile e logout401PASS.",
+      "objective": "DuplicadoR$49598.65 anulado; quitacao integral ateoutubro preservada, carrynovembrocorrigido",
+      "source": "reports/finance-geizian-duplicate-1585162436179136556.md",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-23T05:10:31+00:00"
+      "updated_at": "2026-12-23T05:15:56+00:00"
     },
     {
       "agent": "zeus",
@@ -16399,5 +16399,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T05:13:23+00:00"
+  "updated_at": "2026-12-23T05:19:41+00:00"
 }

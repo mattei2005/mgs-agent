@@ -338,6 +338,10 @@ Zeus audita GAM, Meta, QA Financeiro e Atena em leitura, sem replay de negócio,
 
 Rodolfo retirou a necessidade de recuperar uma quantidade de espaço calculada para um novo backup completo como objetivo desta limpeza. Não condicionar o descarte aprovado à execução ou criação de um novo backup completo. A estratégia futura de backup ficou pendente de decisão do dono. A ordem de limpar duplicados, desnecessários ou todos os arquivos locais orienta a preparação da retirada, mas só confirmou o ZIP de 24/11 que já tinha sido apresentado de modo exato. Novos lotes locais precisam de confirmação crítica delimitada, com descrição das rotas de recuperação que se perdem. Não inferir remoção no Drive, no MatteiInc01, alteração de jobs preexistentes ou remoção de dados vivos.
 
+### Retenção atual dos 47 históricos — `1585163678045437995`
+
+A confirmação exata `1585163678045437995` supersede a retenção **somente das 47 cópias locais criptografadas** do conjunto histórico delimitado em `FIN-HIST-LOCAL-1585161871055392801`. Elas foram retiradas e validadas. Os 47 dumps desse conjunto do MatteiInc01 foram todos relidos por hash e catálogo e são a única localização de recuperação conhecida. Não remover nenhum desses dumps, o material criptográfico, as evidências ou outras famílias por implicação. Recibo: `reports/storage-finance47-local-1585163678045437995.md`.
+
 ## Limites de autorização
 
 A mensagem aprova a direção e o trabalho preparatório não destrutivo; não confirma alvos ainda não apresentados, DROP genérico, mudança de credencial ou cron destrutivo. Preservar os gates do AGENT.md. Nenhum novo apagamento, backup integral, alteração de retenção ou agendamento foi realizado por esta documentação. Não criar processo paralelo nem prometer continuação em background sem consumidor verificável. A iniciativa-pai permanece aberta até saneamento e prevenção aprovados/validados ou adiamento explícito do proprietário.
