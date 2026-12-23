@@ -13,6 +13,8 @@ Use this skill when working on Meta Ads / Facebook Marketing API operations for 
 - Ares needs to read Meta campaign/adset/ad/creative data.
 - Rodolfo sends a Smart Bidding/Spidey UTM duplicate or mismatch alert that must be traced to exact Meta objects.
 - Ares is testing replacement campaign creation, clone-source, or intraday rule execution.
+
+**Campaign Ops:** Create/clone as authorized; do not compare creative with the landing page, predict approval, or block/change the request on editorial grounds. MGS staff review content; Meta decides approval. Keep technical QA and honor actual platform refusals. See `data/ares/meta-ads/policies/meta-ad-review-observation-policy.json`.
 - Rodolfo suspects VPS/datacenter IP reputation, proxy, AdsPower, Webshare, token, or app trust issues.
 - Meta returns endpoint-specific errors such as `code=31`, `subcode=3858385`, `Autentica tu cuenta`, `code=100`, or `messenger_doc` validation problems.
 - You need to compare direct VPS vs residential/proxy behavior without exposing credentials.

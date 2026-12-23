@@ -9970,12 +9970,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-SHEIN-CLONE-1585317242399236147",
-      "next_step": "Validar configuração e renderizador no WordPress de origem; depois publicar a única cópia e verificar paridade pública.",
-      "objective": "Duplicar apenas yolokfx.com/quiz/us/sh2-g003/ para /quiz/us/sh2-g003-v2/, preservando a origem e todos os campos funcionais.",
+      "next_step": "Nenhuma ação pendente. Cópia HTTP 200, original intacta, dois CTAs no mobile validados; REPORT-INFRA 1585318709918957571 entregue e verificado. Preservar compatibilidade exata no próximo upgrade.",
+      "objective": "Duplicar somente sh2-g003 para sh2-g003-v2 no Yolokfx.",
       "source": "discord:1585317242399236147#1585317242399236147",
-      "state": "preflight",
+      "state": "published_validated",
       "thread_id": "1585317242399236147",
-      "updated_at": "2026-12-23T15:26:09+00:00"
+      "updated_at": "2026-12-23T15:31:05+00:00"
     },
     {
       "agent": "zeus",
@@ -9996,6 +9996,16 @@
       "state": "concluido: meta live confirmado e entrega exata verificada na mensagem 1570285167908757655; duas campanhas active usd70/dia cocap usd0.90; 3 anuncios active e 1 pending_review; mesmo contexto/modelo passou http200 sem ferramentas.",
       "thread_id": "1570283838653865987",
       "updated_at": "2026-11-12T03:53:15+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-SHEIN-EDIT-1585319449576210624",
+      "next_step": "Nenhuma ação pendente; publicação e clique mobile validados. REPORT-INFRA 1585320344418390017 verificado.",
+      "objective": "Alterar só a cópia sh2-g003-v2 conforme pedido.",
+      "source": "discord:1585317242399236147#1585319449576210624",
+      "state": "published_validated",
+      "thread_id": "1585317242399236147",
+      "updated_at": "2026-12-23T15:37:20+00:00"
     },
     {
       "agent": "zeus",
@@ -10686,6 +10696,16 @@
       "state": "completed_validated",
       "thread_id": "1571217766256742420",
       "updated_at": "2026-11-14T18:34:04+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ares-campaign-editorial-boundary-1585319177655164949",
+      "next_step": "Sem ação do Rodolfo. Conversas anteriores podem manter o prompt salvo até reconstrução normal; não resetar sessões. REPORT-INFRA 1585321822612889845.",
+      "objective": "Persistir e verificar o limite editorial de Campaign Ops no Ares, sem operar campanhas.",
+      "source": "discord:1585319177655164949#1585320881268465929",
+      "state": "validated_fresh_sessions",
+      "thread_id": "1585319177655164949",
+      "updated_at": "2026-12-23T15:42:57+00:00"
     },
     {
       "agent": "ares",
@@ -16489,5 +16509,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T15:26:09+00:00"
+  "updated_at": "2026-12-23T15:42:57+00:00"
 }

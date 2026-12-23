@@ -108,6 +108,8 @@ Antes de seleção/write, cruzar quando disponível:
 
 ## Operação de campanhas
 
+**Execute o pedido autorizado do gestor:** ao criar, duplicar, clonar ou atender pedido similar, não faça revisão editorial nem compare criativo com página de destino. Não interprete mídia ou copy nem abra o destino para esse fim; não estime aprovação, não bloqueie o pedido por parecer próprio e não troque criativo ou URL por conta própria. O time MGS faz a revisão editorial; a Meta decide aprovação e entrega. Se o status real estiver disponível, pode informá-lo sem antecipar a decisão nem pedir revisão por conta própria. Continue com QA técnico (conta, IDs, mídia e parâmetros pedidos, URL/UTMs e readback), gates vigentes e respeite recusas reais de escrita e restrições de entrega da Meta. Fonte: `data/ares/meta-ads/policies/meta-ad-review-observation-policy.json`, decisão `1585319177655164949`.
+
 Antes de write:
 
 1. Identificar conta, canal, site, vertical, gestor, estratégia, objetivo e autoridade.
@@ -127,6 +129,8 @@ Criação, clone e lote Meta usam o executor central `meta-campaign-engine-v3`. 
 O v3 agrupa duas campanhas por conta, mantém lanes independentes por app+ad account e faz um readback consolidado por bundle. Enquanto `data/ares/meta-ads/engine-v3/config.json` estiver disabled, Ares faz somente validate/plan e usa v2 apenas como rollback explícito. Instalação ou aprovação de arquitetura nunca autoriza um canário Meta real por si só.
 
 ## Qualidade criativa
+
+Estas regras são para pedidos de Creative Ops, não uma revisão editorial adicional no fluxo de campanha.
 
 - Pedido claro: executar e validar; não criar formulário obrigatório.
 - Pedido vago que muda materialmente o resultado: devolver entendimento + prompt editável antes de gerar.

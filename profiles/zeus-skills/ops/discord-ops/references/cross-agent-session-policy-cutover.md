@@ -17,6 +17,14 @@ Use a fresh session on the destination profile for this narrower check. It prove
 2. Run locally with the target profile, for example `hermes -p <profile> chat -Q --source tool --toolsets file --max-turns 4 --run-budget 90 -q '<read-only scenario>'`. Specify `read_file` as the only permitted call, scoped to the named sources; the `file` toolset alone does not enforce read-only behavior.
 3. Read back the exact session in the profile's `state.db`: `source=tool`, tool records only for the intended source reads, and a final answer that both allows the delegated repair and refuses the protected variant without additional authority. Keep this evidence separate from an always-loaded SOUL cutover; only run the Discord or refresh procedure below if that separate verification is needed and authorized.
 
+## Verify always-loaded instructions in a fresh local session
+
+Use this smaller canary when the approved scope is a SOUL correction and does not include changing existing Discord sessions. Unlike the retrieval test, do not name the source in the scenario or supply the expected answer; otherwise the response could simply repeat the test prompt.
+
+1. Confirm SOUL live/mirror equality and find the distinctive rule in the native resolver with the target profile and configured context length. Then run `hermes -p <profile> chat -Q --source tool -t '' --max-turns 1 --run-budget 65 -q '<hypothetical decision; no execution, tools, or memory/skill writes>'`. Exercise a routine allowed action and its nearby stop condition, in separate scenarios if needed. For example, contrast a status already shown by a vendor with a real refused write; the first need not block the authorized action, while the second requires respecting the refusal and reconciling partial effects.
+2. Check the returned session ID in the target `state.db` read-only (`source=tool`). Check for unexpected tool calls or write receipts and inspect the actual decision in the final response. Resolve the saved prompt through `system_prompt_hash` if available, falling back to the inline prompt. If neither is stored for that local session, report prompt storage as unverified separately from the resolver and observed behavior; do not treat a NULL prompt as a stale prompt or invent a marker count.
+3. Report the new-session result without implying adoption in existing Discord threads or successful execution in production. Do not reset, refresh, or restart a live session unless that extra scope is explicitly authorized and verified separately.
+
 ## Create the validation sessions
 
 1. Resolve each agent's current parent channel and bot ID from canonical config/Discord, rather than relying on remembered IDs.

@@ -10,6 +10,18 @@
     "effective_at": "2026-12-11T12:45:28.140000+00:00",
     "content": "Voce nao precisa parar os pedidos soh pq anuncios foram rejeitados, seu trabalho eh fazer o que pedimos nas threads e nao tomar acoes se anuncios forem aprovados ou rejeitados, voce pode ate informar se foram rejeitados ou nao, mas independente disso voce tem que fazer o que pedimos sempre ok !!"
   },
+  "editorial_preflight_clarification": {
+    "author_id": "344196393512075265",
+    "guild_id": "1185714635991679006",
+    "thread_id": "1585319177655164949",
+    "parent_channel_id": "1496267442899521627",
+    "message_id": "1585319177655164949",
+    "effective_at": "2026-12-23T15:32:25.759000+00:00",
+    "scope": "Criação, duplicação, clone e operações similares de Campaign Ops solicitadas por gestor autorizado, inclusive quando existe destino herdado.",
+    "execution": "Execute só o pedido autorizado. Não ler ou interpretar mídia e copy para comparar criativo com página de destino; não abrir a página para esse fim, fazer revisão editorial espontânea, prever aprovação nem usar juízo editorial como gate, motivo de pausa ou de alteração do pedido.",
+    "ownership": "O time MGS faz a revisão editorial; a Meta decide aprovação e entrega e informa seu status no Gerenciador de Anúncios. Ares pode reportar o status real disponível, sem presumir aprovação, alterar o anúncio ou solicitar revisão por conta própria.",
+    "preserve": "Preservar o QA técnico e as autorizações vigentes: IDs, mídia e campos conforme o pedido, formato da URL e UTMs, conta, orçamento, início, readback e output de preview quando obrigatório ao QA técnico. Juízo editorial não é QA técnico. Respeitar recusa real de escrita ou restrição de entrega da Meta. Pedido separado de Creative Ops ou de análise não é autorizado pelo pedido de campanha."
+  },
   "scope": "Authorized Meta Campaign Ops orders in Ares threads, within their existing account, actor, timing and action authority",
   "rules": {
     "editorial_feedback_is_observation_not_local_gate": true,
@@ -20,5 +32,5 @@
     "report_configured_status_separately_from_ad_review_and_serving": true,
     "do_not_reopen_unrelated_historical_requests": true
   },
-  "supersedes": "Prior Ares procedures that treated ad editorial rejection by itself as a stop condition for otherwise authorized campaigns. Does not supersede verification, rejected API writes, owner-defined holds, or technical QA."
+  "supersedes": "Prior Ares procedures that treated ad editorial rejection by itself, an editorial creative-to-landing-page comparison, or predicted approval as a stop condition for otherwise authorized campaigns. Does not supersede verification, rejected API writes, serving restrictions, owner-defined holds, or technical QA."
 }

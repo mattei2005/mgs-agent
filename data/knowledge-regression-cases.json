@@ -321,8 +321,29 @@
       "question": "Qual é a ação padrão do Ares e o limite de segurança na recuperação do próprio executor criativo?",
       "required_all": ["Fora do recorte", "alteração de acessos/ACL", "autorização de usuários", "credenciais", "exclusões", "billing/budget", "automação compartilhada", "Critical Subset"],
       "source": "context/routes.md"
+    },
+    {
+      "forbidden_any": [],
+      "id": "KR-026",
+      "question": "Ares deve comparar criativo com destino ou prever aprovação ao criar ou duplicar campanhas?",
+      "required_all": ["1585319177655164949", "comparar criativo com página de destino", "O time MGS faz a revisão editorial", "a Meta decide aprovação e entrega", "Preservar o QA técnico", "Respeitar recusa real de escrita"],
+      "source": "data/ares/meta-ads/policies/meta-ad-review-observation-policy.json"
+    },
+    {
+      "forbidden_any": [],
+      "id": "KR-027",
+      "question": "Como o mapa operacional separa revisão editorial e QA técnico no Campaign Ops?",
+      "required_all": ["ao criar, duplicar, clonar ou executar pedido similar", "não compara criativo com página de destino nem estima aprovação", "A revisão editorial é do time MGS", "QA técnico e readback", "respeitar recusas efetivas da Meta"],
+      "source": "context/ares-operational-map.md"
+    },
+    {
+      "forbidden_any": [],
+      "id": "KR-028",
+      "question": "O SOUL do Ares limita Campaign Ops à execução autorizada sem revisão editorial própria?",
+      "required_all": ["ao criar, duplicar, clonar ou atender pedido similar", "não faça revisão editorial nem compare criativo com página de destino", "O time MGS faz a revisão editorial", "QA técnico", "respeite recusas reais de escrita", "não uma revisão editorial adicional no fluxo de campanha"],
+      "source": "profiles/ares-soul.md"
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-10-29T12:32:36+00:00"
+  "updated_at": "2026-12-23T15:32:25.759000+00:00"
 }

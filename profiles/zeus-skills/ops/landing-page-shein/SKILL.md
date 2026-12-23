@@ -107,7 +107,7 @@ Para provisionar hospedagem, painel e mídia próprios em um novo domínio de en
 - Landing HTTP 200 e rota inexistente HTTP 404.
 - Zero `<form>` e zero `<input>` na landing pública.
 - O atributo `lang`, todos os rótulos fixos e todo o conteúdo visível devem corresponder ao idioma configurado; em espanhol, validar também `Política de Privacidad`, `Términos de Servicio`, `Descargo de responsabilidad` e `Todos los derechos reservados`, com ausência dos equivalentes ingleses.
-- V1/V2: dois CTAs presentes e destinos corretos. V3: seis categorias + CTA principal, sete links no total, todos no mesmo REC.
+- V1/V2: dois CTAs por padrão. Em variante de CTA único explicitamente autorizada, não renderize o CTA secundário; mantenha no primário `data-mgs-dq-cta` e o destino configurado. Valide a contagem por esse atributo, não por todos os links do card (o rodapé legal permanece). Se a alteração for condicional num template compartilhado, compare a prévia nativa também para as configurações não alvo e publique só a variante. V3: seis categorias + CTA principal, sete links no total, todos no mesmo REC.
 - No V3, contador até meia-noite local, disclaimer recolhível, seis imagens próprias carregadas e zero overflow em 320×700, 360×800 e 390×844.
 - Clique real em Chromium chega ao artigo HTTP 200.
 - `utm_source`, `utm_medium`, `utm_campaign`, `utm_adgroup`, `fbclid` e parâmetros customizados chegam exatamente uma vez.
@@ -187,6 +187,11 @@ Se o logo oficial tiver texto branco sobre card branco, procurar primeiro uma va
 - Recorte e ausência de impressão publicitária não provam ausência de componente; diferencie slot configurado, iframe carregado e anúncio efetivamente exibido. Não altere monetização por diferença isolada de impressão. Relate diferenças confirmadas separadamente da causa histórica ainda não apurada; uma versão pública divergente, sozinha, não identifica autor, data da alteração nem cache como causa.
 - Se a URL com parâmetros mostrar a copy nova e a URL limpa parecer antiga, compare a URL limpa por HTTP independente e pelo navegador com cache desabilitado antes de purgar produção. Cache local do navegador pode simular cache público obsoleto.
 - Ao duplicar o modelo V2 para outro gestor, a prévia nativa deve alterar apenas o identificador público `data-manager` e o marcador de hash, além dos campos internos da nova configuração; não mascare outros deltas. Se o corpo recebido no Chromium divergir do `index.html` e do GET limpo, compare os bytes também com a LP-base no mesmo navegador. Ignore apenas a linha exata de um beacon de borda preexistente comprovado nas duas páginas, exigindo paridade integral no restante; não altere produção/CDN nem registre tokens ou HTML bruto no diagnóstico.
+
+## Duplicação literal com slug fora do padrão nativo
+
+- Para um pedido do Rodolfo ao Zeus que exige um sufixo literal fora do padrão nativo, não converta para a convenção numerada do Ares nem publique um HTML órfão. Confirme no código **live** a validação da rota física e a do salvamento no painel: são gates distintos. Se for necessário adaptar, delimite à instalação, slug, país, modelo, gestor e novo ID exatos; mantenha as demais rotas rejeitadas como antes. Faça prévia com o renderizador nativo antes de alterar o plugin; para cópia literal, aceite somente a diferença do hash de configuração no HTML. Verifique em processo separado que todas as configurações antigas continuam idênticas e só há uma nova entrada, e teste os CTAs em mobile com a mesma atribuição. Preserve o backup privado da classe e da option e inventarie a exceção para não perdê-la em upgrade.
+- Se o WP-CLI retornar o HTML da home em vez de `option get`/`eval`, compare o marker do WP Fastest Cache; `--skip-plugins` não pula `advanced-cache.php`. Use `--url=https://<host>/wp-admin/ --skip-plugins --skip-themes`, valide `get_option('home')` e exija o JSON esperado; não altere cache/configuração de produção para fazer o CLI passar.
 
 ## Preservação de configurações existentes em upgrades
 

@@ -17029,15 +17029,32 @@
         "ares"
       ],
       "domain": "campaign-ops",
-      "effective_at": "2026-12-11T12:45:28.140000+00:00",
-      "id": "ares-meta-ad-review-observation-1580928506328784899",
+      "effective_at": "2026-12-23T15:32:25.759000+00:00",
+      "id": "ares-meta-ad-review-1585319177655164949",
       "kind": "policy",
       "owner": "ares",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Ares executa campanha sem comparar criativo com destino; revisão do time MGS e aprovação da Meta",
+      "updated_at": "2026-12-23T15:38:25+00:00"
+    },
+    {
+      "canonical_key": "ares.meta.ad-review.observation-only",
+      "canonical_source": "data/ares/meta-ads/policies/meta-ad-review-observation-policy.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "campaign-ops",
+      "effective_at": "2026-12-11T12:45:28.140000+00:00",
+      "id": "ares-meta-ad-review-observation-1580928506328784899",
+      "kind": "policy",
+      "owner": "ares",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ares-meta-ad-review-1585319177655164949",
       "title": "Feedback editorial de anúncios Meta é informativo, não gate local",
-      "updated_at": "2026-12-11T12:53:08+00:00"
+      "updated_at": "2026-12-23T15:38:25+00:00"
     },
     {
       "canonical_key": "creative-ops.readonly-pairs.shein-1569454008337301577",
@@ -20318,5 +20335,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T13:55:54+00:00"
+  "updated_at": "2026-12-23T15:38:25+00:00"
 }
