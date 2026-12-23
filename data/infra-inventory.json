@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-23T09:19:38-05:00",
+    "updated_at": "2026-12-23T14:44:56.241717+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -82938,6 +82938,27 @@
       "report_infra_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261218T1402/report-infra-readback.json"
     },
     {
+      "id": "autopush-index-lock-recovery-0d03578cac1f242a6a46aa90",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585306275384791043",
+      "cause": "Empty abandoned Git index.lock blocked the exact 09:35:09–09:35:17 ET flush before the alert, and persisted through the 09:45 retry. Historical creator not proven.",
+      "correction": "Preserved exact inode 2167696 by an atomic no-overwrite quarantine; verified the real index unchanged. Bound the existing read-only observer to the exact alert and failed flush. No alternate Git writer, restart, or cadence change.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "a82d92e8b72523bc5d6d7310e3520ff1d05565846163b8bb9f18e503f3a6ac45",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "ce0a391ff95e43383349ab654374cab757a624b56443d3876143a120e505cffc"
+      },
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/0d03578cac1f242a6a46aa90/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/0d03578cac1f242a6a46aa90/quarantine-receipt.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/0d03578cac1f242a6a46aa90/recovery-evidence.json",
+      "status": "quarantine_and_observer_validated_native_retry_and_delivery_pending",
+      "tests_passed": 290
+    },
+    {
       "id": "autopush-index-lock-recovery-c7339933493cb32f0689e6f4",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
@@ -84291,6 +84312,57 @@
       "new_payment_notes": 0,
       "selector_financial_writes": 0,
       "gateway_restarts": 0
+    },
+    {
+      "id": "finance-geizian-payment-fix-1585306436723020000",
+      "type": "finance_ledger_exact_settlement_edits",
+      "agent": "zeus",
+      "authority_message_ids": [
+        "1585297939842990120",
+        "1585298479360774145",
+        "1585306436723020000"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T14:44:56.241717+00:00",
+      "status": "completed_verified",
+      "report_path": "reports/finance-geizian-payment-fix-1585306436723020000.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/geizian-payment-fix-1585306436723020000",
+      "proof": {
+        "pass": true,
+        "scope": "November2026 Geizian two existing payments exact settlement",
+        "count": 2,
+        "results": [
+          {
+            "id": "f60066f3-8c79-4ecd-abc6-84564327b5aa",
+            "amount_brl": "245083.13",
+            "kind": "payment",
+            "description_preserved": true,
+            "date_preserved": true
+          },
+          {
+            "id": "0dc74030-583f-4d8b-826a-ee9308dff3a0",
+            "amount_brl": "36978.10",
+            "kind": "payment",
+            "description_preserved": true,
+            "date_preserved": true
+          }
+        ],
+        "audit_ids": [
+          "10638",
+          "10637"
+        ],
+        "all_scenarios_preserved": 398,
+        "other_ledger_rows_preserved": true,
+        "new_ledger_rows": 0,
+        "new_notes": 0,
+        "dates_descriptions_preserved": true,
+        "financial_results_preserved_by_edits": true,
+        "concurrent_quote_refresh_reconciled": null,
+        "changed_scenarios_before_resumption": []
+      },
+      "skill_sha256": "5566c7c99584bba961e2cfbfd2b6ea6e1f762ea593412759d6f74d8e747f5171",
+      "deployments": 0,
+      "restarts": 0
     }
   ],
   "profile_skill_references": [

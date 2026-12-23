@@ -2843,12 +2843,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1585001657090056223",
-      "next_step": "Não concorrer com a execução canônica. Reconciliar progresso por ID no mesmo request, completar fases pendentes, auditar preservação RAW/estoque com audit.py e publicar mapa auditado na origem. Para 18_3056, confirmar origem e autorização de uso antes de registrar; não incluir arquivos vizinhos.",
+      "next_step": "Retomar o request 8c25275210f4e3a6b40ba7e2599746a1 pelo monitor, manifestos congelados e único writer. Conferir fire_claim e locks, reutilizar preparação e prosseguir com claim/stage/complete apenas na fase faltante. Preservar mapa parcial auditado para entrega na origem sem duplicar publicação; não registrar 18_3056 sem prova de proveniência. O intent ambíguo da geração histórica segue isolado e intocado.",
       "objective": "Organizar os 47 vídeos SHEIN_US_EN confirmados por Nicolas, preservando originais e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/preparation.json",
-      "state": "46 tratados e verificados localmente e registrados em 8c25275210f4e3a6b40ba7e2599746a1. job canônico ativo, claim e staging isolado do primeiro batch 539020b0eb27802db502b9e874f9a883 confirmados. readback 14:17z: todos os 47 ainda na entrada, 0 entregas permanentes. fonte 18_3056 retida por watermark tiktok comprovado.",
+      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/cron-audited-name-map-8.json",
+      "state": "auditoria 14:43z: 8/46 fontes registradas em nicolas - exclusivos, com raw nativo preservado por mesmo id, estoque raw+clean, ack, recibos e sha/clean verificados; 38 registradas pendentes, além de 18_3056 fora do registro por proveniência (47 recebidas). dois batches completos, sem repetição de tratamento, sem campanha. próximo manifesto 5d2dbdac9bfb0cbab01f822afb737f4f confirmado para o mesmo request, ainda sem claim na transição de limite de execução.",
       "thread_id": "1585001657090056223",
-      "updated_at": "2026-12-23T14:17:22+00:00"
+      "updated_at": "2026-12-23T14:44:24+00:00"
     },
     {
       "agent": "ares",
@@ -8653,6 +8653,16 @@
       "state": "completed_validated:print837215,65 reproduzido ao centavo;usd brl -6730,90;cad -23753,01;inválidos+8943,86;despesas-944,06;amex-9686,81;total-32170,92.23/11 houve sóajusteamex23:11eastern;taxas/despesas24/11. supersede simulação anterior35milcad.",
       "thread_id": "1545426987756298340",
       "updated_at": "2026-11-25T06:02:53+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-FINANCE-GEIZIAN-PAYMENT-1585306436723020000",
+      "next_step": "Nenhuma ação financeira pendente.",
+      "objective": "Corrigir os dois registros existentes Geizian novembro conforme valores confirmados.",
+      "source": "reports/finance-geizian-payment-fix-1585306436723020000.md",
+      "state": "completed_verified: dois payments existentes corrigidos; saldo zero/conferido; carry dezembro zero;398cenários e demais ledger preservados; api e browser desktop/mobile pass; logout401.",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-23T14:44:55+00:00"
     },
     {
       "agent": "zeus",
@@ -16459,5 +16469,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T14:17:22+00:00"
+  "updated_at": "2026-12-23T14:44:55+00:00"
 }
