@@ -82816,6 +82816,26 @@
       "tests_passed": 172
     },
     {
+      "id": "autopush-index-lock-recovery-c6932c1a7946aafc08ae3981",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1585140178207514787",
+      "cause": "Native staging at 22:35:41–22:35:43 ET failed on empty .git/index.lock inode 2185405; the historical creator is not attributed.",
+      "correction": "Preserved the aged unowned inode by same-filesystem atomic no-overwrite rename with the real index unchanged. Bound the read-only observer to the original exact alert and flush; native writer and schedules unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "e7029cc6e75cda5078c7a59c081ff8629d6613efc879656d3334f0b8104eed76",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "7292400a4dd57a0e93083b17bd4bbc7656a2a1f776ce35ec4214de51aeae41ee"
+      },
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/c6932c1a7946aafc08ae3981/checkpoint.json",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/c6932c1a7946aafc08ae3981/quarantine-receipt.json",
+      "status": "awaiting_native_retry_and_delivery_readback",
+      "tests_passed": 274
+    },
+    {
       "id": "shein-status-1583640429985796107",
       "agent": "ares",
       "type": "campaign_status_one_shot",

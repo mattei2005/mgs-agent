@@ -1,0 +1,62 @@
+{
+  "operation_key": "1ae37902058212361e866174",
+  "source_key": "native:zeus:2ee720363d7d:20261221T2102",
+  "scheduled_at": "2026-12-21T21:02:00-05:00",
+  "attempt": 118,
+  "mode": "probe_only",
+  "observed_at": "2026-12-22T22:20:53.984546-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "result": "inconclusive_current_ax_of_adblock_not_fresh_authenticated_accounts_load",
+  "auth_ready": false,
+  "business_refresh_complete": false,
+  "authority": {
+    "rodolfo_exact_discord_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "active_native_contract_hash_verified": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "origin_thread_id": "1563926766286803004",
+    "original_native_gate_notice_get_verified": "1584753968167260162",
+    "latest_native_gate_notice_get_verified": "1585116935446597665",
+    "messages_after_latest_native_notice": 0
+  },
+  "ownership": {
+    "supervisor": "supervisor:2236346",
+    "worker_pid": 2236556,
+    "worker_start_ticks_and_operation_claim_verified": true,
+    "native_fire_claim_present": false,
+    "finance_writer_lock_held_at_preflight": false,
+    "other_finance_business_worker_found_at_preflight": false,
+    "pc1_lease_active_before_or_after_capture": false,
+    "original_business_delivery_id": null
+  },
+  "surface": {
+    "pid": 17252,
+    "window_id": 197698,
+    "snapshot_id": "s00001e68",
+    "approved_profile_ax_confirmed": true,
+    "observed_ax_surface": "AdBlock",
+    "exact_accounts_route_and_bm_in_ax": false,
+    "outstanding_balance_header_in_ax": false,
+    "challenge_in_current_ax": false,
+    "auth_or_save_dialog_candidate_in_window_list": false,
+    "fresh_authenticated_load_proven": false
+  },
+  "last_verified_fresh_target_challenge": {
+    "observed_at": "2026-12-22T21:07:37.434586-05:00",
+    "source": "../cron-20261222T2102/auth-visual.json",
+    "method": "Facebook passkey",
+    "separate_occurrence_not_certification_of_this_slot": true
+  },
+  "target": {"business_id": "155263197283282", "sheet_id": 794137639, "mode": "active_tab_only"},
+  "checkpoint": "gate-financial-validation.json",
+  "checkpoint_sha256": "ae342f617780103d97353e31d154b974312ff97c9d43fd17994af63cc52ba3ae",
+  "pending_h_ids_source": "gate-financial-validation.json#/pending_h_account_ids",
+  "pending_h_ids_match_queue_and_are_in_active_contract": true,
+  "pending_h_count": 39,
+  "pending_d_count_at_original_checkpoint": 0,
+  "pending_after_authentication": ["39 exact pending H IDs", "only D events newly evidenced by final reconciliation", "final Meta API reconciliation", "final workbook readback", "independent business delivery verification"],
+  "completed_layers_do_not_replay": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"],
+  "browser_input_or_navigation": false,
+  "business_writes": false,
+  "queue_or_checkpoint_writes": false,
+  "original_notice_reposted": false,
+  "next_gate": "Rodolfo recarrega Accounts da Digital Trust no mesmo Chrome do PC1, conclui a passkey se solicitada e confirma na thread que a lista abriu. Supervisor exige leitura passiva positiva e fresca antes de liberar nova tentativa; não repetir a captura da mesma aba sem novo sinal."
+}
