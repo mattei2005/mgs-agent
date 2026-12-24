@@ -1,4 +1,5 @@
 import copy
+from importlib import import_module
 import json
 from pathlib import Path
 import sys
@@ -11,6 +12,30 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_morning_requires_a_unique_event_in_its_original_window(self):
+        event = {'time': '2026-12-22T13:53:01+0000', 'local_date': '2026-12-22', 'currency': 'USD',
+                 'amount_minor': 200000, 'references': ['123456789012-456789012345']}
+        proof = {'original_event': {'time': event['time'], 'local_date': event['local_date'], 'currency': 'USD',
+                                    'new_value_scalar': 200000, 'transaction_reference': event['references'][0]}}
+        self.assertTrue(m.morning_event_matches([event], proof))
+        for events in ([], [event, event], [event | {'amount_minor': 200001}], [event | {'currency': 'EUR'}],
+                       [event | {'references': ['999999999999-456789012345']}], [event | {'local_date': '2026-12-23'}]):
+            with self.subTest(events=events):
+                self.assertFalse(m.morning_event_matches(events, proof))
+
+    def test_morning_closure_cannot_use_afternoon_source_or_notice(self):
+        completion_scope_matches = import_module('mgs_automation_supervisor').completion_scope_matches
+        key = m.DEC23_MORNING_KEY
+        source = {'scheduled_at': m.DEC23_MORNING_SLOT, 'contract_hash': m.DEC23_HASH, 'origin_thread_id': m.THREAD}
+        obs = {'status': 'OK', 'verified': True, 'source': {'contract_hash': m.DEC23_HASH}, 'operation': key,
+               'slot': m.DEC23_MORNING_SLOT, 'target': m.DEC23_MORNING_SOURCE,
+               'original_notice_id': m.DEC23_MORNING_NOTICE, 'message_id': '123'}
+        self.assertTrue(completion_scope_matches(source, obs, operation=key))
+        for change in ({'target': m.DEC23_SOURCE}, {'slot': m.DEC23_SLOT}, {'operation': m.DEC23_KEY},
+                       {'original_notice_id': m.DEC23_NOTICE}, {'message_id': m.DEC23_MORNING_NOTICE}):
+            with self.subTest(change=change):
+                self.assertFalse(completion_scope_matches(source, obs | change, operation=key))
+
     def test_only_exact_proven_credit_is_excluded(self):
         proof = {'business_id': 'bm', 'account_id': 'account', 'event_time': '2026-12-22T11:58:45+0000',
                  'ref': '123456789012-456789012345', 'amount_usd': '0.01'}
