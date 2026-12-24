@@ -2843,12 +2843,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1585001657090056223",
-      "next_step": "Após liberar a lane, usar somente o manifesto devolvido pelo monitor para o request c578d9fcf00bf051c64fa9e524127173; reutilizar QA/bytes do preflight, claim/stage/treatment/complete conforme a fase, conferir ACK, recibo Exclusivos e RAW preservado mesmo ID e publicar somente o par do saldo na thread original. Não alterar a ordem, o claim de outro pedido nem os 46 já entregues.",
+      "next_step": "Após heartbeat nativo válido do agendamento original, executar somente complete do mesmo batch/owner sob writer único; manutenção same-ID, auditoria e mapa apenas do saldo na origem. Não disparar outro owner/cron nem afrouxar limite.",
       "objective": "Organizar os 47 vídeos SHEIN_US_EN confirmados por Nicolas, preservando originais e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/continuation-1585475177909588172.json;data/ares/creative-ops/executions/intake-1585001657090056223/delivery-outbox-1585473560246358163.json;discord:message:1585475177909588172",
-      "state": "46/47 já entregues e publicados. rodolfo confirmou na origem 1585475177909588172 que enviou e autorizou o intake isolado do 18_3056 smart rings; registro c578d9fcf00bf051c64fa9e524127173 validado. raw íntegro no upload manual; clean local verificado e streams preservados. o monitor canônico retornou claim ativo de outro pedido (61be6b84a5e383b1f13d3cf6559f0c33); sem claim desta continuação nem upload/movimento remoto. saldo 1 em fila, sem nova pendência humana. nenhuma licença independente/meta autorizada.",
+      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/continuation-archive-checkpoint-1585503440837025803.json;data/ares/creative-ops/executions/intake-1585001657090056223/delivery-outbox-1585473560246358163.json;discord:message:1585503440837025803",
+      "state": "46/47 já entregues/publicados. o saldo 18_3056 avançou no batch ff65ebdb8f4503d8d76d24a7153d6299 do request c578d9fcf00bf051c64fa9e524127173: mesmo raw movido e relido no legacy técnico, clean relido no ready técnico e inventário/reserva verificados. no complete, prova nativa do owner válida porém expirada antes de publicação; zero publicação/ack/exclusivos do saldo. sem nova ação humana e sem novo tratamento.",
       "thread_id": "1585001657090056223",
-      "updated_at": "2026-12-24T01:56:22+00:00"
+      "updated_at": "2026-12-24T04:05:00+00:00"
     },
     {
       "agent": "ares",
@@ -16549,5 +16549,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T04:00:44+00:00"
+  "updated_at": "2026-12-24T04:05:00+00:00"
 }
