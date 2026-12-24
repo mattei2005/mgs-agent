@@ -148,6 +148,13 @@ Etapa  Ação
 7      Validar staging RAW/clean, receipt/ACK/stock e destino permanente autorizado; reconciliar saída same-ID e o saldo exato do pedido, sem inferir zero global da entrada.
 ```
 
+### Relação nominal do que permanece na entrada
+
+1. Resolva a mensagem humana e o lote candidato pelo manifesto congelado e pelo checkpoint. Rode `python3 /root/mgs-agent/scripts/ares-drive-upload-manual-inventory.py --out-dir <diretório-temporário>` para consultar a pasta em modo somente leitura.
+2. No CSV, restrinja `source_top_folder` a `ROOT` para responder sobre arquivos diretamente na entrada: o total recursivo inclui `_PROCESSAMENTO`. Cruze `drive_id` com o manifesto e compare tamanho, checksum e MIME; use o nome original exato observado no Drive. Se a identidade ou o nome divergir, investigue antes de incluir. Confira o arquivo permanente pelas provas correspondentes, não deduza arquivamento só porque um ID saiu da entrada.
+3. Gere a lista a partir desse cruzamento, com uma linha por ID confirmado. Compare a cobertura de IDs e as contagens por formato antes de postar. Na thread do pedido, separe IMG e VID, numere as partes e encaminhe em texto, sem anexo não solicitado. Para envio programático, aplique o mesmo readback por autor, canal e conteúdo da receita **Entrega de mapas extensos na thread de origem** em `mixed-media-drive-intake-ready-legacy.md`.
+4. Informe os arquivados separadamente, sem somá-los à lista de presença na pasta ou apresentá-la como mapa de entrega. Quando o pedido novo não estiver vinculado aos nomes conferidos, mostre a relação do candidato antes de pedir confirmação; não registre nem mova arquivos para responder à consulta.
+
 ### Rastreabilidade obrigatória de renomeação
 
 Em **todo upload organizado pelo Ares**, independentemente da origem (`UPLOAD MANUAL`, Discord, Canva ou outro intake autorizado):

@@ -2833,22 +2833,22 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "Conferir liveness/manifesto canônico, continuar o mesmo complete e só registrar reuploads quando lane livre. Reutilizar QA e plano em data/ares/creative-ops/executions/intake-1582840983060742186; reconciliar o mapa de quatro da resposta humana com partial-outbox-4.json antes de publicar somente o saldo comprovado na origem.",
-      "objective": "Organizar 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
-      "source": "https://discord.com/channels/1185714635991679006/1516887105543077949/1582840983060742186",
-      "state": "entrega parcial auditada: 4 imagens novas em img/01_ready e originais nativos preservados por mesmo id; oito recibos de transferência relidos. 179 pendentes: 93 novas do request ebead14c5a5b0f665616faba6ca9826d e 86 reuploads preparados aguardando registro sem segundo writer.",
+      "next_step": "Concluir registro técnico do saldo com a autorização original, reutilizar QA comprovado, continuar mesmo monitor/claim/stage/complete sem segundo writer e auditar somente a camada faltante. Preservar mapa de 4 já enviado; publicar o saldo verificado na origem, sem duplicar versões nem mover cleans existentes.",
+      "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
+      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585472768852627456",
+      "state": "primeiro grupo completo e auditado em 16/12 est: 97 fontes img em estoque, raw same-id e reservas verificados; thread tinha apenas mapa parcial de 4. consulta nativa atual confirmou os 86 reenvios na entrada (70 img, 16 vid) com ids, parent, versões e hashes iguais ao conjunto congelado; zero registro anterior para esse saldo. qa e linhagens reconciliadas.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-16T19:57:37+00:00"
+      "updated_at": "2026-12-24T01:48:36+00:00"
     },
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1585001657090056223",
-      "next_step": "Retomar o request 8c25275210f4e3a6b40ba7e2599746a1 pelo monitor, manifestos congelados e único writer. Conferir fire_claim e locks, reutilizar preparação e prosseguir com claim/stage/complete apenas na fase faltante. Preservar mapa parcial auditado para entrega na origem sem duplicar publicação; não registrar 18_3056 sem prova de proveniência. O intent ambíguo da geração histórica segue isolado e intocado.",
+      "next_step": "Aguardar somente a origem e autorização de uso do Smart Rings 18_3056; quando comprovadas, reconciliar o mesmo RAW por ID/SHA e usar a rota de continuação para essa fonte isolada, sem repetir tratamento/entrega dos 46.",
       "objective": "Organizar os 47 vídeos SHEIN_US_EN confirmados por Nicolas, preservando originais e reservas",
-      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/cron-audited-name-map-8.json",
-      "state": "auditoria 14:43z: 8/46 fontes registradas em nicolas - exclusivos, com raw nativo preservado por mesmo id, estoque raw+clean, ack, recibos e sha/clean verificados; 38 registradas pendentes, além de 18_3056 fora do registro por proveniência (47 recebidas). dois batches completos, sem repetição de tratamento, sem campanha. próximo manifesto 5d2dbdac9bfb0cbab01f822afb737f4f confirmado para o mesmo request, ainda sem claim na transição de limite de execução.",
+      "source": "data/ares/creative-ops/executions/intake-1585001657090056223/delivery-readback-1585473560246358163.json;data/ares/creative-ops/executions/intake-1585001657090056223/delivery-outbox-1585473560246358163.json;discord:message:1585473560246358163",
+      "state": "entrega parcial verificada: 46/47 vídeos tratados em nicolas - exclusivos, 46 raw preservados por mesmo id fora da entrada, todos os 12 claims completos, zero saldo registrado no request 8c25275210f4e3a6b40ba7e2599746a1, mapa dos 46 publicado e relido em 1585474687670943778, 1585474690263158876 e 1585474692515504289. 18_3056 segue intacto na upload manual, fora do registro por proveniência. supersede o saldo técnico antigo; intent histórico isolado permanece intocado. sem campanha ou exclusão.",
       "thread_id": "1585001657090056223",
-      "updated_at": "2026-12-23T14:44:24+00:00"
+      "updated_at": "2026-12-24T01:50:35+00:00"
     },
     {
       "agent": "ares",
@@ -16529,5 +16529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T19:06:45+00:00"
+  "updated_at": "2026-12-24T01:50:35+00:00"
 }
