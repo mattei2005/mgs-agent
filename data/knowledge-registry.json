@@ -17024,6 +17024,23 @@
       "updated_at": "2026-12-24T13:02:09+00:00"
     },
     {
+      "canonical_key": "ares.eggbev.g006.direct.account03.quiz-sms-classification",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "ares.campaign-ops.eggbev",
+      "effective_at": "2026-12-24T18:52:14+00:00",
+      "id": "ares-eggbev-direct03-quiz-sms-classification-1585731850981081129",
+      "kind": "decision",
+      "owner": "rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev Direct Conta 03 — classificar captura SMS pelo destino de anúncio observado",
+      "updated_at": "2026-12-24T18:53:52+00:00"
+    },
+    {
       "canonical_key": "ares.eggbev.manual-recovery.operator-confirmed",
       "canonical_source": "/root/.hermes/profiles/ares/skills/growth/meta-campaign-engine-v3/references/target-page-replacement-clone.md",
       "consumers": [
@@ -20387,5 +20404,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T18:48:13+00:00"
+  "updated_at": "2026-12-24T18:53:52+00:00"
 }

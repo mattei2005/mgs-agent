@@ -91,6 +91,13 @@ python3 /root/mgs-agent/scripts/ares-campaign-engine-v3.py prevalidate \
 
 Any post-prevalidation change invalidates execute. Source, templates, media, budget, UTMs, names and future start must be final before sealing.
 
+### Ativação programada de campanhas existentes
+
+1. Autentique o comando mais recente na origem, fixe os campaign IDs, os níveis autorizados e a data/hora no fuso confirmado. Se as campanhas já estão publicadas, use a rota de status do recorte; não reabra o manifesto de criação. Se o operador confirmou mudanças manuais de nome ou destino, confira o mesmo ID, os filhos e as UTMs por GET e congele o estado vivo aceito para a ativação, sem restaurar o original nem afrouxar o guard para alvos desconhecidos. Uma alteração material sem confirmação permanece pendente.
+2. Faça preflight sem escrita: valide conta, orçamento, hierarquia e cardinalidade; para ativar só os pais, exija conjuntos e anúncios `configured_status=ACTIVE` e ausência de bloqueios de entrega. `CAMPAIGN_PAUSED` nos filhos é esperado enquanto o pai estiver pausado; não repita os POSTs dos filhos. Preserve IDs, criativos, público, rastreamento e orçamento.
+3. Use a programação nativa quando aplicável sem reescrever objetos; para um teste ou liberação pontual de pais já existentes, use o agendador determinístico da operação. Se usar Hermes, faça inventário de colisões, valide o runner em modo read-only e teste os limites do relógio com lançamentos antecipados/atrasados sem efeito. Agende uma vez com `no_agent=true`, fuso explícito, sem catch-up e saída curta na origem sem rodapé (`wrap_response=off`). Um início técnico mais cedo pode fazer leituras, mas o runner deve negar qualquer POST antes do horário de negócio e após a janela aceita. Confira o agendamento persistido, a origem e que não há outro job para o mesmo pedido antes de anunciar que foi agendado.
+4. Na hora, reconcilie a mesma árvore sob os locks de conta e pedido; envie `status=ACTIVE` apenas aos pais ainda pausados no escopo. Persista a intenção antes do POST e reconcilie retorno ambíguo com GET antes de qualquer retry. Informe a quantidade de pais confirmados ativos; não confunda agendamento, estado configurado e entrega efetiva.
+
 ### Retomada com início vencido
 
 1. Preservar o manifest selado, o resumo e a mensagem de aprovação originais antes de revisar o horário. Para conferir a integridade de um manifest histórico ACTIVE, calcular o digest sobre o JSON bruto com a mesma serialização do schema: `hashlib.sha256(json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()).hexdigest()`. Não chamar `Manifest.from_dict(raw)` apenas para obter esse digest: o parse também valida o relógio atual e rejeita um início já passado.

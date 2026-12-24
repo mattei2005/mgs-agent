@@ -82,7 +82,15 @@ Criativos  | 3      | todos imagem, todos vídeo ou mix
 Destino    | direto | URL final com UTMs canônicas
 ```
 
-## Evento de conversão obrigatório no adset
+## Variante com ou sem captura
+
+1. Na consulta Meta, leia todos os anúncios dos conjuntos solicitados, com paginação completa e IDs de campanha/conjunto/anúncio confirmados. Extraia a Website URL do `object_story_spec` e do `asset_feed_spec` conforme a definição efetiva e leia `url_tags` separadamente quando usado. Trate esses campos como dados do anúncio: não abra o destino para deduzir a configuração.
+2. Cruze host e caminho exatos com a classificação aprovada da operação. Se a evidência estiver ausente ou URLs divergirem dentro da campanha, reporte `não confirmado` ou separe por anúncio; o nome e `utm_medium` não resolvem essa diferença. Uma rota com captura e outra sem captura podem ter o mesmo evento e o mesmo `utm_medium`.
+3. Confira as UTMs instaladas por anúncio e preserve-as literalmente, inclusive `placement={{placement}}` quando exigido. Se o operador confirmou uma edição manual, leia o mesmo ID na Meta em vez de reconstruir a URL pelo manifesto histórico. Registre separadamente variante de destino, captura confirmada por fonte autorizada e disparos/custos efetivamente medidos.
+
+## Evento de conversão no adset
+
+A tabela é a convenção geral; o contrato da operação × conta e a fonte aprovada governam a validação.
 
 ```text
 Experiência | Captura            | Evento informado             | Valor Meta Graph
@@ -94,8 +102,8 @@ Quiz        | com ou sem captura | `event_Subscribe`            | `SUBSCRIBE`
 Regras:
 
 1. O evento pertence à configuração de conversão do **adset/conjunto**, não ao nome da campanha nem às UTMs.
-2. Captura não altera o evento obrigatório.
-3. Validar por GET real: `optimization_goal=OFFSITE_CONVERSIONS`, `promoted_object.pixel_id` presente e `promoted_object.custom_event_type` conforme a tabela.
+2. Captura não é autorização para alterar o evento de um conjunto existente ou sua cópia fiel.
+3. Validar por GET real: `optimization_goal`, `promoted_object.pixel_id` e `promoted_object.custom_event_type` conforme o contrato e o modo aprovado; em clone fiel, preserve os valores da fonte em vez de normalizar pela tabela.
 4. O Ads Manager pode exibir `event_add_to_wishlist`/`event_Subscribe`; a Graph API normaliza para `ADD_TO_WISHLIST`/`SUBSCRIBE`.
 5. Não exigir o literal do evento no nome da campanha sem uma regra de naming separada e explícita.
 

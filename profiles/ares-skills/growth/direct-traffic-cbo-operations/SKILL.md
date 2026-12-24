@@ -86,7 +86,7 @@ BM / conta / campanha  | sequência numérica confirmada
 Adset                   | sequência numérica confirmada
 ```
 
-Conclusão: nenhum campo estrutural está implícito ou inferido do nome do site.
+Classifique a variante com ou sem captura pelo destino efetivamente instalado nos anúncios, cruzado com o contrato vigente da operação. Nome de campanha, evento do pixel e `utm_medium` são pistas, não prova de captura. Registre a classificação por campanha ou anúncio quando os destinos diferirem; não inferir disparo, custo ou receita de SMS pela presença de um formulário. Use `references/campaign-naming-and-utm.md` para preservar a URL e validar tracking.
 
 ### 2. Aplicar estrutura padrão
 
@@ -121,7 +121,7 @@ Regras:
 4. Nomenclatura aprovada: sufixos de campanha/adset `COSTCAP-0.50` versus `MAXVOL`; coluna de relatório `Lance` com `CPA 0,50` versus `MAXVOL`.
 5. Se o adset expuser `bid_constraints.roas_average_floor`, classificar provisoriamente como `ROAS` no relatório e não renomear como MAXVOL; é uma terceira estratégia que ainda exige definição explícita de Rodolfo. C11 é a exceção viva identificada.
 
-Evento de conversão obrigatório no **adset/conjunto**, independentemente de haver captura:
+Evento de conversão no **adset/conjunto**: siga primeiro o contrato da operação × conta. A tabela abaixo é a convenção geral, não uma autorização para reconfigurar cópias ou outra vertical:
 
 ```text
 Estratégia | Com/sem captura | Evento operacional informado | Meta Graph `promoted_object.custom_event_type`
@@ -130,7 +130,7 @@ Chat       | obrigatório     | `event_add_to_wishlist`       | `ADD_TO_WISHLIST
 Quiz       | obrigatório     | `event_Subscribe`             | `SUBSCRIBE`
 ```
 
-O evento é definido pela experiência, não pela captura. Validar no adset `optimization_goal=OFFSITE_CONVERSIONS`, pixel presente e `promoted_object.custom_event_type` correto. Esses literais não precisam integrar o nome da campanha, salvo regra de naming separada e explícita.
+Valide por GET o pixel, `optimization_goal` e `promoted_object.custom_event_type` conforme o contrato e a configuração aprovada. Em duplicação fiel, preserve o evento e o objetivo de otimização da fonte; alterar o destino para uma variante com captura não autoriza mudar nenhum desses parâmetros. Esses literais só integram o nome da campanha quando a regra de naming da operação exigir.
 
 Qualquer desvio do 1×1×3 deve estar explícito no pedido/spec. Antes de campanha, cada criativo precisa passar pelo metadata sanitizer canônico do Ares.
 
@@ -230,7 +230,7 @@ Conclusão: totais por fonte fecham com o consolidado, e divergências ficam vis
 ## Common pitfalls
 
 1. **Confundir `-f` e `-s`.** Nesta taxonomia, `-f` identifica chat e `-s` identifica quiz.
-2. **Configurar evento errado no adset.** Chat exige `ADD_TO_WISHLIST`; quiz exige `SUBSCRIBE`, com ou sem captura. Não confundir evento de conversão com texto de naming.
+2. **Inferir evento pelo rótulo de quiz, chat ou SMS.** Leia o evento e a otimização no conjunto e aplique o contrato da operação; clones fiéis não recebem defaults de outra conta, pois isso mudaria a otimização sem estar no pedido.
 3. **Confundir gestor e adset.** `gXXX` em `utm_medium` é gestor; `gNN` no final de `utm_adgroup` é o número do conjunto.
 4. **Duplicar sequência.** `utm_adgroup` deve copiar `utm_campaign` integralmente antes de acrescentar o adset.
 5. **Misturar DTR/ChatPion.** A campanha desta skill é link direto por CBO, não a estratégia de bot.
@@ -267,9 +267,7 @@ Conclusão: totais por fonte fecham com o consolidado, e divergências ficam vis
 ## Verification checklist
 
 - [ ] Estratégia classificada como quiz/chat e com/sem captura
-- [ ] Adset de chat usa `ADD_TO_WISHLIST` (`event_add_to_wishlist`)
-- [ ] Adset de quiz usa `SUBSCRIBE` (`event_Subscribe`)
-- [ ] Adset usa `OFFSITE_CONVERSIONS` e pixel presente
+- [ ] Evento de conversão, objetivo de otimização e pixel no adset conferidos por GET contra o contrato ou a fonte aprovada
 - [ ] Campanha CBO e estrutura esperada 1×1×3 documentadas
 - [ ] BM, conta, campanha, adset e gestor confirmados
 - [ ] `utm_source=facebook`
