@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Não reexecutar criação nem substituir/excluir anúncios. Resolver QA de mídia por equivalência comprovada dos três pares restantes sem mudar lineage; verificar separadamente persistência e remediação do alerta Meta 1870083 nos seis ads, sem alterações de targeting ou remoção/desvio sem escopo. Confirmar todas as árvores e ativar apenas pela etapa final do mesmo request se todos os gates passarem.",
-      "objective": "Eggbev Direct Conta 03: 1 cópia da 306 e 5 da 440, US$50/dia cada, ativar de imediato somente após QA das seis. Herança da identidade da mesma Page autorizada por Rodolfo 1585690962926112881.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585690962926112881; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585690962926112881/qa-readback.json; data/ares/meta-ads/engine-v3/audit/eggbev-direct-1585646022691127400.json",
-      "state": "seis campanhas criadas, preservando 441/442, todas paused, us$50/dia, 1 conjunto e 4 ads cada via get. ids 441=120251616898820507, 442=120251616898860507, 443=120251617421540507, 444=120251617421550507, 445=120251617440240507, 446=120251617440230507. system user e identidade original da page mantidos, sem grant ig. correções isoladas instaladas, 118 testes e quatro subtestes passaram. recuperação avançou após falha transitória isolada e reaproveitou sete ads e oito creatives já materializados conforme get. engine complete_paused; nenhum write de ativação. qa: 8 ads com ids novos em 16 pares de vídeo, título/duração conferem, 13 miniaturas pixel-idênticas, três ainda sem equivalência visual. seis ads com alerta meta 1870083 em 443–446; fontes correspondentes active sem esse alerta.",
+      "next_step": "Não reexecutar clone, alterar público, ignorar HARD_ERROR ou ativar parcialmente. Obter autorização específica para substituir só seis anúncios afetados pelos novos equivalentes, preservando antigos pausados sem exclusão e mantendo mesmo creative, público, IDs dos pais e budget. Exigir plano de slots, QA e readback de inexistência de HARD_ERROR nos novos antes de liberar as seis. Se substituição não autorizada, pedir correção desses seis anúncios pela Meta; preservar lote pausado.",
+      "objective": "Eggbev Direto Conta 03: 1x306 e 5x440 a US$50/dia por cópia. Criar pausadas, validar, ativar imediatamente somente se a duplicação passar na conferência (Rodolfo 1585707302537658591, retomada 1585708105260605441).",
+      "source": "discord:1185714635991679006/1580936751915077752/1585707302537658591; discord:1185714635991679006/1580936751915077752/1585708105260605441; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585708105260605441/final-qa-blocker.json",
+      "state": "qa de mídia encerrado em leitura: 16/16 pares previstos por label com título/duração e miniaturas de pixels idênticos; nos três pendentes, evidência recuperada das miniaturas alternativas da meta. seis campanhas e 24 anúncios paused com mesmos ids e 1 conjunto por campanha. comparação de público/configuração de conjuntos fonte/alvo sem diferenças nos campos checados. meta mostra 1870083 hard_error (nível ad), seis anúncios de 443–446; fontes sem o erro. meta indica gerar novo anúncio. validate_only aceitou o corpo de criação dos seis no mesmo conjunto/creative, sem novos ids, mas não removeu o erro dos existentes. nenhum write de ativação, nenhum objeto novo ou mudança de público/identidade.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T16:34:18+00:00"
+      "updated_at": "2026-12-24T17:23:15+00:00"
     },
     {
       "agent": "ares",
@@ -16661,5 +16661,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T16:40:04+00:00"
+  "updated_at": "2026-12-24T17:23:15+00:00"
 }
