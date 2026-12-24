@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import sqlite3
 import time
+from zoneinfo import ZoneInfo
 
 from mgs_automation_continuity import native_contract_hash
 from mgs_dtr_continuity import atomic
@@ -71,13 +72,25 @@ DEC21_NOTICE = '1584753968167260162'
 DEC21_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261221T2102')
 DEC21_RUN = DEC22_QUEUE / 'runs' / DEC21_KEY
 RECOVERIES[DEC21_KEY] = (DEC21_RUN, 'resume-safe-attempt163-live-workbook.json')
-SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC21_KEY)
+DEC22_MORNING_KEY = '3d06d183235ab5fafa66e24f'
+DEC22_MORNING_SLOT = '2026-12-22T08:02:00-05:00'
+DEC22_MORNING_SOURCE = SOURCE + ':20261222T0802'
+DEC22_MORNING_NOTICE = '1584919983253618883'
+DEC22_MORNING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261222T0802')
+DEC22_MORNING_RUN = DEC22_QUEUE / 'runs' / DEC22_MORNING_KEY
+RECOVERIES[DEC22_MORNING_KEY] = (DEC22_MORNING_RUN, 'resume-safe-attempt99-live-workbook.json')
+HISTORICAL_FINANCE = {
+    DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
+    DEC22_MORNING_KEY: (DEC22_MORNING_NATIVE_RUN, 'resume-safe-attempt99-'),
+}
+SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, *HISTORICAL_FINANCE)
 ACTIVE_OCCURRENCES = {
     DEC22_KEY: (DEC22_SOURCE, DEC22_HASH, DEC22_SLOT, DEC22_NOTICE),
     DEC23_KEY: (DEC23_SOURCE, DEC23_HASH, DEC23_SLOT, DEC23_NOTICE),
     DEC23_MORNING_KEY: (DEC23_MORNING_SOURCE, DEC23_HASH, DEC23_MORNING_SLOT, DEC23_MORNING_NOTICE),
     DEC23_EVENING_KEY: (DEC23_EVENING_SOURCE, DEC23_HASH, DEC23_EVENING_SLOT, DEC23_EVENING_NOTICE),
     DEC21_KEY: (DEC21_SOURCE, DEC22_HASH, DEC21_SLOT, DEC21_NOTICE),
+    DEC22_MORNING_KEY: (DEC22_MORNING_SOURCE, DEC22_HASH, DEC22_MORNING_SLOT, DEC22_MORNING_NOTICE),
 }
 
 
@@ -134,11 +147,12 @@ def require_active_owner(base, contract, *, key):
     source_key, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
     profile = Path('/root/.hermes/profiles/zeus')
     job = next(j for j in load(profile / 'cron/jobs.json')['jobs'] if j['id'] == JOB)
-    original = load(base / (DEC21_NATIVE_RUN if key == DEC21_KEY else RECOVERIES[key][0]) / 'contract-before.json')
+    original_run = HISTORICAL_FINANCE[key][0] if key in HISTORICAL_FINANCE else RECOVERIES[key][0]
+    original = load(base / original_run / 'contract-before.json')
     core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
             'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
     if (not scope(job, key=key) or any(contract[k] != original[k] for k in core)
-            or (key in (DEC23_KEY, DEC23_MORNING_KEY, DEC21_KEY) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
+            or (key in (DEC23_KEY, DEC23_MORNING_KEY, *HISTORICAL_FINANCE) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
         raise RuntimeError('Original finance contract or live claim changed')
     with sqlite3.connect(f'file:{DEC22_QUEUE}/queue.sqlite3?mode=ro', uri=True) as db:
         rows = list(db.execute('SELECT key, source_key, source, state, owner, lease_until FROM requests WHERE owner IS NOT NULL'))
@@ -164,7 +178,7 @@ def require_active_owner(base, contract, *, key):
             and source['scheduled_at'] == slot and source['origin_thread_id'] == THREAD and state == 'running' and lease > time.time()
             and w['state'] == 'running' and ps[0] != 'Z' and ps[19] == w['start_ticks'] and owner == 'supervisor:' + ps[1]
             and row and row[0] == 'oneshot' and row[2] is None and 0 <= row[1] - w['started'] < 30 and msg and msg[0]
-            and (key not in (DEC23_KEY, DEC23_MORNING_KEY, DEC21_KEY) or msg[1])):
+            and (key not in (DEC23_KEY, DEC23_MORNING_KEY, *HISTORICAL_FINANCE) or msg[1])):
         raise RuntimeError('Finance recovery session does not own the exact occurrence')
     return job
 
@@ -176,7 +190,7 @@ def scope(job, *, key=KEY):
             and not job.get('fire_claim') and native_contract_hash(job) == expected_hash
             and (key != CURRENT_KEY or
                  (job.get('last_dispatch') or {}).get('scheduled_at') == CURRENT_SLOT)
-            and (key != DEC21_KEY or (
+            and (key not in HISTORICAL_FINANCE or (
                 (job.get('origin') or {}).get('user_id'), (job.get('origin') or {}).get('thread_id'))
                 == ('344196393512075265', THREAD))
             and (key != DEC23_EVENING_KEY or (
