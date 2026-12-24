@@ -16,7 +16,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
-from mgs_finance_continuity import ACTIVE_OCCURRENCES, DEC23_EVENING_KEY, active_source_matches
+from mgs_finance_continuity import ACTIVE_OCCURRENCES, DEC21_KEY, SEPARATE_FINANCE_DELIVERY, active_source_matches
 import mgs_dr_recovery_continuity as dr_recovery
 import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
@@ -279,6 +279,9 @@ def collect(base=BASE,profiles=PROFILES):
                     if recovered.get('operation') not in ACTIVE_OCCURRENCES:
                         observations[key]=recovered
                     observations[recovered['target']]=recovered
+                historical=finance_observation(j,base=base,only_key=DEC21_KEY)
+                if historical is not None:
+                    observations[historical['target']]=historical
             if profile=='zeus' and j['id']=='62dfebef142b':
                 from mgs_sb_reservoir_continuity import observation as reservoir_observation
                 recovered=reservoir_observation(j,base=base)
@@ -671,7 +674,7 @@ def notify_result(q,row,text,transport):
     if row['state'] not in ('waiting_human','blocked_decision','completed_validated'):return
     source=json.loads(row['source']);channel=source.get('alert_channel') or source.get('thread_id')
     if not channel:return
-    if row['key']==DEC23_EVENING_KEY and row['state']=='completed_validated' and row.get('evidence'):
+    if row['key'] in SEPARATE_FINANCE_DELIVERY and row['state']=='completed_validated' and row.get('evidence'):
         evidence=json.loads(row['evidence'])
         if verified_observation(evidence) and completion_scope_matches(source,evidence,operation=row['key']):
             return  # The canonical report is the only recovery delivery on this thread.

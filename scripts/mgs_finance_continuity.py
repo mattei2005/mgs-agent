@@ -64,11 +64,20 @@ DEC23_EVENING_SOURCE = SOURCE + ':20261223T2102'
 DEC23_EVENING_NOTICE = '1585478509134876754'
 DEC23_EVENING_RUN = DEC22_QUEUE / 'runs' / DEC23_EVENING_KEY
 RECOVERIES[DEC23_EVENING_KEY] = (DEC23_EVENING_RUN, 'attempt10-final-workbook.json')
+DEC21_KEY = '1ae37902058212361e866174'
+DEC21_SLOT = '2026-12-21T21:02:00-05:00'
+DEC21_SOURCE = SOURCE + ':20261221T2102'
+DEC21_NOTICE = '1584753968167260162'
+DEC21_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261221T2102')
+DEC21_RUN = DEC22_QUEUE / 'runs' / DEC21_KEY
+RECOVERIES[DEC21_KEY] = (DEC21_RUN, 'resume-safe-attempt163-live-workbook.json')
+SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC21_KEY)
 ACTIVE_OCCURRENCES = {
     DEC22_KEY: (DEC22_SOURCE, DEC22_HASH, DEC22_SLOT, DEC22_NOTICE),
     DEC23_KEY: (DEC23_SOURCE, DEC23_HASH, DEC23_SLOT, DEC23_NOTICE),
     DEC23_MORNING_KEY: (DEC23_MORNING_SOURCE, DEC23_HASH, DEC23_MORNING_SLOT, DEC23_MORNING_NOTICE),
     DEC23_EVENING_KEY: (DEC23_EVENING_SOURCE, DEC23_HASH, DEC23_EVENING_SLOT, DEC23_EVENING_NOTICE),
+    DEC21_KEY: (DEC21_SOURCE, DEC22_HASH, DEC21_SLOT, DEC21_NOTICE),
 }
 
 
@@ -125,11 +134,11 @@ def require_active_owner(base, contract, *, key):
     source_key, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
     profile = Path('/root/.hermes/profiles/zeus')
     job = next(j for j in load(profile / 'cron/jobs.json')['jobs'] if j['id'] == JOB)
-    original = load(base / RECOVERIES[key][0] / 'contract-before.json')
+    original = load(base / (DEC21_NATIVE_RUN if key == DEC21_KEY else RECOVERIES[key][0]) / 'contract-before.json')
     core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
             'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
     if (not scope(job, key=key) or any(contract[k] != original[k] for k in core)
-            or (key in (DEC23_KEY, DEC23_MORNING_KEY) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
+            or (key in (DEC23_KEY, DEC23_MORNING_KEY, DEC21_KEY) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
         raise RuntimeError('Original finance contract or live claim changed')
     with sqlite3.connect(f'file:{DEC22_QUEUE}/queue.sqlite3?mode=ro', uri=True) as db:
         rows = list(db.execute('SELECT key, source_key, source, state, owner, lease_until FROM requests WHERE owner IS NOT NULL'))
@@ -155,7 +164,7 @@ def require_active_owner(base, contract, *, key):
             and source['scheduled_at'] == slot and source['origin_thread_id'] == THREAD and state == 'running' and lease > time.time()
             and w['state'] == 'running' and ps[0] != 'Z' and ps[19] == w['start_ticks'] and owner == 'supervisor:' + ps[1]
             and row and row[0] == 'oneshot' and row[2] is None and 0 <= row[1] - w['started'] < 30 and msg and msg[0]
-            and (key not in (DEC23_KEY, DEC23_MORNING_KEY) or msg[1])):
+            and (key not in (DEC23_KEY, DEC23_MORNING_KEY, DEC21_KEY) or msg[1])):
         raise RuntimeError('Finance recovery session does not own the exact occurrence')
     return job
 
@@ -167,6 +176,9 @@ def scope(job, *, key=KEY):
             and not job.get('fire_claim') and native_contract_hash(job) == expected_hash
             and (key != CURRENT_KEY or
                  (job.get('last_dispatch') or {}).get('scheduled_at') == CURRENT_SLOT)
+            and (key != DEC21_KEY or (
+                (job.get('origin') or {}).get('user_id'), (job.get('origin') or {}).get('thread_id'))
+                == ('344196393512075265', THREAD))
             and (key != DEC23_EVENING_KEY or (
                 (job.get('origin') or {}).get('user_id') == '344196393512075265'
                 and (job.get('origin') or {}).get('thread_id') == THREAD
@@ -618,6 +630,93 @@ def financial_receipt_path(base, key):
                                       if key == DEC23_EVENING_KEY else 'recovery-financial-validation.json')
 
 
+def dec21_receipt(base, contract, book):
+    """Reconcile the historical slot without restoring data over a later publication."""
+    root = base / DEC21_RUN
+    native = base / DEC21_NATIVE_RUN
+    evidence = {name: root / f'resume-safe-attempt163-{name}.json'
+                for name in ('authority', 'workbook-readback', 'D-api-reconciliation')}
+    auth, work, events = (load(path) for path in evidence.values())
+    gate_path = native / 'gate-financial-validation.json'
+    gate = load(gate_path)
+    old_plan = Path(gate['api_run_dir']) / 'plan.json'
+    h_ids, ids = set(contract['pay_now_account_ids']), set(contract['account_ids'])
+    assert all((r['operation_key'], r['source_key'], r['scheduled_at']) == (DEC21_KEY, DEC21_SOURCE, DEC21_SLOT)
+               for r in (auth, work, events))
+    assert (auth['contract_hash'], auth['original_notice_id'], auth['actor'], auth['checkpoint_sha256']) == (
+        DEC22_HASH, DEC21_NOTICE, '344196393512075265', sha(gate_path))
+    assert auth['tool_session_same'] and auth['thread_messages_checked'] >= 0 and not auth['candidates']
+    assert set(auth['authority']) == {'1569193434189668453', '1563960055504838767', '1563960345826037821',
+                                     '1575022093777637377', '1575252034100138135', '1579207862499155989', '1570815017794674749'}
+    assert all(a['actor'] == auth['actor'] for a in auth['authority'].values())
+    assert auth['business_writes'] == work['business_writes'] == events['meta_writes'] == events['payments'] == events['billing_changes'] == 0
+    assert not gate['pending_ui'] and not events['pending'] and events['meta_actor_verified']
+    assert (Path(events['original_api_plan']), events['original_api_plan_sha256']) == (old_plan, sha(old_plan))
+    old = load(old_plan)
+    core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
+            'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
+    assert all(old['contract'][k] == contract[k] for k in core)
+    assert old['collected_at'] == gate['api_collected_at'] and not old['pending_ui']
+    assert set(events['card_windows']) == {p['id'] for p in old['planned'] if p['method'] == 'Cartão de crédito'}
+    prior = account_rows(old['before']['sheets'][0])
+    d = load(work['ledgers']['D-ledger']['path'])['accounts']
+    for aid, v in events['card_windows'].items():
+        assert v['pages'] >= 1 and not v['original_unresolved'] and not v['live_unresolved']
+        assert v['original_from'] in prior[aid][3]['note'] and v['original_through'] == old['collected_at']
+        assert v['live_proof_from'] == d[aid]['read_at'] and v['live_through'] == events['read_at']
+    path = root / RECOVERIES[DEC21_KEY][1]
+    assert Path(work['workbook']) == path and sha(path) == work['workbook_sha256']
+    assert set(work['mismatches']) == set('CDEFGHIJ') and not any(work['mismatches'].values())
+    assert set(work['active_ids']) == ids and not work['H_missing_ids']
+    assert set(work['H_published_ids']) == set(work['H_read_times']) == set(gate['pending_h_account_ids']) == h_ids
+    assert all(datetime.fromisoformat(t) > datetime.fromisoformat(old['collected_at']) for t in work['H_read_times'].values())
+    assert all(sha(v['path']) == v['sha256'] for v in work['ledgers'].values())
+    assert sha(work['metrics_plan']) == work['metrics_plan_sha256']
+    assert sha(work['later_financial_receipt']) == work['later_financial_receipt_sha256']
+    assert Path(work['later_financial_receipt']) == financial_receipt_path(base, DEC23_EVENING_KEY)
+    later, _ = validate(base, reader=lambda _: book, key=DEC23_EVENING_KEY)
+
+    assert (work['groups'], work['invoices'], work['H_read_times'], work['metrics_at'], work['metrics_receipt'], work['structural_receipt']) == (
+        later['groups'], later['invoices'], later['h_read_times'], later['validated_metrics_at'], later['metrics_receipt'], later['structural_receipt'])
+    before, after = ({s['properties']['sheetId']: s for s in b['sheets']} for b in (load(native / 'workbook-before.json'), book))
+    sid = contract['sheet_id']
+    assert set(before) == set(after) and set(account_rows(after[sid])) == ids
+    frozen = {str(k): authored(before[k]) == authored(after[k]) for k in before if k != sid}
+    assert frozen == work['frozen_tab_readback'] and len(frozen) == 3 and all(frozen.values())
+    assert set(account_rows(after[contract['recurring_scope']['archive_sheet_id']])) == set(contract['archived_account_ids'])
+    blank = work['D_historical_blank']
+    assert {r['account_id'] for r in blank} == {aid for aid, cells in account_rows(after[sid]).items() if not cells[3].get('userEnteredValue')}
+    safety_keys = ('source_to_live_sheet_cgij_exact', 'invoice_source_to_live_sheet_ef_exact', 'h_source_to_live_sheet_and_note_exact',
+                   'd_ledger_to_live_sheet_exact', 'h_original_collection_times_preserved', 'other_sheet_data_unchanged')
+    return {'continuity_key': DEC21_KEY, 'source_key': DEC21_SOURCE, 'scheduled_at': DEC21_SLOT, 'native_contract_hash': DEC22_HASH,
+            'original_notice_id': DEC21_NOTICE, 'business_refresh_complete': True, 'accounts': len(ids),
+            'metrics_verified_accounts': len(ids), 'h_verified_accounts': len(h_ids), 'fresh_metrics_count': 0, 'fresh_h_count': 0,
+            'H_cross_slot_proofs_preserved': True, 'historical_blank_d': blank, 'pending_ui': [], 'D_verified_published_ids': [],
+            'original_metrics_at': old['collected_at'], 'D_api_rechecked_at': events['read_at'], 'snapshot_sha256': sha(path),
+            **{k: later[k] for k in ('h_read_times', 'groups', 'invoices', 'average_periods', 'month_periods', 'validated_metrics_at',
+                                     'metrics_receipt', 'metrics_receipt_sha256', 'structural_receipt', 'structural_receipt_sha256', *safety_keys)},
+            **dict.fromkeys(('payments_executed', 'billing_changes', 'meta_writes', 'sheets_writes', 'cron_changes'), 0),
+            'evidence_sha256': {k: sha(p) for k, p in evidence.items()}}
+
+
+def seal_dec21(base=BASE, reader=read_workbook):
+    state = base / 'data/meta-manual-payments'
+    contract = load(state / 'digital-trust-workbook-contract.json')
+    with (state / 'writer.lock').open('a+') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        require_active_owner(base, contract, key=DEC21_KEY)
+        book = reader(contract)
+        snapshot = base / DEC21_RUN / RECOVERIES[DEC21_KEY][1]
+        assert book == load(snapshot), 'worksheet changed before the historical seal'
+        result = dec21_receipt(base, contract, book)
+        path = financial_receipt_path(base, DEC21_KEY)
+        if path.exists():
+            assert load(path) == result, 'historical seal drift'
+        else:
+            atomic(path, result)
+    return result
+
+
 def evening_receipt(root, receipt_path, snapshot_name, receipt, contract):
     """Bind the supervisor's sealed same-slot readback without replaying a layer."""
     checkpoint = load(root / 'resume-safe-attempt10-final-checkpoint.json')
@@ -655,9 +754,10 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
         receipt = evening_receipt(root, receipt_path, snapshot, receipt, contract)
     accounts, h_count = ((len(contract['account_ids']), len(contract['pay_now_account_ids'])) if key in ACTIVE_OCCURRENCES
                          else (55, 40) if key == CURRENT_KEY else (47, 36))
+    cross_slot_readback = key in (DEC23_MORNING_KEY, DEC21_KEY)
     if (receipt['continuity_key'] != key or receipt['accounts'] != accounts
-            or receipt['metrics_verified_accounts' if key == DEC23_MORNING_KEY else 'fresh_metrics_count'] != accounts
-            or receipt['h_verified_accounts' if key == DEC23_MORNING_KEY else 'fresh_h_count'] != h_count
+            or receipt['metrics_verified_accounts' if cross_slot_readback else 'fresh_metrics_count'] != accounts
+            or receipt['h_verified_accounts' if cross_slot_readback else 'fresh_h_count'] != h_count
             or receipt['pending_ui'] or contract['thread_id'] != THREAD
             or contract['business_id'] != '155263197283282'
             or contract['spreadsheet_id'] != '1PrKBawAGgRxx1LPcjcf8U6QH4ZcJfJTn-niJ2SzCdyU'
@@ -699,6 +799,13 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
     if any(receipt.get(k) != 0 for k in ('payments_executed', 'billing_changes', 'meta_writes', 'cron_changes')):
         raise ValueError('Recovery safety gate mismatch')
     frozen = load(root / snapshot)
+    if key == DEC21_KEY:
+        try:
+            checked = dec21_receipt(base, contract, frozen)
+        except (AssertionError, InvalidOperation) as exc:
+            raise ValueError('Historical occurrence proof or provenance drift') from exc
+        if receipt != checked:
+            raise ValueError('Historical occurrence seal drift')
     if key == DEC23_MORNING_KEY:
         try:
             checked = morning_receipt(base, contract, receipt['evidence_dir'], frozen)
@@ -742,8 +849,8 @@ def render(receipt, contract):
         due = f"{Decimal(inv['due_usd']):,.2f}".translate(str.maketrans(',.', '.,'))
         groups = receipt['groups']
         h_provenance = 'confirmados em outra execução, com os horários originais preservados' if receipt.get('H_cross_slot_proofs_preserved') else 'com os horários originais preservados'
-        metrics_provenance = 'Métricas de rodada posterior conferidas em' if receipt.get('continuity_key') == DEC23_MORNING_KEY else 'Métricas conferidas em'
-        d_summary = ('Nenhuma pendência nova de cobrança no cartão.' if receipt.get('continuity_key') == DEC23_EVENING_KEY
+        metrics_provenance = 'Métricas de rodada posterior conferidas em' if receipt.get('continuity_key') in (DEC23_MORNING_KEY, DEC21_KEY) else 'Métricas conferidas em'
+        d_summary = ('Nenhuma pendência nova de cobrança no cartão.' if receipt.get('continuity_key') in SEPARATE_FINANCE_DELIVERY
                      else 'Cobranças recentes reconciliadas. O crédito publicitário não substituiu a cobrança anterior.')
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
                 f"https://docs.google.com/spreadsheets/d/{contract['spreadsheet_id']}/edit#gid={contract['sheet_id']}\n\n"
@@ -776,33 +883,37 @@ def render(receipt, contract):
             + '/edit#gid=' + str(contract['sheet_id']))
 
 
-def reconcile_evening_delivery(payload, *, get=None):
+def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     """Distinguish the native deferral notice and other slots from this report."""
     from mgs_alert_transport import request, collection_url
     get = get or request
     url = collection_url(THREAD)
-    notice = get('GET', url + '/' + DEC23_EVENING_NOTICE)
+    _, _, slot, notice_id = ACTIVE_OCCURRENCES[key]
+    slot_label = datetime.fromisoformat(slot).strftime('%d/%m')
+    expected_notice = ('Você precisa autenticar a Meta no Chrome do PC1.' if key == DEC21_KEY
+                       else 'A atualização das 21h02 ficou na fila')
+    notice = get('GET', url + '/' + notice_id)
     if ((notice.get('id'), notice.get('channel_id'), notice.get('author', {}).get('id')) !=
-            (DEC23_EVENING_NOTICE, THREAD, '1496296175014252634')
+            (notice_id, THREAD, '1496296175014252634')
             or f'(job_id: {JOB})' not in notice.get('content', '')
-            or 'A atualização das 21h02 ficou na fila' not in notice['content']):
-        raise ValueError('Original scheduled deferral notice not verified')
-    messages = get('GET', url + '?limit=100&after=' + DEC23_EVENING_NOTICE)
+            or expected_notice not in notice['content']):
+        raise ValueError('Original scheduled gate notice not verified')
+    messages = get('GET', url + '?limit=100&after=' + notice_id)
     if not isinstance(messages, list) or len(messages) == 100:
-        raise ValueError('Evening source-thread reconciliation incomplete; no POST')
+        raise ValueError('Source-thread reconciliation incomplete; no POST')
     header = payload['content'].splitlines()[0]
     matches = []
     for message in messages:
         if (message.get('channel_id'), message.get('author', {}).get('id')) != (THREAD, '1496296175014252634'):
             continue
         content = message.get('content', '')
-        if (message.get('nonce') == DEC23_EVENING_KEY or header in content
-                or re.search(r'23/12\b[^\n]{0,36}\b21[h:]02\b', content, re.I)):
+        if (message.get('nonce') == key or header in content
+                or re.search(re.escape(slot_label) + r'\b[^\n]{0,36}\b21[h:]02\b', content, re.I)):
             if content != payload['content'] or not str(message.get('id', '')).isdigit():
-                raise ValueError('Existing evening report candidate differs; no POST')
+                raise ValueError('Existing same-slot report candidate differs; no POST')
             matches.append(message['id'])
     if len(matches) > 1:
-        raise ValueError('More than one evening report; no POST')
+        raise ValueError('More than one same-slot report; no POST')
     return matches[0] if matches else None
 
 
@@ -836,8 +947,8 @@ def resume(job, *, base=BASE, reader=read_workbook, transport=None, verify_only=
             raise ValueError('Delivery is not the exact frozen business report for this occurrence')
         if verify_only and not state.get('message_id'):
             raise ValueError('No accepted business report to GET-verify')
-        if key == DEC23_EVENING_KEY and not state.get('message_id'):
-            match = reconcile_evening_delivery(state['payload'])
+        if key in SEPARATE_FINANCE_DELIVERY and not state.get('message_id'):
+            match = reconcile_evening_delivery(state['payload'], key=key)
             if match:
                 state['message_id'] = match
                 atomic(path, state)
@@ -873,9 +984,11 @@ def resume(job, *, base=BASE, reader=read_workbook, transport=None, verify_only=
                 'contract_hash': ACTIVE_OCCURRENCES[key][1] if key in ACTIVE_OCCURRENCES else CURRENT_HASH if key == CURRENT_KEY else HASH}}
 
 
-def observation(job, *, base=BASE):
+def observation(job, *, base=BASE, only_key=None):
     try:
         for key, (run, _) in reversed(list(RECOVERIES.items())):
+            if key != only_key and (only_key is not None or key == DEC21_KEY):
+                continue
             if not scope(job, key=key):
                 continue
             if not (base / run / 'financial-delivery.json').exists():

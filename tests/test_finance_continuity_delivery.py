@@ -12,6 +12,44 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec21_recovery_uses_exact_notice_and_separate_observer(self):
+        from unittest.mock import Mock
+        supervisor = import_module('mgs_automation_supervisor')
+        key, slot = m.DEC21_KEY, m.DEC21_SLOT
+        notice = {'id': m.DEC21_NOTICE, 'channel_id': m.THREAD, 'author': {'id': '1496296175014252634'},
+                  'content': f'Você precisa autenticar a Meta no Chrome do PC1.\n(job_id: {m.JOB})'}
+        text = 'Atualização de 21/12 às 21h02 recuperada\nrelatório exato'
+        own = notice | {'id': '123', 'content': text}
+        newer = notice | {'id': '124', 'content': text.replace('21/12', '23/12')}
+
+        def reconcile(items):
+            return m.reconcile_evening_delivery({'content': text}, key=key, get=lambda _, url: (
+                notice if url.endswith('/' + m.DEC21_NOTICE) else items))
+
+        self.assertIsNone(reconcile([newer]))
+        self.assertEqual(reconcile([newer, own]), '123')
+        with self.assertRaises(ValueError):
+            reconcile([own | {'content': text + ' divergente'}])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with patch.object(m, 'RECOVERIES', {key: (root, 'snapshot.json')}), patch.object(m, 'scope', return_value=True):
+                (root / 'financial-delivery.json').write_text('{}')
+                (root / 'recovery-financial-validation.json').write_text(json.dumps({'validated_metrics_at': '2026-12-24T01:24:32-05:00'}))
+                source = {'scheduled_at': slot, 'origin_thread_id': m.THREAD, 'thread_id': m.THREAD, 'contract_hash': m.DEC22_HASH}
+                evidence = {'status': 'OK', 'verified': True, 'source': source, 'target': m.DEC21_SOURCE, 'operation': key,
+                            'slot': slot, 'original_notice_id': m.DEC21_NOTICE, 'message_id': '123', 'receipt': 'fixture'}
+                job = {'last_run_at': '2026-12-23T21:05:00-05:00'}
+                with patch.object(m, 'resume', return_value=evidence) as resume:
+                    self.assertIsNone(m.observation(job))
+                    self.assertEqual(m.observation(job, only_key=key), evidence)
+                    self.assertEqual(resume.call_args.kwargs['verify_only'], True)
+                self.assertTrue(supervisor.completion_scope_matches(source, evidence, operation=key))
+                self.assertFalse(supervisor.completion_scope_matches(source, evidence | {'target': m.DEC23_EVENING_SOURCE}, operation=key))
+                transport = Mock()
+                supervisor.notify_result(None, {'key': key, 'state': 'completed_validated', 'source': json.dumps(source),
+                                                'evidence': json.dumps(evidence)}, 'no duplicate', transport)
+                transport.assert_not_called()
+
     def test_evening_reconciles_deferred_notice_but_never_accepts_another_slot(self):
         notice = {'id': m.DEC23_EVENING_NOTICE, 'channel_id': m.THREAD,
                   'author': {'id': '1496296175014252634'},
