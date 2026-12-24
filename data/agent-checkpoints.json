@@ -8116,6 +8116,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-EGGBEV-DIRECT03-1585661016941928539",
+      "next_step": "Ares mantém execução única. Zeus deve concluir rota de publicação isolada, validar QA/retomada e reconciliar a trava pelo procedimento canônico sem usar credencial Direct no BOT, reabrir cancelado ou alterar quiz. Só ativar após início expresso na origem. Sem retry cego ou prazo prometido.",
+      "objective": "Recuperar a rota Direto da Eggbev 03 para o pedido único eggbev-direct-1585646022691127400 (1x306 e 5x440, US$50/dia por cópia); Ares único writer Meta",
+      "source": "discord:1185714635991679006/1585651259707494460/1585661016941928539; discord:1185714635991679006/1580936751915077752/1585646022691127400; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/source-readback.json",
+      "state": "system user e duas fontes verificados ao vivo: 6 cópias pretendidas/24 slots; quiz real, page, pixel e evento verificados; otimização difere por fonte. nada criado/agendado. direto plan_only. bot 310–314 cancelado com replay vedado; lease recovery_pending, seis posts históricos incertos e conferência atual bot recusada (190/460); não soltar lease como qa. não há início aprovado para este pedido.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-24T14:17:12+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
       "next_step": "Aprovação documental confirmada por Rodolfo: mesmo fluxo de SMS informativo com consentimento e mesmo remetente, sem gate documental pendente. API e recebimento validados no teste do titular. Ajustes de destino no painel valem apenas para solicitações novas; CTA preservado. Rodolfo mantém a tratativa com a SimpleTexting. Sem ampliação para Account Alerts, marketing ou campanhas.",
       "objective": "Operar SMS Eggbev com texto, URL do artigo, atraso, remetente e analytics no painel",
@@ -11320,12 +11330,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1585650685385637960",
-      "next_step": "Acompanhar o writer canônico sem concorrência ou retomar somente se a faixa ficar livre. Auditar as 7 fontes e publicar apenas o mapa das 3 restantes após as provas permanentes.",
+      "next_step": "Ares na thread original: conferir se o saldo já foi publicado; entregar somente o mapa das 3 imagens remanescentes a partir de final-delivery-pending.json e fechar com 7/7, link final e ressalvas verificadas. Não reexecutar mídia ou republicar os 4 nomes já entregues.",
       "objective": "Tratar, renomear e arquivar 7 imagens SHEIN_US_EN em IMG/NICOLAS - Exclusivos.",
-      "source": "data/ares/creative-ops/30tb-archive/intake-human-1585650685385637960/execution-plan.json",
-      "state": "4/7 entregues e auditadas, originais permanentes pelos mesmos ids; mapa parcial publicado e relido na mensagem 1585659256508645498. as 3 restantes pertencem ao batch bd735a7594eed0ea6ce7d4a3b7350237, descoberto pelo executor canônico do mesmo request.",
+      "source": "data/ares/creative-ops/30tb-archive/intake-human-1585650685385637960/final-audit.json",
+      "state": "7/7 nomes e destinos auditados; raws nativos preservados pelos mesmos ids fora do staging, estoque raw e clean verificado, reservas intactas, request canônico completo. 4 nomes publicados e relidos em 1585659256508645498; 3 já arquivados constam no saldo de entrega humana. sem saldo de execução ou write de campanha.",
       "thread_id": "1585650685385637960",
-      "updated_at": "2026-12-24T14:03:58+00:00"
+      "updated_at": "2026-12-24T14:16:00+00:00"
     },
     {
       "agent": "ares",
@@ -16629,5 +16639,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:07:34+00:00"
+  "updated_at": "2026-12-24T14:17:12+00:00"
 }
