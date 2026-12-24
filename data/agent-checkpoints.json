@@ -1563,12 +1563,12 @@
     {
       "agent": "ares",
       "id": "ARES-EGGBEV03-C212-1571894746719330377",
-      "next_step": "Rodolfo resolver/revisar restricaodoFacebookuserAnaCunhaemaccountquality>ReviewFacebookprofile;aguardarretornoexplicito.Entaorevalidarelegibilidade,reconciliarseedintent/0children,preservarcreative1803556820866177e30novosvideossemreupload,fecharmedia-derivedbijectionQA/canonicalregistry econtinuarmissing-onlysameEngine/mesmoOK. Nenhuma ampliacaopermissao/identidade/appfallback. Criacaoaindaincompleta.",
-      "objective": "Concluir o mesmo lote310-314 em03 sem recriar310/311;preservar aprovacao/bytes/horarios/IDs",
-      "source": "data/ares/meta-ads/requests/eggbev03-c212-replacement-1571894746719330377.json;data/ares/meta-ads/audit/eggbev/same-account/eggbev03-c212-replacement-1571894746719330377/execution/foreground-state.json;data/ares/meta-ads/audit/eggbev/same-account/eggbev03-c212-replacement-1571894746719330377/execution/restriction-final-readback.json",
-      "state": "waiting_owner_facebook_profile_restriction:anacunha facebook-userrestrita16nov naui+api368/1404163.03account_status1/disable_reason0.310/311paused3500cada/0ads completos;312-314naocriadas. main1299/anauserruntime/cacheintegrados.30oldvideoids ausentesna711library;15assets/30variants mesmosbytesrestagedreadyassociated,tempregistry/receipt. newcreative1803556820866177pagejson-agtcanonicalutmconfirmados;seed1rejected368noid;newderivedvideoidqapendente. original5ff905/11dec e oldids/reservas mantidos. semappeal/bypass/novopostretry.",
+      "next_step": "Não retomar este pedido. Para liberar coordenação compartilhada, reconciliar por leitura o estado exato dos objetos existentes com identidade aprovada, sem criar/alterar/excluir e sem usar outra estratégia como fallback; completar somente a transição de coordenação com o fence preservado.",
+      "objective": "Preservar auditoria do lote BOT 310–314 da Eggbev Conta 03 (fonte 212), sem retomar ou modificar os objetos existentes.",
+      "source": "discord:1185714635991679006/1565032671669919827/1571894746719330377; discord:1185714635991679006/1580936751915077752/1585646022691127400; data/ares/meta-ads/engine-v3/state/operator-suspensions/eggbev03-c212-replacement-1571894746719330377-1481815942722118.json",
+      "state": "cancelled_by_operator conforme 1585646022691127400; recuperador impedido de executar pelo recibo de operator-suspensions. sem alterações meta, sem liberação de reservas. checkpoint e audit históricos preservados. último readback histórico: 310/311 paused, sem ads, 312–314 não criadas. tentativa fresca na identidade original negada (http 400 190/460), lease continua recovery_pending sem falsa conclusão ou soltura.",
       "thread_id": "1565032671669919827",
-      "updated_at": "2026-11-16T23:06:42+00:00"
+      "updated_at": "2026-12-24T13:20:51+00:00"
     },
     {
       "agent": "ares",
@@ -12860,22 +12860,32 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585026769281360065",
-      "next_step": "Reconciliar com autoridade própria a suspensão da recuperação 310–314, preservar objetos, IDs, histórico e bloqueio contra replay. Em rota Direct/quiz separada, verificar fonte, Page, pixel/evento, URL e UTMs, validar admissão de duplicação v3 da Conta 03, e ler/reconciliar resultado antes de declarar concluído. Não pedir novo aval comercial ou refazer pedidos. Se o início tiver vencido sem writes, obter novo horário explícito.",
-      "objective": "Eggbev Conta 03 1481815942722118 G006 US-CC-EN tráfego direto via quiz: pedido de Nicolas para 1 cópia(s) da fonte 306, US$45 por cópia, início 22/12/2026 15h30 America/New_York.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585026769281360065; discord:1185714635991679006/1580936751915077752/1585643317843206206; discord:1185714635991679006/1580936751915077752/1585644116950253671; context/routes.md; docs/ares-eggbev-direct-engine.md",
-      "state": "rodolfo 1585644116950253671 mandou concluir os dois pedidos de nicolas nesta origem; 310–314 é pedido independente de rodolfo em outra thread e não foi alterado. a conta 03 segue com leitura bloqueada pela recuperação anterior e o executor direct só planeja; sem reserva, agendamento ou writes meta. horário original vencido sem write; não inferir nova ativação a partir de concluir agora.",
+      "next_step": "Não retomar. O pedido independente do Rodolfo que o substitui é eggbev-direct-1585646022691127400; não herdar orçamento ou início.",
+      "objective": "Pedido original de Nicolas: fonte 306, 1 cópia(s) a US$45, 22/12/2026 às 15h30 ET, Eggbev Direto Conta 03.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585026769281360065; discord:1185714635991679006/1580936751915077752/1585646022691127400",
+      "state": "cancelled_by_operator conforme 1585646022691127400, com recibo no fence do engine e bloqueio de replay validado. sem manifest, reserva, audit de execução ou ids meta para este pedido. não alterar o histórico.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T13:04:28+00:00"
+      "updated_at": "2026-12-24T13:20:51+00:00"
     },
     {
       "agent": "ares",
       "id": "eggbev-direct-1585641056538722365",
-      "next_step": "Reconciliar com autoridade própria a suspensão da recuperação 310–314, preservar objetos, IDs, histórico e bloqueio contra replay. Em rota Direct/quiz separada, verificar fonte, Page, pixel/evento, URL e UTMs, validar admissão de duplicação v3 da Conta 03, e ler/reconciliar resultado antes de declarar concluído. Não pedir novo aval comercial ou refazer pedidos. Se o início tiver vencido sem writes, obter novo horário explícito.",
-      "objective": "Eggbev Conta 03 1481815942722118 G006 US-CC-EN tráfego direto via quiz: pedido de Nicolas para 5 cópia(s) da fonte 440, US$55 por cópia, início 24/12/2026 12h30 America/New_York.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585641056538722365; discord:1185714635991679006/1580936751915077752/1585643317843206206; discord:1185714635991679006/1580936751915077752/1585644116950253671; context/routes.md; docs/ares-eggbev-direct-engine.md",
-      "state": "rodolfo 1585644116950253671 mandou concluir os dois pedidos de nicolas nesta origem; 310–314 é pedido independente de rodolfo em outra thread e não foi alterado. a conta 03 segue com leitura bloqueada pela recuperação anterior e o executor direct só planeja; sem reserva, agendamento ou writes meta. horário original ainda futuro na checagem; preservar e verificar relógio antes de executar.",
+      "next_step": "Não retomar. O pedido independente do Rodolfo que o substitui é eggbev-direct-1585646022691127400; não herdar orçamento ou início.",
+      "objective": "Pedido original de Nicolas: fonte 440, 5 cópia(s) a US$55, 24/12/2026 às 12h30 ET, Eggbev Direto Conta 03.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585641056538722365; discord:1185714635991679006/1580936751915077752/1585646022691127400",
+      "state": "cancelled_by_operator conforme 1585646022691127400, com recibo no fence do engine e bloqueio de replay validado. sem manifest, reserva, audit de execução ou ids meta para este pedido. não alterar o histórico.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T13:04:28+00:00"
+      "updated_at": "2026-12-24T13:20:51+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "eggbev-direct-1585646022691127400",
+      "next_step": "Confirmar IDs exatos de fontes Direct/quiz e verificar estratégia ao vivo; não usar a 306 encontrada em BOT como fonte Direct. Reconciliar coordenação anterior com leitura autorizada e fence intacto, implementar/testar modalidade de duplicação Direct separada sem ampliar acesso nem alterar BOT. Resolver início conforme contrato confirmado ou solicitar horário explícito se for material. Fazer dry-run, write autorizado, readback e SB somente após gates aprovados; manter mesmo request.",
+      "objective": "Pedido novo do Rodolfo: Eggbev Conta 03 (tráfego direto via quiz), duplicar 306 uma vez e 440 cinco vezes, US$50 por cópia, total US$300 diários. Não declarou horário explícito novo.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; context/routes.md; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/audit/eggbev/cross-account/eggbev03-cross-account-1571623835822858352/uncertain-seed-followup-readback.json",
+      "state": "pedido humano autenticado, conta escopada. dois pedidos originais de nicolas e predecessor bot cancelados localmente (replay bloqueado). lease da conta 03 ainda bloqueia sua leitura: a meta invalidou a sessão da identidade original do bot na tentativa de readback, http 400 code 190/460. rota direct instalada só aceita planejamento do zero. auditoria encontrou 306 da mesma conta ligada a bot/messenger; não prova a identidade da fonte direct. 440 ainda não confirmada ao vivo. zero writes meta, sem agendamento, reservas ou manifesto executivo.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-24T13:20:51+00:00"
     },
     {
       "agent": "ares",
@@ -16599,5 +16609,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:11:00+00:00"
+  "updated_at": "2026-12-24T13:20:51+00:00"
 }

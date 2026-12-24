@@ -1792,6 +1792,22 @@
         "runtime_changed": false,
         "status": "authority_active_runtime_pending"
       },
+      "duplicate_orders_supersession_1585646022691127400": {
+        "account_id": "1481815942722118",
+        "authority_message_id": "1585646022691127400",
+        "checkpoint_id": "eggbev-direct-1585646022691127400",
+        "status": "requests_cancelled_replay_fenced_lease_unreleased",
+        "cancelled_request_ids": [
+          "eggbev-direct-1585026769281360065",
+          "eggbev-direct-1585641056538722365",
+          "eggbev03-c212-replacement-1571894746719330377"
+        ],
+        "receipts_dir": "data/ares/meta-ads/engine-v3/state/operator-suspensions",
+        "source_thread_id": "1580936751915077752",
+        "meta_writes": 0,
+        "runtime_changed": false,
+        "lease_released": false
+      },
       "duplication_preparation_authority_1585294110615666690": {
         "account_id": "1481815942722118",
         "authority_message_id": "1585294110615666690",
