@@ -13789,6 +13789,16 @@
     },
     {
       "agent": "zeus",
+      "id": "meta-manual-payments-digital-trust-20261224T0802",
+      "next_step": "Retomar a mesma ocorrência após cooldown pelo supervisor existente, sem outro cron nem troca de credencial. Confirmar claim original encerrado, contrato original intacto, nenhum escritor anterior e a aba live contra a baseline; se houver rodada mais nova, não sobrescrever nem atribuir seus horários a este slot. O GET Meta /me falhou antes do funding e de toda escrita Sheets. Fazer uma única verificação de admissão GET /me pela identidade original após cooldown, preservando código, Retry-After e X-App-Usage sanitizados; se ainda limitado, preservar a etapa e aplicar backoff maior, sem lotes Graph. Após admissão, executar as etapas faltantes do mesmo contrato em sequência, com recibos e readback, só IDs ativos. Antes de H/D exigir a lease e a janela do mesmo Chrome. Não reclassificar isso como autenticação sem desafio visual. D atual ainda não foi coletado: derivar pendências do pending_ui da coleta nova, não do slot anterior. Não usar scripts de recovery de 23/12 fixados em outros slots. Sem pagamento, billing, credencial, views, nova agenda, replay cego ou aviso duplicado da primeira falha.",
+      "objective": "Atualização financeira recorrente Digital Trust — ocorrência 24/12 às 08h02 ET",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T0802/rate-limit-financial-validation.json",
+      "state": "parada antes do funding por limite de chamadas da aplicação meta; planilha preservada e retomada em fila.",
+      "thread_id": "1563926766286803004",
+      "updated_at": "2026-12-24T13:11:00+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "meta-manual-payments-manual-1579207862499155989",
       "next_step": "Preservar a recorrência na aba ativa; aguardar apenas o próximo ciclo normal. Sem redescoberta automatizada.",
       "objective": "Conferir todas as contas Meta nas duas abas e identificar responsáveis pelas linhas",
@@ -16589,5 +16599,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:04:33+00:00"
+  "updated_at": "2026-12-24T13:11:00+00:00"
 }
