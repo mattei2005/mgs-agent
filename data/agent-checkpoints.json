@@ -2836,9 +2836,9 @@
       "next_step": "Retomar somente o saldo do mesmo request pelo monitor/claim/complete, nunca repetir tratamento concluído. Para o movimento já reconhecido no destino, reconciliar somente recibo e prova nativa; não repetir PATCH, não alterar ACL. Auditar os destinos permanentes e publicar apenas o mapa faltante na thread original.",
       "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
       "source": "data/ares/creative-ops/executions/intake-1582840983060742186/cron-reuploads-canonical-progress.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/batch-audit-after-complete.json",
-      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 36/86 reenvios com complete canônico, 50 sem complete. 28 com auditoria independente integral; 8 dos completos ainda sem recibo nativo registrado (8 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
+      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 40/86 reenvios com complete canônico, 46 sem complete. 36 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T02:46:34+00:00"
+      "updated_at": "2026-12-24T02:53:46+00:00"
     },
     {
       "agent": "ares",
@@ -15489,6 +15489,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1585489441945026664",
+      "next_step": "Com confirmação humana na thread da Conta 08 referenciando o pedido original, autenticar a nova origem e reconciliar o vínculo e o horário antes da admissão; não reutilizar a origem Conta 02 como autoridade de write.",
+      "objective": "Duplicar C245 em 13 campanhas da Yolokfx Conta 08 G006, USD 35/campanha, COCAP USD 0,90, 24/12/2026 00:00 ET",
+      "source": "discord:1558134300325716050:1585489441945026664",
+      "state": "aguardando confirmação na origem autorizada: as duas mensagens autenticadas foram preservadas com 13 grupos e 26 nomes únicos. thread de origem exclusiva da conta 02; conta 08 vinculada à thread 1570857869790945455. sem upload meta, fila ou criação por este pedido.",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-24T02:51:58+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -16529,5 +16539,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T02:46:34+00:00"
+  "updated_at": "2026-12-24T02:53:46+00:00"
 }
