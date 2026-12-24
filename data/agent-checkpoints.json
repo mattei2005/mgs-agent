@@ -8126,6 +8126,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-EGGBEV-SMS-ACL-1585726292752597044",
+      "next_step": "Publicar e verificar REPORT-INFRA e registrar a permissão no log",
+      "objective": "Restringir nicolas no WordPress Eggbev ao painel SMS da Quiz",
+      "source": "discord:1585725556719231009:1585726292752597044",
+      "state": "producao_validada_auditoria_em_curso",
+      "thread_id": "1585725556719231009",
+      "updated_at": "2026-12-24T18:37:25+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-TEST-PANEL-1582408591787294783",
       "next_step": "Aprovação documental confirmada por Rodolfo: mesmo fluxo de SMS informativo com consentimento e mesmo remetente, sem gate documental pendente. API e recebimento validados no teste do titular. Ajustes de destino no painel valem apenas para solicitações novas; CTA preservado. Rodolfo mantém a tratativa com a SimpleTexting. Sem ampliação para Account Alerts, marketing ou campanhas.",
       "objective": "Operar SMS Eggbev com texto, URL do artigo, atraso, remetente e analytics no painel",
@@ -12910,12 +12920,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Não repetir o comando global de criação/ativação nem tocar na 444/445. Verificar a revisão efetiva dos dois anúncios ativados da 445 quando solicitado. Se Rodolfo instruir expandir o teste a outro ID, confirmar escopo, aplicar status-only sob locks, preservar IDs/budget e checar após o intervalo, sem ignorar erros de outra classe. 441/442/443/446 não abrangidas pelo teste de 445.",
-      "objective": "Eggbev Direto Conta 03: 441–446 criadas a US$50/dia por cópia; teste pontual de ativação de 445 autorizado em 1585721823012851804, conferência após um minuto.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585721823012851804; discord:1185714635991679006/1580936751915077752/1585722541287415899; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585721823012851804/status-test.json",
-      "state": "controle 444 ativado manualmente por rodolfo, por get campanha/conjunto/4 ads active efetivos e sem erros. teste 445: dois anúncios tinham 1870083 hard_error/with_issues antes. ativados só conjunto/quatro ads e campanha 445 por system user; após 66,4 s, 13h15:58 et, campanha e conjunto active, dois ads efetivos active e os dois que tinham erro pending_review, todos configurados active, sem 1870083. nenhum ad novo, nenhum id/budget/creative alterado. demais campanhas não alteradas nesta rodada. não confundir desaparecimento após ativação em 444/445 com garantia da causa ou com autorização de aplicar a 443/446. ativação global anterior dependia de qa; sublote manual/status-only não pertence ao seu diário de ativação.",
+      "next_step": "Execução única fará novo readback da árvore sob os locks, preservará configurações e ativará somente os pais elegíveis na janela aprovada. Conferir por GET a saída do scheduler; se parcial ou bloqueada preservar IDs/recibos e não mover o horário ou repetir POST às cegas.",
+      "objective": "Eggbev Direto Conta 03: ativar somente os pais 441–446 à meia-noite de 25/12/2026 America/New_York, conforme Rodolfo 1585725260337254552. Este horário supersede início imediato anterior.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585725260337254552; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585725260337254552/schedule-readback.json",
+      "state": "get real confirmou seis campanhas paused (us$50/dia cada), seis conjuntos e 24 anúncios configurados active, sem issues, depois da preparação manual. o erro 1870083 deixou de aparecer mantendo os pais pausados; não inferir causa. programação única determinística f10e2d7b92fa habilitada e conferida com entrega na thread, sem catch-up. preparação técnica às 23h58 et; relógio protege o status até 00h00 est e não libera fora da janela. dry/preflight real e negativas de horário passaram, sem write meta. 446 já consta com nome credit card/sms; o agendamento congela os ids e a configuração atual sem revertê-la.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T18:16:14+00:00"
+      "updated_at": "2026-12-24T18:33:53+00:00"
     },
     {
       "agent": "ares",
@@ -16661,5 +16671,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T18:16:14+00:00"
+  "updated_at": "2026-12-24T18:37:25+00:00"
 }
