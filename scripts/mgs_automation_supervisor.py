@@ -16,7 +16,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
-from mgs_finance_continuity import DEC22_KEY, DEC22_SOURCE, DEC22_HASH, DEC22_SLOT, DEC22_NOTICE, THREAD as FINANCE_THREAD
+from mgs_finance_continuity import ACTIVE_OCCURRENCES, active_source_matches
 import mgs_dr_recovery_continuity as dr_recovery
 import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
@@ -61,11 +61,11 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
-    if operation==DEC22_KEY:
-        return bool((source.get('scheduled_at'), source.get('origin_thread_id'), source.get('contract_hash')) == (DEC22_SLOT, FINANCE_THREAD, DEC22_HASH)
-                    and (observation.get('operation'), observation.get('slot'), observation.get('target'), observation.get('original_notice_id')) ==
-                        (DEC22_KEY, DEC22_SLOT, DEC22_SOURCE, DEC22_NOTICE)
-                    and str(observation.get('message_id', '')).isdigit() and observation['message_id']!=DEC22_NOTICE)
+    if operation in ACTIVE_OCCURRENCES:
+        target, _, slot, notice = ACTIVE_OCCURRENCES[operation]
+        return bool(active_source_matches(operation, observation.get('target'), source)
+                    and (observation.get('operation'), observation.get('slot'), observation.get('original_notice_id')) == (operation, slot, notice)
+                    and str(observation.get('message_id', '')).isdigit() and observation['message_id']!=notice)
     if operation==sms_revenue.KEY or (alert_id or source.get('alert_id'))==sms_revenue.ALERT:
         return sms_revenue.matches(source,observation,operation=operation,alert_id=alert_id)
     if operation==CPV13_RECOVERY:
@@ -276,7 +276,7 @@ def collect(base=BASE,profiles=PROFILES):
                 from mgs_finance_continuity import observation as finance_observation
                 recovered=finance_observation(j,base=base)
                 if recovered is not None:
-                    if recovered['target'] != DEC22_SOURCE:
+                    if recovered.get('operation') not in ACTIVE_OCCURRENCES:
                         observations[key]=recovered
                     observations[recovered['target']]=recovered
             if profile=='zeus' and j['id']=='62dfebef142b':
@@ -621,7 +621,7 @@ def run_worker(row,mode,base=BASE,timeout=900):
     if row['key'] in RECOVERIES and mode in ('resume_safe','reconcile_first','verify_only'):
         if (base/RECOVERIES[row['key']][0]/'recovery-financial-validation.json').exists():
             source=json.loads(row['source'])
-            if row['key']==DEC22_KEY and (row['source_key'],source.get('contract_hash'),source.get('scheduled_at'),source.get('origin_thread_id'))!=(DEC22_SOURCE,DEC22_HASH,DEC22_SLOT,FINANCE_THREAD):
+            if row['key'] in ACTIVE_OCCURRENCES and not active_source_matches(row['key'],row['source_key'],source):
                 raise ScopeBlocked('Exact financial occurrence scope mismatch')
             jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
             matches=[j for j in jobs if j['id']==source.get('job_id')]

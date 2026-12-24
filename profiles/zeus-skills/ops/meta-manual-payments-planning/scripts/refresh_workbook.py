@@ -25,13 +25,17 @@ def save(path,data):
  path.parent.mkdir(parents=True,exist_ok=True);tmp=path.with_suffix(path.suffix+'.next');tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2));os.chmod(tmp,0o600);os.replace(tmp,path)
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true');p.add_argument('--allow-history-pending',action='store_true',help='Publish independently verified C/G/I/J while preserving unverified historical D');p.add_argument('--resume-dec22-final',action='store_true',help='Only G/I differences for the supervised 22/12 21:02 recovery');args=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('--apply',action='store_true');p.add_argument('--allow-history-pending',action='store_true',help='Publish independently verified C/G/I/J while preserving unverified historical D');resume=p.add_mutually_exclusive_group();resume.add_argument('--resume-dec22-final',action='store_true',help='Only G/I differences for the supervised 22/12 21:02 recovery');resume.add_argument('--resume-dec23-final',action='store_true',help='Only G/I differences for the supervised 23/12 14:02 recovery');args=p.parse_args()
  contract=json.loads((HOME/'digital-trust-workbook-contract.json').read_text());ledger=json.loads((HOME/'pc1-card-ledger.json').read_text());g.load_env()
- from mgs_finance_continuity import dec22_credit_proof, matches_non_card_event, require_dec22_owner
+ from mgs_finance_continuity import (ACTIVE_OCCURRENCES, DEC22_KEY, DEC23_KEY, DEC23_RUN, dec22_credit_proof,
+  dec23_reconciled_inputs, matches_non_card_event, require_active_owner, read_workbook, validate)
  credit=dec22_credit_proof(contract);excluded=[]
- if args.resume_dec22_final:
+ operation=DEC23_KEY if args.resume_dec23_final else DEC22_KEY if args.resume_dec22_final else None
+ pointer=ROOT/DEC23_RUN/'recovery-write-pointer.json'
+ if operation:
+  if operation==DEC23_KEY:_,_,credit=dec23_reconciled_inputs(ROOT,contract)
   assert not args.allow_history_pending and credit,'missing_exact_exclusion_or_disallowed_partial'
-  require_dec22_owner(ROOT,contract)
+  require_active_owner(ROOT,contract,key=operation)
  assert all(os.getenv(k)=='service_account'for k in ['ARES_DRIVE_AUTH_MODE','MGS_DRIVE_AUTH_PRIMARY','MGS_GOOGLE_SHEETS_AUTH_MODE','MGS_META_APP_ROLES_GOOGLE_AUTH_MODE'])
  sa=g.load_service_account();assert sa['project_id']=='mgs-core-prod'and sa['client_email']=='mgsagent@mgs-core-prod.iam.gserviceaccount.com';gt=g.service_account_access_token()
  def google(method,url,payload=None):
@@ -40,6 +44,19 @@ def main():
   return d
  sheet=contract['spreadsheet_id'];sid=contract['sheet_id'];bm=contract['business_id'];apiroot='https://sheets.googleapis.com/v4/spreadsheets/'+sheet;rng="'"+contract['sheet_title']+"'!A:J"
  gridurl=apiroot+'?includeGridData=true&ranges='+quote(rng,safe='')+'&fields=sheets(properties,basicFilter,bandedRanges,data(rowData(values(userEnteredValue,userEnteredFormat,note))))'
+ if operation==DEC23_KEY and pointer.exists():
+  with (HOME/'writer.lock').open('a') as lock:
+   fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+   require_active_owner(ROOT,contract,key=operation)
+   state=json.loads(pointer.read_text());run=Path(state['metrics_dir']).resolve()
+   assert state['operation']==operation and run.parent==(ROOT/DEC23_RUN).parent and run.is_dir(),'recovery_pointer_scope_mismatch'
+   intent=json.loads((run/'resume-write-intent.json').read_text());plan=json.loads((run/'plan.json').read_text())
+   assert intent['operation']==operation and intent['scheduled_at']==ACTIVE_OCCURRENCES[operation][2] and plan['contract']==contract
+   assert google('GET',gridurl)==intent['expected'],'unreconciled_prior_write_no_replay'
+   if not (run/'receipt.json').exists():
+    assert args.apply,'read_only_no_receipt_creation'
+    save(run/'receipt.json',{'status':'updated_validated','accounts':len(plan['planned']),'collected_at':plan['collected_at'],'completed_at':datetime.now().astimezone().isoformat(),'pending_ui':plan['pending_ui'],'excluded_non_card_events':plan['excluded_non_card_events'],'resumed_operation':operation,'sheet_writes':len(intent['targets']),'meta_writes':0,'payment_actions':0,'full_grid_exact_readback':True,'prior_write_reconciled_without_replay':True})
+   print(json.dumps({'status':'updated_validated','run_dir':str(run),'accounts':len(plan['planned']),'pending_ui':plan['pending_ui'],'this_attempt_sheet_writes':0}));return 0
  before=google('GET',gridurl);rows=before['sheets'][0]['data'][0]['rowData'];assert before['sheets'][0]['properties']['sheetId']==sid
  headers=[c.get('userEnteredValue',{}).get('stringValue','')for c in rows[0]['values']]
  def column(prefix):
@@ -124,20 +141,27 @@ def main():
  if not args.apply:
   print(json.dumps({'status':'dry_run_pass','run_dir':str(run),'accounts':len(planned),'pending_ui_accounts':[],'sheet_writes':0},ensure_ascii=False));return 0
  with (HOME/'writer.lock').open('a')as lock:
-  if args.resume_dec22_final:require_dec22_owner(ROOT,contract)
-  fcntl.flock(lock,fcntl.LOCK_EX);assert google('GET',gridurl)==before,'concurrent_sheet_change'
+  if operation:require_active_owner(ROOT,contract,key=operation)
+  fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB if operation==DEC23_KEY else fcntl.LOCK_EX);assert google('GET',gridurl)==before,'concurrent_sheet_change'
+  if operation==DEC23_KEY:
+   assert not pointer.exists(),'recovery_intent_already_present'
+   preflight=read_workbook(contract,require_edit=True)
+   validate(ROOT,lambda _:preflight,key=DEC22_KEY)
+   save(run/'resume-full-preflight.json',preflight)
   expected=copy.deepcopy(before);erows=expected['sheets'][0]['data'][0]['rowData'];req=[]
-  if args.resume_dec22_final:assert (avgcol,balancecol,monthcol)==(6,8,9) and len(excluded)==1,'resume_scope_or_exact_event_missing'
+  if operation:assert (avgcol,balancecol,monthcol)==(6,8,9) and len(excluded)==1,'resume_scope_or_exact_event_missing'
   for p in planned:
    ri=p['row'];cells=erows[ri]['values']; default_value={'stringValue':p['default']}
-   if args.resume_dec22_final:
+   if operation:
     assert cells[2].get('userEnteredValue')==default_value and Decimal(str(cells[monthcol]['userEnteredValue']['numberValue']))==Decimal(p['month_spend']),'unexpected_C_or_J_delta_do_not_write'
    else:
     cells[2]['userEnteredValue']=default_value
     req.append({'updateCells':{'start':{'sheetId':sid,'rowIndex':ri,'columnIndex':2},'rows':[{'values':[cells[2]]}],'fields':'userEnteredValue'}})
    for col,key in financial:
-    if args.resume_dec22_final and (col==monthcol or Decimal(str(cells[col]['userEnteredValue']['numberValue']))==Decimal(p[key])):continue
-    cells[col]['userEnteredValue']={'numberValue':float(Decimal(p[key]))};oldnote=cells[col].get('note','')
+    oldnote=cells[col].get('note','')
+    same_period=operation!=DEC23_KEY or col!=avgcol or f"Média de {p['average_period']['since']} a {p['average_period']['until']}" in oldnote
+    if operation and (col==monthcol or (same_period and Decimal(str(cells[col]['userEnteredValue']['numberValue']))==Decimal(p[key]))):continue
+    cells[col]['userEnteredValue']={'numberValue':float(Decimal(p[key]))}
     note='Atualizado '+nowstamp+'. Fonte Meta Graph v26.0; moeda USD; conta '+p['id']+'; fuso '+p['timezone']+'. '
     if col==avgcol:note+='Média de '+p['average_period']['since']+' a '+p['average_period']['until']+' (3 dias completos, zeros incluídos), diário/agregado reconciliados.'
     elif col==balancecol:note+='Current balance; não é invoice vencida nem Amount you can pay now.'
@@ -147,21 +171,26 @@ def main():
     req.append({'updateCells':{'start':{'sheetId':sid,'rowIndex':ri,'columnIndex':col},'rows':[{'values':[cells[col]]}],'fields':'userEnteredValue,note'}})
   month_names=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];month_start=date.fromisoformat(contract['month_since']);month_label=month_names[month_start.month-1]+'/'+str(month_start.year)
   for col,_ in financial:
-   if args.resume_dec22_final:continue
+   if operation:continue
    header=erows[0]['values'][col];header['note']='Atualização automática 3x/dia America/New_York. Última coleta: '+nowstamp+'. Média: três dias completos anteriores, nos fusos das contas. Gasto mensal: '+month_label+', conforme contrato vigente; dia aberto parcial. Fonte Meta; nenhuma cobrança executada.'
    if col==monthcol:header['userEnteredValue']={'stringValue':'Total já gasto — '+month_label}
    req.append({'updateCells':{'start':{'sheetId':sid,'rowIndex':0,'columnIndex':col},'rows':[{'values':[header]}],'fields':'userEnteredValue,note'if col==monthcol else'note'}})
-  if args.resume_dec22_final:
-   require_dec22_owner(ROOT,contract)
-   save(run/'resume-write-intent.json',{'scheduled_at':'2026-12-22T21:02:00-05:00','before':before,'expected':expected,'targets':[r['updateCells']['start'] for r in req]})
+  if operation:
+   require_active_owner(ROOT,contract,key=operation)
+   save(run/'resume-write-intent.json',{'operation':operation,'scheduled_at':ACTIVE_OCCURRENCES[operation][2],'before':before,'expected':expected,'targets':[r['updateCells']['start'] for r in req]})
+   if operation==DEC23_KEY:
+    assert google('GET',gridurl)==before,'active_grid_changed_before_intent'
+    save(pointer,{'operation':operation,'metrics_dir':str(run)})
   if req:google('POST',apiroot+':batchUpdate',{'requests':req})
   after=google('GET',gridurl);assert after==expected,'sheet_full_readback_mismatch'
   status='updated_metrics_pending_card_history'if pending else'updated_validated'
-  save(run/'receipt.json',{'status':status,'accounts':len(planned),'collected_at':nowstamp,'completed_at':datetime.now().astimezone().isoformat(),'pending_ui':pending,'excluded_non_card_events':excluded,'resumed_dec22':args.resume_dec22_final,'sheet_writes':len(req),'meta_writes':0,'payment_actions':0,'full_grid_exact_readback':True})
-  if not args.resume_dec22_final:save(HOME/'last-refresh.json',{'status':status,'run_dir':str(run),'collected_at':nowstamp,'accounts':len(planned),'pending_ui':pending})
+  save(run/'receipt.json',{'status':status,'accounts':len(planned),'collected_at':nowstamp,'completed_at':datetime.now().astimezone().isoformat(),'pending_ui':pending,'excluded_non_card_events':excluded,'resumed_dec22':args.resume_dec22_final,'resumed_operation':operation,'sheet_writes':len(req),'meta_writes':0,'payment_actions':0,'full_grid_exact_readback':True})
+  if not operation:save(HOME/'last-refresh.json',{'status':status,'run_dir':str(run),'collected_at':nowstamp,'accounts':len(planned),'pending_ui':pending})
  print(json.dumps({'status':status,'accounts':len(planned),'run_dir':str(run),'meta_writes':0,'payments_executed':0,'snapshot_at':nowstamp,'pending_ui':pending},ensure_ascii=False));return 0
 
 if __name__=='__main__':
  try:sys.exit(main())
+ except requests.RequestException as exc:
+  print(json.dumps({'status':'blocked','error':'Meta/transport '+type(exc).__name__,'payments_executed':0}));sys.exit(2)
  except Exception as exc:
   print(json.dumps({'status':'blocked','error':str(exc)[:220],'payments_executed':0},ensure_ascii=False));sys.exit(2)

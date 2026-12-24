@@ -45,6 +45,17 @@ DEC22_QUEUE = Path('/root/.hermes/shared/automation-continuity')
 DEC22_NOTICE = '1585116935446597665'
 DEC22_GID = 794137639
 RECOVERIES[DEC22_KEY] = (DEC22_RUN, 'recovery-final-workbook.json')
+DEC23_KEY = 'be47aa1e56cd01056e0d454b'
+DEC23_SLOT = '2026-12-23T14:02:00-05:00'
+DEC23_HASH = DEC22_HASH
+DEC23_SOURCE = SOURCE + ':20261223T1402'
+DEC23_RUN = Path('reports/meta-manual-payments-runs/cron-20261223T1402')
+DEC23_NOTICE = '1585373135237287957'
+RECOVERIES[DEC23_KEY] = (DEC23_RUN, 'recovery-final-workbook.json')
+ACTIVE_OCCURRENCES = {
+    DEC22_KEY: (DEC22_SOURCE, DEC22_HASH, DEC22_SLOT, DEC22_NOTICE),
+    DEC23_KEY: (DEC23_SOURCE, DEC23_HASH, DEC23_SLOT, DEC23_NOTICE),
+}
 
 
 def load(path):
@@ -92,42 +103,62 @@ def matches_non_card_event(proof, business_id, account_id, event):
 
 
 def require_dec22_owner(base, contract):
+    return require_active_owner(base, contract, key=DEC22_KEY)
+
+
+def require_active_owner(base, contract, *, key):
     """Bind a recovery write to the actual live supervisor's one-shot session."""
+    source_key, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
     profile = Path('/root/.hermes/profiles/zeus')
     job = next(j for j in load(profile / 'cron/jobs.json')['jobs'] if j['id'] == JOB)
-    original = load(base / DEC22_RUN / 'contract-before.json')
+    original = load(base / RECOVERIES[key][0] / 'contract-before.json')
     core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
             'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
-    if not scope(job, key=DEC22_KEY) or any(contract[k] != original[k] for k in core):
+    if (not scope(job, key=key) or any(contract[k] != original[k] for k in core)
+            or (key == DEC23_KEY and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
         raise RuntimeError('Original finance contract or live claim changed')
     with sqlite3.connect(f'file:{DEC22_QUEUE}/queue.sqlite3?mode=ro', uri=True) as db:
         rows = list(db.execute('SELECT key, source_key, source, state, owner, lease_until FROM requests WHERE owner IS NOT NULL'))
+        if key == DEC23_KEY:
+            predecessor = db.execute('SELECT state, evidence FROM requests WHERE key=? AND source_key=?', (DEC22_KEY, DEC22_SOURCE)).fetchone()
+            if not predecessor or predecessor[0] != 'completed_validated':
+                raise RuntimeError('Predecessor still awaits independent verification; preserve its live workbook')
+            ev = json.loads(predecessor[1] or '{}')
+            if (ev.get('target'), ev.get('operation'), ev.get('slot'), ev.get('verified')) != (DEC22_SOURCE, DEC22_KEY, DEC22_SLOT, True):
+                raise RuntimeError('Predecessor exact-scope verification missing')
     related = [r for r in rows if json.loads(r[2]).get('job_id') == JOB or json.loads(r[2]).get('origin_thread_id') == THREAD]
     if len(related) != 1:
         raise RuntimeError('Competing or missing finance recovery owner')
-    key, source_key, serialized, state, owner, lease = related[0]
+    actual_key, actual_source_key, serialized, state, owner, lease = related[0]
     source = json.loads(serialized)
-    w = load(DEC22_QUEUE / 'runs' / DEC22_KEY / 'worker.json')
+    w = load(DEC22_QUEUE / 'runs' / key / 'worker.json')
     ps = Path('/proc', str(w['pid']), 'stat').read_text().rsplit(')', 1)[1].split()
     with sqlite3.connect(f'file:{profile}/state.db?mode=ro', uri=True) as db:
         sess = os.environ.get('HERMES_SESSION_ID', '')
         row = db.execute('SELECT source, started_at, ended_at FROM sessions WHERE id=?', (sess,)).fetchone()
-        msg = db.execute("SELECT instr(content,?) FROM messages WHERE session_id=? AND role='user' ORDER BY id LIMIT 1", (DEC22_KEY, sess)).fetchone()
-    if not (key == DEC22_KEY and source_key == DEC22_SOURCE and source['contract_hash'] == DEC22_HASH
-            and source['scheduled_at'] == DEC22_SLOT and source['origin_thread_id'] == THREAD and state == 'running' and lease > time.time()
+        msg = db.execute("SELECT instr(content,?), instr(content,'modo obrigatório resume_safe') FROM messages WHERE session_id=? AND role='user' ORDER BY id LIMIT 1", (key, sess)).fetchone()
+    if not (actual_key == key and actual_source_key == source_key and source['contract_hash'] == job_hash
+            and source['scheduled_at'] == slot and source['origin_thread_id'] == THREAD and state == 'running' and lease > time.time()
             and w['state'] == 'running' and ps[0] != 'Z' and ps[19] == w['start_ticks'] and owner == 'supervisor:' + ps[1]
-            and row and row[0] == 'oneshot' and row[2] is None and 0 <= row[1] - w['started'] < 30 and msg and msg[0]):
+            and row and row[0] == 'oneshot' and row[2] is None and 0 <= row[1] - w['started'] < 30 and msg and msg[0]
+            and (key != DEC23_KEY or msg[1])):
         raise RuntimeError('Finance recovery session does not own the exact occurrence')
     return job
 
 
 def scope(job, *, key=KEY):
-    expected_hash = {CURRENT_KEY: CURRENT_HASH, DEC22_KEY: DEC22_HASH}.get(key, HASH)
+    expected_hash = ACTIVE_OCCURRENCES[key][1] if key in ACTIVE_OCCURRENCES else CURRENT_HASH if key == CURRENT_KEY else HASH
     return (job.get('id') == JOB and job.get('enabled') is True
             and job.get('state') not in ('paused', 'completed')
             and not job.get('fire_claim') and native_contract_hash(job) == expected_hash
             and (key != CURRENT_KEY or
                  (job.get('last_dispatch') or {}).get('scheduled_at') == CURRENT_SLOT))
+
+
+def active_source_matches(key, source_key, source):
+    expected_source, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
+    return (source_key, source.get('contract_hash'), source.get('scheduled_at'), source.get('origin_thread_id')) == (
+        expected_source, job_hash, slot, THREAD)
 
 
 def authored(sheet):
@@ -149,7 +180,7 @@ def authored(sheet):
     return result
 
 
-def read_workbook(contract):
+def read_workbook(contract, *, require_edit=False):
     import mgs_google_workspace_auth as g
     import os
     g.load_env()
@@ -162,6 +193,13 @@ def read_workbook(contract):
             'mgsagent@mgs-core-prod.iam.gserviceaccount.com', 'mgs-core-prod'):
         raise ValueError('Google corporate identity mismatch')
     token = g.service_account_access_token()
+    if require_edit:
+        code, drive = g.api_json('GET', 'https://www.googleapis.com/drive/v3/files/'
+                                 + contract['spreadsheet_id'] + '?supportsAllDrives=true&fields=id,trashed,capabilities(canEdit)',
+                                 token, quota_project='mgs-core-prod')
+        if (code != 200 or drive.get('id') != contract['spreadsheet_id'] or drive.get('trashed')
+                or drive.get('capabilities', {}).get('canEdit') is not True):
+            raise ValueError('Drive file-level edit capability not verified: HTTP ' + str(code))
     code, book = g.api_json('GET', 'https://sheets.googleapis.com/v4/spreadsheets/'
                            + contract['spreadsheet_id'] + '?includeGridData=true',
                            token, quota_project='mgs-core-prod')
@@ -215,24 +253,77 @@ def account_rows(sheet):
     return result
 
 
+def dec23_reconciled_inputs(base, contract):
+    root = base / DEC23_RUN
+    checkpoint_path = DEC22_QUEUE / 'runs' / DEC23_KEY / 'resume-safe-reconciliation-attempt-16.json'
+    checkpoint = load(checkpoint_path)
+    gate = root / 'gate-financial-validation.json'
+    assert checkpoint['checkpoint_sha256'] == sha(gate)
+    assert checkpoint['live_evidence_sha256'] == sha(checkpoint['live_evidence'])
+    assert (checkpoint['operation_key'], checkpoint['source_key'], checkpoint['scheduled_at'],
+            checkpoint['contract_hash'], checkpoint['original_notice_id']) == (
+                DEC23_KEY, DEC23_SOURCE, DEC23_SLOT, DEC23_HASH, DEC23_NOTICE)
+    assert set(checkpoint['active_account_ids']) == set(contract['account_ids'])
+    assert set(checkpoint['H_exact_live_cross_slot_ids']) == set(contract['pay_now_account_ids'])
+    assert not checkpoint['pending_H_collection_ids'] and not checkpoint['pending_original_D_instrument_ids']
+    events = checkpoint['original_D_events_reconciled']
+    assert set(events) == {x['account_id'] for x in load(gate)['pending_ui']}
+    for aid, item in events.items():
+        assert aid in contract['account_ids'] and item['sheet_D_preserved']['exact']
+        files = item['evidence']
+        files = {files: item['evidence_sha256']} if isinstance(files, str) else files
+        assert files and all(Path(p).resolve().is_relative_to(DEC22_QUEUE / 'runs' / DEC22_KEY)
+                             and sha(p) == expected for p, expected in files.items())
+    credit = dec22_credit_proof(contract)
+    assert credit, 'exact credit evidence unavailable'
+    item = events[credit['account_id']]
+    event = item['original_event']
+    assert item['status'] == 'confirmed_non_card_advertising_credit'
+    assert (event['transaction_reference'], event['time'], event['currency'], Decimal(event['new_value_scalar'])) == (
+        credit['ref'], credit['event_time'], 'USD', Decimal(credit['amount_usd']) * 100)
+    assert all(item['status'] == 'paid_card_unique_match' and item['do_not_republish']
+               for aid, item in events.items() if aid != credit['account_id'])
+    return checkpoint, checkpoint_path, credit
+
+
 def seal_dec22(metrics_dir, structural_path, preflight_path, *, base=BASE, reader=read_workbook):
+    return seal_active(metrics_dir, structural_path, preflight_path, base=base, reader=reader, key=DEC22_KEY)
+
+
+def seal_active(metrics_dir, structural_path, preflight_path, *, base=BASE, reader=read_workbook, key):
     """Validate the remaining layers without recollecting H/D or replaying writes."""
-    root, state = base / DEC22_RUN, base / 'data/meta-manual-payments'
+    run, snapshot_name = RECOVERIES[key]
+    source, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
+    root, state = base / run, base / 'data/meta-manual-payments'
     contract = load(state / 'digital-trust-workbook-contract.json')
     metrics_dir = Path(metrics_dir).resolve()
     assert metrics_dir.parent == root.parent.resolve(), 'metrics path not canonical'
     structure = load(structural_path)
     plan, metrics = load(metrics_dir / 'plan.json'), load(metrics_dir / 'receipt.json')
     intent = load(metrics_dir / 'resume-write-intent.json')
-    checkpoint = load(DEC22_QUEUE / 'runs' / DEC22_KEY / 'resume-safe-attempt51-final-checkpoint.json')
-    assert checkpoint['operation_key'] == DEC22_KEY and checkpoint['scheduled_at'] == DEC22_SLOT
-    assert checkpoint['job_hash'] == DEC22_HASH and checkpoint['original_notice_id'] == DEC22_NOTICE
-    assert metrics['resumed_dec22'] and metrics['full_grid_exact_readback'] and not metrics['pending_ui']
+    checkpoint_path = DEC22_QUEUE / 'runs' / DEC22_KEY / 'resume-safe-attempt51-final-checkpoint.json'
+    card_events = {}
+    if key == DEC23_KEY:
+        checkpoint, checkpoint_path, credit = dec23_reconciled_inputs(base, contract)
+        assert metrics['resumed_operation'] == key and intent['operation'] == key
+        assert load(root / 'recovery-write-pointer.json')['metrics_dir'] == str(metrics_dir)
+        assert Path(preflight_path).resolve() == metrics_dir / 'resume-full-preflight.json'
+        h_expected = checkpoint['H_exact_live_cross_slot_ids']
+        card_events = checkpoint['original_D_events_reconciled']
+        d_published = []
+    else:
+        checkpoint = load(checkpoint_path)
+        assert checkpoint['operation_key'] == key and checkpoint['scheduled_at'] == slot
+        assert checkpoint['job_hash'] == job_hash and checkpoint['original_notice_id'] == notice
+        assert metrics['resumed_dec22']
+        credit = dec22_credit_proof(contract)
+        h_expected = checkpoint['h_published_ids']
+        d_published = checkpoint['d_published_ids']
+    assert metrics['full_grid_exact_readback'] and not metrics['pending_ui'] and not plan['pending_ui']
     assert not metrics['meta_writes'] and not metrics['payment_actions'] and plan['contract'] == contract
-    credit = dec22_credit_proof(contract)
     assert credit and plan['excluded_non_card_events'] == metrics['excluded_non_card_events'] == [
         {'account_id': credit['account_id'], 'event_time': credit['event_time'], 'transaction_ref': credit['ref']}]
-    assert intent['scheduled_at'] == DEC22_SLOT and intent['before'] == plan['before']
+    assert intent['scheduled_at'] == slot and intent['before'] == plan['before']
     assert len(intent['targets']) == metrics['sheet_writes'] and all(
         t['sheetId'] == DEC22_GID and t['columnIndex'] in (6, 8) and t['rowIndex'] > 0 for t in intent['targets'])
     assert (structure['status'], structure['spreadsheet_id'], structure['sheet_id'], structure['business_id']) == (
@@ -244,7 +335,7 @@ def seal_dec22(metrics_dir, structural_path, preflight_path, *, base=BASE, reade
         return {s['properties']['sheetId']: s for s in book['sheets']}
     with (state / 'writer.lock').open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        require_dec22_owner(base, contract)
+        require_active_owner(base, contract, key=key)
         book = reader(contract)
         after = sheets(book)
         original = sheets(load(root / 'workbook-before.json'))
@@ -269,12 +360,19 @@ def seal_dec22(metrics_dir, structural_path, preflight_path, *, base=BASE, reade
         h = load(state / 'pc1-pay-now-ledger.json')
         gate = load(root / 'gate-financial-validation.json')
         original_blank = {r['account_id']: r for r in gate['historical_blank_d']}
-        assert h['run_dir'] == gate['h_run_dir']
+        if key == DEC22_KEY:
+            assert h['run_dir'] == gate['h_run_dir']
         h_ids = set(h['fresh_account_ids'])
-        assert h_ids == set(contract['pay_now_account_ids']) == set(checkpoint['h_published_ids'])
+        assert h_ids == set(contract['pay_now_account_ids']) == set(h_expected)
         d = load(state / 'pc1-card-ledger.json')['accounts']
         invoices = load(state / 'september-invoice-ledger.json')
         assert invoices['invoice_period'] == contract['invoice_current_period']
+        if key == DEC23_KEY:
+            assert (invoices['invoice_period'], invoices['unpaid_in_current_tab'], invoices['tab_total_usd']) == (
+                gate['invoice_period'], gate['invoice_pending'], gate['invoice_due_usd'])
+            assert all(d[aid]['read_at'] == e['sheet_D_preserved']['read_at'] and
+                       d[aid]['latest_card']['date'] == e['sheet_D_preserved']['published_date']
+                       for aid, e in card_events.items())
         def value(cell):
             return cell.get('userEnteredValue', {})
         def number(cell):
@@ -284,6 +382,10 @@ def seal_dec22(metrics_dir, structural_path, preflight_path, *, base=BASE, reade
             p = targets[aid]
             assert [value(cells[i]).get('stringValue') for i in (0, 1, 2)] == [p[k] for k in ('name', 'method', 'default')], ('A/B/C', aid)
             assert all(number(cells[col]) == Decimal(p[key]) for col, key in ((6, 'average_daily'), (8, 'balance'), (9, 'month_spend'))), ('G/I/J', aid)
+            if key == DEC23_KEY:
+                avg, month = p['average_period'], p['month_period']
+                assert f"Média de {avg['since']} a {avg['until']}" in cells[6]['note'], ('G period', aid)
+                assert f"Gasto de {month['since']} a {month['until']}" in cells[9]['note'], ('J period', aid)
             invoice = invoices['by_account'].get(aid)
             if invoice:
                 due = Decimal(invoice['due'])
@@ -307,21 +409,24 @@ def seal_dec22(metrics_dir, structural_path, preflight_path, *, base=BASE, reade
                 assert not card and aid in original_blank, ('new or unexplained D blank', aid)
                 blank.append({'account_id': aid, 'name': p['name'], 'status': original_blank[aid]['status']})
         assert d[credit['account_id']]['latest_card']['amount'] == credit['prior_card_preserved']['amount_usd']
-        snapshot = root / RECOVERIES[DEC22_KEY][1]
-        receipt = {'continuity_key': DEC22_KEY, 'source_key': DEC22_SOURCE, 'scheduled_at': DEC22_SLOT,
-                   'native_contract_hash': DEC22_HASH, 'business_refresh_complete': True, 'original_notice_id': DEC22_NOTICE,
+        snapshot = root / snapshot_name
+        receipt = {'continuity_key': key, 'source_key': source, 'scheduled_at': slot,
+                   'native_contract_hash': job_hash, 'business_refresh_complete': True, 'original_notice_id': notice,
                    'accounts': len(rows), 'fresh_metrics_count': len(targets), 'fresh_h_count': len(h_times), 'h_read_times': h_times,
                    'groups': structure['groups'], 'pending_ui': [], 'validated_metrics_at': metrics['collected_at'],
                    'average_periods': sorted({(p['average_period']['since'], p['average_period']['until']) for p in targets.values()}),
                    'month_periods': sorted({(p['month_period']['since'], p['month_period']['until']) for p in targets.values()}),
                    'invoices': {'period': invoices['invoice_period'], 'pending': invoices['unpaid_in_current_tab'], 'due_usd': invoices['tab_total_usd']},
-                   'historical_blank_d': sorted(blank, key=lambda item: item['account_id']), 'D_verified_published_ids': checkpoint['d_published_ids'],
+                   'historical_blank_d': sorted(blank, key=lambda item: item['account_id']), 'D_verified_published_ids': d_published,
                    'source_to_live_sheet_cgij_exact': True, 'invoice_source_to_live_sheet_ef_exact': True,
                    'h_source_to_live_sheet_and_note_exact': True, 'd_ledger_to_live_sheet_exact': True,
                    'h_original_collection_times_preserved': True, 'other_sheet_data_unchanged': True,
                    'payments_executed': 0, 'billing_changes': 0, 'meta_writes': 0, 'cron_changes': 0,
                    'metrics_receipt_sha256': sha(metrics_dir / 'receipt.json'), 'metrics_receipt': str(metrics_dir / 'receipt.json'),
                    'structural_receipt': str(structural_path), 'structural_receipt_sha256': sha(structural_path)}
+        if key == DEC23_KEY:
+            receipt.update(H_cross_slot_proofs_preserved=True, D_original_events_reconciled=sorted(card_events),
+                           reconciliation_checkpoint=str(checkpoint_path), reconciliation_checkpoint_sha256=sha(checkpoint_path))
         for path, data in ((snapshot, book), (root / 'recovery-financial-validation.json', receipt)):
             if path.exists():
                 assert load(path) == json.loads(json.dumps(data)), 'sealed finance evidence drift'
@@ -335,21 +440,30 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
     root = base / run
     receipt = load(root / 'recovery-financial-validation.json')
     contract = load(base / 'data/meta-manual-payments/digital-trust-workbook-contract.json')
-    accounts, h_count = ((len(contract['account_ids']), len(contract['pay_now_account_ids'])) if key == DEC22_KEY
+    accounts, h_count = ((len(contract['account_ids']), len(contract['pay_now_account_ids'])) if key in ACTIVE_OCCURRENCES
                          else (55, 40) if key == CURRENT_KEY else (47, 36))
     if (receipt['continuity_key'] != key or receipt['accounts'] != accounts
             or receipt['fresh_metrics_count'] != accounts or receipt['fresh_h_count'] != h_count
             or receipt['pending_ui'] or contract['thread_id'] != THREAD
             or contract['business_id'] != '155263197283282'
             or contract['spreadsheet_id'] != '1PrKBawAGgRxx1LPcjcf8U6QH4ZcJfJTn-niJ2SzCdyU'
-            or contract['sheet_id'] != (DEC22_GID if key == DEC22_KEY else 271321738)):
+            or contract['sheet_id'] != (DEC22_GID if key in ACTIVE_OCCURRENCES else 271321738)):
         raise ValueError('Frozen financial recovery scope incomplete')
-    if key == DEC22_KEY and (
-            receipt['scheduled_at'] != DEC22_SLOT or receipt['native_contract_hash'] != DEC22_HASH
-            or receipt['source_key'] != DEC22_SOURCE or receipt.get('business_refresh_complete') is not True
-            or receipt['original_notice_id'] != DEC22_NOTICE or set(receipt['h_read_times']) != set(contract['pay_now_account_ids'])
-            or any(sha(receipt[k]) != receipt[k + '_sha256'] for k in ('metrics_receipt', 'structural_receipt'))):
-        raise ValueError('Active-tab financial occurrence evidence mismatch')
+    if key in ACTIVE_OCCURRENCES:
+        source_key, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
+        if ((receipt['source_key'], receipt['native_contract_hash'], receipt['scheduled_at'], receipt['original_notice_id'])
+                != (source_key, job_hash, slot, notice) or receipt.get('business_refresh_complete') is not True
+                or set(receipt['h_read_times']) != set(contract['pay_now_account_ids'])
+                or any(sha(receipt[k]) != receipt[k + '_sha256'] for k in ('metrics_receipt', 'structural_receipt'))):
+            raise ValueError('Active-tab financial occurrence evidence mismatch')
+    if key == DEC23_KEY:
+        checkpoint, path, _ = dec23_reconciled_inputs(base, contract)
+        if (receipt.get('H_cross_slot_proofs_preserved') is not True
+                or receipt.get('reconciliation_checkpoint') != str(path)
+                or receipt.get('reconciliation_checkpoint_sha256') != sha(path)
+                or receipt.get('D_original_events_reconciled') != sorted(checkpoint['original_D_events_reconciled'])
+                or load(receipt['metrics_receipt']).get('resumed_operation') != key):
+            raise ValueError('Cross-slot proofs are not bound to this occurrence')
     if key == CURRENT_KEY and (
             receipt.get('scheduled_at') != CURRENT_SLOT
             or receipt.get('native_contract_hash') != CURRENT_HASH
@@ -401,15 +515,16 @@ def render(receipt, contract):
     times = sorted(datetime.fromisoformat(t) for t in receipt['h_read_times'].values())
     slot = datetime.fromisoformat(receipt.get('scheduled_at', '2026-11-08T21:02:00-05:00'))
     metrics = datetime.fromisoformat(receipt.get('validated_metrics_at', '2026-11-09T01:14:29-05:00'))
-    if receipt.get('continuity_key') == DEC22_KEY:
+    if receipt.get('continuity_key') in ACTIVE_OCCURRENCES:
         avg = ' e '.join('–'.join(datetime.fromisoformat(s).strftime('%d/%m') for s in p) for p in receipt['average_periods'])
         inv = receipt['invoices']
         due = f"{Decimal(inv['due_usd']):,.2f}".translate(str.maketrans(',.', '.,'))
         groups = receipt['groups']
+        h_provenance = 'confirmados em outra execução, com os horários originais preservados' if receipt.get('H_cross_slot_proofs_preserved') else 'com os horários originais preservados'
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
                 f"https://docs.google.com/spreadsheets/d/{contract['spreadsheet_id']}/edit#gid={contract['sheet_id']}\n\n"
                 f"• {receipt['accounts']} contas conferidas: {groups['Cartão de crédito']} no cartão e {groups['Linha de crédito']} na linha. Três abas congeladas preservadas.\n"
-                f"• {len(times)} saldos pendentes da lista Accounts, com os horários originais preservados.\n"
+                f"• {len(times)} saldos pendentes da lista Accounts, {h_provenance}.\n"
                 f"• Métricas conferidas em {metrics:%d/%m às %Hh%M} ET. Média dos três dias completos ({avg}, conforme o fuso da conta); gasto de novembro preservado.\n"
                 f"• Invoices de novembro: {inv['pending']} pendentes, total de US$ {due}.\n"
                 f"• Cobranças recentes reconciliadas. O crédito publicitário não substituiu a cobrança anterior. {len(receipt['historical_blank_d'])} campos de histórico sem confirmação continuam vazios; vazio não significa zero.\n\n"
@@ -461,6 +576,10 @@ def resume(job, *, base=BASE, reader=read_workbook, transport=None, verify_only=
             atomic(path, state)
         if state['channel_id'] != THREAD or state['continuity_key'] != key:
             raise ValueError('Delivery target mismatch')
+        if key in ACTIVE_OCCURRENCES and (state.get('message_id') == ACTIVE_OCCURRENCES[key][3]
+                                          or state['payload'].get('nonce') != key
+                                          or state['payload'].get('content') != render(receipt, contract)):
+            raise ValueError('Delivery is not the exact frozen business report for this occurrence')
         if verify_only and not state.get('message_id'):
             raise ValueError('No accepted business report to GET-verify')
         if state.get('post_started') and not state.get('message_id'):
@@ -485,12 +604,12 @@ def resume(job, *, base=BASE, reader=read_workbook, transport=None, verify_only=
         state.update(message_id=mid, status='GET_VERIFIED', verified_at=time.time())
         atomic(path, state)
         return {'status': 'OK', 'verified': True,
-                'target': receipt['source_key'] if key in (CURRENT_KEY, DEC22_KEY) else SOURCE,
+                'target': receipt['source_key'] if key == CURRENT_KEY or key in ACTIVE_OCCURRENCES else SOURCE,
                 'receipt': str(path), 'at': state['verified_at'],
-                **({'operation': DEC22_KEY, 'slot': DEC22_SLOT, 'original_notice_id': DEC22_NOTICE} if key == DEC22_KEY else {}),
+                **({'operation': key, 'slot': ACTIVE_OCCURRENCES[key][2], 'original_notice_id': ACTIVE_OCCURRENCES[key][3]} if key in ACTIVE_OCCURRENCES else {}),
                 'message_id': mid, 'source': {'kind': 'native', 'profile': 'zeus',
                 'job_id': JOB, 'thread_id': THREAD,
-                'contract_hash': {CURRENT_KEY: CURRENT_HASH, DEC22_KEY: DEC22_HASH}.get(key, HASH)}}
+                'contract_hash': ACTIVE_OCCURRENCES[key][1] if key in ACTIVE_OCCURRENCES else CURRENT_HASH if key == CURRENT_KEY else HASH}}
 
 
 def observation(job, *, base=BASE):

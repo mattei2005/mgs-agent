@@ -35,6 +35,37 @@ class ActiveTabRecoveryTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.assertFalse(completion_scope_matches(source, obs | change, operation=m.DEC22_KEY))
 
+    def test_successor_requires_its_own_source_slot_and_notice(self):
+        from mgs_automation_supervisor import completion_scope_matches
+        source = {'scheduled_at': m.DEC23_SLOT, 'contract_hash': m.DEC23_HASH, 'origin_thread_id': m.THREAD}
+        obs = {'status': 'OK', 'verified': True, 'source': {'contract_hash': m.DEC23_HASH}, 'operation': m.DEC23_KEY,
+               'slot': m.DEC23_SLOT, 'target': m.DEC23_SOURCE, 'original_notice_id': m.DEC23_NOTICE, 'message_id': '123'}
+        self.assertTrue(completion_scope_matches(source, obs, operation=m.DEC23_KEY))
+        for change in ({'target': m.SOURCE}, {'target': m.DEC22_SOURCE}, {'slot': m.DEC22_SLOT},
+                       {'operation': m.DEC22_KEY}, {'original_notice_id': m.DEC22_NOTICE}, {'message_id': m.DEC23_NOTICE}):
+            with self.subTest(change=change):
+                self.assertFalse(completion_scope_matches(source, obs | change, operation=m.DEC23_KEY))
+
+    def test_successor_routes_own_receipt_and_preserves_verify_only(self):
+        import mgs_automation_supervisor as supervisor
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            run = base / m.DEC23_RUN
+            run.mkdir(parents=True)
+            (run / 'recovery-financial-validation.json').write_text('{}')
+            profiles = base / 'profiles'
+            jobs = profiles / 'zeus/cron'
+            jobs.mkdir(parents=True)
+            (jobs / 'jobs.json').write_text(json.dumps({'jobs': [{'id': m.JOB}]}))
+            source = {'job_id': m.JOB, 'contract_hash': m.DEC23_HASH, 'scheduled_at': m.DEC23_SLOT, 'origin_thread_id': m.THREAD}
+            row = {'key': m.DEC23_KEY, 'source_key': m.DEC23_SOURCE, 'source': json.dumps(source)}
+            with patch.object(supervisor, 'PROFILES', profiles), patch.object(m, 'resume', return_value={'receipt': 'fixture'}) as resume:
+                supervisor.run_worker(row, 'verify_only', base=base)
+                self.assertEqual(resume.call_args.kwargs, {'base': base, 'verify_only': True, 'key': m.DEC23_KEY})
+                with self.assertRaises(supervisor.ScopeBlocked):
+                    supervisor.run_worker(row | {'source_key': m.DEC22_SOURCE}, 'resume_safe', base=base)
+                self.assertEqual(resume.call_count, 1)
+
 
 class FinanceDeliveryTests(unittest.TestCase):
     def setUp(self):

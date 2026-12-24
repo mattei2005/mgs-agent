@@ -84671,6 +84671,35 @@
       },
       "report_infra_message_id": "1585515241104609432",
       "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/de25ea414b2dddfb7159a29b/attempt52-report-infra.json"
+    },
+    {
+      "id": "meta-manual-payments-cron-20261223T1402-exact-recovery",
+      "agent": "zeus",
+      "type": "finance-continuity-recovery",
+      "status": "awaiting_predecessor_independent_queue_verification",
+      "scheduled_at": "2026-12-23T14:02:00-05:00",
+      "continuity_key": "be47aa1e56cd01056e0d454b",
+      "authority_message_id": "1569193434189668453",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/be47aa1e56cd01056e0d454b/resume-safe-reconciliation-attempt-17.json",
+      "updated_at": "2026-12-23T23:42:30.537566-05:00",
+      "paths_sha256": {
+        "/root/mgs-agent/scripts/mgs_finance_continuity.py": "c7d9af28affc661d64de7e9bf17adfcbc6928e6257b141262e7a51380f8cf445",
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py": "598aeb553ca5d0f85f9b359f713af9a35da4123ba673349a26a47d426168ebfb",
+        "/root/mgs-agent/tests/test_finance_continuity_delivery.py": "c4104343d7826630240630891242e29035905f4eca64b9a88e7efee234d1067d",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/refresh_workbook.py": "ebcb1e1b2fd138c475a99a4bef0cc896c0d23209f47f5237420691d4c8235be8",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "e6ea89ded4cc53c608604e4aa48fdbb54bb29f32d3f74cb8401a9655fbd732cc"
+      },
+      "report_infra_status": "PENDING",
+      "verification": {
+        "accounts": 56,
+        "h_preserved": 39,
+        "original_d_events_reconciled": 3,
+        "g_value_differences_observed": 7,
+        "i_value_differences_observed": 25,
+        "sheet_writes": 0,
+        "meta_writes": 0,
+        "business_posts": 0
+      }
     }
   ],
   "profile_skill_references": [
