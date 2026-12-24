@@ -11319,6 +11319,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-intake-1585650685385637960",
+      "next_step": "Aguardar confirmação de que os sete PNGs nomeados na thread devem ir para IMG/NICOLAS - Exclusivos, ou receber a identificação do lote de vídeos. Revalidar os mesmos IDs, hashes e parent antes de preflight e registro.",
+      "objective": "Tratar, renomear e arquivar o lote de 7 criativos SHEIN_US_EN de Nicolas em Exclusivos.",
+      "source": "data/ares/creative-ops/30tb-archive/intake-human-1585650685385637960/candidate-snapshot.json",
+      "state": "pedido humano autenticado no canal pai. sete pngs candidatos estáveis, com ids e hashes congelados; nenhum vídeo novo. pedido cita vid, sem registro de intake e sem alterações no drive.",
+      "thread_id": "1585650685385637960",
+      "updated_at": "2026-12-24T13:33:56+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-kelly-car-br-br-1547336265840594964",
       "next_step": "Aguardar revisão/liberação expressa da gestora; manter RESERVADO_PELO_GESTOR e ares_eligible=false",
       "objective": "Tratar e mover o lote BR-CAR-BR de Kelly de UPLOAD MANUAL para READY/LEGACY com naming, sanitização, inventário e reserva",
@@ -16619,5 +16629,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:31:26+00:00"
+  "updated_at": "2026-12-24T13:33:56+00:00"
 }
