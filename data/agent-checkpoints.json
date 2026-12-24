@@ -2836,9 +2836,9 @@
       "next_step": "Retomar somente o saldo do mesmo request pelo monitor/claim/complete, nunca repetir tratamento concluído. Para o movimento já reconhecido no destino, reconciliar somente recibo e prova nativa; não repetir PATCH, não alterar ACL. Auditar os destinos permanentes e publicar apenas o mapa faltante na thread original.",
       "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
       "source": "data/ares/creative-ops/executions/intake-1582840983060742186/cron-reuploads-canonical-progress.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/batch-audit-after-complete.json",
-      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 68/86 reenvios com complete canônico, 18 sem complete. 64 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
+      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 80/86 reenvios com complete canônico, 6 sem complete. 76 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T03:33:55+00:00"
+      "updated_at": "2026-12-24T03:52:49+00:00"
     },
     {
       "agent": "ares",
@@ -2863,12 +2863,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-DELIVERY-1582840983060742186",
-      "next_step": "Manter writer canônico, continuar somente mesmo request c312ea1a7c11e282c3e2ac8d7b0504db; o foreground fica em autoridade read-only enquanto durar o fire. Publicar só os IDs restantes com prova permanente, relendo todas as outboxes existentes; scripts de auditoria/publicação local disponíveis no scratch kelly-1582840983060742186 (audit_unmapped_completed.py e publish_verified_map.py), não são segundo writer de mídia. Usar prova suplementar nativa para mudança de parent; não repetir o post ou a mídia.",
-      "objective": "Publicar o mapa original → final do lote SHEIN_US_EN da Kelly somente após leitura dos recibos e destinos",
-      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585491796186898453",
-      "state": "entrega parcial reconciliada por get na origem: 137 de 183 ids, 97 imagens novas e 40 reenvios. o total inclui a mensagem histórica (4) e 13 partes novas com ids/hashes persistidos em discord-map-delivery. a última leitura do drive encontrou 38 fontes do lote ainda em upload manual; 4 reenvios já com complete aguardam prova permanente/mapa; 42 não têm complete. writer canônico ativo e claim validado deste mesmo pedido. nenhuma duplicata nova criada.",
+      "next_step": "Reconciliar apenas saldo do request c312ea1a7c11e282c3e2ac8d7b0504db. Enquanto houver fire, somente ler/auditar; reler e publicar apenas o saldo permanente pelo outbox, sem repetir os pares enviados. Se a lane ficar livre, continuar do último claim/monitor canônico preservando receipts e IDs.",
+      "objective": "Publicar mapa original → final do lote SHEIN_US_EN da Kelly após auditoria",
+      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585503329096568896",
+      "state": "165/183 fontes auditadas e mapeadas na thread, com 97 imagens novas e 68 reenvios; publicados e relidos 28 pares adicionais nesta conferência. dos 18 pendentes, 14 ainda estavam na upload manual e 4 já com complete aguardam preservação/prova final. writer canônico vivo, sem writer concorrente. nenhuma nova versão para reenvio.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T02:58:53+00:00"
+      "updated_at": "2026-12-24T03:44:42+00:00"
     },
     {
       "agent": "ares",
@@ -16549,5 +16549,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T03:33:55+00:00"
+  "updated_at": "2026-12-24T03:52:49+00:00"
 }
