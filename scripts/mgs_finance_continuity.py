@@ -86,9 +86,14 @@ DEC24_MORNING_NOTICE = '1585646021076324352'
 DEC24_MORNING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261224T0802')
 DEC24_MORNING_RUN = DEC22_QUEUE / 'runs' / DEC24_MORNING_KEY
 RECOVERIES[DEC24_MORNING_KEY] = (DEC24_MORNING_RUN, 'same-slot-final-workbook.json')
+DEC22_AFTERNOON_KEY = '0f305ba4a28f62c1b4fe17a0'
+DEC22_AFTERNOON_RUN = DEC22_QUEUE / 'runs' / DEC22_AFTERNOON_KEY
+DEC22_AFTERNOON_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261222T1402')
+RECOVERIES[DEC22_AFTERNOON_KEY] = (DEC22_AFTERNOON_RUN, 'historical-final-workbook.json')
 HISTORICAL_FINANCE = {
     DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
     DEC22_MORNING_KEY: (DEC22_MORNING_NATIVE_RUN, 'resume-safe-attempt99-'),
+    DEC22_AFTERNOON_KEY: (DEC22_AFTERNOON_NATIVE_RUN, 'resume-safe-attempt107-'),
 }
 SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE)
 ACTIVE_OCCURRENCES = {
@@ -99,6 +104,7 @@ ACTIVE_OCCURRENCES = {
     DEC21_KEY: (DEC21_SOURCE, DEC22_HASH, DEC21_SLOT, DEC21_NOTICE),
     DEC22_MORNING_KEY: (DEC22_MORNING_SOURCE, DEC22_HASH, DEC22_MORNING_SLOT, DEC22_MORNING_NOTICE),
     DEC24_MORNING_KEY: (DEC24_MORNING_SOURCE, DEC22_HASH, DEC24_MORNING_SLOT, DEC24_MORNING_NOTICE),
+    DEC22_AFTERNOON_KEY: (SOURCE + ':20261222T1402', DEC22_HASH, '2026-12-22T14:02:00-05:00', '1585010691289382973'),
 }
 
 
@@ -679,6 +685,9 @@ def financial_receipt_path(base, key):
 
 def historical_receipt(base, contract, book, *, key):
     """Reconcile the historical slot without restoring data over a later publication."""
+    if key == DEC22_AFTERNOON_KEY:
+        from mgs_finance_historical_d import verify_dec22_afternoon
+        return verify_dec22_afternoon(base, contract, book)
     run, snapshot = RECOVERIES[key]
     native_run, prefix = HISTORICAL_FINANCE[key]
     source, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
@@ -796,6 +805,9 @@ def seal_historical(base=BASE, reader=read_workbook, *, key):
         book = reader(contract)
         run, name = RECOVERIES[key]
         snapshot = base / run / name
+        if key == DEC22_AFTERNOON_KEY and not snapshot.exists():
+            historical_receipt(base, contract, book, key=key)
+            atomic(snapshot, book)
         assert book == load(snapshot), 'worksheet changed before the historical seal'
         result = historical_receipt(base, contract, book, key=key)
         path = financial_receipt_path(base, key)
@@ -955,6 +967,8 @@ def render(receipt, contract):
                      else 'Cobranças recentes reconciliadas. O crédito publicitário não substituiu a cobrança anterior.')
         if receipt.get('continuity_key') == DEC22_MORNING_KEY:
             d_summary = 'O evento pendente era crédito publicitário; a última cobrança no cartão foi preservada.'
+        if receipt.get('continuity_key') == DEC22_AFTERNOON_KEY:
+            d_summary = 'Dois eventos reconciliados: uma cobrança no cartão e um crédito publicitário. A cobrança mais recente já publicada foi preservada.'
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
                 f"https://docs.google.com/spreadsheets/d/{contract['spreadsheet_id']}/edit#gid={contract['sheet_id']}\n\n"
                 f"• {receipt['accounts']} contas conferidas: {groups['Cartão de crédito']} no cartão e {groups['Linha de crédito']} na linha. Três abas congeladas preservadas.\n"

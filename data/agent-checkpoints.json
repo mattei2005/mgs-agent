@@ -13829,13 +13829,15 @@
     },
     {
       "agent": "zeus",
+      "continuity_key": "6c317d85fd8f837a6724e043",
+      "delivery_message_id": "1585668815142785205",
       "id": "meta-manual-payments-digital-trust-20261224T0802",
-      "next_step": "Retomar a mesma ocorrência após cooldown pelo supervisor existente, sem outro cron nem troca de credencial. Confirmar claim original encerrado, contrato original intacto, nenhum escritor anterior e a aba live contra a baseline; se houver rodada mais nova, não sobrescrever nem atribuir seus horários a este slot. O GET Meta /me falhou antes do funding e de toda escrita Sheets. Fazer uma única verificação de admissão GET /me pela identidade original após cooldown, preservando código, Retry-After e X-App-Usage sanitizados; se ainda limitado, preservar a etapa e aplicar backoff maior, sem lotes Graph. Após admissão, executar as etapas faltantes do mesmo contrato em sequência, com recibos e readback, só IDs ativos. Antes de H/D exigir a lease e a janela do mesmo Chrome. Não reclassificar isso como autenticação sem desafio visual. D atual ainda não foi coletado: derivar pendências do pending_ui da coleta nova, não do slot anterior. Não usar scripts de recovery de 23/12 fixados em outros slots. Sem pagamento, billing, credencial, views, nova agenda, replay cego ou aviso duplicado da primeira falha.",
+      "next_step": "Somente observador independente do supervisor; não repetir coleta, publicação ou relatório.",
       "objective": "Atualização financeira recorrente Digital Trust — ocorrência 24/12 às 08h02 ET",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T0802/rate-limit-financial-validation.json",
-      "state": "parada antes do funding por limite de chamadas da aplicação meta; planilha preservada e retomada em fila.",
+      "source": "/root/.hermes/shared/automation-continuity/runs/6c317d85fd8f837a6724e043/recovery-financial-validation.json",
+      "state": "Resultado financeiro da mesma ocorrência validado e entregue por GET; conferir transição independente da fila.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-24T13:11:00+00:00"
+      "updated_at": "2026-12-24T14:43:43.965600+00:00"
     },
     {
       "agent": "zeus",
@@ -15589,6 +15591,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1585669001063833711",
+      "next_step": "Verificar novamente após publicação da mudança no campo Parâmetros de URL para os três anúncios da C431, ou receber autorização expressa para corrigir somente essas UTMs ou indicação de outra fonte. Preservar request, mídias, copy, orçamento, lance e relógio original.",
+      "objective": "Duplicar C431 em três campanhas da Yolokfx 02 G006, US$35/dia cada, COCAP US$0,90, início 24/12/2026 13h ET; seis imagens em três grupos explícitos",
+      "source": "discord:1558134300325716050:1585669001063833711; discord:1558134300325716050:1585670744829067337; data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585669001063833711/source-post-correction-recheck-1585670744829067337.json",
+      "state": "correção manual informada por nicolas na mensagem 1585670744829067337, não refletida na versão publicada consultada: novo preflight e get direto paginado confirmam a mesma c431 única e os três anúncios ativos ainda com url_tags efetivos da c245. o link da c431 segue correto nos três. o bloqueio foi reproduzido antes de qualquer reserva, upload, cópia ou agendamento.",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-24T14:50:27+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -16639,5 +16651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:41:53+00:00"
+  "updated_at": "2026-12-24T14:50:27+00:00"
 }
