@@ -1,0 +1,205 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "scheduled_at": "2026-12-22T14:02:00-05:00",
+  "mode": "probe_only",
+  "attempt": 76,
+  "owner": "supervisor:61054",
+  "registered_at": "2026-12-24T03:07:10.017303-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "probe_result": "inconclusive_accounts_capture_pixel_identical_to_previous_no_fresh_authenticated_reload_proven",
+  "auth_ready": false,
+  "no_new_visible_challenge": true,
+  "no_visible_cooldown": true,
+  "fresh_authenticated_load_proven": false,
+  "capture_evidence": "capture.json",
+  "capture": {
+    "captured_at": "2026-12-24T03:06:04.747876-05:00",
+    "requested_pid": 17252,
+    "requested_window": 197698,
+    "returned_identity_matches": true,
+    "profile_rodolfo_ax": true,
+    "business_id_in_ax": true,
+    "accounts_route_in_ax": true,
+    "outstanding_balance_ax": true,
+    "maybe_auth_ax": false,
+    "maybe_cooldown_ax": false,
+    "pending_row_ax": true,
+    "prior_row_amount_in_ax": true,
+    "ax_elements": 319,
+    "screenshot_error": false,
+    "error_present": false,
+    "windows_before": [
+      {
+        "pid": 17252,
+        "window_id": 197698,
+        "chrome": true,
+        "meta_target_title": true,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 15728,
+        "window_id": 131568,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 21664,
+        "window_id": 327898,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 15444,
+        "window_id": 65850,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      }
+    ],
+    "windows_after": [
+      {
+        "pid": 17252,
+        "window_id": 197698,
+        "chrome": true,
+        "meta_target_title": true,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 15728,
+        "window_id": 131568,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 21664,
+        "window_id": 327898,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      },
+      {
+        "pid": 15444,
+        "window_id": 65850,
+        "chrome": false,
+        "meta_target_title": false,
+        "dialog_candidate": false
+      }
+    ],
+    "lease_locked_after": false,
+    "image": "surface-0.png",
+    "image_sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+    "image_dimensions": [
+      2558,
+      1390
+    ],
+    "old_image_sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+    "byte_identical_to_previous": true
+  },
+  "visual_and_ax": {
+    "accounts_route": "/latest/billing_hub/accounts",
+    "business_id": "155263197283282",
+    "header": "Outstanding balance",
+    "visible_pending_row": {
+      "name": "Yolokfx-US-SHEIN-EN-07-G002",
+      "account_id": "1492168699397108",
+      "outstanding_balance_literal": "$26,702.44"
+    },
+    "pixel_identical_to_prior_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/auth-probe-passive-attempt75-0_2em5y3/receipt.json"
+  },
+  "authority": {
+    "rodolfo_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "verified_discord_message_ids": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1570815017794674749"
+    ],
+    "exact_slot_confirmation_found": false,
+    "confirmation_1585473214551691457_bound_to_slot": "2026-12-23T14:02:00-05:00"
+  },
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "native_notice": {
+    "id": "1585010691289382973",
+    "execution_id": "c36d74a5e4a94ea083a2dd30465c2365",
+    "verified_by_get": true,
+    "reposted": false,
+    "execution": {
+      "job_id": "2ee720363d7d",
+      "scheduled_instant": "2026-12-22T19:02:00+00:00",
+      "status": "completed",
+      "delivery_outcome": "delivered"
+    },
+    "delivery_status": "delivered",
+    "delivery_terminal_status": null
+  },
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+  "checkpoint_sha256": "9319821a65197b03fb3ae3248d7683bf434db4bb05294e9e495d56b8e21f59ef",
+  "completed_layers_not_replayed": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118",
+    "1543098427832443"
+  ],
+  "pending_final_steps": [
+    "reconcile_evidence_by_id_no_replay",
+    "final_api_reconciliation",
+    "exact_workbook_readback"
+  ],
+  "exact_slot_canonical_financial_adapter_registered": false,
+  "business_writes": false,
+  "browser_input_or_navigation": false,
+  "queue_or_checkpoint_mutation": false,
+  "next_gate": "Rodolfo recarrega Accounts no mesmo Chrome do PC1, atende passkey se solicitada, deixa a lista aberta e confirma na thread original para a rodada de 22/12 às 14h02 ET."
+}
