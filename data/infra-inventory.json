@@ -1851,6 +1851,22 @@
         "status": "two_paused_verified_four_uncreated_pending_page_permission",
         "uncreated_campaigns": 4
       },
+      "direct_same_page_recovery_1585690962926112881": {
+        "account_id": "1481815942722118",
+        "authority_message_id": "1585690962926112881",
+        "checkpoint_id": "eggbev-direct-1585646022691127400",
+        "evidence": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585690962926112881/qa-readback.json",
+        "rollback_before": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585690962926112881/",
+        "sha_engine": "abd58702ff73c27d375837ce13287921924718742f8ce9a1d2b84daeccd6b51b",
+        "sha_direct_publication": "d5b38de041920980f4301f0719a21a6b84bcac308ce7cd8f68bde782f0f4ae36",
+        "sha_tests": "854de3a1e4b8a78b2df0a849b1d3b95491e795070822c7fee6cd251bcce0a91f",
+        "status": "six_campaigns_complete_paused_activation_blocked_qa",
+        "campaigns_verified": 6,
+        "adsets_verified": 6,
+        "ads_verified": 24,
+        "activation_writes": 0,
+        "permission_writes": 0
+      },
       "direct_thumbnail_wire_repair_1585683136623284356": {
         "account_id": "1481815942722118",
         "checkpoint_id": "eggbev-direct-1585646022691127400",

@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Administrador confirma/reconcilia na BM Digital Trust a ligação do Instagram original 17841458219758844 à Page Vortex Loan e disponibilidade na Conta 03. Não remover/substituir identidade por inferência nem ampliar grants. Validar pelo preflight e concluir saldo no mesmo executor/manifest, sem repetir os pais. Ativar somente após conferir as seis.",
-      "objective": "Completar a duplicação de 1x306 e 5x440, US$50/dia por cópia, no Direct/System User da Eggbev Conta 03 e ativar após QA; reiterado por Rodolfo em 1585683136623284356.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585683136623284356; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585683136623284356/readback.json; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585675189021184113/page-assignment.json",
-      "state": "aprovado e confirmado advertise da page 1571803049346148. os oito anúncios-fonte usam a mesma conta ig 17841458219758844 em conjunto com essa page, porém get page via direct/admin não confirmou vínculo; ig não aparece no edge de contas instagram associado à conta 03 para a identidade direct, paginação completa. preflight local ainda rejeita campo conectado; não alterar esse gate sem prova e escopo. corrigida emissão da miniatura redundante só na rota exact direct, antes do journal, preservando os manifestos e ids; 111 testes e 4 subtestes passaram instalados. get confirmou 441/442 paused e sem ads; 443–446 ainda não criadas. nenhum post meta neste turno.",
+      "next_step": "Não reexecutar criação nem substituir/excluir anúncios. Resolver QA de mídia por equivalência comprovada dos três pares restantes sem mudar lineage; verificar separadamente persistência e remediação do alerta Meta 1870083 nos seis ads, sem alterações de targeting ou remoção/desvio sem escopo. Confirmar todas as árvores e ativar apenas pela etapa final do mesmo request se todos os gates passarem.",
+      "objective": "Eggbev Direct Conta 03: 1 cópia da 306 e 5 da 440, US$50/dia cada, ativar de imediato somente após QA das seis. Herança da identidade da mesma Page autorizada por Rodolfo 1585690962926112881.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585690962926112881; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585690962926112881/qa-readback.json; data/ares/meta-ads/engine-v3/audit/eggbev-direct-1585646022691127400.json",
+      "state": "seis campanhas criadas, preservando 441/442, todas paused, us$50/dia, 1 conjunto e 4 ads cada via get. ids 441=120251616898820507, 442=120251616898860507, 443=120251617421540507, 444=120251617421550507, 445=120251617440240507, 446=120251617440230507. system user e identidade original da page mantidos, sem grant ig. correções isoladas instaladas, 118 testes e quatro subtestes passaram. recuperação avançou após falha transitória isolada e reaproveitou sete ads e oito creatives já materializados conforme get. engine complete_paused; nenhum write de ativação. qa: 8 ads com ids novos em 16 pares de vídeo, título/duração conferem, 13 miniaturas pixel-idênticas, três ainda sem equivalência visual. seis ads com alerta meta 1870083 em 443–446; fontes correspondentes active sem esse alerta.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T15:42:57+00:00"
+      "updated_at": "2026-12-24T16:34:18+00:00"
     },
     {
       "agent": "ares",
@@ -16651,5 +16651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T15:42:57+00:00"
+  "updated_at": "2026-12-24T16:34:18+00:00"
 }
