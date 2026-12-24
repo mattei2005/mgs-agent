@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T1402/run.py", line 191, in <module>
+    sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')
+                                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/read_pc1_accounts_list.py", line 20, in <module>
+    assert len(a.account_ids)==len(set(a.account_ids))and set(a.account_ids)<=set(c['pay_now_account_ids'])and set(a.account_ids)<=set(lookup),'unapproved_target_ids'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: unapproved_target_ids
