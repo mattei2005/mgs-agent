@@ -11320,12 +11320,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1585650685385637960",
-      "next_step": "Aguardar confirmação de que os sete PNGs nomeados na thread devem ir para IMG/NICOLAS - Exclusivos, ou receber a identificação do lote de vídeos. Revalidar os mesmos IDs, hashes e parent antes de preflight e registro.",
-      "objective": "Tratar, renomear e arquivar o lote de 7 criativos SHEIN_US_EN de Nicolas em Exclusivos.",
-      "source": "data/ares/creative-ops/30tb-archive/intake-human-1585650685385637960/candidate-snapshot.json",
-      "state": "pedido humano autenticado no canal pai. sete pngs candidatos estáveis, com ids e hashes congelados; nenhum vídeo novo. pedido cita vid, sem registro de intake e sem alterações no drive.",
+      "next_step": "Reconciliar complete/recibos e a lane; consumir o segundo lote de 3 no mesmo request. Auditar estoque, RAW nativo e publicar apenas entrega comprovada.",
+      "objective": "Tratar, renomear e arquivar 7 imagens SHEIN_US_EN em IMG/NICOLAS - Exclusivos.",
+      "source": "data/ares/creative-ops/30tb-archive/intake-human-1585650685385637960/execution-plan.json",
+      "state": "request 9bfea4260e4940b5c4e134d0eb3cdda6: primeiras 4 fontes verificadas no staging e inventário, com nomes congelados. complete do mesmo batch em andamento pelo writer atual; nenhum mapa anunciado.",
       "thread_id": "1585650685385637960",
-      "updated_at": "2026-12-24T13:33:56+00:00"
+      "updated_at": "2026-12-24T13:53:17+00:00"
     },
     {
       "agent": "ares",
@@ -16629,5 +16629,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:46:44+00:00"
+  "updated_at": "2026-12-24T13:53:17+00:00"
 }
