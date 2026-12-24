@@ -83,6 +83,11 @@ def validate_direct_plan(manifest: Manifest, config: dict[str, Any]) -> None:
         raise ManifestError('Eggbev Direct plan must use one account and its own Discord thread')
     binding = account_binding(config, EGGBEV_DIRECT, next(iter(accounts)))
     assert binding is not None
+    modes = {campaign.mode for campaign in manifest.campaigns}
+    if modes == {'pure_clone'}:
+        from .eggbev_direct_clone_plan import validate as validate_clone_plan
+        validate_clone_plan(manifest, binding, policy)
+        return
     for campaign in manifest.campaigns:
         if campaign.app_key != binding['app_key']:
             raise ManifestError('Eggbev Direct app_key mismatch')
