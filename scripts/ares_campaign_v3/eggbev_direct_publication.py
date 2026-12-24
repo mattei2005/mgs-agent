@@ -25,12 +25,14 @@ ACCOUNT = '1481815942722118'
 THREAD = '1580936751915077752'
 ORDER = '1585646022691127400'
 REQUEST = 'eggbev-direct-' + ORDER
-AUTHORITY = ('1585649406491889696', '1585663605116768360', '1585666781245349970', '1585669034094104668')
+AUTHORITY = ('1585649406491889696', '1585663605116768360', '1585666781245349970', '1585669034094104668', '1585690962926112881')
 OWNER = '344196393512075265'
 OPERATION = 'Eggbev-US-CC-EN-DIRECT'
 SOURCES = {'120251549495360507': 1, '120251607518140507': 5}
 PAGE = '1571803049346148'
-INSTAGRAM = '17841458219758844'
+BUSINESS = '155263197283282'
+SYSTEM_USER = '122095869861482193'
+PIXEL = '935354115143283'
 PREDECESSOR = 'eggbev03-c212-replacement-1571894746719330377'
 RECEIPT_SHA = '479a788b516c5dd24f468241fa6f9beb23e8016f457f5fa35c02ea43a116498f'
 CREATIVE = 'id,object_story_spec,asset_feed_spec,instagram_user_id,contextual_multi_ads,url_tags,video_id,degrees_of_freedom_spec,media_sourcing_spec'
@@ -98,6 +100,8 @@ def verify_human(config):
                 'Direct authority is not the verified human original')
         if mid == AUTHORITY[0]:
             require(all(k in msg.get('content', '') for k in SOURCES), 'Source authority IDs changed')
+        if mid == AUTHORITY[-1]:
+            require('Instagram da própria página' in msg.get('content', ''), 'Same-Page identity authority changed')
 
 
 def fence(state, lease):
@@ -197,16 +201,21 @@ def get_factory(config):
 
 
 def check_page_binding(get):
-    """Fail before creating a shell if the live Page/Instagram binding cannot be read."""
+    """Same-Page clone prerequisites: Page role, account pixel, live source identity."""
     try:
-        page = get(PAGE, 'id,instagram_business_account,connected_instagram_account')
-        ig = get(INSTAGRAM, 'id')
+        page = get(PAGE, 'id,name,access_token')
+        assigned = get(PAGE + '/assigned_users', 'id,tasks', business=BUSINESS, limit=100)
+        pixels = get('act_' + ACCOUNT + '/adspixels', 'id,name', limit=100)
     except ManifestError as exc:
-        raise ManifestError(f'Direct System User cannot verify source Page/Instagram before publication: {exc}') from None
-    linked = {str((page.get(key) or {}).get('id') or '')
-              for key in ('instagram_business_account', 'connected_instagram_account')}
-    require(page.get('id') == PAGE and ig.get('id') == INSTAGRAM and INSTAGRAM in linked,
-            'Direct System User has no verified Page and linked Instagram binding')
+        raise ManifestError(f'Direct System User cannot verify source Page and pixel: {exc}') from None
+    require(page.get('id') == PAGE and bool(page.pop('access_token', None)),
+            'Direct System User has no Page advertising identity')
+    for body in (assigned, pixels):
+        require(isinstance(body.get('data'), list) and not (body.get('paging') or {}).get('next'),
+                'Direct Page assignment or pixel readback is incomplete')
+    tasks = [r.get('tasks') or [] for r in assigned['data'] if str(r.get('id')) == SYSTEM_USER]
+    require(len(tasks) == 1 and 'ADVERTISE' in tasks[0], 'Direct System User Page ADVERTISE is not verified')
+    require(sum(str(r.get('id')) == PIXEL for r in pixels['data']) == 1, 'Direct source pixel is not assigned to the account')
 
 
 def edge(body, count):
@@ -258,7 +267,7 @@ def source_trees(get, draft):
         ads = edge(get(cid + '/ads', 'id,campaign_id,adset_id,creative{' + CREATIVE + '}', limit=50), 4)
         require(c.get('id') == cid and c.get('account_id') == ACCOUNT and c.get('objective') == 'OUTCOME_SALES'
                 and s.get('campaign_id') == cid and s.get('destination_type') in {'WEBSITE', 'UNDEFINED'}
-                and (s.get('promoted_object') or {}).get('pixel_id') == '935354115143283'
+                and (s.get('promoted_object') or {}).get('pixel_id') == PIXEL
                 and (s.get('promoted_object') or {}).get('custom_event_type') == 'ADD_TO_WISHLIST'
                 and all(a.get('campaign_id') == cid and a.get('adset_id') == s['id'] for a in ads),
                 'Direct live source is not the approved website tree')
@@ -270,6 +279,10 @@ def source_trees(get, draft):
         for ad in spec.ads:
             original = ads[ad.source_ad_id]
             target = ad.creative_payload
+            story = original.get('object_story_spec') or {}
+            inherited = {str(i) for i in (original.get('instagram_user_id'), story.get('instagram_user_id')) if i}
+            require(len(inherited) == 1 and str((target.get('object_story_spec') or {}).get('instagram_user_id')) in inherited,
+                    'Direct same-Page clone requires the verified inherited Instagram identity')
             require(source_creative_matches(original, target),
                     'Direct draft changed source Page, Instagram, creative, media or protected URL parameters')
     return sources

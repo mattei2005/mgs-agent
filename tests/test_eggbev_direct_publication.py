@@ -21,9 +21,12 @@ class Meta:
         return str(self.seq)
     def get(self, path, fields, **opts):
         if path=='1571803049346148':
-            return {'id':'1571803049346148','instagram_business_account':{'id':'17841458219758844'}}
-        if path=='17841458219758844':
-            return {'id':'17841458219758844'}
+            assert fields == 'id,name,access_token'
+            return {'id':d.PAGE,'access_token':'synthetic-role-proof'}
+        if path==d.PAGE+'/assigned_users':
+            return {'data':[{'id':d.SYSTEM_USER,'tasks':['ADVERTISE']}]}
+        if path=='act_'+d.ACCOUNT+'/adspixels':
+            return {'data':[{'id':d.PIXEL}]}
         if path == 'act_'+d.ACCOUNT+'/campaigns':
             return {'data':[deepcopy(r) for r in self.nodes.values() if r.get('account_id')==d.ACCOUNT]}
         mid, _, suffix = path.partition('/')
@@ -76,7 +79,7 @@ def setup(tmp_path, monkeypatch):
     lease.write_text(json.dumps(dict(account_id=d.ACCOUNT,request_id=d.PREDECESSOR,status='RECOVERY_PENDING',blocks_readers=True)))
     rd=state/'operator-suspensions'/f'{d.PREDECESSOR}-{d.ACCOUNT}.json';rd.parent.mkdir(); rd.write_text(json.dumps(dict(status='CANCELLED_BY_OPERATOR_REPLAY_FENCED',superseded_by_request_id=d.REQUEST,automatic_recovery_required=False,source_record_hashes={str(lease):d.sha(lease)})))
     monkeypatch.setattr(d,'RECEIPT_SHA',d.sha(rd))
-    monkeypatch.setattr(b,'read_discord',lambda uri: ({'id':d.THREAD,'guild_id':'1185714635991679006','parent_id':'1580936712937283639','type':12} if '/messages/' not in uri else {'id':uri.split('/')[-1],'channel_id':d.THREAD,'author':{'id':d.OWNER},'type':19,'content':' '.join(d.SOURCES)}))
+    monkeypatch.setattr(b,'read_discord',lambda uri: ({'id':d.THREAD,'guild_id':'1185714635991679006','parent_id':'1580936712937283639','type':12} if '/messages/' not in uri else {'id':uri.split('/')[-1],'channel_id':d.THREAD,'author':{'id':d.OWNER},'type':19,'content':' '.join(d.SOURCES)+' Instagram da própria página'}))
     meta=Meta(); monkeypatch.setattr(d,'get_factory',lambda c:(meta.get,lambda account:meta))
     draft=dict(schema_version=3,request_id=d.REQUEST,operation=d.OPERATION,graph_version=cfg['graph_version'],created_at=datetime.now(timezone.utc).isoformat(),discord_origin={'thread_id':d.THREAD,'message_id':d.ORDER},prevalidated=False,campaigns=[])
     def link(token):
@@ -89,6 +92,7 @@ def setup(tmp_path, monkeypatch):
         originals=[]
         for j in range(4):
             ad=meta.next(); cp={'name':f'creative {j}','url_tags':'','object_story_spec':{'page_id':'1571803049346148','video_data':{'video_id':meta.next(),'call_to_action':{'type':'LEARN_MORE','value':{'link':link(old)}}}}}
+            cp['object_story_spec']['instagram_user_id']='1000000000000007'
             meta.nodes[ad]=dict(id=ad,campaign_id=cid,adset_id=aset,name=f'AD {j+1:02d}',creative={**cp,'id':meta.next()}); originals.append(ad)
         for _ in range(n):
             counter+=1;t=f'b01fb03c{counter}'
@@ -163,6 +167,26 @@ def test_page_permission_fails_before_seal_or_first_copy(setup, monkeypatch):
             raise ManifestError('Direct Meta GET HTTP 400 (10/None)')
         return get(path,fields,**options)
     monkeypatch.setattr(d,'get_factory',lambda c:(denied,lambda account:meta))
-    with pytest.raises(ManifestError,match='before publication'):
+    with pytest.raises(ManifestError,match='source Page and pixel'):
         d.publish(cfg,fp,confirm_execute=True)
+    assert meta.calls==[] and not (Path(cfg['state_root'])/'direct-publication').exists()
+
+
+@pytest.mark.parametrize('bad',['page_role','advertise','pixel','pagination','source_actor','draft_actor'])
+def test_same_page_does_not_weaken_admission(setup,monkeypatch,bad):
+    cfg, fp, meta, _, _, draft=setup
+    get=meta.get
+    def altered(path,fields,**options):
+        if bad=='page_role' and path==d.PAGE: return {'id':d.PAGE}
+        if bad=='advertise' and path==d.PAGE+'/assigned_users': return {'data':[{'id':d.SYSTEM_USER,'tasks':['ANALYZE']}]}
+        if bad=='pixel' and path.endswith('/adspixels'): return {'data':[]}
+        if bad=='pagination' and path==d.PAGE+'/assigned_users': return {**get(path,fields,**options),'paging':{'next':'synthetic'}}
+        return get(path,fields,**options)
+    slot=draft['campaigns'][0]['ads'][0]
+    if bad=='source_actor': meta.nodes[slot['source_ad_id']]['creative']['instagram_user_id']='999'
+    if bad=='draft_actor':
+        slot['creative_payload']['object_story_spec'].pop('instagram_user_id')
+        fp.write_text(json.dumps(draft))
+    monkeypatch.setattr(d,'get_factory',lambda c:(altered,lambda account:meta))
+    with pytest.raises(ManifestError): d.publish(cfg,fp,confirm_execute=True)
     assert meta.calls==[] and not (Path(cfg['state_root'])/'direct-publication').exists()
