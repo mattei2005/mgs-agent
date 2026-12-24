@@ -8117,12 +8117,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-DIRECT03-1585661016941928539",
-      "next_step": "Ares mantém execução única. Zeus deve concluir rota de publicação isolada, validar QA/retomada e reconciliar a trava pelo procedimento canônico sem usar credencial Direct no BOT, reabrir cancelado ou alterar quiz. Só ativar após início expresso na origem. Sem retry cego ou prazo prometido.",
-      "objective": "Recuperar a rota Direto da Eggbev 03 para o pedido único eggbev-direct-1585646022691127400 (1x306 e 5x440, US$50/dia por cópia); Ares único writer Meta",
-      "source": "discord:1185714635991679006/1585651259707494460/1585661016941928539; discord:1185714635991679006/1580936751915077752/1585646022691127400; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/source-readback.json",
-      "state": "system user e duas fontes verificados ao vivo: 6 cópias pretendidas/24 slots; quiz real, page, pixel e evento verificados; otimização difere por fonte. nada criado/agendado. direto plan_only. bot 310–314 cancelado com replay vedado; lease recovery_pending, seis posts históricos incertos e conferência atual bot recusada (190/460); não soltar lease como qa. não há início aprovado para este pedido.",
+      "next_step": "Gate protegido: revalidar sessão existente do perfil original do BOT, sem mudar Direct, app, grants ou billing; qualquer alteração de credencial pede confirmação crítica. Rodar o probe de reconciliação após reautenticação; manter replay do cancelado vedado, concluir publicação isolada e regressão antes da execução pelas rotas de Ares; criar pausadas, QA/readback e ativar imediatamente. Não pedir início de novo.",
+      "objective": "Concluir o pedido único eggbev-direct-1585646022691127400: 1x306 + 5x440, US$50/dia/cópia, início imediato após QA, Ares único writer",
+      "source": "discord:1185714635991679006/1580936751915077752/1585663605116768360; discord:1185714635991679006/1585651259707494460/1585663997657489568; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/bot-cancelled-live-readback.json",
+      "state": "início imediato autenticado em 1585663605116768360; supersede a pendência de horário. nenhuma aprovação comercial falta. sources verificadas com bisu. origem bot 310–314 cancelada; release bloqueado por meta http 400 190/460 no perfil original, confirmado no preflight somente get; recibo, estados e quatro ids preservados. executor direto permanece plan_only; sem audit/checkpoint novo de execução meta.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T14:17:12+00:00"
+      "updated_at": "2026-12-24T14:25:28+00:00"
     },
     {
       "agent": "zeus",
@@ -15570,22 +15570,22 @@
     {
       "agent": "ares",
       "id": "shein-1585489441945026664",
-      "next_step": "Com confirmação humana na thread da Conta 08 referenciando o pedido original, autenticar a nova origem e reconciliar o vínculo e o horário antes da admissão; não reutilizar a origem Conta 02 como autoridade de write.",
+      "next_step": "Não retomar, não enfileirar e não reaproveitar as autorizações, lista de criativos ou programação deste pedido. Aguardar uma nova requisição explícita para os novos criativos.",
       "objective": "Duplicar C245 em 13 campanhas da Yolokfx Conta 08 G006, USD 35/campanha, COCAP USD 0,90, 24/12/2026 00:00 ET",
-      "source": "discord:1558134300325716050:1585489441945026664",
-      "state": "aguardando confirmação na origem autorizada: as duas mensagens autenticadas foram preservadas com 13 grupos e 26 nomes únicos. thread de origem exclusiva da conta 02; conta 08 vinculada à thread 1570857869790945455. sem upload meta, fila ou criação por este pedido.",
+      "source": "discord:1558134300325716050:1585489441945026664; discord:1558134300325716050:1585489449666748517; discord:1558134300325716050:1585665520365998182; pedido vinculado: shein-1585631406019707123",
+      "state": "cancelled: nicolas cancelou a solicitação original 1585489441945026664 e seu complemento 1585489449666748517 na thread da conta 02. este registro de intake não teve fila, upload ou criação. a execução correspondente, admitida separadamente na thread da conta 08 sob o id shein-1585631406019707123, foi cancelada no próprio registro; as 13 cópias existentes ficaram pausadas e foram preservadas.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-24T02:51:58+00:00"
+      "updated_at": "2026-12-24T14:30:49+00:00"
     },
     {
       "agent": "ares",
       "id": "shein-1585631406019707123",
-      "next_step": "Meta GET do vídeo da campanha 251 retorna HTTP403/code4 transitório também após cooldown. 13 campanhas 249–261, 13 conjuntos e 26 anúncios persistidos PAUSED; QA renderizado 13/13. Quando a leitura id/title/status desse vídeo voltar HTTP200 ready e lineage conferida, retomar apenas estoque/ativação/readback do mesmo request e cadastro SB, sem replay de campanha nem upload. SB sem write; não há job automático deste pedido.",
-      "objective": "Duplicar campanha 245 em 13 cópias Yolokfx-08-g006, USD35/dia cada, Cost per result goal USD0,90, início solicitado 24/12/26 00:00 ET, 26 vídeos e copy dos 13 grupos",
-      "source": "Discord mensagens 1585631406019707123 e 1585631413527388212, Nicolas G006; audit shein-1585631406019707123",
-      "state": "blocked",
+      "next_step": "Cancelamento por Nicolas verificado; recuperação bloqueada para o pedido original, sem job, sem ativação e sem cadastro SB. 13 campanhas, 13 conjuntos e 26 anúncios já PAUSED; nenhum write Meta/Drive. IDs, auditoria, reservas e campanhas preservados. Nenhuma ação pendente deste pedido; futuros criativos dependem de novo pedido.",
+      "objective": "Cancelar a execução restante do lote 249–261, 13 cópias da 245 em Yolokfx-08-g006, sem excluir objetos nem alterar a fonte",
+      "source": "Discord 1585664512558891103 (cancelamento); 1585631406019707123 e 1585631413527388212 (lote original); recibo e verificação de suspensão no audit do mesmo pedido",
+      "state": "cancelled",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-24T13:04:33+00:00"
+      "updated_at": "2026-12-24T14:29:12+00:00"
     },
     {
       "agent": "ares",
@@ -16639,5 +16639,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:21:35+00:00"
+  "updated_at": "2026-12-24T14:30:49+00:00"
 }

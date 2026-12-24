@@ -25,7 +25,7 @@ Answer Rodolfo’s questions in order. Verify copies live; distinguish intention
 
 Separate API enrollment from screenshot proof. For WhatsApp TXT, attach UTF-8 grouped by manager, feature state and account/campaign; separate unknowns, date snapshots on resends and verify exported totals in code. Screenshot recipe: `references/faithful-creative-copy-documentation.md`.
 
-Eggbev 03: `references/eggbev03-direct-source-attestation.md`.
+BOT/Direto: `references/eggbev03-direct-source-attestation.md`.
 
 Rodolfo `1568722979569930414`: `context/meta-creative-copy-policy.md` applies to all authorized clones. Turn inherited enabled `image_background_gen` off only on the copy, without another question; keep source and all other features intact. This supersedes older per-occurrence approval/preservation gates for this feature alone. Verify central build/resume/materialization/QA implementation, not just policy text.
 

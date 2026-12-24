@@ -15,7 +15,7 @@ metadata:
 
 Motor central e versionado de Campaign Ops. O agente interpreta o pedido e materializa um manifest; o executor cria/clona campanhas sem `Searching`, edição de código ou descoberta de rota dentro do hot path.
 
-Separar autorização comercial, admissão do modo no executor para a operação × conta, lease da conta e estado confirmado na Meta. Um GET bem-sucedido da fonte não habilita a escrita nem comprova acesso aos objetos de um predecessor de outra estratégia. Código instalado, testes verdes e `plan` aprovado não comprovam que anúncios foram criados, ativados ou entregues. Consultar o estado canônico de cada camada antes de declarar prontidão; no retorno, nomear o gate ainda pendente e relatar separadamente o que foi apenas ensaiado e o que foi verificado na Meta.
+Separar autorização comercial, admissão do modo no executor para a operação × conta, lease da conta e estado confirmado na Meta. Registrar cada continuação autenticada no mesmo pedido efetivo: se o gestor já tem delegação aplicável, não pedir novo aval comercial por falha técnica; se o responsável autorizar início imediato, persistir essa intenção sem inventar horário ou chamar a campanha de ativa. Aplicar o início pelo executor central somente após a conferência exigida para os mesmos IDs, sem pedir novamente uma decisão já registrada. Um GET bem-sucedido da fonte não habilita a escrita nem comprova acesso aos objetos de um predecessor de outra estratégia. Código instalado, testes verdes e `plan` aprovado não comprovam que anúncios foram criados, ativados ou entregues. Consultar o estado canônico de cada camada antes de declarar prontidão; no retorno, nomear só o gate ainda pendente e distinguir intenção registrada, prévia, publicação e ativação confirmadas.
 
 ## When to use
 

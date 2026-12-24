@@ -83,11 +83,11 @@ Não transformar envio de instrução em implantação autorizada, nem afirmar q
 
 Quando Rodolfo pedir para acompanhar, observar a execução até a entrega ou um bloqueio decisório concreto, sem assumir o writer nem enviar cobranças repetidas ao agente:
 
-1. Ler mensagens posteriores ao último checkpoint e conferir os artefatos que sustentam o avanço; ACK, indicador de atividade e resumo do próprio agente não comprovam aceite.
+1. Ler as mensagens posteriores ao último checkpoint na thread operacional e vincular a confirmação humana autenticada ao mesmo pedido. Se ela resolveu horário ou outro parâmetro, retirar essa pendência do próprio checkpoint sem sobrescrever o do executor nem pedir novo OK. ACK, indicador de atividade e resumo do agente não comprovam execução.
 2. Identificar o pacote e o recibo finais. Não somar testes de candidatos substituídos nem promover fixtures, lint ou revisão local a recuperação certificada em produção.
 3. Se a revisão mudar a finalidade do pacote, explicitar a diferença antes de recomendar autorização: inspeção/exportação não é reparo, e sua aprovação não libera escrita posterior.
 4. Para acompanhamento curto, manter observação limitada em foreground. Só prometer continuidade após encerrar o turno quando existir um mecanismo durável configurado e verificado; não criar cron apenas para responder uma consulta pontual. Quando Rodolfo disser que ainda enviará um novo pedido, iniciar em espera pelo comando humano na origem e correlacionar seu ID ao novo request, sem executar a hipótese nem retomar o lote anterior pausado. Usar estado/cursor próprios do observador, preservando o checkpoint e o writer do executor. Distinguir agendamento confirmado de primeira observação executada; a promessa de acompanhar até o fim exige também continuidade verificável após o limite de ciclos, não apenas uma instrução de renovação no prompt.
-5. Encerrar com o resultado ou com fato, causa comprovada/lacuna, recomendação e decisão exata pendente. Não pedir novamente uma confirmação igual sem mudança material, nem apresentar monitoramento concluído como reparo concluído.
+5. Encerrar com o resultado verificado ou com o que não aconteceu, o bloqueio que permanece e a ação exata de Rodolfo — ou “nenhuma”. Ao pedir uma decisão, diga se ela libera a execução ou apenas fixa um parâmetro; se o bloqueio técnico é independente, continue o reparo autorizado sem esperar a resposta. Não repita aprovações já dadas nem apresente acompanhamento concluído como reparo concluído.
 
 ## Execução ponta a ponta sem vai e vem
 
