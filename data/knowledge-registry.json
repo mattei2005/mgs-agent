@@ -9231,6 +9231,23 @@
       "updated_at": "2026-10-05T00:13:04+00:00"
     },
     {
+      "canonical_key": "security.wordpress.eggbev.account18.wp2fa-exception",
+      "canonical_source": "plugins/mgs-eggbev-sms-lab/README.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "security",
+      "effective_at": "2026-12-24T18:48:13+00:00",
+      "id": "DEC-EGGBEV-NICOLAS-2FA-1585730009077915783",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev: exceção permanente de WP 2FA somente para nicolas, WordPress ID 18",
+      "updated_at": "2026-12-24T18:48:13+00:00"
+    },
+    {
       "canonical_key": "acquisition.eggbev.quiz_sms.simpletexting_compliance",
       "canonical_source": "plugins/mgs-eggbev-quiz-sms/README.md",
       "consumers": [
@@ -20370,5 +20387,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:37:00+00:00"
+  "updated_at": "2026-12-24T18:48:13+00:00"
 }

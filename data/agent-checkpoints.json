@@ -8127,12 +8127,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-NICOLAS-2FA-1585730009077915783",
-      "next_step": "Fixar escopo, backup e inverso; aplicar pela API nativa do plugin e validar estado do usuário e preservação dos demais",
+      "next_step": "Exceção permanente confirmada em leitura nativa. Somente nicolas mudou. REPORT-INFRA 1585730861427327088 conferido. Nenhuma sessão foi aberta pelo Zeus; o titular usa seu login normal.",
       "objective": "Aplicar exceção permanente de WP 2FA apenas ao usuário nicolas ID 18 no WordPress Eggbev",
       "source": "discord:1585725556719231009:1585730009077915783",
-      "state": "preflight_autorizado",
+      "state": "concluido_validado",
       "thread_id": "1585725556719231009",
-      "updated_at": "2026-12-24T18:45:30+00:00"
+      "updated_at": "2026-12-24T18:48:37+00:00"
     },
     {
       "agent": "zeus",
@@ -8153,6 +8153,16 @@
       "state": "compliance_aprovado_e_envio_validado",
       "thread_id": "1582148778738061353",
       "updated_at": "2026-12-18T18:13:30+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "ZEUS-EGGBEV-SMS-UI-1585731012132868267",
+      "next_step": "Validar arquitetura de dados e runtime, construir candidato, testar navegador e painel nativo, aplicar com rollback",
+      "objective": "Publicar configuração com prévia e relatório diário no painel SMS da Quiz da Eggbev",
+      "source": "discord:1585725556719231009:1585731012132868267",
+      "state": "preflight_autorizado",
+      "thread_id": "1585725556719231009",
+      "updated_at": "2026-12-24T18:49:24+00:00"
     },
     {
       "agent": "zeus",
@@ -16681,5 +16691,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T18:45:30+00:00"
+  "updated_at": "2026-12-24T18:49:24+00:00"
 }

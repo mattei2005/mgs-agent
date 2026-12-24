@@ -2349,6 +2349,22 @@
     {
       "agent": "zeus",
       "host": "MatteiInc01",
+      "id": "zeus-eggbev-wp2fa-nicolas-1585730009077915783",
+      "type": "wordpress_individual_2fa_policy_exception",
+      "request_message_id": "1585728343163146351",
+      "confirmation_message_id": "1585730009077915783",
+      "thread_id": "1585725556719231009",
+      "target": "eggbev.com WP nicolas (18); WP 2FA 4.1.0, native excluded_users; no expiration",
+      "source": "plugins/mgs-eggbev-sms-lab/README.md#exceção-individual-de-wp-2fa--nicolas",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-nicolas-2fa-1585730009077915783/; change-reconciled.php rollback, reconcile_enforced, verify_rollback each in a new process; revalidate current scope before rollback",
+      "status": "active_native_validated_without_login_session",
+      "report_infra_message_id": "1585730861427327088",
+      "report_infra_status": "sent_verified",
+      "validation": "Policy verified apart from this single exclusion: all-users unchanged; plugin active; native account state excluded; 9 other accounts and target SMS role unchanged. Same-process stale plugin memoization was rolled back and verified; policy write, reconciliation and readback then passed in fresh processes. No login session or credentials changed; SMS ACL native smoke passed and quiz origin/edge HTTP 200."
+    },
+    {
+      "agent": "zeus",
+      "host": "MatteiInc01",
       "id": "zeus-eggbev-sms-operator-1585726292752597044",
       "confirmation_message_id": "1585726292752597044",
       "request_message_id": "1585726085927149609",
