@@ -9117,12 +9117,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-RECOVERY-1585650870580813995",
-      "next_step": "Acompanhar executor existente, conferir gastos e GAM/readback; se falhar, diagnosticar etapa exata e retomar runner canônico com o par original. Não encerrar apenas com pendência em execução.",
+      "next_step": "Nenhuma pendência do dia 23/12. Gastos ok/readback, zero erros, replay dry-run zero mudanças; GAM verify true, cutoff 23/12, replay already_applied/revisão 914; SMS audit 10688. Monitoramento canônico continua; sem alteração de código, cron ou credenciais.",
       "objective": "Recuperar preenchimento financeiro diário até 2026-12-23, preservando valores e executor único.",
-      "source": "discord:1185714635991679006/1545426987756298340/1585650870580813995; apps/finance-system/private/media-spend-runs/20261224T081823-0500; apps/finance-system/private/gam-email-runs/20261224T080319-0500",
-      "state": "in_progress: execução canônica iniciada pelo cron 20261224t081823-0500 em andamento; descoberta refeita com 391 contas, nenhuma falha de scan; retry automático de detalhe em curso. sem writer paralelo.",
+      "source": "discord:1185714635991679006/1545426987756298340/1585650870580813995; apps/finance-system/private/media-spend-runs/20261224T081823-0500/result.json; apps/finance-system/private/gam-email-runs/20261224T081819-0500/result.json; apps/finance-system/private/gam-email-runs/20261224T083748-0500/result.json; discord:1185714635991679006/1545426987756298340/1585652571148652618",
+      "state": "completed",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-24T13:31:26+00:00"
+      "updated_at": "2026-12-24T13:39:48+00:00"
     },
     {
       "agent": "zeus",
@@ -16629,5 +16629,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:33:56+00:00"
+  "updated_at": "2026-12-24T13:39:48+00:00"
 }
