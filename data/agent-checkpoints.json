@@ -2863,12 +2863,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-DELIVERY-1582840983060742186",
-      "next_step": "Reconciliar apenas saldo do request c312ea1a7c11e282c3e2ac8d7b0504db. Enquanto houver fire, somente ler/auditar; reler e publicar apenas o saldo permanente pelo outbox, sem repetir os pares enviados. Se a lane ficar livre, continuar do último claim/monitor canônico preservando receipts e IDs.",
-      "objective": "Publicar mapa original → final do lote SHEIN_US_EN da Kelly após auditoria",
-      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585503329096568896",
-      "state": "165/183 fontes auditadas e mapeadas na thread, com 97 imagens novas e 68 reenvios; publicados e relidos 28 pares adicionais nesta conferência. dos 18 pendentes, 14 ainda estavam na upload manual e 4 já com complete aguardam preservação/prova final. writer canônico vivo, sem writer concorrente. nenhuma nova versão para reenvio.",
+      "next_step": "Quando o fire e os claims estiverem livres, conciliar somente o recibo dessa geração, sem nova movimentação, ACL, cópia ou exclusão. O verificador exacto no scratch reconcile_landed_proof.py passou em modo leitura; o apply foi bloqueado sem writes pelo fire ativo. Depois executar auditoria de saldo, publicar só as quatro linhas e verificar igualdade por ID com verify_delivery_total.py.",
+      "objective": "Fechar o mapa original → final de 183 fontes do lote SHEIN_US_EN da Kelly",
+      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585507742154494058",
+      "state": "183/183 com complete canônico, nenhuma fonte na upload manual. 179/183 auditados permanentemente e publicados na thread. os quatro reenvios vid finais saíram da entrada e os originais estão íntegros no destino lote_1xcavl7u6szvkp_tcbwaxl8gelpi9_gwy. journal confirma o movimento; snapshot nativo relido, oito objetos com mesmos ids e quatro streams completos, acl equivalente, sem efeitos de nova escrita. falta apenas o recibo nativo que a manutenção não emitiu após o move e a auditoria/publicação final. dois cleans já estão em usados; a prova independente anterior confirma os mesmos aliases/providers/paths, não mover estoque para corrigir inventário.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T03:44:42+00:00"
+      "updated_at": "2026-12-24T04:19:17+00:00"
     },
     {
       "agent": "ares",
@@ -16549,5 +16549,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T04:17:13+00:00"
+  "updated_at": "2026-12-24T04:19:17+00:00"
 }
