@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from unittest.mock import patch
 
 sys.path.insert(0, '/root/mgs-agent/scripts')
@@ -12,6 +13,45 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_historical_afternoon_cannot_reuse_same_dates_other_notices_or_reports(self):
+        key = m.DEC22_AFTERNOON_KEY
+        source, job_hash, slot, notice_id = m.ACTIVE_OCCURRENCES[key]
+        notice = {'id': notice_id, 'channel_id': m.THREAD, 'author': {'id': '1496296175014252634'},
+                  'content': f'(job_id: {m.JOB})\nVocê precisa autenticar a Meta no Chrome do PC1.'}
+        text = 'Atualização de 22/12 às 14h02 recuperada e conferida na aba Contas com saldo.'
+        exact = notice | {'id': '123', 'content': text}
+        evening = notice | {'id': '124', 'content': text.replace('14h02', '21h02')}
+
+        def reconcile(messages, original=notice):
+            return m.reconcile_evening_delivery({'content': text}, key=key, get=lambda _, url: (
+                original if url.endswith('/' + notice_id) else messages))
+
+        self.assertIsNone(reconcile([evening]))
+        self.assertEqual(reconcile([evening, exact]), '123')
+        with self.assertRaises(ValueError):
+            reconcile([], notice | {'id': m.DEC22_MORNING_NOTICE})
+        with self.assertRaises(ValueError):
+            reconcile([exact | {'content': 'Outro relatório de 2026-12-22 às 14:02'}])
+        self.assertIn(key, m.HISTORICAL_FINANCE)
+        self.assertTrue(m.active_source_matches(key, source, {'contract_hash': job_hash, 'scheduled_at': slot,
+                                                             'origin_thread_id': m.THREAD}))
+        self.assertFalse(m.active_source_matches(key, m.DEC22_MORNING_SOURCE, {'contract_hash': job_hash,
+                                                                              'scheduled_at': slot, 'origin_thread_id': m.THREAD}))
+
+    def test_historical_event_join_rejects_duplicates_and_new_or_misclassified_events(self):
+        matches_events = import_module('mgs_finance_historical_d').matches_events
+        times = tuple(map(datetime.fromisoformat, ('2026-12-20T00:00:00Z', '2026-12-22T19:04:00Z',
+                                                   '2026-12-24T14:37:00Z', '2026-12-24T14:49:00Z')))
+        the_event = {'time': '2026-12-22T11:58:45+0000', 'local_date': '2026-12-22', 'amount_minor': 1,
+                     'window': 'original', 'type': 'ad_account_billing_charge', 'currency': 'USD', 'references': ['exact']}
+        expected = {'exact': (the_event['time'], the_event['local_date'], 1, 'original')}
+        check = lambda rows: matches_events(rows, *times, expected, 'America/New_York')
+        self.assertTrue(check([the_event]))
+        for rows in ([], [the_event, the_event], [the_event | {'references': ['other']}],
+                     [the_event | {'currency': 'BRL'}], [the_event | {'local_date': '2026-12-21'}],
+                     [the_event | {'window': 'later'}], [the_event | {'time': '2026-12-24T14:45:00Z'}]):
+            self.assertFalse(check(rows))
+
     def test_dec24_morning_rate_limit_notice_stays_bound_to_its_slot(self):
         key = m.DEC24_MORNING_KEY
         source = {'job_id': m.JOB, 'contract_hash': m.DEC22_HASH, 'scheduled_at': m.DEC24_MORNING_SLOT,

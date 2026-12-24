@@ -80,6 +80,11 @@ def parser() -> argparse.ArgumentParser:
     execute.add_argument("--manifest", required=True)
     execute.add_argument("--confirm-execute", action="store_true")
     execute.add_argument("--offline-fake", action="store_true", help="test transport; never contacts Meta")
+    direct = sub.add_parser("direct-publish", help="exact authorized Eggbev Direct recovery")
+    direct.add_argument("--manifest", required=True)
+    mode = direct.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--confirm-execute", action="store_true")
+    mode.add_argument("--read-only", action="store_true")
     media = sub.add_parser("media-register")
     media.add_argument("--registry", default=str(DEFAULT_MEDIA))
     media.add_argument("--account-id", required=True)
@@ -135,6 +140,15 @@ def parser() -> argparse.ArgumentParser:
 
 def _main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.command == "direct-publish":
+        from .eggbev_direct_publication import publish
+        try:
+            result = publish(load_json(args.config), args.manifest, confirm_execute=args.confirm_execute,
+                             read_only=args.read_only)
+        except BlockingIOError as exc:
+            raise ManifestError('Direct account/request mutex is busy; no parallel writer admitted') from exc
+        print(json.dumps(result, ensure_ascii=False))
+        return 0
     if args.command == "media-register":
         if not args.confirm_readback:
             raise SystemExit("media-register requires --confirm-readback")

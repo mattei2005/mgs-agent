@@ -290,7 +290,9 @@ def validate_account_policy(manifest: Manifest, config: dict[str, Any]) -> None:
 def prevalidate_payload(payload: dict[str, Any], registry: MediaRegistry) -> dict[str, Any]:
     manifest = Manifest.from_dict(payload)
     if manifest.operation == EGGBEV_DIRECT:
-        raise ManifestError(HOLD)
+        from .eggbev_direct_publication import manifest_admitted
+        if not manifest_admitted(manifest):
+            raise ManifestError(HOLD)
     checks = ["schema_v3", "unique_idempotency", "timezone_start", "safe_creative_payload"]
     media_keys: list[str] = []
     source_ad_ids: list[str] = []

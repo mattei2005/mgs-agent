@@ -19,8 +19,11 @@ def validate(manifest, binding, policy):
     route = policy['accounts'][account].get('pure_clone_read_only')
     require(account == '1481815942722118' and route is True,
             'Eggbev Direct clone preview is not enabled for this account')
-    require(manifest.raw.get('prevalidated') is False and 'prevalidation' not in manifest.raw,
-            'Eggbev Direct clone preview cannot be sealed')
+    from .eggbev_direct_publication import manifest_admitted
+    from .prevalidation import verify_prevalidation
+    require((manifest.raw.get('prevalidated') is False and 'prevalidation' not in manifest.raw)
+            or (manifest_admitted(manifest) and verify_prevalidation(manifest.raw)),
+            'Eggbev Direct clone preview cannot be sealed outside the exact publisher')
     origin = manifest.raw.get('discord_origin')
     verify_discord_origin(origin, policy, binding['thread_id'])
     require(manifest.request_id == 'eggbev-direct-' + origin['message_id'],

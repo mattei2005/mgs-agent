@@ -116,5 +116,7 @@ def reject_direct_origin_alias(manifest: Manifest, config: dict[str, Any]) -> No
 
 def require_live_writer(manifest: Manifest, config: dict[str, Any]) -> None:
     if manifest.operation == EGGBEV_DIRECT:
-        raise ManifestError(HOLD)
+        from .eggbev_direct_publication import enabled, manifest_admitted
+        if not (enabled(config) and manifest_admitted(manifest)):
+            raise ManifestError(HOLD)
     reject_direct_origin_alias(manifest, config)

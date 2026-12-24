@@ -8117,12 +8117,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-DIRECT03-1585661016941928539",
-      "next_step": "Ares implementar e validar em conjunto admissão/selagem de pure_clone Direct, coordenação excludente e ativação Direct após QA, com comparação de baseline. Retomar somente o pedido original e readback das seis; Zeus coordena sem writer paralelo nem reautenticação.",
-      "objective": "Recuperar eggbev-direct-1585646022691127400: 1x306 + 5x440, US$50/dia/cópia, início imediato após QA; Ares único executor",
-      "source": "discord:1185714635991679006/1580936751915077752/1585666781245349970; discord:1185714635991679006/1580936751915077752/1585667979754999910; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
-      "state": "pendente: ares encerrou a tentativa com prévia verificada e sem publicação; na releitura executor plan_only e nenhum recibo meta de execução. sem aprovações humanas pendentes. separação do system user registrada; nenhuma fila automática de publicação comprovada",
+      "next_step": "Aguardar confirmação crítica para permissão de anúncios somente na Página 1571803049346148 ao System User Direct existente; não ampliar ao perfil IG sem nova necessidade comprovada. Revalidar Page/IG, revisar conflito de miniatura sem alterar manifesto, reconciliar os IDs 120251616898820507 e 120251616898860507 e completar sem recriar as duas. Ares único writer, seis completas antes de ativar.",
+      "objective": "Concluir eggbev-direct-1585646022691127400; Ares único executor Meta; 1x306 e 5x440, US$50/dia e início após QA",
+      "source": "discord:1185714635991679006/1580936751915077752/1585669034094104668; discord:1185714635991679006/1580936751915077752/1585671987244703845; discord:1185714635991679006/1580936751915077752/1585672787144745104; data/ares/meta-ads/engine-v3/audit/eggbev-direct-1585646022691127400.json",
+      "state": "duas estruturas pausadas verificadas por get com us$50/dia, um conjunto e zero anúncios; quatro não criadas; nenhuma ativada. meta negou permissão da página ao system user. bloqueio decisório de permissão, sem autorização para alterar. guard antecipado instalado, 41 testes passaram",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T14:41:53+00:00"
+      "updated_at": "2026-12-24T14:59:52+00:00"
     },
     {
       "agent": "zeus",
@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Retomar pelo mesmo request sem aprovação adicional. Entregar admissão/selagem e executor Direct com sua própria conferência, mais coordenação mutuamente exclusiva sem mexer no histórico cancelado. Verificar regressão comparativa e deploy isolado; criar somente as seis pausadas, confirmar todas e ativar imediatamente. Diagnóstico técnico no audit dedicado.",
-      "objective": "Eggbev Direct Conta 03: 1 cópia da 120251549495360507 e 5 da 120251607518140507, US$50/dia cada, criar pausadas e iniciar imediatamente após readback das seis.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; discord:1185714635991679006/1580936751915077752/1585663605116768360; discord:1185714635991679006/1580936751915077752/1585666781245349970; discord:1185714635991679006/1580936751915077752/1585667278043750401; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
-      "state": "rodolfo confirmou execução exclusiva pelo system user direct; zeus delegou manutenção e execução ao ares sem writer paralelo. prévia com fontes reais (24 anúncios, 3 bundles) e 35 testes direct passaram. cópia isolada do estado comprovou negativas de replay e claim compartilhado; baseline ampliada 124 passaram, 10 não passaram com runtime inalterado. plan_only, selagem/transporte negados; ativador existente não é direct. nenhuma consulta ao anunciante, nenhuma alteração de produção nem write meta.",
+      "next_step": "Solicitar habilitação mínima de anúncios para o System User corporativo exclusivamente na Página 1571803049346148. Em paralelo técnico autorizado, aplicar normalização isolada apenas em payload de vídeo, com regressão, preservando selo, pedido e evidência. Depois de comprovar a permissão, reler 441/442, recuperar só anúncios/criativos ausentes pelo executor, criar 443–446 pausadas, conferir as seis e ativar imediatamente; jamais repetir shells, trocar ator, editar o predecessor ou alterar orçamento/horário.",
+      "objective": "Pedido autorizado: Eggbev Direct/System User Conta 03, 1 cópia da 306 e 5 da 440 a US$50/dia, iniciar imediatamente após QA dos seis.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585669034094104668; discord:1185714635991679006/1580936751915077752/1585671987244703845; data/ares/meta-ads/engine-v3/audit/eggbev-direct-1585646022691127400.json; data/ares/meta-ads/engine-v3/state/checkpoints/eggbev-direct-1585646022691127400-1481815942722118.json",
+      "state": "executado somente pelo direct-publish instalado e manifesto preservado. b1 chegou a shells_normalized. get meta confirmou 441 120251616898820507 e 442 120251616898860507, ambos paused, us$50/dia, 1 conjunto paused e 0 anúncios cada. 443–446 não foram tentadas. nenhuma ativação. os 16 childs da fase de materialização foram rejeitados; meta 10/1341012 e 10/3858749 negou publicação na página 1571803049346148 (tarefa ads), além de 100/1443051 por image_hash e image_url simultâneos. projeção técnica testada offline: 16/24 conflitos; manifesto/selo/journal preservados e nenhuma permissão alterada.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T14:37:57+00:00"
+      "updated_at": "2026-12-24T14:57:22+00:00"
     },
     {
       "agent": "ares",
@@ -15592,12 +15592,12 @@
     {
       "agent": "ares",
       "id": "shein-1585669001063833711",
-      "next_step": "Verificar novamente após publicação da mudança no campo Parâmetros de URL para os três anúncios da C431, ou receber autorização expressa para corrigir somente essas UTMs ou indicação de outra fonte. Preservar request, mídias, copy, orçamento, lance e relógio original.",
+      "next_step": "Para concluir sem relaxar os guards, solicitar outra campanha-fonte da Yolokfx 02 com definição editável ou autorização estrutural separada de uma rota canônica para recuperar exact post da fonte por evidência viva. Não voltar o tracking errado nem mudar publicações, mídia, estratégia, orçamento ou início sem o gate aplicável; manter mesmo request na retomada.",
       "objective": "Duplicar C431 em três campanhas da Yolokfx 02 G006, US$35/dia cada, COCAP US$0,90, início 24/12/2026 13h ET; seis imagens em três grupos explícitos",
-      "source": "discord:1558134300325716050:1585669001063833711; discord:1558134300325716050:1585670744829067337; data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585669001063833711/source-post-correction-recheck-1585670744829067337.json",
-      "state": "correção manual informada por nicolas na mensagem 1585670744829067337, não refletida na versão publicada consultada: novo preflight e get direto paginado confirmam a mesma c431 única e os três anúncios ativos ainda com url_tags efetivos da c245. o link da c431 segue correto nos três. o bloqueio foi reproduzido antes de qualquer reserva, upload, cópia ou agendamento.",
+      "source": "discord:1558134300325716050:1585669001063833711; discord:1558134300325716050:1585671449371213825; data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585669001063833711/source-tracking-repair-1585671449371213825.json",
+      "state": "correção de tracking explicitamente autorizada em 1585671449371213825 e confirmada via readback: duas tags corrigidas nos 3 anúncios originais da 431, mesmos ad ids, posts, instagram, assets, campos operacionais, configuração e status. a meta passa a expor post existente sem object_story_spec inclusive quando ambos campos foram validados e enviados; lineage de cada anúncio-fonte aponta a outro post. o executor canônico recusou a duplicação com upstream page/post lineage does not match antes de preparar mídia. três pacotes anexados e um técnico de diagnóstico não utilizado preservado; sem reservas, uploads de mídia, job, campanhas novas ou agendamento deste pedido.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-24T14:50:27+00:00"
+      "updated_at": "2026-12-24T15:01:04+00:00"
     },
     {
       "agent": "ares",
@@ -16651,5 +16651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:50:27+00:00"
+  "updated_at": "2026-12-24T15:01:04+00:00"
 }
