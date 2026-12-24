@@ -16961,15 +16961,32 @@
         "ares"
       ],
       "domain": "ares.campaign-ops.eggbev",
-      "effective_at": "2026-12-23T13:52:49+00:00",
-      "id": "ares-eggbev-direct-conta03-duplication-prep-1585294110615666690",
+      "effective_at": "2026-12-24T13:00:26+00:00",
+      "id": "ares-eggbev-direct-conta03-duplication-execution-1585643317843206206",
       "kind": "decision",
       "owner": "rodolfo",
       "review_due": null,
       "status": "active",
       "superseded_by": null,
+      "title": "Pedidos equivalentes de Nicolas na Eggbev Direto Conta 03 autorizam executar duplicação sem novo aval do Rodolfo",
+      "updated_at": "2026-12-24T13:02:09+00:00"
+    },
+    {
+      "canonical_key": "ares.eggbev.g006.direct.account03.duplication-preparation-authority",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "ares.campaign-ops.eggbev",
+      "effective_at": "2026-12-23T13:52:49+00:00",
+      "id": "ares-eggbev-direct-conta03-duplication-prep-1585294110615666690",
+      "kind": "decision",
+      "owner": "rodolfo",
+      "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ares-eggbev-direct-conta03-duplication-execution-1585643317843206206",
       "title": "Rodolfo dispensa novo aval para preparar e validar duplicações Eggbev Direto Conta 03 na mesma origem",
-      "updated_at": "2026-12-23T13:55:54+00:00"
+      "updated_at": "2026-12-24T13:02:09+00:00"
     },
     {
       "canonical_key": "ares.eggbev.manual-recovery.operator-confirmed",
@@ -20335,5 +20352,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-23T15:38:25+00:00"
+  "updated_at": "2026-12-24T13:02:09+00:00"
 }
