@@ -9116,6 +9116,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-RECOVERY-1585650870580813995",
+      "next_step": "Acompanhar executor existente, conferir gastos e GAM/readback; se falhar, diagnosticar etapa exata e retomar runner canônico com o par original. Não encerrar apenas com pendência em execução.",
+      "objective": "Recuperar preenchimento financeiro diário até 2026-12-23, preservando valores e executor único.",
+      "source": "discord:1185714635991679006/1545426987756298340/1585650870580813995; apps/finance-system/private/media-spend-runs/20261224T081823-0500; apps/finance-system/private/gam-email-runs/20261224T080319-0500",
+      "state": "in_progress: execução canônica iniciada pelo cron 20261224t081823-0500 em andamento; descoberta refeita com 391 contas, nenhuma falha de scan; retry automático de detalhe em curso. sem writer paralelo.",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-24T13:31:26+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-RELEASE-GUARD-1551985522380111956",
       "next_step": "Proteção encerrada; confirmar separadamente competência/vigência de J2fixo5.08 antes de reparar cotação automática; não restaurar fórmula nem aplicar taxa globalmente por inferência.",
       "objective": "Automatizar publicação coordenada sem perder execuções financeiras agendadas",
@@ -12880,12 +12890,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Confirmar IDs exatos de fontes Direct/quiz e verificar estratégia ao vivo; não usar a 306 encontrada em BOT como fonte Direct. Reconciliar coordenação anterior com leitura autorizada e fence intacto, implementar/testar modalidade de duplicação Direct separada sem ampliar acesso nem alterar BOT. Resolver início conforme contrato confirmado ou solicitar horário explícito se for material. Fazer dry-run, write autorizado, readback e SB somente após gates aprovados; manter mesmo request.",
-      "objective": "Pedido novo do Rodolfo: Eggbev Conta 03 (tráfego direto via quiz), duplicar 306 uma vez e 440 cinco vezes, US$50 por cópia, total US$300 diários. Não declarou horário explícito novo.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; context/routes.md; docs/ares-eggbev-direct-engine.md; data/ares/meta-ads/audit/eggbev/cross-account/eggbev03-cross-account-1571623835822858352/uncertain-seed-followup-readback.json",
-      "state": "pedido humano autenticado, conta escopada. dois pedidos originais de nicolas e predecessor bot cancelados localmente (replay bloqueado). lease da conta 03 ainda bloqueia sua leitura: a meta invalidou a sessão da identidade original do bot na tentativa de readback, http 400 code 190/460. rota direct instalada só aceita planejamento do zero. auditoria encontrou 306 da mesma conta ligada a bot/messenger; não prova a identidade da fonte direct. 440 ainda não confirmada ao vivo. zero writes meta, sem agendamento, reservas ou manifesto executivo.",
+      "next_step": "Destravar coordenação sem reexecutar o lote cancelado: recuperar readback dos objetos históricos pela identidade aprovada e aplicar liberação auditada com fence contra replay. Em manutenção separada, implementar/validar modo de duplicação e tracking Website URL no v3 para Direct Conta 03, sem alterar BOT ou outras contas. Conservar mídias/copy, evento, lances e otimização reais; novo tracking sem colisão e placement literal. Não adotar início antigo nem inventar horário. Após gates, executar o mesmo pedido, verificar as seis árvores e registrar na SB.",
+      "objective": "Novo pedido do Rodolfo na Eggbev Direto Conta 03 1481815942722118: fonte 306 ID 120251549495360507, 1 cópia; fonte 440 ID 120251607518140507, 5 cópias; US$50/dia por cópia e US$300/dia no total. Novo início não especificado.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; discord:1185714635991679006/1580936751915077752/1585649406491889696; context/routes.md; docs/ares-eggbev-direct-engine.md",
+      "state": "rodolfo informou ids exatos em 1585649406491889696; ambos relidos pela api meta com a identidade aprovada do direct. conta usd/et e escopo digital trust, 1 conjunto e 4 anúncios por fonte, urls https de site, g006-s, nomes/utms coerentes e sem welcome do messenger, mesma page e pixel. fontes têm add_to_wishlist (não inventar subscribe); 306 value, 440 offsite_conversions, ambas lowest_cost_without_cap. a 306 bot do histórico tem outro id e foi excluída do escopo. cancelamentos locais já aplicados; lease do predecessor permanece bloqueando a escrita e leitura do predecessor na identidade original falhou com 190/460, sem alterações de credencial. gate instalado rejeita pure_clone e writer em direct. nenhuma campanha criada, agendada ou alterada, e nenhuma utm reservada.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T13:20:51+00:00"
+      "updated_at": "2026-12-24T13:28:54+00:00"
     },
     {
       "agent": "ares",
@@ -16609,5 +16619,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:20:51+00:00"
+  "updated_at": "2026-12-24T13:31:26+00:00"
 }
