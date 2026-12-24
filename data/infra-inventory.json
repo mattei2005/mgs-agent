@@ -1820,10 +1820,26 @@
         "probe": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/source-preflight.py",
         "bot_readback": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/bot-cancelled-live-readback.json",
         "activation_authority_message_id": "1585663605116768360",
-        "status": "immediate_after_qa_authorized_bot_readback_190_460_direct_writer_not_enabled",
+        "status": "direct_system_user_isolation_authorized_ares_preview_verified_publication_not_admitted",
+        "publication_blocker_receipt": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
+        "isolation_authority_message_id": "1585666781245349970",
+        "isolation_canonical_key": "ares.eggbev.g006.direct.account03.executor-isolation",
+        "direct_recovery_handoff_message_id": "1585667278043750401",
+        "isolation_report_infra_message_id": "1585667779736903865",
+        "isolation_report_infra_readback": "sent_verified",
+        "campaign_writer": "ares",
         "bot_lease_released": false,
         "meta_writes": 0,
         "live_runtime_changed": false
+      },
+      "direct_exclusive_publish_checkpoint_1585667278043750401": {
+        "account_id": "1481815942722118",
+        "authority_message_id": "1585666781245349970",
+        "checkpoint_id": "eggbev-direct-1585646022691127400",
+        "evidence": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
+        "status": "direct_preview_verified_publication_not_admitted",
+        "meta_writes": 0,
+        "runtime_changed": false
       },
       "duplicate_orders_supersession_1585646022691127400": {
         "account_id": "1481815942722118",

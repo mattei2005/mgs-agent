@@ -2838,6 +2838,24 @@
       "updated_at": "2026-12-11T18:50:39+00:00"
     },
     {
+      "canonical_key": "ares.eggbev.g006.direct.account03.executor-isolation",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "acquisition",
+      "effective_at": "2026-12-24T14:33:40.913000+00:00",
+      "id": "ARES-EGGBEV-DIRECT03-EXECUTOR-ISOLATION-1585666781245349970",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Eggbev Conta 03 Direct usa exclusivamente o System User no executor e não depende da recuperação de outra estratégia",
+      "updated_at": "2026-12-24T14:37:00+00:00"
+    },
+    {
       "canonical_key": "ares.eggbev-us-cc-en-bot.fixed-routes",
       "canonical_source": "data/ares/discord/eggbev-fixed-routes.json",
       "consumers": [
@@ -20352,5 +20370,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T13:02:09+00:00"
+  "updated_at": "2026-12-24T14:37:00+00:00"
 }

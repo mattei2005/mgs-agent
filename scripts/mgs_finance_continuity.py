@@ -79,11 +79,18 @@ DEC22_MORNING_NOTICE = '1584919983253618883'
 DEC22_MORNING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261222T0802')
 DEC22_MORNING_RUN = DEC22_QUEUE / 'runs' / DEC22_MORNING_KEY
 RECOVERIES[DEC22_MORNING_KEY] = (DEC22_MORNING_RUN, 'resume-safe-attempt99-live-workbook.json')
+DEC24_MORNING_KEY = '6c317d85fd8f837a6724e043'
+DEC24_MORNING_SLOT = '2026-12-24T08:02:00-05:00'
+DEC24_MORNING_SOURCE = SOURCE + ':20261224T0802'
+DEC24_MORNING_NOTICE = '1585646021076324352'
+DEC24_MORNING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261224T0802')
+DEC24_MORNING_RUN = DEC22_QUEUE / 'runs' / DEC24_MORNING_KEY
+RECOVERIES[DEC24_MORNING_KEY] = (DEC24_MORNING_RUN, 'same-slot-final-workbook.json')
 HISTORICAL_FINANCE = {
     DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
     DEC22_MORNING_KEY: (DEC22_MORNING_NATIVE_RUN, 'resume-safe-attempt99-'),
 }
-SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, *HISTORICAL_FINANCE)
+SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE)
 ACTIVE_OCCURRENCES = {
     DEC22_KEY: (DEC22_SOURCE, DEC22_HASH, DEC22_SLOT, DEC22_NOTICE),
     DEC23_KEY: (DEC23_SOURCE, DEC23_HASH, DEC23_SLOT, DEC23_NOTICE),
@@ -91,6 +98,7 @@ ACTIVE_OCCURRENCES = {
     DEC23_EVENING_KEY: (DEC23_EVENING_SOURCE, DEC23_HASH, DEC23_EVENING_SLOT, DEC23_EVENING_NOTICE),
     DEC21_KEY: (DEC21_SOURCE, DEC22_HASH, DEC21_SLOT, DEC21_NOTICE),
     DEC22_MORNING_KEY: (DEC22_MORNING_SOURCE, DEC22_HASH, DEC22_MORNING_SLOT, DEC22_MORNING_NOTICE),
+    DEC24_MORNING_KEY: (DEC24_MORNING_SOURCE, DEC22_HASH, DEC24_MORNING_SLOT, DEC24_MORNING_NOTICE),
 }
 
 
@@ -147,12 +155,13 @@ def require_active_owner(base, contract, *, key):
     source_key, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
     profile = Path('/root/.hermes/profiles/zeus')
     job = next(j for j in load(profile / 'cron/jobs.json')['jobs'] if j['id'] == JOB)
-    original_run = HISTORICAL_FINANCE[key][0] if key in HISTORICAL_FINANCE else RECOVERIES[key][0]
+    original_run = (DEC24_MORNING_NATIVE_RUN if key == DEC24_MORNING_KEY
+                    else HISTORICAL_FINANCE[key][0] if key in HISTORICAL_FINANCE else RECOVERIES[key][0])
     original = load(base / original_run / 'contract-before.json')
     core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
             'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
     if (not scope(job, key=key) or any(contract[k] != original[k] for k in core)
-            or (key in (DEC23_KEY, DEC23_MORNING_KEY, *HISTORICAL_FINANCE) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
+            or (key in (DEC23_KEY, DEC23_MORNING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE) and (job['origin'].get('user_id'), job['origin'].get('thread_id')) != ('344196393512075265', THREAD))):
         raise RuntimeError('Original finance contract or live claim changed')
     with sqlite3.connect(f'file:{DEC22_QUEUE}/queue.sqlite3?mode=ro', uri=True) as db:
         rows = list(db.execute('SELECT key, source_key, source, state, owner, lease_until FROM requests WHERE owner IS NOT NULL'))
@@ -178,7 +187,7 @@ def require_active_owner(base, contract, *, key):
             and source['scheduled_at'] == slot and source['origin_thread_id'] == THREAD and state == 'running' and lease > time.time()
             and w['state'] == 'running' and ps[0] != 'Z' and ps[19] == w['start_ticks'] and owner == 'supervisor:' + ps[1]
             and row and row[0] == 'oneshot' and row[2] is None and 0 <= row[1] - w['started'] < 30 and msg and msg[0]
-            and (key not in (DEC23_KEY, DEC23_MORNING_KEY, *HISTORICAL_FINANCE) or msg[1])):
+            and (key not in (DEC23_KEY, DEC23_MORNING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE) or msg[1])):
         raise RuntimeError('Finance recovery session does not own the exact occurrence')
     return job
 
@@ -196,7 +205,11 @@ def scope(job, *, key=KEY):
             and (key != DEC23_EVENING_KEY or (
                 (job.get('origin') or {}).get('user_id') == '344196393512075265'
                 and (job.get('origin') or {}).get('thread_id') == THREAD
-                and (job.get('last_dispatch') or {}).get('scheduled_at') == DEC23_EVENING_SLOT)))
+                and (job.get('last_dispatch') or {}).get('scheduled_at') == DEC23_EVENING_SLOT))
+            and (key != DEC24_MORNING_KEY or (
+                (job.get('origin') or {}).get('user_id') == '344196393512075265'
+                and (job.get('origin') or {}).get('thread_id') == THREAD
+                and (job.get('last_dispatch') or {}).get('scheduled_at') == DEC24_MORNING_SLOT)))
 
 
 def active_source_matches(key, source_key, source):
@@ -639,6 +652,26 @@ def seal_active(metrics_dir, structural_path, preflight_path, *, base=BASE, read
         return receipt
 
 
+def seal_dec24_morning(*, base=BASE, reader=read_workbook):
+    from mgs_finance_same_slot import verify
+
+    key = DEC24_MORNING_KEY
+    root, snapshot = base / RECOVERIES[key][0], RECOVERIES[key][1]
+    state = base / 'data/meta-manual-payments'
+    with (state / 'writer.lock').open('r') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        contract = load(state / 'digital-trust-workbook-contract.json')
+        require_active_owner(base, contract, key=key)
+        book = reader(contract)
+        receipt = verify(base, root, base / DEC24_MORNING_NATIVE_RUN, (key, *ACTIVE_OCCURRENCES[key]), contract, book)
+        for path, data in ((root / snapshot, book), (financial_receipt_path(base, key), receipt)):
+            if path.exists():
+                assert load(path) == data, 'same-slot seal drift'
+            else:
+                atomic(path, data)
+    return receipt
+
+
 def financial_receipt_path(base, key):
     return base / RECOVERIES[key][0] / ('resume-safe-attempt10-financial-validation.json'
                                       if key == DEC23_EVENING_KEY else 'recovery-financial-validation.json')
@@ -859,6 +892,14 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
     if any(receipt.get(k) != 0 for k in ('payments_executed', 'billing_changes', 'meta_writes', 'cron_changes')):
         raise ValueError('Recovery safety gate mismatch')
     frozen = load(root / snapshot)
+    if key == DEC24_MORNING_KEY:
+        from mgs_finance_same_slot import verify
+        try:
+            checked = verify(base, root, base / DEC24_MORNING_NATIVE_RUN, (key, *ACTIVE_OCCURRENCES[key]), contract, frozen)
+        except (AssertionError, InvalidOperation) as exc:
+            raise ValueError('Same-slot financial proof drift') from exc
+        if receipt != checked:
+            raise ValueError('Same-slot financial seal drift')
     if key in HISTORICAL_FINANCE:
         try:
             checked = historical_receipt(base, contract, frozen, key=key)
@@ -955,6 +996,7 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     slot_label = stamp.strftime('%d/%m')
     slot_time = stamp.strftime('%H[h:]%M')
     expected_notice = ('Você precisa autenticar a Meta no Chrome do PC1.' if key in HISTORICAL_FINANCE
+                       else 'A atualização das 08h02 ET não foi concluída porque a API da Meta atingiu o limite de chamadas' if key == DEC24_MORNING_KEY
                        else 'A atualização das 21h02 ficou na fila')
     notice = get('GET', url + '/' + notice_id)
     if ((notice.get('id'), notice.get('channel_id'), notice.get('author', {}).get('id')) !=

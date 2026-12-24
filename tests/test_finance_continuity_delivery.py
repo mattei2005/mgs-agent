@@ -12,6 +12,37 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec24_morning_rate_limit_notice_stays_bound_to_its_slot(self):
+        key = m.DEC24_MORNING_KEY
+        source = {'job_id': m.JOB, 'contract_hash': m.DEC22_HASH, 'scheduled_at': m.DEC24_MORNING_SLOT,
+                  'origin_thread_id': m.THREAD}
+        notice = {'id': m.DEC24_MORNING_NOTICE, 'channel_id': m.THREAD, 'author': {'id': '1496296175014252634'},
+                  'content': f'(job_id: {m.JOB})\nA atualização das 08h02 ET não foi concluída porque a API da Meta atingiu o limite de chamadas'}
+        text = 'Atualização de 24/12 às 08h02 recuperada e conferida na aba Contas com saldo.'
+        exact = notice | {'id': '123', 'content': text}
+        later = notice | {'id': '124', 'content': text.replace('08h02', '14h02')}
+
+        def reconcile(messages, orig=notice):
+            return m.reconcile_evening_delivery({'content': text}, key=key, get=lambda _, url: (
+                orig if url.endswith('/' + m.DEC24_MORNING_NOTICE) else messages))
+
+        self.assertIsNone(reconcile([later]))
+        self.assertEqual(reconcile([later, exact]), '123')
+        for messages, original in (([exact | {'content': text + ' diferente'}], notice),
+                                   ([exact, exact | {'id': '125'}], notice),
+                                   ([], notice | {'content': f'(job_id: {m.JOB})\nVocê precisa autenticar a Meta no Chrome do PC1.'})):
+            with self.assertRaises(ValueError):
+                reconcile(messages, original)
+        self.assertTrue(m.active_source_matches(key, m.DEC24_MORNING_SOURCE, source))
+        self.assertFalse(m.active_source_matches(key, m.DEC24_MORNING_SOURCE, source | {'scheduled_at': m.DEC23_EVENING_SLOT}))
+        job = {'id': m.JOB, 'enabled': True, 'state': 'scheduled',
+               'origin': {'user_id': '344196393512075265', 'thread_id': m.THREAD},
+               'last_dispatch': {'scheduled_at': m.DEC24_MORNING_SLOT}}
+        with patch.object(m, 'native_contract_hash', return_value=m.DEC22_HASH):
+            self.assertTrue(m.scope(job, key=key))
+            self.assertFalse(m.scope(job | {'last_dispatch': {'scheduled_at': '2026-12-24T14:02:00-05:00'}}, key=key))
+            self.assertFalse(m.scope(job | {'fire_claim': {'by': 'native'}}, key=key))
+
     def test_dec22_morning_delivery_uses_its_own_notice_time_and_observer(self):
         supervisor = import_module('mgs_automation_supervisor')
         key = m.DEC22_MORNING_KEY

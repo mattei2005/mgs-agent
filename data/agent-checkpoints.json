@@ -8117,12 +8117,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-EGGBEV-DIRECT03-1585661016941928539",
-      "next_step": "Gate protegido: revalidar sessão existente do perfil original do BOT, sem mudar Direct, app, grants ou billing; qualquer alteração de credencial pede confirmação crítica. Rodar o probe de reconciliação após reautenticação; manter replay do cancelado vedado, concluir publicação isolada e regressão antes da execução pelas rotas de Ares; criar pausadas, QA/readback e ativar imediatamente. Não pedir início de novo.",
-      "objective": "Concluir o pedido único eggbev-direct-1585646022691127400: 1x306 + 5x440, US$50/dia/cópia, início imediato após QA, Ares único writer",
-      "source": "discord:1185714635991679006/1580936751915077752/1585663605116768360; discord:1185714635991679006/1585651259707494460/1585663997657489568; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/bot-cancelled-live-readback.json",
-      "state": "início imediato autenticado em 1585663605116768360; supersede a pendência de horário. nenhuma aprovação comercial falta. sources verificadas com bisu. origem bot 310–314 cancelada; release bloqueado por meta http 400 190/460 no perfil original, confirmado no preflight somente get; recibo, estados e quatro ids preservados. executor direto permanece plan_only; sem audit/checkpoint novo de execução meta.",
+      "next_step": "Ares implementar e validar em conjunto admissão/selagem de pure_clone Direct, coordenação excludente e ativação Direct após QA, com comparação de baseline. Retomar somente o pedido original e readback das seis; Zeus coordena sem writer paralelo nem reautenticação.",
+      "objective": "Recuperar eggbev-direct-1585646022691127400: 1x306 + 5x440, US$50/dia/cópia, início imediato após QA; Ares único executor",
+      "source": "discord:1185714635991679006/1580936751915077752/1585666781245349970; discord:1185714635991679006/1580936751915077752/1585667979754999910; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
+      "state": "pendente: ares encerrou a tentativa com prévia verificada e sem publicação; na releitura executor plan_only e nenhum recibo meta de execução. sem aprovações humanas pendentes. separação do system user registrada; nenhuma fila automática de publicação comprovada",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T14:25:28+00:00"
+      "updated_at": "2026-12-24T14:41:53+00:00"
     },
     {
       "agent": "zeus",
@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Coordenar com a manutenção técnica já autorizada e em curso, sem writer concorrente: reconciliar a lease separadamente com evidência e preservar o cancelamento do BOT, estabelecer publicação isolada Direct Conta 03, revalidar fontes e tracking, criar o mesmo lote PAUSED, ler e conferir a hierarquia e então ativar imediatamente e validar o status por GET. Não pedir aprovação de horário ou orçamento outra vez.",
-      "objective": "Eggbev Direto Conta 03: duplicar 306 (120251549495360507) uma vez e 440 (120251607518140507) cinco vezes, US$50/dia por cópia; ativação imediata após QA de todas as cópias, autorizada por Rodolfo 1585663605116768360.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; discord:1185714635991679006/1580936751915077752/1585649406491889696; discord:1185714635991679006/1580936751915077752/1585663605116768360; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585661016941928539/source-readback.json",
-      "state": "autorização de início imediato autenticada na origem em 2026-12-24t14:21:03.665z; não há aprovação comercial adicional pendente. prévia pure_clone conta 03 instalada, fontes e seus 24 slots verificados pelo system user; executor ainda plan_only/write_enabled=false. lease do bot cancelado permanece recovery_pending: seis posts históricos incertos. sem audit de execução para o novo pedido, sem campanha criada ou agendada, nenhuma alteração no bot, quiz ou identidade.",
+      "next_step": "Retomar pelo mesmo request sem aprovação adicional. Entregar admissão/selagem e executor Direct com sua própria conferência, mais coordenação mutuamente exclusiva sem mexer no histórico cancelado. Verificar regressão comparativa e deploy isolado; criar somente as seis pausadas, confirmar todas e ativar imediatamente. Diagnóstico técnico no audit dedicado.",
+      "objective": "Eggbev Direct Conta 03: 1 cópia da 120251549495360507 e 5 da 120251607518140507, US$50/dia cada, criar pausadas e iniciar imediatamente após readback das seis.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585646022691127400; discord:1185714635991679006/1580936751915077752/1585663605116768360; discord:1185714635991679006/1580936751915077752/1585666781245349970; discord:1185714635991679006/1580936751915077752/1585667278043750401; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585667278043750401/blocker.json",
+      "state": "rodolfo confirmou execução exclusiva pelo system user direct; zeus delegou manutenção e execução ao ares sem writer paralelo. prévia com fontes reais (24 anúncios, 3 bundles) e 35 testes direct passaram. cópia isolada do estado comprovou negativas de replay e claim compartilhado; baseline ampliada 124 passaram, 10 não passaram com runtime inalterado. plan_only, selagem/transporte negados; ativador existente não é direct. nenhuma consulta ao anunciante, nenhuma alteração de produção nem write meta.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T14:21:35+00:00"
+      "updated_at": "2026-12-24T14:37:57+00:00"
     },
     {
       "agent": "ares",
@@ -16639,5 +16639,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T14:30:49+00:00"
+  "updated_at": "2026-12-24T14:41:53+00:00"
 }
