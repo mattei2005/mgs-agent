@@ -1,0 +1,37 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "mode": "probe_only",
+  "attempt": 74,
+  "owner": "supervisor:32393",
+  "capture_only": true,
+  "browser_input": false,
+  "windows_seen": 4,
+  "approved_window_candidates": 1,
+  "native_dialog_candidates": 0,
+  "same_claim_after": true,
+  "pc1_lease_active": false,
+  "captures": [
+    {
+      "kind": "approved_chrome",
+      "captured_at": "2026-12-24T02:45:23.697701-05:00",
+      "requested_pid": 17252,
+      "requested_window": 197698,
+      "returned_identity_matches": true,
+      "profile_rodolfo_ax": true,
+      "business_id_in_ax": true,
+      "accounts_route_in_ax": true,
+      "outstanding_balance_ax": true,
+      "maybe_auth_ax": false,
+      "maybe_cooldown_ax": false,
+      "ax_elements": 94,
+      "error_present": false,
+      "image": "surface-0.png",
+      "image_sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+      "image_dimensions": [
+        2558,
+        1390
+      ]
+    }
+  ]
+}
