@@ -2836,9 +2836,9 @@
       "next_step": "Retomar somente o saldo do mesmo request pelo monitor/claim/complete, nunca repetir tratamento concluído. Para o movimento já reconhecido no destino, reconciliar somente recibo e prova nativa; não repetir PATCH, não alterar ACL. Auditar os destinos permanentes e publicar apenas o mapa faltante na thread original.",
       "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
       "source": "data/ares/creative-ops/executions/intake-1582840983060742186/cron-reuploads-canonical-progress.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/batch-audit-after-complete.json",
-      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 16/86 reenvios com complete canônico, 70 sem complete. 12 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
+      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 24/86 reenvios com complete canônico, 62 sem complete. 20 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T02:25:08+00:00"
+      "updated_at": "2026-12-24T02:35:37+00:00"
     },
     {
       "agent": "ares",
@@ -16529,5 +16529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T02:25:08+00:00"
+  "updated_at": "2026-12-24T02:35:37+00:00"
 }
