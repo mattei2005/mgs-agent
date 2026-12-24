@@ -84689,7 +84689,7 @@
         "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/refresh_workbook.py": "ebcb1e1b2fd138c475a99a4bef0cc896c0d23209f47f5237420691d4c8235be8",
         "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "e6ea89ded4cc53c608604e4aa48fdbb54bb29f32d3f74cb8401a9655fbd732cc"
       },
-      "report_infra_status": "PENDING",
+      "report_infra_status": "GET_VERIFIED",
       "verification": {
         "accounts": 56,
         "h_preserved": 39,
@@ -84699,7 +84699,14 @@
         "sheet_writes": 0,
         "meta_writes": 0,
         "business_posts": 0
-      }
+      },
+      "report_infra_message_id": "1585518073018974250",
+      "report_infra_readback": true,
+      "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/be47aa1e56cd01056e0d454b/attempt17-report-infra.json",
+      "rollback_path": "/root/.hermes/shared/automation-continuity/runs/be47aa1e56cd01056e0d454b/attempt17-rollback",
+      "rollback_commit": "d9e88d68ea8daa08fcc10c2186766841df0deab7",
+      "continuity_unit_tests_passed": 460,
+      "watchdog_pytest_module_not_exercised": "pytest unavailable in deployed interpreters"
     }
   ],
   "profile_skill_references": [
