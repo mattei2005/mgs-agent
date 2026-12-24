@@ -52,6 +52,8 @@ Na recuperação supervisionada, vincular também a entrega à chave da ocorrên
 
 ### Quando só falta a entrega
 
+Em recuperação histórica coberta por outra rodada, separe a prova de saldo por ID e hora original, o evento D exato dentro da janela da ocorrência recuperada e a entrega da própria ocorrência. Se o evento for crédito publicitário, exija um único match Meta + pixels/AX por conta/BM/referência/data local/valor/moeda; preserve a cobrança anterior e não publique D. Registre a ocorrência no adaptador e no observador pela chave exata, com regex de dedupe derivada da hora do slot (não apenas 21h02), sem fazer o relatório mais recente valer para outro horário.
+
 Recupere o aviso nativo pelo ID exato: um aviso de adiamento prova que a ocorrência foi registrada, não que o resultado foi entregue. Vincule o recibo selado e o snapshot à mesma ocorrência e confirme paridade live antes de publicar. No outbox canônico, reconcilie primeiro a thread desde o aviso. Discord pode omitir o nonce no GET: só reaproveite um relatório nesse caso se autor, thread e conteúdo congelado coincidirem exatamente e houver um único ID; candidato divergente, janela incompleta ou POST ambíguo sem match mantêm a entrega pendente. Após GET do relatório pelo observador independente, não envie aviso genérico adicional de sucesso para a mesma ocorrência.
 
 ### Recuperações consecutivas na mesma aba

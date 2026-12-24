@@ -644,41 +644,55 @@ def financial_receipt_path(base, key):
                                       if key == DEC23_EVENING_KEY else 'recovery-financial-validation.json')
 
 
-def dec21_receipt(base, contract, book):
+def historical_receipt(base, contract, book, *, key):
     """Reconcile the historical slot without restoring data over a later publication."""
-    root = base / DEC21_RUN
-    native = base / DEC21_NATIVE_RUN
-    evidence = {name: root / f'resume-safe-attempt163-{name}.json'
+    run, snapshot = RECOVERIES[key]
+    native_run, prefix = HISTORICAL_FINANCE[key]
+    source, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
+    root, native = base / run, base / native_run
+    evidence = {name: root / f'{prefix}{name}.json'
                 for name in ('authority', 'workbook-readback', 'D-api-reconciliation')}
     auth, work, events = (load(path) for path in evidence.values())
     gate_path = native / 'gate-financial-validation.json'
     gate = load(gate_path)
     old_plan = Path(gate['api_run_dir']) / 'plan.json'
     h_ids, ids = set(contract['pay_now_account_ids']), set(contract['account_ids'])
-    assert all((r['operation_key'], r['source_key'], r['scheduled_at']) == (DEC21_KEY, DEC21_SOURCE, DEC21_SLOT)
+    assert all((r['operation_key'], r['source_key'], r['scheduled_at']) == (key, source, slot)
                for r in (auth, work, events))
     assert (auth['contract_hash'], auth['original_notice_id'], auth['actor'], auth['checkpoint_sha256']) == (
-        DEC22_HASH, DEC21_NOTICE, '344196393512075265', sha(gate_path))
+        job_hash, notice, '344196393512075265', sha(gate_path))
     assert auth['tool_session_same'] and auth['thread_messages_checked'] >= 0 and not auth['candidates']
     assert set(auth['authority']) == {'1569193434189668453', '1563960055504838767', '1563960345826037821',
                                      '1575022093777637377', '1575252034100138135', '1579207862499155989', '1570815017794674749'}
     assert all(a['actor'] == auth['actor'] for a in auth['authority'].values())
     assert auth['business_writes'] == work['business_writes'] == events['meta_writes'] == events['payments'] == events['billing_changes'] == 0
-    assert not gate['pending_ui'] and not events['pending'] and events['meta_actor_verified']
+    assert not events['pending'] and events['meta_actor_verified']
     assert (Path(events['original_api_plan']), events['original_api_plan_sha256']) == (old_plan, sha(old_plan))
     old = load(old_plan)
     core = ('account_ids', 'pay_now_account_ids', 'archived_account_ids', 'recurring_scope', 'balance_views',
             'spreadsheet_id', 'sheet_id', 'business_id', 'h_source', 'month_since', 'month_until', 'payments_authorized')
     assert all(old['contract'][k] == contract[k] for k in core)
-    assert old['collected_at'] == gate['api_collected_at'] and not old['pending_ui']
-    assert set(events['card_windows']) == {p['id'] for p in old['planned'] if p['method'] == 'Cartão de crédito'}
+    assert old['collected_at'] == gate['api_collected_at'] and old['pending_ui'] == gate['pending_ui']
     prior = account_rows(old['before']['sheets'][0])
     d = load(work['ledgers']['D-ledger']['path'])['accounts']
-    for aid, v in events['card_windows'].items():
-        assert v['pages'] >= 1 and not v['original_unresolved'] and not v['live_unresolved']
-        assert v['original_from'] in prior[aid][3]['note'] and v['original_through'] == old['collected_at']
-        assert v['live_proof_from'] == d[aid]['read_at'] and v['live_through'] == events['read_at']
-    path = root / RECOVERIES[DEC21_KEY][1]
+    if key == DEC21_KEY:
+        assert not gate['pending_ui']
+        assert set(events['card_windows']) == {p['id'] for p in old['planned'] if p['method'] == 'Cartão de crédito'}
+        for aid, v in events['card_windows'].items():
+            assert v['pages'] >= 1 and not v['original_unresolved'] and not v['live_unresolved']
+            assert v['original_from'] in prior[aid][3]['note'] and v['original_through'] == old['collected_at']
+            assert v['live_proof_from'] == d[aid]['read_at'] and v['live_through'] == events['read_at']
+    else:
+        credit = dec22_credit_proof(contract)
+        assert credit
+        aid = credit['account_id']
+        assert set(events['card_windows']) == {a['account_id'] for a in gate['pending_ui']} == {aid}
+        assert (events['later_final_plan'], events['later_final_plan_sha256']) == (work['metrics_plan'], work['metrics_plan_sha256'])
+        proof_d = events['card_windows'][aid]
+        assert historical_credit_matches(proof_d, credit, d[aid]['read_at'], old['collected_at'], events['read_at'])
+        assert d[aid]['read_at'] in prior[aid][3]['note']
+        assert d[aid]['latest_card']['status'] == 'Paid' and d[aid]['latest_card']['amount'] == credit['prior_card_preserved']['amount_usd']
+    path = root / snapshot
     assert Path(work['workbook']) == path and sha(path) == work['workbook_sha256']
     assert set(work['mismatches']) == set('CDEFGHIJ') and not any(work['mismatches'].values())
     assert set(work['active_ids']) == ids and not work['H_missing_ids']
@@ -692,6 +706,18 @@ def dec21_receipt(base, contract, book):
 
     assert (work['groups'], work['invoices'], work['H_read_times'], work['metrics_at'], work['metrics_receipt'], work['structural_receipt']) == (
         later['groups'], later['invoices'], later['h_read_times'], later['validated_metrics_at'], later['metrics_receipt'], later['structural_receipt'])
+    if key == DEC22_MORNING_KEY:
+        assert work['invoices'] == {'period': gate['invoice_period'], 'pending': gate['invoice_pending'], 'due_usd': gate['invoice_due_usd']}
+        assert datetime.fromisoformat(events['read_at']) > datetime.fromisoformat(later['validated_metrics_at'])
+        assert auth['verified_later_delivery'] == load(base / DEC23_EVENING_RUN / 'financial-delivery.json')['message_id']
+        h = load(work['ledgers']['H-ledger']['path'])['accounts']
+        manifest = load(later['h_manifest'])
+        assert set(manifest['verified_account_ids']) == set(manifest['accounts_list_checks']) == set(h) == h_ids
+        for account, check in manifest['accounts_list_checks'].items():
+            assert (check['row_account_id'], check['business_id'], check['name'], check['balance_label'],
+                    check['authority_message_id'], check['valid_billing_list']) == (
+                account, contract['business_id'], h[account]['name'], 'Outstanding balance', '1570815017794674749', True)
+            assert Decimal(str(check['balance_usd']).replace('$', '').replace(',', '')) == Decimal(h[account]['amount'])
     before, after = ({s['properties']['sheetId']: s for s in b['sheets']} for b in (load(native / 'workbook-before.json'), book))
     sid = contract['sheet_id']
     assert set(before) == set(after) and set(account_rows(after[sid])) == ids
@@ -702,10 +728,11 @@ def dec21_receipt(base, contract, book):
     assert {r['account_id'] for r in blank} == {aid for aid, cells in account_rows(after[sid]).items() if not cells[3].get('userEnteredValue')}
     safety_keys = ('source_to_live_sheet_cgij_exact', 'invoice_source_to_live_sheet_ef_exact', 'h_source_to_live_sheet_and_note_exact',
                    'd_ledger_to_live_sheet_exact', 'h_original_collection_times_preserved', 'other_sheet_data_unchanged')
-    return {'continuity_key': DEC21_KEY, 'source_key': DEC21_SOURCE, 'scheduled_at': DEC21_SLOT, 'native_contract_hash': DEC22_HASH,
-            'original_notice_id': DEC21_NOTICE, 'business_refresh_complete': True, 'accounts': len(ids),
+    return {'continuity_key': key, 'source_key': source, 'scheduled_at': slot, 'native_contract_hash': job_hash,
+            'original_notice_id': notice, 'business_refresh_complete': True, 'accounts': len(ids),
             'metrics_verified_accounts': len(ids), 'h_verified_accounts': len(h_ids), 'fresh_metrics_count': 0, 'fresh_h_count': 0,
             'H_cross_slot_proofs_preserved': True, 'historical_blank_d': blank, 'pending_ui': [], 'D_verified_published_ids': [],
+            **({'D_original_events_reconciled': sorted(events['card_windows'])} if key == DEC22_MORNING_KEY else {}),
             'original_metrics_at': old['collected_at'], 'D_api_rechecked_at': events['read_at'], 'snapshot_sha256': sha(path),
             **{k: later[k] for k in ('h_read_times', 'groups', 'invoices', 'average_periods', 'month_periods', 'validated_metrics_at',
                                      'metrics_receipt', 'metrics_receipt_sha256', 'structural_receipt', 'structural_receipt_sha256', *safety_keys)},
@@ -713,22 +740,41 @@ def dec21_receipt(base, contract, book):
             'evidence_sha256': {k: sha(p) for k, p in evidence.items()}}
 
 
-def seal_dec21(base=BASE, reader=read_workbook):
+def historical_credit_matches(window, credit, prior_proof_at, original_cutoff, checked_at):
+    if not credit or (window['pages'] < 1 or window['original_unresolved'] or window['new_unresolved']
+                      or (window['original_from'], window['original_through'], window['through']) != (
+                          prior_proof_at, original_cutoff, checked_at)):
+        return False
+    t = datetime.fromisoformat(credit['event_time'])
+    local_date = t.astimezone(ZoneInfo(window['timezone'])).date().isoformat()
+    expected = {'event_time': credit['event_time'], 'event_type': 'ad_account_billing_charge', 'local_date': local_date,
+                'currency': 'USD', 'minor_units': Decimal(credit['amount_usd']) * 100, 'ref': credit['ref']}
+    return (datetime.fromisoformat(prior_proof_at) < t <= datetime.fromisoformat(original_cutoff) < datetime.fromisoformat(checked_at)
+            and credit['date_range'][0] <= local_date <= credit['date_range'][1]
+            and window['matched_credit'] == [expected])
+
+
+def seal_historical(base=BASE, reader=read_workbook, *, key):
     state = base / 'data/meta-manual-payments'
     contract = load(state / 'digital-trust-workbook-contract.json')
     with (state / 'writer.lock').open('a+') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        require_active_owner(base, contract, key=DEC21_KEY)
+        require_active_owner(base, contract, key=key)
         book = reader(contract)
-        snapshot = base / DEC21_RUN / RECOVERIES[DEC21_KEY][1]
+        run, name = RECOVERIES[key]
+        snapshot = base / run / name
         assert book == load(snapshot), 'worksheet changed before the historical seal'
-        result = dec21_receipt(base, contract, book)
-        path = financial_receipt_path(base, DEC21_KEY)
+        result = historical_receipt(base, contract, book, key=key)
+        path = financial_receipt_path(base, key)
         if path.exists():
             assert load(path) == result, 'historical seal drift'
         else:
             atomic(path, result)
     return result
+
+
+def seal_dec21(base=BASE, reader=read_workbook):
+    return seal_historical(base, reader, key=DEC21_KEY)
 
 
 def evening_receipt(root, receipt_path, snapshot_name, receipt, contract):
@@ -768,7 +814,7 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
         receipt = evening_receipt(root, receipt_path, snapshot, receipt, contract)
     accounts, h_count = ((len(contract['account_ids']), len(contract['pay_now_account_ids'])) if key in ACTIVE_OCCURRENCES
                          else (55, 40) if key == CURRENT_KEY else (47, 36))
-    cross_slot_readback = key in (DEC23_MORNING_KEY, DEC21_KEY)
+    cross_slot_readback = key in (DEC23_MORNING_KEY, *HISTORICAL_FINANCE)
     if (receipt['continuity_key'] != key or receipt['accounts'] != accounts
             or receipt['metrics_verified_accounts' if cross_slot_readback else 'fresh_metrics_count'] != accounts
             or receipt['h_verified_accounts' if cross_slot_readback else 'fresh_h_count'] != h_count
@@ -813,9 +859,9 @@ def validate(base=BASE, reader=read_workbook, *, key=KEY):
     if any(receipt.get(k) != 0 for k in ('payments_executed', 'billing_changes', 'meta_writes', 'cron_changes')):
         raise ValueError('Recovery safety gate mismatch')
     frozen = load(root / snapshot)
-    if key == DEC21_KEY:
+    if key in HISTORICAL_FINANCE:
         try:
-            checked = dec21_receipt(base, contract, frozen)
+            checked = historical_receipt(base, contract, frozen, key=key)
         except (AssertionError, InvalidOperation) as exc:
             raise ValueError('Historical occurrence proof or provenance drift') from exc
         if receipt != checked:
@@ -863,9 +909,11 @@ def render(receipt, contract):
         due = f"{Decimal(inv['due_usd']):,.2f}".translate(str.maketrans(',.', '.,'))
         groups = receipt['groups']
         h_provenance = 'confirmados em outra execução, com os horários originais preservados' if receipt.get('H_cross_slot_proofs_preserved') else 'com os horários originais preservados'
-        metrics_provenance = 'Métricas de rodada posterior conferidas em' if receipt.get('continuity_key') in (DEC23_MORNING_KEY, DEC21_KEY) else 'Métricas conferidas em'
+        metrics_provenance = 'Métricas de rodada posterior conferidas em' if receipt.get('continuity_key') in (DEC23_MORNING_KEY, *HISTORICAL_FINANCE) else 'Métricas conferidas em'
         d_summary = ('Nenhuma pendência nova de cobrança no cartão.' if receipt.get('continuity_key') in SEPARATE_FINANCE_DELIVERY
                      else 'Cobranças recentes reconciliadas. O crédito publicitário não substituiu a cobrança anterior.')
+        if receipt.get('continuity_key') == DEC22_MORNING_KEY:
+            d_summary = 'O evento pendente era crédito publicitário; a última cobrança no cartão foi preservada.'
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
                 f"https://docs.google.com/spreadsheets/d/{contract['spreadsheet_id']}/edit#gid={contract['sheet_id']}\n\n"
                 f"• {receipt['accounts']} contas conferidas: {groups['Cartão de crédito']} no cartão e {groups['Linha de crédito']} na linha. Três abas congeladas preservadas.\n"
@@ -903,8 +951,10 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     get = get or request
     url = collection_url(THREAD)
     _, _, slot, notice_id = ACTIVE_OCCURRENCES[key]
-    slot_label = datetime.fromisoformat(slot).strftime('%d/%m')
-    expected_notice = ('Você precisa autenticar a Meta no Chrome do PC1.' if key == DEC21_KEY
+    stamp = datetime.fromisoformat(slot)
+    slot_label = stamp.strftime('%d/%m')
+    slot_time = stamp.strftime('%H[h:]%M')
+    expected_notice = ('Você precisa autenticar a Meta no Chrome do PC1.' if key in HISTORICAL_FINANCE
                        else 'A atualização das 21h02 ficou na fila')
     notice = get('GET', url + '/' + notice_id)
     if ((notice.get('id'), notice.get('channel_id'), notice.get('author', {}).get('id')) !=
@@ -922,7 +972,7 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
             continue
         content = message.get('content', '')
         if (message.get('nonce') == key or header in content
-                or re.search(re.escape(slot_label) + r'\b[^\n]{0,36}\b21[h:]02\b', content, re.I)):
+                or re.search(r'(?:' + re.escape(slot_label) + '|' + stamp.date().isoformat() + r')\b[^\n]{0,36}\b' + slot_time + r'\b', content, re.I)):
             if content != payload['content'] or not str(message.get('id', '')).isdigit():
                 raise ValueError('Existing same-slot report candidate differs; no POST')
             matches.append(message['id'])
@@ -1001,7 +1051,7 @@ def resume(job, *, base=BASE, reader=read_workbook, transport=None, verify_only=
 def observation(job, *, base=BASE, only_key=None):
     try:
         for key, (run, _) in reversed(list(RECOVERIES.items())):
-            if key != only_key and (only_key is not None or key == DEC21_KEY):
+            if key != only_key and (only_key is not None or key in HISTORICAL_FINANCE):
                 continue
             if not scope(job, key=key):
                 continue

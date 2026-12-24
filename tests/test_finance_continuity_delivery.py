@@ -12,6 +12,64 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec22_morning_delivery_uses_its_own_notice_time_and_observer(self):
+        supervisor = import_module('mgs_automation_supervisor')
+        key = m.DEC22_MORNING_KEY
+        source = {'job_id': m.JOB, 'contract_hash': m.DEC22_HASH, 'scheduled_at': m.DEC22_MORNING_SLOT,
+                  'origin_thread_id': m.THREAD, 'thread_id': m.THREAD}
+        notice = {'id': m.DEC22_MORNING_NOTICE, 'channel_id': m.THREAD, 'author': {'id': '1496296175014252634'},
+                  'content': f'Você precisa autenticar a Meta no Chrome do PC1.\n(job_id: {m.JOB})'}
+        text = 'Atualização de 22/12 às 08h02 recuperada\nrelatório exato'
+        exact = notice | {'id': '123', 'content': text}
+        evening = notice | {'id': '124', 'content': text.replace('08h02', '21h02')}
+
+        def reconcile(messages, orig=notice):
+            return m.reconcile_evening_delivery({'content': text}, key=key, get=lambda _, url: (
+                orig if url.endswith('/' + m.DEC22_MORNING_NOTICE) else messages))
+
+        self.assertIsNone(reconcile([evening]))
+        self.assertEqual(reconcile([evening, exact]), '123')
+        for messages in ([exact | {'content': 'Outro relatório de 2026-12-22 às 08:02'}],
+                         [exact, exact | {'id': '125'}]):
+            with self.assertRaises(ValueError):
+                reconcile(messages)
+        with self.assertRaises(ValueError):
+            reconcile([], notice | {'id': m.DEC22_NOTICE})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'financial-delivery.json').write_text('{}')
+            (root / 'recovery-financial-validation.json').write_text('{"validated_metrics_at":"2026-12-24T01:24:32-05:00"}')
+            evidence = {'status': 'OK', 'verified': True, 'source': source, 'target': m.DEC22_MORNING_SOURCE,
+                        'operation': key, 'slot': m.DEC22_MORNING_SLOT, 'original_notice_id': m.DEC22_MORNING_NOTICE,
+                        'message_id': '123', 'receipt': 'fixture'}
+            with patch.object(m, 'RECOVERIES', {key: (root, 'snapshot.json')}), patch.object(m, 'scope', return_value=True), patch.object(m, 'resume', return_value=evidence) as resume:
+                job = {'last_run_at': '2026-12-23T21:05:00-05:00'}
+                self.assertIsNone(m.observation(job))
+                self.assertEqual(m.observation(job, only_key=key), evidence)
+                self.assertTrue(resume.call_args.kwargs['verify_only'])
+            self.assertTrue(supervisor.completion_scope_matches(source, evidence, operation=key))
+            self.assertFalse(supervisor.completion_scope_matches(source, evidence | {'target': m.DEC22_SOURCE}, operation=key))
+            with patch.object(supervisor, 'completion_scope_matches', wraps=supervisor.completion_scope_matches) as match:
+                supervisor.notify_result(None, {'key': key, 'state': 'completed_validated', 'source': json.dumps(source),
+                                                 'evidence': json.dumps(evidence)}, 'no duplicate', None)
+                match.assert_called_once()
+
+    def test_historical_credit_rejects_a_different_event_or_wrong_slot(self):
+        start, cutoff, end = '2026-12-20T14:47:15-05:00', '2026-12-22T08:04:14-05:00', '2026-12-24T02:16:20-05:00'
+        credit = {'event_time': '2026-12-22T11:58:45+0000', 'date_range': ['2026-12-01', '2026-12-23'],
+                  'ref': '123456789012-456789012345', 'amount_usd': '0.01'}
+        event = {'event_time': credit['event_time'], 'event_type': 'ad_account_billing_charge', 'local_date': '2026-12-22',
+                 'currency': 'USD', 'minor_units': 1, 'ref': credit['ref']}
+        window = {'pages': 1, 'original_from': start, 'original_through': cutoff, 'through': end, 'timezone': 'America/New_York',
+                  'original_unresolved': [], 'new_unresolved': [], 'matched_credit': [event]}
+        self.assertTrue(m.historical_credit_matches(window, credit, start, cutoff, end))
+        for delta in ({'matched_credit': [event, event]}, {'new_unresolved': [event]},
+                      {'matched_credit': [event | {'minor_units': 2}]}, {'matched_credit': [event | {'ref': 'different'}]},
+                      {'matched_credit': [event | {'local_date': '2026-12-23'}]}):
+            self.assertFalse(m.historical_credit_matches(window | delta, credit, start, cutoff, end))
+        other_slot = '2026-12-21T21:04:13-05:00'
+        self.assertFalse(m.historical_credit_matches(window | {'original_through': other_slot}, credit, start, other_slot, end))
+
     def test_dec21_recovery_uses_exact_notice_and_separate_observer(self):
         from unittest.mock import Mock
         supervisor = import_module('mgs_automation_supervisor')
