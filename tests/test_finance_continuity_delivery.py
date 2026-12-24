@@ -12,6 +12,41 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_evening_reconciles_deferred_notice_but_never_accepts_another_slot(self):
+        notice = {'id': m.DEC23_EVENING_NOTICE, 'channel_id': m.THREAD,
+                  'author': {'id': '1496296175014252634'},
+                  'content': f'(job_id: {m.JOB})\nA atualização das 21h02 ficou na fila'}
+        report = 'Atualização de 23/12 às 21h02 recuperada\nrelatório exato'
+        previous = notice | {'id': '123', 'content': report.replace('23/12', '22/12')}
+        exact = notice | {'id': '456', 'content': report}
+
+        def reconcile(items):
+            return m.reconcile_evening_delivery({'content': report}, get=lambda method, url: (
+                notice if url.endswith('/' + m.DEC23_EVENING_NOTICE) else items))
+
+        self.assertIsNone(reconcile([previous]))
+        self.assertEqual(reconcile([previous, exact]), '456')  # Discord GET can omit nonce
+        for items in ([exact | {'content': report.replace('exato', 'diferente')}],
+                      [exact, exact | {'id': '789'}], [previous] * 100):
+            with self.assertRaises(ValueError):
+                reconcile(items)
+
+    def test_evening_independent_closure_suppresses_only_duplicate_success_notice(self):
+        supervisor = import_module('mgs_automation_supervisor')
+        from unittest.mock import Mock
+        key, slot = m.DEC23_EVENING_KEY, m.DEC23_EVENING_SLOT
+        source = {'scheduled_at': slot, 'contract_hash': m.DEC23_HASH, 'origin_thread_id': m.THREAD, 'thread_id': m.THREAD}
+        obs = {'status': 'OK', 'verified': True, 'source': {'contract_hash': m.DEC23_HASH}, 'operation': key,
+               'slot': slot, 'target': m.DEC23_EVENING_SOURCE, 'original_notice_id': m.DEC23_EVENING_NOTICE,
+               'message_id': '123', 'receipt': '/fixture/financial-delivery.json'}
+        self.assertTrue(supervisor.completion_scope_matches(source, obs, operation=key))
+        for update in ({'target': m.DEC23_SOURCE}, {'slot': m.DEC23_SLOT}, {'message_id': m.DEC23_EVENING_NOTICE}):
+            self.assertFalse(supervisor.completion_scope_matches(source, obs | update, operation=key))
+        transport = Mock()
+        supervisor.notify_result(None, {'state': 'completed_validated', 'key': key, 'source': json.dumps(source),
+                                        'evidence': json.dumps(obs)}, 'no second message', transport)
+        transport.assert_not_called()
+
     def test_morning_requires_a_unique_event_in_its_original_window(self):
         event = {'time': '2026-12-22T13:53:01+0000', 'local_date': '2026-12-22', 'currency': 'USD',
                  'amount_minor': 200000, 'references': ['123456789012-456789012345']}

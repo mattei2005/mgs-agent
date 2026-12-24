@@ -16,7 +16,7 @@ import subprocess
 import time
 from zoneinfo import ZoneInfo
 from mgs_automation_continuity import Queue, disposition, verified_observation, native_contract_hash
-from mgs_finance_continuity import ACTIVE_OCCURRENCES, active_source_matches
+from mgs_finance_continuity import ACTIVE_OCCURRENCES, DEC23_EVENING_KEY, active_source_matches
 import mgs_dr_recovery_continuity as dr_recovery
 import mgs_dr_sla_continuity as dr_sla
 import mgs_hermes_watchdog_continuity as watchdog
@@ -617,9 +617,9 @@ Cadastro original para RECONCILIAR ESCOPO, não para replay cego: {original[:180
 
 
 def run_worker(row,mode,base=BASE,timeout=900):
-    from mgs_finance_continuity import resume, RECOVERIES
+    from mgs_finance_continuity import resume, RECOVERIES, financial_receipt_path
     if row['key'] in RECOVERIES and mode in ('resume_safe','reconcile_first','verify_only'):
-        if (base/RECOVERIES[row['key']][0]/'recovery-financial-validation.json').exists():
+        if financial_receipt_path(base,row['key']).exists():
             source=json.loads(row['source'])
             if row['key'] in ACTIVE_OCCURRENCES and not active_source_matches(row['key'],row['source_key'],source):
                 raise ScopeBlocked('Exact financial occurrence scope mismatch')
@@ -671,6 +671,10 @@ def notify_result(q,row,text,transport):
     if row['state'] not in ('waiting_human','blocked_decision','completed_validated'):return
     source=json.loads(row['source']);channel=source.get('alert_channel') or source.get('thread_id')
     if not channel:return
+    if row['key']==DEC23_EVENING_KEY and row['state']=='completed_validated' and row.get('evidence'):
+        evidence=json.loads(row['evidence'])
+        if verified_observation(evidence) and completion_scope_matches(source,evidence,operation=row['key']):
+            return  # The canonical report is the only recovery delivery on this thread.
     watchdog_alerts={watchdog.ALERT_REQUEST,watchdog.DEC10_ALERT_REQUEST} | (watchdog.DEC16_SCOPE.keys() - {watchdog.DEC16_NATIVE})
     if row['key'] in watchdog_alerts and row['state']=='completed_validated' and row.get('evidence'):
         evidence=json.loads(row['evidence'])
