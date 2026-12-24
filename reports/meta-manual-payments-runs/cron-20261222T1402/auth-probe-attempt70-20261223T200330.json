@@ -1,0 +1,159 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "mode": "probe_only",
+  "attempt": 70,
+  "owner": "supervisor:3757149",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-22T14:02:00-05:00",
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+  "checkpoint_sha256": "9319821a65197b03fb3ae3248d7683bf434db4bb05294e9e495d56b8e21f59ef",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "scope_business_id": "155263197283282",
+  "scope_sheet_id": 794137639,
+  "origin_thread_id": "1563926766286803004",
+  "authority_user_id": "344196393512075265",
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118",
+    "1543098427832443"
+  ],
+  "completed_layers_not_replayed": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_final_steps": [
+    "api_reconciliation",
+    "workbook_readback"
+  ],
+  "started_at": "2026-12-23T20:03:25.979623-05:00",
+  "finished_at": "2026-12-23T20:03:30.242073-05:00",
+  "binding": {
+    "pid": 17252,
+    "window_id": 197698,
+    "minimized": false
+  },
+  "native_dialog_candidates": [],
+  "owner_checked_before_and_after": true,
+  "writer_excluded_during_capture": true,
+  "pc1_read_guard_only": true,
+  "native_claim_present": false,
+  "browser_input": false,
+  "business_writes": false,
+  "queue_mutation": false,
+  "notice_reposted": false,
+  "ax": {
+    "rodolfo_profile": true,
+    "adblock": true,
+    "accounts_route": false,
+    "business_id": false,
+    "outstanding_balance": false,
+    "explicit_challenge": false,
+    "pending_h_ids_found": 0
+  },
+  "screenshot_sha256": "c89309b98a1c2e32271c6bbb18b9b7e13e51671788b523855b02c025789a0588",
+  "dimensions": [
+    2558,
+    1390
+  ],
+  "authority_get_verified": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1575252034100138135",
+    "1579207862499155989",
+    "1570815017794674749"
+  ],
+  "original_notice_get_verified": "1585010691289382973",
+  "notice_matches_native_job_and_exact_gate_line": true,
+  "messages_after_original_notice_observed": 3,
+  "owner_auth_confirmation_found_in_origin_after_notice": false,
+  "pixels_review": {
+    "active_tab": "What’s new in AdBlock",
+    "accounts_list_visible": false,
+    "authentication_challenge_visible": false,
+    "cooldown_visible": false,
+    "ax_and_pixels_agree": true
+  },
+  "fresh_authenticated_accounts_load_proven": false,
+  "auth_ready": false,
+  "recommended_state": "waiting_human",
+  "classification": "inconclusive_off_target_no_fresh_authenticated_accounts_load",
+  "slot_receipts_observed": [
+    {
+      "receipt": "reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+      "status": "blocked_meta_passkey",
+      "scheduled_at": "2026-12-22T14:02:00-05:00",
+      "business_refresh_complete": false,
+      "fresh_h_count": 0,
+      "verified_at": "2026-12-22T14:06:02.875826-05:00"
+    },
+    {
+      "receipt": "reports/meta-manual-payments-runs/cron-20261222T1402/partial-financial-validation.json",
+      "status": "pc1_pending_financial_partial",
+      "scheduled_at": "2026-12-22T14:02:00-05:00",
+      "business_refresh_complete": false,
+      "fresh_h_count": 0,
+      "verified_at": "2026-12-22T14:06:02.875826-05:00"
+    },
+    {
+      "receipt": "reports/meta-manual-payments-runs/cron-20261223T1402/gate-financial-validation.json",
+      "status": "blocked_meta_passkey",
+      "scheduled_at": "2026-12-23T14:02:00-05:00",
+      "business_refresh_complete": false,
+      "fresh_h_count": 0,
+      "verified_at": "2026-12-23T14:06:09.118229-05:00"
+    },
+    {
+      "receipt": "reports/meta-manual-payments-runs/cron-20261223T1402/partial-financial-validation.json",
+      "status": "pc1_pending_financial_partial",
+      "scheduled_at": "2026-12-23T14:02:00-05:00",
+      "business_refresh_complete": false,
+      "fresh_h_count": 0,
+      "verified_at": "2026-12-23T14:06:09.118229-05:00"
+    }
+  ],
+  "next_step": "Rodolfo recarregar a lista Accounts da Digital Trust no mesmo Chrome, concluir a passkey se solicitada, manter Accounts visível e confirmar o carregamento na thread original. Supervisor valida prova fresca e só então decide o próximo retry autorizado.",
+  "recorded_at": "2026-12-23T20:04:44.797131-05:00"
+}
