@@ -1,0 +1,36 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "attempt": 75,
+  "mode": "probe_only",
+  "owner": "supervisor:52158",
+  "windows_seen": 4,
+  "approved_window_candidates": 1,
+  "native_dialog_candidates": 0,
+  "capture_only": true,
+  "browser_input_or_navigation": false,
+  "captures": [
+    {
+      "captured_at": "2026-12-24T02:56:36.169392-05:00",
+      "requested_pid": 17252,
+      "requested_window": 197698,
+      "returned_identity_matches": true,
+      "profile_rodolfo_ax": true,
+      "business_id_in_ax": true,
+      "accounts_route_in_ax": true,
+      "outstanding_balance_ax": true,
+      "maybe_auth_ax": false,
+      "maybe_cooldown_ax": false,
+      "pending_row_ax": true,
+      "prior_row_amount_in_ax": true,
+      "ax_elements": 319,
+      "error_present": false,
+      "image": "surface-0.png",
+      "image_sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+      "image_dimensions": [
+        2558,
+        1390
+      ]
+    }
+  ]
+}
