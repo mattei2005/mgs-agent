@@ -15592,12 +15592,12 @@
     {
       "agent": "ares",
       "id": "shein-1585669001063833711",
-      "next_step": "Concluir prepare-media e dry-run/placement; executar pelo Engine v3, validar ativação futura, mídia e cadastrar UTMs na SB no mesmo pedido.",
-      "objective": "Duplicar C245 (Yolokfx 02 G006) em três campanhas com seis imagens e copy do pedido original, US$35/dia por campanha, COCAP US$0,90; início 24/12/2026 13h ET",
-      "source": "discord:1558134300325716050:1585669001063833711; discord:1558134300325716050:1585677416422973481; auditoria do mesmo intake",
-      "state": "emenda autenticada de nicolas troca somente fonte 431 pela 245 da mesma conta 02. c245 live com uma definição editável e preflight de fonte aprovado. c431 preserva correção anterior dos três anúncios; nenhum efeito de criação da tentativa anterior. preparação canônica do mesmo pedido em andamento.",
+      "next_step": "Nenhuma retomada operacional pendente. Consultar entrega somente se solicitada; não reaplicar campanha nem cadastro das UTMs.",
+      "objective": "Duplicar C245 na Yolokfx 02 G006 em três campanhas, US$35/dia por campanha, COCAP US$0,90, início 24/12/2026 13h ET; seis imagens e copy do pedido original",
+      "source": "discord:1558134300325716050:1585669001063833711; discord:1558134300325716050:1585677416422973481; data/ares/meta-ads/audit/shein/campaigns/intake/shein-1585669001063833711/final-meta-confirmation.json; sb-key-values-receipt.json no mesmo intake",
+      "state": "concluído e verificado: cópias 435, 436 e 437 da fonte 245 (120253529936970174); 3 campanhas, 3 conjuntos e 6 anúncios, qa renderizado 6/6, início 13h america/new_york, us$105/dia no lote, cost per result goal us$0,90 em todos os conjuntos; fonte 245 intacta. criativos 6/6 confirmados em usados com mesmas linhagens e ids. sb http 201 nas duas chaves, três valores de cada e gaminsert=ok; sem conferência visual independente. report-infra da reconciliação de md5 confirmado no canal correto. a configuração de início não é prova de veiculação.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-24T15:17:50+00:00"
+      "updated_at": "2026-12-24T15:30:07+00:00"
     },
     {
       "agent": "ares",
@@ -16651,5 +16651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T15:17:50+00:00"
+  "updated_at": "2026-12-24T15:30:07+00:00"
 }
