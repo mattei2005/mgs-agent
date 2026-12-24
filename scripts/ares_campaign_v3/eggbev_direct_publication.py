@@ -379,6 +379,27 @@ def activate(engine, manifest, ids, get, sources):
     return result
 
 
+def thumbnail_wire_ops(account, operations, stage):
+    """Remove only redundant Graph output after sealing, before journaling wire intent."""
+    from dataclasses import replace
+    if stage not in {'existing_post_copy_and_creative', 'existing_post_recovery_materialize'}:
+        return operations
+    out = []
+    for op in operations:
+        if op.kind == 'creative_create' and op.method == 'POST':
+            story = op.body.get('object_story_spec') or {}
+            video = story.get('video_data') or {}
+            if {'image_hash', 'image_url'} <= video.keys():
+                require(account == ACCOUNT and op.relative_url == f'act_{ACCOUNT}/adcreatives'
+                        and story.get('page_id') == PAGE and bool(video.get('video_id'))
+                        and bool(video.get('image_hash')), 'Direct thumbnail projection outside verified Page/video/endpoint')
+                body = deepcopy(op.body)
+                body['object_story_spec']['video_data'].pop('image_url')
+                op = replace(op, body=body)
+        out.append(op)
+    return out
+
+
 def publish(config, path, *, confirm_execute=False, read_only=False):
     from .engine import CampaignEngine, _atomic_json
     from .media_registry import MediaRegistry
@@ -407,7 +428,12 @@ def publish(config, path, *, confirm_execute=False, read_only=False):
                 sealed = prevalidate_payload(draft.raw, MediaRegistry(state / 'direct-publication' / 'no-new-media.json'))
                 _atomic_json(sealed_path, sealed)
             manifest = Manifest.from_dict(sealed)
-            engine = CampaignEngine(config, transport_factory=factory)
+            class DirectEngine(CampaignEngine):
+                def _batch(self, bundle, transport, operations, stage):
+                    return super()._batch(bundle, transport,
+                        thumbnail_wire_ops(bundle.account_id, operations, stage), stage)
+
+            engine = DirectEngine(config, transport_factory=factory)
             engine.writer_leases = lease
             result = engine.execute(manifest)
             if result['status'] != 'COMPLETE_PAUSED':
