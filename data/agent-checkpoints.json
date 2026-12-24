@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Não reexecutar clone, alterar público, ignorar HARD_ERROR ou ativar parcialmente. Obter autorização específica para substituir só seis anúncios afetados pelos novos equivalentes, preservando antigos pausados sem exclusão e mantendo mesmo creative, público, IDs dos pais e budget. Exigir plano de slots, QA e readback de inexistência de HARD_ERROR nos novos antes de liberar as seis. Se substituição não autorizada, pedir correção desses seis anúncios pela Meta; preservar lote pausado.",
-      "objective": "Eggbev Direto Conta 03: 1x306 e 5x440 a US$50/dia por cópia. Criar pausadas, validar, ativar imediatamente somente se a duplicação passar na conferência (Rodolfo 1585707302537658591, retomada 1585708105260605441).",
-      "source": "discord:1185714635991679006/1580936751915077752/1585707302537658591; discord:1185714635991679006/1580936751915077752/1585708105260605441; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585708105260605441/final-qa-blocker.json",
-      "state": "qa de mídia encerrado em leitura: 16/16 pares previstos por label com título/duração e miniaturas de pixels idênticos; nos três pendentes, evidência recuperada das miniaturas alternativas da meta. seis campanhas e 24 anúncios paused com mesmos ids e 1 conjunto por campanha. comparação de público/configuração de conjuntos fonte/alvo sem diferenças nos campos checados. meta mostra 1870083 hard_error (nível ad), seis anúncios de 443–446; fontes sem o erro. meta indica gerar novo anúncio. validate_only aceitou o corpo de criação dos seis no mesmo conjunto/creative, sem novos ids, mas não removeu o erro dos existentes. nenhum write de ativação, nenhum objeto novo ou mudança de público/identidade.",
+      "next_step": "Não repetir o comando global de criação/ativação nem tocar na 444/445. Verificar a revisão efetiva dos dois anúncios ativados da 445 quando solicitado. Se Rodolfo instruir expandir o teste a outro ID, confirmar escopo, aplicar status-only sob locks, preservar IDs/budget e checar após o intervalo, sem ignorar erros de outra classe. 441/442/443/446 não abrangidas pelo teste de 445.",
+      "objective": "Eggbev Direto Conta 03: 441–446 criadas a US$50/dia por cópia; teste pontual de ativação de 445 autorizado em 1585721823012851804, conferência após um minuto.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585721823012851804; discord:1185714635991679006/1580936751915077752/1585722541287415899; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585721823012851804/status-test.json",
+      "state": "controle 444 ativado manualmente por rodolfo, por get campanha/conjunto/4 ads active efetivos e sem erros. teste 445: dois anúncios tinham 1870083 hard_error/with_issues antes. ativados só conjunto/quatro ads e campanha 445 por system user; após 66,4 s, 13h15:58 et, campanha e conjunto active, dois ads efetivos active e os dois que tinham erro pending_review, todos configurados active, sem 1870083. nenhum ad novo, nenhum id/budget/creative alterado. demais campanhas não alteradas nesta rodada. não confundir desaparecimento após ativação em 444/445 com garantia da causa ou com autorização de aplicar a 443/446. ativação global anterior dependia de qa; sublote manual/status-only não pertence ao seu diário de ativação.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T17:23:15+00:00"
+      "updated_at": "2026-12-24T18:16:14+00:00"
     },
     {
       "agent": "ares",
@@ -16661,5 +16661,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T17:23:15+00:00"
+  "updated_at": "2026-12-24T18:16:14+00:00"
 }
