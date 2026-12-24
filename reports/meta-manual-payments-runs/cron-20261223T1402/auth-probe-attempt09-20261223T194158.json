@@ -1,0 +1,18 @@
+{
+  "operation_key": "be47aa1e56cd01056e0d454b",
+  "mode": "probe_only",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-23T14:02:00-05:00",
+  "origin_thread_id": "1563926766286803004",
+  "captured_at": "2026-12-23T19:41:58.111269-05:00",
+  "queue": {"attempt": 9, "owner": "supervisor:3745788", "previous_gate": "waiting_human", "worker_operation_key_match": true, "queue_written": false},
+  "scope": {"authority_author_and_thread_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"], "native_contract_hash_matched": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974", "bm_id": "155263197283282", "sheet_id": 794137639, "native_fire_claim": false, "parallel_financial_worker": false, "writer_lock_held_at_preflight": false, "pending_sets_match_active_contract_and_source": true, "archived_ids_in_pending_sets": false},
+  "surface": {"resource": "pc1", "method": "canonical read-only remote CUA list_windows/get_window_state", "pid": 17252, "window_id": 197698, "rodolfo_profile_marker_in_ax": true, "active_tab": "AdBlock", "meta_tab_present": true, "meta_tab_selected": false, "accounts_target_visible": false, "contract_bm_marker_present": false, "outstanding_balance_header_present": false, "new_auth_challenge_observed_in_this_surface": false, "lease_busy_before_or_after": false, "lease_acquired": false, "navigation_or_input": false},
+  "native_notice": {"execution_id": "8bf8f8f7984c4edb9c39f1443ba0a6a0", "message_id": "1585373135237287957", "exact_thread_and_content_verified_by_get": true, "new_owner_message_after_notice_in_thread": false, "reposted": false},
+  "checkpoint": {"path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T1402/gate-financial-validation.json", "sha256": "d7d31b4f11472f521171ed74c4d49f50479f760773bc546304b5ec6a8f53652b", "completed_layers": ["funding", "invoices", "api_metrics", "frozen_tabs_readback"], "pending_h_account_count": 39, "pending_d_event_count": 3, "final_api_reconciliation_and_sheet_readback_pending": true, "business_refresh_complete": false},
+  "meta_writes": 0,
+  "sheets_writes": 0,
+  "result": "inconclusive_wrong_active_tab_preserve_previous_human_gate",
+  "auth_ready": false,
+  "next_gate": "Leitura fresca da lista Accounts da mesma BM no Chrome de Rodolfo, após autenticação confirmada. Preservar os conjuntos exatos no checkpoint e não repetir as etapas concluídas."
+}
