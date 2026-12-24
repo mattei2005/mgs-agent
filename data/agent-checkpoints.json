@@ -12869,6 +12869,16 @@
     },
     {
       "agent": "ares",
+      "id": "eggbev-direct-1585641056538722365",
+      "next_step": "Na origem, solicitar apenas autorização estrutural para admissão da duplicação Direct/quiz da Conta 03, condicionada à validação técnica e à liberação legítima da leitura. Resolver a dependência BOT somente na origem dela, sem alterar ou repetir o pedido anterior daqui. Com a leitura livre, confirmar a fonte 440, Page, pixel, evento, destino e tracking de quiz, testar admissão e executar somente sob os gates vigentes. Se o início original vencer sem writes, obter novo início explícito de Nicolas sem reabrir quantidade, fonte ou budget.",
+      "objective": "Eggbev Conta 03 (1481815942722118), G006 US-CC-EN tráfego direto via quiz: Nicolas solicitou 5 cópias da campanha 440 com US$55 por cópia e início em 24/12/2026 às 12h30 America/New_York (EST).",
+      "source": "discord:1185714635991679006/1580936751915077752/1585641056538722365; context/routes.md; docs/ares-eggbev-direct-engine.md",
+      "state": "origem e operador autenticados; escopo digital trust aprovado. binding instalado e gates executados: plan_only, write_enabled=false, somente plano do zero paused. leitura da fonte 440 não executada: lease compartilhada blocks_readers=true, recovery_pending do pedido bot eggbev03-c212-replacement-1571894746719330377, com checkpoint waiting_owner_facebook_profile_restriction. zero writes meta, reserva, agendamento ou enfileiramento. autorização 1585294110615666690 é apenas de preparação/validação.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-24T12:54:10+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "eggbev-direct-conta01-ready-1580957287529455800",
       "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
       "objective": "Preparar Campaign Ops Direto Conta 01",
@@ -15520,12 +15530,12 @@
     {
       "agent": "ares",
       "id": "shein-1585631406019707123",
-      "next_step": "Engine em execução no pedido original; preservar IDs e manifests. Concluir somente camada faltante no Engine, QA renderizado, ativação e cadastro de UTMs após readback.",
+      "next_step": "13 campanhas e 26 anúncios criados pelo Engine em PAUSED e QA renderizado 13/13; finalizar estoque, ativação, readback de revisão Meta e UTMs SB; não recriar.",
       "objective": "Duplicar 13x a campanha 245 da Yolokfx-08-g006; USD35 por campanha; Cost per result goal USD0,90; 24/12/26 12:00 AM no fuso da conta; 26 vídeos em 13 grupos com copy explícita",
       "source": "Discord mensagens 1585631406019707123 e 1585631413527388212, Nicolas G006",
       "state": "in_progress",
       "thread_id": "1570857869790945455",
-      "updated_at": "2026-12-24T12:39:20+00:00"
+      "updated_at": "2026-12-24T12:49:45+00:00"
     },
     {
       "agent": "ares",
@@ -16569,5 +16579,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T12:39:20+00:00"
+  "updated_at": "2026-12-24T12:54:10+00:00"
 }
