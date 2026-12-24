@@ -11,6 +11,12 @@
 7. Buscar somente os creatives selecionados por ID com `id,account_id,name,object_type,title,body,call_to_action_type,object_story_spec,asset_feed_spec,url_tags,degrees_of_freedom_spec,instagram_user_id,effective_object_story_id`. Conferir seu vínculo à conta. Extrair texto, título, descrição, CTA, vídeo/imagem, identidades e destino de `video_data`/`link_data`/`asset_feed_spec`, conforme o formato retornado.
 8. Validar os destinos descobertos pelo checker de domínio antes de persistir ou exibir links. Preservar literalmente os parâmetros instalados e não reconstruí-los pelo nome da campanha. Guardar evidência sanitizada, horário e contagens por nível; não despejar payloads completos na conversa.
 
+## Divergência entre Ads Manager e API após publicação ou duplicação
+
+1. Resolva os IDs exatos do pedido e confirme conta, campanha, conjunto e status. Na mesma janela, pagine `GET /<campaign_id>/ads` e faça `GET /<ad_id>` dos anúncios questionados com `id,campaign_id,adset_id,configured_status,effective_status,issues_info,ad_review_feedback,failed_delivery_checks`. Valide cobertura, vínculo e código/severidade nas duas leituras. O status configurado pode continuar `PAUSED` mesmo se o efetivo for `WITH_ISSUES`; isso não equivale a `DISAPPROVED`.
+2. Se uma cópia sem erro for o controle, alinhe os anúncios por conjunto e `source_ad_id`, validando slots sem ambiguidade. Compare objetivo, orçamento, público, pixel/evento, conversões, destino e tracking. Ignore ordem de listas sem significado e IDs de posts comprovadamente gerados; normalize somente as UTMs que o pedido mandou variar. Não descarte outras diferenças nem atribua a causa a público, ordem de criação ou processamento só porque o erro aparece em parte do lote.
+3. Reporte o que o operador viu na interface e o que o GET confirmou, sem chamar a divergência de bug visual resolvido. Mostre primeiro se o erro sumiu, quantos anúncios ainda o exibem e um ID para comparar a mesma linha no Gerenciador. Se `HARD_ERROR` persistir, não trate ausência de feedback de revisão, igualdade das cópias ou aceite de `validate_only` como liberação. A consulta não ativa, não substitui objetos nem solicita revisão.
+
 ## Interpretação e QA
 
 - Converter budgets e `bid_amount` da unidade menor aplicável à moeda com Decimal. Para USD, dividir por 100. Orçamento no nível campanha caracteriza orçamento de campanha; não atribuir o mesmo valor como orçamento próprio de cada conjunto.

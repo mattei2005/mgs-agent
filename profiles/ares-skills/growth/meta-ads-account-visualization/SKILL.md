@@ -55,7 +55,7 @@ id,name,status,object_type,effective_object_story_id
 
 5. Só buscar `object_story_spec` por ID ou em lotes pequenos quando houver necessidade real de revisar criativo/anúncio.
 6. Derivar `subs` pela ordem definida por Rodolfo e `CPS = spend / subs` quando o pedido envolver performance.
-7. Responder em PT-BR com resumo executivo e bullets/blocos por nível no Discord, sem tabela Markdown crua nem JSON bruto. Em configuração, agrupar campos comuns aos anúncios uma única vez e separar apenas suas diferenças; informar horário da consulta no fuso da conta e que nenhuma alteração foi feita.
+7. Responder em PT-BR, direto ao status perguntado, com bullets quando úteis; não despejar JSON nem tabela Markdown no Discord. Em configuração, agrupar campos comuns e mostrar só diferenças. Ao responder se foi publicado, distinguir objeto publicado, rascunho, ligado/pausado e entrega comprovada. Se o operador relatar algo diferente no Ads Manager, conferir o mesmo anúncio por ID no edge e no GET direto antes de concluir; informar fonte, horário no fuso da conta e se houve alteração. Para essa comparação, seguir `references/campaign-configuration.md`.
 
 ## Campanha mais recente e configuração por nível
 
