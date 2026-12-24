@@ -84637,6 +84637,40 @@
       "report_infra_status": "verified",
       "report_infra_message_id": "1585478583067869265",
       "report_infra_readback": true
+    },
+    {
+      "id": "meta-manual-payments-cron-20261222T2102-exact-recovery",
+      "agent": "zeus",
+      "type": "finance-continuity-recovery",
+      "status": "business_and_delivery_validated",
+      "scheduled_at": "2026-12-22T21:02:00-05:00",
+      "continuity_key": "de25ea414b2dddfb7159a29b",
+      "authority_message_id": "1569193434189668453",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/de25ea414b2dddfb7159a29b/resume-safe-attempt52-independent-delivery.json",
+      "business_delivery_id": "1585514470132678786",
+      "updated_at": "2026-12-23T23:30:54.935058-05:00",
+      "report_infra_status": "GET_VERIFIED",
+      "paths_sha256": {
+        "/root/mgs-agent/scripts/mgs_finance_continuity.py": "5bb3c6fdd91908b36c4a2cc4a6b32da4dd478fd695fbc0a0d08e7d2f459ca660",
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py": "bf8c136046ce0f59caf55d9b9b1cfa04593d68c2fd60d2ac10fd06dc6492e23b",
+        "/root/mgs-agent/tests/test_finance_continuity_delivery.py": "24a813126d93a558d956fa1b2c9fee53417f860a5f7f59597592dee7bb6928a3",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/refresh_workbook.py": "88002cb3717341b3503d71059103e05dd3fe98e42d7b71266b412dbb11116fde",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "fe727ba071b97ca137ad1bc62ecbfcaa83df4f8bc87399f799763f331e5c0b30"
+      },
+      "verification": {
+        "accounts": 56,
+        "h_preserved": 39,
+        "g_writes": 21,
+        "i_writes": 25,
+        "pending_d": 0,
+        "unchanged_frozen_sheets": 3,
+        "payments": 0,
+        "billing_changes": 0,
+        "meta_writes": 0,
+        "cron_changes": 0
+      },
+      "report_infra_message_id": "1585515241104609432",
+      "report_infra_receipt": "/root/.hermes/shared/automation-continuity/runs/de25ea414b2dddfb7159a29b/attempt52-report-infra.json"
     }
   ],
   "profile_skill_references": [
@@ -88796,8 +88830,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 68344,
-      "modified_at": "2026-12-23T10:51:17-05:00"
+      "size_bytes": 69262,
+      "modified_at": "2026-12-23T23:28:13-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -88851,8 +88885,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_finance_continuity.py",
-      "size_bytes": 15777,
-      "modified_at": "2026-11-18T11:13:34-05:00"
+      "size_bytes": 32888,
+      "modified_at": "2026-12-23T23:28:13-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_flat_consolidation.py",

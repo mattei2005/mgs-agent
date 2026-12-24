@@ -2833,12 +2833,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "Recuperar somente o recibo de preservação da geração que já chegou ao destino pelo caminho de manutenção criativa canônica: revalidar censo, bytes, acesso equivalente e vínculo ao snapshot; não repetir movimento, não alterar ACL, não reabrir complete. Auditar o saldo, reconciliar a outbox anterior e publicar somente os mapas ainda não publicados na origem.",
-      "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
-      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/reuploads-canonical-closure-audit.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/landed-originals-native-receipt-diagnostic.json",
-      "state": "97 novas já auditadas no arquivo permanente; mapa parcial de 4 publicado anteriormente. reenvios no pedido c312ea1a7c11e282c3e2ac8d7b0504db: 86/86 com complete canônico e 82/86 com auditoria independente permanente. 4 ainda fora da entrega; 4 sem recibo nativo, apesar de movimento reconhecido, snapshot e ids verificados no primeiro batch. nenhuma mensagem de entrega publicada pelo cron. correção do validador usados com rollback, testes e report-infra validado.",
+      "next_step": "Nenhuma ação restante. Não repetir writes, arquivo ou mensagens.",
+      "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly, preservando RAW, reservas e linhagens",
+      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/discord-map-delivery/final-delivery-receipt.json",
+      "state": "encerrado: requests e páginas de entrega conferidos por id. 183/183 fontes tratadas ou vinculadas à linhagem, arquivamento e preservação conferidos; 97 novas e 86 reenvios sem novas versões; nenhum restante deste lote na entrada. a entrega histórica e os complementos foram relidos; recibo consolidado delivery_complete_verified.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T04:00:44+00:00"
+      "updated_at": "2026-12-24T04:23:28+00:00"
     },
     {
       "agent": "ares",
@@ -2863,12 +2863,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-DELIVERY-1582840983060742186",
-      "next_step": "Quando o fire e os claims estiverem livres, conciliar somente o recibo dessa geração, sem nova movimentação, ACL, cópia ou exclusão. O verificador exacto no scratch reconcile_landed_proof.py passou em modo leitura; o apply foi bloqueado sem writes pelo fire ativo. Depois executar auditoria de saldo, publicar só as quatro linhas e verificar igualdade por ID com verify_delivery_total.py.",
-      "objective": "Fechar o mapa original → final de 183 fontes do lote SHEIN_US_EN da Kelly",
-      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585507742154494058",
-      "state": "183/183 com complete canônico, nenhuma fonte na upload manual. 179/183 auditados permanentemente e publicados na thread. os quatro reenvios vid finais saíram da entrada e os originais estão íntegros no destino lote_1xcavl7u6szvkp_tcbwaxl8gelpi9_gwy. journal confirma o movimento; snapshot nativo relido, oito objetos com mesmos ids e quatro streams completos, acl equivalente, sem efeitos de nova escrita. falta apenas o recibo nativo que a manutenção não emitiu após o move e a auditoria/publicação final. dois cleans já estão em usados; a prova independente anterior confirma os mesmos aliases/providers/paths, não mover estoque para corrigir inventário.",
+      "next_step": "Encerrado, nenhum saldo. Manter os mesmos IDs, audit, recibos, outbox e reservas; não repetir escrita, mídia ou publicação.",
+      "objective": "Fechar o mapa original → final das 183 fontes do lote SHEIN_US_EN da Kelly",
+      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585513046078529729",
+      "state": "concluído e verificado: 183/183 fontes completas, auditadas e mapeadas por id no discord; 97 imagens novas, 70 imagens reencaminhadas e 16 vídeos reencaminhados na linhagem existente. últimos quatro originais com mesmo id, bytes e acl equivalentes e recibo nativo relido. nenhuma fonte deste lote na upload manual. nenhum reupload ou movimento adicional para emitir o recibo. recibo final em discord-map-delivery/final-delivery-receipt.json: delivery_complete_verified.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T04:19:17+00:00"
+      "updated_at": "2026-12-24T04:23:28+00:00"
     },
     {
       "agent": "ares",
@@ -13769,6 +13769,16 @@
     },
     {
       "agent": "zeus",
+      "id": "meta-manual-payments-digital-trust-20261222T2102-recovery",
+      "next_step": "Supervisor: fechar apenas a chave de25ea414b2dddfb7159a29b por observação independente, sem replay ou novo aviso e sem certificar outros slots.",
+      "objective": "Recuperar exclusivamente a ocorrência Digital Trust de 22/12/2026 às 21h02 ET",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T2102/financial-delivery.json",
+      "state": "resultado e entrega canônica 1585514470132678786 validados independentemente. 56 contas, 39 h preservados, d conciliada e 21 médias/25 saldos corrigidos. arquivo congelado intacto; nenhuma ação de rodolfo.",
+      "thread_id": "1563926766286803004",
+      "updated_at": "2026-12-24T04:30:25+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "meta-manual-payments-manual-1579207862499155989",
       "next_step": "Preservar a recorrência na aba ativa; aguardar apenas o próximo ciclo normal. Sem redescoberta automatizada.",
       "objective": "Conferir todas as contas Meta nas duas abas e identificar responsáveis pelas linhas",
@@ -16549,5 +16559,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T04:19:17+00:00"
+  "updated_at": "2026-12-24T04:30:25+00:00"
 }

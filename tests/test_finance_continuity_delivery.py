@@ -10,6 +10,32 @@ sys.path.insert(0, '/root/mgs-agent/scripts')
 import mgs_finance_continuity as m
 
 
+class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_only_exact_proven_credit_is_excluded(self):
+        proof = {'business_id': 'bm', 'account_id': 'account', 'event_time': '2026-12-22T11:58:45+0000',
+                 'ref': '123456789012-456789012345', 'amount_usd': '0.01'}
+        fields = {'new_value': 1, 'currency': 'USD', 'transaction': proof['ref']}
+        event = {'event_type': 'ad_account_billing_charge', 'event_time': proof['event_time'], 'extra_data': json.dumps(fields)}
+        self.assertTrue(m.matches_non_card_event(proof, 'bm', 'account', event))
+        self.assertFalse(m.matches_non_card_event(proof, 'another-bm', 'account', event))
+        self.assertFalse(m.matches_non_card_event(proof, 'bm', 'another-account', event))
+        self.assertFalse(m.matches_non_card_event(proof, 'bm', 'account', event | {'event_time': '2026-12-22T11:58:46+0000'}))
+        for change in ({'new_value': 2}, {'currency': 'EUR'}, {'transaction': '123456789012-4567890123450'},
+                       {'another_reference': '555555555555-999999999999'}):
+            with self.subTest(change=change):
+                self.assertFalse(m.matches_non_card_event(proof, 'bm', 'account', event | {'extra_data': json.dumps(fields | change)}))
+
+    def test_observer_rejects_native_alias_wrong_slot_and_original_notice(self):
+        from mgs_automation_supervisor import completion_scope_matches
+        source = {'scheduled_at': m.DEC22_SLOT, 'contract_hash': m.DEC22_HASH, 'origin_thread_id': m.THREAD}
+        obs = {'status': 'OK', 'verified': True, 'source': {'contract_hash': m.DEC22_HASH}, 'operation': m.DEC22_KEY,
+               'slot': m.DEC22_SLOT, 'target': m.DEC22_SOURCE, 'original_notice_id': m.DEC22_NOTICE, 'message_id': '123'}
+        self.assertTrue(completion_scope_matches(source, obs, operation=m.DEC22_KEY))
+        for change in ({'target': m.SOURCE}, {'slot': '2026-12-23T21:02:00-05:00'}, {'operation': m.CURRENT_KEY}, {'message_id': m.DEC22_NOTICE}):
+            with self.subTest(change=change):
+                self.assertFalse(completion_scope_matches(source, obs | change, operation=m.DEC22_KEY))
+
+
 class FinanceDeliveryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
