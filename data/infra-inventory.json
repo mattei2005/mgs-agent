@@ -1190,6 +1190,21 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "meta-manual-payments-continuity-de25ea414b2dddfb7159a29b-d-delta",
+      "agent": "zeus",
+      "type": "authorized_financial_snapshot_recovery",
+      "source_thread_id": "1563926766286803004",
+      "authority_message_id": "1569193434189668453",
+      "scheduled_at": "2026-12-22T21:02:00-05:00",
+      "job_id": "2ee720363d7d",
+      "path": "/root/mgs-agent/data/meta-manual-payments/pc1-card-ledger.json",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/de25ea414b2dddfb7159a29b/resume-safe-attempt50-final-checkpoint.json",
+      "status": "two_d_events_published_readback_pass_last_event_api_workbook_delivery_pending",
+      "report_infra_message_id": "1585501496064344127",
+      "report_infra_status": "sent_verified",
+      "validation": "Two visually and natively verified card events published through the canonical D writer with exact Sheets GET and ledger readback. All other authored active cells and three frozen tabs preserved; H not replayed. No payments, billing, Meta writes or cadence changes."
+    },
+    {
       "id": "meta-manual-payments-continuity-de25ea414b2dddfb7159a29b-h",
       "agent": "zeus",
       "type": "authorized_financial_snapshot_recovery",
