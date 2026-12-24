@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-24T13:56:38-05:00",
+    "updated_at": "2026-12-24T13:58:25-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -2354,6 +2354,24 @@
       "type": "scoped_static_quiz_copy_removal",
       "url": "https://eggbev.com/quiz/us/cc-v2-form/",
       "validation": "Somente aviso Account alerts are not active yet e referências associadas removidos. Origem e borda idênticas; 8 interações móvel/desktop, sem POST real; duas caixas de 8px preservadas e runtime SMS ativo."
+    },
+    {
+      "agent": "zeus",
+      "host": "MatteiInc01",
+      "id": "zeus-eggbev-sms-ui-1585731012132868267",
+      "type": "authenticated_wordpress_sms_dashboard_ui_and_readonly_reports",
+      "request_message_id": "1585731012132868267",
+      "thread_id": "1585725556719231009",
+      "version": "2.2.0",
+      "plugin_sha256": "98645033cc8aa506315434b3c64c09a1d2ef79c2ff3cbe638a0a7f80685e4605",
+      "source": "plugins/mgs-eggbev-sms-lab/ui-2.2.0/; tests/eggbev-sms-ui-native.php; tests/eggbev-sms-acl-native.php",
+      "panel_url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab",
+      "report_url": "https://eggbev.com/wp-admin/admin.php?page=mgs-eggbev-sms-lab&tab=relatorios",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-ui-1585731012132868267/plugin.before.php; restore the exact 2.1.2 bootstrap, keep existing role, policy, settings and spool; quarantine the exact 2.2.0 UI bundle if needed",
+      "status": "active_native_and_browser_fixture_validated",
+      "report_infra_message_id": "1585733646436802641",
+      "report_infra_status": "sent_verified",
+      "validation": "Native operator/admin access, other editor denied, nonce/stale save and existing 2FA unchanged; one read-only aggregate independently reconciled against SQLite, DST and empty windows validated. Chromium on sanitized live WordPress render at 1440/390/320: tabs, preview, filters, empty state, no overflow or errors. Quiz HTTP 200 edge/origin, unauthenticated report HTTP 302. Quiz, transport settings, template, access policy and sender unchanged; no SMS sent by validation."
     },
     {
       "agent": "zeus",
@@ -93080,15 +93098,15 @@
   "data_files": [
     {
       "path": "/root/mgs-agent/data/agent-checkpoints.json",
-      "size_bytes": 1439355,
-      "md5": "558f5693c4b58ed93b9d84a2de02e404",
-      "modified_at": "2026-12-24T13:49:24-05:00"
+      "size_bytes": 1439358,
+      "md5": "536ec202c88c88abd2e61f0a65a9a0e5",
+      "modified_at": "2026-12-24T13:58:32-05:00"
     },
     {
       "path": "/root/mgs-agent/data/alerts-infra-failed-alert-resolver-state.json",
       "size_bytes": 268218,
-      "md5": "f99c0e4661a31973706a56a16c5c01d4",
-      "modified_at": "2026-12-24T13:53:14-05:00"
+      "md5": "9792a2095a663cf0567ac74502f876b1",
+      "modified_at": "2026-12-24T13:58:16-05:00"
     },
     {
       "path": "/root/mgs-agent/data/ares-discord-long-response-20261015.json",
@@ -93507,14 +93525,14 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 166258,
-      "md5": "755844cd2d5d65f8b1f8c902a10764d7",
-      "modified_at": "2026-12-24T13:57:02-05:00"
+      "md5": "0dea1973242e7629c8dc774769aedf64",
+      "modified_at": "2026-12-24T13:58:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
-      "size_bytes": 358,
-      "md5": "fe087ca2eb9240e9883eb1338fa1aab0",
-      "modified_at": "2026-12-24T13:57:01-05:00"
+      "size_bytes": 357,
+      "md5": "9f042931f5747ee30701b152af5640db",
+      "modified_at": "2026-12-24T13:58:02-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -93567,8 +93585,8 @@
     {
       "path": "/root/mgs-agent/data/honcho-billing-watch-state.json",
       "size_bytes": 830,
-      "md5": "cd73eb44cfb2222a621e224173d06821",
-      "modified_at": "2026-12-24T13:56:18-05:00"
+      "md5": "aa74552f7c51b07281bbc5813f48bef0",
+      "modified_at": "2026-12-24T13:58:18-05:00"
     },
     {
       "path": "/root/mgs-agent/data/honcho-health-state.json",
@@ -93609,8 +93627,8 @@
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
       "size_bytes": 4562950,
-      "md5": "d7432cad5ad89f9037a0bd8103355c82",
-      "modified_at": "2026-12-24T13:56:36-05:00"
+      "md5": "e7aa15d1d6a2c5e95f779685e17caa98",
+      "modified_at": "2026-12-24T13:58:22-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -93644,9 +93662,9 @@
     },
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
-      "size_bytes": 14284,
-      "md5": "28a40e9c598b3105ff9ccefd90a0cb32",
-      "modified_at": "2026-12-24T13:56:52-05:00"
+      "size_bytes": 14283,
+      "md5": "cebcdb8b12e13a00f8e39a966419bb18",
+      "modified_at": "2026-12-24T13:58:53-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",
@@ -94221,8 +94239,8 @@
     {
       "path": "/root/mgs-agent/data/sb-messenger-token-invalid-monitor.json",
       "size_bytes": 215085,
-      "md5": "6b332a4ebce2cceba17895aed08e4d2b",
-      "modified_at": "2026-12-24T13:42:11-05:00"
+      "md5": "dc43fd408598547cda8fdb3853cdd02d",
+      "modified_at": "2026-12-24T13:57:10-05:00"
     },
     {
       "path": "/root/mgs-agent/data/sb-restricted-pages-monitor.json",

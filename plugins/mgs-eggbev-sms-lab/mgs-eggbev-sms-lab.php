@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MGS Eggbev — SMS da Quiz
  * Description: Mensagem, agendamento e resultados da quiz Eggbev.
- * Version: 2.1.2
+ * Version: 2.2.0
  * Requires PHP: 8.1
  */
 namespace MGS\EggbevSmsLab;
@@ -16,7 +16,7 @@ const OPERATOR_ID=18;
 const OPERATOR_LOGIN='nicolas';
 if (is_admin() || (defined('WP_CLI') && WP_CLI)) {
     require_once '/var/lib/php/session/mgs-eggbev-quiz-sms/settings.php';
-    require_once __DIR__.'/panel.php';
+    require_once __DIR__.'/ui-2.2.0/panel.php';
 }
 function home_allowed(): bool { return !is_multisite() && rtrim(home_url('/'),'/')==='https://eggbev.com'; }
 function panel_url(): string {return admin_url('admin.php?page='.PAGE);}
@@ -71,6 +71,15 @@ function handle(): void {
 }
 add_filter('map_meta_cap',__NAMESPACE__.'\\map_panel_cap',10,3);
 if(is_admin()){
+    add_action('admin_enqueue_scripts',static function(string $hook):void{
+        if($hook!=='toplevel_page_'.PAGE || !home_allowed() || !current_user_can(CAP))return;
+        wp_register_style('mgs-eggbev-sms-ui',false,[],'2.2.0');
+        wp_enqueue_style('mgs-eggbev-sms-ui');
+        wp_add_inline_style('mgs-eggbev-sms-ui',file_get_contents(__DIR__.'/ui-2.2.0/panel.css'));
+        wp_register_script('mgs-eggbev-sms-ui',false,[],'2.2.0',true);
+        wp_enqueue_script('mgs-eggbev-sms-ui');
+        wp_add_inline_script('mgs-eggbev-sms-ui',file_get_contents(__DIR__.'/ui-2.2.0/panel.js'));
+    });
     add_action('admin_init',__NAMESPACE__.'\\restrict_operator_admin',0);
     add_action('admin_menu',static function():void{
         if(home_allowed())add_menu_page('SMS da Quiz','SMS da Quiz',CAP,PAGE,__NAMESPACE__.'\\render','dashicons-email-alt',58);

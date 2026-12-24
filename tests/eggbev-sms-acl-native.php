@@ -57,7 +57,7 @@ do_action('admin_menu','');
 $slugs=array_values(array_column($GLOBALS['menu'],2));
 acl_assert($slugs===[PAGE],'Menu is not exclusive');
 ob_start(); render(); $html=ob_get_clean();
-foreach(['SMS da Quiz','Salvar configurações','Analytics','name="_wpnonce"','name="url"'] as $text)acl_assert(str_contains($html,$text),'Panel control missing');
+foreach(['SMS da Quiz','Salvar configurações','Prévia no celular','name="_wpnonce"','name="url"'] as $text)acl_assert(str_contains($html,$text),'Panel control missing');
 $before=MGS\EggbevSmsSettings\config();
 $_SERVER['REQUEST_METHOD']='POST';$_POST=['_wpnonce'=>'invalid'];$_REQUEST=$_POST;
 try{handle();throw new RuntimeException('Missing CSRF block');}catch(AclDenied $e){acl_assert($e->getCode()===403,'Nonce forbidden status');}
