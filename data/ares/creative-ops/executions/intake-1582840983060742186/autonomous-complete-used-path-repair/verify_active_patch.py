@@ -1,8 +1,13 @@
 """Offline acceptance checks for the deployed Creative Ops destination guard."""
+import importlib
+import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
-import ares_autonomous_intake as intake
-import ares_manager_storage_standard as standard
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[6]/'scripts'))
+intake=importlib.import_module('ares_autonomous_intake')
+standard=importlib.import_module('ares_manager_storage_standard')
 
 BATCH={'scope_type':'flat_request','operation':'SHEIN_US_EN'}
 ROW={'asset_path':'MGS-ARQUIVO/CRIATIVOS/SHEIN_US_EN/VID/NICOLAS - Usados/fixture.mp4','canonical_filename':'fixture.mp4','asset_id':'fixture-lineage','asset_drive_id':'fixture-logical','format':'VID','manager_media_folder_id':'fixture-used','manager_storage_code':'g006','manager_use_request_id':'fixture-use-request','manager_storage_state':'used','clean_checksum':'fixture-sha256','used_by':'1','meta_ad_id':'2','meta_creative_id':'3'}
