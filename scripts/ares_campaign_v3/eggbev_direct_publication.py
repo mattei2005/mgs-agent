@@ -413,6 +413,41 @@ def thumbnail_wire_ops(account, operations, stage):
     return out
 
 
+def all_existing_post_children_rejected(bundle, record):
+    """Only the initial exact per-slot Meta rejections prove no creative to adopt."""
+    if bundle.account_id != ACCOUNT or bundle.index != 1 or record.get('stage') != 'shells_normalized':
+        return False
+    if any(record.get(k) for k in ('ad_ids', 'creative_ids', 'existing_post_creative_ids', 'existing_post_creative_conflicts')):
+        return False
+    journal = record.get('write_journal') or []
+    if [r.get('stage') for r in journal] != ['campaign_copy', 'adset_copy', 'campaign_adset_update', 'existing_post_copy_and_creative']:
+        return False
+    entry = journal[-1]
+    error = record.get('error') or {}
+    detail = error.get('detail') or {}
+    failed = entry.get('failed_children') or []
+    if (entry.get('state') != 'PARTIAL_OR_UNCERTAIN' or entry.get('confirmed') != []
+            or error.get('stage') != entry['stage'] or detail.get('successful_children') != []
+            or detail.get('children') != failed):
+        return False
+    expected = {}
+    for ci, c in enumerate(bundle.campaigns, 1):
+        for ai, ad in enumerate(c.ads, 1):
+            expected[f'existing_post_ad_copy_{ci}_{ai}'] = f'{ad.source_ad_id}/copies'
+            expected[f'existing_post_creative_{ci}_{ai}'] = f'act_{ACCOUNT}/adcreatives'
+    ops = entry.get('operations') or []
+    if (len(expected) != 16 or len(ops) != len(expected) or len(failed) != len(expected)
+            or {r.get('name') for r in failed} != set(expected)
+            or dict((r.get('name'), r.get('path')) for r in ops if r.get('method') == 'POST') != expected):
+        return False
+    for child in failed:
+        err = child.get('error') or {}
+        if (child.get('code') != 400 or err.get('is_transient') is not False
+                or (err.get('code'), err.get('error_subcode')) not in {(10, 1341012), (10, 3858749), (100, 1443051)}):
+            return False
+    return True
+
+
 def publish(config, path, *, confirm_execute=False, read_only=False):
     from .engine import CampaignEngine, _atomic_json
     from .media_registry import MediaRegistry
@@ -442,6 +477,8 @@ def publish(config, path, *, confirm_execute=False, read_only=False):
                 _atomic_json(sealed_path, sealed)
             manifest = Manifest.from_dict(sealed)
             class DirectEngine(CampaignEngine):
+                _all_existing_post_children_rejected = staticmethod(all_existing_post_children_rejected)
+
                 def _batch(self, bundle, transport, operations, stage):
                     return super()._batch(bundle, transport,
                         thumbnail_wire_ops(bundle.account_id, operations, stage), stage)

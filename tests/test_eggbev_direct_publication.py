@@ -190,3 +190,23 @@ def test_same_page_does_not_weaken_admission(setup,monkeypatch,bad):
     monkeypatch.setattr(d,'get_factory',lambda c:(altered,lambda account:meta))
     with pytest.raises(ManifestError): d.publish(cfg,fp,confirm_execute=True)
     assert meta.calls==[] and not (Path(cfg['state_root'])/'direct-publication').exists()
+
+
+def test_recovery_after_only_explicit_failures_respects_target_scope(setup,monkeypatch):
+    from ares_campaign_v3.transport import BatchTransportError
+    cfg,fp,meta,lease,rd,_=setup
+    original=meta.execute
+    def controller(ops,stage):
+        if stage=='existing_post_copy_and_creative' and not any(s=='explicitly_rejected_once' for s,_ in meta.calls):
+            failed=[{'name':o.name,'code':400,'error':{'code':10,'error_subcode':1341012,'is_transient':False}} for o in ops]
+            meta.calls.append(('explicitly_rejected_once', ()))
+            raise BatchTransportError(stage, {'children':failed,'successful_children':[]})
+        if stage=='existing_post_recovery_inventory':
+            assert len(ops)==2 and all('/ads?' in x.relative_url for x in ops)
+        return original(ops,stage)
+    monkeypatch.setattr(meta,'execute',controller)
+    with pytest.raises(BatchTransportError): d.publish(cfg,fp,confirm_execute=True)
+    result=d.publish(cfg,fp,confirm_execute=True)
+    assert result['stage']=='COMPLETE_ACTIVE_READBACK'
+    assert sum(len(paths) for stage,paths in meta.calls if stage=='campaign_copy')==6
+    assert not any(s=='existing_post_recovery_inventory_page' for s,_ in meta.calls)

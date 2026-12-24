@@ -784,7 +784,8 @@ class CampaignEngine:
                     f"existing_post_recovery_creative_id_{ci}_{ai}", "GET",
                     f"{creative_id}?fields={creative_fields}", kind="readback",
                 ))
-        needs_inventory = any(
+        permit_target_only = getattr(self, '_all_existing_post_children_rejected', lambda *_: False)(bundle, record)
+        needs_inventory = not permit_target_only and any(
             not known_creatives.get(f"{ci}.{ai}") for ci, ai in ordered_slots
         )
         # Reconcile the complete account edge using compact identity pages.
@@ -804,6 +805,11 @@ class CampaignEngine:
         inventory = self._batch(
             bundle, transport, inventory_ops, "existing_post_recovery_inventory",
         )
+        if permit_target_only:
+            if len(inventory) != len(campaign_ids) or any(r.code != 200 or r.body.get('data') != []
+                    or (r.body.get('paging') or {}).get('next') for r in inventory):
+                raise ExecutionFailed('Direct rejected-child recovery requires complete empty target ad edges')
+            record['recovery']['creative_inventory_mode'] = 'explicit_rejections_and_empty_target_ad_edges'
         creative_inventory: list[dict[str, Any]] = []
         if needs_inventory:
             page = next(row for row in inventory if row.name == "existing_post_recovery_creatives").body
