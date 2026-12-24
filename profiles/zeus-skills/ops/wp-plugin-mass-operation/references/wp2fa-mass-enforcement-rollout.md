@@ -9,6 +9,12 @@ Use quando Rodolfo pedir instalação/configuração de `WP 2FA – Two-factor a
 - Nunca gerar, ler ou expor segredo TOTP/QR. Validar somente presença dos metadados necessários ou comportamento da tela.
 - Instalação/política sitewide não configura o autenticador individual; cada usuário precisa escanear o QR e guardar backup codes.
 
+## Triagem de acesso para uma única conta
+
+1. Confirme o WordPress exato, o login e o ID da conta; leia a versão/ativação do WP 2FA e inspecione a política, a exigência efetiva e a presença de método configurado, sem retornar segredos ou dados de outras contas. No WP-CLI, use `wp --path=<webroot> plugin get wp-2fa --fields=status,version --format=json` e `wp eval` para ler os flags da conta. Em TOTP, `metadata_exists('user', $id, 'wp_2fa_totp_key')` positivo sozinho não prova cadastro; compare com a presença de `wp_2fa_enabled_methods` e com a tela esperada do próximo login. Diferencie primeiro cadastro obrigatório de solicitação de código para um autenticador já configurado.
+2. Trate uma exceção de login como mudança separada do papel ou do menu. Não desative o plugin no site para liberar uma conta. Para teste pontual, recomende menor janela, confirme alvo e prazo e preserve o uso normal de outros usuários. Antes de propor a aplicação, verifique o comportamento da versão ativa: em WP 2FA, a exclusão usa o login exato em `excluded_users` e a reconciliação de estado de uma conta excluída pode remover o método habilitado; reverter a lista por si só não garante restaurar um método cadastrado. Não trate a exceção como inofensiva ou silenciosamente reversível.
+3. Não abra uma janela temporária sem autorização e mecanismo de restauração comprovado. Diferencie readback de política do teste de login em sessão nova pelo titular, sem pedir senha, QR ou código. Encerre a janela com readback da exigência restaurada e da preservação das demais contas.
+
 ## Preset canônico MGS
 
 Versão validada em 2026-08-17: `4.1.0`.
