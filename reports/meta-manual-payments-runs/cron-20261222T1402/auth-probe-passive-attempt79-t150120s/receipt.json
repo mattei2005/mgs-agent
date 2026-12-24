@@ -1,0 +1,164 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-22T14:02:00-05:00",
+  "mode": "probe_only",
+  "attempt": 79,
+  "owner": "supervisor:82147",
+  "captured_at": "2026-12-24T03:36:47.341382-05:00",
+  "receipt_written_at": "2026-12-24T03:37:57.455719-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "probe_result": "inconclusive_existing_account_list_identical_to_previous_no_fresh_authenticated_load",
+  "auth_ready": false,
+  "fresh_authenticated_load_proven": false,
+  "new_visible_challenge": false,
+  "visible_cooldown": false,
+  "capture": {
+    "target_identity_exact": true,
+    "profile_rodolfo_ax": true,
+    "route_accounts_ax": true,
+    "business_id_ax": true,
+    "outstanding_balance_ax": true,
+    "pending_id_matches_ax": 1,
+    "possible_challenge_ax": false,
+    "possible_cooldown_ax": false,
+    "screenshot_byte_identical_previous": true,
+    "screenshot_width": 2558,
+    "screenshot_height": 1390,
+    "sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+    "pid": 17252,
+    "window_id": 197698,
+    "pixel_readback": {
+      "accounts_visible": true,
+      "business_id_matches_contract": true,
+      "outstanding_balance_visible": true,
+      "no_visible_challenge_on_target": true,
+      "no_visible_reload": true
+    },
+    "windows_before": [
+      {
+        "pid": 17252,
+        "window_id": 197698,
+        "target": true,
+        "dialog_candidate": false,
+        "on_screen": true,
+        "minimized": false
+      }
+    ],
+    "windows_after": [
+      {
+        "pid": 17252,
+        "window_id": 197698,
+        "target": true,
+        "dialog_candidate": false,
+        "on_screen": true,
+        "minimized": false
+      }
+    ],
+    "artifact": "surface.png"
+  },
+  "transport": {
+    "initial_list_windows_timeout_seconds": 32,
+    "tailscale_reachable": true,
+    "read_only_retry_with_explicit_stdin_eof_succeeded": true
+  },
+  "authority_confirmation_readback": {
+    "1569193434189668453": {
+      "verified": true,
+      "bot": false,
+      "expected_exact_notice": null
+    },
+    "1563960345826037821": {
+      "verified": true,
+      "bot": false,
+      "expected_exact_notice": null
+    },
+    "1575022093777637377": {
+      "verified": true,
+      "bot": false,
+      "expected_exact_notice": null
+    },
+    "1585010691289382973": {
+      "verified": true,
+      "bot": true,
+      "expected_exact_notice": false
+    }
+  },
+  "exact_slot_confirmation_found": false,
+  "thread_readback_after": "2026-12-24T03:26:00-05:00",
+  "thread_messages_in_delta": 0,
+  "origin_thread_id": "1563926766286803004",
+  "original_notice_id": "1585010691289382973",
+  "notice_verified": true,
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+  "checkpoint_sha256": "9319821a65197b03fb3ae3248d7683bf434db4bb05294e9e495d56b8e21f59ef",
+  "prior_probe_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/auth-probe-passive-attempt78-8udwrizr/receipt.json",
+  "native_fire_claim": false,
+  "related_collectors_or_writers_active": [],
+  "pc1_lease_acquired": false,
+  "queue_mutation": false,
+  "navigation": false,
+  "business_writes": false,
+  "notice_reposted": false,
+  "final_receipt_in_occurrence_dir": false,
+  "queue_delivery_id": null,
+  "completed_layers_not_replayed": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118",
+    "1543098427832443"
+  ],
+  "pending_final_steps": [
+    "reconcile_prior_evidence_by_id",
+    "final_api_reconciliation",
+    "exact_workbook_readback"
+  ],
+  "required_human_action": "Recarregar Accounts da Digital Trust no mesmo Chrome do PC1, concluir a passkey somente se a Meta pedir, deixar a lista aberta e confirmar na thread original para a ocorrência de 22/12 às 14h02 ET."
+}

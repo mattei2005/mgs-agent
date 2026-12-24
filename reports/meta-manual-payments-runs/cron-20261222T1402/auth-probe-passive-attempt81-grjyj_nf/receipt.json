@@ -1,0 +1,137 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "source_key": "native:zeus:2ee720363d7d:20261222T1402",
+  "attempt": 81,
+  "mode": "probe_only",
+  "owner": "supervisor:94540",
+  "recorded_at": "2026-12-24T03:57:09.661812-05:00",
+  "classification_for_supervisor": "Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1.",
+  "supervisor_disposition": "waiting_human",
+  "probe_result": "inconclusivo: aba preexistente, pixels idênticos à tentativa 80 e nenhuma confirmação vinculada à ocorrência ou prova de recarga autenticada",
+  "auth_ready": false,
+  "fresh_authenticated_load_proven": false,
+  "new_visible_challenge": false,
+  "visible_cooldown": false,
+  "capture": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/auth-probe-passive-attempt81-grjyj_nf/surface.png",
+    "sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+    "captured_at": "2026-12-24T03:55:49.981107-05:00",
+    "pid": 17252,
+    "window_id": 197698,
+    "matching_prior_attempt": 80,
+    "visual_readback": {
+      "accounts_visible": true,
+      "contract_business_id_visible": true,
+      "outstanding_balance_visible": true,
+      "challenge_visible": false,
+      "cooldown_visible": false,
+      "reload_visible": false
+    },
+    "reduced_ax": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/auth-probe-passive-attempt81-grjyj_nf/capture.json"
+  },
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-22T14:02:00-05:00",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "verified_human_authority_messages": [
+    "1569193434189668453",
+    "1563960345826037821",
+    "1575022093777637377",
+    "1579207862499155989"
+  ],
+  "thread_get": {
+    "origin_thread_id": "1563926766286803004",
+    "original_notice_id": "1585010691289382973",
+    "original_notice_get_verified": true,
+    "checked_at": "2026-12-24T03:57:09.265669-05:00",
+    "messages_after_notice_checked": 14,
+    "owner_message_checks": [
+      {
+        "id": "1585473214551691457",
+        "reply_id": null,
+        "slot_bound": false,
+        "auth_signal": true
+      }
+    ],
+    "exact_slot_owner_confirmation_found": false
+  },
+  "reconciliation": {
+    "native_fire_claim": false,
+    "writer_locked": false,
+    "active_financial_workers": [],
+    "final_receipt_present": false,
+    "queue_delivery_id": null,
+    "supervisor_heartbeat": {
+      "at": 1798102397.7843168,
+      "phase": "dispatching",
+      "pid": 94540
+    },
+    "native_later_slot_success_not_reused": "2026-12-23T21:05:32.141689-05:00"
+  },
+  "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/gate-financial-validation.json",
+  "checkpoint_sha256": "9319821a65197b03fb3ae3248d7683bf434db4bb05294e9e495d56b8e21f59ef",
+  "prior_receipt": "/root/.hermes/shared/automation-continuity/runs/0f305ba4a28f62c1b4fe17a0/auth-probe-passive-attempt80-jnyvjy0u/receipt.json",
+  "prior_receipt_sha256": "0275f5c9a992a24d82379553c8ed0665a8cb1c8faa8dd462695cbb6b4c5858df",
+  "completed_layers_not_replayed": [
+    "funding",
+    "invoices",
+    "api_metrics",
+    "frozen_tabs_readback"
+  ],
+  "pending_h_account_ids": [
+    "1542257646409395",
+    "1062887799996139",
+    "814915838330687",
+    "1034081997659047",
+    "1498990138663094",
+    "1526280818302320",
+    "1877104513669062",
+    "2031917360813819",
+    "1419148446852410",
+    "1018267074603840",
+    "897046653487466",
+    "1754588462350629",
+    "1492168699397108",
+    "1736068407518263",
+    "536294549227786",
+    "1085117577390237",
+    "908704754163659",
+    "1753257812779707",
+    "869857549542755",
+    "4511685129081248",
+    "1744611463000838",
+    "1001115192056600",
+    "1245683183659911",
+    "1851640026221079",
+    "1663268201836138",
+    "2633813727134360",
+    "937846586033361",
+    "1829406761389732",
+    "1107653168698121",
+    "7840111366055613",
+    "781612907182683",
+    "787796726891306",
+    "1583000095650153",
+    "1600310064116258",
+    "2429758060563333",
+    "1193600879907304",
+    "1667350644977659",
+    "1929541528211413",
+    "2392553118185242"
+  ],
+  "pending_d_account_ids": [
+    "1481815942722118",
+    "1543098427832443"
+  ],
+  "pending_final_steps": [
+    "reconcile_prior_evidence_by_id",
+    "final_api_reconciliation",
+    "exact_workbook_readback"
+  ],
+  "navigation": false,
+  "lease_acquired": false,
+  "business_writes": false,
+  "queue_mutation": false,
+  "notice_reposted": false,
+  "next_human_action": "No Chrome do PC1, recarregar a lista Accounts da Digital Trust; concluir a passkey só se a Meta pedir; deixar a lista aberta; confirmar na thread original que a recarga foi para 22/12 às 14h02 ET.",
+  "anti_loop": "Sem novo sinal vinculado a essa ocorrência, repetir a captura da mesma aba não demonstra recarga. Sem outro probe nesta rodada; supervisor permanece dono da decisão de retry."
+}
