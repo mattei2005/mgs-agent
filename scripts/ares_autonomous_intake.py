@@ -299,6 +299,42 @@ def verify_duplicate_export(d,source,row,raw_hashes):
         if result.returncode or json.loads(result.stdout).get('clean') is not True:raise IntakeError('DUPLICATE_EXPORT_NOT_CLEAN')
     return True
 
+def existing_destination(d,batch,row,archive):
+    parts=row.get('asset_path','').split('/')
+    if parts[-1]!=row['canonical_filename']:raise IntakeError('EXISTING_DESTINATION_PATH')
+    if parts[:2]==['MGS-AGENTS','CRIATIVOS']:return parts[2:-1]
+    # Post-cutover manager stock is not in the staging tree. Accept that path
+    # only for an already archived lineage with its exact registered Used slot
+    # and immutable use/readback receipt. No delivery or campaign call here.
+    if (parts[:2]!=['MGS-ARQUIVO','CRIATIVOS'] or batch.get('scope_type')!='flat_request'
+        or not archive or row.get('manager_storage_state')!='used'):
+        raise IntakeError('EXISTING_DESTINATION_PATH')
+    import ares_manager_storage_standard as standard
+    parent=row.get('manager_media_folder_id');manager=row.get('manager_storage_code')
+    request=row.get('manager_use_request_id');logical=row['asset_drive_id']
+    if (not isinstance(parent,str) or not isinstance(manager,str) or not isinstance(request,str) or not request
+        or archive.get('parents')!=[parent] or archive.get('logical_source_id')!=logical
+        or archive.get('lineage_id')!=row['asset_id'] or archive.get('name')!=row['canonical_filename']
+        or archive.get('sha256Checksum')!=row['clean_checksum'] or not archive.get('stock_file_id')):
+        raise IntakeError('EXISTING_ARCHIVE_DESTINATION_BINDING')
+    found=standard.find_slot(parent)
+    if not found or found[1]!='used' or parts[2:-1]!=standard.slot_path(found[0],'used'):
+        raise IntakeError('EXISTING_ARCHIVE_DESTINATION_BINDING')
+    key=hashlib.sha256(bridge.canonical([request,logical])).hexdigest()
+    receipt=bridge.read_json(standard.HOME/('use-'+key+'.json'),{})
+    expected={'schema':'mgs.manager.standard.use.v1','authority_message_id':standard.AUTHORITY,'status':'verified',
+              'request_id':request,'asset_id':row['asset_id'],'logical_id':logical,'stock_file_id':archive['stock_file_id'],
+              'folder_id':parent,'manager_code':manager,'sha256':row['clean_checksum']}
+    if (any(receipt.get(k)!=v for k,v in expected.items())
+        or receipt.get('source_id') not in (found[0]['exclusive_id'],parent)):
+        raise IntakeError('EXISTING_ARCHIVE_USE_RECEIPT')
+    assignment=receipt.get('assignment',{})
+    standard.validate_assignment(assignment)
+    if any(assignment[k]!=row.get(field) for k,field in [('campaign_id','used_by'),('ad_id','meta_ad_id'),('creative_id','meta_creative_id')]):
+        raise IntakeError('EXISTING_ARCHIVE_USE_RECEIPT')
+    standard.validate_folder(d,parent,operation=batch['operation'],fmt=row['format'],manager=manager,state='used')
+    return parts[2:-1]
+
 def verify_completed(d,batch,baseline,*,staging=None):
     if staging is not None:
         import ares_intake_stage
@@ -321,9 +357,7 @@ def verify_completed(d,batch,baseline,*,staging=None):
         if archived_duplicate and (archived_duplicate['logical_source_id']!=logical_clean or archived_duplicate['provider_id']!=clean['id']):raise IntakeError('DUPLICATE_PROVIDER_IDENTITY')
         expected_clean=[op,kind,'01_READY']
         if row['asset_id'] in baseline:
-            parts=row.get('asset_path','').split('/')
-            if parts[:2]!=['MGS-AGENTS','CRIATIVOS'] or parts[-1]!=row['canonical_filename']:raise IntakeError('EXISTING_DESTINATION_PATH')
-            expected_clean=parts[2:-1]
+            expected_clean=existing_destination(d,batch,row,archived_duplicate)
         if raw.get('name')!=source['name'] or d.relative_parent(raw['parents'][0],bridge.SOURCE_ROOT)!=[op,kind,'99_LEGACY']:raise IntakeError('FINAL_PARENT_SCOPE')
         if not archived_duplicate and d.relative_parent(clean['parents'][0],bridge.SOURCE_ROOT)!=expected_clean:raise IntakeError('FINAL_PARENT_SCOPE')
         if staging is not None:

@@ -84573,6 +84573,25 @@
       "skill_sha256": "5566c7c99584bba961e2cfbfd2b6ea6e1f762ea593412759d6f74d8e747f5171",
       "deployments": 0,
       "restarts": 0
+    },
+    {
+      "id": "ares-flat-intake-complete-used-path-61be6b84",
+      "agent": "ares",
+      "type": "creative_intake_localized_recovery",
+      "status": "deployed_verified",
+      "updated_at": "2026-12-24T02:05:50.178142+00:00",
+      "authority_message_id": "1579292165610147911",
+      "source_thread_id": "1582840983060742186",
+      "scripts": [
+        "scripts/ares_autonomous_intake.py"
+      ],
+      "sha256": "338b59f23a00a88dd287bba4d1f0fadd8ae2b262350115646eec904002ae01f0",
+      "evidence": "data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/deployment.json",
+      "tests_after_deployment": 15,
+      "report_infra_channel_id": "1498132022634483894",
+      "report_infra_status": "verified",
+      "report_infra_message_id": "1585478583067869265",
+      "report_infra_readback": true
     }
   ],
   "profile_skill_references": [
