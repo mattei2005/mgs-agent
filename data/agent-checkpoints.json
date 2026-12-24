@@ -8126,6 +8126,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-EGGBEV-NICOLAS-2FA-1585730009077915783",
+      "next_step": "Fixar escopo, backup e inverso; aplicar pela API nativa do plugin e validar estado do usuário e preservação dos demais",
+      "objective": "Aplicar exceção permanente de WP 2FA apenas ao usuário nicolas ID 18 no WordPress Eggbev",
+      "source": "discord:1585725556719231009:1585730009077915783",
+      "state": "preflight_autorizado",
+      "thread_id": "1585725556719231009",
+      "updated_at": "2026-12-24T18:45:30+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-EGGBEV-SMS-ACL-1585726292752597044",
       "next_step": "Nenhum passo operacional pendente. Papel restrito confirmado em processo nativo, demais usuários e 2FA intactos. REPORT-INFRA 1585728134312108165 verificado. Nicolas pode entrar com seu login normal.",
       "objective": "Restringir nicolas no WordPress Eggbev ao painel SMS da Quiz",
@@ -16671,5 +16681,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T18:37:48+00:00"
+  "updated_at": "2026-12-24T18:45:30+00:00"
 }
