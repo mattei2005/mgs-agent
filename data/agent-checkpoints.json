@@ -2833,12 +2833,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "Retomar somente o saldo do mesmo request pelo monitor/claim/complete, nunca repetir tratamento concluído. Para o movimento já reconhecido no destino, reconciliar somente recibo e prova nativa; não repetir PATCH, não alterar ACL. Auditar os destinos permanentes e publicar apenas o mapa faltante na thread original.",
+      "next_step": "Recuperar somente o recibo de preservação da geração que já chegou ao destino pelo caminho de manutenção criativa canônica: revalidar censo, bytes, acesso equivalente e vínculo ao snapshot; não repetir movimento, não alterar ACL, não reabrir complete. Auditar o saldo, reconciliar a outbox anterior e publicar somente os mapas ainda não publicados na origem.",
       "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
-      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/cron-reuploads-canonical-progress.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/batch-audit-after-complete.json",
-      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 80/86 reenvios com complete canônico, 6 sem complete. 76 com auditoria independente integral; 4 dos completos ainda sem recibo nativo registrado (4 com intent de movimento reconhecido). nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
+      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/reuploads-canonical-closure-audit.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/landed-originals-native-receipt-diagnostic.json",
+      "state": "97 novas já auditadas no arquivo permanente; mapa parcial de 4 publicado anteriormente. reenvios no pedido c312ea1a7c11e282c3e2ac8d7b0504db: 86/86 com complete canônico e 82/86 com auditoria independente permanente. 4 ainda fora da entrega; 4 sem recibo nativo, apesar de movimento reconhecido, snapshot e ids verificados no primeiro batch. nenhuma mensagem de entrega publicada pelo cron. correção do validador usados com rollback, testes e report-infra validado.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T03:52:49+00:00"
+      "updated_at": "2026-12-24T04:00:44+00:00"
     },
     {
       "agent": "ares",
@@ -16549,5 +16549,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T03:52:49+00:00"
+  "updated_at": "2026-12-24T04:00:44+00:00"
 }
