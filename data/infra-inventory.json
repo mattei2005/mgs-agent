@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-24T10:31:04-05:00",
+    "updated_at": "2026-12-24T10:31:44-05:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -1856,9 +1856,11 @@
         "authority_message_id": "1585675189021184113",
         "checkpoint_id": "eggbev-direct-1585646022691127400",
         "page_id": "1571803049346148",
-        "evidence": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585675189021184113/permission-blocker.json",
-        "status": "approved_advertise_only_admin_page_preread_denied",
-        "meta_writes": 0,
+        "evidence": "data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585675189021184113/page-assignment.json",
+        "status": "advertise_verified_admin_and_direct_instagram_link_unconfirmed",
+        "business_confirmation_message_id": "1585681983428890726",
+        "permission_writes": 1,
+        "campaign_writes_this_turn": 0,
         "runtime_changed": false
       },
       "direct_exclusive_publish_checkpoint_1585667278043750401": {
@@ -93406,14 +93408,14 @@
     {
       "path": "/root/mgs-agent/data/hermes-news-explainer-watchdog-state.json",
       "size_bytes": 166258,
-      "md5": "5917b76a23422281831f3fa1dc1fb89f",
-      "modified_at": "2026-12-24T10:31:02-05:00"
+      "md5": "d6f95ac11fb9e2bc7f76c28969fac951",
+      "modified_at": "2026-12-24T10:32:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-pending-write-monitor-state.json",
       "size_bytes": 358,
-      "md5": "2ba9865bd41062c0543dcf5d6430d55f",
-      "modified_at": "2026-12-24T10:31:02-05:00"
+      "md5": "c377c03792c4367759f43dfc971c90fc",
+      "modified_at": "2026-12-24T10:32:01-05:00"
     },
     {
       "path": "/root/mgs-agent/data/hermes-residual-cleanup-manifest-20260928-v2.json",
@@ -93508,8 +93510,8 @@
     {
       "path": "/root/mgs-agent/data/infra-inventory.json",
       "size_bytes": 4556339,
-      "md5": "d3ad80c20a162cfbf07a3cf219e3cc08",
-      "modified_at": "2026-12-24T10:14:37-05:00"
+      "md5": "750e9a99a8c7e7a0e9c8fc03d13e4656",
+      "modified_at": "2026-12-24T10:31:41-05:00"
     },
     {
       "path": "/root/mgs-agent/data/knowledge-registry.json",
@@ -93544,8 +93546,8 @@
     {
       "path": "/root/mgs-agent/data/mattei-uptime-state.json",
       "size_bytes": 14280,
-      "md5": "66f9a9bfee382a00183caec884a04c5d",
-      "modified_at": "2026-12-24T10:30:53-05:00"
+      "md5": "201c9545f9ceeea7b5377fb9edb5abdd",
+      "modified_at": "2026-12-24T10:31:52-05:00"
     },
     {
       "path": "/root/mgs-agent/data/meta-app-registry.json",

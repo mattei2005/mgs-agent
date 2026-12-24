@@ -12910,12 +12910,12 @@
     {
       "agent": "ares",
       "id": "eggbev-direct-1585646022691127400",
-      "next_step": "Provisionar ADVERTISE somente pelo controlador comprovado da Página, com readback de atribuição e identidade, sem trocar credencial de campanha nem pedir outra confirmação comercial. Validar pré-checagem Page/IG e correção técnica de miniatura sem editar manifesto/selos; retomar somente saldo do mesmo pedido, sob writer único, após confirmar os gates.",
-      "objective": "Eggbev Direct Conta 03, 1x306 e 5x440 a US$50/dia por cópia, iniciar imediatamente após QA das seis. Rodolfo confirmou separadamente adicionar apenas ADVERTISE ao System User Direct existente na Página 1571803049346148.",
-      "source": "discord:1185714635991679006/1580936751915077752/1585673469725515788; discord:1185714635991679006/1580936751915077752/1585675189021184113; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585675189021184113/permission-blocker.json",
-      "state": "aprovação 1585675189021184113 autenticada no contexto exato. pré-leitura administrativa: identidade e business_management ok, get da página/ownership recusado pela meta (http 400 código 10). system user também recebeu 400/10 para get básico da page; pré-checagem do executor tem gate local adicional no campo connected_instagram_account. nenhum post de permissão, nenhuma repetição de campanha. get confirmou 441 120251616898820507 e 442 120251616898860507 paused/us$50 por dia/0 ads; 443–446 não iniciadas, nenhuma ativação.",
+      "next_step": "Não repetir a atribuição Page. Confirmar natureza e vínculo da identidade Instagram usada pelas fontes sem inferir grant; reparar o preflight de leitura no recorte admitido se houver prova de vínculo e finalizar a normalização de miniatura mantendo selo e journal. Só retomar pelo mesmo executor após QA/premissas, reaproveitando 441/442 e ativando somente depois do readback das seis.",
+      "objective": "Eggbev Direct Conta 03: seis cópias (1x306 e 5x440), US$50/dia por cópia, ativar imediatamente após validar todas. Atribuição ADVERTISE na Página 1571803049346148 autorizada em 1585675189021184113 e confirmada após inclusão na BM informada em 1585681983428890726.",
+      "source": "discord:1185714635991679006/1580936751915077752/1585681983428890726; discord:1185714635991679006/1580936751915077752/1585675189021184113; data/ares/meta-ads/audit/maintenance/eggbev-direct03-1585675189021184113/page-assignment.json",
+      "state": "meta confirmou vortex loan na bm digital trust. um post administrativo bem-sucedido adicionou exclusivamente advertise ao system user direct; get administrativo e get com o system user confirmaram tarefa exata e outras atribuições intactas. a página e a identidade ig fonte são legíveis, mas o get administrativo exato da página não devolveu vínculo instagram (campos instagram_business_account/connected_instagram_account); preflight direct também rejeita um desses campos na proteção local. não houve grant instagram nem write de campanha neste turno. get 441/442 paused, us$50/dia, 0 ads; 443–446 por criar.",
       "thread_id": "1580936751915077752",
-      "updated_at": "2026-12-24T15:10:24+00:00"
+      "updated_at": "2026-12-24T15:36:00+00:00"
     },
     {
       "agent": "ares",
@@ -16651,5 +16651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T15:30:07+00:00"
+  "updated_at": "2026-12-24T15:36:00+00:00"
 }
