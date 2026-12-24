@@ -1,0 +1,86 @@
+{
+  "operation_key": "0f305ba4a28f62c1b4fe17a0",
+  "owner": "supervisor:69001",
+  "attempt": 77,
+  "captured_at": "2026-12-24T03:16:17.516947-05:00",
+  "pid": 17252,
+  "window_id": 197698,
+  "screensize": [
+    2558,
+    1390
+  ],
+  "sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+  "prior_sha256": "9be23cec7b9703ba23afb374507ec8395a790638aee4ab43fc3606096824f659",
+  "byte_identical_to_previous": true,
+  "profile_rodolfo_ax": true,
+  "business_id_ax": true,
+  "route_accounts_ax": true,
+  "header_ax": true,
+  "exact_prior_pending_row_ax": true,
+  "possible_challenge_ax": false,
+  "possible_cooldown_ax": false,
+  "windows_before": [
+    {
+      "pid": 17252,
+      "window_id": 197698,
+      "visible": true,
+      "target": true,
+      "possible_dialog": false
+    },
+    {
+      "pid": 15728,
+      "window_id": 131568,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    },
+    {
+      "pid": 21664,
+      "window_id": 327898,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    },
+    {
+      "pid": 15444,
+      "window_id": 65850,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    }
+  ],
+  "windows_after": [
+    {
+      "pid": 17252,
+      "window_id": 197698,
+      "visible": true,
+      "target": true,
+      "possible_dialog": false
+    },
+    {
+      "pid": 15728,
+      "window_id": 131568,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    },
+    {
+      "pid": 21664,
+      "window_id": 327898,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    },
+    {
+      "pid": 15444,
+      "window_id": 65850,
+      "visible": true,
+      "target": false,
+      "possible_dialog": false
+    }
+  ],
+  "lease_became_busy": false,
+  "navigation": false,
+  "business_writes": false,
+  "image_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261222T1402/auth-probe-passive-attempt77-v_341k61/surface.png"
+}
