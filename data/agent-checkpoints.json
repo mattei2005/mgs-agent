@@ -2833,12 +2833,12 @@
     {
       "agent": "ares",
       "id": "ARES-INTAKE-1582840983060742186",
-      "next_step": "O fire canônico assumiu; não lançar segundo writer e não publicar patch concorrente. Após liberar a lane, reconciliar efeitos; se o erro persistir, aplicar a correção localizada no verificador read-only com backup/reversão, comparação estrita de ID/hash/path atual em MGS-ARQUIVO para duplicata flat arquivada e testes negativos (candidato offline 11 casos verdes em scratch/kelly-1582840983060742186/prepare_destination_recovery.py). Registrar inventário, audit e REPORT-INFRA se publicar. Retomar somente o mesmo complete, preservar os 4 RAWs e links já escritos e auditar before/after; seguir os demais blocos. Entregar somente o saldo de mapas auditado na origem.",
+      "next_step": "Retomar somente o saldo do mesmo request pelo monitor/claim/complete, nunca repetir tratamento concluído. Para o movimento já reconhecido no destino, reconciliar somente recibo e prova nativa; não repetir PATCH, não alterar ACL. Auditar os destinos permanentes e publicar apenas o mapa faltante na thread original.",
       "objective": "Organizar as 183 fontes SHEIN_US_EN da Kelly no estoque comum preservando RAW, reservas e linhagens",
-      "source": "https://discord.com/channels/1185714635991679006/1582840983060742186/1585472768852627456",
-      "state": "97 imagens novas arquivadas e auditadas (raw same-id, clean, estoque, reservas); thread publicou mapa de 4. os 86 reenvios (70 img, 16 vid) foram reconciliados, baixados por id/hash e inscritos sob c312ea1a7c11e282c3e2ac8d7b0504db com autoridade original. batch 61be6b84a5e383b1f13d3cf6559f0c33: 4 raws movidos ao legacy temporário e vinculados à linhagem; complete bloqueou em existing_destination_path. diagnóstico: verificador aceita apenas mgs-agents, mas a fonte de índice 170 aponta clean já usado em mgs-arquivo; id lógico, provider, hash e parent nativo conferem. nenhum dos 86 está concluído.",
+      "source": "data/ares/creative-ops/executions/intake-1582840983060742186/cron-reuploads-canonical-progress.json; data/ares/creative-ops/executions/intake-1582840983060742186/autonomous-complete-used-path-repair/batch-audit-after-complete.json",
+      "state": "97 novas já auditadas; mapa parcial de 4 publicado anteriormente. pedido c312ea1a7c11e282c3e2ac8d7b0504db: 8/86 reenvios com complete canônico, 78 sem complete. 8 dos completos ainda sem recibo nativo registrado (8 com intent de movimento reconhecido); nenhuma nova entrega publicada neste fire. correção do validador de usados verificada com regressão, readback, inventário e report-infra; primeiro batch com bytes, acl e estoque verificados.",
       "thread_id": "1582840983060742186",
-      "updated_at": "2026-12-24T01:59:26+00:00"
+      "updated_at": "2026-12-24T02:11:55+00:00"
     },
     {
       "agent": "ares",
@@ -16529,5 +16529,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-24T01:59:26+00:00"
+  "updated_at": "2026-12-24T02:11:55+00:00"
 }
