@@ -62,7 +62,7 @@ func TestTemplateQueriesPreserveRawAndNoDuplication(t *testing.T) {
 	}
 }
 func TestInvalidWeightsAndTargetsRejected(t *testing.T) {
-	for _, targets := range []string{`[]`, `[{"url":"https://wantabrand.com/one","weight":0}]`, `[{"url":"https://wantabrand.com/one","weight":99}]`, `[{"url":"https://wantabrand.com/one","weight":-1},{"url":"https://wantabrand.com/two","weight":101}]`, `[{"url":"https://127.0.0.1/","weight":100}]`, `[{"url":"https://card.wantabrand.com/loop","weight":100}]`, `[{"url":"https://wantabrand.com/{utm_source}","weight":100}]`, `[{"url":"https://wantabrand.com/?x={unknown}","weight":100}]`} {
+	for _, targets := range []string{`[]`, `[{"url":"https://wantabrand.com/one","weight":0}]`, `[{"url":"https://wantabrand.com/one","weight":99}]`, `[{"url":"https://wantabrand.com/one","weight":-1},{"url":"https://wantabrand.com/two","weight":101}]`, `[{"url":"https://127.0.0.1/","weight":100}]`, `[{"url":"https://card.wantabrand.com/loop","weight":100}]`, `[{"url":"https://wantabrand.com/{utm_source}","weight":100}]`, `[{"url":"https://wantabrand.com/?x=%zz","weight":100}]`} {
 		a := fixture(t)
 		var c Config
 		json.Unmarshal([]byte(`{"routes":[{"host":"card.wantabrand.com","path":"/original","destinations":`+targets+`}]}`), &c)
