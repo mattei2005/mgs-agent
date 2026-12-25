@@ -1,0 +1,62 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T01:21:10-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "discord_get_verified_human_message_ids": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749"],
+    "outstanding_balance_reply_context_verified": "1570814427081736268",
+    "native_snapshot_live_job_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "all_checkpoint_targets_in_current_contract": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:1715120",
+    "worker_pid": 1715309,
+    "queue_heartbeat_parent_start_ticks_and_operation_env_matched": true,
+    "native_fire_claim_at_preflight": false,
+    "sheet_writer_lock_held_at_preflight": false,
+    "pc1_lease_active_at_preflight": false,
+    "continuity_scheduler_observed_active": true
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_tailnet_identity_online": true,
+    "health_warning_count": 0,
+    "route_device": "tailscale0",
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_timeout_receipt": "probe-1466d3beca1a2c48859c324c-20261225T011044.json",
+    "additional_ping_tcp_ssh_or_ui_call_sent": false,
+    "authentication_ready_proven": false,
+    "current_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_financial_receipt": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_h_readbacks_in_ledger_at_or_after_slot": [],
+    "new_d_readbacks_in_ledger_at_or_after_slot": [],
+    "funding_invoices_and_metrics_already_accepted_per_native_receipts": true,
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_verified_by_exact_origin_get": true,
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_registered_for_occurrence": false
+  },
+  "next_step": "Preservar o gate atual e todos os IDs do checkpoint. Quando a rota do PC1 voltar a responder, inspecionar sem input o mesmo Chrome de Rodolfo na lista Accounts da BM do contrato. Exigir prova positiva de Accounts sem desafio antes de liberar o próximo retry; não repetir as camadas aceitas nem reenviar avisos. A conciliação financeira e a entrega final desta ocorrência ainda exigem verificação independente.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
