@@ -12989,6 +12989,16 @@
     },
     {
       "agent": "zeus",
+      "id": "eggbev-direct-link-1586069917248004287",
+      "next_step": "Testar mudança isolada e publicar com backup; verificar preview, fila, payload usando transporte simulado e saúde sem enviar SMS.",
+      "objective": "Exibir nos novos SMS Eggbev exatamente a URL do campo WordPress no lugar de {link}",
+      "source": "Discord:1586069917248004287; plugins/mgs-eggbev-quiz-sms/README.md",
+      "state": "in_progress: comando autenticado, url atual /check; fluxo registra destino mas worker cria link por sms. preservar pendentes e histórico; novo modo direto sem contar como rastreável.",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-25T17:16:14+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "eggbev-direct-routing-recovery-1580951064868425930",
       "next_step": "Nenhum reenvio humano; Ares é dono de replies, triagem de crons e gates em cada thread",
       "objective": "Habilitar Eggbev G006 direto e recuperar as seis mensagens originais com Ares",
@@ -16791,5 +16801,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T17:06:26+00:00"
+  "updated_at": "2026-12-25T17:16:14+00:00"
 }
