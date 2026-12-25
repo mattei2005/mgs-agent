@@ -1,0 +1,195 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "observed_at": "2026-12-25T17:49:43.379556-05:00",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "authority": {
+    "current_rodolfo_whitelist_verified": true,
+    "original_and_live_job_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "exact_origin_thread": "1563926766286803004",
+    "same_slot_prior_discord_get_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/probe-only-20261225T173730-0500.json",
+    "same_slot_prior_discord_get_authority_messages": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "scope_matches_original": true,
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "owner": "supervisor:2702133",
+    "claim_worker_pid": 2707146,
+    "claim_worker_identity_verified": true,
+    "dispatcher_lock_pids": [
+      2702133
+    ],
+    "heartbeat": {
+      "at": 1798238591.0124772,
+      "phase": "dispatching",
+      "pid": 2702133
+    },
+    "worker_lock_pids": [],
+    "native_fire_claim_present": false,
+    "competing_related_queue_claims": [],
+    "pc1_lease_busy": false
+  },
+  "transport": {
+    "backend": "Running",
+    "approved_peer_binding_match": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ssh_or_ui_attempted": false,
+    "meta_surface_read": false,
+    "new_authentication_challenge_observed": null,
+    "auth_ready": false,
+    "connectivity_retry": {
+      "performed": false,
+      "reason": "O estado atual do peer aprovado permanece offline, com o mesmo LastSeen da prova anterior; o ping anterior da mesma ocorrência expirou. Não foi aberta sessão alternativa nem repetida a tentativa SSH/CUA."
+    }
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_same_slot_prior_discord_get": "1585841798918447315",
+    "accepted_steps": {
+      "regroup_funding": "regroup_validated",
+      "refresh_september_invoices": "september_invoices_updated_validated",
+      "refresh_workbook": "updated_metrics_pending_card_history"
+    },
+    "original_pending_h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "original_pending_d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "newer_slots": {
+      "cron-20261225T0802": {
+        "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+        "status": "validated_partial_pc1_unavailable",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0
+      },
+      "cron-20261225T1402": {
+        "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+        "status": "validated_partial_pc1_unavailable",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0
+      }
+    },
+    "partial_notice_is_final": false,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "final_receipt_candidates": [],
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ],
+    "live_readback": {
+      "drive_and_sheets_get_verified": true,
+      "active_scope_exact": true,
+      "unchanged_frozen_gids": [
+        1293802358,
+        271321738
+      ],
+      "active_matches_newer_partial": true,
+      "original_pending_h_unchanged_ids": [
+        "1001115192056600",
+        "1018267074603840",
+        "1034081997659047",
+        "1062887799996139",
+        "1085117577390237",
+        "1107653168698121",
+        "1193600879907304",
+        "1245683183659911",
+        "1419148446852410",
+        "1492168699397108",
+        "1498990138663094",
+        "1526280818302320",
+        "1542257646409395",
+        "1583000095650153",
+        "1600310064116258",
+        "1663268201836138",
+        "1667350644977659",
+        "1736068407518263",
+        "1744611463000838",
+        "1753257812779707",
+        "1754588462350629",
+        "1829406761389732",
+        "1851640026221079",
+        "1877104513669062",
+        "1929541528211413",
+        "2031917360813819",
+        "2392553118185242",
+        "2429758060563333",
+        "2633813727134360",
+        "4511685129081248",
+        "536294549227786",
+        "781612907182683",
+        "7840111366055613",
+        "787796726891306",
+        "814915838330687",
+        "869857549542755",
+        "897046653487466",
+        "908704754163659",
+        "937846586033361"
+      ],
+      "original_pending_d_unchanged_ids": [
+        "1150399088163771"
+      ]
+    }
+  },
+  "business_mutations": false,
+  "result": "pending_pc1_offline_auth_unverified",
+  "next_safe_step": "Preservar o gate do supervisor. Quando o peer estiver online e o PC1 livre, inspecionar sem input a aba Accounts já aberta no Chrome aprovado da Digital Trust e comprovar o estado de autenticação. Não reaplicar writes aceitos nem substituir métricas publicadas por ocorrências posteriores.",
+  "effects": {
+    "local_probe_evidence_only": true,
+    "wrote_queue_checkpoint_sheet_meta_discord_cron_or_infra": false
+  }
+}
