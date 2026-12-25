@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-12-25T17:47:24-05:00",
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "origin_messages_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "implementation_approval_get_verified": "1569193434189668453",
+    "current_zeus_whitelist_verified": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "authority_matches_queue_and_partial_receipt": true,
+    "contract_delta_from_original": [
+      "last_regroup_report"
+    ],
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_cause_observed": "waiting_human",
+    "supervisor_owner": "supervisor:2702133",
+    "worker_pid": 2702587,
+    "worker_start_ticks_and_supervisor_ancestry_match": true,
+    "consumer_current_heartbeat": {
+      "at": 1798238591.0124772,
+      "phase": "dispatching",
+      "pid": 2702133
+    },
+    "dispatcher_lock_held_by_supervisor": true,
+    "native_fire_claim_observed": false,
+    "writer_lock_holder_observed": false,
+    "pc1_lease_file_present": false,
+    "competing_workers": []
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_peer_approved_wrapper_match": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "no_new_ping": "Recent path tests timed out; fresh authoritative peer status still offline, no repeat of failed connection check.",
+    "new_ssh_or_ui_attempt": false,
+    "approved_meta_surface_read": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "workbook_read_at": "2026-12-25T17:47:24-05:00",
+    "drive_get_http": 200,
+    "sheets_get_http": 200,
+    "active_count": 56,
+    "archived_count": 146,
+    "active_ids_match": true,
+    "archived_ids_match": true,
+    "frozen_tabs_authored_parity_with_0802_baseline": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "0802_partial_equals_1402_prewrite": true,
+    "live_active_equals_1402_partial": true,
+    "0802_receipt_complete": false,
+    "1402_receipt_complete": false,
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_h_unchanged_since_0802": 39,
+    "pending_d_count": 4,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_d_unchanged_since_0802": 4,
+    "partial_notices_get_verified": {
+      "0802": "1586007529253642313",
+      "1402": "1586098040861630604"
+    },
+    "supervisor_notice_get": "HTTP 429 for optional duplicate check; no retry this round; prior positive GET in probe-only-20261225T172816-0500.json",
+    "final_receipt_candidates": [],
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Preservar gate do supervisor. Com PC1 online e disponível, revalidar claim/lease e capturar Accounts do Chrome aprovado sem input. Não liberar retry sem prova positiva, não inferir desafio por rede e não repetir etapas já aceitas.",
+  "writes_by_probe": "local_evidence_only"
+}

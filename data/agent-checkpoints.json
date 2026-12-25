@@ -15742,12 +15742,12 @@
     {
       "agent": "ares",
       "id": "shein-1586151056679633037",
-      "next_step": "Obter aceite específico dos dois recursos nos anúncios afetados para concluir QA e ativar os mesmos IDs; preservar orçamento, lance e início, sem recriação.",
+      "next_step": "Sem saldo de criação, ativação da campanha ou cadastro. Reprovações registradas; não fazer write adicional sem pedido.",
       "objective": "Duplicar uma vez a campanha 161 da Yolokfx Conta 06 G003",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1586151056679633037/feature-diagnostic.json",
-      "state": "cópia 184 criada e paused, início configurado 26/12 00:00 est, usd 150/dia e cost_cap usd 0.90. api não confirmou animação nem modelos de imagem em 2 de 3 anúncios. ativação e cadastro sb pendentes.",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1586151056679633037/readback-receipt.json",
+      "state": "campanha 184 active com início 26/12 00:00 est, usd 150/dia e cost_cap usd 0.90; mesmos ids, qa com aceite e cadastro sb/gam confirmados. ad - 2 ativo; ad - 1 e ad - 3 reprovados na meta, motivos específicos não retornados.",
       "thread_id": "1558127055282110526",
-      "updated_at": "2026-12-25T22:41:48+00:00"
+      "updated_at": "2026-12-25T22:47:03+00:00"
     },
     {
       "agent": "ares",
@@ -16841,5 +16841,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:41:48+00:00"
+  "updated_at": "2026-12-25T22:47:03+00:00"
 }
