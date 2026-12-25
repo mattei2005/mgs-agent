@@ -1190,6 +1190,31 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "autopush-index-lock-recovery-863c543354ffbea720809b8c",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1586106542372167695",
+      "cause": "The native staging attempt at 14:40:01–14:40:07 ET failed on a persistent, empty index.lock. Historical creator not proven.",
+      "correction": "Preserved the exact stale inode without modifying the Git index, then bound independent readback to the existing alert and exact failed flush. The native watcher and cadence are unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "48325e60af53e4614450c3c6f61efa3f912e1a549329a7ed04d2b230ff4a3599",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "a0a77ee2ec52fb1cacdaae01b7fc74f9e2123df586bde0f4657ad53df508f4d2"
+      },
+      "rollback_baseline_commit": "0152ef4f7d51541082c63c7d52e04efdf1348ebd",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/863c543354ffbea720809b8c/lock-quarantine-receipt.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/863c543354ffbea720809b8c/recovery-evidence.json",
+      "first_native_retry_commit": "7e3cf4a4f8b8fe7b7140afa4454c38f5d7cdcfac",
+      "report_infra_get_verified": "1586109891976626348",
+      "recovery_notice_get_verified": "1586110318428299406",
+      "recovery_notice_commit": "7e3cf4a4f8b8fe7b7140afa4454c38f5d7cdcfac",
+      "status": "native_result_and_delivery_verified_waiting_supervisor_transition",
+      "tests_passed": 410
+    },
+    {
       "id": "autopush-index-lock-recovery-08381f6066a932aad212b45d",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
