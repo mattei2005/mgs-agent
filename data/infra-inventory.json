@@ -3544,6 +3544,27 @@
     },
     {
       "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1545180305961386055",
+      "cadence_changed": false,
+      "credentials_changed": false,
+      "description": "Existing Zeus Smart Bidding session recovered with one canonical login. Exact observer verifies natural suppression before accepting a cursor advance: notification 830485, zero payloads and empty Discord IDs.",
+      "id": "sb-token-monitor-recovery-e37bd440c556174244acbd6a",
+      "owner": "Existing automation supervisor; original queue closure and diagnostic delivery preserved",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_sb_token_monitor_continuity.py",
+        "/root/mgs-agent/tests/test_sb_token_monitor_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "receipt": "/root/mgs-agent/reports/automation-recovery/e37bd440c556174244acbd6a/checkpoint.json",
+      "rollback": "Restore only scoped observer/test/skill edits if needed; retain original queue and receipts. Prior protected session state retained under the existing lock policy; do not replay login or apply.",
+      "source_alert_id": "1585808695391035392",
+      "status": "natural_tick_verified_awaiting_supervisor_closure",
+      "type": "scoped_monitor_recovery",
+      "validation": "19:12 ET scheduled monitor recovered with zero failed polls or pending outbox and a deduplicated live notification; 63 regressions passed. No worker business post, cron edit or gateway restart."
+    },
+    {
+      "agent": "zeus",
       "authority_message_id": "1576717341461315829",
       "canonical_source": "context/acquisition.md#dominio-de-entrada-exclusivo-lp-mav-com",
       "checkpoint_id": "lp-mav-1576715990891372576",

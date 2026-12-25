@@ -84,15 +84,55 @@ class TokenMonitorContinuityTests(unittest.TestCase):
             '2026-12-17T08:27:10-05:00', 1797513156.192, 1797514399.1644282, 1797514620,
         )
 
-    def assert_occurrence_closes(self, key, alert, last_check, not_before, enqueued, now):
+    def test_dec24_native_suppression_does_not_replay(self):
+        key, alert = 'e37bd440c556174244acbd6a', '1585808695391035392'
+        tick = '2026-12-24T19:12:12-05:00'
+        ids = [830485]
+        self.state.update(last_check=tick, last_seen_id=ids[-1], delivered_ids=ids,
+                          last_delivery={'at': tick, 'cursor_ids': ids, 'notification_ids': [], 'message_ids': []})
+        self.live['last_seen_id'] = ids[-1]
+        self.save()
+        root = self.base / 'reports/automation-recovery' / key
+        root.mkdir()
+        changes = dict(preserved_cursor=830031, natural_tick_verified=tick,
+                       apply_mode='suppressed', suppressed_notification_ids=ids,
+                       natural_run_result={'ok': True, 'mode': 'suppressed', 'new_alerts': 1,
+                                           'notification_ids': ids, 'payloads': 0,
+                                           'classification': {'source_rows': 1, 'suppressed_active': 1,
+                                                               'resolved': 0, 'deliverable': 0}})
+        (root / 'checkpoint.json').write_text(json.dumps(dict(
+            self.receipt, **changes, operation_key=key, alert_id=alert,
+        )))
+
+        def read():
+            return target.observation(self.base, lambda base: self.live, now=1798157820,
+                                      queue_path=None, key=key, alert=alert)
+
+        for field, value in [('message_ids', ['accepted']), ('notification_ids', ids), ('cursor_ids', [830486])]:
+            with self.subTest(field=field):
+                original = self.state['last_delivery'][field]
+                self.state['last_delivery'][field] = value
+                self.save()
+                self.assertFalse(read()['verified'])
+                self.state['last_delivery'][field] = original
+        self.save()
+        result = read()
+        self.assertTrue(result['verified'])
+        self.assertEqual(result['evidence']['suppressed_notification_ids'], ids)
+        self.assertFalse(result['evidence']['new_business_delivery_required'])
+        self.assert_occurrence_closes(key, alert, tick, 1798156655.882, 1798156991.1770625,
+                                      1798157820, changes)
+
+    def assert_occurrence_closes(self, key, alert, last_check, not_before, enqueued, now, changes=None):
         from mgs_automation_continuity import Queue
         from mgs_automation_supervisor import drive
         self.state['last_check'] = last_check
         self.save()
         root = self.base / 'reports/automation-recovery' / key
-        root.mkdir()
+        root.mkdir(exist_ok=True)
         receipt = dict(self.receipt, operation_key=key, alert_id=alert,
                        natural_tick_not_before=not_before)
+        receipt.update(changes or {})
         (root / 'checkpoint.json').write_text(json.dumps(receipt))
         q = Queue(self.base / 'december-isolated.sqlite3')
         self.addCleanup(q.close)

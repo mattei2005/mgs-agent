@@ -20,8 +20,34 @@ RECOVERIES = {
     'e853905050082dbd77669386': '1575042753283227769',
     '30a0fa5072c640801ae68885': '1577677620479262761',
     'cdd665cd23879e737e88f70a': '1583109662067134546',
+    'e37bd440c556174244acbd6a': '1585808695391035392',
 }
+SUPPRESSION_RECOVERY = 'e37bd440c556174244acbd6a'
 QUEUE_DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
+
+def verified_suppression_cursor(receipt, state):
+    """Verify the frozen natural run applied only same-incident deduplication."""
+    ids = receipt['suppressed_notification_ids']
+    initial = receipt['preserved_cursor']
+    if (not isinstance(ids, list) or not ids or type(initial) is not int
+            or any(type(i) is not int or i <= initial for i in ids)
+            or ids != sorted(set(ids))):
+        raise ValueError('Invalid frozen suppression scope')
+    run = receipt['natural_run_result']
+    classification = run.get('classification', {})
+    if (run.get('ok') is not True or run.get('mode') != 'suppressed'
+            or run.get('payloads') != 0 or run.get('new_alerts') != len(ids)
+            or run.get('notification_ids') != ids or classification.get('deliverable') != 0
+            or classification.get('resolved') != 0 or classification.get('source_rows') != len(ids)
+            or type(classification.get('suppressed_active')) is not int
+            or not 0 < classification['suppressed_active'] <= len(ids)):
+        raise ValueError('Natural run did not certify suppression')
+    delivery = state.get('last_delivery') or {}
+    if (delivery.get('at') != receipt['natural_tick_verified']
+            or delivery.get('cursor_ids') != ids or delivery.get('notification_ids') != []
+            or delivery.get('message_ids') != [] or not set(ids) <= set(state.get('delivered_ids', []))):
+        raise ValueError('Suppression ledger differs from frozen natural run')
+    return ids[-1]
 
 
 def probe(base):
@@ -66,7 +92,10 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
             raise ValueError('Authority mismatch')
         if receipt.get('status') != 'business_recovered_waiting_supervisor_closure':
             raise ValueError('Recovery receipt not ready')
-        if receipt.get('initial_pending') is not None or receipt.get('apply_exit') != 0 or receipt.get('apply_mode') != 'noop':
+        apply_mode = receipt.get('apply_mode')
+        suppressed = key == SUPPRESSION_RECOVERY and apply_mode == 'suppressed'
+        if (receipt.get('initial_pending') is not None or receipt.get('apply_exit') != 0
+                or (apply_mode != 'noop' and not suppressed)):
             raise ValueError('Business effects not certified')
         script = base / 'scripts/monitor-sb-messenger-token-invalid.py'
         if hashlib.sha256(script.read_bytes()).hexdigest() != receipt.get('canonical_script_sha256'):
@@ -77,10 +106,11 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
             raise ValueError('Fresh subsequent producer tick not verified')
         if state.get('consecutive_failures') != 0 or state.get('last_error') is not None or state.get('pending') is not None:
             raise ValueError('Canonical monitor still unhealthy or pending')
-        if state.get('last_seen_id') != receipt['preserved_cursor']:
+        cursor = verified_suppression_cursor(receipt, state) if suppressed else receipt['preserved_cursor']
+        if state.get('last_seen_id') != cursor:
             raise ValueError('New business occurrence needs separate delivery reconciliation')
         live = (reader or probe)(base)
-        if live.get('ok') is not True or live.get('mode') != 'noop' or live.get('new_alerts') != 0 or live.get('last_seen_id') != receipt['preserved_cursor']:
+        if live.get('ok') is not True or live.get('mode') != 'noop' or live.get('new_alerts') != 0 or live.get('last_seen_id') != cursor:
             raise ValueError('Live exact-consumer no-op not verified')
         after = json.loads((base / 'data/sb-messenger-token-invalid-monitor.json').read_text())
         if after != state:
@@ -90,6 +120,8 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
             'cursor': state['last_seen_id'], 'alerts_seen': live['alerts_seen'],
             'new_alerts': 0, 'new_business_delivery_required': False,
             'credentials_changed': False})
+        if suppressed:
+            result['evidence']['suppressed_notification_ids'] = receipt['suppressed_notification_ids']
     except Exception as exc:
         result['receipt'] += '; unverified:' + type(exc).__name__
     return result

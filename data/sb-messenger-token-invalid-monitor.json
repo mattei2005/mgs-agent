@@ -17,7 +17,7 @@
     "source": "https://api.jbfdigital.com.br/notification",
     "target_channel_id": "1521350832426188961"
   },
-  "consecutive_failures": 3,
+  "consecutive_failures": 0,
   "daily": {
     "date": "2026-12-24",
     "last_result": {
@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    768263,
     768286,
     768307,
     768559,
@@ -1029,9 +1028,10 @@
     829963,
     829988,
     830010,
-    830031
+    830031,
+    830485
   ],
-  "failure_alert_sent_for": 3,
+  "failure_alert_sent_for": 0,
   "incidents": {
     "digital-trust-2|amazing|8|1778": {
       "alert": {
@@ -4980,9 +4980,9 @@
     "digital-trust|newsounde|15|290": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-23T20:02:19.000Z",
+        "created_at": "2026-12-25T00:01:43.000Z",
         "domain": "newsounde",
-        "notification_id": 829070,
+        "notification_id": 830485,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 3,
@@ -5003,7 +5003,8 @@
       "notification_ids": [
         825951,
         827636,
-        829070
+        829070,
+        830485
       ],
       "opened_at": "2026-12-21T07:12:09-05:00",
       "repeat_count": 0,
@@ -8755,35 +8756,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-24T18:57:35-05:00",
+  "last_check": "2026-12-24T19:12:10-05:00",
   "last_delivery": {
-    "at": "2026-12-24T11:12:21-05:00",
+    "at": "2026-12-24T19:12:10-05:00",
     "cursor_ids": [
-      829715,
-      829734,
-      829761,
-      829780,
-      829803,
-      829825,
-      829848,
-      829871,
-      829894,
-      829916,
-      829941,
-      829963,
-      829988,
-      830010,
-      830031
+      830485
     ],
     "message_ids": [],
     "notification_ids": []
   },
-  "last_error": {
-    "at": "2026-12-24T18:57:35-05:00",
-    "message": "Smart Bidding canonical login required; authentication wall; no credential changed",
-    "type": "RuntimeError"
-  },
-  "last_seen_id": 830031,
+  "last_error": null,
+  "last_seen_id": 830485,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
