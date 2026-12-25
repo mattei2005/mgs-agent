@@ -1,0 +1,70 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T07:20:10-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "exact_human_discord_get_verified": ["1569191908020981801", "1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "human_author_currently_whitelisted": true,
+    "origin_thread_id": "1563926766286803004",
+    "native_hash_matches_job_queue_and_partial_receipt": true,
+    "live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false,
+    "contract_delta_from_slot_snapshot": ["last_regroup_report"]
+  },
+  "ownership": {
+    "queue_state": "running",
+    "retained_gate": "waiting_human",
+    "owner": "supervisor:2008596",
+    "worker_pid_bound_to_operation": 2008797,
+    "owner_and_worker_live": true,
+    "claim_at": "2026-12-25T07:18:11.805037-05:00",
+    "claim_until": "2026-12-25T07:38:11.805037-05:00",
+    "consumer_cron_active_and_entry_present": true,
+    "consumer_schedule": "2-57/5 * * * *",
+    "native_fire_claim": false,
+    "next_native_run": "2026-12-25T08:02:00-05:00",
+    "other_running_pc1_or_same_job": 0,
+    "native_finance_worker_pids": [],
+    "sheet_writer_lock_held": false,
+    "pc1_lease_active": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ping_attempts": 1,
+    "ping_result": "timeout_no_reply",
+    "ssh_or_ui_attempted": false,
+    "authenticated_access_proven": false,
+    "new_auth_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "checkpoint-partial.json",
+    "partial_receipt": "financial-validation-partial.json",
+    "both_sha256_unchanged_vs_prior": true,
+    "exact_pending_id_sets_reconciled_with_partial_receipt_and_live_contract": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "accepted_layers_from_partial_receipt": ["funding", "invoices", "initial C/G/I/J"],
+    "fresh_workbook_read": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "partial_notice_id": "1585841798918447315",
+    "partial_notice_exact_origin_get_verified": true,
+    "same_slot_independent_coverage": 0,
+    "final_delivery_id": null,
+    "local_final_receipt_present": false
+  },
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0,
+  "next_step": "O supervisor mantém o gate da mesma ocorrência. Com PC1 online e livre, inspecionar a aba Accounts da Digital Trust no Chrome aprovado, sem cliques nem digitação. Só liberar o próximo retry mediante prova positiva da mesma superfície; preservar IDs, recibos e etapas aceitas."
+}
