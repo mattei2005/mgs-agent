@@ -1,0 +1,206 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "source": {
+    "kind": "native",
+    "resource": "pc1",
+    "authority_message_id": "1579207862499155989",
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T0802/checkpoint-partial.json",
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "job_id": "2ee720363d7d",
+    "origin_thread_id": "1563926766286803004",
+    "profile": "zeus",
+    "scheduled_at": "2026-12-25T08:02:00-05:00",
+    "stage": "pc1_outstanding_balance_and_card_events"
+  },
+  "observed_at": "2026-12-25T10:58:09.932288-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "zeus_admin_active": true,
+    "exact_human_messages_get_verified": [
+      {
+        "id": "1563960345826037821",
+        "channel": "1563926766286803004",
+        "actor": "344196393512075265",
+        "created": "2026-10-25T17:00:03.423000+00:00",
+        "edited": null
+      },
+      {
+        "id": "1575022093777637377",
+        "channel": "1563926766286803004",
+        "actor": "344196393512075265",
+        "created": "2026-11-25T05:35:29.652000+00:00",
+        "edited": null
+      },
+      {
+        "id": "1579207862499155989",
+        "channel": "1563926766286803004",
+        "actor": "344196393512075265",
+        "created": "2026-12-06T18:48:14.683000+00:00",
+        "edited": null
+      },
+      {
+        "id": "1569191908020981801",
+        "channel": "1569185140502954077",
+        "actor": "344196393512075265",
+        "created": "2026-11-09T03:28:25.048000+00:00",
+        "edited": null
+      },
+      {
+        "id": "1569193434189668453",
+        "channel": "1569185140502954077",
+        "actor": "344196393512075265",
+        "created": "2026-11-09T03:34:28.915000+00:00",
+        "edited": null
+      }
+    ],
+    "active_tab_only": true,
+    "balance_views_enabled": false,
+    "native_job": {
+      "claim_present": false,
+      "hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+      "next": "2026-12-25T14:02:00-05:00",
+      "enabled": true,
+      "state": "scheduled",
+      "user": "344196393512075265",
+      "thread": "1563926766286803004",
+      "schedule": {
+        "kind": "cron",
+        "expr": "2 8,14,21 * * *",
+        "display": "2 8,14,21 * * *"
+      }
+    }
+  },
+  "ownership": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:2223486",
+    "claimed_at": "2026-12-25T10:55:37.477855-05:00",
+    "previous_state": "waiting_human",
+    "due": "2026-12-25T10:54:05.056461-05:00",
+    "lease_until": "2026-12-25T11:15:37.477855-05:00",
+    "worker": {
+      "pid": 2226374,
+      "start_ticks": "272302769",
+      "state": "running"
+    },
+    "other_running_same_job": 0,
+    "predecessor": {
+      "key": "1466d3beca1a2c48859c324c",
+      "state": "waiting_human",
+      "owner": null,
+      "due": 1798214437.4721515
+    },
+    "coverage_count": 0,
+    "heartbeat": {
+      "at": "2026-12-25T10:53:11.542383-05:00",
+      "phase": "dispatching",
+      "pid": 2223486
+    },
+    "desktop_lease": null
+  },
+  "pc1": {
+    "observed_at": "2026-12-25T10:58:09.932288-05:00",
+    "tail_backend": "Running",
+    "local_online": true,
+    "peer_count": 1,
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "canonical_route_uses_tailscale": true,
+    "worker_pid": 2226374,
+    "worker_start_matches": true,
+    "worker_attributed_mode": true,
+    "worker_key_in_environment": true,
+    "worker_isolated_group": true,
+    "verified_parent_pid": 2223486,
+    "parent_dispatcher_flock": true,
+    "parent_is_alert_resolver": true,
+    "cron_consumer_alive": true,
+    "bounded_ping_predecessor": {
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/probe-1466d3beca1a2c48859c324c-20261225T105504.json",
+      "sha256": "656a087edcb2082f3c507b8fed5a78d9c47c4cf066a6bf65293991b226570f9f",
+      "at": "2026-12-25T10:55:04-05:00",
+      "rc": 1,
+      "result": "timed_out_no_reply"
+    },
+    "ssh_or_gui_attempted": false,
+    "approved_chrome_surface_read": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready": false,
+    "root_cause_beyond_unreachable_peer": "not established"
+  },
+  "workbook": {
+    "read_at": "2026-12-25T10:57:46.745538-05:00",
+    "scope_mode": "active_tab_only",
+    "active_sheet_id": 794137639,
+    "contract_changed_fields": [
+      "last_regroup_report"
+    ],
+    "drive_and_sheets_ok_canonical": true,
+    "active_matches_verified_partial": true,
+    "active_set_matches": true,
+    "active_count": 56,
+    "frozen_authored_parity": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "frozen_expected": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "archive_exact": true,
+    "archived_count": 146,
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "fresh_pending_h_ids": [],
+    "fresh_pending_d_ids": [],
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "phase_receipts": {
+      "funding": {
+        "sha256": "953aeb639089aaf8b6a2e7ea1e400beb376ffd42741182c8bb0a9442afaa5a02",
+        "status": "regroup_validated"
+      },
+      "invoices": {
+        "sha256": "dcae0f49daeed05fa127a2122039a51650e2116627ac400859a64714d93428db",
+        "status": "september_invoices_updated_validated"
+      },
+      "metrics": {
+        "sha256": "b99317820d6a8ee7974781ceedc8be5e37ee01749fb17aac219a305f7408e7b7",
+        "status": "updated_metrics_pending_card_history"
+      }
+    }
+  },
+  "delivery": {
+    "notices_get_verified": [
+      "1586007529253642313",
+      "1586011085801132117"
+    ],
+    "final_delivery_id": null,
+    "final_delivery_verified": false
+  },
+  "pending": {
+    "h_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "d_pointer": "checkpoint-partial.json#/pending_d_events",
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Preservar o gate e o owner. Com PC1 acessível e livre, capturar sem input a aba Accounts do Chrome aprovado; conferir perfil, rota/BM, cabeçalho Outstanding balance e linha pendente em AX e pixels. Sem prova positiva não liberar retry de negócio; se houver desafio real, manter bloqueio humano. Evitar SSH e repetição do ping sob evidência recente de peer offline. Não refazer writes já validados.",
+  "mutations_by_probe": {
+    "local_evidence_only": true,
+    "queue": 0,
+    "checkpoint": 0,
+    "sheet": 0,
+    "meta": 0,
+    "discord": 0,
+    "cron": 0,
+    "infra": 0
+  }
+}
