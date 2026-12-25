@@ -1,0 +1,63 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T10:24:33-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "rodolfo_zeus_allowlist_verified": true,
+    "exact_human_discord_gets": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_job_enabled_scheduled_hash_matches": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "financial_scope_matches_occurrence_baseline": true,
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "inherited_gate": "waiting_human",
+    "owner": "supervisor:2196449",
+    "claimed_at": "2026-12-25T10:23:08.089571-05:00",
+    "resolver_process_and_same_operation_worker_observed": true,
+    "worker_pid_observed": 2197292,
+    "native_fire_claim_present": false,
+    "other_running_finance_owners": 0,
+    "finance_writer_flock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "previous_bounded_ping": {"at": "2026-12-25T10:15:20-05:00", "result": "timed_out_no_reply"},
+    "ping_repeated": false,
+    "ssh_attempted": false,
+    "accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "last_canonical_live_sheet_get_at": "2026-12-25T10:06:23.676806-05:00",
+    "last_canonical_live_sheet_get_reference": "probe-1466d3beca1a2c48859c324c-20261225T100626.json",
+    "sheet_get_repeated": false,
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "/pending_d_events",
+    "pending_sets_match_partial_receipt_and_are_inside_live_scope": true,
+    "partial_notice_exact_discord_get": "1585841798918447315",
+    "separate_0802_financial_receipt_is_partial": true,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar o gate no supervisor. Quando o PC1 reaparecer online e estiver livre, listar janelas e inspecionar sem input a aba Accounts já aberta no Chrome aprovado; comprovar perfil, rota, BM, cabeçalho Outstanding balance e uma linha pendente por AX e pixels. Não pedir nova autenticação sem desafio observado nem repetir escritas aceitas.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0}
+}

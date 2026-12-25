@@ -1,0 +1,81 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "observed_at": "2026-12-25T10:29:33.594001-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "actor_discord_id": "344196393512075265",
+    "zeus_allowlist_confirmed": true,
+    "origin_thread_id": "1563926766286803004",
+    "recurrence_and_scope_exact_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "recovery_exact_get": "1569193434189668453",
+    "recovery_thread_id": "1569185140502954077",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_job_enabled": true,
+    "native_next_scheduled_at": "2026-12-25T14:02:00-05:00",
+    "active_tab_only": true,
+    "balance_views_enabled": false,
+    "only_change_from_slot_contract_snapshot": "last_regroup_report points to the validated regroup of this same slot"
+  },
+  "ownership": {
+    "queue_state_at_probe": "running",
+    "previous_state_confirmed_by_claim_event": "waiting_human",
+    "owner": "supervisor:2196449",
+    "claim_at": "2026-12-25T10:25:27-05:00",
+    "resolver_flock_parent_pid": 2196442,
+    "exact_probe_worker_pid": 2198984,
+    "exact_probe_worker_start_ticks": 272121802,
+    "consumer_cron_verified_active": true,
+    "native_fire_claim": null,
+    "finance_writer_flock_observed": false,
+    "pc1_desktop_lease_file_present": false,
+    "predecessor_key": "1466d3beca1a2c48859c324c",
+    "predecessor_state": "waiting_human",
+    "independent_completion_coverage_rows": 0
+  },
+  "pc1": {
+    "observed_at": "2026-12-25T10:26:58.975002-05:00",
+    "tailscale_backend": "Running",
+    "exact_peer_matches": 1,
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "single_tailscale_ping_exit": 1,
+    "ping_received_pong": false,
+    "ssh_or_gui_attempted": false,
+    "approved_chrome_surface_read": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "workbook": {
+    "canonical_sa_drive_and_sheets_get_verified": true,
+    "active_sheet_id": 794137639,
+    "active_ids_exact_and_authored_grid_equal_to_validated_partial": true,
+    "active_count": 56,
+    "frozen_tabs_with_authored_parity": [271321738, 554305337, 1293802358],
+    "archived_ids_exact": 146,
+    "fresh_ledger_entries_since_slot_for_pending_targets": {"H": 0, "D": 0},
+    "phase_artifacts_present": ["regroup_funding receipt", "invoice refresh receipt", "partial metrics receipt", "H targets"],
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5"
+  },
+  "delivery": {
+    "partial_notice_exact_get": "1586007529253642313",
+    "supervisor_notice_exact_get": "1586011085801132117",
+    "final_delivery_id": null,
+    "final_delivery_verified": false
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "h_ids_json_pointer": "/pending_h_ids",
+    "h_count": 39,
+    "d_events_json_pointer": "/pending_d_events",
+    "d_event_count": 4,
+    "pending_sets_match_partial_receipt_and_live_contract": true,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar o gate anterior sem pedir novo login enquanto o PC1 estiver offline. O supervisor existente deve confirmar a superfície Accounts no Chrome aprovado sem input quando PC1 estiver acessível e admitido. Só prova positiva do alvo permite o retry autorizado, após reconciliar predecessor, claim e evidências frescas; não repetir as fases já aceitas.",
+  "mutations_by_probe": {"local_evidence_only": true, "queue": 0, "sheet": 0, "meta": 0, "discord": 0, "cron": 0}
+}
