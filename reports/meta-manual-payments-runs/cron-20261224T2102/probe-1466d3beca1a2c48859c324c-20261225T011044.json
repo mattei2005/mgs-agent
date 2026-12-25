@@ -1,0 +1,58 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "reconciliation_checked_at": "2026-12-25T01:10:44.316542-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "verified_discord_message_ids": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749"],
+    "verified_h_reply_context": "1570814427081736268",
+    "native_live_snapshot_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "sheet_id": 794137639,
+    "pending_targets_within_live_scope": true
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:1705982",
+    "worker_pid": 1706720,
+    "heartbeat_and_process_parent_match": true,
+    "worker_bound_to_this_operation_and_probe_mode": true,
+    "native_fire_claim": false,
+    "pc1_lease_active_at_preflight": false,
+    "sheet_writer_lock_held_at_preflight": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping": "timeout_no_reply",
+    "tcp_22": "timeout",
+    "ssh_or_chrome_inspection_attempted": false,
+    "auth_ready": false,
+    "auth_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_prior_probe_and_financial_partial_receipt": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_h_readbacks_in_ledger_since_slot": [],
+    "new_d_readbacks_in_ledger_since_slot": [],
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_verified_by_exact_origin_get": true,
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_mapped_for_occurrence": false
+  },
+  "next_step": "Conservar o checkpoint e o gate. Sem novo SSH enquanto o PC1 estiver inacessível. Quando a rota responder, inspecionar sem input o mesmo Chrome de Rodolfo e provar acesso ao Accounts da BM do contrato sem desafio. Não repetir funding, invoices ou métricas aceitas nem reenviar avisos. O verificador independente e o GET da entrega final ainda são necessários para o fechamento.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
