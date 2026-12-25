@@ -1,0 +1,60 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "mode": "probe_only",
+  "result": "pc1_transport_unavailable_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "messages_get_exact_actor_and_thread": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_contract_hash_live_and_snapshot": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_job_enabled_and_scheduled": true,
+    "origin_and_active_and_h_target_sets_match": true
+  },
+  "ownership": {
+    "observed_at": "2026-12-24T23:45:40.560380-05:00",
+    "queue_owner": "supervisor:1646292",
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "consumer_heartbeat_phase": "dispatching",
+    "consumer_and_resolver_cron_active": true,
+    "native_fire_claim_present": false,
+    "desktop_lease_record_present": false,
+    "writer_lock_holder_observed": false
+  },
+  "transport": {
+    "ping_checked_at": "2026-12-24T23:44:32.344372-05:00",
+    "tailscale_backend": "Running",
+    "peer_online": false,
+    "peer_last_seen": "2026-12-24T20:20:00.1Z",
+    "one_bounded_ping": "timeout_no_reply",
+    "ssh_attempted": false,
+    "chrome_inspected": false,
+    "auth_ready": false,
+    "auth_challenge_observed": false
+  },
+  "workbook_readback": {
+    "checked_at": "2026-12-24T23:45:06.603362-05:00",
+    "drive_http": 200,
+    "sheets_http": 200,
+    "active_ids_exact": true,
+    "active_rows": 56,
+    "active_tab_exact_to_partial": true,
+    "other_tab_ids_exact_to_prewrite": [271321738, 554305337, 1293802358],
+    "pending_h": 39,
+    "pending_d_events": 1,
+    "new_h_observations_in_ledger": 0,
+    "new_d_observations_in_ledger": 0,
+    "pending_sets_match_partial_receipt": true
+  },
+  "delivery": {
+    "previous_partial_notice_id": "1585875703268905011",
+    "previous_partial_notice_get_exact_thread": true,
+    "final_delivery_id": null
+  },
+  "pending_checkpoint": "checkpoint-partial.json",
+  "pending_checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+  "next_stage": "Existing supervisor retains this occurrence. Once PC1 responds, validate the same approved Chrome and exact Meta target without a challenge before any authorized retry. Preserve accepted writes and pending IDs; final reconciliation and canonical delivery are still pending.",
+  "business_writes": 0,
+  "queue_writes_by_probe": 0,
+  "discord_writes_by_probe": 0
+}
