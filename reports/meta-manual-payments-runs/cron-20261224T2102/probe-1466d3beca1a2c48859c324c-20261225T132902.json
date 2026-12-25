@@ -1,0 +1,59 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T13:29:02-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "rodolfo_messages_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "rodolfo_currently_authorized": true,
+    "origin_thread": "1563926766286803004",
+    "native_job_enabled_and_contract_hash_matches": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "prior_cause": "waiting_human",
+    "supervisor_owner": "supervisor:2439090",
+    "claim_at": "2026-12-25T13:26:43-05:00",
+    "dispatcher_heartbeat_and_flock_verified": true,
+    "native_fire_claim_present": false,
+    "business_worker_observed": false,
+    "writer_flock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "bounded_ping_attempts_this_probe": 1,
+    "ping_exit_code": 1,
+    "ping_outcome": "timed out; no reply",
+    "windows_discovery_this_probe": false,
+    "accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_receipt_status": "validated_partial_pc1_unavailable",
+    "partial_message_id_get_readback": "1585841798918447315",
+    "pending_sets_match_checkpoint_receipt_and_current_scope": true,
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "other_slot_0802_still_partial": true,
+    "final_financial_receipt_present": false,
+    "final_delivery_id_in_queue": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar a ocorrência e a condição anterior. Com PC1 online, livre e sob o dono da ocorrência, inspecionar sem input a aba Accounts já aberta no Chrome aprovado; comprovar perfil, rota e BM, cabeçalho Outstanding balance e uma linha pendente em AX e pixels. Não solicitar login sem desafio comprovado. Não repetir escritas aceitas nem substituir a ocorrência por outro slot.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0}
+}
