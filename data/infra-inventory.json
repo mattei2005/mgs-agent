@@ -3557,6 +3557,8 @@
         "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
       ],
       "receipt": "/root/mgs-agent/reports/automation-recovery/e37bd440c556174244acbd6a/checkpoint.json",
+      "report_infra_get_verified": true,
+      "report_infra_message_id": "1585812834850439330",
       "rollback": "Restore only scoped observer/test/skill edits if needed; retain original queue and receipts. Prior protected session state retained under the existing lock policy; do not replay login or apply.",
       "source_alert_id": "1585808695391035392",
       "status": "natural_tick_verified_awaiting_supervisor_closure",

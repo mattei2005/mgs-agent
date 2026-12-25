@@ -24,7 +24,14 @@
   "login_receipt": {"existing_identity_submissions": 1, "session_saved": true, "session_mode": "0o600", "companies": ["digital-trust", "digital-trust-2"], "company_http": 200, "notification_http": 200, "credential_changed": false},
   "independent_pre_tick_monitor": {"ok": true, "mode": "suppressed-dry-run", "notification_ids": [830485], "payloads": 0},
   "tests_passed": 63,
+  "independent_post_tick_observation": {"status": "OK", "verified": true, "cursor": 830485, "alerts_seen": 932, "new_alerts": 0, "new_business_delivery_required": false},
+  "report_infra_message_id": "1585812834850439330",
+  "report_infra_get_verified": true,
+  "inventory_readback_verified": true,
+  "audit_readback_verified": true,
+  "skill_readback": {"name": "log-monitor-discord-alert", "reference": "references/common-automation-continuity.md", "canonical_mirror_identical": true},
+  "expected_next_supervisor_slot": "2026-12-24T19:17:00-05:00",
   "business_posts": 0,
   "input_evidence": "Discord GET 200 confirms the three auth-wall failures; exact locked monitor dry-run reproduces the authentication wall. The live-only production monitor remains scheduled. No pending outbox or accepted delivery ID on the owned operation.",
-  "next": "Run the scoped independent observer after the proved native run. Leave the exact owned queue row and delivery to the next existing supervisor tick. Do not repeat login, replay apply, or resend any incident. The underlying authentication-wall recurrence mechanism is not proven."
+  "next": "Next existing supervisor tick independently verifies the exact alert, reconciles the ledger and GET-verifies its own diagnostic delivery. The current owner and exact queue identity are preserved. Do not repeat login, replay apply or resend any incident. The underlying authentication-wall recurrence mechanism is not proven."
 }
