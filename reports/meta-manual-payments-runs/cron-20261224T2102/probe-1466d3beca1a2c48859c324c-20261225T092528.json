@@ -1,0 +1,72 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "discord_get_exact_rodolfo_messages": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "rodolfo_in_zeus_allowlist": true,
+    "native_origin_thread_and_guild_verified": true,
+    "native_job_enabled_and_contract_hash_matches": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "frozen_views_enabled": false
+  },
+  "ownership": {
+    "observed_at": "2026-12-25T09:25:51-05:00",
+    "queue_state": "running",
+    "queue_cause_before_probe": "waiting_human",
+    "supervisor_owner": "supervisor:2116489",
+    "matching_child_probe_pid": 2118162,
+    "supervisor_heartbeat_at": "2026-12-25T09:23:12-05:00",
+    "existing_consumer_schedule_verified": "2-57/5 * * * *",
+    "dispatcher_lock_held_by_supervisor": true,
+    "native_fire_claim_active": false,
+    "writer_lock_held_observed": false,
+    "desktop_lease_file_present": false
+  },
+  "transport": {
+    "observed_at": "2026-12-25T09:25:28-05:00",
+    "tailscale_backend_running": true,
+    "tailscale_local_online": true,
+    "peer_matches_approved_wrapper_target": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "most_recent_confirmed_ping_and_tcp_timeout_reference": "../cron-20261225T0802/probe-only-20261225T0908-0500.json",
+    "ping_or_ssh_repeated": false,
+    "browser_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "input_actions": 0
+  },
+  "workbook": {
+    "observed_at": "2026-12-25T09:25:50-05:00",
+    "canonical_service_account_get_verified": true,
+    "active_sheet_ids_match_contract": true,
+    "authored_active_grid_matches_dec25_0802_validated_partial": true,
+    "sheet_set_matches_both_snapshots": true,
+    "non_target_sheet_ids_with_grid_parity_vs_original": [271321738, 554305337, 1293802358]
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_validation": "financial-validation-partial.json",
+    "partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "pending_ids_match_partial_receipt_and_remain_in_live_contract": true,
+    "later_slot_h_set_still_pending": true,
+    "native_partial_notice_get_verified": "1585841798918447315",
+    "linked_supervisor_notice_get_verified": "1585875703268905011",
+    "final_delivery_id": null,
+    "exact_source_completion_coverage": false,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar o gate anterior com o supervisor. Quando o PC1 estiver acessível e livre, inspecionar sem input o Chrome aprovado, perfil, aba Accounts da Digital Trust, BM do contrato, Outstanding balance e linha pendente em AX e pixels; não repetir writes aceitos nem usar um slot posterior como fechamento desta ocorrência.",
+  "mutations": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infra": 0}
+}

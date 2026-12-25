@@ -1,0 +1,81 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "origin_thread_id": "1563926766286803004",
+    "discord_author_id": "344196393512075265",
+    "exact_discord_get_origin_messages": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "exact_discord_get_recovery_message": "1569193434189668453",
+    "thread_guild_and_zeus_allowlist_verified": true,
+    "active_registry_entry": "finance-meta-account-scope-active56-1579207862499155989",
+    "native_enabled_exact_hash_and_slot_verified": true,
+    "active_tab_only": true,
+    "balance_views_enabled": false,
+    "historical_auth_confirmation_is_not_current_ui_proof": true
+  },
+  "ownership": {
+    "observed_at": "2026-12-25T09:29:02-05:00",
+    "state": "running",
+    "inherited_gate": "waiting_human",
+    "owner": "supervisor:2116489",
+    "worker_pid": 2123377,
+    "worker_parent_start_ticks_and_active_oneshot_operation_mode_verified": true,
+    "consumer_schedule_verified": "2-57/5 * * * *",
+    "consumer_heartbeat_epoch": 1798208592.483026,
+    "consumer_dispatcher_flock_live": true,
+    "native_fire_claim_active": false,
+    "writer_flock_holder_observed": false,
+    "pc1_lease_state_file_present": false,
+    "predecessor_exact_slot_state": "waiting_human",
+    "same_slot_independent_completion_coverage": false
+  },
+  "pc1": {
+    "observed_at": "2026-12-25T09:29:02-05:00",
+    "tailscale_local_running_online": true,
+    "exact_pc1_peer_online": false,
+    "exact_pc1_peer_active": false,
+    "last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_failure_evidence": ["probe-only-20261225T0908-0500.json", "probe-only-20261225T0919-0500.json"],
+    "consecutive_failures_reported_in_immediate_prior_receipt": 5,
+    "ping_ssh_or_gui_replayed": false,
+    "browser_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "diagnosis": "O peer aprovado não mudou de estado nem de última presença. Sem transporte ao Chrome, não se verificou a causa interna no Windows ou a autenticação Meta. Preservar o gate anterior; não pedir novo login por inferência."
+  },
+  "workbook": {
+    "verified_at": "2026-12-25T09:28:44.478822-05:00",
+    "canonical_google_sa_drive_and_sheets_http": 200,
+    "live_spreadsheet_and_sheet_set_exact": true,
+    "active_sheet_id": 794137639,
+    "active_account_count": 56,
+    "active_ids_exact_and_authored_grid_equal_to_validated_partial": true,
+    "protected_sheet_ids_with_full_grid_parity": [271321738, 554305337, 1293802358],
+    "archived_count": 146,
+    "archived_ids_exact": true,
+    "h_and_d_ledgers_unchanged_since_slot": true,
+    "funding_invoice_and_metrics_receipt_hashes_match_previous_probe": true
+  },
+  "delivery": {
+    "partial_notice_message_id": "1586007529253642313",
+    "partial_notice_exact_get_verified": true,
+    "queue_final_delivery_id": null,
+    "final_delivery_verified": false
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "h_ids_json_pointer": "/pending_h_ids",
+    "h_count": 39,
+    "d_events_json_pointer": "/pending_d_events",
+    "d_event_count": 4,
+    "h_and_d_sets_reconciled_with_exact_partial_receipt_and_live_scope": true,
+    "remaining": ["pc1_outstanding_balance_and_card_events", "final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Mesmo supervisor e mesmo checkpoint. Aguardar mudança no sinal do Tailscale e respeitar fila/backoff. Somente se o transporte estiver acessível, a sessão estiver livre e a ocorrência possuir admissão, capturar sem input o Chrome aprovado e checar perfil, BM, rota Accounts, cabeçalho Outstanding balance, linha pendente em AX e pixels e ausência de desafio. Não repetir fases validadas nem repostar aviso.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0}
+}
