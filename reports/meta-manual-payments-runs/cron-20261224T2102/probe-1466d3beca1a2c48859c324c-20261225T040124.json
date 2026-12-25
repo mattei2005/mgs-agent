@@ -1,0 +1,112 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "checked_at": "2026-12-25T04:01:24-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "messages_exact_get_verified": [
+      "1569193434189668453",
+      "1569191908020981801",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1570815017794674749"
+    ],
+    "verified_parent_and_guild_for_both_threads": true,
+    "current_zeus_authorization_verified": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_native_job_bound_to_same_slot": true,
+    "scope": {
+      "mode": "active_tab_only",
+      "sheet_id": 794137639,
+      "sheet_title": "Contas com saldo",
+      "authority": "1579207862499155989",
+      "pay_now_match": true,
+      "active_match": true,
+      "payments_authorized": false,
+      "views_enabled": false
+    }
+  },
+  "ownership": {
+    "queue": {
+      "state": "running",
+      "cause": "waiting_human",
+      "owner": "supervisor:1842505",
+      "attempts": 39,
+      "failures": 0,
+      "delivery_id": null,
+      "notified_state": null
+    },
+    "claim": {
+      "owner": "supervisor:1842505",
+      "previous_state": "waiting_human"
+    },
+    "heartbeat": {
+      "at": "2026-12-25T03:58:12-05:00",
+      "phase": "dispatching",
+      "pid": 1842505
+    },
+    "worker": {
+      "pid": 1842932,
+      "parent": 1842505,
+      "start_identity_match": true,
+      "operation_environment_match": true,
+      "state": "running"
+    },
+    "same_job_concurrent_owner": false,
+    "native_fire_claim": false,
+    "pc1_lease_file_present": false,
+    "sheet_writer_lock_held": false,
+    "other_financial_or_cua_worker_detected": false,
+    "cron_consumer_present_and_dispatch_heartbeat_verified": true
+  },
+  "transport": {
+    "local_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "previous_bounded_ping_and_ssh_timed_out": true,
+    "ssh_or_ui_call_sent": false,
+    "reason": "PC1 peer still offline; do not replay failed SSH or interactive discovery",
+    "accounts_surface_seen": false,
+    "authenticated_access_proven": false,
+    "challenge_newly_observed": false
+  },
+  "checkpoint": {
+    "file": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/financial-validation-partial.json",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "pending_h_matches_exact_contract_manifest_and_receipt": true,
+    "pending_d_matches_exact_receipt_and_live_scope": true,
+    "fresh_pending_h_ledger_entries_since_slot": 0,
+    "fresh_pending_d_ledger_entries_since_slot": 0,
+    "already_accepted_layers": [
+      "funding",
+      "invoices",
+      "initial C/G/I/J"
+    ],
+    "frozen_tabs_parity_recorded": true,
+    "fresh_workbook_get_this_probe": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_exact_origin_get_verified": true,
+    "queue_final_delivery_id": null,
+    "final_receipt_present": false,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar a espera e o supervisor. Com PC1 online e livre, inspecionar a aba Accounts da Digital Trust no Chrome aprovado sem cliques nem digitação. Exigir BM, Outstanding balance nos pixels, linha pendente com ID/nome/valor em AX/pixels e ausência de desafio; não repetir publicação ou mensagens. A conciliação final e a entrega exigem verificador independente para este slot.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
