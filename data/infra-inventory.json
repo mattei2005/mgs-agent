@@ -1208,7 +1208,11 @@
       "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/lock-quarantine-receipt.json",
       "checkpoint": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/recovery-checkpoint.json",
       "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/recovery-evidence.json",
-      "status": "native_retry_and_delivery_pending",
+      "first_native_retry_commit": "a707e1a4adbdd3722d10053703f77b9d20770e26",
+      "report_infra_get_verified": "1586078827074027542",
+      "recovery_notice_get_verified": "1586080117036163133",
+      "recovery_notice_commit": "fe4a72c3b5bb2dadcbac6cc08cf1a9b59fdfe64a",
+      "status": "native_result_and_delivery_verified_waiting_supervisor_transition",
       "tests_passed": 406
     },
     {
