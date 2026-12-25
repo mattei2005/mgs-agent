@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/run.py", line 74, in <module>
+    binding=json.loads((H/'pc1-browser-surface.json').read_text());w=subprocess.run(['/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh','call','list_windows'],capture_output=True,text=True,timeout=45);assert w.returncode==0;windows=json.loads(w.stdout)['windows'];candidates=[x for x in windows if 'chrome' in str(x.get('app_name','')).lower() or 'credential' in str(x.get('app_name','')).lower() or str(x.get('title','')).casefold() in ('windows security','save as','salvar como')]
+                                                                                                                                                                                                                 ^^^^^^^^^^^^^^^
+AssertionError
