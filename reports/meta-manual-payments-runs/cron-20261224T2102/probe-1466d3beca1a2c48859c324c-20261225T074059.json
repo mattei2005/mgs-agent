@@ -1,0 +1,92 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T07:40:59-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "exact_origin_human_GET_ids": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "human_owner_currently_whitelisted": true,
+    "thread_id": "1563926766286803004",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "contract_delta_from_slot_snapshot": [
+      "last_regroup_report"
+    ]
+  },
+  "ownership": {
+    "queue_state": "running",
+    "retained_gate": "waiting_human",
+    "owner": "supervisor:2026150",
+    "worker_pid": 2027646,
+    "worker_identity_matches_live_claim": true,
+    "claim_until": "2026-12-25T07:58:11.566417-05:00",
+    "consumer_enabled": true,
+    "consumer_heartbeat": {
+      "at": 1798202291.5608885,
+      "phase": "dispatching",
+      "pid": 2026150
+    },
+    "consumer_cron_active": true,
+    "consumer_schedule": [
+      "2-57/5",
+      "*",
+      "*",
+      "*",
+      "*"
+    ],
+    "native_fire_claim": false,
+    "native_next_run_at": "2026-12-25T08:02:00-05:00",
+    "other_running_claims_for_job": 0,
+    "sheet_writer_lock_held": false,
+    "active_pc1_lease": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "previous_bounded_timeout_receipt": "probe-1466d3beca1a2c48859c324c-20261225T073105.json",
+    "repeated_ping_ssh_or_ui_attempted": false,
+    "authenticated_access_proven": false,
+    "new_auth_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "ids_reconciled_with_partial_and_active_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "post_slot_new_h_ledger_ids": [],
+    "post_slot_new_d_ledger_ids": [],
+    "accepted_partial_layers": [
+      "funding",
+      "invoices",
+      "initial C/G/I/J"
+    ],
+    "fresh_workbook_get_in_this_probe": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "partial_notice_id": "1585841798918447315",
+    "exact_origin_GET_verified": true,
+    "coverage_receipts_same_slot": 0,
+    "final_delivery_id": null,
+    "local_final_receipt_present": false
+  },
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0,
+  "next_safe_probe": "Preservar gate e etapa. Com PC1 online e livre, ler a mesma aba Accounts da Digital Trust no Chrome do Rodolfo, sem input, e só sinalizar AUTH_READY com prova positiva; não refazer as camadas aceitas."
+}
