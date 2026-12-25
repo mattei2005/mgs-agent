@@ -1,0 +1,52 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "mode": "probe_only",
+  "result": "pc1_transport_unavailable_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "messages_http_200_exact_actor_thread": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_contract_hash_live_and_snapshot": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_and_h_target_sets_unchanged": true
+  },
+  "ownership": {
+    "queue_owner": "supervisor:1638607",
+    "queue_state_at_probe": "running",
+    "native_fire_claim": null,
+    "desktop_lease_record_present": false,
+    "writer_lock_holders": [],
+    "consumer_heartbeat_phase": "dispatching",
+    "resolver_cron_active": true
+  },
+  "transport": {
+    "status_checked_at": "2026-12-24T23:36:11.244757-05:00",
+    "tailscale_backend": "Running",
+    "exact_peer_matches": 1,
+    "peer_online": false,
+    "peer_last_seen": "2026-12-24T20:20:00.1Z",
+    "one_bounded_ping": "timeout",
+    "ssh_attempted": false,
+    "chrome_inspected": false
+  },
+  "workbook_readback": {
+    "checked_at": "2026-12-24T23:35:53.849179-05:00",
+    "active_ids_exact": true,
+    "active_rows": 56,
+    "active_tab_exact_to_partial": true,
+    "other_tab_ids_exact_to_prewrite": [271321738, 554305337, 1293802358],
+    "pending_h": 39,
+    "pending_d_events": 1,
+    "new_h_proofs_in_ledger_for_pending_ids": 0,
+    "new_d_proofs_in_ledger_for_pending_events": 0,
+    "pending_sets_match_partial_receipt": true
+  },
+  "delivery": {
+    "prior_notice_id": "1585875703268905011",
+    "prior_notice_get_exact_thread": 200,
+    "final_delivery_id": null
+  },
+  "pending_checkpoint": "checkpoint-partial.json",
+  "pending_checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+  "next_stage": "Supervisor probes same PC1 Chrome surface after transport recovery; only then consider same-slot pending H/D, final reconciliation and canonical delivery under existing authority.",
+  "business_writes": 0
+}
