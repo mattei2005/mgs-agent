@@ -1,6 +1,6 @@
 ---
 name: vps-maintenance-and-backup-governance
-description: "Audit and govern MGS VPS maintenance: OS and third-party updates, Git-based application deltas with local patches, reboot/service readiness, backup-storage inventory, retention gaps, and safe cleanup classification before any destructive action."
+description: "Use when auditing VPS maintenance or recovery readiness."
 tags: [vps, maintenance, updates, apt, git, hermes, backups, retention, disk, audit, mgs]
 related_skills: [hermes-agent-operations, hermes-configuration-integrity, log-monitor-discord-alert]
 ---
@@ -49,6 +49,7 @@ Load this skill when Rodolfo asks:
 - why housekeeping reports no candidates while disk usage remains high;
 - whether an old pre-update archive, staging checkout, worktree, or retired-agent snapshot is redundant;
 - whether public SSH can be restricted without breaking legitimate access or outbound MGS workloads, or whether suspicious SSH activity is an authenticated session;
+- to run or verify antivirus/malware scans on servers or their hosted applications;
 - for a combined maintenance recommendation before authorizing update, restart, retention change, deletion, or SSH hardening.
 
 ## Progressive routing
@@ -139,6 +140,7 @@ When Rodolfo says **“VPS primeiro; Hermes depois”**, treat that as a hard op
 ## Safety and authorization
 
 - Read-only discovery, index refresh, `git fetch`, archive listing, hash verification, and temporary apply checks do not authorize install, restart, retention changes, or deletion.
+- Treat an on-demand antivirus scan as diagnosis only. On shared hosts, require positive ownership for application roots and leave quarantine, remediation and installed protection unchanged. Report actual coverage, detections and unread material separately; detection-free coverage is not a whole-host clean bill.
 - A read-only Hermes precheck must resolve both `.venv/bin/python` and `venv/bin/python` from the active launcher, and must not create a full profile archive merely to inspect drift. Full backup belongs immediately before mutation; otherwise a timed-out precheck can manufacture a large invalid archive that becomes a separately confirmed cleanup incident.
 - Update, restart, credentials, destructive cleanup, and policy changes follow `AGENT.md` and the Critical Subset confirmation rules.
 - When exact package versions, configuration diff, or deletion targets are not observable without temporary privileged access, split the gates instead of asking for one broad confirmation built on historical values. First request only the bounded credential lifecycle and the already-defined non-critical/read-only work; after access, re-freeze the live package transaction, system-file diff, and destructive manifest, then request each applicable Critical confirmation with exact before/after values and rollback. A broad owner request such as “corrigir tudo” authorizes the outcome but does not substitute for unknown `/usr`, system-config, credential, or deletion details.
