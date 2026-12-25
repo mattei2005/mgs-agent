@@ -799,5 +799,72 @@ class December25At1241IndexLockContinuityTests(RepeatedIndexLockContinuityTests)
             prior + self.failure_start + lock + self.failure_end + later, self.alert_id))
 
 
+class December25At1541IndexLockContinuityTests(RepeatedIndexLockContinuityTests):
+    operation_key = '96532e7939c069b3be848550'
+    alert_id = '1586121647390466189'
+    failure_start = '[2026-12-25 15:36:52] Flush do auto-commit: reason=batch_target batches=10 elapsed=398s\n'
+    failure_end = '[2026-12-25 15:36:56] ERRO no commit: staging falhou; lote preservado para retry\n'
+
+    def setUp(self):
+        super().setUp()
+        self.receipt['recovery_notice_id'] = 'validated-fixture-notice'
+
+    def test_missing_notice_remains_unverified_before_scheduled_tick(self):
+        self.receipt.pop('recovery_notice_id')
+        self.assertFalse(self.observe(lambda *args: self.fail('pre-slot live probe'))['verified'])
+
+    def test_scheduled_discovery_and_exact_readback(self):
+        from copy import deepcopy
+        from datetime import datetime
+        from unittest.mock import patch
+        first, latest, remote = 'a'*40, 'b'*40, 'c'*40
+        source_stamp = '2026-12-25T15:41:09-05:00'
+        source_at = datetime.fromisoformat(source_stamp).timestamp()
+        push_stamp = '2026-12-25T16:10:10-05:00'
+        logs = self.base / 'logs'; logs.mkdir()
+        (logs / 'auto-commit-watcher.log').write_text(self.failure_start
+            + "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+            + self.failure_end + f'[main {first[:10]}] native retry\n')
+        (logs / 'auto-push.log').write_text(
+            f'[2026-12-25T16:02:00-05:00] auto-push OK commit={first[:10]} branch=main\n'
+            f'[{push_stamp}] auto-push OK commit={latest[:10]} branch=main\n')
+        bot = {'id': '1496296175014252634'}
+        source = {'id': self.alert_id, 'author': bot, 'content': '', 'timestamp': source_stamp,
+                  'embeds': [{'title': 'Auto-push falhando', 'color': 15158332, 'fields': [
+                      {'name': 'Último erro', 'value': 'auto-commit falhou [commit/push não iniciou; consultar auto-commit-watcher.log]'}]}]}
+        notice = {'id': '1586129173183143936', 'author': bot, 'content': '', 'mentions': [],
+                  'channel_id': '1498132022634483894', 'timestamp': '2026-12-25T16:11:10-05:00',
+                  'embeds': [{'title': 'Auto-push restabelecido', 'color': 3066993, 'fields': [
+                      {'name': 'Último commit OK', 'value': f'`{latest[:10]}`'},
+                      {'name': 'Falhas anteriores', 'value': '2'}, {'name': 'Horário', 'value': push_stamp}]}]}
+        receipt = dict(self.receipt, operation_key=self.operation_key, alert_id=self.alert_id,
+                       native_retry_commit=first, recovery_not_before=source_at)
+        receipt.pop('recovery_notice_id', None)
+        wrong = deepcopy(notice); wrong['timestamp'] = '2026-12-25T16:26:10-05:00'
+        for candidates, exact, failure in (([wrong, notice], notice, None),
+                ([wrong], notice, 'missing or ambiguous'), ([notice, notice], notice, 'missing or ambiguous'),
+                ([notice], wrong, 'readback mismatch')):
+            with self.subTest(failure=failure), \
+                 patch.object(target.subprocess, 'check_output', side_effect=[b'active', latest.encode(), remote.encode()]), \
+                 patch.object(target.subprocess, 'run') as ancestry, \
+                 patch('mgs_alert_transport.request', side_effect=[source, candidates, exact]) as get:
+                if failure:
+                    with self.assertRaisesRegex(ValueError, failure):
+                        target.index_lock_live_check(self.base, receipt)
+                else:
+                    evidence = target.index_lock_live_check(self.base, receipt)
+                    self.assertEqual(evidence['recovery_notice_get_verified'], notice['id'])
+                    self.assertEqual([call.args[0][-2:] for call in ancestry.call_args_list],
+                                     [[first, latest], [latest, remote]])
+                    self.assertTrue(get.call_args.args[1].endswith('/' + notice['id']))
+                self.assertTrue(all(call.args[0] == 'GET' for call in get.call_args_list))
+
+    def test_adjacent_failure_does_not_supply_lock_error(self):
+        lock = "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+        later = '[2026-12-25 15:41:52] Flush do auto-commit: reason=batch_target\n' + lock
+        self.assertFalse(target.index_lock_failure_matches(self.failure_start + self.failure_end + later, self.alert_id))
+        self.assertTrue(target.index_lock_failure_matches(self.failure_start + lock + self.failure_end + later, self.alert_id))
+
+
 if __name__ == '__main__':
     unittest.main()

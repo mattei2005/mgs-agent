@@ -1190,6 +1190,27 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "autopush-index-lock-recovery-96532e7939c069b3be848550",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1586121647390466189",
+      "cause": "The native staging attempt at 15:36:52–15:36:56 ET failed on an orphaned empty Git index lock. The process that created it was not established.",
+      "correction": "Quarantined inode 2155003 by no-overwrite same-filesystem rename with byte-identical index readback. Bound verification to the original failed flush and the existing 16:11 ET monitor slot; no change to the watcher, its cadence, or its delivery.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "d7f397540b9093cf585370c190497bdf4b447c9f61f53001528ee85cba4cebb1",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "d8d55d42b62fb28a28099ab8db632b0742a0326597a47babb48bc540b2104edc"
+      },
+      "rollback_baseline_commit": "409b4152ae922d89f99b35ab0f49ead7079032eb",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/96532e7939c069b3be848550/lock-quarantine-receipt.json",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/96532e7939c069b3be848550/recovery-checkpoint.json",
+      "status": "quarantine_validated_waiting_native_push_and_delivery",
+      "tests_passed": 460
+    },
+    {
       "id": "autopush-index-lock-recovery-863c543354ffbea720809b8c",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
