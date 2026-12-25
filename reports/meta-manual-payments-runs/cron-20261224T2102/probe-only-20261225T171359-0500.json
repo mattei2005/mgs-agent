@@ -1,0 +1,61 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "observed_at": "2026-12-25T17:13:59.237382-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "verified_by_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "queue_native_job_and_partial_hash_match": true,
+    "live_scope_core_matches_original_contract": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "supervisor_owner": "supervisor:2632024",
+    "supervisor_claim_at": "2026-12-25T17:11:12.671630-05:00",
+    "supervisor_heartbeat_at": "2026-12-25T17:08:11.931592-05:00",
+    "worker_pid": 2638775,
+    "worker_parent_start_ticks_and_unique_probe_session_verified": true,
+    "other_related_claims": 0,
+    "native_fire_claim_present": false,
+    "sheet_writer_flock_holder_observed": false,
+    "pc1_lease_file_present": false,
+    "existing_cron_consumer_active": true
+  },
+  "transport": {
+    "tailscale_local_backend": "Running",
+    "tailscale_local_online": true,
+    "pc1_peer_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_ping_timeout_evidence": "probe-only-20261225T165312-0500.json#/transport/bounded_ping",
+    "new_ping_ssh_or_gui_attempted": false,
+    "no_repeat_reason": "Mesmo estado offline em leitura atual do peer e sequência de sondas anteriores sem mudança; não repetir a rota de timeout com o peer offline.",
+    "approved_accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_get_verified": "1585841798918447315",
+    "pending_sets_match_partial_receipt_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "final_financial_receipt_present": false,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "later_slots_found_only_partial_financial_receipts": true,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Manter a mesma ocorrência com o supervisor e preservar o gate. Quando o PC1 aparecer online e estiver livre, sob o mesmo controle de acesso, capturar sem input a aba Accounts já aberta no Chrome aprovado e validar perfil, rota, BM, cabeçalho Outstanding balance e linha pendente em AX e pixels, sem repetir writes aceitos.",
+  "mutations_by_probe": {"local_evidence_only": true, "queue": 0, "checkpoint": 0, "sheet": 0, "meta": 0, "discord": 0, "cron": 0, "infra": 0}
+}
