@@ -1,0 +1,96 @@
+{
+  "observed_at": "2026-12-25T18:17:09-05:00",
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "authority": {
+    "original_and_scope_messages_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "implementation_message_get_verified": "1569193434189668453",
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "live_zeus_super_admin": true,
+    "live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "contract_changed_keys_from_slot_baseline": [
+      "last_regroup_report"
+    ],
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "gate": "waiting_human",
+    "owner": "supervisor:2756325",
+    "due_at": "2026-12-25T18:06:16.795188-05:00",
+    "consumer_heartbeat": {
+      "at": 1798240392.0143409,
+      "phase": "dispatching",
+      "pid": 2756325
+    },
+    "consumer_cron_active_verified": true,
+    "live_worker_pid": 2757160,
+    "pid_start_and_supervisor_parent_match": true,
+    "active_locks": [
+      "2756325 WRITE /root/.hermes/shared/automation-continuity/dispatcher.lock"
+    ],
+    "native_fire_claim_present": false,
+    "other_pc1_or_job_claims": [],
+    "collector_or_writer_processes": [],
+    "pc1_lease": {
+      "file_present": false
+    }
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_exact_contract_set": true,
+    "pending_d_within_authorized_set": true,
+    "partial_notice_exact_get_verified_id": "1586007529253642313",
+    "final_delivery_id": null,
+    "coverage": [],
+    "final_receipt_candidates": [],
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ],
+    "checked_at": "2026-12-25T18:15:33-05:00",
+    "drive_get_http": 200,
+    "sheets_get_http": 200,
+    "workbook_id_matches": true,
+    "active_ids_match": true,
+    "archived_ids_match": true,
+    "actual_active_ids_count": 56,
+    "frozen_gids_authored_parity": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "all_frozen_match": true,
+    "morning_partial_equals_afternoon_baseline": true,
+    "live_active_equals_afternoon_partial": true,
+    "pending_h_cells_preserve_afternoon": 39,
+    "pending_d_cells_preserve_afternoon": 4
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "approved_peer_matches": 1,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ssh_or_ui_attempted": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false,
+    "reason_no_ssh_or_ui": "Peer canônico permaneceu offline no Tailscale; timeout anterior registrado. Não abrir sessão alternativa nem repetir conexão/ação interativa enquanto indisponível."
+  },
+  "result": "pending_pc1_offline_auth_unverified",
+  "next_safe_step": "Preservar gate humano e mesmo checkpoint. Quando o PC1 estiver disponível e sem lease concorrente, conferir sem input o Chrome aprovado na página Accounts da Digital Trust. Só prova positiva libera o próximo retry pelo supervisor.",
+  "writes_by_probe": "local_evidence_only"
+}

@@ -74,6 +74,7 @@ Use `references/dr-knowledge-source-archive-coverage.md` for registered-source g
 15. For an urgent PHP vulnerability notice or provider PHP maintenance email, load `references/php-security-advisory-runtime-audit.md`; it separates upstream fixes, vendor backports, actual HTTP workers, temporary mitigations, repository freshness and production confirmation.
 16. For auditd/plugin queue overflow or BitNinja audit forwarding warnings, load `references/auditd-plugin-queue-readonly-diagnostics.md`; distinguish kernel loss, local logging and plugin-forwarding drops before claiming recovery or proposing configuration changes.
 17. For BitNinja blocking by country or suspected false positives in paid traffic, load `references/bitninja-country-traffic-diagnostics.md`; validate MMDB build metadata, hostname attribution, per-IP versus country-wide controls and the limits of server-log/public-probe evidence.
+18. For on-demand antivirus/malware scans on shared RunCloud hosts, load `references/shared-host-antivirus-readonly-scan.md`. Separate real detection, engine limits, report-only isolation, and full offline coverage.
 
 ## Hostinger provider route
 
