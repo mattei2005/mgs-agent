@@ -1,0 +1,48 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "result": "pending_pc1_unreachable",
+  "observed_et": "2026-12-25T08:23:45-05:00",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "job_id": "2ee720363d7d",
+  "origin_thread_id": "1563926766286803004",
+  "authority": {
+    "discord_get_verified_rodolfo": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_job_contract_hash_match": true,
+    "destination_sheet_id": 794137639,
+    "recurring_scope": "active_tab_only"
+  },
+  "ownership": {
+    "same_operation_supervisor_claim_observed": "supervisor:2060812",
+    "native_fire_claim_observed": false,
+    "writer_exclusive_lock_observed": false,
+    "pc1_lease_observed": false,
+    "queue_and_job_unchanged_by_probe": true
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "pc1_peer_online": false,
+    "tailscale_ping_replied": false,
+    "canonical_list_windows_ssh_exit_code": 255,
+    "canonical_list_windows_failure": "tcp_connect_timeout",
+    "target_windows_inspected": false,
+    "auth_state": "unverified_no_live_surface",
+    "input_actions": 0
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_h_ids_source": "checkpoint-partial.json:pending_h_ids",
+    "pending_d_events_source": "checkpoint-partial.json:pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "partial_readback": "financial-validation-partial.json",
+    "following_slot": "2026-12-25T08:02:00-05:00",
+    "following_slot_business_refresh_complete": false,
+    "following_slot_same_h_ids_still_pending": true,
+    "origin_gate_notice_discord_get_verified_id": "1585875703268905011",
+    "validated_final_delivery_id": null,
+    "outstanding_after_pc1": ["final_api_reconciliation", "workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_probe": "When PC1 is reachable and free, inspect the same Digital Trust Accounts surface in Rodolfo's Chrome without input. Require exact BM and Outstanding balance evidence; preserve gate if inconclusive. Supervisor remains sole continuation owner."
+}
