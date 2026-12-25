@@ -1,0 +1,133 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "at": "2026-12-25T06:22:04-05:00",
+  "queue": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:1955587",
+    "delivery_id": null,
+    "notified_state": null,
+    "attempts": 53,
+    "failures": 0,
+    "due": "2026-12-25T06:15:29-05:00",
+    "lease_until": "2026-12-25T06:38:09-05:00",
+    "events": [
+      [
+        "claimed",
+        "2026-12-25T06:18:09-05:00"
+      ],
+      [
+        "deferred",
+        "2026-12-25T06:10:29-05:00"
+      ],
+      [
+        "claimed",
+        "2026-12-25T06:08:11-05:00"
+      ],
+      [
+        "deferred",
+        "2026-12-25T06:00:56-05:00"
+      ]
+    ],
+    "coverage": 0
+  },
+  "source": {
+    "authority_message_id": "1579207862499155989",
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "origin_thread_id": "1563926766286803004",
+    "profile": "zeus",
+    "resource": "pc1",
+    "scheduled_at": "2026-12-24T21:02:00-05:00",
+    "stage": "pc1_outstanding_balance_and_card_event"
+  },
+  "authority": {
+    "exact_get_prior_receipt": "probe-1466d3beca1a2c48859c324c-20261225T053003.json",
+    "exact_get_previous_matches": true,
+    "current_admin": true,
+    "origin_match": true,
+    "job_hash_matches": true,
+    "native_enabled": true,
+    "native_state": "scheduled",
+    "native_claim": false,
+    "native_next_run": "2026-12-25T08:02:00-05:00",
+    "scope_mode": "active_tab_only",
+    "sheet": 794137639,
+    "business": "155263197283282",
+    "contract_delta": [
+      "last_regroup_report"
+    ],
+    "archive_publication_enabled": false
+  },
+  "ownership": {
+    "hb_pid": 1955587,
+    "hb_at": "2026-12-25T06:18:09-05:00",
+    "hb_phase": "dispatching",
+    "locks": {
+      "dispatcher.lock": [
+        1955587
+      ],
+      "writer.lock": []
+    },
+    "competing": 0,
+    "finance_processes": [],
+    "pc1_lease_present": false,
+    "worker_pid": 1956155,
+    "worker_state": "running",
+    "worker_start_parent_operation_match": true,
+    "canonical_cron_active": true,
+    "canonical_cron_installed": true
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "health_count": 0,
+    "pc1_matches": [
+      {
+        "Online": false,
+        "Active": false,
+        "LastSeen": "2026-12-24T20:20:00.1Z"
+      }
+    ],
+    "ssh_or_ui_attempted": false,
+    "authenticated_access_proven": false,
+    "new_auth_gate_observed": false,
+    "prior_bounded_ping_receipt": "probe-1466d3beca1a2c48859c324c-20261225T055028.json"
+  },
+  "checkpoint": {
+    "cp_sha": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_sha": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ok": true,
+    "pending_d_ok": true,
+    "no_archived_overlap": true,
+    "h_count": 39,
+    "d_count": 1,
+    "complete": false,
+    "unrelated_tabs_verified_previous_partial": true,
+    "h_ledger_mtime": "2026-12-24T14:29:00-05:00",
+    "d_ledger_mtime": "2026-12-23T23:04:17-05:00",
+    "final_receipts": [],
+    "accepted_layers_prior_receipt": [
+      "funding",
+      "invoices",
+      "initial C/G/I/J"
+    ],
+    "fresh_sheets_get": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "prior_exact_get_partial_message_id": "1585841798918447315",
+    "fresh_get_in_probe": false
+  },
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0,
+  "result": "pc1_offline_auth_not_observed",
+  "next_step": "Preservar os IDs no checkpoint original e o gate existente da fila. Com PC1 online e livre, inspecionar sem input a aba Accounts da Digital Trust no Chrome aprovado. Só liberar o próximo retry se o acesso ao mesmo alvo for provado sem desafio. Sem replay ou repost. Faltam H/D, conciliação final e verificação independente da entrega.",
+  "local_probe_note": {
+    "initial_sqlite_error": "no such table: requests from non-URI path",
+    "corrected_read": "canonical file: URI with mode=ro",
+    "empty_auxiliary_preserved_in_scratch": true
+  }
+}
