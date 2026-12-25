@@ -1,0 +1,69 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T02:40:32.454911-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "scope_authority_message_id": "1579207862499155989",
+    "exact_human_message_get_proof": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "matches_live_allowlist_and_native_origin": true,
+    "matches_live_native_contract_and_occurrence": true
+  },
+  "ownership": {
+    "owner_at_probe": "supervisor:1781485",
+    "worker_pid": 1782213,
+    "previous_state": "waiting_human",
+    "heartbeat_at": "2026-12-25T02:38:07.102263-05:00",
+    "pc1_lease_present": false,
+    "sheet_writer_lock_seen": false,
+    "native_fire_claim": false,
+    "other_financial_workers": false
+  },
+  "transport": {
+    "observed_at": "2026-12-25T02:39:59-05:00",
+    "backend": "Running",
+    "local_online": true,
+    "health_warnings": 0,
+    "route_device": "tailscale0",
+    "exact_pc1_match": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "previous_connectivity_timeout_receipt": "probe-1466d3beca1a2c48859c324c-20261225T023045.json",
+    "additional_ping_tcp_ssh_or_ui_attempted": false,
+    "authentication_ready_proven": false,
+    "current_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_receipt_manifest_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "fresh_pending_ledger_ids_since_slot": {
+      "H": [],
+      "D": []
+    },
+    "partial_financial_readback_receipt": "financial-validation-partial.json",
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "prior_exact_delivery_get_proof": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar a ocorrência e seu gate no supervisor. No probe elegível, se o PC1 estiver online e livre, inspecionar sem input o mesmo Chrome de Rodolfo e provar a lista Accounts da Digital Trust sem desafio. Sem replay de escritas aceitas nem reenvio do aviso. A conciliação e a entrega exigem verificação independente da mesma ocorrência.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
