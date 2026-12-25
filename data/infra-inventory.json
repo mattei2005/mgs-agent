@@ -85174,6 +85174,33 @@
       "status": "finance_and_origin_delivery_get_verified",
       "type": "automation-continuity-adapter",
       "verified_tests": 53
+    },
+    {
+      "id": "autopush-index-lock-recovery-04d7c0fceed8aaec98d9a823",
+      "agent": "zeus",
+      "source_alert_id": "1585895150708858981",
+      "authority_message_id": "1569193434189668453",
+      "cause": "Native auto-commit staging at 00:40:41–00:40:42 ET failed because Git index.lock already existed. Historical creator not attributed.",
+      "correction": "Preserved the same aged, empty, unowned inode by atomic no-overwrite rename; exact original failure bounds registered on the read-only observer.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "4ee9f1d07762ac3693e097fb78f996750bf3fdc57937b8f7169bfbd27b05639b",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "ea828e4b9f2f6564f24f315dea8c10b1ef3c545889901b2256f28c167411660f"
+      },
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/04d7c0fceed8aaec98d9a823/rollback",
+      "quarantine": {
+        "path": "/root/.hermes/shared/automation-continuity/runs/04d7c0fceed8aaec98d9a823/git-index-lock.quarantined",
+        "inode": 2097992,
+        "same_inode_readback": true,
+        "index_unchanged_by_recovery": true,
+        "native_watcher_pid": 204363
+      },
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/04d7c0fceed8aaec98d9a823/recovery-checkpoint.json",
+      "status": "waiting_native_verification",
+      "tests_passed": 389
     }
   ],
   "profile_skill_references": [
