@@ -1,0 +1,72 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "checked_at": "2026-12-25T04:12:08-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "original_authority_get_verified": ["1569193434189668453", "1569191908020981801", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "both_threads_guild_and_parent_verified": true,
+    "zeus_current_authorization_verified": true,
+    "native_and_checkpoint_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "sheet_id": 794137639,
+    "scope_unchanged": true,
+    "only_contract_delta_since_preflight": "last_regroup_report",
+    "delta_matches_this_occurrence_regroup_receipt": true
+  },
+  "ownership": {
+    "state": "running",
+    "pre_claim_gate": "waiting_human",
+    "owner": "supervisor:1847345",
+    "worker_pid": 1848098,
+    "verified_worker_parent_start_and_operation": true,
+    "heartbeat_at": "2026-12-25T04:08:09-05:00",
+    "consumer_cron_active_and_entry_verified": true,
+    "competing_pc1_or_job_owners": [],
+    "other_financial_or_cua_worker_detected": false,
+    "native_fire_claim": false,
+    "sheet_writer_lock_held": false,
+    "pc1_lease_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "bounded_tailscale_ping": "timed_out_no_reply",
+    "ssh_or_ui_call_sent": false,
+    "accounts_surface_seen": false,
+    "authenticated_access_proven": false,
+    "new_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "financial_partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "exact_ids_reconciled_with_manifest_receipt_and_live_scope": true,
+    "new_h_ledger_entries_since_occurrence": 0,
+    "new_d_ledger_entries_since_occurrence": 0,
+    "accepted_layers_in_partial_receipt": ["funding", "invoices", "initial C/G/I/J"],
+    "frozen_tabs_parity_in_partial_receipt": true,
+    "fresh_sheet_read_in_probe": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "exact_origin_get_for_both": 200,
+    "initial_discord_429_cleared_on_bounded_sequential_read": true,
+    "final_delivery_id": null,
+    "final_receipt_present": false,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar o gate e o supervisor. Quando o PC1 estiver online e livre, inspecionar a mesma aba Accounts da Digital Trust no Chrome aprovado sem cliques nem digitação, exigindo BM, cabeçalho Outstanding balance, linha pendente conciliada em AX/pixels e ausência de desafio. Não repetir escritas nem avisos. Para encerrar a ocorrência, exigir conciliação e entrega validadas por verificador independente vinculado a este slot.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
