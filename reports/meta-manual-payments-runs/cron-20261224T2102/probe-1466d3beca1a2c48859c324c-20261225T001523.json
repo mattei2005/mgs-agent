@@ -1,0 +1,65 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T00:15:23.646496-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "discord_get_exact_actor_thread": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_live_snapshot_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_scope_matches_frozen": true
+  },
+  "ownership": {
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "supervisor_owner": "supervisor:1668837",
+    "worker_pid": 1669439,
+    "worker_bound_to_same_operation_and_mode": true,
+    "native_fire_claim": false,
+    "pc1_lease_file_present": false,
+    "sheet_writer_lock_held_at_check": false
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping_attempts_this_probe": 1,
+    "tailscale_ping_result": "timed out; no reply",
+    "ssh_attempted_this_probe": false,
+    "chrome_inspected": false,
+    "auth_ready": false,
+    "auth_challenge_observed": false
+  },
+  "workbook": {
+    "last_verified_live_get_at": "2026-12-25T00:06:26.812072-05:00",
+    "last_verified_live_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T000730.json",
+    "active_rows": 56,
+    "frozen_sheet_ids": [271321738, 554305337, 1293802358],
+    "fresh_get_in_this_probe": false,
+    "new_h_observations_in_ledger": 0,
+    "new_d_observations_in_ledger": 0
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "h_account_count": 39,
+    "d_event_count": 1,
+    "final_reconciliation": true,
+    "final_delivery": true
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_message_get_exact_origin": true,
+    "queue_final_delivery_id": null,
+    "exact_financial_recovery_mapped": false,
+    "exact_financial_acceptance_mapped": false
+  },
+  "next_step": "Supervisor preserves the existing gate and slot. Check PC1 reachability at the next eligible probe; do not touch Chrome unless the approved transport is live and ownership permits. Inspect the exact surface without input and return AUTH_READY only with positive evidence. Do not replay accepted writes or notices.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
