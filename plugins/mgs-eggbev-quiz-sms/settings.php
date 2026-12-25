@@ -2,11 +2,14 @@
 namespace MGS\EggbevSmsSettings;
 const STATE='/var/lib/php/session/mgs-eggbev-quiz-sms';
 const ARTICLE='https://eggbev.com/rec-us-cc-bankamericard-card/';
+const ARTICLE_ROUTER='https://card.eggbev.com/Check';
 const TRACK_PREFIX='https://eggbev.com/s.php?k=';
 const DEFAULT_DELAY=0;
 const MAX_DELAY=1440;
 function destination(string $url): string {
     $url=trim($url);
+    // A single owner-approved MGS Router path; do not allow the host as a wildcard.
+    if ($url===ARTICLE_ROUTER) return $url;
     if (strlen($url)>1000 || !preg_match('!\Ahttps://eggbev\.com/rec-[a-z0-9]+(?:-[a-z0-9]+)*/?(?:\?utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*(?:&utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*)*)?(?:\#[A-Za-z0-9_-]+)?\z!D',$url)) throw new \DomainException('invalid_url');
     return $url;
 }

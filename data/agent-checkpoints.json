@@ -13040,12 +13040,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-router-sms-1586053913532965015",
-      "next_step": "Validar instalação vigente; aceitar apenas a URL MGS exata no validador compartilhado, sem ampliar para outros links; aplicar pelo painel nativo e validar sem enviar SMS.",
+      "next_step": "Nenhuma ação necessária. Para eventual rollback, restaurar primeiro o campo de destino sem quebrar links já enfileirados ou enviados.",
       "objective": "Publicar /Check e usá-la apenas no SMS da Quiz Eggbev",
-      "source": "Discord:1586053913532965015; screenshots:1586053173225726256",
-      "state": "in_progress: rota criada revisão 44 (api 200); https 302 ao rec 200 com utms. código do sms aceita hoje apenas urls diretas eggbev.com/rec-*.",
+      "source": "Discord:1586053913532965015; plugins/mgs-eggbev-quiz-sms/README.md; data/infra-inventory.json; REPORT-INFRA:1586055751158202410",
+      "state": "completed_validated: router revisão 44 com um único acréscimo, /check https 302 ao rec http 200 com utms; campo salvo e relido em wordpress novo, atraso 0 e mensagem preservados; nenhum sms de teste. report-infra exato 1586055751158202410.",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-25T16:14:55+00:00"
+      "updated_at": "2026-12-25T16:19:42+00:00"
     },
     {
       "agent": "ares",
@@ -16751,5 +16751,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:14:55+00:00"
+  "updated_at": "2026-12-25T16:19:42+00:00"
 }

@@ -2375,6 +2375,23 @@
     },
     {
       "agent": "zeus",
+      "id": "zeus-eggbev-router-sms-1586053913532965015",
+      "request_message_id": "1586053913532965015",
+      "thread_id": "1586053173225726256",
+      "type": "scoped_router_and_quiz_sms_destination",
+      "source": "plugins/mgs-eggbev-quiz-sms/settings.php; plugins/mgs-eggbev-quiz-sms/README.md; tests/eggbev-sms-router-destination.php",
+      "route": "https://card.eggbev.com/Check",
+      "route_revision_at_validation": 44,
+      "destination": "https://eggbev.com/rec-us-cc-bank-of-america-unlimited-cash-rewards/",
+      "validator_sha256": "fc981384fbdf11fce3f7b3f753d092c5706c85a3245471faa1179169916db42c",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-router-sms-1586053913532965015/; Router snapshot /root/mgs-agent/backups/eggbev-router-sms-1586053913532965015/routes-rev-43.before.json. Restore the prior SMS field first, and keep recognition of the exact route while queued/sent links depend on it. Do not restore entire Router revision over concurrent edits.",
+      "status": "live_validated",
+      "report_infra_message_id": "1586055751158202410",
+      "report_infra_status": "sent_verified",
+      "validation": "Authenticated Router save and full config diff (one new route); public HTTPS 302 and final HTTP 200 with SMS UTMs. Native nonce/revision-protected WordPress save plus fresh independent readback and rendered URL. Message, zero delay, historical URLs, quiz and access unchanged; 9 unapproved URLs denied in isolation. No test SMS sent; no queue writes by this task."
+    },
+    {
+      "agent": "zeus",
       "host": "MatteiInc01",
       "id": "zeus-eggbev-wp2fa-nicolas-1585730009077915783",
       "type": "wordpress_individual_2fa_policy_exception",
