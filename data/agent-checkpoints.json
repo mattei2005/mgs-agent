@@ -15721,6 +15721,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1586146131446997146",
+      "next_step": "Nenhum saldo de criação, ativação da campanha ou cadastro. Reprovação do AD - 1 registrada; não fazer write adicional sem pedido.",
+      "objective": "Duplicar uma vez a campanha 152 da Yolokfx Conta 06 G003",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1586146131446997146/readback-receipt.json",
+      "state": "campanha 180 active com início 26/12 00:00 est, usd 300/dia e cost_cap usd 0.80; mesmos ids, qa com aceite e cadastro sb/gam confirmados. dois anúncios ativos; ad - 1 reprovado na meta, motivo específico não retornado.",
+      "thread_id": "1558127055282110526",
+      "updated_at": "2026-12-25T22:27:44+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -16811,5 +16821,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T22:17:12+00:00"
+  "updated_at": "2026-12-25T22:27:44+00:00"
 }

@@ -1190,6 +1190,23 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+      "status": "offline_admission_canary_validated_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/resume-safe-attempt15-pc1-admission.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/rollback-pc1-admission",
+      "pending_stage": "PC1 H/D, canonical Meta reconciliation, exact independent readback and delivery; no scheduler changes.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586147689593307188"
+    },
+    {
       "id": "autopush-index-lock-recovery-96532e7939c069b3be848550",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",

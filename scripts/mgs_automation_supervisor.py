@@ -321,6 +321,41 @@ def pc1_busy():
     return expiry>time.time()
 
 
+DEC25_PC1_KEY='5f87d9298eccedfd899dfa49'
+DEC25_PC1_SOURCE='native:zeus:2ee720363d7d:20261225T1402'
+DEC25_PC1_SLOT='2026-12-25T14:02:00-05:00'
+DEC25_PC1_HASH='acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974'
+# Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
+DEC25_PC1_PEER='100.85.69.58'
+
+
+def pc1_peer_explicitly_offline():
+    try:
+        result=subprocess.run(['tailscale','status','--json'],capture_output=True,text=True,timeout=5,check=True)
+        status=json.loads(result.stdout)
+        if status.get('BackendState')!='Running' or status['Self'].get('Online') is not True:return False
+        peers=[peer for peer in status['Peer'].values() if DEC25_PC1_PEER in peer.get('TailscaleIPs',[])]
+        return len(peers)==1 and peers[0].get('HostName','').casefold()=='pc1' and peers[0].get('Online') is False
+    except (OSError,ValueError,TypeError,KeyError,AttributeError,subprocess.SubprocessError):
+        return False  # Unknown transport is not positive evidence of an offline peer.
+
+
+def dec25_pc1_transport_only(row,mode,source,base):
+    if (mode,row['key'],row['source_key'])!=('resume_safe',DEC25_PC1_KEY,DEC25_PC1_SOURCE):return False
+    if row.get('needs_reconciliation') or 'pc1' not in (row.get('observation') or '').casefold():return False
+    if not re.search(r'offline|inacess[ií]vel',row['observation'],re.I):return False
+    checkpoint=base/'reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json'
+    if (source.get('resource'),source.get('stage'),source.get('scheduled_at'),source.get('contract_hash'),source.get('checkpoint'))!=(
+            'pc1','pc1_outstanding_balance_and_card_events',DEC25_PC1_SLOT,DEC25_PC1_HASH,str(checkpoint)):return False
+    try:progress=json.loads(checkpoint.read_text())
+    except (OSError,ValueError):return False
+    if not isinstance(progress,dict):return False
+    return ((progress.get('source_key'),progress.get('scheduled_at'),progress.get('state'))==
+            (DEC25_PC1_SOURCE,DEC25_PC1_SLOT,'waiting_resource_pc1_transport')
+            and bool(progress.get('pending_h_ids') or progress.get('pending_d_events'))
+            and pc1_peer_explicitly_offline())
+
+
 def process_ticks(pid):
     try:
         tail=Path('/proc',str(pid),'stat').read_text().rsplit(')',1)[1].split()
@@ -643,6 +678,10 @@ def run_worker(row,mode,base=BASE,timeout=900):
     env=dict(os.environ,HERMES_BACKGROUND_NOTIFICATIONS='off',HERMES_DISABLE_TOOL_PROGRESS='1',
              MGS_CONTINUITY_OPERATION_KEY=row['key'],GIT_OPTIONAL_LOCKS='0')
     prompt=build_prompt(row,mode,base)
+    if dec25_pc1_transport_only(row,mode,source,base):
+        # Scope/paused checks ran above; leave retries, checkpoint and the sole
+        # collector with the supervisor. An offline peer cannot prove a login gate.
+        return 'Pendente: PC1 offline no Tailscale; cooldown da fila preservado. Checkpoint H/D e entrega parcial preservados; sem abrir Chrome ou repetir coletas e escritas.'
     prompt+=f'\nLimite técnico desta rodada: {timeout} segundos de parede (não é budget financeiro). Trabalhe em lotes pequenos e reserve tempo para checkpoint durável, recibos e resposta antes do limite; não tente esgotar um backlog que não caiba nesta rodada. Preserve TODO o conjunto autorizado e registre os IDs/etapas faltantes para o próximo retry, sem refazer o que já foi validado. Em UI, salve o progresso de cada lote, sem esperar terminar toda a coleta para persistir.'
     root=Path(os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))/row['key'];root.mkdir(parents=True,exist_ok=True,mode=0o700)
     prefix=str(time.time_ns())

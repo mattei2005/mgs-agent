@@ -54,6 +54,66 @@ class SupervisorTests(unittest.TestCase):
         j=self.add(resource='pc1');self.run_drive(busy=False)
         self.assertEqual(len(self.calls),1);self.assertEqual(self.q.get(j['key'])['state'],'retry_scheduled')
 
+    def dec25_pc1_fixture(self):
+        m=self.m;base=Path(self.tmp.name)
+        cp=base/'reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json'
+        cp.parent.mkdir(parents=True)
+        cp.write_text(json.dumps(dict(source_key=m.DEC25_PC1_SOURCE,scheduled_at=m.DEC25_PC1_SLOT,
+                                      state='waiting_resource_pc1_transport',pending_h_ids=['fixture'])))
+        source=dict(kind='native',profile='zeus',job_id='2ee720363d7d',resource='pc1',
+                    stage='pc1_outstanding_balance_and_card_events',scheduled_at=m.DEC25_PC1_SLOT,
+                    contract_hash=m.DEC25_PC1_HASH,checkpoint=str(cp))
+        row=dict(key=m.DEC25_PC1_KEY,source_key=m.DEC25_PC1_SOURCE,source=json.dumps(source),
+                 observation='Pendente: PC1 offline no Tailscale.',needs_reconciliation=0)
+        return base,source,row
+
+    def test_dec25_explicit_offline_avoids_agent_after_native_guard(self):
+        base,_,row=self.dec25_pc1_fixture()
+        with patch.object(self.m,'build_prompt',return_value='validated') as guard, \
+             patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True), \
+             patch.object(self.m.subprocess,'Popen') as spawn:
+            result=self.m.run_worker(row,'resume_safe',base=base)
+        guard.assert_called_once_with(row,'resume_safe',base)
+        spawn.assert_not_called()
+        self.assertEqual(self.m.disposition(result),'waiting_resource')
+
+    def test_dec25_native_guard_still_blocks_before_offline_probe(self):
+        base,_,row=self.dec25_pc1_fixture()
+        with patch.object(self.m,'build_prompt',side_effect=self.m.ScopeBlocked), \
+             patch.object(self.m,'pc1_peer_explicitly_offline') as probe:
+            with self.assertRaises(self.m.ScopeBlocked):self.m.run_worker(row,'resume_safe',base=base)
+        probe.assert_not_called()
+
+    def test_dec25_offline_cannot_suppress_other_scopes_or_changed_phase(self):
+        base,source,row=self.dec25_pc1_fixture()
+        cases=[(row,'probe_only',source),(row,'verify_only',source),(row,'reconcile_first',source),
+               (dict(row,key='other'),'resume_safe',source),
+               (dict(row,needs_reconciliation=1),'resume_safe',source),
+               (dict(row,observation='Pendente: validação final.'),'resume_safe',source),
+               (row,'resume_safe',dict(source,contract_hash='changed'))]
+        with patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True) as probe:
+            for target,mode,metadata in cases:
+                with self.subTest(target=target['key'],mode=mode,metadata=metadata):
+                    self.assertFalse(self.m.dec25_pc1_transport_only(target,mode,metadata,base))
+        probe.assert_not_called()
+
+    def test_pc1_overlay_requires_exact_peer_positive_offline(self):
+        m=self.m
+        peer=dict(HostName='PC1',TailscaleIPs=[m.DEC25_PC1_PEER],Online=False)
+        healthy=dict(BackendState='Running',Self={'Online':True},Peer={'one':peer})
+        for blob,expected in [(healthy,True),(dict(healthy,Peer={}),False),
+                              (dict(healthy,Self={'Online':False}),False),
+                              (dict(healthy,Peer={'one':dict(peer,Online=True)}),False),
+                              (dict(healthy,Peer={'one':dict(peer,Online=None)}),False),
+                              (dict(healthy,Peer={'one':peer,'duplicate':peer}),False),
+                              (dict(healthy,Peer={'one':dict(peer,TailscaleIPs=['100.0.0.1'])}),False)]:
+            with self.subTest(blob=blob), patch.object(m.subprocess,'run') as cmd:
+                cmd.return_value.stdout=json.dumps(blob)
+                self.assertIs(m.pc1_peer_explicitly_offline(),expected)
+                cmd.assert_called_once_with(['tailscale','status','--json'],capture_output=True,text=True,timeout=5,check=True)
+        with patch.object(m.subprocess,'run',side_effect=m.subprocess.TimeoutExpired('tailscale',5)):
+            self.assertFalse(m.pc1_peer_explicitly_offline())
+
     def test_active_original_writer_prevents_duplicate(self):
         j=self.add();self.run_drive(active=True)
         self.assertFalse(self.calls);self.assertEqual(self.q.get(j['key'])['state'],'waiting_resource')
