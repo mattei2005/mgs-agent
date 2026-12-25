@@ -1,0 +1,71 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "origin_thread_id": "1563926766286803004",
+  "observed_at": "2026-12-25T18:19:59.547163-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "live_zeus_super_admin": "344196393512075265",
+    "discord_original_human_message_GETs": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "queue_baseline_job_live_job_and_partial_receipt_hash_match": true,
+    "live_workbook_contract_changes_from_slot_baseline": ["last_regroup_report"],
+    "mode": "active_tab_only",
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "state": "running",
+    "prior_gate": "waiting_human",
+    "owner": "supervisor:2756325",
+    "worker_pid": 2761353,
+    "worker_start_ticks_parent_profile_operation_and_probe_mode_verified": true,
+    "dispatcher_lock_pid": 2756325,
+    "native_fire_claim_present": false,
+    "other_related_claims": 0,
+    "writer_lock_observed": false,
+    "pc1_lease_present": false,
+    "consumer_cron_installed_and_current_dispatch_observed": true
+  },
+  "transport": {
+    "backend": "Running",
+    "local_peer_online": true,
+    "approved_pc1_peer_matches": 1,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "same_offline_state_as_prior_probe": true,
+    "fresh_ssh_or_gui_attempted": false,
+    "meta_surface_read": false,
+    "new_authentication_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "validated_prior_steps": ["regroup_funding", "refresh_september_invoices", "refresh_workbook_metrics"],
+    "partial_notice_exact_target_verified_by_discord_GET": "1585841798918447315",
+    "final_delivery_id": null,
+    "final_coverage_records": 0,
+    "same_slot_final_receipt_candidates": [],
+    "drive_and_sheets_get_verified": true,
+    "active_ids_exact": true,
+    "active_matches_20261225T1402_partial_authored_state": true,
+    "unchanged_frozen_gids": [271321738, 554305337, 1293802358],
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_h_exact_contract_set": true,
+    "pending_h_cells_unchanged": 39,
+    "pending_d_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_d_account_id": "1150399088163771",
+    "pending_d_events_match_partial_receipt_and_are_within_scope": true,
+    "pending_d_cells_unchanged": 1,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Mesmo supervisor: preservar o gate atual. Quando o PC1 estiver online e livre, inspecionar sem input a aba Accounts já aberta no Chrome aprovado. Só liberar o retry da ocorrência com prova positiva no mesmo alvo. Preservar as fases validadas e os dados mais novos; não refazer a coleta ou publicação já aceita.",
+  "effects": {
+    "local_evidence_only": true,
+    "queue_checkpoint_sheets_meta_discord_cron_infra_changed_by_probe": false
+  }
+}
