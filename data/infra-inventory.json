@@ -85199,8 +85199,12 @@
         "native_watcher_pid": 204363
       },
       "receipt": "/root/.hermes/shared/automation-continuity/runs/04d7c0fceed8aaec98d9a823/recovery-checkpoint.json",
-      "status": "waiting_native_verification",
-      "tests_passed": 389
+      "status": "native_push_and_delivery_validated_waiting_supervisor_close",
+      "tests_passed": 389,
+      "first_native_retry_commit": "d0d1f387cc09f5274911c04bf2bce7daefc90fe2",
+      "recovery_notice_commit": "8d71b9f2d1c594378e65dda57f94f309b41d6492",
+      "recovery_notice_get_verified": "1585898924324159489",
+      "report_infra_get_verified": "1585897338323337237"
     }
   ],
   "profile_skill_references": [
