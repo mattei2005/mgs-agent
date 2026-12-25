@@ -1,0 +1,76 @@
+{
+  "objective": "Atualização financeira Digital Trust 25/12 às 08h02 ET",
+  "state": "waiting_resource_pc1_transport",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "executor": "zeus",
+  "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T0802/financial-validation-partial.json",
+  "transport_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T0802/pc1-transport-retry.json",
+  "at": "2026-12-25T08:07:21.834417-05:00",
+  "retry_not_before": "2026-12-25T08:17:21.834417-05:00",
+  "pending_h_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_events": [
+    {
+      "account_id": "1150399088163771",
+      "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1547524853816263",
+      "name": "Growpowerhub-US-SHEIN-EN-05-G005",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1867022354284742",
+      "name": "Growpowerhub-US-SHEIN-EN-06-G006",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1414197490675732",
+      "name": "Mavroa-US-SHEIN-ES-02-G002",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ],
+  "next_step": "Retomar somente esta ocorrência pelo supervisor existente após backoff. Verificar conectividade, fila, claim e lease antes de inspecionar o Chrome aprovado. Sem Surface atual confirmada, não inferir login. Se o PC1 voltar, reconciliar antes o slot anterior e as evidências frescas, depois coletar somente H/D pendentes por ID, repetir a conciliação API final e validar a aba e a entrega exata. Nunca repetir funding, invoices ou publicação API inicial já validados, nem sobrescrever uma prova mais nova."
+}

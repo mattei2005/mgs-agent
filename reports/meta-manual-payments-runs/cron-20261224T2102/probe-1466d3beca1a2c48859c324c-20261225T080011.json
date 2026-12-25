@@ -1,0 +1,69 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "pc1_observed_at": "2026-12-25T08:00:11-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "verified_exact_human_discord_get_ids": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "current_zeus_whitelist_match": true,
+    "thread_id": "1563926766286803004",
+    "native_contract_hash_match": true,
+    "scope_mode": "active_tab_only",
+    "target_sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "balance_views_enabled": false,
+    "contract_delta_from_slot_snapshot": ["last_regroup_report"]
+  },
+  "ownership": {
+    "queue_state_during_probe": "running",
+    "retained_gate": "waiting_human",
+    "owner": "supervisor:2044982",
+    "worker_pid": 2045398,
+    "worker_start_ticks_parent_and_operation_matched": true,
+    "claim_until": "2026-12-25T08:18:10.900271-05:00",
+    "consumer_heartbeat_phase": "dispatching",
+    "consumer_cron_active": true,
+    "other_running_claims_for_job": 0,
+    "native_fire_claim_observed": false,
+    "sheet_writer_lock_held": false,
+    "pc1_lease_metadata_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_timeout_receipt": "pc1-transport-retry.json",
+    "attempted_further_ping_ssh_or_ui": false,
+    "authenticated_access_proven": false,
+    "new_auth_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "exact_pending_sets_reconciled_with_partial_receipt_and_active_contract": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "ledger_evidence_from_slot_or_later_h_count": 0,
+    "ledger_evidence_from_slot_or_later_d_count": 0,
+    "accepted_partial_layers": ["funding", "invoices", "initial C/G/I/J"],
+    "fresh_workbook_get_in_this_probe": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "partial_notice_id": "1585841798918447315",
+    "exact_origin_get_verified": true,
+    "coverage_receipts_same_slot": 0,
+    "final_delivery_id": null,
+    "local_final_receipt_present": false
+  },
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0,
+  "next_safe_probe": "Com o PC1 online e livre, inspecionar a mesma aba Accounts da Digital Trust no Chrome do Rodolfo sem cliques nem digitação. Preservar o gate até prova positiva de acesso. Não refazer camadas aceitas."
+}
