@@ -1,0 +1,69 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "checked_at": "2026-12-25T03:10:23-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "scope_authority_message_id": "1579207862499155989",
+    "exact_human_message_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_job_origin_contract_and_scope_match": true,
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "owner": "supervisor:1803429",
+    "worker_pid": 1804167,
+    "worker_start_ticks_parent_and_operation_environment_match": true,
+    "queue_state_during_probe": "running",
+    "claimed_from": "waiting_human",
+    "attempt": 34,
+    "heartbeat_at": "2026-12-25T03:08:11-05:00",
+    "consumer_cron_verified_active": true,
+    "native_fire_claim": false,
+    "sheet_writer_lock_held": false,
+    "pc1_lease_file_present": false,
+    "other_financial_or_cua_workers_detected": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "local_health_warnings": 0,
+    "route_interface": "tailscale0",
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping_exit": 1,
+    "tailscale_ping_result": "timed out; no reply",
+    "tcp_22_probe_exit": 124,
+    "tcp_22_probe_result": "timeout",
+    "chrome_target_inspected": false,
+    "authentication_ready_proven": false,
+    "authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "file": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_receipt_h_manifest_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_ledger_receipts_since_slot_for_pending_h": 0,
+    "new_ledger_receipts_since_slot_for_pending_d": 0,
+    "verified_partial_receipt": "financial-validation-partial.json",
+    "funding_invoice_and_initial_api_receipts_reconciled": true,
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "partial_notice_and_supervisor_notice_prior_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Manter a ocorrência e o gate com o supervisor. No próximo probe elegível, verificar o mesmo peer no Tailscale primeiro; não repetir SSH ou UI enquanto offline. Quando online e livre, fazer captura sem input no Chrome do Rodolfo e comprovar acesso à lista Accounts da Digital Trust sem desafio. Preservar IDs, escritas aceitas e avisos verificados; conciliação final e entrega ainda exigem verificação independente desta ocorrência.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
