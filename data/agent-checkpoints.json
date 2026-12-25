@@ -13070,12 +13070,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-sms-attribution-1586058432274767943",
-      "next_step": "Obter valor de placement ou autorização para omitir; confirmar campanha sem espaço s01c01g006 e prioridade dos valores g006-s/s01c01g006 no SMS. Aplicar somente semântica explicitamente aprovada, reler a única landing/rota e verificar query final sem duplicidade.",
-      "objective": "Definir e salvar UTMs da landing Sms da rota /Check sem duplicidade",
-      "source": "Discord:1586058432274767943; apps/mgs-router/routes.go; plugins/mgs-eggbev-quiz-sms/settings.php",
-      "state": "blocked_human_decision: url exata rejeitada por macro placement, com espaço adicional no início da campanha. teste isolado comprova que utms fixas duplicariam as utms padrão do rastreador. revisão 44 e destino vigente preservados.",
+      "next_step": "Nenhuma ação nesta etapa. Não reabrir atribuição ou mudar a precedência das UTMs sem pedido.",
+      "objective": "Tratar o erro ao salvar o destino da landing Sms",
+      "source": "Discord:1586058432274767943; Discord:1586060691746594929; docs/mgs-router-literal-destination-parameters.md",
+      "state": "closed_owner_saved: rodolfo salvou o destino sem placement na revisão 45 e informou que o deixou assim. a correção do campo router não altera a landing, as utms ou seu contrato de atribuição.",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-25T16:32:13+00:00"
+      "updated_at": "2026-12-25T16:48:42+00:00"
     },
     {
       "agent": "zeus",
@@ -14032,12 +14032,12 @@
     {
       "agent": "zeus",
       "id": "mgs-router-literal-url-1586059738913841213",
-      "next_step": "Testar save/readback e redirecionamento, preservar macros nativas e os dados existentes; promover somente após canário e backup.",
-      "objective": "Aceitar chaves e macros externas como parâmetros literais em URLs de destino do MGS Router",
-      "source": "Discord:1586059738913841213; apps/mgs-router/routes.go; checkpoint eggbev-sms-attribution-1586058432274767943",
-      "state": "in_progress: pedido autenticado; reproduzido bloqueio de placement={{placement}}; patch isolado previsto sem migrar urls existentes ou abrir restrições de destino https",
+      "next_step": "Nenhuma ação necessária. Se voltar o código, validar o parser anterior contra o estado atual sem sobrescrever destinos.",
+      "objective": "Aceitar parâmetros literais em URLs de destino no MGS Router",
+      "source": "Discord:1586059738913841213; Discord:1586060691746594929; docs/mgs-router-literal-destination-parameters.md; REPORT-INFRA:1586063153979203606",
+      "state": "completed_validated: 0.2.2 ativo, chromium editou e releu a url exata em fixture; 91 testes, race/vet, 33 head idênticos em 16 hosts, duas contas autenticadas. revisão 45 e destino escolhido por rodolfo preservados; nenhum envio ou alteração de atribuição.",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-25T16:35:33+00:00"
+      "updated_at": "2026-12-25T16:49:04+00:00"
     },
     {
       "agent": "zeus",
@@ -16781,5 +16781,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:38:13+00:00"
+  "updated_at": "2026-12-25T16:49:04+00:00"
 }

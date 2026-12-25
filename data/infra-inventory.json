@@ -2375,6 +2375,23 @@
     },
     {
       "agent": "zeus",
+      "id": "mgs-router-literal-url-1586059738913841213",
+      "request_message_id": "1586059738913841213",
+      "thread_id": "1586053173225726256",
+      "type": "mgs_router_application_literal_destination_query_release",
+      "source": "docs/mgs-router-literal-destination-parameters.md; apps/mgs-router/routes.go; apps/mgs-router/literal_url_test.go; mgs-router-operations/references/catalog-layout.md",
+      "runtime": "/opt/mgs-router/mgs-router",
+      "version": "0.2.2",
+      "sha256": "dcfeadf0aa87dd1f8bdda3b35f49b5de7914284381f0600e6dbf7f2947f228a9",
+      "release_receipt": "/root/.local/share/mgs-router-rollbacks/1586059738913841213/release.json",
+      "rollback": "Validate the previous binary in the private release backup against the current state before binary rollback; never restore route/catalog snapshots over user changes to make older parsing fit.",
+      "status": "live_validated",
+      "report_infra_message_id": "1586063153979203606",
+      "report_infra_status": "sent_verified",
+      "validation": "91 Go tests plus race/vet/build and Chromium edit/save/reload of the exact literal URL in a fixture. Public 0.2.2, 33 unchanged HEAD responses on 16 hosts, two accounts and unchanged protected state. Preserved owner revision 45 (446 routes, 944 destinations) and latest Sms URL. No URL edits, WordPress edits, click QA GETs or SMS sends."
+    },
+    {
+      "agent": "zeus",
       "id": "zeus-eggbev-router-sms-1586053913532965015",
       "request_message_id": "1586053913532965015",
       "thread_id": "1586053173225726256",
@@ -2390,7 +2407,9 @@
       "report_infra_status": "sent_verified",
       "attribution_followup": {
         "checkpoint": "eggbev-sms-attribution-1586058432274767943",
-        "status": "awaiting_owner_tracking_decision_no_runtime_change",
+        "status": "closed_owner_saved_current_destination_no_attribution_rule_change",
+        "owner_message_id": "1586060691746594929",
+        "owner_revision_at_release": 45,
         "skill": "mgs-router-operations/references/catalog-layout.md",
         "report_infra_message_id": "1586059004948521162",
         "report_infra_status": "sent_verified"
