@@ -1,0 +1,55 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "transport_observed_at": "2026-12-25T12:58:52-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "rodolfo_messages_GET_verified": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "rodolfo_still_authorized": true,
+    "native_job_enabled_and_contract_hash_matches": true,
+    "scope": "active_tab_only",
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "owner": "supervisor:2407617",
+    "worker_pid": 2420016,
+    "worker_start_ticks": "273029458",
+    "exact_worker_and_parent_match_claim": true,
+    "resolver_cron_present": true,
+    "previous_gate": "waiting_human",
+    "existing_gate_notice_GET_verified": "1585875703268905011",
+    "native_fire_claim_present": false,
+    "writer_flock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "peer_last_seen_unchanged_since_ssh_timeout": true,
+    "active_ping_or_ssh_retried": false,
+    "accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_receipt_status": "validated_partial_pc1_unavailable",
+    "partial_thread_message_GET_verified": "1585841798918447315",
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_checkpoint_receipt_and_live_scope": true,
+    "separate_0802_financial_receipt_is_partial": true,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Quando o PC1 voltar online e estiver livre, o supervisor deve inspecionar sem clicar ou digitar a aba Accounts já aberta no Chrome aprovado. Provar perfil, BM, cabeçalho Outstanding balance e linha pendente em AX e pixels antes de liberar o retry desta ocorrência. Sem prova positiva, preservar o gate anterior sem pedir login. Não repetir as escritas aceitas nem usar a rodada das 08h02 como substituta.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0}
+}
