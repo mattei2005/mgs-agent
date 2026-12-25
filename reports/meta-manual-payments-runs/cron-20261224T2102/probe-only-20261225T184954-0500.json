@@ -1,0 +1,150 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "recorded_at": "2026-12-25T18:49:54.505813-05:00",
+  "source": {
+    "authority_message_id": "1579207862499155989",
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "job_id": "2ee720363d7d",
+    "kind": "native",
+    "origin_thread_id": "1563926766286803004",
+    "profile": "zeus",
+    "resource": "pc1",
+    "scheduled_at": "2026-12-24T21:02:00-05:00",
+    "stage": "pc1_outstanding_balance_and_card_event",
+    "thread_id": "1563926766286803004",
+    "time_sensitive": false
+  },
+  "authority_discord_get_exact": {
+    "origin_pc1_request": "1563960055504838767",
+    "origin_schedule": "1563960345826037821",
+    "active_scope": "1575022093777637377",
+    "latest_scope_authority": "1579207862499155989",
+    "recovery_implementation": "1569193434189668453",
+    "human_author_id": "344196393512075265"
+  },
+  "ownership": {
+    "queue": {
+      "key": "1466d3beca1a2c48859c324c",
+      "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+      "state": "running",
+      "cause": "waiting_human",
+      "owner": "supervisor:2783970",
+      "lease_until": 1798243566.4569082,
+      "delivery_id": null,
+      "attempts": 111,
+      "failures": 0
+    },
+    "heartbeat": {
+      "at": 1798242191.6635056,
+      "phase": "dispatching",
+      "pid": 2783970
+    },
+    "worker_pid": 2812130,
+    "worker_matches_claim": true,
+    "live_job_contract_hash_matches": true,
+    "native_fire_claim_present": false,
+    "pc1_lease_active_at_preflight": false,
+    "finance_writer_lock_held_at_preflight": false
+  },
+  "preserved_evidence": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "original_partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "accepted_steps": {
+      "regroup_funding": {
+        "status": "regroup_validated",
+        "receipt_exists": true
+      },
+      "refresh_september_invoices": {
+        "status": "september_invoices_updated_validated",
+        "receipt_exists": true
+      },
+      "refresh_workbook": {
+        "status": "updated_metrics_pending_card_history",
+        "receipt_exists": true
+      }
+    },
+    "newer_partial_source": "native:zeus:2ee720363d7d:20261225T1402",
+    "partial_notice_verified_by_get": "1585841798918447315",
+    "final_report_verified": false
+  },
+  "transport": {
+    "at": "2026-12-25T18:47:39.842582-05:00",
+    "backend": "Running",
+    "vps_online": true,
+    "matched_approved_pc1_peers": 1,
+    "pc1_online": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "not_repeating_timed_out_ping": true,
+    "ssh_cua_started": false,
+    "meta_auth_ready": false,
+    "new_meta_challenge_observed": null
+  },
+  "readback": {
+    "sheets_and_drive_verified_canonical_sa": true,
+    "sheet_id": 794137639,
+    "exact_active_ids": true,
+    "h_unchanged_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "d_unchanged_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "untargeted_tabs_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "active_same_as_latest_partial": true
+  },
+  "next_step": "When the approved PC1 peer is online and free, inspect the already-open approved Chrome window for the exact Digital Trust Accounts scope without any input. Preserve the previous authentication gate unless access is positively observed. Existing supervisor is sole owner. Later phases: H/D evidence, final API reconciliation, final spreadsheet readback and canonical delivery verification. Do not repeat accepted work.",
+  "effects": {
+    "local_evidence_only": true,
+    "queue_checkpoint_lease_sheet_meta_discord_cron_modified": false
+  },
+  "result": "pending_pc1_offline_auth_unverified"
+}
