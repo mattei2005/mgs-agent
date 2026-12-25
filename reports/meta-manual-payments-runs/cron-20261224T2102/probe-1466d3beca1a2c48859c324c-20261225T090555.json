@@ -1,0 +1,56 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T09:05:55-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "discord_get_verified_rodolfo": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "discord_guild_and_threads_verified": true,
+    "enabled_native_job_hash_matches": true,
+    "recurring_scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:2101519",
+    "worker_pid": 2101711,
+    "worker_prompt_operation_and_mode_match": true,
+    "owner_heartbeat_and_existing_cron_verified": true,
+    "claimed_from": "waiting_human",
+    "native_fire_claim_active": false,
+    "writer_lock_held_observed": false,
+    "desktop_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "tailscale_local_online": true,
+    "peer_matches_approved_pc1_target": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "preceding_timeout_evidence": "../cron-20261225T0802/probe-only-20261225T0858-0500.json",
+    "ping_and_ssh_not_repeated_after_unchanged_offline_status": true,
+    "browser_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "input_actions": 0
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "pending_ids_within_live_contract": true,
+    "same_slot_partial_validation": "financial-validation-partial.json",
+    "same_slot_partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "later_slot_still_partial_with_same_h_set": true,
+    "prior_partial_notice_id_discord_get_verified": "1585875703268905011",
+    "final_delivery_id": null,
+    "pending_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Supervisor mantém a mesma ocorrência e o gate anterior. Após o backoff, conferir disponibilidade do peer; quando acessível e livre, ler sem input a aba Accounts da Digital Trust no Chrome autorizado. Buscar prova fresca da BM, Outstanding balance e linha pendente por AX e pixels, sem repetir publicações aceitas.",
+  "mutations": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infra": 0}
+}
