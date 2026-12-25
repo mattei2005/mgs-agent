@@ -1,0 +1,63 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T14:45:20-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "origin_messages_get_verified": ["1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "recovery_approval_get_verified": "1569193434189668453",
+    "native_contract_hash_matches_live_job_queue_and_partial_receipt": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282"
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_cause_observed": "waiting_human",
+    "supervisor_owner": "supervisor:2503817",
+    "supervisor_heartbeat_phase_observed": "dispatching",
+    "existing_consumer_schedule_verified": true,
+    "worker_pid": 2510122,
+    "worker_parent_and_start_ticks_match": true,
+    "worker_operation_and_mode_match": true,
+    "native_fire_claim_observed": false,
+    "writer_flock_holder_observed": false,
+    "pc1_lease_active_observed": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "pc1_peer_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "fresh_overlay_probe_outcome": "one 5s Tailscale ping timed out with no reply",
+    "latest_native_transport_receipt": "../cron-20261225T1402/pc1-transport-retry.json",
+    "latest_native_transport_observed_at": "2026-12-25T14:06:10.737811-05:00",
+    "latest_native_transport_outcome": "SSH timed out before window discovery",
+    "new_ssh_attempted": false,
+    "approved_accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "underlying_pc1_disconnect_cause_verified": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_get_verified": "1585841798918447315",
+    "pending_sets_within_live_scope": true,
+    "pending_h_set_matches_partial_receipt": true,
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "later_slots_still_partial": ["2026-12-25T08:02:00-05:00", "2026-12-25T14:02:00-05:00"],
+    "final_financial_receipt_present": false,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar o gate anterior. Não repetir SSH enquanto o peer estiver offline. Quando o PC1 estiver online e livre, revalidar ownership e inspecionar sem input a aba Accounts já aberta no Chrome aprovado: perfil, rota, BM, cabeçalho Outstanding balance e pelo menos uma linha pendente em AX e pixels. Não pedir novo login sem desafio comprovado, não repetir escritas aceitas e não substituir a ocorrência por um slot posterior.",
+  "mutations_by_probe": {"local_evidence_only": true, "queue": 0, "checkpoint": 0, "sheet": 0, "meta": 0, "discord": 0, "cron": 0, "infra": 0}
+}
