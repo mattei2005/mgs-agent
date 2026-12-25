@@ -1,0 +1,132 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "origin_thread_id": "1563926766286803004",
+  "observed_at": "2026-12-25T18:05:57.605053-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "role": "Rodolfo Mattei / Super Admin, current Zeus whitelist",
+    "discord_original_human_message_GETs": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "queue_original_live_and_partial_hash_match": true,
+    "job_origin_and_scope_core_match": true,
+    "mode": "active_tab_only",
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "observed_at": "2026-12-25T18:05:18.912586-05:00",
+    "state": "running",
+    "prior_gate": "waiting_human",
+    "owner": "supervisor:2744985",
+    "worker_pid": 2745174,
+    "oneshot_session_process_and_probe_mode_verified": true,
+    "other_related_claims": 0,
+    "native_fire_claim_present": false,
+    "consumer_cron_active": true
+  },
+  "transport": {
+    "at": "2026-12-25T18:05:57.605053-05:00",
+    "backend": "Running",
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "pc1_lease_busy": false,
+    "dispatcher_lock_pids": [
+      2744985
+    ],
+    "writer_lock_pids": [],
+    "approved_peer_binding_match": true,
+    "ssh_or_gui_attempted": false,
+    "reason": "Peer aprovado permanece offline com LastSeen inalterado; ping anterior da mesma ocorrência expirou. Nenhuma sessão nova foi aberta.",
+    "meta_surface_read": false,
+    "new_authentication_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "validated_prior_steps": [
+      "regroup_funding",
+      "refresh_september_invoices",
+      "refresh_workbook_metrics"
+    ],
+    "partial_notice_exact_target_verified_by_discord_GET": "1585841798918447315",
+    "final_delivery_id": null,
+    "final_coverage_records": 0,
+    "same_slot_final_receipt_candidates": [],
+    "pending_H_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "pending_D_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "drive_and_sheets_get_verified": true,
+    "active_scope_exact": true,
+    "active_matches_20261225T1402_partial": true,
+    "unchanged_frozen_gids": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "pending_H_cells_unchanged": 39,
+    "pending_D_cells_unchanged": 1,
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Mesmo supervisor: preservar o gate atual. Com PC1 online e livre, inspecionar a aba Accounts já aberta no Chrome aprovado, sem input. Exigir prova positiva no alvo exato antes de autorizar o retry; não repetir fases validadas ou sobrescrever os writes da rodada posterior.",
+  "effects": {
+    "local_evidence_only": true,
+    "queue_checkpoint_sheets_meta_discord_cron_infra_changed": false
+  }
+}
