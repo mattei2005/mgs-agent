@@ -1,0 +1,91 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "discord_get_at": "2026-12-25T09:47:57.098773-05:00",
+    "actor_discord_id": "344196393512075265",
+    "guild_id": "1185714635991679006",
+    "origin_thread_id": "1563926766286803004",
+    "origin_message_ids_verified": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "recovery_thread_id": "1569185140502954077",
+    "recovery_message_id_verified": "1569193434189668453",
+    "zeus_allowlist_verified": true,
+    "registry_decision": "finance-meta-account-scope-active56-1579207862499155989",
+    "native_enabled_slot_and_hash_verified": true,
+    "native_next_scheduled_at": "2026-12-25T14:02:00-05:00",
+    "active_tab_only": true,
+    "balance_views_enabled": false,
+    "payments_authorized": false
+  },
+  "ownership": {
+    "observed_at": "2026-12-25T09:48:24-05:00",
+    "queue_state": "running",
+    "inherited_gate": "waiting_human",
+    "supervisor_owner": "supervisor:2137412",
+    "worker_pid": 2142246,
+    "worker_start_ticks": 271886143,
+    "worker_parent_exact_operation_and_probe_mode_verified": true,
+    "consumer_schedule": "2-57/5 * * * *",
+    "dispatcher_flock_and_heartbeat_observed": true,
+    "native_fire_claim_active": false,
+    "finance_writer_flock_observed": false,
+    "pc1_desktop_lease_file_present": false,
+    "predecessor": {"source_key": "native:zeus:2ee720363d7d:20261224T2102", "state": "waiting_human"},
+    "independent_completion_coverage": false
+  },
+  "pc1": {
+    "observed_at": "2026-12-25T09:48:24-05:00",
+    "tailscale_local_running_online": true,
+    "matching_peer_count": 1,
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "last_seen_unchanged": true,
+    "prior_transport_timeout_receipt": "pc1-transport-retry.json",
+    "ssh_or_gui_repeated": false,
+    "approved_chrome_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "diagnosis": "Peer do PC1 segue offline no Tailscale; sem sinal de recuperação para repetir SSH ou inspecionar o Chrome. A causa no Windows e o estado atual de autenticação da Meta não são observáveis. Preservar o gate anterior sem pedir novo login por inferência."
+  },
+  "workbook": {
+    "verified_at": "2026-12-25T09:48:02.552802-05:00",
+    "canonical_sa_drive_and_sheets_http_200": true,
+    "active_sheet_id": 794137639,
+    "active_account_count": 56,
+    "active_ids_exact_and_authored_grid_equal_to_validated_partial": true,
+    "frozen_tab_ids_with_full_authored_parity": [271321738, 554305337, 1293802358],
+    "archived_count": 146,
+    "archived_ids_exact": true,
+    "pending_cells_equal": true,
+    "newer_ledger_proofs": {"H": [], "D": []},
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "original_receipts_sha256_unchanged": {
+      "funding": "953aeb639089aaf8b6a2e7ea1e400beb376ffd42741182c8bb0a9442afaa5a02",
+      "invoices": "dcae0f49daeed05fa127a2122039a51650e2116627ac400859a64714d93428db",
+      "metrics": "b99317820d6a8ee7974781ceedc8be5e37ee01749fb17aac219a305f7408e7b7"
+    }
+  },
+  "delivery": {
+    "partial_notice_message_id": "1586007529253642313",
+    "partial_notice_exact_get_verified": true,
+    "final_delivery_id": null,
+    "final_delivery_verified": false
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "h_ids_json_pointer": "/pending_h_ids",
+    "h_count": 39,
+    "d_events_json_pointer": "/pending_d_events",
+    "d_event_count": 4,
+    "sets_reconciled_with_partial_receipt_and_active_contract": true,
+    "remaining": ["pc1_outstanding_balance_and_card_events", "final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Manter a ocorrência no mesmo supervisor. Após sinal de conectividade, respeitar cooldown e lease, conferir a sessão aprovada e ler sem input a superfície Accounts da BM exata. Sem prova atual de acesso, não liberar o retry de negócio. Não repetir etapas validadas nem reenviar aviso parcial.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0, "local_diagnostic_receipts": 1}
+}
