@@ -1,0 +1,114 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T01:01:24.196938-05:00",
+  "result": "pc1_offline_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "discord_get_exact_actor_thread": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1570815017794674749"
+    ],
+    "h_scope_reply_context_get": "1570814427081736268",
+    "native_live_snapshot_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_scope_matches_frozen": true
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:1689332",
+    "worker_pid": 1700693,
+    "worker_bound_to_same_operation_and_mode": true,
+    "native_fire_claim": false,
+    "pc1_lease_active": false,
+    "sheet_writer_lock_held": false,
+    "heartbeat_pid_matches": true
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping_result": "timed out; no reply (one bounded attempt this turn)",
+    "tcp_22_result": "not reachable (one bounded attempt this turn)",
+    "ssh_session_attempted": false,
+    "chrome_inspected": false,
+    "auth_ready": false,
+    "auth_challenge_observed": false
+  },
+  "workbook": {
+    "fresh_get_in_this_probe": false,
+    "prior_partial_receipt": "financial-validation-partial.json",
+    "new_h_ids_in_ledger": [],
+    "new_d_ids_in_ledger": []
+  },
+  "pending": {
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "final_reconciliation": true,
+    "final_delivery": true
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_get_exact_origin": true,
+    "queue_final_delivery_id": null,
+    "exact_financial_recovery_mapped": false,
+    "exact_financial_acceptance_mapped": false
+  },
+  "next_step": "Preservar o gate. Na próxima sonda elegível, conferir PC1 e inspecionar sem input o Chrome na rota Accounts/BM do contrato. Exigir prova positiva antes de liberar retry e vínculo ao verificador independente antes de fechar. Não repetir etapas aceitas nem avisos.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
