@@ -1,0 +1,73 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T02:20:51.332810-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "scope_authority_message_id": "1579207862499155989",
+    "prior_original_human_and_notice_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "live_zeus_owner_allowlisted": true,
+    "live_native_origin_enabled_scheduled_and_queue_occurrence_match": true,
+    "native_and_queue_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "only_workbook_contract_delta_since_slot_preflight": ["last_regroup_report"],
+    "regroup_report_delta_matches_slot_receipt": true,
+    "fresh_discord_get_in_this_probe": false
+  },
+  "ownership": {
+    "queue_state_at_read": "running",
+    "previous_gate": "waiting_human",
+    "supervisor": "supervisor:1768559",
+    "worker_pid": 1768758,
+    "worker_receipt_start_ticks_parent_and_operation_environment_match_claim": true,
+    "claim_expires_at": "2026-12-25T02:38:10.899334-05:00",
+    "consumer_scheduler_active": true,
+    "native_fire_claim_present": false,
+    "other_relevant_owned_claims": [],
+    "other_pc1_or_financial_workers": [],
+    "sheet_writer_lock_held": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "local_tailscale_running": true,
+    "local_online": true,
+    "local_health_warnings": 0,
+    "route_device": "tailscale0",
+    "peer_matches_canonical_pc1": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_ssh_tcp_timeout_receipt": "pc1-transport-retry.json",
+    "additional_ssh_or_ui_call_sent": false,
+    "authentication_ready_proven": false,
+    "current_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_receipt_manifest_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "fresh_pending_ledger_ids_since_slot": {"H": [], "D": []},
+    "funding_invoice_metrics_readback_receipts_reconciled": true,
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "supervisor_notice_still_marked_verified": true,
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar a mesma ocorrência, sem liberar o gate. Quando o PC1 estiver online e livre, inspecionar sem input o mesmo Chrome do Rodolfo e confirmar que a lista Accounts da Digital Trust abre sem desafio. Não repetir escritas aceitas nem reenviar avisos. Conciliação final e entrega exigem verificação independente desta ocorrência.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
