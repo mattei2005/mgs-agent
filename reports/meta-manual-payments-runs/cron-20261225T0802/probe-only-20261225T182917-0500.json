@@ -1,0 +1,92 @@
+{
+  "recorded_at": "2026-12-25T18:29:17-05:00",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "authority": {
+    "original_and_scope_messages_exact_discord_get": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989"
+    ],
+    "implementation_message_exact_discord_get": "1569193434189668453",
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "live_zeus_super_admin": true,
+    "live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "changed_contract_keys_since_slot": [
+      "last_regroup_report"
+    ],
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "checked_at": "2026-12-25T18:28:35-05:00",
+    "queue_state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:2764365",
+    "heartbeat_at": "2026-12-25T18:23:12.178959-05:00",
+    "dispatcher_lock_verified": true,
+    "consumer_cron_verified": true,
+    "worker_pid": 2767340,
+    "worker_operation_and_mode_verified": true,
+    "native_fire_claim_present": false,
+    "other_pc1_or_job_claims": [],
+    "collector_or_writer_processes": [],
+    "pc1_lease_file_present": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_h_exact_contract_set": true,
+    "pending_d_count": 4,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_d_within_authorized_set": true,
+    "partial_notice_exact_get_verified_id": "1586007529253642313",
+    "final_delivery_id": null,
+    "coverage": [],
+    "final_receipt_candidates": [],
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ],
+    "drive_get_http": 200,
+    "sheets_get_http": 200,
+    "active_ids_match": true,
+    "active_ids_count": 56,
+    "archived_ids_match": true,
+    "morning_partial_equals_afternoon_baseline": true,
+    "live_active_equals_afternoon_partial": true,
+    "all_non_target_tabs_authored_parity": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "pending_h_cells_preserve_afternoon": 39,
+    "pending_d_cells_preserve_afternoon": 4
+  },
+  "transport": {
+    "checked_at": "2026-12-25T18:28:38-05:00",
+    "backend": "Running",
+    "local_online": true,
+    "approved_peer_matches": 1,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping": {
+      "count": 1,
+      "timeout_seconds": 5,
+      "exit_code": 1,
+      "outcome": "no_reply"
+    },
+    "ssh_or_ui_attempted": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "result": "pending_pc1_offline_auth_unverified",
+  "next_safe_step": "Preservar o gate e o checkpoint originais. Quando o PC1 voltar e não houver disputa de lease/claim, conferir sem input o Chrome aprovado na rota Accounts da mesma BM. Só prova positiva específica libera o próximo retry do supervisor.",
+  "writes_by_probe": "local_evidence_only"
+}
