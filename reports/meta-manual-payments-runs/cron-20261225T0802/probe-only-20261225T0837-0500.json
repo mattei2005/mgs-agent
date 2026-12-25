@@ -1,0 +1,15 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authorized_source": {"thread_id":"1563926766286803004","author_id":"344196393512075265","recurrence_message_id":"1563960345826037821","active_only_message_id":"1575022093777637377","latest_scope_message_id":"1579207862499155989","source_and_live_job_verified":true},
+  "supervisor": {"owner":"supervisor:2069738","state_at_probe":"running","inherited_cause":"waiting_human","process_and_outer_flock_observed":true,"native_fire_claim_present":false,"finance_writer_lock_held":false,"pc1_lease_file_present":false,"previous_observation_classifies_as_waiting_human_despite_disclaiming_a_new_challenge":true,"queue_changed_by_probe":false},
+  "pc1": {"observed_at":"2026-12-25T08:37:37.377829-05:00","tailscale_local_running_online":true,"tailscale_peer_online":false,"tailscale_peer_last_seen_utc":"2026-12-24T20:20:00.1Z","tailscale_ping":"timeout","tcp_22":"timeout","browser_surface_read":false,"meta_challenge_observed":false,"auth_ready":false},
+  "workbook": {"verified_at":"2026-12-25T08:37:30.768065-05:00","active_sheet_id":794137639,"active_account_ids_exact":true,"active_count":56,"matches_partial_readback_exactly":true,"frozen_sheet_ids_exactly_equal_to_original":[271321738,554305337,1293802358]},
+  "delivery": {"partial_notice_message_id":"1586007529253642313","partial_notice_get_verified":true,"final_delivery_verified":false},
+  "remaining": {"exact_scope_checkpoint":"checkpoint-partial.json","h_ids_field":"pending_h_ids","d_events_field":"pending_d_events","h_count":39,"d_event_count":4,"final_api_reconciliation":true,"final_workbook_and_delivery_readback":true},
+  "next_safe_step": "Existing supervisor retains the same operation and its gate. Recheck the PC1 transport after the persisted wait; no readmission without fresh proof on the exact approved Chrome/Meta surface. Reconcile the prior occurrence and existing receipts before collecting missing H/D. No replay of funding, invoices, initial metrics or partial notice.",
+  "business_writes": 0,
+  "discord_posts": 0
+}
