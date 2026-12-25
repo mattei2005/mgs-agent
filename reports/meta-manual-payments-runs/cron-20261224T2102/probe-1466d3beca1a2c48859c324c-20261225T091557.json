@@ -1,0 +1,59 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T09:15:57-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "discord_get_exact_rodolfo_messages": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "threads_and_guild_match": true,
+    "rodolfo_in_zeus_allowlist": true,
+    "native_job_enabled_and_contract_hash_matches": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "frozen_views_enabled": false
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "claimed_from": "waiting_human",
+    "supervisor_owner": "supervisor:2110478",
+    "matching_child_probe_pid": 2110915,
+    "existing_cron_and_supervisor_heartbeat_verified": true,
+    "native_fire_claim_active": false,
+    "writer_lock_held_observed": false,
+    "desktop_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "tailscale_local_online": true,
+    "peer_matches_approved_wrapper_target": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "recent_ping_and_tcp_timeout_reference": "../cron-20261225T0802/probe-only-20261225T0908-0500.json",
+    "ping_and_ssh_repeated": false,
+    "browser_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false,
+    "input_actions": 0
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_validation": "financial-validation-partial.json",
+    "partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "pending_ids_match_partial_receipt_and_remain_in_live_contract": true,
+    "later_slot_h_set_still_pending": true,
+    "partial_notice_get_verified": "1585875703268905011",
+    "final_delivery_id": null,
+    "exact_source_completion_coverage": false,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "O supervisor preserva o gate anterior. Quando o PC1 estiver acessível e livre, inspecionar sem input apenas o Chrome aprovado e a aba Accounts da Digital Trust, verificando ainda perfil, BM, Outstanding balance e linha pendente em AX e pixels. Não repetir writes aceitos nem usar prova de outro slot como fechamento.",
+  "mutations": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infra": 0}
+}
