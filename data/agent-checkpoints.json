@@ -13038,6 +13038,16 @@
       "updated_at": "2026-11-16T01:30:11+00:00"
     },
     {
+      "agent": "zeus",
+      "id": "eggbev-router-sms-1586053913532965015",
+      "next_step": "Validar instalação vigente; aceitar apenas a URL MGS exata no validador compartilhado, sem ampliar para outros links; aplicar pelo painel nativo e validar sem enviar SMS.",
+      "objective": "Publicar /Check e usá-la apenas no SMS da Quiz Eggbev",
+      "source": "Discord:1586053913532965015; screenshots:1586053173225726256",
+      "state": "in_progress: rota criada revisão 44 (api 200); https 302 ao rec 200 com utms. código do sms aceita hoje apenas urls diretas eggbev.com/rec-*.",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-25T16:14:55+00:00"
+    },
+    {
       "agent": "ares",
       "id": "eggbev-skill-route-cron-governance-20260831",
       "next_step": "Use current cron inventory and route map; no unresolved schedule decision remains in this checkpoint.",
@@ -16741,5 +16751,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T14:51:26+00:00"
+  "updated_at": "2026-12-25T16:14:55+00:00"
 }
