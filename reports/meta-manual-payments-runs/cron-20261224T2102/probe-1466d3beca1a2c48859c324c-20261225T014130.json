@@ -1,0 +1,73 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T01:41:30.869370-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "verified_exact_human_message_gets": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749"],
+    "thread_id": "1563926766286803004",
+    "live_native_job_and_occurrence_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "pending_targets_match_live_scope": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:1733383",
+    "worker_pid": 1734112,
+    "exact_probe_worker_count": 1,
+    "worker_parent_start_ticks_and_environment_match": true,
+    "previous_queue_state": "waiting_human",
+    "heartbeat_at": "2026-12-25T01:38:11.016649-05:00",
+    "claim_expires_at": "2026-12-25T01:58:11.022026-05:00",
+    "consumer_cron_fields": ["2-57/5", "*", "*", "*", "*"],
+    "consumer_scheduler_active": true,
+    "native_fire_claim": false,
+    "other_claim_count": 0,
+    "sheet_writer_lock_held": false,
+    "other_pc1_or_financial_workers": [],
+    "pc1_lease_active": false
+  },
+  "transport": {
+    "observed_at": "2026-12-25T01:40:41-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "local_health_warning_count": 0,
+    "route_device": "tailscale0",
+    "peer_matches_canonical_pc1_endpoint": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_timeout_receipt": "probe-1466d3beca1a2c48859c324c-20261225T011044.json",
+    "additional_ping_tcp_ssh_or_ui_call_sent": false,
+    "authentication_ready_proven": false,
+    "current_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_receipt_and_h_manifest": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_h_receipts_in_ledger_since_slot": [],
+    "new_d_receipts_in_ledger_since_slot": [],
+    "funding_invoice_api_partial_receipts_reconciled": true,
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_verified_by_exact_origin_get": true,
+    "supervisor_notice_get_recovered_after_http_429": true,
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar o checkpoint e o gate na fila existente sob o supervisor. Quando o PC1 responder e não estiver ocupado, inspecionar sem input o Chrome de Rodolfo e comprovar acesso à lista Accounts da BM autorizada sem desafio antes de liberar o próximo retry. Não repetir escritas aceitas nem reenviar avisos. Conciliação final e entrega ainda exigem validação independente desta ocorrência.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
