@@ -1,0 +1,56 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "mode": "probe_only",
+  "observed_et": "2026-12-25T08:45:02-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "authority": {
+    "discord_get_verified_rodolfo": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "discord_guild_and_threads_verified": true,
+    "live_native_job_contract_hash_match": true,
+    "enabled": true,
+    "destination_sheet_id": 794137639,
+    "recurring_scope": "active_tab_only"
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:2083142",
+    "supervisor_worker_pid": 2083564,
+    "same_request_claim_verified": true,
+    "supervisor_heartbeat_and_existing_cron_verified": true,
+    "active_native_fire_claim": false,
+    "writer_lock_held_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "bounded_tailscale_ping_replied": false,
+    "bounded_tailscale_ping_exit_code": 1,
+    "ssh_repeated": false,
+    "browser_inspected": false,
+    "auth_state": "unverified_no_live_surface",
+    "auth_gate_released": false,
+    "input_actions": 0
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_h_ids_source": "checkpoint-partial.json:pending_h_ids",
+    "pending_d_events_source": "checkpoint-partial.json:pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "pending_h_ids_match_live_contract": true,
+    "publication_readback_receipt": "financial-validation-partial.json",
+    "publication_readback_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "following_slot": "2026-12-25T08:02:00-05:00",
+    "following_slot_partial_same_h_set": true,
+    "prior_partial_notice_id_exact_discord_get_verified": "1585875703268905011",
+    "validated_final_delivery_id": null,
+    "pending_after_pc1": ["final_api_reconciliation", "workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_probe": "Check PC1 presence first. Do not repeat SSH while the peer remains offline. Once it is reachable and free, inspect the same Digital Trust Accounts tab in Rodolfo's Chrome without input. Require positive BM, Outstanding balance and pending row proof before releasing the auth gate. Supervisor owns continuation; do not replay accepted layers or use a later slot as this slot's delivery.",
+  "mutations": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infra": 0}
+}

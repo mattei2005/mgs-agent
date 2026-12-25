@@ -1,0 +1,74 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authority_readback": {
+    "author_id": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "recurrence_message_id": "1563960345826037821",
+    "active_only_message_id": "1575022093777637377",
+    "scope_message_id": "1579207862499155989",
+    "recovery_message_id": "1569193434189668453",
+    "recovery_thread_id": "1569185140502954077",
+    "discord_GET_and_native_job_hash_verified": true,
+    "live_job_enabled": true,
+    "archived_balance_views_enabled": false
+  },
+  "ownership_readback": {
+    "supervisor_owner": "supervisor:2083142",
+    "worker_pid": 2087016,
+    "same_operation_oneshot_verified": true,
+    "consumer_heartbeat_pid_matches": true,
+    "outer_flock_observed": true,
+    "queue_state_at_probe": "running",
+    "inherited_cause": "waiting_human",
+    "original_due": "2026-12-25T08:43:12.704850-05:00",
+    "native_fire_claim": false,
+    "finance_writer_lock_at_preflight": "free",
+    "pc1_lease_at_preflight": "no_active_lease",
+    "queue_changed_by_probe": false
+  },
+  "pc1": {
+    "observed_at": "2026-12-25T08:47:36.169839-05:00",
+    "tailscale_local_running_online": true,
+    "tailscale_peer_online": false,
+    "tailscale_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "tailscale_ping": "timeout",
+    "tcp_22": "timeout",
+    "browser_surface_read": false,
+    "meta_challenge_observed": false,
+    "auth_ready": false
+  },
+  "workbook": {
+    "verified_at": "2026-12-25T08:47:46.244555-05:00",
+    "drive_and_sheets_http": 200,
+    "active_sheet_id": 794137639,
+    "active_count": 56,
+    "active_account_ids_exact": true,
+    "matches_partial_readback_including_authored_values_formulas_notes_formats": true,
+    "frozen_sheet_ids_equal_to_original": [271321738, 554305337, 1293802358],
+    "sheet_set_exact": true
+  },
+  "delivery": {
+    "partial_notice_message_id": "1586007529253642313",
+    "partial_notice_get_verified": true,
+    "queue_delivery_id_at_probe": null,
+    "final_delivery_verified": false
+  },
+  "remaining": {
+    "exact_scope_checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "h_ids_field": "pending_h_ids",
+    "d_events_field": "pending_d_events",
+    "h_count": 39,
+    "d_event_count": 4,
+    "checkpoint_ids_still_within_exact_live_contract": true,
+    "final_api_reconciliation": true,
+    "final_workbook_and_delivery_readback": true
+  },
+  "next_safe_step": "Preservar o mesmo claim e gate sob o supervisor. Após o backoff dele, verificar transporte e, se disponível e sem outro owner, somente a superfície Meta já aberta no Chrome aprovado. Não inferir autenticação ou solicitar passkey sem prova visível. Antes de coletar os IDs pendentes, reconciliar a ocorrência anterior e evidências mais novas. Não repetir funding, invoices, métricas iniciais ou aviso aceito.",
+  "business_writes": 0,
+  "discord_posts": 0
+}
