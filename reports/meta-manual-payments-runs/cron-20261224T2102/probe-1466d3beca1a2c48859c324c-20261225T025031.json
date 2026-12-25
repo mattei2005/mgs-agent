@@ -1,0 +1,64 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "transport_checked_at": "2026-12-25T02:50:31-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "scope_authority_message_id": "1579207862499155989",
+    "original_human_messages_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_native_origin_contract_and_scope_match": true,
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "supervisor": "supervisor:1790123",
+    "worker_pid": 1790316,
+    "worker_parent_and_start_ticks_match": true,
+    "queue_observed_state": "running",
+    "claimed_from": "waiting_human",
+    "heartbeat_at": "2026-12-25T02:48:11-05:00",
+    "consumer_cron_verified_active": true,
+    "native_fire_claim": false,
+    "pc1_lease_present": false,
+    "sheet_writer_lock_seen": false,
+    "other_financial_workers_seen": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "local_health_warnings": 0,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "single_tailscale_ping": "timed out; no reply",
+    "chrome_target_inspected": false,
+    "authentication_ready_proven": false,
+    "authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "file": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_checkpoint_receipt_manifest_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_ledger_receipts_since_slot_for_pending_H": 0,
+    "new_ledger_receipts_since_slot_for_pending_D": 0,
+    "verified_partial_receipt": "financial-validation-partial.json",
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "partial_notice_and_supervisor_notice_prior_get_receipt": "probe-1466d3beca1a2c48859c324c-20261225T014130.json",
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "No próximo probe elegível, somente com PC1 online e livre, inspecionar sem interação o mesmo Chrome de Rodolfo e provar a lista Accounts da Digital Trust sem desafio. Preservar IDs, gate, escritas aceitas e avisos já registrados. A conciliação e entrega da mesma ocorrência ainda exigem verificação independente.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
