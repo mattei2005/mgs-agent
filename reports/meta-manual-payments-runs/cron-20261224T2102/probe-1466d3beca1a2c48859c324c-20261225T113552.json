@@ -1,0 +1,58 @@
+{
+  "operation": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "observed_at": "2026-12-25T11:35:52-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "rodolfo_messages_get_verified": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "zeus_allowlist_verified": true,
+    "native_origin_and_contract_hash_match": true,
+    "native_job_enabled": true,
+    "active_sheet_id": 794137639,
+    "active_and_h_id_sets_match_original_snapshot": true
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "inherited_gate": "waiting_human",
+    "owner": "supervisor:2295606",
+    "worker_pid": 2296037,
+    "worker_ticks_parent_and_scope_match": true,
+    "consumer_heartbeat_at": "2026-12-25T11:33:10.953757-05:00",
+    "resolver_cron_present": true,
+    "native_fire_claim_present": false,
+    "other_running_same_job": 0,
+    "finance_writer_flock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "bounded_ping": "timeout_no_reply",
+    "ssh_attempted": false,
+    "accounts_surface_read": false,
+    "meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_receipt_status": "validated_partial_pc1_unavailable",
+    "partial_thread_message_verified_by_get": "1585841798918447315",
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_checkpoint_partial_receipt_and_live_contract": true,
+    "separate_0802_financial_receipt_is_partial": true,
+    "final_financial_or_delivery_receipt_found": false,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": ["final_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Quando o PC1 estiver online e livre, inspecionar sem input a aba Accounts já aberta no Chrome aprovado; confirmar perfil, BM, cabeçalho Outstanding balance e linha pendente em AX e pixels. Preservar o bloqueio anterior até prova positiva; não pedir novo login sem observar desafio. Não repetir escritas aceitas.",
+  "mutations_by_probe": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0}
+}

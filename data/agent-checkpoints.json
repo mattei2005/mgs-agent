@@ -11320,12 +11320,12 @@
     {
       "agent": "ares",
       "id": "ares-flat-1586055737677709414",
-      "next_step": "Auditar a conclusão do mesmo claim; apenas estabilidade/complete e manutenção do RAW faltam se não concluídas pelo dono canônico.",
+      "next_step": "Nenhum saldo; não repetir tratamento, arquivo, movimentação ou publicação.",
       "objective": "Tratar e entregar os três vídeos new SHEIN_US_EN em Nicolas Exclusivos",
-      "source": "Discord mensagem 1586055737677709414 no canal 1516887105543077949",
-      "state": "pedido 88c90d96605a055926121852d880799d batch d627169c7dfc7afdacc256e0b2c1cf37: três uploads tratados, originais movidos com mesmo id ao staging e inventário verificados. foreground cedeu no momento em que disparo canônico tomou o lock lógico, sem repetir writes.",
+      "source": "Discord origem 1586055737677709414; entrega 1586060452465610872",
+      "state": "concluído 3/3: pedido 88c90d96605a055926121852d880799d, batch d627169c7dfc7afdacc256e0b2c1cf37, três raws preservados pelos mesmos ids e três cleans com metadata verificada em exclusivos. mapa publicado e relido na mensagem 1586060452465610872.",
       "thread_id": "1586055737677709414",
-      "updated_at": "2026-12-25T16:27:36+00:00"
+      "updated_at": "2026-12-25T16:38:13+00:00"
     },
     {
       "agent": "ares",
@@ -13069,6 +13069,16 @@
     },
     {
       "agent": "zeus",
+      "id": "eggbev-sms-attribution-1586058432274767943",
+      "next_step": "Obter valor de placement ou autorização para omitir; confirmar campanha sem espaço s01c01g006 e prioridade dos valores g006-s/s01c01g006 no SMS. Aplicar somente semântica explicitamente aprovada, reler a única landing/rota e verificar query final sem duplicidade.",
+      "objective": "Definir e salvar UTMs da landing Sms da rota /Check sem duplicidade",
+      "source": "Discord:1586058432274767943; apps/mgs-router/routes.go; plugins/mgs-eggbev-quiz-sms/settings.php",
+      "state": "blocked_human_decision: url exata rejeitada por macro placement, com espaço adicional no início da campanha. teste isolado comprova que utms fixas duplicariam as utms padrão do rastreador. revisão 44 e destino vigente preservados.",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-25T16:32:13+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "finance-commission-baseline-mar-aug-2026",
       "next_step": "Nenhum. Caso concluído; só reabrir mediante nova instrução explícita de Rodolfo.",
       "objective": "Preservar baseline das comissões de todos os gestores de março a agosto de 2026 antes das correções mensais e comparar mudanças ao final.",
@@ -14018,6 +14028,16 @@
       "state": "complete_verified:2575829cliques27433rows444campanhas;445mapeadas;jan22-oct4;2contas/api/calendario/restart/idempotencia;87go4python890head;inventario skillmirror registry validados;report1556914245470261279 readback exato",
       "thread_id": "1555381168894115912",
       "updated_at": "2026-10-06T06:21:45+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "mgs-router-literal-url-1586059738913841213",
+      "next_step": "Testar save/readback e redirecionamento, preservar macros nativas e os dados existentes; promover somente após canário e backup.",
+      "objective": "Aceitar chaves e macros externas como parâmetros literais em URLs de destino do MGS Router",
+      "source": "Discord:1586059738913841213; apps/mgs-router/routes.go; checkpoint eggbev-sms-attribution-1586058432274767943",
+      "state": "in_progress: pedido autenticado; reproduzido bloqueio de placement={{placement}}; patch isolado previsto sem migrar urls existentes ou abrir restrições de destino https",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-25T16:35:33+00:00"
     },
     {
       "agent": "zeus",
@@ -16761,5 +16781,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:27:36+00:00"
+  "updated_at": "2026-12-25T16:38:13+00:00"
 }

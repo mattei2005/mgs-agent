@@ -1,0 +1,131 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "observed_at": "2026-12-25T11:39:03-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_messages_verified_by_discord_get": [
+      {
+        "message": "1563960055504838767",
+        "thread": "1563926766286803004",
+        "author": "344196393512075265",
+        "edited_at": null
+      },
+      {
+        "message": "1563960345826037821",
+        "thread": "1563926766286803004",
+        "author": "344196393512075265",
+        "edited_at": null
+      },
+      {
+        "message": "1575022093777637377",
+        "thread": "1563926766286803004",
+        "author": "344196393512075265",
+        "edited_at": null
+      },
+      {
+        "message": "1579207862499155989",
+        "thread": "1563926766286803004",
+        "author": "344196393512075265",
+        "edited_at": null
+      },
+      {
+        "message": "1569193434189668453",
+        "thread": "1569185140502954077",
+        "author": "344196393512075265",
+        "edited_at": null
+      }
+    ],
+    "rodolfo_zeus_super_admin_confirmed": true,
+    "native_origin_and_contract_hash_verified": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_job_enabled_scheduled": true,
+    "scope_mode": "active_tab_only",
+    "active_sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "queue": {
+      "state": "running",
+      "cause": "waiting_human",
+      "owner": "supervisor:2295606",
+      "delivery_id": null
+    },
+    "worker_pid": 2298126,
+    "worker_receipt_start_ticks_parent_operation_and_mode_verified": true,
+    "consumer_heartbeat": {
+      "at": 1798216390.9537573,
+      "phase": "dispatching",
+      "pid": 2295606
+    },
+    "native_fire_claim_present": false,
+    "other_running_same_job": 0,
+    "finance_workers_observed": [],
+    "finance_writer_flock_observed": false,
+    "desktop_lease_active": false
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "latest_bounded_ping_same_peer": {
+      "result": "timeout_no_reply",
+      "receipt": "../cron-20261224T2102/probe-1466d3beca1a2c48859c324c-20261225T113552.json",
+      "observed_at": "2026-12-25T11:35:52-05:00"
+    },
+    "no_ping_ssh_or_ui_replay": true,
+    "approved_meta_accounts_surface_read": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "financial_validation_partial_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "phase_receipts": {
+      "funding": {
+        "matching_receipts": 1,
+        "verified_status": "regroup_validated"
+      },
+      "invoices": {
+        "matching_receipts": 1,
+        "verified_status": "september_invoices_updated_validated"
+      },
+      "metrics": {
+        "matching_receipts": 1,
+        "verified_status": "updated_metrics_pending_card_history"
+      }
+    },
+    "last_verified_sheet_get": "2026-12-25T11:29:32.165282-05:00",
+    "sheet_get_evidence": "probe-only-20261225T112942-0500.json#/workbook",
+    "active_accounts": 56,
+    "frozen_tabs_at_last_get": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "pending_h_count": 39,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Preservar waiting_human; quando PC1 estiver online e livre, verificar sem input a mesma superfície Accounts no Chrome aprovado. Não pedir novo login sem desafio atual nem executar fase já aceita. O supervisor conserva o claim, a retomada e a entrega.",
+  "mutations_by_probe": {
+    "local_evidence_only": true,
+    "queue": 0,
+    "checkpoint": 0,
+    "sheet": 0,
+    "meta": 0,
+    "discord": 0,
+    "cron": 0,
+    "infra": 0
+  }
+}

@@ -11,8 +11,27 @@ import (
 
 var utmTemplates = map[string]bool{"utm_source": true, "utm_medium": true, "utm_campaign": true, "utm_term": true, "utm_content": true}
 
-// Literal Keitaro compatibility: substitute present UTM macros only; preserve
-// missing macros, fixed URLs and fragments, and do not append unrelated input.
+// Encode only bytes that cannot go in a literal query on the wire. Keep the
+// saved URL, existing escapes, +, ordering, and duplicate keys untouched.
+func wireQueryLiteral(part string) string {
+	const hex = "0123456789ABCDEF"
+	var b strings.Builder
+	b.Grow(len(part))
+	for i := 0; i < len(part); i++ {
+		c := part[i]
+		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || strings.ContainsRune("-._~!$&'()*+,;=:@/?%[]", rune(c)) {
+			b.WriteByte(c)
+		} else {
+			b.WriteByte('%')
+			b.WriteByte(hex[c>>4])
+			b.WriteByte(hex[c&15])
+		}
+	}
+	return b.String()
+}
+
+// Literal Keitaro compatibility: substitute present exact native UTM macros
+// only, preserve missing native macros and fragments, and ignore other input.
 func resolveKeitaroQuery(destination, raw string) string {
 	values := map[string]string{}
 	for _, part := range strings.Split(raw, "&") {
@@ -27,11 +46,31 @@ func resolveKeitaroQuery(destination, raw string) string {
 		}
 		values[key] = strings.ReplaceAll(url.QueryEscape(value), "~", "%7E") // PHP urlencode parity.
 	}
-	for key, value := range values {
-		destination = strings.ReplaceAll(destination, "{"+key+"}", value)
-		destination = strings.ReplaceAll(destination, url.QueryEscape("{"+key+"}"), value)
+	base, frag, hasFragment := strings.Cut(destination, "#")
+	path, query, hasQuery := strings.Cut(base, "?")
+	if !hasQuery {
+		return destination
 	}
-	return destination
+	parts := strings.Split(query, "&")
+	for i, part := range parts {
+		keyRaw, valueRaw, hasValue := strings.Cut(part, "=")
+		key, _ := url.QueryUnescape(keyRaw)
+		value, _ := url.QueryUnescape(valueRaw)
+		if macro, braced := strings.CutPrefix(value, "{"); hasValue && utmTemplates[key] && braced {
+			if name, closed := strings.CutSuffix(macro, "}"); closed && utmTemplates[name] {
+				if replacement, present := values[name]; present {
+					parts[i] = keyRaw + "=" + replacement
+				}
+				continue
+			}
+		}
+		parts[i] = wireQueryLiteral(part)
+	}
+	resolved := path + "?" + strings.Join(parts, "&")
+	if hasFragment {
+		resolved += "#" + frag
+	}
+	return resolved
 }
 
 func validateDestination(destination, admin string, hosts map[string]bool) error {
@@ -53,24 +92,10 @@ func validateDestination(destination, admin string, hosts map[string]bool) error
 		return errors.New("destination port must be 443")
 	}
 	if strings.ContainsAny(u.Host+u.Path, "{}") {
-		return errors.New("templates allowed only in UTM query values")
+		return errors.New("templates are not allowed in the hostname or path")
 	}
-	for _, part := range strings.Split(u.RawQuery, "&") {
-		kv := strings.SplitN(part, "=", 2)
-		key, e := url.QueryUnescape(kv[0])
-		if e != nil {
-			return errors.New("invalid query encoding")
-		}
-		value := ""
-		if len(kv) == 2 {
-			value, e = url.QueryUnescape(kv[1])
-			if e != nil {
-				return errors.New("invalid query encoding")
-			}
-		}
-		if strings.ContainsAny(key+value, "{}") && !(utmTemplates[key] && strings.HasPrefix(value, "{") && strings.HasSuffix(value, "}") && utmTemplates[strings.TrimSuffix(strings.TrimPrefix(value, "{"), "}")]) {
-			return errors.New("unsupported query template")
-		}
+	if _, e := url.QueryUnescape(u.RawQuery); e != nil {
+		return errors.New("invalid query encoding")
 	}
 	return nil
 }
@@ -194,6 +219,7 @@ func pickTarget(route Route) string {
 // Preserve the incoming raw query exactly. UTM template pairs are omitted when
 // supplied by the input, so escaped bytes, duplicate keys and order survive once.
 func resolveQuery(destination, raw string) string {
+	destination, fragment, hasFragment := strings.Cut(destination, "#")
 	q := strings.IndexByte(destination, '?')
 	if q >= 0 {
 		present := map[string]bool{}
@@ -216,7 +242,7 @@ func resolveQuery(destination, raw string) string {
 					parts = append(parts, kv[0]+"=")
 				}
 			} else {
-				parts = append(parts, part)
+				parts = append(parts, wireQueryLiteral(part))
 			}
 		}
 		destination = destination[:q]
@@ -233,6 +259,9 @@ func resolveQuery(destination, raw string) string {
 			destination += "?"
 		}
 		destination += raw
+	}
+	if hasFragment {
+		destination += "#" + fragment
 	}
 	return destination
 }
