@@ -1,0 +1,82 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "checked_at": "2026-12-25T01:31:57.129343-05:00",
+  "result": "pc1_offline_in_tailnet_auth_not_observed",
+  "authority": {
+    "actor": "344196393512075265",
+    "verified_human_discord_ids": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1570815017794674749"
+    ],
+    "live_native_snapshot_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282",
+    "pending_ids_within_live_scope": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:1727822",
+    "worker_pid": 1728253,
+    "worker_parent_start_ticks_and_environment_match": true,
+    "matching_current_oneshot_session_count": 1,
+    "native_fire_claim": false,
+    "other_owners": [],
+    "writer_lock_held": false,
+    "worker_processes": [],
+    "pc1_lease_active": false,
+    "scheduler_fields": [
+      "2-57/5",
+      "*",
+      "*",
+      "*",
+      "*"
+    ],
+    "heartbeat_at": "2026-12-25T01:28:11.419782-05:00",
+    "claim_expires_at": "2026-12-25T01:48:11.424751-05:00",
+    "previous_due_at": "2026-12-25T01:26:44.329909-05:00"
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "health_warning_count": 0,
+    "route_device": "tailscale0",
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_timeout_receipt": "probe-1466d3beca1a2c48859c324c-20261225T011044.json",
+    "additional_ping_tcp_ssh_or_ui_call_sent": false,
+    "authentication_ready_proven": false,
+    "current_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "pending_targets_match_partial_financial_receipt": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_h_readbacks_since_slot": [],
+    "new_d_readbacks_since_slot": [],
+    "funding_invoice_api_readback_receipt_accepted": true,
+    "fresh_metrics_count_in_partial_receipt": 56,
+    "final_reconciliation_pending": true,
+    "fresh_workbook_get_in_this_probe": false
+  },
+  "delivery": {
+    "native_partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_verified_by_exact_origin_get": true,
+    "transient_discord_429_recovered_on_get": true,
+    "queue_final_delivery_id": null,
+    "independent_financial_verifier_bound_to_occurrence": false
+  },
+  "next_step": "Preservar os IDs e camadas aceitas no checkpoint. Quando o PC1 responder e não estiver ocupado, inspecionar sem input o Chrome de Rodolfo na lista Accounts da BM autorizada; só liberar o próximo retry com prova positiva de acesso sem desafio. Sem reenvio de avisos, sem reexecutar as escritas aceitas. Conciliação e entrega final ainda exigem validação independente da mesma ocorrência.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
