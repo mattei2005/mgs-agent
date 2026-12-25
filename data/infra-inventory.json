@@ -1190,6 +1190,28 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "autopush-index-lock-recovery-08381f6066a932aad212b45d",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1586076347074089063",
+      "cause": "Native staging failed at 12:36:18–12:36:20 ET on an aged, empty index.lock. The historical creator is not proven.",
+      "correction": "Preserve the exact lock inode in same-filesystem quarantine and bind read-only verification to this exact alert and failed flush; the native watcher and cadence are unchanged.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "ba0f103f09b64aeb0642af7ae0f81734da7c9c7dfe354eab9f98e61450234cfa",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "bedae713eea9ab7286cd2fce22722a408122e58c55b92cc9da34f27e5d1359d0"
+      },
+      "rollback_baseline_commit": "07c5eac82ebcb251bd7459bf5d9bafa0f081d163",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/lock-quarantine-receipt.json",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/recovery-checkpoint.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/08381f6066a932aad212b45d/recovery-evidence.json",
+      "status": "native_retry_and_delivery_pending",
+      "tests_passed": 406
+    },
+    {
       "agent": "zeus",
       "authority_message_id": "1585650870580813995",
       "checkpoint_id": "ZEUS-FINANCE-RECOVERY-1585650870580813995",
