@@ -1,0 +1,95 @@
+{
+  "observed_at": "2026-12-25T16:32:04.199736-05:00",
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human": "344196393512075265",
+    "thread": "1563926766286803004",
+    "current_whitelist_verified": true,
+    "original_exact_discord_GET_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "recovery_exact_discord_GET_verified": "1569193434189668453",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_gid": 794137639,
+    "scope": "active_tab_only"
+  },
+  "ownership": {
+    "state": "running",
+    "owner": "supervisor:2600869",
+    "previous_state": "waiting_human",
+    "worker_pid": 2601283,
+    "process_parent_start_and_oneshot_session_verified": true,
+    "consumer_heartbeat": {
+      "at": 1798234094.314878,
+      "phase": "dispatching",
+      "pid": 2600869
+    },
+    "consumer_cron_enabled": true,
+    "native_fire_claim": false,
+    "writer_lock_busy": false,
+    "pc1_lease_busy": false,
+    "neighboring_occurrences": [
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+        "state": "waiting_human",
+        "owner": null
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+        "state": "retry_scheduled",
+        "owner": null
+      }
+    ]
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "peer_online": false,
+    "peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "new_ssh_or_ui_attempt": false,
+    "approved_meta_surface_read": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "1402_partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "drive_get_http": 200,
+    "sheets_get_http": 200,
+    "active_and_archive_sets_match_contract": true,
+    "active_count": 56,
+    "archived_count": 146,
+    "frozen_tabs_same_as_0802_prewrite": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "0802_partial_equals_1402_prewrite": true,
+    "live_workbook_equals_1402_partial": true,
+    "D_unchanged_since_0802": true,
+    "H_unchanged_since_0802": true,
+    "H_and_D_ledgers_predate_0802_baseline": true,
+    "pending_H": 39,
+    "pending_H_exact_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_D": 4,
+    "pending_D_exact_events": "checkpoint-partial.json#/pending_d_events",
+    "separate_slot_1402_pending_D": 6,
+    "final_financial_receipt_present": false,
+    "final_delivery_id": null,
+    "completion_coverage_rows": 0,
+    "next_layers": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Aguardar PC1 online e validar apenas a superfície Meta do Chrome aprovado. Sem desafio novo observado, não solicitar login novamente. Preservar o mesmo pedido e não reexecutar writes aprovados e verificados.",
+  "writes_by_probe": "local_evidence_only"
+}
