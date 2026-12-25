@@ -1,0 +1,72 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "transport_checked_at": "2026-12-25T05:00:14.019615-05:00",
+  "result": "pc1_still_offline_auth_not_observed",
+  "authority": {
+    "exact_discord_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "human_author_id": "344196393512075265",
+    "current_zeus_authority_verified": true,
+    "origin_thread_id": "1563926766286803004",
+    "native_job_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_job_matches_queue_and_partial_receipt": true,
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "workbook_contract_only_delta_vs_frozen_snapshot": "last_regroup_report"
+  },
+  "ownership": {
+    "observed_queue_state": "running",
+    "preclaim_gate": "waiting_human",
+    "owner": "supervisor:1885591",
+    "worker_pid": 1886337,
+    "worker_parent_and_exact_operation_env_match": true,
+    "consumer_heartbeat_dispatcher_lock_and_installed_cron_observed": true,
+    "native_fire_claim_present": false,
+    "other_running_finance_or_pc1_queue_slots": [],
+    "native_finance_workers_observed": [],
+    "sheet_writer_lock_held": false,
+    "pc1_lease_present": false
+  },
+  "transport": {
+    "local_tailscale_backend": "Running",
+    "local_online": true,
+    "local_health_warning_count": 0,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "prior_timeout_probe": "probe-1466d3beca1a2c48859c324c-20261225T045036.json",
+    "method_this_round": "passive_status_only_no_ping_ssh_or_ui_while_offline",
+    "accounts_surface_seen": false,
+    "authenticated_access_proven": false,
+    "new_authentication_challenge_observed": false
+  },
+  "checkpoint": {
+    "path": "checkpoint-partial.json",
+    "sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_ids_match_partial_receipt_and_live_scope": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "new_h_ledger_reads_for_pending_ids_since_slot": 0,
+    "new_d_ledger_reads_for_pending_ids_since_slot": 0,
+    "accepted_layers_from_prior_receipt": ["funding", "invoices", "initial C/G/I/J"],
+    "frozen_tabs_verified_by_prior_partial_receipt": 3,
+    "fresh_sheet_read_in_probe": false,
+    "final_reconciliation_pending": true
+  },
+  "delivery": {
+    "partial_message_id": "1585841798918447315",
+    "supervisor_notice_id": "1585875703268905011",
+    "both_existing_message_ids_verified_by_exact_origin_get": true,
+    "final_delivery_id": null,
+    "same_slot_final_receipt_found": false,
+    "same_slot_independent_coverage_record_found": false
+  },
+  "next_step": "Preservar o gate e o claim do supervisor. Com o PC1 novamente acessível e livre, inspecionar sem cliques ou digitação somente a aba Accounts da Digital Trust no Chrome aprovado do Rodolfo. Só devolver AUTH_READY com acesso positivo no alvo exato. Não repetir writes aceitos nem avisos. A reconciliação final e a verificação independente da entrega permanecem pendentes.",
+  "business_writes": 0,
+  "queue_writes": 0,
+  "discord_writes": 0
+}
