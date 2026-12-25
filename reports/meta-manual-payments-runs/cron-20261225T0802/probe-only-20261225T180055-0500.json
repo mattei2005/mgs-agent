@@ -1,0 +1,101 @@
+{
+  "observed_at": "2026-12-25T18:00:55-05:00",
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "authority": {
+    "verified_discord_get_receipt": "2026-12-25T17:47:24-05:00",
+    "original_and_scope_messages": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "implementation_message": "1569193434189668453",
+    "author_id": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "live_super_admin": true,
+    "live_native_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "contract_only_changed": [
+      "last_regroup_report"
+    ],
+    "active_gid": 794137639
+  },
+  "ownership": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:2734740",
+    "due_at": "2026-12-25T17:52:32.083328-05:00",
+    "consumer_heartbeat": {
+      "at": 1798239191.1919265,
+      "phase": "dispatching",
+      "pid": 2734740
+    },
+    "dispatcher_lock": [
+      "2734740 WRITE /root/.hermes/shared/automation-continuity/dispatcher.lock"
+    ],
+    "worker_pid": 2741577,
+    "worker_matches_owner_and_this_probe": false,
+    "worker_pid_start_matches": true,
+    "worker_parent_matches_owner": true,
+    "tool_process_has_probe_env": false,
+    "native_fire_claim_present": false,
+    "other_pc1_or_job_claims": [],
+    "writer_lock_holders": [],
+    "collector_pids": [],
+    "pc1_lease": {
+      "file_present": false
+    },
+    "consumer_cron_active_verified": true,
+    "worker_identity_note": "O PID/start_ticks do worker registrado nesta ocorrência e o PPID do supervisor conferem. O processo da ferramenta é separado; não se atribuiu a ele a posse do worker."
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "active_count": 56,
+    "archived_count": 146,
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "partial_notice_get_verified_id": "1586007529253642313",
+    "final_delivery_id": null,
+    "completion_coverage_status": [],
+    "final_receipt_candidates": [],
+    "remaining_after_pc1": [
+      "final_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ],
+    "live_read_at": "2026-12-25T18:00:58-05:00",
+    "drive_get_http": 200,
+    "sheets_get_http": 200,
+    "sheets_match": true,
+    "active_ids_match": true,
+    "archived_ids_match": true,
+    "frozen_gids_authored_parity": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "all_frozen_match": true,
+    "morning_partial_equals_afternoon_baseline": true,
+    "live_active_equals_afternoon_partial": true,
+    "pending_h_preserved": 39,
+    "pending_d_preserved": 4
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "approved_peer_matched": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ssh_or_ui_attempted": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false,
+    "reason_no_ssh_or_ui": "Peer canônico ainda offline em duas leituras do Tailscale; o probe do slot anterior já confirmou timeout no ping. Sem nova tentativa interativa ou mudança de sessão."
+  },
+  "result": "pending_pc1_offline_auth_unverified",
+  "next_safe_step": "Supervisor preserva o gate humano anterior e o mesmo checkpoint. Quando o PC1 voltar e estiver disponível, conferir sem input a sessão e a página Accounts da Digital Trust no Chrome aprovado antes de liberar qualquer retry. Se houver prova positiva, recuperar só as etapas faltantes, mantendo a conciliação e a entrega no runner canônico.",
+  "writes_by_probe": "local_evidence_only"
+}
