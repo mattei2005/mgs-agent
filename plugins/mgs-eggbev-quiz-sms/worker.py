@@ -55,10 +55,15 @@ def compose(template, link=LINK):
     if len(text)+sum(c in '[]{}^~|\\' for c in text)>160:raise ValueError('SMS length')
     return text
 
-def deliver(box, cipher, token, opener, template, track_id=None):
+DIRECT_ARTICLE = re.compile(r'https://eggbev\.com/rec-[a-z0-9]+(?:-[a-z0-9]+)*/?(?:\?utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*(?:&utm_[a-z0-9_]+=[A-Za-z0-9._~%+\-]*)*)?(?:#[A-Za-z0-9_-]+)?', re.ASCII)
+
+def deliver(box, cipher, token, opener, template, track_id=None, direct_url=None):
     try:
         if track_id is not None and not re.fullmatch('[0-9a-f]{32}',track_id):raise ValueError('tracking identifier')
-        text=compose(template,TRACK_PREFIX+track_id if track_id else LINK)
+        if direct_url is not None:
+            if track_id is not None or not isinstance(direct_url,str) or len(direct_url)>1000 or not (direct_url=='https://card.eggbev.com/Check' or DIRECT_ARTICLE.fullmatch(direct_url)):
+                raise ValueError('direct link')
+        text=compose(template,direct_url if direct_url is not None else (TRACK_PREFIX+track_id if track_id else LINK))
         phone=box.decrypt(base64.b64decode(cipher,validate=True)).decode('ascii')
         if not re.fullmatch('[2-9][0-9]{2}[2-9][0-9]{6}',phone):raise ValueError('phone')
     except Exception:return 'not_sent',0,None
@@ -111,13 +116,13 @@ def main(probe=False):
                     assert code==200 and isinstance(rows,list) and result['totalElements']==len(rows) and result['totalPages']<=1 and sum(bound(r) for r in rows if isinstance(r,dict))==1, 'provider sender preflight'
                     expires=now+1800
                 h=rpc(p,{'op':'tick'}); assert type(h.get('live')) is bool and type(h.get('pending')) is int and re.fullmatch('[a-f0-9]{64}',h['template_sha256'])
-                health={'observed_at':now,**h,'sender_verified':True}
+                health={'observed_at':now,**h,'sender_verified':True,'worker_link_protocol':'direct-v1'}
                 atomic(STATE/'health.json',health)
                 if probe:print(json.dumps(health)); return 0
                 if h['live'] and h['pending']:
                     t=rpc(p,{'op':'claim'})
                     if t.get('status')=='claimed':
-                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t.get('tracked',False) else None)
+                        template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t.get('tracked',False) else None,t.get('direct_url'))
                         r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
                         assert r['status']==status
                         atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time()),'template_sha256':hashlib.sha256(template.encode('ascii')).hexdigest()})

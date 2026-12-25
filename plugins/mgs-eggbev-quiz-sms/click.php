@@ -16,11 +16,11 @@ if (is_string($k) && preg_match('/^[0-9a-f]{32}$/D',$k)) {
         require_once '/var/lib/php/session/mgs-eggbev-quiz-sms/settings.php';
         $db=new PDO('sqlite:'.$p,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
         $db->exec('PRAGMA busy_timeout=800');
-        $q=$db->prepare("SELECT destination FROM queue WHERE id=? AND template IS NOT NULL AND status IN ('claimed','accepted','unknown')");
+        $q=$db->prepare("SELECT destination FROM queue WHERE id=? AND template IS NOT NULL AND direct_link=0 AND status IN ('claimed','accepted','unknown')");
         $q->execute([$k]);$stored=$q->fetchColumn();
         if (is_string($stored)) $target=\MGS\EggbevSmsSettings\track_destination($stored);
         if ($method==='GET' && !str_contains($intent,'prefetch') && !str_contains($intent,'preview') && $stored!==false) {
-            $q=$db->prepare("UPDATE queue SET clicked_at=? WHERE id=? AND template IS NOT NULL AND status IN ('claimed','accepted','unknown') AND clicked_at IS NULL");
+            $q=$db->prepare("UPDATE queue SET clicked_at=? WHERE id=? AND template IS NOT NULL AND direct_link=0 AND status IN ('claimed','accepted','unknown') AND clicked_at IS NULL");
             $q->execute([time(),$k]);
         }
     } catch (Throwable) { error_log('Eggbev SMS click metric unavailable'); }

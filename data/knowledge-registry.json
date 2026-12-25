@@ -9265,6 +9265,23 @@
       "updated_at": "2026-12-18T18:13:30+00:00"
     },
     {
+      "canonical_key": "acquisition.eggbev.quiz_sms.visible_destination",
+      "canonical_source": "plugins/mgs-eggbev-quiz-sms/README.md",
+      "consumers": [
+        "zeus"
+      ],
+      "domain": "acquisition.eggbev.quiz-sms",
+      "effective_at": "2026-12-25T17:23:41+00:00",
+      "id": "DEC-EGGBEV-SMS-EXACT-LINK-1586069917248004287",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Novos SMS da Quiz Eggbev mostram a URL exata configurada no WordPress",
+      "updated_at": "2026-12-25T17:23:41+00:00"
+    },
+    {
       "canonical_key": "finance.gam_daily_classification_overrides",
       "canonical_source": "docs/finance-gam-email-automation.md",
       "consumers": [
@@ -20421,5 +20438,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T16:48:42+00:00"
+  "updated_at": "2026-12-25T17:23:41+00:00"
 }

@@ -19,7 +19,7 @@ foreach($report['days'] as $date)ui_gate($date['clicks']<=$date['tracked']&&$dat
 foreach($main as $k=>$v)ui_gate(array_sum(array_column($report['days'],$k))===$v,'totals and daily diverge');
 // Independently count the same cohort with a different query.
 $db=new PDO('sqlite:'.SMS\STATE.'/spool/queue.sqlite',null,null,[PDO::SQLITE_ATTR_OPEN_FLAGS=>PDO::SQLITE_OPEN_READONLY,PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-$q=$db->prepare("SELECT COUNT(*) AS accepted,COUNT(template) AS tracked,COUNT(CASE WHEN template IS NOT NULL THEN clicked_at END) AS clicks FROM queue WHERE status='accepted' AND created>=? AND created<?");
+$q=$db->prepare("SELECT COUNT(*) AS accepted,COUNT(CASE WHEN direct_link=0 THEN template END) AS tracked,COUNT(CASE WHEN direct_link=0 AND template IS NOT NULL THEN clicked_at END) AS clicks FROM queue WHERE status='accepted' AND created>=? AND created<?");
 $q->execute([$period['from']->getTimestamp(),$period['to']->modify('+1 day')->getTimestamp()]);
 foreach($q->fetch(PDO::FETCH_ASSOC) as $k=>$v)ui_gate($main[$k]===(int)$v,'independent count mismatch: '.$k);
 wp_set_current_user(OPERATOR_ID);
@@ -50,15 +50,15 @@ if($mode==='sql_fixture'){
     $path=__DIR__.'/qa-aggregate-fixture.sqlite';
     ui_gate(!file_exists($path),'fixture already present; use verify instead of re-creating');
     $test=new PDO('sqlite:'.$path,null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
-    $test->exec('CREATE TABLE queue (created INTEGER,status TEXT,template TEXT,clicked_at INTEGER); CREATE INDEX by_time ON queue(created)');
-    $add=$test->prepare('INSERT INTO queue VALUES(?,?,?,?)');
+    $test->exec('CREATE TABLE queue (created INTEGER,status TEXT,template TEXT,clicked_at INTEGER,direct_link INTEGER NOT NULL DEFAULT 0); CREATE INDEX by_time ON queue(created)');
+    $add=$test->prepare('INSERT INTO queue VALUES(?,?,?,?,?)');
     $start=$day->getTimestamp();$end=$day->modify('+1 day')->getTimestamp();
-    foreach([[$start-1,'accepted','previous',$end],[$start,'accepted','tracked',$end],[$start+1,'accepted',null,$end],[$end-1,'queued','queued',null],[$end-1,'not_sent','failed',null],[$end-1,'fixture','fixture',null],[$end,'accepted','next',$end+1]] as $row)$add->execute($row);
+    foreach([[$start-1,'accepted','previous',$end,0],[$start,'accepted','tracked',$end,0],[$start+1,'accepted',null,null,0],[$start+2,'accepted','direct',$end,1],[$end-1,'queued','queued',null,0],[$end-1,'not_sent','failed',null,0],[$end-1,'fixture','fixture',null,0],[$end,'accepted','next',$end+1,0]] as $row)$add->execute($row);
     $add=null;$test=null;
     $dst=sms_report_period(['period'=>'custom','from'=>'2026-03-08','to'=>'2026-03-08'], $day->modify('+1 day'));
     $got=sms_report_data($dst,$path);
     ui_gate($end-$start===82800&&count($got['days'])===1,'DST half-open window broken');
-    ui_gate($got['totals']===['accepted'=>2,'tracked'=>1,'clicks'=>1,'pending'=>1,'rejected'=>0,'failed'=>1,'blocked'=>0,'unknown'=>0],'cohort/DST/fixture/untracked exclusion failure');
+    ui_gate($got['totals']===['accepted'=>3,'tracked'=>1,'clicks'=>1,'pending'=>1,'rejected'=>0,'failed'=>1,'blocked'=>0,'unknown'=>0],'cohort/DST/fixture/untracked exclusion failure');
     echo "synthetic_sql_cohort_dst=verified\n";return;
 }
 wp_set_current_user($admin);

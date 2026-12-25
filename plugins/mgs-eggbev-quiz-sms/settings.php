@@ -39,14 +39,15 @@ function config(string $spool=STATE.'/spool'): array {
         $cfg=json_decode(file_get_contents($path,false,null,0,1024),true,5,JSON_THROW_ON_ERROR);
     }
     if (!is_array($cfg) || !is_string($cfg['message']??null) || !is_int($cfg['delay']??null) || $cfg['delay']<0 || $cfg['delay']>MAX_DELAY) throw new \RuntimeException('storage');
-    compose($cfg['message'],TRACK_PREFIX.str_repeat('0',32));
-    return ['message'=>$cfg['message'],'delay'=>$cfg['delay'],'url'=>destination($cfg['url']??ARTICLE)];
+    $url=destination($cfg['url']??ARTICLE);
+    compose($cfg['message'],$url);
+    return ['message'=>$cfg['message'],'delay'=>$cfg['delay'],'url'=>$url];
 }
 function revision(array $cfg): string {return hash('sha256',json_encode($cfg,JSON_UNESCAPED_SLASHES|JSON_THROW_ON_ERROR));}
 function save(string $template,string $delay,string $url,string $rev,string $spool=STATE.'/spool'): void {
-    $template=trim($template); compose($template,TRACK_PREFIX.str_repeat('0',32));
+    $template=trim($template); $url=destination($url); compose($template,$url);
     if (!preg_match('/^(0|[1-9][0-9]{0,3})$/D',$delay) || (int)$delay>MAX_DELAY) throw new \DomainException('invalid');
-    $next=['message'=>$template,'delay'=>(int)$delay,'url'=>destination($url)]; $path=$spool.'/settings.json';
+    $next=['message'=>$template,'delay'=>(int)$delay,'url'=>$url]; $path=$spool.'/settings.json';
     $lock=fopen($path.'.lock','c');if (!$lock) throw new \RuntimeException('storage');$tmp=null;
     try {
         if (!flock($lock,LOCK_EX|LOCK_NB)) throw new \RuntimeException('busy');
@@ -64,7 +65,7 @@ function save(string $template,string $delay,string $url,string $rev,string $spo
 function analytics(string $spool=STATE.'/spool'): array {
     $db=new \PDO('sqlite:'.$spool.'/queue.sqlite',null,null,[\PDO::ATTR_ERRMODE=>\PDO::ERRMODE_EXCEPTION]);
     $db->exec('PRAGMA query_only=ON');$db->exec('PRAGMA busy_timeout=1000');
-    $r=$db->query("SELECT status, COUNT(*) AS n, COALESCE(SUM(CASE WHEN status='accepted' AND template IS NOT NULL THEN 1 ELSE 0 END),0) AS tracked, COALESCE(SUM(CASE WHEN status='accepted' AND clicked_at IS NOT NULL THEN 1 ELSE 0 END),0) AS clicks FROM queue WHERE status<>'fixture' GROUP BY status")->fetchAll(\PDO::FETCH_ASSOC);
+    $r=$db->query("SELECT status, COUNT(*) AS n, COALESCE(SUM(CASE WHEN status='accepted' AND template IS NOT NULL AND direct_link=0 THEN 1 ELSE 0 END),0) AS tracked, COALESCE(SUM(CASE WHEN status='accepted' AND template IS NOT NULL AND direct_link=0 AND clicked_at IS NOT NULL THEN 1 ELSE 0 END),0) AS clicks FROM queue WHERE status<>'fixture' GROUP BY status")->fetchAll(\PDO::FETCH_ASSOC);
     $out=['accepted'=>0,'rejected'=>0,'pending'=>0,'failed'=>0,'unknown'=>0,'blocked'=>0,'tracked'=>0,'clicks'=>0];
     foreach($r as $row){$k=match($row['status']){'queued','claimed'=>'pending','expired','not_sent'=>'failed',default=>$row['status']};if(array_key_exists($k,$out))$out[$k]+=(int)$row['n'];$out['tracked']+=(int)$row['tracked'];$out['clicks']+=(int)$row['clicks'];}
     return $out;

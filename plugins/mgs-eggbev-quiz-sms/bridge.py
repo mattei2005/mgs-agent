@@ -5,7 +5,8 @@ from pathlib import Path
 STATE=Path('/var/lib/php/session/mgs-eggbev-quiz-sms')
 SCHEMA="""CREATE TABLE queue(id TEXT PRIMARY KEY, created INTEGER NOT NULL, phone_hash TEXT NOT NULL,
 ip_hash TEXT NOT NULL, cipher TEXT, status TEXT NOT NULL, consent TEXT NOT NULL, claimed INTEGER,
-finished INTEGER, http INTEGER, provider_id TEXT, request_id TEXT, due INTEGER, template TEXT, clicked_at INTEGER, destination TEXT);
+finished INTEGER, http INTEGER, provider_id TEXT, request_id TEXT, due INTEGER, template TEXT, clicked_at INTEGER, destination TEXT,
+direct_link INTEGER NOT NULL DEFAULT 0 CHECK (direct_link IN (0,1)));
 CREATE INDEX by_phone ON queue(phone_hash,created);
 CREATE INDEX by_time ON queue(created);
 CREATE INDEX by_status ON queue(status,created);
@@ -36,16 +37,19 @@ def rpc(x, db, now, state=STATE):
             pending=db.execute("SELECT COUNT(*) FROM queue WHERE status='queued' AND COALESCE(due,created)<=?",(now,)).fetchone()[0]
         digest=hashlib.sha256(template_at(state).encode('ascii')).hexdigest()
         (state/'spool'/'heartbeat').touch(mode=0o640)
-        return {'pending':pending,'live':(state/'live').is_file(),'template_sha256':digest}
+        return {'pending':pending,'live':(state/'live').is_file(),'template_sha256':digest,'link_protocol':'direct-v1'}
     if op=='claim':
         if not (state/'live').is_file(): return {'status':'idle'}
         with db:
             db.execute('BEGIN IMMEDIATE')
-            row=db.execute("SELECT id,cipher,template FROM queue WHERE status='queued' AND COALESCE(due,created) BETWEEN ? AND ? ORDER BY COALESCE(due,created),created,id LIMIT 1",(now-600,now)).fetchone()
+            row=db.execute("SELECT id,cipher,template,destination,direct_link FROM queue WHERE status='queued' AND COALESCE(due,created) BETWEEN ? AND ? ORDER BY COALESCE(due,created),created,id LIMIT 1",(now-600,now)).fetchone()
             if row is None:return {'status':'idle'}
             template=row[2] if row[2] is not None else template_at(state)
             assert db.execute("UPDATE queue SET status='claimed',claimed=?,cipher=NULL WHERE id=? AND status='queued'",(now,row[0])).rowcount==1
-        return {'status':'claimed','id':row[0],'cipher':row[1],'template':template,'tracked':row[2] is not None}
+        direct=row[4]==1
+        result={'status':'claimed','id':row[0],'cipher':row[1],'template':template,'tracked':row[2] is not None and not direct}
+        if direct:result['direct_url']=row[3] if isinstance(row[3],str) else ''
+        return result
     if op=='finish':
         assert re.fullmatch('[a-f0-9]{32}',x['id']) and x['status'] in FINAL
         code=x['http']; pid=x.get('provider_id'); assert type(code) is int and 0<=code<=599

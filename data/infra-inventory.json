@@ -2375,6 +2375,22 @@
     },
     {
       "agent": "zeus",
+      "id": "eggbev-direct-sms-link-1586069917248004287",
+      "request_message_id": "1586069917248004287",
+      "thread_id": "1586053173225726256",
+      "type": "eggbev_quiz_sms_literal_url_delivery",
+      "source": "plugins/mgs-eggbev-quiz-sms/README.md; plugins/mgs-eggbev-sms-lab/README.md; tests/test_eggbev_sms_direct_link.py; wp-quiz-lead-funnel/references/redirect-split-utm.md",
+      "runtime": "mgs-eggbev-quiz-sms.service; MatteiInc01:/var/lib/php/session/mgs-eggbev-quiz-sms/ and Eggbev SMS da Quiz panel",
+      "protocol": "direct-v1",
+      "worker_sha256": "6f59a5a3a30f289d0822dcf56f759ffb2e8bc31f9690f0e34bc903d5abd9167f",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-direct-sms-1586069917248004287/ and /root/mgs-agent/backups/eggbev-direct-sms-1586069917248004287/. Revert producer first; preserve mode-aware delivery/reporting for existing direct jobs. Never restore a full queue snapshot over live state.",
+      "status": "live_validated",
+      "report_infra_message_id": "1586071956871192687",
+      "report_infra_status": "sent_verified",
+      "validation": "Actual PHP83 isolated PHP-to-SQLite/worker/provider-double flow; prior mode and opt-out preserved. Production native panel/report readback, healthy direct-v1 worker/bridge and preserved historical tracker row; current exact URL /Check (94-byte composed message), HTTP 200 at destination. No SMS dispatched by QA or queue replay; configuration text, delay, and destination unchanged."
+    },
+    {
+      "agent": "zeus",
       "id": "mgs-router-literal-url-1586059738913841213",
       "request_message_id": "1586059738913841213",
       "thread_id": "1586053173225726256",

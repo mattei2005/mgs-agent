@@ -28,7 +28,7 @@ function render(): void {
 
 function render_editor(): void {
     try {$cfg=SMS\config();} catch(\Throwable $e){echo '<p class="eg-alert" role="alert">Não foi possível carregar a configuração. Recarregue a página para tentar novamente.</p>';return;}
-    $notices=['saved'=>'Configurações salvas para novas solicitações.','invalid'=>'Confira o tempo e use Eggbev:, {link} e Reply STOP. A mensagem com o link rastreável deve caber em um SMS.','invalid_url'=>'Use a URL HTTPS de um artigo da Eggbev, começando com https://eggbev.com/rec-.','stale'=>'A configuração mudou. Confira a versão atual antes de salvar.','storage'=>'Não foi possível confirmar a gravação. Confira a versão atual.'];
+    $notices=['saved'=>'Configurações salvas para novas solicitações.','invalid'=>'Confira o tempo e use Eggbev:, {link} e Reply STOP. A mensagem com a URL do artigo deve caber em um SMS.','invalid_url'=>'Use uma URL HTTPS de artigo da Eggbev ou a rota https://card.eggbev.com/Check.','stale'=>'A configuração mudou. Confira a versão atual antes de salvar.','storage'=>'Não foi possível confirmar a gravação. Confira a versão atual.'];
     $notice=isset($_GET['sms_notice'])&&is_string($_GET['sms_notice'])?sanitize_key(wp_unslash($_GET['sms_notice'])):'';
     $preview=str_replace('{link}',$cfg['url'],$cfg['message']);
     ?>
@@ -42,7 +42,7 @@ function render_editor(): void {
           <?php wp_nonce_field(ACTION,'_wpnonce',false); ?>
           <div><label for="eggbev-sms-message">Mensagem</label>
             <textarea id="eggbev-sms-message" name="message" rows="4" maxlength="160" required aria-describedby="eg-message-help"><?php echo esc_textarea($cfg['message']); ?></textarea>
-            <p class="eg-help" id="eg-message-help"><code>{link}</code> insere o link rastreável. Mantenha <code>Eggbev:</code> e <code>Reply STOP</code>.</p>
+            <p class="eg-help" id="eg-message-help"><code>{link}</code> insere a URL do campo abaixo, sem substituí-la por um link rastreável. Mantenha <code>Eggbev:</code> e <code>Reply STOP</code>.</p>
           </div>
           <div><label for="eggbev-sms-url">URL do artigo no SMS</label>
             <input id="eggbev-sms-url" name="url" type="url" maxlength="1000" required value="<?php echo esc_attr($cfg['url']); ?>">
@@ -62,7 +62,7 @@ function render_editor(): void {
           <div class="eg-phone-body"><p>Mensagem de texto</p><div id="eggbev-sms-current" class="eg-bubble" dir="auto"><?php echo esc_html($preview); ?></div></div>
           <div class="eg-phone-foot" aria-hidden="true"></div>
         </div>
-        <p class="eg-help eg-preview-foot">A prévia mostra a URL final do artigo. O SMS usa um link curto rastreável.</p>
+        <p class="eg-help eg-preview-foot">A prévia mostra o mesmo endereço que será enviado no SMS.</p>
       </section>
     </div>
     <?php
@@ -111,7 +111,7 @@ function render_report(): void {
         <div><dt><?php echo esc_html($text); ?></dt><dd><?php echo esc_html(number_format_i18n($m[$key])); ?></dd></div>
       <?php endforeach; ?></dl>
     </details>
-    <p class="eg-help eg-retention">Histórico disponível: últimos 90 dias. Cliques de prévias automáticas não identificadas podem entrar na contagem.</p>
+    <p class="eg-help eg-retention">Histórico disponível: últimos 90 dias. Apenas SMS antigos com link rastreável entram nos números de cliques únicos e taxa de clique. Cliques de prévias automáticas não identificadas podem entrar na contagem.</p>
     <?php
 }
 

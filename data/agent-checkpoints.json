@@ -12990,12 +12990,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-direct-link-1586069917248004287",
-      "next_step": "Testar mudança isolada e publicar com backup; verificar preview, fila, payload usando transporte simulado e saúde sem enviar SMS.",
+      "next_step": "Nenhuma ação. Se houver rollback, reverter intake primeiro sem restaurar a fila inteira; preservar cobertura dos envios já gravados com o modo direto.",
       "objective": "Exibir nos novos SMS Eggbev exatamente a URL do campo WordPress no lugar de {link}",
-      "source": "Discord:1586069917248004287; plugins/mgs-eggbev-quiz-sms/README.md",
-      "state": "in_progress: comando autenticado, url atual /check; fluxo registra destino mas worker cria link por sms. preservar pendentes e histórico; novo modo direto sem contar como rastreável.",
+      "source": "Discord:1586069917248004287; plugins/mgs-eggbev-quiz-sms/README.md; REPORT-INFRA:1586071956871192687",
+      "state": "completed_validated: modo direct-v1 no worker e na bridge; url /check no corpo literal sem wrapper, 94 bytes com texto atual; opt-out e produtor validados com transporte simulado e wordpress relido. histórico preservado e métricas antigas separadas. nenhum teste real enviado.",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-25T17:16:14+00:00"
+      "updated_at": "2026-12-25T17:24:03+00:00"
     },
     {
       "agent": "zeus",
@@ -16801,5 +16801,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-25T17:16:14+00:00"
+  "updated_at": "2026-12-25T17:24:03+00:00"
 }

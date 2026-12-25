@@ -45,8 +45,8 @@ function sms_report_data(array $period, string $path=\MGS\EggbevSmsSettings\STAT
     if (!$days || count($days)>90) throw new \InvalidArgumentException('Report period outside retention window');
     $query=$db->prepare('WITH dates(day,begin_at,end_at) AS (VALUES '.implode(',',$bounds).') '.
         "SELECT d.day,q.status,COUNT(*) AS n,
-        SUM(CASE WHEN q.status='accepted' AND q.template IS NOT NULL THEN 1 ELSE 0 END) AS tracked,
-        SUM(CASE WHEN q.status='accepted' AND q.template IS NOT NULL AND q.clicked_at IS NOT NULL THEN 1 ELSE 0 END) AS clicks
+        SUM(CASE WHEN q.status='accepted' AND q.template IS NOT NULL AND q.direct_link=0 THEN 1 ELSE 0 END) AS tracked,
+        SUM(CASE WHEN q.status='accepted' AND q.template IS NOT NULL AND q.direct_link=0 AND q.clicked_at IS NOT NULL THEN 1 ELSE 0 END) AS clicks
         FROM dates d JOIN queue q ON q.created>=d.begin_at AND q.created<d.end_at
         WHERE q.status IN ('accepted','rejected','queued','claimed','expired','not_sent','failed','blocked','unknown')
         GROUP BY d.day,q.status");
