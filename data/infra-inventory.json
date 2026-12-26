@@ -1317,6 +1317,27 @@
       "report_infra_message_id": "1586390622359519273"
     },
     {
+      "id": "automation-recovery-d79edbded95cd5382535ea6e-pc1-wait-after-1402",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1579207862499155989",
+      "source_key": "native:zeus:2ee720363d7d:20261226T0802",
+      "status": "successor_readback_and_offline_deferral_canary_verified_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "readback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/pc1-offline-reconciliation-after-20261226T1402.json",
+      "readback_sha256": "e4211c6d48722080019b990d7243587864edf695c5c80c7757e3e2a31eda6801",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/rollback-after-20261226T1402",
+      "tests_passed": 80,
+      "skill_mirror_sha256": "753f68708242439c0d543ab4b64a8341f1c17237e9e2f5c4a1bcdb7621fc62e6",
+      "pending_stage": "Natural tick after the current worker exits; same PC1 H/D, final API reconciliation, independent sheet verification and canonical original-slot delivery remain pending. No job, queue or business-target write by this worker.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586471187041615933"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",

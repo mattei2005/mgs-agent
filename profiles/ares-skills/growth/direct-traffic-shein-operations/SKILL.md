@@ -13,6 +13,8 @@ metadata:
 
 # Direct Traffic SHEIN Operations — MGS/Ares
 
+**Orçamento de campanha existente:** valide o escopo canônico ativo da origem da ordem, separado do vínculo da thread do relatório. Se a origem for exclusiva de criação, informe o plano em leitura e peça a confirmação dos valores na origem autorizada para otimização, sem escrever. Execução histórica não supersede escopo ativo. Para corte de Intraday, use [aumento percentual avulso](references/status-only-readiness-and-signatures.md#aumento-percentual-avulso-de-orçamento-diário).
+
 Preserve IDs, relógio, selos e URL; renumere UTMs. Headline≠CTA; Usados≠`source_account`. Retome só o saldo; QA antes de ativar. Intraday só leitura. Aplique a última versão autenticada do pedido; uma correção na lista não amplia o escopo à conta inteira. Não peça novo OK do CEO para reparo técnico equivalente já delegado: confira o recorte na política canônica e mantenha os gates de reserva, aprovação comercial e Critical Subset. Em bloqueio, informe o efeito Meta e peça só a decisão pendente, delimitando delta, cópias e ativação. Separe início configurado, ACTIVE confirmado e entrega.
 
 Intake: `references/request-intake.md`. Quiz: `references/quiz-version-clone-delta.md`.

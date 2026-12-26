@@ -288,6 +288,45 @@ class SupervisorTests(unittest.TestCase):
             for path in files.values():
                 original=path.read_bytes();path.write_bytes(original+b' ');self.assertFalse(gate());path.write_bytes(original)
             self.assertTrue(gate())
+            # A completed native successor explains the changed partial grid and
+            # regroup pointer; its own partial notice can never close the morning.
+            later=run.parent/'cron-20261226T1402';later.mkdir()
+            regroup=run.parent/'regroup-20261226T140409891904';regroup.mkdir()
+            later_job={**job,'last_dispatch':{'scheduled_at':m.DEC26_MORNING_RECONCILED_SUCCESSOR},
+                       'last_status':'ok','last_run_at':'later-finished-run'}
+            jobs.write_text(json.dumps({'jobs':[later_job]}))
+            self.assertFalse(gate())
+            contract='digital-trust-workbook-contract.json'
+            before={'sheet_id':794137639,'last_regroup_report':'morning'}
+            (later/'contract-before.json').write_text(json.dumps(before));files[contract].write_text(json.dumps(before))
+            proof['sha256'][contract]=hashlib.sha256(files[contract].read_bytes()).hexdigest()
+            receipt.write_text(json.dumps(proof))
+            files[contract].write_text(json.dumps({**before,'last_regroup_report':str(regroup)}))
+            log=json.dumps(dict(run_dir=str(regroup),status='regroup_validated',changes=[],meta_writes=0,payments_executed=0))
+            (later/'regroup_funding.log').write_text(log);(regroup/'receipt.json').write_text(log)
+            for name in ('checkpoint-partial.json','financial-validation-partial.json','workbook-before.json','workbook-partial-readback.json'):
+                (later/name).write_text(name)
+            _,inputs,_=m.dec26_morning_successor_inputs(run)
+            newer=dict(proof,authority_message_id=source['authority_message_id'],checkpoint=str(checkpoint),
+                       last_dispatch=later_job['last_dispatch'],last_run_at=later_job['last_run_at'],
+                       original_partial_matches_successor_baseline=True,live_matches_successor_partial=True,
+                       successor_partial_delivery_id='1586460213672804392',
+                       sha256={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in files.items()},
+                       successor_sha256={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in inputs.items()})
+            successor_receipt=root/m.DEC26_MORNING_SUCCESSOR_READBACK
+            successor_receipt.write_text(json.dumps(newer))
+            self.assertTrue(gate())
+            self.assertEqual(m.drive(q,{},lambda r,mode:m.run_worker(r,mode,base=base),lambda:False,lambda _:False,
+                                     lambda *_:self.fail('notified'),now=500,max_jobs=1),1)
+            wait=q.get(row['key']); self.assertEqual((wait['state'],wait['failures'],wait['delivery_id']),('waiting_resource',0,None))
+            spawn.assert_not_called()
+            for field,value in (('live_matches_successor_partial',False),('original_partial_matches_successor_baseline',False),
+                                ('successor_partial_delivery_id','1586369599836786809'),('last_run_at','unknown')):
+                successor_receipt.write_text(json.dumps({**newer,field:value})); self.assertFalse(gate())
+            successor_receipt.write_text(json.dumps(newer))
+            for path in inputs.values():
+                raw=path.read_bytes();path.write_bytes(raw+b' ');self.assertFalse(gate());path.write_bytes(raw)
+            (later/'financial-validation.json').write_text('{}');self.assertFalse(gate())
 
     def test_worker_cleanup_rejects_reserved_or_coercible_process_ids(self):
         class CoerciblePID:

@@ -333,6 +333,8 @@ DEC26_MORNING_PC1_KEY='d79edbded95cd5382535ea6e'
 DEC26_MORNING_PC1_SOURCE='native:zeus:2ee720363d7d:20261226T0802'
 DEC26_MORNING_PC1_SLOT='2026-12-26T08:02:00-05:00'
 DEC26_MORNING_PC1_READBACK='pc1-offline-reconciliation-20261226T0802.json'
+DEC26_MORNING_RECONCILED_SUCCESSOR='2026-12-26T14:02:00-05:00'
+DEC26_MORNING_SUCCESSOR_READBACK='pc1-offline-reconciliation-after-20261226T1402.json'
 # Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
 DEC25_PC1_PEER='100.85.69.58'
 
@@ -419,6 +421,27 @@ def dec25_pc1_transport_only(row,mode,source,base):
             and pc1_peer_explicitly_offline())
 
 
+def dec26_morning_successor_inputs(run):
+    successor=run.parent/'cron-20261226T1402'
+    files={
+        'successor_checkpoint':successor/'checkpoint-partial.json',
+        'successor_partial_receipt':successor/'financial-validation-partial.json',
+        'successor_baseline':successor/'workbook-before.json',
+        'successor_partial_workbook':successor/'workbook-partial-readback.json',
+        'successor_contract_before':successor/'contract-before.json',
+        'successor_regroup_log':successor/'regroup_funding.log',
+    }
+    log=json.loads(files['successor_regroup_log'].read_text())
+    regroup=Path(log['run_dir'])
+    if (regroup.parent!=run.parent or not re.fullmatch(r'regroup-20261226T140[0-9]{9}',regroup.name)
+            or log['status']!='regroup_validated' or any(log[k] for k in ('changes','meta_writes','payments_executed'))):
+        raise ValueError('Unreconciled successor regroup provenance')
+    files['successor_regroup_receipt']=regroup/'receipt.json'
+    if json.loads(files['successor_regroup_receipt'].read_text())!=log:
+        raise ValueError('Successor regroup receipt mismatch')
+    return successor,files,regroup
+
+
 def dec26_morning_pc1_transport_only(row,mode,source,base):
     if (mode,row['key'],row['source_key'])!=('resume_safe',DEC26_MORNING_PC1_KEY,DEC26_MORNING_PC1_SOURCE):return False
     if (row.get('needs_reconciliation') or row.get('delivery_id') or source.get('time_sensitive') is not False
@@ -435,18 +458,24 @@ def dec26_morning_pc1_transport_only(row,mode,source,base):
     try:
         jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
         job,=(j for j in jobs if j['id']==source['job_id'])
+        slot=job['last_dispatch']['scheduled_at']
         if (not job.get('enabled') or job.get('state')!='scheduled' or job.get('fire_claim')
                 or native_contract_hash(job)!=DEC25_PC1_HASH
-                or job['last_dispatch']['scheduled_at']!=DEC26_MORNING_PC1_SLOT):return False
-        readback=json.loads((root/DEC26_MORNING_PC1_READBACK).read_text())
+                or slot not in (DEC26_MORNING_PC1_SLOT,DEC26_MORNING_RECONCILED_SUCCESSOR)):return False
+        successor=slot==DEC26_MORNING_RECONCILED_SUCCESSOR
+        if successor and job.get('last_status')!='ok':return False
+        receipt=DEC26_MORNING_SUCCESSOR_READBACK if successor else DEC26_MORNING_PC1_READBACK
+        readback=json.loads((root/receipt).read_text())
         worker=json.loads((root/'worker.json').read_text())
         if (worker['state'],worker['returncode'])!=('finished',0) or not worker['start_ticks']:return False
         if (readback['worker']!={k:worker[k] for k in ('pid','start_ticks','started')}
                 or readback['operation_key']!=row['key'] or readback['source_key']!=row['source_key']
                 or readback['contract_hash']!=source['contract_hash'] or readback['last_dispatch']!=job['last_dispatch']
-                or readback['last_run_at']!=job['last_run_at'] or readback['live_matches_partial'] is not True
+                or readback['last_run_at']!=job['last_run_at']
                 or readback['frozen_gids']!=[271321738,554305337,1293802358]
                 or readback['partial_delivery_id']!='1586369599836786809' or readback['final_delivery_present'] is not False):return False
+        if any((run/name).exists() for name in ('financial-validation.json','recovery-final-workbook.json')):return False
+        if not successor and readback['live_matches_partial'] is not True:return False
         progress=json.loads(checkpoint.read_text())
         if ((progress['source_key'],progress['scheduled_at'],progress['state'])!=(
                 row['source_key'],DEC26_MORNING_PC1_SLOT,'waiting_resource_pc1_transport')
@@ -457,6 +486,24 @@ def dec26_morning_pc1_transport_only(row,mode,source,base):
         files.update({name:state/name for name in ('digital-trust-workbook-contract.json',
                       'pc1-pay-now-ledger.json','pc1-card-ledger.json')})
         if readback['sha256']!={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()}:return False
+        if successor:
+            if (readback['authority_message_id']!=source['authority_message_id']
+                    or readback['checkpoint']!=str(checkpoint)
+                    or readback['original_partial_matches_successor_baseline'] is not True
+                    or readback['live_matches_successor_partial'] is not True
+                    or readback['successor_partial_delivery_id']!='1586460213672804392'):return False
+            later,inputs,regroup=dec26_morning_successor_inputs(run)
+            if any((later/name).exists() for name in ('financial-validation.json','recovery-final-workbook.json')):return False
+            hashes={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in inputs.items()}
+            if readback['successor_sha256']!=hashes:return False
+            # A legitimate successor may roll its regroup pointer, but it cannot
+            # alter the contract scope or invalidate the original checkpoint/ledgers.
+            name='digital-trust-workbook-contract.json'
+            old=json.loads((root/DEC26_MORNING_PC1_READBACK).read_text())
+            if old['sha256']!={**readback['sha256'],name:hashes['successor_contract_before']}:return False
+            previous=json.loads(inputs['successor_contract_before'].read_text())
+            current=json.loads(files[name].read_text())
+            if current!={**previous,'last_regroup_report':str(regroup)}:return False
     except (OSError,ValueError,TypeError,KeyError,AttributeError):return False
     return pc1_peer_explicitly_offline()
 
