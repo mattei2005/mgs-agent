@@ -329,6 +329,10 @@ DEC25_EVENING_PC1_KEY='95c0fc0195c3eb8265be07d8'
 DEC25_EVENING_PC1_SOURCE='native:zeus:2ee720363d7d:20261225T2102'
 DEC25_EVENING_PC1_SLOT='2026-12-25T21:02:00-05:00'
 DEC25_EVENING_RECONCILED_SUCCESSOR='2026-12-26T08:02:00-05:00'
+DEC26_MORNING_PC1_KEY='d79edbded95cd5382535ea6e'
+DEC26_MORNING_PC1_SOURCE='native:zeus:2ee720363d7d:20261226T0802'
+DEC26_MORNING_PC1_SLOT='2026-12-26T08:02:00-05:00'
+DEC26_MORNING_PC1_READBACK='pc1-offline-reconciliation-20261226T0802.json'
 # Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
 DEC25_PC1_PEER='100.85.69.58'
 
@@ -413,6 +417,48 @@ def dec25_pc1_transport_only(row,mode,source,base):
             and bool(progress.get('pending_h_ids') or progress.get('pending_d_events'))
             and (not reconciled_wait or dec25_evening_reconciled_readback(row,base,checkpoint,job))
             and pc1_peer_explicitly_offline())
+
+
+def dec26_morning_pc1_transport_only(row,mode,source,base):
+    if (mode,row['key'],row['source_key'])!=('resume_safe',DEC26_MORNING_PC1_KEY,DEC26_MORNING_PC1_SOURCE):return False
+    if (row.get('needs_reconciliation') or row.get('delivery_id') or source.get('time_sensitive') is not False
+            or row.get('previous_state') not in ('waiting_resource','retry_scheduled')
+            or not re.search(r'pc1[^.\n]*offline',row.get('observation') or '',re.I)):return False
+    run=base/'reports/meta-manual-payments-runs/cron-20261226T0802'
+    checkpoint=run/'checkpoint-partial.json'
+    if (source.get('kind'),source.get('profile'),source.get('job_id'),source.get('authority_message_id'),
+            source.get('thread_id'),source.get('origin_thread_id'),source.get('resource'),source.get('stage'),
+            source.get('scheduled_at'),source.get('contract_hash'),source.get('checkpoint'))!=(
+            'native','zeus','2ee720363d7d','1579207862499155989','1563926766286803004','1563926766286803004',
+            'pc1','pc1_outstanding_balance_and_card_events',DEC26_MORNING_PC1_SLOT,DEC25_PC1_HASH,str(checkpoint)):return False
+    root=Path(os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))/row['key']
+    try:
+        jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
+        job,=(j for j in jobs if j['id']==source['job_id'])
+        if (not job.get('enabled') or job.get('state')!='scheduled' or job.get('fire_claim')
+                or native_contract_hash(job)!=DEC25_PC1_HASH
+                or job['last_dispatch']['scheduled_at']!=DEC26_MORNING_PC1_SLOT):return False
+        readback=json.loads((root/DEC26_MORNING_PC1_READBACK).read_text())
+        worker=json.loads((root/'worker.json').read_text())
+        if (worker['state'],worker['returncode'])!=('finished',0) or not worker['start_ticks']:return False
+        if (readback['worker']!={k:worker[k] for k in ('pid','start_ticks','started')}
+                or readback['operation_key']!=row['key'] or readback['source_key']!=row['source_key']
+                or readback['contract_hash']!=source['contract_hash'] or readback['last_dispatch']!=job['last_dispatch']
+                or readback['last_run_at']!=job['last_run_at'] or readback['live_matches_partial'] is not True
+                or readback['frozen_gids']!=[271321738,554305337,1293802358]
+                or readback['partial_delivery_id']!='1586369599836786809' or readback['final_delivery_present'] is not False):return False
+        progress=json.loads(checkpoint.read_text())
+        if ((progress['source_key'],progress['scheduled_at'],progress['state'])!=(
+                row['source_key'],DEC26_MORNING_PC1_SLOT,'waiting_resource_pc1_transport')
+                or not (progress['pending_h_ids'] or progress['pending_d_events'])):return False
+        files={'checkpoint':checkpoint,'partial_receipt':run/'financial-validation-partial.json',
+               'partial_workbook':run/'workbook-partial-readback.json'}
+        state=base/'data/meta-manual-payments'
+        files.update({name:state/name for name in ('digital-trust-workbook-contract.json',
+                      'pc1-pay-now-ledger.json','pc1-card-ledger.json')})
+        if readback['sha256']!={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()}:return False
+    except (OSError,ValueError,TypeError,KeyError,AttributeError):return False
+    return pc1_peer_explicitly_offline()
 
 
 def process_ticks(pid):
@@ -737,7 +783,7 @@ def run_worker(row,mode,base=BASE,timeout=900):
     env=dict(os.environ,HERMES_BACKGROUND_NOTIFICATIONS='off',HERMES_DISABLE_TOOL_PROGRESS='1',
              MGS_CONTINUITY_OPERATION_KEY=row['key'],GIT_OPTIONAL_LOCKS='0')
     prompt=build_prompt(row,mode,base)
-    if dec25_pc1_transport_only(row,mode,source,base):
+    if dec25_pc1_transport_only(row,mode,source,base) or dec26_morning_pc1_transport_only(row,mode,source,base):
         # Scope/paused checks ran above; leave retries, checkpoint and the sole
         # collector with the supervisor. An offline peer cannot prove a login gate.
         return 'Pendente: PC1 offline no Tailscale; cooldown da fila preservado. Checkpoint H/D e entrega parcial preservados; sem abrir Chrome ou repetir coletas e escritas.'

@@ -227,6 +227,68 @@ class SupervisorTests(unittest.TestCase):
             (checkpoint.parent.parent/periods[1]/'financial-validation-partial.json').write_text('changed')
             self.assertFalse(gate())
 
+    def test_dec26_morning_offline_wait_is_bound_to_reconciled_worker_and_scope(self):
+        m=self.m;base=Path(self.tmp.name);q=self.q
+        run=base/'reports/meta-manual-payments-runs/cron-20261226T0802';run.mkdir(parents=True)
+        root=base/'runs'/m.DEC26_MORNING_PC1_KEY;root.mkdir(parents=True)
+        profiles=base/'profiles';jobs=profiles/'zeus/cron/jobs.json';jobs.parent.mkdir(parents=True)
+        job=dict(id='2ee720363d7d',enabled=True,state='scheduled',last_dispatch={'scheduled_at':m.DEC26_MORNING_PC1_SLOT},last_run_at='finished-run')
+        jobs.write_text(json.dumps({'jobs':[job]}));digest=m.native_contract_hash(job)
+        checkpoint=run/'checkpoint-partial.json'
+        checkpoint.write_text(json.dumps(dict(source_key=m.DEC26_MORNING_PC1_SOURCE,scheduled_at=m.DEC26_MORNING_PC1_SLOT,
+                                              state='waiting_resource_pc1_transport',pending_h_ids=['h'],pending_d_events=['d'])))
+        source=dict(kind='native',profile='zeus',job_id=job['id'],resource='pc1',stage='pc1_outstanding_balance_and_card_events',
+                    authority_message_id='1579207862499155989',thread_id='1563926766286803004',origin_thread_id='1563926766286803004',
+                    scheduled_at=m.DEC26_MORNING_PC1_SLOT,contract_hash=digest,checkpoint=str(checkpoint),time_sensitive=False)
+        row=dict(key=m.DEC26_MORNING_PC1_KEY,source_key=m.DEC26_MORNING_PC1_SOURCE,source=json.dumps(source),
+                 previous_state='retry_scheduled',observation='Pendente: o PC1 continua offline.')
+        q.db.execute('INSERT INTO requests(key,source_key,source,state,cause,created,updated,due,observation) VALUES(?,?,?,?,?,?,?,?,?)',
+                     (row['key'],row['source_key'],row['source'],'retry_scheduled','retry_scheduled',100,100,200,row['observation']))
+        files={'checkpoint':checkpoint,'partial_receipt':run/'financial-validation-partial.json',
+               'partial_workbook':run/'workbook-partial-readback.json'}
+        state=base/'data/meta-manual-payments';state.mkdir(parents=True)
+        files.update({name:state/name for name in ('digital-trust-workbook-contract.json','pc1-pay-now-ledger.json','pc1-card-ledger.json')})
+        for name,path in files.items():
+            if name!='checkpoint':path.write_text(name)
+        worker={'pid':123,'start_ticks':'42','started':175}
+        worker_file=root/'worker.json';worker_file.write_text(json.dumps(dict(worker,state='finished',returncode=0)))
+        proof=dict(operation_key=row['key'],source_key=row['source_key'],contract_hash=digest,worker=worker,last_dispatch=job['last_dispatch'],
+                   last_run_at=job['last_run_at'],live_matches_partial=True,frozen_gids=[271321738,554305337,1293802358],
+                   partial_delivery_id='1586369599836786809',final_delivery_present=False,
+                   sha256={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()})
+        receipt=root/m.DEC26_MORNING_PC1_READBACK
+        with patch.object(m,'PROFILES',profiles),patch.object(m,'DEC25_PC1_HASH',digest), \
+             patch.dict(m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(root.parent)}), \
+             patch.object(m,'pc1_peer_explicitly_offline',return_value=True) as offline, \
+             patch.object(m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')) as spawn:
+            gate=lambda r=row,mode='resume_safe',s=source:m.dec26_morning_pc1_transport_only(r,mode,s,base)
+            self.assertFalse(gate())
+            receipt.write_text(json.dumps(proof))
+            self.assertEqual(m.drive(q,{},lambda r,mode:m.run_worker(r,mode,base=base),lambda:False,lambda _:False,
+                                     lambda *_:self.fail('notified'),now=200,max_jobs=1),1)
+            wait=q.get(row['key']); self.assertEqual((wait['state'],wait['due'],wait['failures'],wait['delivery_id']),('waiting_resource',500,0,None))
+            spawn.assert_not_called()
+            offline.return_value=False
+            self.assertFalse(gate())
+            offline.return_value=True
+            for mode in ('probe_only','verify_only','reconcile_first','diagnose_only'):self.assertFalse(gate(mode=mode))
+            self.assertFalse(gate(dict(row,needs_reconciliation=1)))
+            self.assertFalse(gate(dict(row,delivery_id='accepted')))
+            self.assertFalse(gate(s=dict(source,authority_message_id='other')))
+            self.assertFalse(gate(s=dict(source,stage='final_delivery')))
+            for change in ({'fire_claim':{'by':'writer'}},{'enabled':False},{'prompt':'changed'},
+                           {'last_dispatch':{'scheduled_at':'2026-12-26T14:02:00-05:00'}}):
+                jobs.write_text(json.dumps({'jobs':[dict(job,**change)]}));self.assertFalse(gate())
+            jobs.write_text(json.dumps({'jobs':[job]}))
+            for change in ({'state':'running'},{'returncode':1},{'started':199}):
+                worker_file.write_text(json.dumps({**worker,'state':'finished','returncode':0,**change}));self.assertFalse(gate())
+            worker_file.write_text(json.dumps(dict(worker,state='finished',returncode=0)))
+            receipt.write_text(json.dumps(dict(proof,final_delivery_present=True)));self.assertFalse(gate())
+            receipt.write_text(json.dumps(proof))
+            for path in files.values():
+                original=path.read_bytes();path.write_bytes(original+b' ');self.assertFalse(gate());path.write_bytes(original)
+            self.assertTrue(gate())
+
     def test_worker_cleanup_rejects_reserved_or_coercible_process_ids(self):
         class CoerciblePID:
             def __index__(self):return 1

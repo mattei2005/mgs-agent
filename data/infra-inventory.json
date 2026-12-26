@@ -1296,6 +1296,27 @@
       "report_infra_message_id": "1586377855309316262"
     },
     {
+      "id": "automation-recovery-d79edbded95cd5382535ea6e-pc1-transport-wait",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1579207862499155989",
+      "source_key": "native:zeus:2ee720363d7d:20261226T0802",
+      "status": "offline_transport_wait_tested_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "readback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/pc1-offline-reconciliation-20261226T0802.json",
+      "readback_sha256": "d165395d3d8eff28ab7269ef8cbafe507b1ca709af1edec235940da15dda7cec",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/rollback-pc1-transport-20261226T0802",
+      "tests_passed": 77,
+      "skill_mirror_sha256": "7aad2d2964a0ffaf18f697b46450748ac3a0eb74b884d11997697075e7c5d707",
+      "pending_stage": "Natural supervisor tick after the current worker exits; same-PC1 H/D, final API and workbook reconciliation, exact-slot canonical delivery and independent GET remain pending. No scheduler change or queue mutation from the worker.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586390622359519273"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
