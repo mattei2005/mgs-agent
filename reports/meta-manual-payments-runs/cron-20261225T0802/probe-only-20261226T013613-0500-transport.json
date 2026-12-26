@@ -1,0 +1,28 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "mode": "probe_only",
+  "parent_receipt": "probe-only-20261226T013544-0500.json",
+  "tailscale_pre": {
+    "backend": "Running",
+    "local_online": true,
+    "peer_online": false,
+    "peer_active": true,
+    "peer_last_seen": "2026-12-24T20:24:16.1Z"
+  },
+  "active_ping_attempted": true,
+  "desktop_calls": 0,
+  "business_writes": 0,
+  "queue_writes": 0,
+  "ping_exit": 1,
+  "pong_observed": false,
+  "ping_diagnosis": "timeout",
+  "tailscale_post": {
+    "backend": "Running",
+    "local_online": true,
+    "peer_online": false,
+    "peer_active": true,
+    "peer_last_seen": "2026-12-24T20:24:16.1Z"
+  },
+  "observed_at": "2026-12-26T01:36:13.401460-05:00"
+}
