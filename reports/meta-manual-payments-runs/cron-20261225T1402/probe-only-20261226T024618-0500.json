@@ -1,0 +1,98 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T02:46:18.915789-05:00",
+  "status": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "actor_id": "344196393512075265",
+    "allowed_and_not_blocklisted": true,
+    "discord_exact_author_channel_get_http": 200,
+    "recurring_message": "1563960345826037821",
+    "active_only_message": "1575022093777637377",
+    "scope_message": "1579207862499155989",
+    "recovery_message": "1569193434189668453",
+    "origin_thread_id": "1563926766286803004",
+    "native_contract_sha256": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974"
+  },
+  "ownership": {
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "owner": "supervisor:3264576",
+    "owner_worker_verified": true,
+    "worker_pid": 3265002,
+    "queue_due": "2026-12-26T02:36:32.967846-05:00",
+    "lease_until": "2026-12-26T03:03:16.816600-05:00",
+    "queue_delivery_id": null,
+    "consumer_enabled": true,
+    "consumer_heartbeat_at": "2026-12-26T02:43:16.789825-05:00",
+    "native_contract_unchanged": true,
+    "native_fire_claim": false,
+    "native_executions_running_or_claimed": 0,
+    "finance_worker_pids": [],
+    "writer_lock_held": false,
+    "pc1_lease_active": false
+  },
+  "transport": {
+    "observed_at": "2026-12-26T02:45:52.420530-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "prior_direct_timeout_evidence": "probe-only-20261226T021529-0500.json",
+    "prior_direct_timeout_evidence_sha256": "7cefd0194185a78800740b4c838980400b9e4a629df7a2af3374b6f5bfd485a9",
+    "new_direct_retry_attempted": false,
+    "reason_for_no_retry": "Exact peer offline and inactive; LastSeen unchanged since documented direct timeout. No SSH or GUI attempt on same transport state.",
+    "same_chrome_inspected": false,
+    "current_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "drive_and_sheets_get_http": 200,
+    "target_and_tabs_match": true,
+    "active_ids_match": true,
+    "active_matches_2102_partial_authored": true,
+    "latest_partial_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "protected_tabs_unchanged_vs_1402_before": {
+      "271321738": true,
+      "554305337": true,
+      "1293802358": true
+    },
+    "h_pending_unchanged": 39,
+    "d_pending_unchanged": 6,
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_financial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "pending_h": {
+      "count": 39,
+      "ref": "checkpoint-partial.json#/pending_h_ids"
+    },
+    "pending_d": {
+      "count": 6,
+      "ref": "checkpoint-partial.json#/pending_d_events"
+    },
+    "original_partial_notice_get_http": 200,
+    "original_partial_notice_id": "1586098040861630604",
+    "queue_delivery_id": null,
+    "final_delivery_verified": false,
+    "remaining": [
+      "Wait for PC1 reachable and free; inspect approved open Meta Accounts Chrome with no input",
+      "After supervisor admission, only pending H and D",
+      "Final Meta API reconciliation",
+      "Final workbook readback",
+      "Canonical delivery and exact Discord GET"
+    ]
+  },
+  "effects": {
+    "local_diagnostic_evidence_only": true,
+    "queue_or_checkpoint_writes": 0,
+    "spreadsheet_writes": 0,
+    "discord_posts": 0,
+    "ui_inputs": 0,
+    "payments_or_billing_actions": 0
+  }
+}
