@@ -11390,12 +11390,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1586435619557613580",
-      "next_step": "Conferir o tratamento desse batch, executar o mesmo complete do intake, continuar com o saldo do request e auditar estoque/RAW.",
+      "next_step": "Reconciliar complete em curso e confirmar quem detém a lane antes de continuar com o último ID; validar destino e RAW e publicar apenas saldo não comunicado.",
       "objective": "Tratar, renomear e entregar os cinco arquivos 4.mp4–8.mp4 em SHEIN_US_EN/VID/Nicolas - Exclusivos.",
-      "source": "Discord 1516887105543077949/1586435619557613580; nicolas-1586435619557613580.bY6H7L/frozen-plan.json",
-      "state": "cinco ids registrados no request 8fbfdc1aaf1551308770d4639ea00c4b; qa local clean=true com vídeo e áudio preservados. naming congelado e tratamento canônico iniciado no batch 342451d5573c17ac6b45ff1449ae64fd; entrega ainda não comprovada.",
+      "source": "Discord 1516887105543077949/1586435619557613580; intake-human-1586435619557613580/frozen-plan.json",
+      "state": "request 8fbfdc1aaf1551308770d4639ea00c4b com plano e qa de cinco fontes; quatro verificados em staging e intake treated_waiting_archive no batch 342451d5573c17ac6b45ff1449ae64fd. a mídia 4.mp4 segue no mesmo request, ainda na entrada. nenhuma entrega permanente integral anunciada.",
       "thread_id": "1586435619557613580",
-      "updated_at": "2026-12-26T17:36:32+00:00"
+      "updated_at": "2026-12-26T17:42:38+00:00"
     },
     {
       "agent": "ares",
@@ -16891,5 +16891,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-26T17:36:32+00:00"
+  "updated_at": "2026-12-26T17:42:38+00:00"
 }
