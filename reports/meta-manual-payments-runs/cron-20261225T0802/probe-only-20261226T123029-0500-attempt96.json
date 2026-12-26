@@ -1,0 +1,50 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "attempt": 96,
+  "recorded_at_et": "2026-12-26T12:30:29-05:00",
+  "authority_get_verified": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+  "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "active_gid": 794137639,
+  "ownership": {
+    "owner": "supervisor:3823190",
+    "worker_pid": 3823616,
+    "worker_and_oneshot_match": true,
+    "competing_job_or_pc1_claims": 0,
+    "native_fire_claim": false,
+    "pc1_lease_present": false,
+    "workbook_writer_lock_held": false,
+    "business_workers_found": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "ping_ssh_ui_repeated": false,
+    "accounts_checked": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "this_slot_partial_discord_get_id": "1586007529253642313",
+    "successor_partial_discord_get_id": "1586369599836786809",
+    "successor_slot": "2026-12-26T08:02:00-05:00",
+    "both_local_financial_receipts_status": "validated_partial_pc1_unavailable",
+    "same_slot_final_delivery_id_in_queue": null,
+    "six_artifact_hashes_match_attempt_93": true,
+    "live_sheet_readback_repeated_this_probe": false,
+    "pending_h_count": 39,
+    "pending_d_event_count": 4,
+    "pending_ids_within_current_contract": true,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining_after_access": ["H Outstanding balance", "D paid-card events", "final API reconciliation", "final workbook validation", "canonical delivery and independent readback"]
+  },
+  "result": "pc1_offline_auth_unverified",
+  "next_condition": "Preserve the supervisor's existing gate. With an unchanged offline peer, do not repeat ping, SSH or UI. When PC1 returns to Tailscale, reconcile current owner and lease, then passively inspect the approved Chrome Accounts surface. Do not replay already validated stages.",
+  "writes": "Local diagnostic evidence only; no business, queue, checkpoint, Discord, lease, schedule or infrastructure mutation."
+}
