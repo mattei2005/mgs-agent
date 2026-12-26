@@ -1,0 +1,87 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T23:56:25.240598-05:00",
+  "status": "pc1_offline_auth_not_observable",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "discord_authority_ids_get_verified_in_this_turn": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "thread_id": "1563926766286803004",
+    "job_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:3115307",
+    "bound_worker_pid": 3116049,
+    "worker_pid_parent_session_start_ticks_operation_verified": true,
+    "heartbeat": "2026-12-25T23:53:11.136279-05:00",
+    "prior_queue_state": "waiting_human",
+    "queue_state_observed": "running",
+    "native_fire_claim_present": false,
+    "other_running_pc1_operations": 0,
+    "pre": {
+      "pc1_lease_active": false,
+      "writer_lock_held": false,
+      "dispatcher_flock_observed": false
+    },
+    "post": {
+      "pc1_lease_active": false,
+      "writer_lock_held": false,
+      "dispatcher_flock_observed": false
+    }
+  },
+  "transport": {
+    "at": "2026-12-25T23:56:25.240549-05:00",
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen": "2026-12-24T20:24:16.1Z",
+    "offline_seen_twice": true,
+    "ping_ssh_ui_repeated": false,
+    "reason_no_replay": "peer offline after repeated prior timeouts; passive control-plane checks only",
+    "auth_ready": false,
+    "auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "at": "2026-12-25T23:56:25.047442-05:00",
+    "error_type": "ModuleNotFoundError",
+    "canonical_sa_drive_and_sheets_get_verified": false,
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "ledger_hashes_match_recent_validated_readback": true,
+    "pending_h_count": 39,
+    "pending_d_events_count": 1,
+    "pending_h_ids_pointer": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json#/pending_d_events",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_get_verified": "1585841798918447315",
+    "queue_delivery_id": null,
+    "independent_coverage_count": 0,
+    "final_delivery_verified": false
+  },
+  "pending": [
+    "same approved Chrome Accounts probe without input when PC1 is available",
+    "H missing proofs and the D event of this slot only",
+    "final API reconciliation",
+    "final workbook GET validation",
+    "canonical report and exact Discord GET"
+  ],
+  "effects": {
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "pc1_input": 0,
+    "local_evidence_only": true
+  }
+}
