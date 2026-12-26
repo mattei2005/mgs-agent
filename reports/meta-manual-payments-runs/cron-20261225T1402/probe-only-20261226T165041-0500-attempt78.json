@@ -1,0 +1,68 @@
+{
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T16:50:41-05:00",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "authority": {
+    "verified_human_author": "344196393512075265",
+    "exact_discord_get_http_200": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "origin_thread_id": "1563926766286803004",
+    "live_native_contract_hash_matches_queue": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "job_enabled_and_scheduled": true,
+    "recurring_scope": "active_tab_only",
+    "authorized_sheet_id": 794137639,
+    "all_pending_ids_in_live_scope": true,
+    "archive_publication_enabled": false
+  },
+  "ownership": {
+    "owner": "supervisor:51166",
+    "queue_state_observed": "running",
+    "previous_state": "waiting_human",
+    "attempt": 78,
+    "heartbeat_at_et": "2026-12-26T16:48:12-05:00",
+    "owner_process_observed": true,
+    "native_fire_claim_present": false,
+    "sheet_writer_lock_holder_observed": false,
+    "pc1_desktop_lease_file_present": false,
+    "final_delivery_id": null
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "single_bounded_overlay_ping": "timeout_no_reply",
+    "ssh_or_browser_attached": false,
+    "approved_chrome_accounts_inspected": false,
+    "current_auth_challenge_observed": null,
+    "auth_ready_proven": false
+  },
+  "reconciliation": {
+    "checkpoint_file": "checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "prior_notice_get_http_200": "1586098040861630604",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 6,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "checkpoint_matches_same_slot_partial_receipt": true,
+    "remaining": ["H Outstanding balance", "D paid-card event evidence", "final API reconciliation", "final workbook verification", "canonical final delivery and independent readback"]
+  },
+  "successor_partial": {
+    "receipt": "../cron-20261226T1402/financial-validation-partial.json",
+    "receipt_sha256": "fb9456b7f3e48e51818d441ff3925a4e8316d735957a599ed0c0ba032df5377f",
+    "same_pending_h_ids": true,
+    "all_original_d_accounts_still_pending": true,
+    "additional_d_accounts_not_inherited": 1,
+    "untouched_tabs_in_receipt": 3,
+    "latest_live_sheet_comparison_reference": "probe-only-20261226T162536-0500-attempt77.json#/workbook",
+    "live_sheets_get_repeated_this_probe": false
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Supervisor preserva a ocorrência. Somente com PC1 online e livre, conferir a aba Meta Accounts no Chrome autorizado, sem clicar ou digitar; sem prova positiva, não liberar retry; sem desafio novo observado, não pedir nova autenticação.",
+  "writes": "Somente este recibo local. Nenhuma mudança na fila, checkpoint, lease, cron, planilha, Meta ou Discord."
+}
