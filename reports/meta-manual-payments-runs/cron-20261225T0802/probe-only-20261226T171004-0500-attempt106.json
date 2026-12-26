@@ -1,0 +1,50 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "observed_at_et": "2026-12-26T17:10:04-05:00",
+  "mode": "probe_only",
+  "authority": {
+    "human_author": "344196393512075265",
+    "verified_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "live_native_contract_hash_matches_source": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639,
+    "pending_ids_in_live_scope": true,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "attempt": 106,
+    "owner": "supervisor:66537",
+    "queue_state_at_probe": "running",
+    "retained_gate": "waiting_human",
+    "supervisor_and_worker_live": true,
+    "native_claims_observed": false,
+    "worksheet_writer_os_lock_observed": false,
+    "pc1_lease_occupied": false,
+    "final_delivery_id": null
+  },
+  "transport": {
+    "canonical_pc1_peer_confirmed_offline": true,
+    "local_tailscale_running_and_online": true,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "approved_chrome_accounts_inspected": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready_proven": false,
+    "active_ssh_or_cua_retry": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_discord_delivery_get": "1586007529253642313",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "checkpoint_h_d_match_partial_receipt": true,
+    "successor_slots_with_partial_receipts_only": ["20261225T1402", "20261225T2102", "20261226T0802", "20261226T1402"],
+    "also_pending": ["final API reconciliation", "final workbook verification", "canonical final delivery and independent readback"]
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Mesmo supervisor verifica ownership e inspeciona, sem input, a aba Accounts no Chrome aprovado quando PC1 estiver online e livre. Não pedir autenticação sem novo desafio comprovado.",
+  "writes": "Somente evidência local; sem mudanças do probe na fila, checkpoint, lease, agenda, planilha, Meta ou Discord."
+}
