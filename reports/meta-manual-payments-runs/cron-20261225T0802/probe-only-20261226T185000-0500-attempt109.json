@@ -1,0 +1,56 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "observed_at_et": "2026-12-26T18:50:00-05:00",
+  "mode": "probe_only",
+  "authority": {
+    "human_author": "344196393512075265",
+    "verified_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "live_native_contract_hash_matches_source": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "recurring_scope": "active_tab_only",
+    "active_sheet_id": 794137639,
+    "pending_ids_in_live_scope": true,
+    "archived_ids_overlapping_pending": 0,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "attempt": 109,
+    "owner": "supervisor:181860",
+    "queue_state_at_probe": "running",
+    "retained_gate": "waiting_human",
+    "supervisor_alive": true,
+    "supervisor_child_observed": true,
+    "consumer_heartbeat_phase": "dispatching",
+    "consumer_cron_active": true,
+    "worker_failure_streak": 0,
+    "native_claim_observed": false,
+    "worksheet_writer_os_lock_observed": false,
+    "pc1_lease_occupied": false,
+    "final_delivery_id": null
+  },
+  "transport": {
+    "canonical_pc1_peer_offline": true,
+    "local_tailscale_running_and_online": true,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "approved_chrome_accounts_inspected": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready_proven": false,
+    "ssh_or_cua_retried": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_discord_delivery_get": "1586007529253642313",
+    "partial_financial_receipt": "financial-validation-partial.json",
+    "checkpoint_h_d_match_partial_receipt": true,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_after_pc1": ["conciliação final pela API", "validação final da planilha", "entrega canônica com GET independente"]
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "O mesmo supervisor verifica primeiro conectividade e disponibilidade do PC1; somente com PC1 online e livre, inspeciona sem input a aba Accounts no Chrome aprovado. Nenhum novo desafio Meta foi comprovado.",
+  "writes": "Somente esta evidência local. Sem mudanças na fila, no checkpoint, na lease, na agenda, na planilha, na Meta ou no Discord."
+}
