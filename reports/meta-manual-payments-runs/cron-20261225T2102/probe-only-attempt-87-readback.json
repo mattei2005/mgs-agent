@@ -1,0 +1,75 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "probe_only",
+  "status": "pc1_transport_unavailable_auth_unobserved",
+  "auth_ready": false,
+  "retain_prior_human_gate": true,
+  "authority": {
+    "actor_id": "344196393512075265",
+    "business_thread_id": "1563926766286803004",
+    "verified_by_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "attempt": 87,
+    "claimed_event_id": 130467,
+    "previous_state": "waiting_human",
+    "owner": "supervisor:3775148",
+    "owner_process_observed_alive": true,
+    "existing_resolver_cron_present_and_service_active": true,
+    "native_fire_claim_active": false,
+    "workbook_writer_lock_holders": [],
+    "desktop_lease_present": false
+  },
+  "transport": {
+    "probe_at": "2026-12-26T11:34:51.756357-05:00",
+    "tailscale_backend_running": true,
+    "local_peer_online": true,
+    "pc1_peer_online": false,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "tailscale_ping": "timed out; no reply",
+    "ssh_tcp22": "timeout",
+    "chrome_inspected": false,
+    "authentication_challenge_observed": null,
+    "ui_inputs": 0
+  },
+  "workbook": {
+    "live_get_at": "2026-12-26T11:35:44.335711-05:00",
+    "canonical_sa_drive_can_edit_and_sheets_get": true,
+    "active_ids_match_live_contract": true,
+    "original_partial_grid_matches_morning_before_exactly": true,
+    "live_active_grid_matches_morning_partial_exactly": true,
+    "frozen_gids_match_original_prewrite_exactly": [271321738, 554305337, 1293802358],
+    "original_partial_receipt_sha256": "1e23de1f0bb23c43a8bb7b5055bb41369c753d68a67363105676b7171a095889",
+    "morning_partial_receipt_sha256": "95de8755e471413df262acf1860d7133ae4da7fde2b0ff4b2bfe4bdc7f612adf",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "both_ledgers_match_attempt_80": true
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "h_count": 39,
+    "d_event_count": 6,
+    "exact_pending_fields": ["pending_h_ids", "pending_d_events"],
+    "all_ids_in_current_authorized_scope": true,
+    "next": "Supervisor preserves the existing gate. On verified PC1 availability, check the same Chrome surface without input; do not resume missing H/D, final API and workbook verification or canonical delivery without admission."
+  },
+  "delivery": {
+    "original_partial_notice_verified_by_get": "1586203470069895179",
+    "later_partial_notice_verified_by_get": "1586369599836786809",
+    "later_other_message_verified_as_infra_alert": "1586378113372131402",
+    "final_delivery_verified": false
+  },
+  "writes": {
+    "queue": 0,
+    "checkpoint": 0,
+    "workbook": 0,
+    "meta": 0,
+    "discord": 0
+  }
+}
