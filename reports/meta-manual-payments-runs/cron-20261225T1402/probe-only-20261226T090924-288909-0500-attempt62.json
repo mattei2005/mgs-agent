@@ -1,0 +1,90 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "recorded_at": "2026-12-26T09:09:24.288909-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "exact_discord_gets_rodolfo": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "native_job_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_authorized_scope_matches_frozen": true
+  },
+  "ownership": {
+    "queue_readback": {
+      "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+      "state": "running",
+      "owner": "supervisor:3619622",
+      "attempts": 62,
+      "failures": 0,
+      "delivery_id": null
+    },
+    "worker_pid_matched_current_claim": 3622208,
+    "resolver_heartbeat": {
+      "at": 1798293792.7839253,
+      "phase": "dispatching",
+      "pid": 3619622
+    },
+    "original_native_claim_present_at_preflight": false,
+    "writer_lock_observed": false,
+    "pc1_lease_state_present": false,
+    "transition_owner": "existing supervisor"
+  },
+  "transport": {
+    "observed_at_et_minute": "2026-12-26T09:06-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "ping": "timeout_no_reply",
+    "ssh_tcp_reachable": false,
+    "accounts_observed": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "workbook": {
+    "get_at": "2026-12-26T09:08:37.945446-05:00",
+    "drive_http": 200,
+    "sheets_http": 200,
+    "active_and_archive_ids_match_contract": true,
+    "active_exactly_matches_authorized_0802_partial": true,
+    "active_matches_2102_partial": false,
+    "protected_tabs_match_1402_prewrite": [
+      1293802358,
+      271321738,
+      554305337
+    ],
+    "own_partial_notice_exact_get": "1586098040861630604",
+    "newer_0802_partial_notice_exact_get": "1586369599836786809",
+    "pending_h_cells_equal_1402": 39,
+    "pending_d_cells_equal_1402": 6,
+    "ledger_checksums": {
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+    },
+    "h_ledger_unchanged_since_previous_probe": true,
+    "d_ledger_unchanged_since_previous_probe": true,
+    "own_final_delivery_validated": false
+  },
+  "checkpoint": {
+    "sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "pending_h_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_h_count": 39,
+    "pending_d_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_d_count": 6
+  },
+  "next": "Mesmo supervisor, com backoff: quando PC1 online e livre, revalidar a janela aprovada e ler Accounts sem clicar ou digitar; preservar o gate se inconclusivo. Sem replay do parcial, faltam H/D, reconciliação Meta GET, readback final e entrega canônica verificada.",
+  "effects": {
+    "desktop_actions": 0,
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0
+  }
+}
