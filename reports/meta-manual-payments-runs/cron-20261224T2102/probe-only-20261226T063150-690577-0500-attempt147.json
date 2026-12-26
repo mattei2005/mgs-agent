@@ -1,0 +1,103 @@
+{
+  "observed_at_et": "2026-12-26T06:31:50.690577-05:00",
+  "authority": {
+    "retained_exact_get_receipt": "probe-only-20261226T045603-784304-0500.json",
+    "retained_receipt_sha256": "9428a6b172ac0285f35649fd63138441709eaf48816e0349419d17695281c82d",
+    "authority_messages": [
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "fresh_discord_get": false,
+    "owner_allowlisted": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "authorized_scope_and_live_origin_match": true
+  },
+  "owner": {
+    "attempt": 147,
+    "owner": "supervisor:3472879",
+    "worker_pid": 3473743,
+    "worker_binding_verified": true,
+    "prior_gate": "waiting_human",
+    "heartbeat": {
+      "at": 1798284492.8799539,
+      "phase": "dispatching",
+      "pid": 3472879
+    },
+    "supervisor_flock": [
+      3472869
+    ],
+    "native_fire_claim_present": false,
+    "other_pc1_running": 0,
+    "finance_worker_pids": [],
+    "run_worker_pids": [],
+    "writer_lock_pids": [],
+    "pc1_lease": {
+      "present": false,
+      "active": false,
+      "invalid": false
+    },
+    "consumer_cron_expression": "2-57/5 * * * *",
+    "cron_service_active": true
+  },
+  "transport": {
+    "exact_peer_count": 1,
+    "peer_hostname_matches": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "fresh_gate_observed": null,
+    "accounts_ui_observed": false,
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "auth_ready": false,
+    "ping_ssh_and_ui_not_repeated": true
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "original_partial_sheet_snapshot_sha256": "74d44b25c669ea77f5a476a1e02671a9d01669c0c28a27d60ed7a7022a1ab64b",
+    "latest_partial_sheet_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "prior_hashes_match": {
+      "checkpoint_sha256": true,
+      "partial_financial_receipt_sha256": true,
+      "original_partial_sheet_snapshot_sha256": true,
+      "latest_partial_sheet_snapshot_sha256": true,
+      "h_ledger_sha256": true,
+      "d_ledger_sha256": true
+    },
+    "pending_h_count": 39,
+    "pending_d_count": 1,
+    "partial_notice_prior_get": "1585841798918447315",
+    "final_queue_delivery_id": null,
+    "final_local_delivery_exists": false,
+    "independent_coverage": [],
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "original_partial_snapshot": "workbook-partial-readback.json",
+    "latest_partial_snapshot": "../cron-20261225T2102/workbook-partial-readback.json",
+    "fresh_sheet_get": false,
+    "business_refresh_complete": false,
+    "remaining_stages": [
+      "same_pc1_accounts_auth_probe",
+      "h_outstanding_balance",
+      "d_card_event",
+      "final_api_reconciliation",
+      "workbook_readback",
+      "canonical_delivery_and_independent_verification"
+    ]
+  },
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "thread_id": "1563926766286803004",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "business_queue_checkpoint_discord_and_infra_writes": 0,
+  "next_safe_step": "Only the existing supervisor rechecks resource and cooldown; once the exact PC1 is online and free, observe the already-open Digital Trust Accounts tab on the approved Chrome without input. Keep the previous auth gate until positive same-target evidence; do not replay accepted writes or the partial notice."
+}
