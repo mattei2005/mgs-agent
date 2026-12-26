@@ -1,0 +1,76 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "reconcile_first",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "actor_id": "344196393512075265",
+    "business_thread_id": "1563926766286803004",
+    "verified_discord_messages": ["1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "observed_at": "2026-12-26T08:16:12-05:00",
+    "state_observed": "running",
+    "owner": "supervisor:3574149",
+    "worker_pid_verified": 3576807,
+    "attempt": 80,
+    "worker_failures": 0,
+    "needs_reconciliation": true,
+    "supervisor_heartbeat_at": "2026-12-26T08:13:12.451047-05:00",
+    "scheduled_consumer_check": "2026-12-26T08:17:00-05:00",
+    "scheduled_check_is_not_a_confirmed_retry": true,
+    "existing_consumer_cron_and_service_verified": true,
+    "native_fire_claim": null,
+    "workbook_writer_lock_holders": [],
+    "desktop_lease_present": false,
+    "queue_writes": 0
+  },
+  "transport": {
+    "backend_running": true,
+    "local_peer_online": true,
+    "exact_pc1_peer_online": false,
+    "last_seen": "2026-12-24T20:24:16.1Z",
+    "same_target_prior_transport_timeout_receipt": "../cron-20261226T0802/pc1-transport-retry.json",
+    "chrome_inspected": false,
+    "authentication_gate_observed": null,
+    "ui_inputs": 0
+  },
+  "workbook": {
+    "live_get_at": "2026-12-26T08:15:38.951991-05:00",
+    "canonical_sa_drive_edit_and_sheets_get_verified": true,
+    "original_partial_receipt_sha256": "1e23de1f0bb23c43a8bb7b5055bb41369c753d68a67363105676b7171a095889",
+    "reconciled_newer_source": "native:zeus:2ee720363d7d:20261226T0802",
+    "newer_partial_receipt_sha256": "95de8755e471413df262acf1860d7133ae4da7fde2b0ff4b2bfe4bdc7f612adf",
+    "original_partial_grid_matches_newer_before_exactly": true,
+    "live_active_grid_matches_newer_partial_after_exactly": true,
+    "live_active_grid_matches_original_partial_after_exactly": false,
+    "active_rows_exact": 56,
+    "frozen_gids_exact_to_prewrite": [271321738, 554305337, 1293802358],
+    "archived_rows_exact": 146,
+    "old_pending_h_unchanged": 39,
+    "old_pending_d_unchanged": 6,
+    "new_ledger_proofs": 0,
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "writes": 0
+  },
+  "delivery": {
+    "original_partial_notice_get_verified": "1586203470069895179",
+    "only_later_message_is_newer_occurrence_partial_get_verified": "1586369599836786809",
+    "exact_finance_delivery_adapter_registered": false,
+    "exact_active_finance_observer_registered": false,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "exact_pending_id_fields": ["pending_h_ids", "pending_d_events"],
+    "next_steps": ["Respect supervisor cooldown, FIFO and writer ownership; revalidate private PC1 availability without opening an alternative session.", "When available and admitted, verify the same Chrome surface and read only missing H and original D events; preserve observations from newer slots and never restore the original partial grid.", "Reconcile the final API data and exact workbook GET; bind the canonical finance adapter and independent delivery verifier to this slot before final closure. Do not substitute the next slot or send a manual copy."],
+    "retry_owner": "existing_automation_supervisor"
+  }
+}
