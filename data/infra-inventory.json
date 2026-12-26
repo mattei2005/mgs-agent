@@ -12067,7 +12067,7 @@
       "log_retention": "archives preserved; no automatic deletion",
       "logrotate_config": "/root/mgs-agent/config/runcloud-logrotate.conf",
       "logrotate_state": "/root/mgs-agent/data/runcloud-logrotate.status",
-      "manual_backup_audit_procedure_section": "On-demand backup coverage and recurrence audit — read-only site/webapp coverage and snapshot history; independent of the active-job monitor.",
+      "manual_backup_audit_procedure_section": "On-demand backup coverage and recurrence audit — read-only site/webapp coverage and snapshot history; distinguishes daily frequency and observed runDate from the dashboard schedule; checks effective workbook audience before publishing.",
       "procedure": "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/runcloud-initial-monitoring.md",
       "quota_control_update": {
         "api_control": "Persist provider Retry-After/reset; one request on initial 429, zero API/credential requests during cooldown; no implicit recovery",
