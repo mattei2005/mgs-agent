@@ -1190,6 +1190,33 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "autopush-index-lock-recovery-8d43882e94bd4f625fece0e2",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1586212243333456055",
+      "cause": "Native staging at 21:39:53 ET failed on an aged empty Git index.lock. A gateway-proxied oneshot began just before the inode birth, but no process-level evidence attributes the lock to that session. Guard activation on an already-running receiver is not proven by patched source or launcher environment.",
+      "correction": "Moved only inode 2174860 into same-filesystem no-overwrite quarantine; original index verified byte-identical before the native watcher retry. Pinned the exact pre-alert flush and canonical recovery notice slot in the read-only observer. No manual Git writer, scheduler change, or gateway restart.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "488474bcc94046d40be548b08fa2f6b38a1e1fd72ac15f0f862cb5a2ae0d1dd9",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "4d10d1723b475af31790eff69785f34c7a9730f3aa89e353488e9456dc1d9226",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "338fee65464c2f90e93b3f1fe10541699cda731a681cc3d721fe70f8aebeca71"
+      },
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/8d43882e94bd4f625fece0e2/lock-quarantine-receipt.json",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/8d43882e94bd4f625fece0e2/recovery-checkpoint.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/8d43882e94bd4f625fece0e2/recovery-evidence.json",
+      "first_native_retry_commit": "df9071ec160de443edbff8cbb3131765514dad46",
+      "scheduled_monitor": "2026-12-25T21:56:00-05:00",
+      "tests_passed": 488,
+      "status": "native_push_verified_waiting_scheduled_notice",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586215027978010707"
+    },
+    {
       "id": "autopush-index-lock-recovery-dd4ac5496e55dd13f5b42f41",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
