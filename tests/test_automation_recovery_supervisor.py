@@ -116,6 +116,55 @@ class SupervisorTests(unittest.TestCase):
             self.assertFalse(self.m.dec25_pc1_transport_only(row,'resume_safe',dict(source,authority_message_id='other'),base))
         probe.assert_not_called()
 
+    def test_dec25_evening_reconciled_wait_keeps_reconcile_gate_and_rejects_drift(self):
+        base,source,row=self.dec25_pc1_fixture(evening=True)
+        q=self.q
+        q.db.execute('INSERT INTO requests(key,source_key,source,state,cause,created,updated,due,observation,needs_reconciliation) VALUES(?,?,?,?,?,?,?,?,?,?)',
+                     (row['key'],row['source_key'],row['source'],'retry_scheduled','retry_scheduled',100,100,200,row['observation'],1))
+        row=q.get(row['key'])
+        profiles=base/'profiles';jobs=profiles/'zeus/cron/jobs.json';jobs.parent.mkdir(parents=True)
+        job={'id':source['job_id'],'last_dispatch':{'scheduled_at':source['scheduled_at']}}
+        jobs.write_text(json.dumps({'jobs':[job]}))
+        runs=base/'runs';work=runs/row['key'];work.mkdir(parents=True)
+        state=base/'data/meta-manual-payments';state.mkdir(parents=True)
+        ledger_names=('pc1-pay-now-ledger.json','pc1-card-ledger.json')
+        for name in ledger_names:(state/name).write_bytes(b'{}')
+        worker={'pid':123,'start_ticks':'42','started':199}
+        worker_file=work/'worker.json'
+        worker_file.write_text(json.dumps(dict(worker,state='finished',returncode=0)))
+        checkpoint=Path(source['checkpoint']);before=checkpoint.read_bytes()
+        with patch.object(self.m,'PROFILES',profiles), patch.object(self.m,'build_prompt',return_value='validated'), \
+             patch.dict(self.m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(runs)}), \
+             patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True) as offline, \
+             patch.object(self.m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')):
+            gate=self.m.dec25_pc1_transport_only
+            self.assertFalse(gate(row,'reconcile_first',source,base))
+            (work/'pc1-offline-reconciliation.json').write_text(json.dumps(dict(
+                status='readback_verified_pc1_offline',source_key=row['source_key'],contract_hash=source['contract_hash'],
+                worker=worker,checkpoint_sha256=hashlib.sha256(before).hexdigest(),
+                ledger_sha256={name:hashlib.sha256(b'{}').hexdigest() for name in ledger_names})))
+            self.assertEqual(self.m.drive(q,{},lambda r,mode:self.m.run_worker(r,mode,base=base),
+                                          lambda:False,lambda _:False,lambda *_:self.fail('notified'),now=200),1)
+            waiting=q.get(row['key'])
+            self.assertEqual((waiting['state'],waiting['needs_reconciliation'],waiting['due'],waiting['delivery_id']),
+                             ('waiting_resource',1,500,None))
+            offline.return_value=False
+            self.assertFalse(gate(waiting,'reconcile_first',source,base))
+            offline.return_value=True
+            self.assertFalse(gate(waiting,'probe_only',source,base))
+            self.assertFalse(gate(dict(waiting,delivery_id='accepted'),'reconcile_first',source,base))
+            jobs.write_text(json.dumps({'jobs':[dict(job,fire_claim={'by':'native'})]}))
+            self.assertFalse(gate(waiting,'reconcile_first',source,base))
+            jobs.write_text(json.dumps({'jobs':[job]}))
+            worker_file.write_text(json.dumps(dict(worker,started=201,state='finished',returncode=0)))
+            self.assertFalse(gate(waiting,'reconcile_first',source,base))
+            worker_file.write_text(json.dumps(dict(worker,state='finished',returncode=0)))
+            checkpoint.write_bytes(before+b'\n')
+            self.assertFalse(gate(waiting,'reconcile_first',source,base))
+            checkpoint.write_bytes(before)
+            (state/ledger_names[0]).write_bytes(b'{"fresh":true}')
+            self.assertFalse(gate(waiting,'reconcile_first',source,base))
+
     def test_dec25_offline_cannot_suppress_other_scopes_or_changed_phase(self):
         base,source,row=self.dec25_pc1_fixture()
         cases=[(row,'probe_only',source),(row,'verify_only',source),(row,'reconcile_first',source),

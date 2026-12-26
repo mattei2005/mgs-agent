@@ -343,9 +343,28 @@ def pc1_peer_explicitly_offline():
         return False  # Unknown transport is not positive evidence of an offline peer.
 
 
+def dec25_evening_reconciled_readback(row,base,checkpoint):
+    root=Path(os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))/row['key']
+    try:
+        readback=json.loads((root/'pc1-offline-reconciliation.json').read_text())
+        last_worker=json.loads((root/'worker.json').read_text())
+        if (readback['status'],readback['source_key'],readback['contract_hash'])!=(
+                'readback_verified_pc1_offline',DEC25_EVENING_PC1_SOURCE,DEC25_PC1_HASH):return False
+        if (last_worker['state'],last_worker.get('returncode'))!=('finished',0):return False
+        # A later full worker may have reached the target. Its launch invalidates
+        # the readback even when the older request's reconciliation bit is still set.
+        if readback['worker']!={k:last_worker[k] for k in ('pid','start_ticks','started')}:return False
+        if readback['checkpoint_sha256']!=hashlib.sha256(checkpoint.read_bytes()).hexdigest():return False
+        state=base/'data/meta-manual-payments'
+        return all(readback['ledger_sha256'][name]==hashlib.sha256((state/name).read_bytes()).hexdigest()
+                   for name in ('pc1-pay-now-ledger.json','pc1-card-ledger.json'))
+    except (OSError,ValueError,TypeError,KeyError):return False
+
+
 def dec25_pc1_transport_only(row,mode,source,base):
-    if mode!='resume_safe':return False
     pair=(row['key'],row['source_key'])
+    reconciled_wait=mode=='reconcile_first' and pair==(DEC25_EVENING_PC1_KEY,DEC25_EVENING_PC1_SOURCE)
+    if mode!='resume_safe' and not reconciled_wait:return False
     if pair==(DEC25_PC1_KEY,DEC25_PC1_SOURCE):
         slot,directory=DEC25_PC1_SLOT,'cron-20261225T1402'
     elif pair==(DEC25_EVENING_PC1_KEY,DEC25_EVENING_PC1_SOURCE):
@@ -358,10 +377,11 @@ def dec25_pc1_transport_only(row,mode,source,base):
         try:
             jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
             job,=(j for j in jobs if j['id']==source['job_id'])
-            if job.get('last_dispatch',{}).get('scheduled_at')!=slot:return False
+            if job.get('last_dispatch',{}).get('scheduled_at')!=slot or job.get('fire_claim'):return False
         except (OSError,ValueError,TypeError,KeyError,AttributeError):return False
     else:return False
-    if row.get('needs_reconciliation') or 'pc1' not in (row.get('observation') or '').casefold():return False
+    if (bool(row.get('needs_reconciliation'))!=reconciled_wait or row.get('delivery_id')
+            or 'pc1' not in (row.get('observation') or '').casefold()):return False
     if not re.search(r'offline|inacess[ií]vel',row['observation'],re.I):return False
     checkpoint=base/'reports/meta-manual-payments-runs'/directory/'checkpoint-partial.json'
     if (source.get('resource'),source.get('stage'),source.get('scheduled_at'),source.get('contract_hash'),source.get('checkpoint'))!=(
@@ -372,6 +392,7 @@ def dec25_pc1_transport_only(row,mode,source,base):
     return ((progress.get('source_key'),progress.get('scheduled_at'),progress.get('state'))==
             (row['source_key'],slot,'waiting_resource_pc1_transport')
             and bool(progress.get('pending_h_ids') or progress.get('pending_d_events'))
+            and (not reconciled_wait or dec25_evening_reconciled_readback(row,base,checkpoint))
             and pc1_peer_explicitly_offline())
 
 
