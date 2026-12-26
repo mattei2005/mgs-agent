@@ -1,0 +1,273 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T15:00:07.015727-05:00",
+  "authority_verified": true,
+  "authority_and_partial_delivery_get": [
+    {
+      "id": "1563960345826037821",
+      "exact": true,
+      "author": "344196393512075265",
+      "bot": false,
+      "matches": [
+        "planilha"
+      ]
+    },
+    {
+      "id": "1575022093777637377",
+      "exact": true,
+      "author": "344196393512075265",
+      "bot": false,
+      "matches": [
+        "saldo",
+        "cron"
+      ]
+    },
+    {
+      "id": "1579207862499155989",
+      "exact": true,
+      "author": "344196393512075265",
+      "bot": false,
+      "matches": [
+        "planilha",
+        "saldo",
+        "pode"
+      ]
+    },
+    {
+      "id": "1586007529253642313",
+      "exact": true,
+      "author": "1496296175014252634",
+      "bot": true,
+      "matches": [
+        "planilha",
+        "saldo",
+        "pc1",
+        "parcial",
+        "cron",
+        "fila"
+      ]
+    },
+    {
+      "id": "1586369599836786809",
+      "exact": true,
+      "author": "1496296175014252634",
+      "bot": true,
+      "matches": [
+        "planilha",
+        "saldo",
+        "pc1",
+        "parcial",
+        "cron",
+        "fila"
+      ]
+    },
+    {
+      "id": "1569193434189668453",
+      "exact": true,
+      "author": "344196393512075265",
+      "bot": false,
+      "matches": [
+        "pode"
+      ]
+    }
+  ],
+  "job": {
+    "enabled": true,
+    "state": "scheduled",
+    "next_run_at": "2026-12-26T21:02:00-05:00",
+    "fire_claim": false,
+    "thread": "1563926766286803004",
+    "human": "344196393512075265",
+    "scope": "1185714635991679006",
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974"
+  },
+  "queue": {
+    "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+    "state": "running",
+    "cause": "original_writer_active",
+    "attempts": 101,
+    "failures": 0,
+    "owner": "supervisor:4087446",
+    "delivery_id": null,
+    "due": "2026-12-26T14:08:12.278562-05:00",
+    "lease_until": "2026-12-26T15:18:14.050244-05:00",
+    "source_matches": true,
+    "owner_live": true,
+    "events": [
+      {
+        "at": "2026-12-26T14:58:14.050244-05:00",
+        "kind": "claimed",
+        "previous_state": "waiting_human"
+      },
+      {
+        "at": "2026-12-26T14:03:12.278562-05:00",
+        "kind": "deferred",
+        "previous_state": null
+      },
+      {
+        "at": "2026-12-26T14:00:58.221121-05:00",
+        "kind": "deferred",
+        "previous_state": null
+      }
+    ],
+    "consumer_pid": 4087446,
+    "consumer_phase": "dispatching",
+    "consumer_at": "2026-12-26T14:58:13.957047-05:00"
+  },
+  "supervisor_processes": [
+    {
+      "pid": 4087446,
+      "ppid": 4087445,
+      "proc": "python3",
+      "operation_key_in_prompt": false
+    },
+    {
+      "pid": 4087889,
+      "ppid": 4087446,
+      "proc": "hermes",
+      "operation_key_in_prompt": true
+    }
+  ],
+  "consumer_cron_observed": "2-57/5 * * * *",
+  "locks": {
+    "writer_file_exists": true,
+    "writer_active": false,
+    "pc1_lease_state": "absent"
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "single_tailscale_ping": "timed_out",
+    "ssh_or_ui_attempted": false,
+    "accounts_checked": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "contract": {
+    "sheet_id": 794137639,
+    "authority": "1579207862499155989",
+    "archive_writes_disabled": true,
+    "h_ids_in_scope": true,
+    "d_ids_in_scope": true,
+    "changed_contract_keys": [
+      "last_regroup_report"
+    ],
+    "scope_equal": {
+      "sheet_id": true,
+      "sheet_title": true,
+      "spreadsheet_id": true,
+      "account_ids": true,
+      "pay_now_account_ids": true,
+      "archived_account_ids": true,
+      "recurring_scope": true,
+      "balance_views": true,
+      "account_scope_authority_message": true
+    },
+    "pending_same_h": true,
+    "pending_same_d": true
+  },
+  "reconciliation": {
+    "h": 39,
+    "d": 4,
+    "same_slot_partial_status": "validated_partial_pc1_unavailable",
+    "later_receipts": [
+      {
+        "slot": "cron-20261225T0802",
+        "receipt": "financial-validation-partial.json",
+        "status": "validated_partial_pc1_unavailable",
+        "h_count": {
+          "business_refresh_complete": false,
+          "fresh_metrics_count": 56,
+          "fresh_h_count": 0
+        }
+      },
+      {
+        "slot": "cron-20261225T1402",
+        "receipt": "financial-validation-partial.json",
+        "status": "validated_partial_pc1_unavailable",
+        "h_count": {
+          "business_refresh_complete": false,
+          "fresh_metrics_count": 56,
+          "fresh_h_count": 0
+        }
+      },
+      {
+        "slot": "cron-20261225T2102",
+        "receipt": "financial-validation-partial.json",
+        "status": "validated_partial_pc1_unavailable",
+        "h_count": {
+          "business_refresh_complete": false,
+          "fresh_metrics_count": 56,
+          "fresh_h_count": 0
+        }
+      },
+      {
+        "slot": "cron-20261226T0802",
+        "receipt": "financial-validation-partial.json",
+        "status": "validated_partial_pc1_unavailable",
+        "h_count": {
+          "business_refresh_complete": false,
+          "fresh_metrics_count": 56,
+          "fresh_h_count": 0
+        }
+      },
+      {
+        "slot": "cron-20261226T1402",
+        "receipt": "financial-validation-partial.json",
+        "status": "validated_partial_pc1_unavailable",
+        "h_count": {
+          "business_refresh_complete": false,
+          "fresh_metrics_count": 56,
+          "fresh_h_count": 0
+        }
+      }
+    ],
+    "ledger": {
+      "pc1-pay-now-ledger.json": {
+        "matched": 39,
+        "timestamp_fields_in_matching_records": [
+          "read_at"
+        ],
+        "fresh_at_or_after_slot": 0,
+        "timestamps_unparsed": 0,
+        "latest_proof_at": "2026-12-24T14:26:36.456294-05:00",
+        "sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+      },
+      "pc1-card-ledger.json": {
+        "matched": 4,
+        "timestamp_fields_in_matching_records": [
+          "read_at"
+        ],
+        "fresh_at_or_after_slot": 0,
+        "timestamps_unparsed": 0,
+        "latest_proof_at": "2026-12-23T22:32:54.334229-05:00",
+        "sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+      },
+      "last_regroup_report_matches_later_native_run": true
+    },
+    "sha256": {
+      "checkpoint-partial.json": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+      "financial-validation-partial.json": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+      "digital-trust-workbook-contract.json": "ebdfc7e132f1dbf1af981ebb465252faa3ff1bd74fc78ef5fcc0705bc27236db"
+    },
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining_after_access": [
+      "H Outstanding balance",
+      "D paid-card events",
+      "final API reconciliation",
+      "final workbook validation",
+      "canonical delivery and independent readback"
+    ],
+    "live_sheet_read_this_probe": false
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Assim que o PC1 estiver novamente online e livre, o supervisor deve revalidar a sessão dona e inspecionar em leitura a aba Accounts do mesmo Chrome aprovado. Não pedir nova autenticação sem evidência de desafio na superfície correta nem repetir fases validadas.",
+  "writes": "Somente este recibo local; nenhuma alteração na fila, checkpoint, planilha, Meta, Discord, agenda ou lease."
+}
