@@ -1,0 +1,196 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "job_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "checked_at": "2026-12-25T19:35:39.625419-05:00",
+  "queue": {
+    "owner": "supervisor:2865017",
+    "actual_ancestor": false,
+    "state": "running",
+    "prior_gate": "waiting_human",
+    "native_fire_claim_present": false,
+    "writer_lock_held": false,
+    "pc1_lease_held": false,
+    "service_heartbeat": {
+      "at": 1798245189.8974438,
+      "phase": "dispatching",
+      "pid": 2865017
+    },
+    "delivery_id": null
+  },
+  "authority_and_partial_notice_exact_GET": [
+    {
+      "message_id": "1563960055504838767",
+      "channel_id": "1563926766286803004",
+      "author_verified": true,
+      "content_fingerprint": "1566f82b9d0b59be289ed8b87926ec83b4ea1c5b07887543b1ed8faa8bde4200",
+      "message_reference": null
+    },
+    {
+      "message_id": "1563960345826037821",
+      "channel_id": "1563926766286803004",
+      "author_verified": true,
+      "content_fingerprint": "b24530f482340aca19789cde1265e40fae10d23030624a1d67d60b131474a4d6",
+      "message_reference": null
+    },
+    {
+      "message_id": "1575022093777637377",
+      "channel_id": "1563926766286803004",
+      "author_verified": true,
+      "content_fingerprint": "155123168ace49924d230628aae017b5c4efea7447ee782d5ccda01a04ca27bb",
+      "message_reference": null
+    },
+    {
+      "message_id": "1579207862499155989",
+      "channel_id": "1563926766286803004",
+      "author_verified": true,
+      "content_fingerprint": "caad9a4e30e4077457c2ed3e94366d5fff114af21ef7fb857b081f0928c9da5f",
+      "message_reference": null
+    },
+    {
+      "message_id": "1569193434189668453",
+      "channel_id": "1569185140502954077",
+      "author_verified": true,
+      "content_fingerprint": "e6d18270360ef2126b834648c385e673024159c15bf01469ba2fc9b4318fdd6e",
+      "message_reference": null
+    },
+    {
+      "message_id": "1585841798918447315",
+      "channel_id": "1563926766286803004",
+      "author_verified": true,
+      "content_fingerprint": "98f05b9d75a50d2a8caef245d88db4574891d076ba23a2fc35e980246cda0608",
+      "message_reference": null
+    }
+  ],
+  "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+  "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+  "contract_file_sha256": "8523c84fb1cdb3ebe0c1904deff3e669c91ab42c61e37eba5d64a7b7e1fc9efa",
+  "validated_steps": {
+    "regroup_funding.log": "regroup_validated",
+    "refresh_september_invoices.log": "september_invoices_updated_validated",
+    "refresh_workbook.log": "updated_metrics_pending_card_history"
+  },
+  "workbook_readback": {
+    "sheet_id": 794137639,
+    "same_active_ids": true,
+    "active_count": 56,
+    "authored_matches_later_partial": true,
+    "frozen_tabs_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "pending_h_unchanged_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "pending_d_unchanged_ids": [
+      "1150399088163771"
+    ]
+  },
+  "canonical_final_receipt_present": false,
+  "transport": {
+    "tailscale_backend": "Running",
+    "pc1_online": false,
+    "last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ssh_or_cua_attempted": false,
+    "authenticated_meta_read": false,
+    "new_challenge_observed": null
+  },
+  "pending_h_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_events": [
+    {
+      "account_id": "1150399088163771",
+      "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ],
+  "pending_after_auth": [
+    "H/D evidence",
+    "final API reconciliation",
+    "final Sheets GET",
+    "canonical outbox and exact delivery GET"
+  ],
+  "next_probe": "Wait for the same PC1 to be online and free; no-input capture of the approved Chrome Digital Trust Accounts target; preserve human gate unless positively verified.",
+  "effects": "Local receipt only; no business writes, queue changes, checkpoint edits, Chrome inputs or message sends."
+}
