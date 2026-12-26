@@ -1,0 +1,87 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T22:07:17.932451-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_previous_auth_state_preserved",
+  "authority": {
+    "verified_discord_author": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "verified_human_message_ids": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash_matches": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_enabled": true,
+    "native_fire_claim": false,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "business_id": "155263197283282"
+  },
+  "ownership": {
+    "supervisor_claim": "supervisor:3021012",
+    "worker": {
+      "pid": 3021205,
+      "start_ticks": 276308618
+    },
+    "state": "running",
+    "previous_gate": "waiting_human",
+    "other_running_pc1_operations": 0,
+    "pc1_lease_state_present": false,
+    "workbook_writer_flock_observed": false,
+    "consumer_heartbeat_and_native_resolver_schedule_verified": true
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "reason_no_ssh_retry": "PC1 permanece offline; timeouts da rota aprovada já documentados. Sem repetir SSH ou abrir outro perfil.",
+    "chrome_accounts_observed": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_events_count": 1,
+    "fresh_h_proofs_since_slot": 0,
+    "fresh_d_proofs_since_slot": 0,
+    "canonical_sa_sheets_get_at": "2026-12-25T22:05:46.369573-05:00",
+    "active_authored_matches_latest_partial": true,
+    "frozen_tabs_authored_unchanged": [
+      554305337,
+      271321738,
+      1293802358
+    ],
+    "original_discord_partial_get": "1585841798918447315",
+    "later_partial_messages_get": [
+      "1586098040861630604",
+      "1586203470069895179"
+    ],
+    "final_delivery_id": null,
+    "independent_coverage_records": 0
+  },
+  "remaining": [
+    "prova UI para H e D pendentes do checkpoint",
+    "conciliação final Meta API",
+    "readback final Sheets",
+    "entrega canônica e GET"
+  ],
+  "next_step": "Quando PC1 estiver online e livre, conferir a aba Accounts já aberta no Chrome aprovado, sem input. Preservar o bloqueio anterior sem prova positiva e não sobrescrever a parcial mais nova.",
+  "effects": {
+    "only_local_evidence_written": true,
+    "queue_mutations": 0,
+    "checkpoint_mutations": 0,
+    "business_mutations": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0
+  }
+}
