@@ -1,0 +1,83 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "native_job_id": "2ee720363d7d",
+  "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+  "authority_exact_discord_get": {
+    "human_author_id": "344196393512075265",
+    "original_purpose": "1563943171392667679",
+    "original_command": "1563960055504838767",
+    "recurring_schedule": "1563960345826037821",
+    "active_tab_only": "1575022093777637377",
+    "scope_adjudication": "1579207862499155989",
+    "recovery_implementation": "1569193434189668453"
+  },
+  "ownership_observed": {
+    "queue_state": "running",
+    "queue_previous_gate": "waiting_human",
+    "owner": "supervisor:2825488",
+    "worker_pid": 2825680,
+    "worker_matches_queue_and_probe_mode": true,
+    "consumer_heartbeat_phase": "dispatching",
+    "consumer_heartbeat_epoch": 1798243391.0803337,
+    "native_enabled": true,
+    "native_state": "scheduled",
+    "native_fire_claim_present": false,
+    "native_contract_hash_matches": true,
+    "writer_lock_held": false,
+    "pc1_lease_file_present": false
+  },
+  "checkpoint": "checkpoint-partial.json",
+  "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+  "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+  "reconciled_steps": {
+    "regroup_funding": "regroup_validated",
+    "refresh_september_invoices": "september_invoices_updated_validated",
+    "initial_refresh_workbook": "updated_metrics_pending_card_history",
+    "partial_notice_verified_by_get": "1585841798918447315",
+    "final_report_verified": false,
+    "final_delivery_id": null
+  },
+  "transport_observed": {
+    "at": "2026-12-25T19:05:47.644790-05:00",
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "approved_peer_online": false,
+    "approved_peer_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ssh_or_cua_started": false,
+    "meta_authenticated_read_observed": false,
+    "new_meta_challenge_observed": null
+  },
+  "workbook_readback": {
+    "canonical_service_account_drive_and_sheets_verified": true,
+    "sheet_id": 794137639,
+    "active_ids_exact_match": true,
+    "active_accounts_checked": 56,
+    "same_authored_data_as_20261225T1402_partial": true,
+    "frozen_tabs_unchanged": [271321738, 554305337, 1293802358],
+    "pending_h_ids_match_contract": true,
+    "pending_h_ids_unchanged": [
+      "1001115192056600", "1018267074603840", "1034081997659047",
+      "1062887799996139", "1085117577390237", "1107653168698121",
+      "1193600879907304", "1245683183659911", "1419148446852410",
+      "1492168699397108", "1498990138663094", "1526280818302320",
+      "1542257646409395", "1583000095650153", "1600310064116258",
+      "1663268201836138", "1667350644977659", "1736068407518263",
+      "1744611463000838", "1753257812779707", "1754588462350629",
+      "1829406761389732", "1851640026221079", "1877104513669062",
+      "1929541528211413", "2031917360813819", "2392553118185242",
+      "2429758060563333", "2633813727134360", "4511685129081248",
+      "536294549227786", "781612907182683", "7840111366055613",
+      "787796726891306", "814915838330687", "869857549542755",
+      "897046653487466", "908704754163659", "937846586033361"
+    ],
+    "pending_d_event_account_ids_unchanged": ["1150399088163771"]
+  },
+  "next_probe": "Only once the same PC1 is online and free: no-input window inspection of the already-open approved Chrome, exact Digital Trust Accounts and its contract BM, Outstanding balance header and one pending account verified in AX and pixels. No workflow retry authorized by this receipt.",
+  "remaining_after_authentication": ["H/D evidence", "final API reconciliation", "final workbook readback", "canonical report delivery and GET"],
+  "effects": "Local evidence only; no queue, checkpoint, desktop, workbook, Meta or Discord mutation.",
+  "result": "pending_pc1_offline_auth_unverified"
+}
