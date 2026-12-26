@@ -1,0 +1,73 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T03:32:16.436138-05:00",
+  "status": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "actor_id": "344196393512075265",
+    "allowlisted_and_not_blocklisted": true,
+    "native_job_origin_matches": true,
+    "origin_thread_id": "1563926766286803004",
+    "native_contract_sha256": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "discord_exact_human_author_and_channel_get_verified": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "pending_h_and_d_within_current_scope": true,
+    "payments_authorized": false
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_cause": "waiting_human",
+    "owner": "supervisor:3304203",
+    "supervisor_worker_pid_start_and_parent_verified": true,
+    "consumer_heartbeat_and_existing_schedule_verified": true,
+    "native_fire_claim": false,
+    "writer_lock_held_at_check": false,
+    "pc1_lease_active_at_check": false,
+    "queue_delivery_id": null
+  },
+  "transport": {
+    "observed_at": "2026-12-26T03:30:43.281957-05:00",
+    "tailscale_backend_running": true,
+    "tailscale_local_online": true,
+    "pc1_peer_identity_unique": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "no_additional_ping_or_ssh_on_explicitly_offline_peer": true,
+    "same_chrome_inspected": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "drive_and_sheets_get_http": 200,
+    "workbook_and_active_tab_identity_match": true,
+    "active_ids_match_live_contract": true,
+    "active_matches_2102_partial_authored": true,
+    "latest_partial_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "protected_tabs_match_1402_baseline": {"554305337": true, "271321738": true, "1293802358": true},
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_financial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "pending_h": {"count": 39, "cells_match_latest_partial": 39, "ids_ref": "checkpoint-partial.json#/pending_h_ids"},
+    "pending_d": {"count": 6, "cells_match_latest_partial": 6, "events_ref": "checkpoint-partial.json#/pending_d_events"},
+    "partial_notice_id": "1586098040861630604",
+    "partial_notice_exact_discord_get_verified": true,
+    "final_delivery_verified": false,
+    "remaining": [
+      "On reachable and free PC1, inspect the already-open Digital Trust Accounts tab in the same approved Chrome without input",
+      "After positive auth proof and supervisor admission, reconcile current receipts and collect only outstanding H and D",
+      "Final Meta API reconciliation and workbook readback",
+      "Canonical final delivery and exact Discord GET"
+    ]
+  },
+  "effects": {
+    "local_diagnostic_evidence_only": true,
+    "queue_or_checkpoint_writes": 0,
+    "spreadsheet_writes": 0,
+    "discord_posts": 0,
+    "ui_inputs": 0,
+    "payments_or_billing_actions": 0
+  }
+}
