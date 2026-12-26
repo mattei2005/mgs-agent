@@ -1,0 +1,61 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at_et": "2026-12-26T15:43:05.213188-05:00",
+  "result": "pending_pc1_transport_auth_unobserved",
+  "authority": {
+    "discord_get_human_author": "344196393512075265",
+    "human_messages_http_200_exact": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749", "1569193434189668453"],
+    "thread_id": "1563926766286803004",
+    "guild_id": "1185714635991679006",
+    "zeus_whitelist_verified": true,
+    "job_enabled": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_tab_only": 794137639,
+    "active_h_and_archive_sets_match_frozen_contract": true
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_cause": "waiting_human",
+    "owner": "supervisor:4125013",
+    "owner_alive": true,
+    "attempt": 168,
+    "business_failures": 0,
+    "native_fire_claim_observed": false,
+    "parallel_finance_worker_observed": false,
+    "writer_lock_holder_observed": false,
+    "pc1_lease_present": false,
+    "resolver_cron_active": true
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "target_online": false,
+    "target_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "tailscale_ping_exit": 1,
+    "tailscale_ping_result": "timed out; no reply",
+    "accounts_surface_observed": false,
+    "auth_readiness": "unverified",
+    "new_auth_challenge_observed": false,
+    "ssh_or_browser_action_attempted": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_id": "1585841798918447315",
+    "partial_notice_exact_discord_get_http": 200,
+    "original_pending_h_count": 39,
+    "original_pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "original_pending_d_count": 1,
+    "original_pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_original_partial_receipt": true,
+    "last_sheet_readback": "probe-only-20261226T145416-595605-0500-attempt166.json#/reconciliation",
+    "later_slot_is_also_partial": "native:zeus:2ee720363d7d:20261226T1402",
+    "original_business_refresh_complete": false,
+    "queue_final_delivery_id": null
+  },
+  "business_or_queue_writes": false,
+  "next_step": "Preservar o gate anterior sob o mesmo supervisor. Quando o PC1 estiver online e livre, ler sem input somente a aba Accounts já aberta da Digital Trust no Chrome autorizado. Não pedir nova autenticação sem desafio comprovado nessa superfície. Não repetir escritas aceitas; preservar os IDs/evento do checkpoint, a conciliação, a conferência final e a entrega do slot exato."
+}
