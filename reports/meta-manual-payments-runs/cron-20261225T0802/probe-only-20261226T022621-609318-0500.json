@@ -1,0 +1,78 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "mode": "probe_only",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "recorded_at": "2026-12-26T02:26:21.609318-05:00",
+  "thread_id": "1563926766286803004",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_author_and_channel_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "owner_currently_whitelisted": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_and_original_hash_match": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:3245048",
+    "worker_pid": 3245837,
+    "worker_parent_and_start_verified": true,
+    "previous_gate": "waiting_human",
+    "claim_attempt": 67,
+    "heartbeat": {
+      "at": 1798269791.9045026,
+      "phase": "dispatching",
+      "pid": 3245048
+    },
+    "native_fire_claim": false,
+    "writer_lock_held": false,
+    "desktop_lease_present": false
+  },
+  "transport": {
+    "pc1_online": false,
+    "local_tailscale_running_online": true,
+    "exact_peer": true,
+    "peer_last_seen": "2026-12-24T20:24:16.1Z",
+    "ping_repeated": false,
+    "chrome_observed": false,
+    "challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "canonical_sheet_get_at": "2026-12-26T02:25:18.442099-05:00",
+    "active_ids_match_contract": true,
+    "active_matches_2102_partial": true,
+    "frozen_tabs_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "partial_notice_exact_get": "1586007529253642313",
+    "independent_coverage": false,
+    "delivery_id": null,
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "financial_partial_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining_after_ui": [
+      "final_api_reconciliation",
+      "final_workbook_validation",
+      "verified_original_thread_delivery"
+    ]
+  },
+  "next_step": "Preservar o gate. Somente quando a disponibilidade do peer mudar e o PC1 estiver livre, inspecionar a aba Accounts no Chrome aprovado sem input nem troca de identidade. Status negativo repetido não justifica novo ping/SSH ou solicitação de login. O supervisor é dono da próxima admissão.",
+  "effects": {
+    "desktop_actions": 0,
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "local_probe_receipt_only": true
+  }
+}

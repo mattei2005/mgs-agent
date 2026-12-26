@@ -1,0 +1,98 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "observed_at": "2026-12-26T02:21:11.538648-05:00",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "current_allowlist_confirmed": true,
+    "exact_discord_get_author_and_channel_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "original_scope_matches_live": true,
+    "mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "prior_gate": "waiting_human",
+    "supervisor_worker_process_and_probe_mode_verified": true,
+    "other_running_pc1_occurrences": 0,
+    "native_fire_claim_present": false,
+    "pc1_lease_file_present": false,
+    "workbook_writer_flock_observed": false,
+    "resolver_flock_observed": true,
+    "existing_consumer_enabled": true,
+    "heartbeat": {
+      "at": 1798269492.8906574,
+      "phase": "dispatching",
+      "pid": 3243053
+    }
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "exact_pc1": true,
+    "online": false,
+    "active": false,
+    "last_seen": "2026-12-24T20:24:16.1Z",
+    "additional_ping_ssh_or_ui_attempted": false,
+    "auth_ready": false,
+    "fresh_auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "checkpoint_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_count": 39,
+    "pending_d_count": 1,
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "partial_notice_exact_discord_get": "1585841798918447315",
+    "prior_gate_notice_exact_discord_get": "1585875703268905011",
+    "final_delivery_id": null,
+    "independent_coverage_count": 0,
+    "workbook_readback": {
+      "drive_sheets_get": true,
+      "tab_sets_match": true,
+      "active_ids_exact": true,
+      "archive_ids_exact": true,
+      "active_authored_matches_later_partial": true,
+      "protected_tabs_expected": [
+        271321738,
+        554305337,
+        1293802358
+      ],
+      "protected_tabs_matching_baseline": [
+        271321738,
+        554305337,
+        1293802358
+      ],
+      "pending_h_cells_match_later_partial": true,
+      "pending_d_cells_match_later_partial": true,
+      "later_partial_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/workbook-partial-readback.json"
+    }
+  },
+  "remaining_stages": [
+    "same_pc1_accounts_auth_probe",
+    "h_outstanding_balance",
+    "d_card_event",
+    "final_api_reconciliation",
+    "workbook_readback",
+    "canonical_delivery_and_independent_verification"
+  ],
+  "next_safe_step": "Supervisor preserves this occurrence and prior authentication gate. When PC1 is reachable and free, inspect existing Digital Trust Accounts in approved Chrome without input. Reconcile later writes and proofs before any authorized resume.",
+  "writes": {
+    "business": 0,
+    "queue": 0,
+    "checkpoint": 0,
+    "discord": 0,
+    "infrastructure": 0,
+    "local_probe_receipt_only": true
+  }
+}
