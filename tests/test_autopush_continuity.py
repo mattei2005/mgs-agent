@@ -181,6 +181,7 @@ class RepeatedIndexLockContinuityTests(IndexLockContinuityTests):
     alert_id = '1573981654010036305'
     failure_start = ''
     failure_end = ''
+    observation_now = 150
 
     def observe(self, reader=None, db=None):
         key = self.operation_key
@@ -195,7 +196,7 @@ class RepeatedIndexLockContinuityTests(IndexLockContinuityTests):
         (self.base / 'recovery-evidence.json').write_text(json.dumps(receipt))
         return target.index_lock_observation(
             self.base, self.base, db, reader or (lambda *args: {'live': True}),
-            now=150, key=key, alert=alert)
+            now=self.observation_now, key=key, alert=alert)
 
     def test_exact_occurrence(self):
         result = self.observe()
@@ -265,7 +266,10 @@ class RepeatedIndexLockContinuityTests(IndexLockContinuityTests):
                           'name': 'Último commit OK', 'value': commit[:10]}]}]}
         receipt = dict(self.receipt, alert_id=source['id'], native_retry_commit=commit,
                        recovery_notice_id='notice')
-        with patch.object(target.subprocess, 'check_output', side_effect=[b'active', commit.encode()]), \
+        # This fixture covers the legacy exact-ID path independently of the
+        # scheduled discovery contract exercised by the per-slot fixtures.
+        with patch.dict(target.SCHEDULED_INDEX_NOTICES, {}, clear=True), \
+             patch.object(target.subprocess, 'check_output', side_effect=[b'active', commit.encode()]), \
              patch.object(target.subprocess, 'run'), \
              patch('mgs_alert_transport.request', side_effect=[source, notice]) as get:
             result = target.index_lock_live_check(self.base, receipt)
@@ -804,6 +808,12 @@ class December25At1541IndexLockContinuityTests(RepeatedIndexLockContinuityTests)
     alert_id = '1586121647390466189'
     failure_start = '[2026-12-25 15:36:52] Flush do auto-commit: reason=batch_target batches=10 elapsed=398s\n'
     failure_end = '[2026-12-25 15:36:56] ERRO no commit: staging falhou; lote preservado para retry\n'
+    source_stamp = '2026-12-25T15:41:09-05:00'
+    first_push_stamp = '2026-12-25T16:02:00-05:00'
+    latest_push_stamp = '2026-12-25T16:10:10-05:00'
+    notice_stamp = '2026-12-25T16:11:10-05:00'
+    other_slot = '2026-12-25T16:26:10-05:00'
+    failures = '2'
 
     def setUp(self):
         super().setUp()
@@ -818,32 +828,35 @@ class December25At1541IndexLockContinuityTests(RepeatedIndexLockContinuityTests)
         from datetime import datetime
         from unittest.mock import patch
         first, latest, remote = 'a'*40, 'b'*40, 'c'*40
-        source_stamp = '2026-12-25T15:41:09-05:00'
+        source_stamp = self.source_stamp
         source_at = datetime.fromisoformat(source_stamp).timestamp()
-        push_stamp = '2026-12-25T16:10:10-05:00'
+        push_stamp = self.latest_push_stamp
         logs = self.base / 'logs'; logs.mkdir()
         (logs / 'auto-commit-watcher.log').write_text(self.failure_start
             + "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
             + self.failure_end + f'[main {first[:10]}] native retry\n')
         (logs / 'auto-push.log').write_text(
-            f'[2026-12-25T16:02:00-05:00] auto-push OK commit={first[:10]} branch=main\n'
+            f'[{self.first_push_stamp}] auto-push OK commit={first[:10]} branch=main\n'
             f'[{push_stamp}] auto-push OK commit={latest[:10]} branch=main\n')
         bot = {'id': '1496296175014252634'}
         source = {'id': self.alert_id, 'author': bot, 'content': '', 'timestamp': source_stamp,
                   'embeds': [{'title': 'Auto-push falhando', 'color': 15158332, 'fields': [
+                      {'name': 'Falhas consecutivas', 'value': self.failures},
                       {'name': 'Último erro', 'value': 'auto-commit falhou [commit/push não iniciou; consultar auto-commit-watcher.log]'}]}]}
         notice = {'id': '1586129173183143936', 'author': bot, 'content': '', 'mentions': [],
-                  'channel_id': '1498132022634483894', 'timestamp': '2026-12-25T16:11:10-05:00',
+                  'channel_id': '1498132022634483894', 'timestamp': self.notice_stamp,
                   'embeds': [{'title': 'Auto-push restabelecido', 'color': 3066993, 'fields': [
                       {'name': 'Último commit OK', 'value': f'`{latest[:10]}`'},
-                      {'name': 'Falhas anteriores', 'value': '2'}, {'name': 'Horário', 'value': push_stamp}]}]}
+                      {'name': 'Falhas anteriores', 'value': self.failures}, {'name': 'Horário', 'value': push_stamp}]}]}
         receipt = dict(self.receipt, operation_key=self.operation_key, alert_id=self.alert_id,
                        native_retry_commit=first, recovery_not_before=source_at)
         receipt.pop('recovery_notice_id', None)
-        wrong = deepcopy(notice); wrong['timestamp'] = '2026-12-25T16:26:10-05:00'
+        wrong = deepcopy(notice); wrong['timestamp'] = self.other_slot
+        wrong_count = deepcopy(notice); wrong_count['embeds'][0]['fields'][1]['value'] = '9'
         for candidates, exact, failure in (([wrong, notice], notice, None),
                 ([wrong], notice, 'missing or ambiguous'), ([notice, notice], notice, 'missing or ambiguous'),
-                ([notice], wrong, 'readback mismatch')):
+                ([wrong_count], notice, 'missing or ambiguous'), ([notice], wrong, 'readback mismatch'),
+                ([notice], wrong_count, 'readback mismatch')):
             with self.subTest(failure=failure), \
                  patch.object(target.subprocess, 'check_output', side_effect=[b'active', latest.encode(), remote.encode()]), \
                  patch.object(target.subprocess, 'run') as ancestry, \
@@ -864,6 +877,35 @@ class December25At1541IndexLockContinuityTests(RepeatedIndexLockContinuityTests)
         later = '[2026-12-25 15:41:52] Flush do auto-commit: reason=batch_target\n' + lock
         self.assertFalse(target.index_lock_failure_matches(self.failure_start + self.failure_end + later, self.alert_id))
         self.assertTrue(target.index_lock_failure_matches(self.failure_start + lock + self.failure_end + later, self.alert_id))
+
+
+class December25At2041IndexLockContinuityTests(December25At1541IndexLockContinuityTests):
+    operation_key = 'dd4ac5496e55dd13f5b42f41'
+    alert_id = '1586197144606605334'
+    failure_start = '[2026-12-25 20:39:33] Flush do auto-commit: reason=batch_target batches=10 elapsed=222s\n'
+    failure_end = '[2026-12-25 20:39:35] ERRO no commit: staging falhou; lote preservado para retry\n'
+    source_stamp = '2026-12-25T20:41:09-05:00'
+    first_push_stamp = '2026-12-25T20:49:00-05:00'
+    latest_push_stamp = '2026-12-25T20:55:00-05:00'
+    notice_stamp = '2026-12-25T20:56:10-05:00'
+    other_slot = '2026-12-25T21:11:10-05:00'
+    failures = '1'
+    observation_now = 1798250190  # 20:56:30 ET
+
+    def setUp(self):
+        super().setUp()
+        self.state['last_check'] = '2026-12-25T20:56:02-05:00'
+        self.save()
+
+    def test_missing_notice_remains_unverified_before_scheduled_tick(self):
+        self.state['last_check'] = '2026-12-25T20:55:59-05:00'
+        self.save()
+        self.assertFalse(self.observe(lambda *args: self.fail('pre-slot live probe'))['verified'])
+
+    def test_old_monitor_not_green(self):
+        self.receipt['recovery_not_before'] = self.observation_now
+        self.save()
+        self.assertFalse(self.observe()['verified'])
 
 
 if __name__ == '__main__':

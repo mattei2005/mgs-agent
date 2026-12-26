@@ -354,7 +354,7 @@ def index_lock_live_check(base, receipt):
     scheduled = SCHEDULED_INDEX_NOTICES.get(receipt['alert_id'])
     if scheduled and (receipt['alert_id'] == DECEMBER_25_2041_INDEX_ALERT or not receipt.get('recovery_notice_id')):
         slot, failures = datetime.fromisoformat(scheduled[0]).timestamp(), scheduled[1]
-        if source_fields.get('Falhas consecutivas', failures) != failures or not source_at < slot:
+        if source_fields.get('Falhas consecutivas') != failures or not source_at < slot:
             raise ValueError('Scheduled incident mismatch')
         notice_id, commit_prefix, push_stamp = scheduled_index_notice(request, collection, slot, source_at, failures)
         if receipt.get('recovery_notice_id', notice_id) != notice_id:
