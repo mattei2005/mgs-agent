@@ -1,0 +1,106 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "recorded_and_live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "current_owner_whitelisted": true,
+    "active_tab_only": true,
+    "sheet_id": 794137639,
+    "same_occurrence_verified": true,
+    "original_and_current_business_scope_identical": true,
+    "discord_human_reads": [
+      {
+        "id": "1563960345826037821",
+        "verified": true
+      },
+      {
+        "id": "1575022093777637377",
+        "verified": true
+      },
+      {
+        "id": "1579207862499155989",
+        "verified": true
+      },
+      {
+        "id": "1569193434189668453",
+        "verified": true
+      }
+    ]
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:3204111",
+    "child_matches_runtime_receipt": true,
+    "prior_gate": "waiting_human",
+    "native_fire_claim_present": false,
+    "other_running_pc1_or_job_owners": 0,
+    "writer_locks": [],
+    "desktop_lease": "absent",
+    "consumer_heartbeat_at": "2026-12-26T01:33:11.095532-05:00"
+  },
+  "transport": {
+    "observed_at": "2026-12-26T01:35:44.778889-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "exact_wrapper_peer_online": false,
+    "peer_active": true,
+    "peer_last_seen": "2026-12-24T20:24:16.1Z",
+    "active_retry_attempted": false,
+    "chrome_accounts_surface_inspected": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "observed_at": "2026-12-26T01:35:44.495898-05:00",
+    "canonical_drive_and_sheets_get": true,
+    "span_matches": true,
+    "active_exact_account_ids_match_contract": true,
+    "active_account_count": 56,
+    "active_authored_matches_2102_partial": true,
+    "protected_tabs_authored_match_0802_baseline": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "expected_protected_tabs": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "partial_notices": [
+      {
+        "id": "1586007529253642313",
+        "verified": true
+      },
+      {
+        "id": "1586203470069895179",
+        "verified": true
+      }
+    ],
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_original_partial_receipt": true,
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "ledger_sha256": {
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+    },
+    "independent_coverage_rows": 0,
+    "queue_final_delivery_id": null,
+    "final_delivery_verified": false
+  },
+  "next_step": "Preservar o gate e a mesma ocorrência no supervisor; se o PC1 ficar online e livre, inspecionar sem input a lista Accounts da BM autorizada no Chrome aprovado. Sem prova positiva, não liberar retry. Restam somente H/D do checkpoint, conciliação API final, validação da aba e entrega final.",
+  "effects": {
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0,
+    "local_probe_receipt_only": true
+  }
+}
