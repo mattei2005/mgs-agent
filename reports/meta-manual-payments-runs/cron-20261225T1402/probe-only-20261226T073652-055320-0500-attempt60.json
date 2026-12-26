@@ -1,0 +1,97 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_gate_preserved",
+  "authority": {
+    "exact_discord_get_verified_rodolfo": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "frozen_live_targets_match": true
+  },
+  "ownership": {
+    "supervisor_claim": "supervisor:3533811",
+    "worker_pid": 3535107,
+    "worker_start_identity_verified": true,
+    "attempt": 60,
+    "prior_gate": "waiting_human",
+    "native_fire_claim_at_preflight": false,
+    "writer_locked_at_preflight": false,
+    "writer_locked_at_end": false,
+    "pc1_lease_active_at_end": false,
+    "cron_consumer_observed": true,
+    "worker_failure_streak": 0
+  },
+  "transport": {
+    "preflight": {
+      "at_et": "2026-12-26T07:36:48-05:00",
+      "backend": "Running",
+      "self_online": true,
+      "pc1_online": false,
+      "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z"
+    },
+    "recheck": {
+      "at_et": "2026-12-26T07:36:52-05:00",
+      "backend": "Running",
+      "self_online": true,
+      "pc1_online": false,
+      "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z"
+    },
+    "accounts_ui_observed": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "workbook_read_started_et": "2026-12-26T07:36:48-05:00",
+    "workbook_get_http": 200,
+    "active_ids_match": true,
+    "active_matches_latest_partial_authored": true,
+    "protected_tabs": {
+      "271321738": true,
+      "554305337": true,
+      "1293802358": true
+    },
+    "pending_h_cells_unchanged_from_both_partial_snapshots": 39,
+    "pending_d_cells_unchanged_from_both_partial_snapshots": 6,
+    "partial_notice": {
+      "message_id": "1586098040861630604",
+      "exact_get_http": 200,
+      "slot_matches": true
+    },
+    "prior_published_stages": [
+      "funding",
+      "invoices",
+      "initial API"
+    ],
+    "final_delivery_id": null,
+    "independent_coverage_present": false,
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "input_files_stable": true,
+    "pending_h_count": 39,
+    "pending_d_events_count": 6,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events"
+  },
+  "remaining": [
+    "H – Outstanding balance",
+    "D – eventos de cartão",
+    "conciliação final Meta GET",
+    "validação final da planilha",
+    "entrega e verificação independente"
+  ],
+  "next_safe_step": "O mesmo supervisor aguarda a janela de retry e, com o PC1 online e livre, verifica sem input a aba Accounts no Chrome autorizado; sem prova positiva, mantém o bloqueio anterior.",
+  "effects": {
+    "desktop_actions": 0,
+    "lease_writes": 0,
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0
+  }
+}
