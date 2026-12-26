@@ -1,0 +1,92 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "mode": "probe_only",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "observed_at_et": "2026-12-26T11:21:57.424933-05:00",
+  "authority": {
+    "rodolfo_exact_discord_get": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "latest_scope_amendment_verified": true,
+    "scope_amendment_added_accounts": 4,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_tab_only": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:3761347",
+    "attempt": 93,
+    "worker_pid": 3761570,
+    "worker_start_ticks_and_parent_verified": true,
+    "same_job_or_pc1_competing_claims": 0,
+    "native_claim": false,
+    "desktop_lease_present": false,
+    "workbook_writer_lock_held": false,
+    "next_native_tick": "2026-12-26T14:02:00-05:00"
+  },
+  "transport": {
+    "backend_running": true,
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "previous_confirmatory_ping": "timeout_no_reply (attempt 92)",
+    "ping_this_attempt": false,
+    "ping_skip_reason": "peer still explicitly offline with unchanged LastSeen and repeated prior timeouts; no SSH/UI retry while transport remains down",
+    "accounts_checked": false,
+    "new_meta_challenge": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "partial_message_id": "1586007529253642313",
+    "partial_exact_discord_get": true,
+    "later_rodolfo_messages_in_origin": 0,
+    "exact_slot_final_delivery_id": null,
+    "later_native_receipt_partial": true,
+    "later_native_receipt_fresh_h": 0,
+    "live_google_readback_this_attempt": {
+      "canonical_sa": true,
+      "target_gid": 794137639,
+      "live_active_ids_exact": true,
+      "active_authored_grid_matches_latest_native_partial_in_filter_normalized_order": true,
+      "contract_frozen_gids_match_both_snapshots": [
+        1293802358,
+        271321738
+      ]
+    },
+    "pending_h_count": 39,
+    "pending_d_events_count": 4,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "artifact_hashes_unchanged_since_attempt92": {
+      "reports/meta-manual-payments-runs/cron-20261225T0802/checkpoint-partial.json": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+      "reports/meta-manual-payments-runs/cron-20261225T0802/financial-validation-partial.json": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+      "reports/meta-manual-payments-runs/cron-20261225T0802/workbook-partial-readback.json": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+      "data/meta-manual-payments/digital-trust-workbook-contract.json": "78e4c3cfbdb8319b6f34eb174b92d4372bc1474b8ead3c2d2da26c3e805cd608",
+      "data/meta-manual-payments/pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+      "data/meta-manual-payments/pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+    },
+    "remaining": [
+      "PC1 Chrome Accounts authentication probe",
+      "H Outstanding balance",
+      "D paid-card events",
+      "final API reconciliation",
+      "final workbook validation",
+      "canonical delivery and independent readback"
+    ]
+  },
+  "writes": {
+    "business": 0,
+    "queue": 0,
+    "checkpoint": 0,
+    "discord": 0,
+    "desktop_lease": 0,
+    "infrastructure": 0,
+    "only_this_local_probe_receipt": true
+  },
+  "result": "pc1_offline_auth_unverified",
+  "next_condition": "Preserve the existing human gate under the supervisor. Do not repeat the offline ping or open Chrome on unchanged transport evidence; once PC1 connectivity returns and no session owns the desktop, passively verify the approved Accounts surface before AUTH_READY."
+}
