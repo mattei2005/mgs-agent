@@ -1,0 +1,70 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "observed_at": "2026-12-26T00:45:59-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "verified_author_discord_id": "344196393512075265",
+    "workbook_thread_id": "1563926766286803004",
+    "workbook_authority_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "continuity_authority_discord_get": "1569193434189668453",
+    "contract_hash_matches_live_job": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_tab_only": true,
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "supervisor_claim": "supervisor:3162825",
+    "queue_cause": "waiting_human",
+    "worker_pid_and_start_ticks_match": true,
+    "consumer_heartbeat": "2026-12-26T00:43:11-05:00",
+    "next_configured_consumer_tick_not_job_eta": "2026-12-26T00:47:00-05:00",
+    "native_fire_claim": false,
+    "other_running_pc1_or_same_job_claim_count": 0,
+    "finance_writer_lock_held": false,
+    "pc1_lease_observed": false
+  },
+  "pc1": {
+    "tailscale_backend_running": true,
+    "local_tailscale_online": true,
+    "exact_peer_online": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "single_ping_timeout_seconds": 5,
+    "single_ping_replied": false,
+    "chrome_inspected": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "ledger_sha256": {
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+    },
+    "ledgers_predate_slot": true,
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_ids_within_exact_current_targets": true,
+    "partial_notice_0802_discord_get": "1586007529253642313",
+    "partial_notice_2102_discord_get": "1586203470069895179",
+    "queue_final_delivery_id": null,
+    "final_financial_receipt_found": false,
+    "final_delivery_verified": false,
+    "last_live_workbook_check_ref": "probe-only-20261226T001129-0500.json",
+    "live_workbook_readback_repeated_this_probe": false,
+    "remaining_after_pc1": ["final_meta_api_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "next_safe_step": "Preservar o gate humano anterior no supervisor, sem solicitar novo login sem prova. Quando o PC1 estiver online e livre, inspecionar sem input a mesma superfície Accounts no Chrome aprovado. Retomar somente as fases faltantes após prova positiva e reconciliação do escritor ativo.",
+  "effects": {
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "business_writes": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0
+  }
+}
