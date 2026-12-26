@@ -1,0 +1,85 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T10:07:07.610010-05:00",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "result": "pc1_offline_auth_unverified",
+  "authority": {
+    "exact_discord_get_owner_and_channel_matched": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_hash_matches": true,
+    "scope_sets_match_slot": {
+      "account_ids": true,
+      "pay_now_account_ids": true,
+      "archived_account_ids": true
+    }
+  },
+  "ownership": {
+    "owner": "supervisor:3699886",
+    "worker_pid": 3700217,
+    "live_worker_and_parent_verified": true,
+    "heartbeat_at_et": "2026-12-26T10:03:12.984933-05:00",
+    "attempt": 90,
+    "prior_gate": "waiting_human",
+    "native_claim": false,
+    "other_same_job_or_pc1_running": 0,
+    "workbook_writer_lock": "clear",
+    "desktop_lease": "absent",
+    "native_last_slot": "2026-12-26T08:02:00-05:00",
+    "native_next_run": "2026-12-26T14:02:00-05:00"
+  },
+  "transport": {
+    "pc1_peer_online": false,
+    "backend_running": true,
+    "local_online": true,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "accounts_surface_checked": false,
+    "fresh_meta_auth_challenge": null,
+    "auth_ready": false,
+    "ssh_or_ui_attempted": false
+  },
+  "reconciliation": {
+    "partial_discord_message_id": "1586007529253642313",
+    "partial_verified_by_exact_get": true,
+    "final_delivery_verified": false,
+    "original_partial_status": "validated_partial_pc1_unavailable",
+    "later_native_metrics_status": "updated_metrics_pending_card_history",
+    "later_native_metrics_collected_at": "2026-12-26T08:04:41.059793-05:00",
+    "sheet_live_get_this_round": false,
+    "artifact_sha256": {
+      "reports/meta-manual-payments-runs/cron-20261225T0802/checkpoint-partial.json": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+      "reports/meta-manual-payments-runs/cron-20261225T0802/financial-validation-partial.json": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+      "reports/meta-manual-payments-runs/cron-20261225T0802/workbook-partial-readback.json": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+      "data/meta-manual-payments/digital-trust-workbook-contract.json": "78e4c3cfbdb8319b6f34eb174b92d4372bc1474b8ead3c2d2da26c3e805cd608",
+      "data/meta-manual-payments/pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+      "data/meta-manual-payments/pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+    },
+    "pending_h_count": 39,
+    "pending_d_events_count": 4,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining": [
+      "PC1 Accounts access",
+      "H Outstanding balance",
+      "D paid card evidence",
+      "API final reconciliation",
+      "Sheets final validation",
+      "canonical delivery and independent verification"
+    ]
+  },
+  "writes": {
+    "business": 0,
+    "queue": 0,
+    "checkpoint": 0,
+    "discord": 0,
+    "desktop_lease": 0,
+    "infrastructure": 0,
+    "local_receipt_only": true
+  }
+}
