@@ -11389,6 +11389,16 @@
     },
     {
       "agent": "ares",
+      "id": "ares-intake-1586435619557613580",
+      "next_step": "Conferir contrastes RAW/clean, dedupe e variantes; registrar os mesmos IDs e prosseguir na lane canônica.",
+      "objective": "Tratar, renomear e entregar os cinco arquivos literalmente listados (4.mp4–8.mp4) em SHEIN_US_EN/VID/Nicolas - Exclusivos.",
+      "source": "Discord 1516887105543077949/1586435619557613580; snapshot local preparado nicolas-1586435619557613580.bY6H7L/prepared.json",
+      "state": "origem autenticada, cinco ids e checksums nativos congelados na entrada direta; laboratório visual confirma vertical 9:16 com presença humana, sem marca externa observada nas amostras. nenhuma mídia alterada no drive.",
+      "thread_id": "1586435619557613580",
+      "updated_at": "2026-12-26T17:32:19+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "ares-kelly-car-br-br-1547336265840594964",
       "next_step": "Aguardar revisão/liberação expressa da gestora; manter RESERVADO_PELO_GESTOR e ares_eligible=false",
       "objective": "Tratar e mover o lote BR-CAR-BR de Kelly de UPLOAD MANUAL para READY/LEGACY com naming, sanitização, inventário e reserva",
@@ -16881,5 +16891,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-26T14:45:43+00:00"
+  "updated_at": "2026-12-26T17:32:19+00:00"
 }
