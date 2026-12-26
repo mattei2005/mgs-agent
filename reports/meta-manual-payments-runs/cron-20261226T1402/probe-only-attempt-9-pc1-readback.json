@@ -1,0 +1,60 @@
+{
+  "operation_key": "f827493fed9a9ee8c415fb58",
+  "source_key": "native:zeus:2ee720363d7d:20261226T1402",
+  "job_id": "2ee720363d7d",
+  "scheduled_at": "2026-12-26T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pc1_peer_offline_auth_not_observed",
+  "probe_at": "2026-12-26T17:29:40.419337-05:00",
+  "authority": {
+    "author_id": "344196393512075265",
+    "discord_get_verified": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "current_zeus_allowlist_match": true,
+    "native_hash_matches_source": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "owner": "supervisor:84364",
+    "attempt": 9,
+    "claimed_from": "waiting_human",
+    "heartbeat_at": "2026-12-26T17:28:12.660182-05:00",
+    "supervisor_process_and_child_observed": true,
+    "native_fire_claim": null,
+    "writer_kernel_lock_observed": false,
+    "pc1_lease_present": false,
+    "queue_changed_by_probe": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "exact_pc1_peer_online": false,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "single_ping_exit_code": 1,
+    "single_ping_timed_out": true,
+    "chrome_inspected": false,
+    "auth_ready": false,
+    "current_login_challenge_observed": null
+  },
+  "reconciliation": {
+    "native_execution_id": "789c9e881eda4d0ba570665b0a453c03",
+    "partial_discord_message_id": "1586460213672804392",
+    "partial_discord_exact_get_and_native_body_match": true,
+    "final_delivery_validated": false,
+    "published_layers": ["funding", "invoices", "C/G/I/J"],
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "f13e5f5a850d36b2112b23dc678c1fe6078bece10901347e1e753e9912e62aab",
+    "partial_financial_receipt": "financial-validation-partial.json",
+    "partial_financial_receipt_sha256": "fb9456b7f3e48e51818d441ff3925a4e8316d735957a599ed0c0ba032df5377f",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_event_count": 7,
+    "pending_sets_match_partial_receipt_and_active_scope": true,
+    "remaining_layers": ["H", "D", "final_api_reconciliation", "final_workbook_readback", "same_slot_final_delivery"]
+  },
+  "next_gate": "Leave disposition and retry_at to the owning supervisor. Once the exact PC1 peer is reachable and the shared lease is free, inspect the same Chrome/Accounts surface without input before considering auth readiness; preserve the authorization gate without positive evidence and do not ask the owner to authenticate without a current challenge.",
+  "business_writes": false,
+  "discord_posts": false
+}
