@@ -1,0 +1,117 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T06:45:44.569509-05:00",
+  "result": "pending_pc1_offline_prior_gate_preserved",
+  "authority": {
+    "exact_get_verified_rodolfo": [
+      "1569193434189668453",
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "whitelist_current": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "frozen_live_targets_match": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "supervisor_claim": "supervisor:3489020",
+    "supervisor_pid_live": true,
+    "probe_worker_pids": [
+      3490052
+    ],
+    "prior_gate": "waiting_human",
+    "queue_state": "running",
+    "attempt": 57,
+    "native_fire_claim": false,
+    "workbook_writer_locked": false,
+    "pc1_lease_active": false,
+    "heartbeat": {
+      "at": 1798285393.3957999,
+      "phase": "dispatching",
+      "pid": 3489020
+    },
+    "worker_failure_streak": 0,
+    "cron_consumer_active": true
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "observed_at_et": "2026-12-26T06:45:44.569509-05:00",
+    "accounts_ui_observed": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "partial_notice": {
+      "message_id": "1586098040861630604",
+      "exact_get_http": 200,
+      "slot_matches": true
+    },
+    "prior_published_stages": [
+      "funding",
+      "invoices",
+      "initial API"
+    ],
+    "final_delivery_id": null,
+    "independent_coverage": null,
+    "pending_h": {
+      "count": 39,
+      "ids_ref": "checkpoint-partial.json#/pending_h_ids"
+    },
+    "pending_d": {
+      "count": 6,
+      "events_ref": "checkpoint-partial.json#/pending_d_events"
+    },
+    "drive_sheets_get_http": 200,
+    "workbook_observed_at_et": "2026-12-26T06:45:47.369103-05:00",
+    "workbook_id_matches": true,
+    "sheet_set_matches": true,
+    "active_ids_match": true,
+    "active_matches_2102_partial_authored": true,
+    "protected_tabs_match_1402_baseline": {
+      "554305337": true,
+      "271321738": true,
+      "1293802358": true
+    },
+    "pending_h_cells_match_both_partial_snapshots": 39,
+    "pending_d_cells_match_both_partial_snapshots": 6,
+    "input_files_stable": true
+  },
+  "input_sha256": {
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/financial-validation-partial.json": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/contract-before.json": "2b17e497f7d410e82fc087cebfb930b7a67ea1daa96ec7b3dae9bccbdab32ee6",
+    "/root/mgs-agent/data/meta-manual-payments/digital-trust-workbook-contract.json": "bfecf78d20501e9a1dac9220c04cb5b7cd0dbe5a23aa497f906a4d5ac90b98e8",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/workbook-before.json": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/workbook-partial-readback.json": "f5d279970cfdd73dd9a69d2a5d7df77137121f712a5f76108b3308e29a74c545",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/workbook-partial-readback.json": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "/root/mgs-agent/data/meta-manual-payments/pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "/root/mgs-agent/data/meta-manual-payments/pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+  },
+  "remaining": [
+    "H: Outstanding balance",
+    "D: prova dos eventos de cartão",
+    "conciliação final GET Meta",
+    "validação final da planilha",
+    "entrega canônica e verificação independente"
+  ],
+  "next_safe_step": "O mesmo supervisor deve esperar PC1 online e livre e respeitar cooldown; inspecionar a aba Accounts do Chrome autorizado sem input. Sem prova positiva, não liberar retry de negócio nem solicitar nova autenticação.",
+  "effects": {
+    "local_receipt_only": true,
+    "desktop_actions": 0,
+    "lease_writes": 0,
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0
+  }
+}
