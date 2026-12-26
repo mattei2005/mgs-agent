@@ -1,0 +1,157 @@
+{
+  "at": "2026-12-26T15:56:37.896557-05:00",
+  "authority": {
+    "discord_user_id": "344196393512075265",
+    "live_get_verified_message_ids": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "thread_id": "1563926766286803004"
+  },
+  "checkpoint": {
+    "file": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "pending_d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1547524853816263",
+        "name": "Growpowerhub-US-SHEIN-EN-05-G005",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1867022354284742",
+        "name": "Growpowerhub-US-SHEIN-EN-06-G006",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1414197490675732",
+        "name": "Mavroa-US-SHEIN-ES-02-G002",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1543098427832443",
+        "name": "Mavroa-US-SHEIN-ES-03-G003",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "2852476828464907",
+        "name": "Mavroa-US-SHEIN-ES-04-G004",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "pending_h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "remaining_steps": [
+      "final_api_reconciliation",
+      "sheet_validation",
+      "canonical_delivery_get"
+    ],
+    "sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720"
+  },
+  "delivery": {
+    "final_delivery_verified": false,
+    "prior_message_get_verified": "1586369599836786809",
+    "queue_delivery_id": null
+  },
+  "ledger_sha256": {
+    "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+  },
+  "mode": "probe_only",
+  "mutations": {
+    "checkpoint": false,
+    "delivery": false,
+    "meta": false,
+    "pc1": false,
+    "queue": false,
+    "workbook": false
+  },
+  "next_step": "Supervisor retains this exact request and its existing backoff. When the same PC1 peer returns and is free, capture the approved Meta Accounts surface without input; require positive live proof before any resume.",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "owner": {
+    "attempt": 76,
+    "consumer_heartbeat": {
+      "at": 1798318391.1378284,
+      "phase": "dispatching",
+      "pid": 4140923
+    },
+    "native_fire_claim_present": false,
+    "pc1_lease_locked": false,
+    "queue_cause": "waiting_human",
+    "sheet_writer_lock_held": false,
+    "supervisor": "supervisor:4140923",
+    "worker_pid": 4141784
+  },
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "transport": {
+    "accounts_inspected": false,
+    "auth_ready": false,
+    "authentication_challenge_observed": null,
+    "backend": "Running",
+    "fresh_ping_ssh_or_cua_attempted": false,
+    "last_seen": "2026-12-24T20:24:16.1Z",
+    "pc1_online": false,
+    "prior_same_target_ping_timeouts_documented": true
+  },
+  "workbook": {
+    "active_gid": 794137639,
+    "exact_active_account_count": 56,
+    "live_active_matches_original": false,
+    "live_active_matches_successor": true,
+    "protected_gids_matching_both_snapshots": [
+      554305337,
+      271321738,
+      1293802358
+    ],
+    "readback": "live canonical SA GET in this attempt",
+    "successor_readback_sha256": "cae0a8c28f966b798210e1f2fbc8b770795dd00c496790e5cd27a478e73663ec",
+    "successor_slot": "2026-12-26T14:02:00-05:00"
+  }
+}
