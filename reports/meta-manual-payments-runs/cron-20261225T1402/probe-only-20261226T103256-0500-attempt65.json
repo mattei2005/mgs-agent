@@ -1,0 +1,78 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "exact_discord_gets_rodolfo": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "workbook_contract_sha256": "78e4c3cfbdb8319b6f34eb174b92d4372bc1474b8ead3c2d2da26c3e805cd608",
+    "authorized_pending_targets_verified": true
+  },
+  "ownership": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:3719806",
+    "attempt": 65,
+    "worker_pid": 3722741,
+    "worker_start_ticks": "280792888",
+    "consumer_cron_observed": true,
+    "consumer_heartbeat_at": 1798298896.7503178,
+    "consumer_phase": "dispatching",
+    "global_worker_failure_streak": 0,
+    "native_fire_claim_present": false,
+    "native_latest_slot": "2026-12-26T08:02:00-05:00",
+    "native_next_run": "2026-12-26T14:02:00-05:00",
+    "native_writer_lock_observed": false,
+    "pc1_lease": "absent"
+  },
+  "transport": {
+    "observed_at": "2026-12-26T10:32:56-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "accounts_observed": false,
+    "authentication_challenge_observed": null,
+    "auth_ready": false,
+    "ping_ssh_cua_repeated": false
+  },
+  "workbook": {
+    "drive_get": 200,
+    "sheets_get": 200,
+    "active_tab_matches_latest_partial_full": true,
+    "active_tab_matches_latest_partial_authored": true,
+    "protected_tabs_full_equal_to_original_prewrite": [271321738, 554305337, 1293802358],
+    "active_ids_match_exactly": true,
+    "archive_ids_match_exactly": true,
+    "pending_H_cells_equal_to_original_partial": 39,
+    "pending_D_cells_equal_to_original_partial": 6,
+    "own_partial_notice_exact_get": "1586098040861630604",
+    "own_final_delivery_id": null,
+    "own_local_final_artifact_present": false
+  },
+  "ledger_sha256": {
+    "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+  },
+  "pending": {
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "original_partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "h_count": 39,
+    "d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "d_count": 6,
+    "after_ui": ["final_meta_api_reconciliation", "live_workbook_validation", "canonical_delivery_and_independent_get"],
+    "do_not_repeat": ["funding", "invoices", "initial_api_partial_publication"]
+  },
+  "effects": {
+    "business_writes": 0,
+    "desktop_inputs": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0
+  },
+  "next": "O mesmo supervisor mantém a ocorrência aberta. Quando o PC1 estiver online e livre, inspecionar a aba Accounts da BM no Chrome autorizado, sem clicar nem digitar. Não liberar o gate nem pedir novo login sem evidência."
+}
