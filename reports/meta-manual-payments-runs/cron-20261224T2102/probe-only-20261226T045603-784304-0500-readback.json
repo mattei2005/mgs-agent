@@ -1,0 +1,12 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "checked_at_et": "2026-12-26T04:56:28-05:00",
+  "probe_receipt": "probe-only-20261226T045603-784304-0500.json",
+  "probe_sha256": "9428a6b172ac0285f35649fd63138441709eaf48816e0349419d17695281c82d",
+  "corrects": "ownership.consumer_cron_found was false because the initial matcher accepted only */5; direct readback confirms the existing offset-five-minute schedule.",
+  "consumer_cron_found": true,
+  "consumer_cron_expression": "2-57/5 * * * *",
+  "cron_service_active": true,
+  "no_queue_or_cron_writes": true
+}

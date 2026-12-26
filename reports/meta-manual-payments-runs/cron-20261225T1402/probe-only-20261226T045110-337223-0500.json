@@ -1,0 +1,147 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "mode": "probe_only",
+  "thread_id": "1563926766286803004",
+  "observed_at_et": "2026-12-26T04:51:10.337223-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "exact_discord_gets": {
+      "1569193434189668453": {
+        "http": 200,
+        "channel_id": "1569185140502954077",
+        "owner_author": true,
+        "bot_author": false
+      },
+      "1563960055504838767": {
+        "http": 200,
+        "channel_id": "1563926766286803004",
+        "owner_author": true,
+        "bot_author": false
+      },
+      "1563960345826037821": {
+        "http": 200,
+        "channel_id": "1563926766286803004",
+        "owner_author": true,
+        "bot_author": false
+      },
+      "1575022093777637377": {
+        "http": 200,
+        "channel_id": "1563926766286803004",
+        "owner_author": true,
+        "bot_author": false
+      },
+      "1579207862499155989": {
+        "http": 200,
+        "channel_id": "1563926766286803004",
+        "owner_author": true,
+        "bot_author": false
+      },
+      "1586098040861630604": {
+        "http": 200,
+        "channel_id": "1563926766286803004",
+        "owner_author": false,
+        "bot_author": true
+      }
+    },
+    "owner_currently_whitelisted": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "frozen_live_targets_match": true
+  },
+  "ownership": {
+    "supervisor_claim": "supervisor:3371200",
+    "attempt": 50,
+    "probe_pid": 3371643,
+    "previous_state": "waiting_human",
+    "lease_expires_et": "2026-12-26T05:08:10.982795-05:00",
+    "native_fire_claim": false,
+    "workbook_writer_busy": false,
+    "concurrent_finance_owners": [],
+    "shared_desktop_lease_busy": false,
+    "consumer_cron": "2-57/5 * * * *",
+    "cron_service_active": true,
+    "consumer": {
+      "heartbeat": {
+        "at": 1798278490.9768212,
+        "phase": "dispatching",
+        "pid": 3371200
+      },
+      "worker_failure_streak": 0
+    }
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "pc1_online": false,
+    "pc1_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "direct_tailscale_probe": {
+      "host": "100.85.69.58",
+      "result": "timeout_no_reply",
+      "exit": 1,
+      "count": 1,
+      "timeout_seconds": 5
+    },
+    "accounts_ui_observed": false,
+    "fresh_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "drive_sheets_get_http": 200,
+    "workbook_observed_at_et": "2026-12-26T04:50:43.838830-05:00",
+    "active_ids": 56,
+    "active_matches_2102_partial_authored": true,
+    "protected_tabs_match_1402_baseline": {
+      "271321738": true,
+      "554305337": true,
+      "1293802358": true
+    },
+    "pending_h": {
+      "count": 39,
+      "matches_latest_partial": 39,
+      "ids_ref": "checkpoint-partial.json#/pending_h_ids"
+    },
+    "pending_d": {
+      "count": 6,
+      "matches_latest_partial": 6,
+      "events_ref": "checkpoint-partial.json#/pending_d_events"
+    },
+    "partial_notice_exact_get": {
+      "id": "1586098040861630604",
+      "http": 200
+    },
+    "independent_coverage": false,
+    "final_delivery_id": null,
+    "files_stable_during_get": true
+  },
+  "input_sha256": {
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/financial-validation-partial.json": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/workbook-before.json": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/workbook-partial-readback.json": "f5d279970cfdd73dd9a69d2a5d7df77137121f712a5f76108b3308e29a74c545",
+    "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/workbook-partial-readback.json": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "/root/mgs-agent/data/meta-manual-payments/digital-trust-workbook-contract.json": "bfecf78d20501e9a1dac9220c04cb5b7cd0dbe5a23aa497f906a4d5ac90b98e8",
+    "/root/mgs-agent/data/meta-manual-payments/pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "/root/mgs-agent/data/meta-manual-payments/pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "/root/mgs-agent/data/meta-manual-payments/september-invoice-ledger.json": "170eb0baad9d94fbc3b5c763337fb801bf9f6a4a590bac67d4e07682f5ebcbc8"
+  },
+  "next_safe_step": "Supervisor mantém o gate anterior. Com PC1 online e livre, conferir apenas a aba Accounts já aberta no Chrome autorizado, sem input; sem evidência positiva não liberar o retry nem solicitar nova autenticação.",
+  "remaining_stages": [
+    "H: pendências identificadas no checkpoint",
+    "D: eventos identificados no checkpoint",
+    "conciliação final Meta GET",
+    "readback final da planilha",
+    "entrega e GET independentes"
+  ],
+  "effects": {
+    "local_receipt_only": true,
+    "desktop_actions": 0,
+    "lease_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "business_writes": 0
+  }
+}

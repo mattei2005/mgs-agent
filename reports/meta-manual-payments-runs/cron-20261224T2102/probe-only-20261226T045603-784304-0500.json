@@ -1,0 +1,79 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "checked_at_et": "2026-12-26T04:56:03.784304-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "live_allowlist_and_native_origin_verified": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "current_scope_authority": "1579207862499155989",
+    "original_messages_verified_by_exact_discord_get_in_this_probe": [
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "account_sets_match_baseline": true
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:3374160",
+    "attempt": 141,
+    "previous_state": "waiting_human",
+    "heartbeat_dispatcher_flock_and_registered_worker_verified": true,
+    "worker_pid": 3374902,
+    "native_fire_claim_present": false,
+    "other_running_pc1": 0,
+    "writer_flock_present": false,
+    "pc1_lease_present": false,
+    "consumer_cron_found": false
+  },
+  "transport": {
+    "accounts_ui_observed": false,
+    "auth_ready": false,
+    "fresh_auth_challenge_observed": null,
+    "observed_at_et": "2026-12-26T04:56:03-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "exact_pc1_peer_count": 1,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "recent_bounded_ping_no_reply_evidence": "probe-only-20261226T044014-202558-0500.json",
+    "repeat_ping_ssh_or_ui": false
+  },
+  "reconciliation": {
+    "hashes_match_last_verified_receipt": {
+      "checkpoint": true,
+      "partial_financial_receipt": true,
+      "latest_validated_partial_sheet_snapshot": true,
+      "pc1-pay-now-ledger.json": true,
+      "pc1-card-ledger.json": true
+    },
+    "pending_h_count": 39,
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "final_delivery_id": null,
+    "independent_coverage_count": 0,
+    "fresh_partial_notice_get": "HTTP 429; no repeat or repost; prior exact GET retained",
+    "prior_partial_notice_get": "1585841798918447315",
+    "fresh_sheet_get": false
+  },
+  "remaining": [
+    "same_pc1_accounts_auth_probe",
+    "h_outstanding_balance",
+    "d_card_event",
+    "final_api_reconciliation",
+    "workbook_readback",
+    "canonical_delivery_and_independent_verification"
+  ],
+  "next_safe_step": "Supervisor rechecks availability and ownership before inspecting the existing Digital Trust Accounts tab in the approved Chrome without input; retain existing auth gate until positive evidence.",
+  "business_queue_checkpoint_discord_and_infra_writes": 0
+}
