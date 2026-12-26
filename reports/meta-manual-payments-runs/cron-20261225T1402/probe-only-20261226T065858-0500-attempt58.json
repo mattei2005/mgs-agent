@@ -1,0 +1,63 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_gate_preserved",
+  "authority": {
+    "exact_get_verified_rodolfo": ["1569193434189668453", "1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "whitelist_current": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "frozen_live_targets_match": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "prior_gate": "waiting_human",
+    "supervisor_claim": "supervisor:3503968",
+    "supervisor_pid_live": true,
+    "worker_pid": 3504366,
+    "attempt": 58,
+    "native_fire_claim": false,
+    "workbook_writer_locked": false,
+    "pc1_lease_active": false,
+    "worker_failure_streak": 0,
+    "cron_consumer_active": true
+  },
+  "transport": {
+    "observed_at_et": "2026-12-26T06:58:58.769021-05:00",
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "tailscale_ping": "timed_out_no_reply",
+    "accounts_ui_observed": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "partial_notice": {"message_id": "1586098040861630604", "exact_get_http": 200, "slot_matches": true},
+    "prior_published_stages": ["funding", "invoices", "initial API"],
+    "final_delivery_id": null,
+    "independent_coverage_present": false,
+    "drive_sheets_get_http": 200,
+    "workbook_observed_at_et": "2026-12-26T07:00:32.416157-05:00",
+    "active_ids_match": true,
+    "active_matches_2102_partial_authored": true,
+    "protected_tabs_match_1402_baseline": {"271321738": true, "554305337": true, "1293802358": true},
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 6,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_cells_match_both_partial_snapshots": 39,
+    "pending_d_cells_match_both_partial_snapshots": 6,
+    "same_input_hashes_as_previous_probe": true,
+    "input_files_stable": true,
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720"
+  },
+  "remaining": ["Outstanding balance em H", "prova dos eventos de cartão em D", "conciliação final Meta GET", "validação final da planilha", "entrega canônica e verificação independente"],
+  "next_safe_step": "O mesmo supervisor deve aguardar PC1 online e livre, respeitar o cooldown vigente e então inspecionar, sem input, a aba Accounts do Chrome autorizado. Sem prova positiva, não liberar retry financeiro nem solicitar nova autenticação.",
+  "effects": {"local_receipt_only": true, "desktop_actions": 0, "lease_writes": 0, "business_writes": 0, "queue_writes": 0, "checkpoint_writes": 0, "discord_writes": 0}
+}
