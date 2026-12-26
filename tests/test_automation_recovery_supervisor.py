@@ -178,6 +178,55 @@ class SupervisorTests(unittest.TestCase):
                     self.assertFalse(self.m.dec25_pc1_transport_only(target,mode,metadata,base))
         probe.assert_not_called()
 
+    def test_dec25_evening_reconciled_successor_defers_only_with_exact_readback(self):
+        base,source,row=self.dec25_pc1_fixture(evening=True)
+        row['needs_reconciliation']=1
+        profiles=base/'profiles';jobs=profiles/'zeus/cron/jobs.json';jobs.parent.mkdir(parents=True)
+        dispatch={'scheduled_at':self.m.DEC25_EVENING_RECONCILED_SUCCESSOR,'kind':'on_time'}
+        job={'id':source['job_id'],'last_dispatch':dispatch,'last_run_at':'2026-12-26T08:06:25-05:00'}
+        jobs.write_text(json.dumps({'jobs':[job]}))
+        runs=base/'runs';work=runs/row['key'];work.mkdir(parents=True)
+        checkpoint=Path(source['checkpoint']);state=base/'data/meta-manual-payments';state.mkdir(parents=True)
+        ledgers=('pc1-pay-now-ledger.json','pc1-card-ledger.json')
+        for name in ledgers:(state/name).write_bytes(b'{}')
+        worker={'pid':123,'start_ticks':'42','started':199}
+        (work/'worker.json').write_text(json.dumps(dict(worker,state='finished',returncode=0)))
+        periods=('cron-20261225T2102','cron-20261226T0802')
+        for period in periods:
+            p=checkpoint.parent.parent/period/'financial-validation-partial.json'
+            p.parent.mkdir(exist_ok=True);p.write_text(period)
+        common=dict(status='readback_verified_pc1_offline',source_key=row['source_key'],contract_hash=source['contract_hash'],
+                    worker=worker,checkpoint_sha256=hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
+                    ledger_sha256={name:hashlib.sha256(b'{}').hexdigest() for name in ledgers})
+        proof=dict(common,last_dispatch=dispatch,last_run_at=job['last_run_at'],original_partial_matches_successor_baseline=True,
+                   live_matches_successor_partial=True,frozen_gids=[271321738,554305337,1293802358],final_delivery_present=False,
+                   partial_receipt_sha256={p:hashlib.sha256(p.encode()).hexdigest() for p in periods})
+        (work/'pc1-offline-reconciliation.json').write_text(json.dumps(common))
+        successor=work/'pc1-offline-reconciliation-after-20261226T0802.json'
+        with patch.object(self.m,'PROFILES',profiles),patch.object(self.m,'build_prompt',return_value='validated'), \
+             patch.dict(self.m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(runs)}), \
+             patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True) as offline, \
+             patch.object(self.m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')):
+            gate=lambda: self.m.dec25_pc1_transport_only(row,'reconcile_first',source,base)
+            self.assertFalse(gate())
+            successor.write_text(json.dumps(proof))
+            offline.return_value=False
+            self.assertFalse(gate())
+            offline.return_value=True
+            self.assertEqual(self.m.disposition(self.m.run_worker(row,'reconcile_first',base=base)),'waiting_resource')
+            self.assertFalse(self.m.dec25_pc1_transport_only(dict(row,needs_reconciliation=0),'resume_safe',source,base))
+            for change in ({'live_matches_successor_partial':False},{'final_delivery_present':True},{'frozen_gids':[]}):
+                successor.write_text(json.dumps(dict(proof,**change)))
+                self.assertFalse(gate())
+            successor.write_text(json.dumps(proof))
+            for change in ({'last_dispatch':dict(dispatch,kind='changed')},
+                           {'last_dispatch':{'scheduled_at':'2026-12-26T14:02:00-05:00'}},
+                           {'fire_claim':{'by':'new-native-writer'}},{'last_run_at':'changed'}):
+                jobs.write_text(json.dumps({'jobs':[dict(job,**change)]}));self.assertFalse(gate())
+            jobs.write_text(json.dumps({'jobs':[job]}))
+            (checkpoint.parent.parent/periods[1]/'financial-validation-partial.json').write_text('changed')
+            self.assertFalse(gate())
+
     def test_worker_cleanup_rejects_reserved_or_coercible_process_ids(self):
         class CoerciblePID:
             def __index__(self):return 1

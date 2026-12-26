@@ -328,6 +328,7 @@ DEC25_PC1_HASH='acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974
 DEC25_EVENING_PC1_KEY='95c0fc0195c3eb8265be07d8'
 DEC25_EVENING_PC1_SOURCE='native:zeus:2ee720363d7d:20261225T2102'
 DEC25_EVENING_PC1_SLOT='2026-12-25T21:02:00-05:00'
+DEC25_EVENING_RECONCILED_SUCCESSOR='2026-12-26T08:02:00-05:00'
 # Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
 DEC25_PC1_PEER='100.85.69.58'
 
@@ -343,10 +344,13 @@ def pc1_peer_explicitly_offline():
         return False  # Unknown transport is not positive evidence of an offline peer.
 
 
-def dec25_evening_reconciled_readback(row,base,checkpoint):
+def dec25_evening_reconciled_readback(row,base,checkpoint,job):
     root=Path(os.environ.get('MGS_CONTINUITY_RUN_ROOT','/root/.hermes/shared/automation-continuity/runs'))/row['key']
     try:
-        readback=json.loads((root/'pc1-offline-reconciliation.json').read_text())
+        dispatch=job['last_dispatch']
+        successor=dispatch['scheduled_at']==DEC25_EVENING_RECONCILED_SUCCESSOR
+        receipt='pc1-offline-reconciliation-after-20261226T0802.json' if successor else 'pc1-offline-reconciliation.json'
+        readback=json.loads((root/receipt).read_text())
         last_worker=json.loads((root/'worker.json').read_text())
         if (readback['status'],readback['source_key'],readback['contract_hash'])!=(
                 'readback_verified_pc1_offline',DEC25_EVENING_PC1_SOURCE,DEC25_PC1_HASH):return False
@@ -355,6 +359,19 @@ def dec25_evening_reconciled_readback(row,base,checkpoint):
         # the readback even when the older request's reconciliation bit is still set.
         if readback['worker']!={k:last_worker[k] for k in ('pid','start_ticks','started')}:return False
         if readback['checkpoint_sha256']!=hashlib.sha256(checkpoint.read_bytes()).hexdigest():return False
+        if successor:
+            # The newer native writer only supersedes the partial grid. Waiting
+            # offline is safe after reconciling both receipts, not before, and
+            # that reconciliation is invalidated by the next dispatch.
+            if (readback['last_dispatch']!=dispatch or readback['last_run_at']!=job['last_run_at']
+                    or readback['original_partial_matches_successor_baseline'] is not True
+                    or readback['live_matches_successor_partial'] is not True
+                    or readback['frozen_gids']!=[271321738,554305337,1293802358]
+                    or readback['final_delivery_present'] is not False):return False
+            runs=checkpoint.parent.parent
+            for period in ('cron-20261225T2102','cron-20261226T0802'):
+                path=runs/period/'financial-validation-partial.json'
+                if readback['partial_receipt_sha256'][period]!=hashlib.sha256(path.read_bytes()).hexdigest():return False
         state=base/'data/meta-manual-payments'
         return all(readback['ledger_sha256'][name]==hashlib.sha256((state/name).read_bytes()).hexdigest()
                    for name in ('pc1-pay-now-ledger.json','pc1-card-ledger.json'))
@@ -363,6 +380,7 @@ def dec25_evening_reconciled_readback(row,base,checkpoint):
 
 def dec25_pc1_transport_only(row,mode,source,base):
     pair=(row['key'],row['source_key'])
+    job={}
     reconciled_wait=mode=='reconcile_first' and pair==(DEC25_EVENING_PC1_KEY,DEC25_EVENING_PC1_SOURCE)
     if mode!='resume_safe' and not reconciled_wait:return False
     if pair==(DEC25_PC1_KEY,DEC25_PC1_SOURCE):
@@ -372,12 +390,13 @@ def dec25_pc1_transport_only(row,mode,source,base):
         if (source.get('kind'),source.get('profile'),source.get('job_id'),source.get('authority_message_id'),
                 source.get('thread_id'),source.get('origin_thread_id'))!=(
                 'native','zeus','2ee720363d7d','1579207862499155989','1563926766286803004','1563926766286803004'):return False
-        # A newer native writer could furnish evidence for this slot without PC1.
-        # Do not bypass financial reconciliation after such a dispatch.
+        # A newer writer invalidates prior reconciliation. Admit only the known
+        # successor, in reconciliation mode, with its own readback below.
         try:
             jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
             job,=(j for j in jobs if j['id']==source['job_id'])
-            if job.get('last_dispatch',{}).get('scheduled_at')!=slot or job.get('fire_claim'):return False
+            allowed_slots=(slot,DEC25_EVENING_RECONCILED_SUCCESSOR) if reconciled_wait else (slot,)
+            if job.get('last_dispatch',{}).get('scheduled_at') not in allowed_slots or job.get('fire_claim'):return False
         except (OSError,ValueError,TypeError,KeyError,AttributeError):return False
     else:return False
     if (bool(row.get('needs_reconciliation'))!=reconciled_wait or row.get('delivery_id')
@@ -392,7 +411,7 @@ def dec25_pc1_transport_only(row,mode,source,base):
     return ((progress.get('source_key'),progress.get('scheduled_at'),progress.get('state'))==
             (row['source_key'],slot,'waiting_resource_pc1_transport')
             and bool(progress.get('pending_h_ids') or progress.get('pending_d_events'))
-            and (not reconciled_wait or dec25_evening_reconciled_readback(row,base,checkpoint))
+            and (not reconciled_wait or dec25_evening_reconciled_readback(row,base,checkpoint,job))
             and pc1_peer_explicitly_offline())
 
 
