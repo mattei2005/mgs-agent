@@ -1,0 +1,30 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T01:20:25.870230-05:00",
+  "prior_probe": "probe-only-20261226T011935-0500.json",
+  "prior_probe_sha256": "f1926a0f5ea0d615cf925e898beb57a16de23e640b3cfbe728f58a7e5c2cb769",
+  "prior_local_validator_diagnosis": "Contract frozen_sheet_ids contains two archive tabs. All non-target tabs additionally include protected Sheet1; comparing all non-target IDs directly against frozen_sheet_ids rejected the valid four-tab schema.",
+  "drive_and_sheets_get_http": 200,
+  "checks": {
+    "workbook_id_match": true,
+    "live_sheet_set_match": true,
+    "target_title_match": true,
+    "sheet1_identity_match": true,
+    "active_ids_match": true,
+    "active_2102_partial_authored_match": true,
+    "protected_tabs_authored_match": true,
+    "pending_h_cells_unchanged": true,
+    "pending_d_cells_unchanged": true
+  },
+  "protected_tabs_by_id": {
+    "271321738": true,
+    "554305337": true,
+    "1293802358": true
+  },
+  "pending_h_matches": 39,
+  "pending_d_matches": 6,
+  "final_delivery_verified": false,
+  "effects": "local diagnostic evidence only; no workbook, PC1, queue, Discord or business mutations"
+}

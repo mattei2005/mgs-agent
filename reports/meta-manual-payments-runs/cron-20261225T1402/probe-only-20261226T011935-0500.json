@@ -1,0 +1,91 @@
+{
+  "mode": "probe_only",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "observed_at": "2026-12-26T01:19:35.432798-05:00",
+  "status": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "actor_id": "344196393512075265",
+    "actor_allowed_and_not_blocklisted": true,
+    "authority_get_verified": [
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1569191908020981801",
+      "1569193434189668453"
+    ],
+    "origin_thread_verified": "1563926766286803004",
+    "live_native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "owner": "supervisor:3189299",
+    "worker_pid": 3192729,
+    "exact_worker_verified": true,
+    "supervisor_heartbeat": "2026-12-26T01:13:12.046625-05:00",
+    "supervisor_phase": "dispatching",
+    "native_fire_claim": false,
+    "pc1_lease_present": false,
+    "queue_delivery_id": null
+  },
+  "pc1": {
+    "overlay_local_online": true,
+    "exact_peer_online": false,
+    "exact_peer_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "other_online_peers": 0,
+    "previous_direct_ping_evidence": "probe-only-20261226T010615-0500.json",
+    "direct_ping_ssh_ui_retried_now": false,
+    "current_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "evening_partial_receipt_sha256": "1e23de1f0bb23c43a8bb7b5055bb41369c753d68a67363105676b7171a095889",
+    "pending_h": {
+      "count": 39,
+      "ref": "checkpoint-partial.json#/pending_h_ids"
+    },
+    "pending_d": {
+      "count": 6,
+      "ref": "checkpoint-partial.json#/pending_d_events"
+    },
+    "ledger_sha256": {
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26"
+    },
+    "workbook": {
+      "verified": false,
+      "error_class": "AssertionError"
+    },
+    "thread_history_get": [
+      "1586147878940840017",
+      "1586203470069895179"
+    ],
+    "partial_direct_get_http_429": [
+      "1586098040861630604",
+      "1586203470069895179"
+    ],
+    "final_delivery_verified": false,
+    "next_steps": [
+      "fresh_same_approved_PC1_Chrome_Meta_Accounts_probe_without_input",
+      "exact_pending_H_and_D_only_on_authorized_retry",
+      "final_Meta_API_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "effects": {
+    "diagnostic_local_evidence_only": true,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_posts": 0,
+    "workbook_writes": 0,
+    "ui_inputs": 0,
+    "payments_or_billing_actions": 0
+  }
+}
