@@ -1,0 +1,93 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-25T23:25:51.840396-05:00",
+  "result": "pending_pc1_offline_previous_auth_state_preserved",
+  "authority": {
+    "exact_discord_gets_verified_owner_and_thread": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "owner_id": "344196393512075265",
+    "native_contract_hash_matches": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "business_id": "155263197283282",
+    "sheet_id": 794137639,
+    "scope": "active_tab_only"
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:3087570",
+    "bound_worker_pid": 3089927,
+    "queue_state": "running",
+    "previous_state": "waiting_human",
+    "heartbeat_at": "2026-12-25T23:23:16.969672-05:00",
+    "dispatcher_schedule_observed": true,
+    "dispatcher_flock_observed": true,
+    "other_running_PC1_operations": 0,
+    "native_fire_claim_present": false,
+    "workbook_writer_flock_observed": false,
+    "pc1_lease_active": false
+  },
+  "transport": {
+    "tailscale_local_online": true,
+    "tailscale_backend_running": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_peer_last_seen": "2026-12-24T20:24:16.1Z",
+    "bounded_ping_exit": 1,
+    "ping_timed_out_without_reply": true,
+    "ssh_or_ui_attempted": false,
+    "same_accounts_authenticated_read": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "readback_at": "2026-12-25T23:25:51.750389-05:00",
+    "drive_get_and_can_edit": true,
+    "sheets_get": true,
+    "active_authored_matches_latest_partial": true,
+    "active_ids_exact": true,
+    "archived_ids_exact": true,
+    "protected_tabs_authored_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "protected_tabs_expected": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "baseline_slot": "2026-12-24T21:02:00-05:00",
+    "latest_partial_slot": "2026-12-25T21:02:00-05:00",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_events_count": 1,
+    "pending_matches_original_and_latest_partial_and_is_in_scope": true,
+    "partial_notice_exact_discord_get": "1585841798918447315",
+    "delivery_id": null,
+    "independent_coverage_count": 0,
+    "final_delivery_validated": false
+  },
+  "remaining": [
+    "prova UI para H e evento de D",
+    "conciliação final Meta API",
+    "readback final da planilha",
+    "entrega canônica e GET"
+  ],
+  "next_step": "Supervisor conserva a ocorrência e o gate anterior. Quando o PC1 estiver acessível e livre, inspecionar apenas Accounts na sessão Chrome aprovada sem input; sem replay das camadas já aceitas.",
+  "effects": {
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0,
+    "only_local_evidence_written": true
+  }
+}
