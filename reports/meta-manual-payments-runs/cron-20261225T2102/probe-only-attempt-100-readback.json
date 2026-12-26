@@ -1,0 +1,69 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "reconciliation_observed_at": "2026-12-26T18:00:25-05:00",
+  "mode": "probe_only",
+  "status": "pc1_transport_unavailable_auth_unobserved",
+  "auth_ready": false,
+  "retain_prior_human_gate": true,
+  "authority": {
+    "actor_id": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "verified_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_hash_matches_live_and_original": true,
+    "workbook_core_contract_matches_original": true,
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "attempt": 100,
+    "claim_event_id": 130752,
+    "prior_state": "waiting_human",
+    "observed_state": "running",
+    "owner": "supervisor:140347",
+    "worker_pid": 141135,
+    "worker_is_supervisor_child_and_operation_and_probe_mode_verified": true,
+    "other_running_claims_same_job": 0,
+    "native_fire_claim": false,
+    "workbook_writer_lock_held": false,
+    "desktop_lease_present": false,
+    "existing_consumer_heartbeat_and_cron_verified": true
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "pc1_peer_online": false,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "tailscale_ping_result": "timed out; no reply",
+    "tailscale_ping_exit": 1,
+    "same_chrome_tab_inspected": false,
+    "authentication_challenge_observed": null,
+    "ui_inputs": 0
+  },
+  "checkpoint": {
+    "file": "checkpoint-partial.json",
+    "sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_h_count": 39,
+    "pending_d_events_field": "pending_d_events",
+    "pending_d_event_count": 6,
+    "exact_pending_sets_match_original_partial_receipt": true,
+    "all_pending_accounts_in_current_scope": true,
+    "pending_after_ui": ["final_api_reconciliation", "workbook_validation", "canonical_delivery_readback"]
+  },
+  "receipts": {
+    "original_partial_sha256": "1e23de1f0bb23c43a8bb7b5055bb41369c753d68a67363105676b7171a095889",
+    "newer_slot": "2026-12-26T14:02:00-05:00",
+    "newer_slot_partial_sha256": "fb9456b7f3e48e51818d441ff3925a4e8316d735957a599ed0c0ba032df5377f",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "ledgers_match_attempt_99": true,
+    "original_partial_notice_verified_by_get": "1586203470069895179",
+    "final_delivery_id_in_queue": null,
+    "final_delivery_verified": false,
+    "fresh_sheets_get_this_attempt": false
+  },
+  "next": "Supervisor preserves the existing gate and backoff. Once the exact PC1 is reachable and free, inspect only the existing Chrome Accounts surface without page input; do not replay any published layer.",
+  "writes": {"queue": 0, "checkpoint": 0, "sheets": 0, "meta": 0, "discord": 0}
+}
