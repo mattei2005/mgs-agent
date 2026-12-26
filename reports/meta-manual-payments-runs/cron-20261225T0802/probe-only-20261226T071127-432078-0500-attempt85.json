@@ -1,0 +1,90 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T07:11:27.432078-05:00",
+  "status": "pc1_offline_prior_gate_preserved",
+  "authority": {
+    "exact_discord_get_same_turn": [
+      "1569191908020981801",
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1570815017794674749"
+    ],
+    "authorized_owner_and_zeus_thread_verified": true,
+    "native_contract_hash_verified": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "active_and_protected_scope_matches_original": true
+  },
+  "ownership": {
+    "queue_state": "running",
+    "prior_gate": "waiting_human",
+    "attempt": 85,
+    "supervisor_owner": "supervisor:3510604",
+    "supervisor_worker_pid": 3511346,
+    "worker_start_ticks_parent_heartbeat_matched": true,
+    "resolver_cron": "2-57/5 * * * *",
+    "native_fire_claim_present": false,
+    "workbook_writer_kernel_lock_present": false,
+    "active_finance_worker_processes": [],
+    "pc1_desktop_lease": "no_lease_entry"
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "financial_partial_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "workbook_partial_readback_sha256": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "partial_discord_message_get_verified_this_turn": "1586007529253642313",
+    "canonical_final_delivery_id": null,
+    "independent_coverage_entries": 0,
+    "later_native_runs": {
+      "cron-20261225T1402": {
+        "different_source": true,
+        "partial": true
+      },
+      "cron-20261225T2102": {
+        "different_source": true,
+        "partial": true
+      }
+    },
+    "fresh_sheet_get_performed": false
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "exact_approved_peer_matches": 1,
+    "pc1_online": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "last_seen_unchanged_since_previous_probe": true,
+    "ping_or_ssh_or_ui_attempts": 0,
+    "fresh_meta_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "remaining": [
+    "H Outstanding balance",
+    "D historical card charge events",
+    "final API reconciliation",
+    "final Sheets readback",
+    "canonical delivery and exact Discord GET"
+  ],
+  "next_step": "Same supervisor retains gate and retry ownership. Only when PC1 is online, free, and eligible, inspect the same existing Chrome Accounts surface without input. Do not request another login without a fresh challenge, or replay validated writes.",
+  "side_effects": {
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "lease_writes": 0,
+    "local_probe_receipt_only": true
+  }
+}
