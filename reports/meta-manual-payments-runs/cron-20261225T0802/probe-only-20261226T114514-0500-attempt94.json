@@ -1,0 +1,72 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "mode": "probe_only",
+  "attempt": 94,
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "transport_status_observed_at": "2026-12-26T11:45:14-05:00",
+  "authority": {
+    "rodolfo_exact_discord_get_http_200": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "target_gid": 794137639
+  },
+  "ownership": {
+    "supervisor": "supervisor:3785248",
+    "worker_pid": 3785652,
+    "worker_start_ticks_and_parent_match": true,
+    "competing_job_or_pc1_claim_found": false,
+    "native_fire_claim_present": false,
+    "business_worker_found": false,
+    "desktop_lease_active": false,
+    "workbook_writer_lock_holder_found": false,
+    "next_native_tick": "2026-12-26T14:02:00-05:00"
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "single_ping": "timeout_no_reply",
+    "accounts_surface_inspected": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "partial_message_exact_discord_get_http_200": "1586007529253642313",
+    "successor_partial_message_exact_discord_get_http_200": "1586369599836786809",
+    "latest_native_slot": "2026-12-26T08:02:00-05:00",
+    "latest_native_financial_receipt_status": "validated_partial_pc1_unavailable",
+    "live_sheet_readback": "Not repeated; attempt 93 verified parity with the latest native partial snapshot.",
+    "unchanged_artifacts_from_attempt_93": [
+      "checkpoint-partial.json",
+      "financial-validation-partial.json",
+      "workbook-partial-readback.json",
+      "data/meta-manual-payments/digital-trust-workbook-contract.json",
+      "data/meta-manual-payments/pc1-pay-now-ledger.json",
+      "data/meta-manual-payments/pc1-card-ledger.json"
+    ],
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_ids_within_current_contract": true,
+    "remaining": [
+      "Verify authentication passively on the approved Chrome Accounts surface",
+      "H Outstanding balance",
+      "D paid-card events",
+      "Final API reconciliation",
+      "Final workbook validation",
+      "Canonical delivery and independent readback"
+    ]
+  },
+  "result": "pc1_offline_auth_unverified",
+  "next_condition": "Preserve the supervisor's existing gate. Do not repeat UI or SSH probes until Tailscale reports PC1 available, then verify the same approved Accounts surface after checking the desktop lease and owner. Do not replay validated work.",
+  "writes": "This local evidence file only; no business, checkpoint, queue, desktop, infrastructure or Discord writes."
+}
