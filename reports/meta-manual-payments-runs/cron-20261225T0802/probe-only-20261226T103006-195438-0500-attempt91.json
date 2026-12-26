@@ -1,0 +1,65 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T10:30:06.195438-05:00",
+  "result": "pc1_offline_auth_unverified",
+  "authority": {
+    "verified_by_exact_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "origin_and_owner_match": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_h_and_archive_sets_unchanged_from_original": true,
+    "archive_frozen": true
+  },
+  "ownership": {
+    "owner": "supervisor:3719806",
+    "worker_pid": 3720314,
+    "worker_start_and_parent_verified": true,
+    "attempt": 91,
+    "prior_gate": "waiting_human",
+    "native_claim": false,
+    "other_same_job_or_pc1_running": 0,
+    "workbook_writer_lock_held": false,
+    "desktop_lease_present": false,
+    "native_next_run": "2026-12-26T14:02:00-05:00"
+  },
+  "transport": {
+    "tailscale_backend_running": true,
+    "local_online": true,
+    "pc1_peer_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "accounts_surface_checked": false,
+    "fresh_meta_auth_challenge": null,
+    "auth_ready": false,
+    "ssh_or_ui_attempted": false
+  },
+  "reconciliation": {
+    "partial_discord_message_id": "1586007529253642313",
+    "partial_verified_by_exact_get": true,
+    "final_delivery_id_in_queue": null,
+    "financial_receipt_status": "validated_partial_pc1_unavailable",
+    "later_native_slot": "native:zeus:2ee720363d7d:20261226T0802",
+    "later_native_receipt_status": "validated_partial_pc1_unavailable",
+    "later_native_fresh_h_count": 0,
+    "live_sheet_get_this_round": false,
+    "artifact_hashes_match_attempt90": true,
+    "prior_hash_manifest": "probe-only-20261226T100707-610010-0500-attempt90.json#/reconciliation/artifact_sha256",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining": ["PC1 Accounts authentication probe", "H Outstanding balance", "D historical card evidence", "final API reconciliation", "final workbook validation", "canonical delivery and independent verification"]
+  },
+  "writes": {
+    "business": 0,
+    "queue": 0,
+    "checkpoint": 0,
+    "discord": 0,
+    "desktop_lease": 0,
+    "infrastructure": 0,
+    "local_receipt_only": true
+  }
+}
