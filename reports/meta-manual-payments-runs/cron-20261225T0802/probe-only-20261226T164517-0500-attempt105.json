@@ -1,0 +1,56 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "reconciled_at_et": "2026-12-26T16:45:17-05:00",
+  "authority": {
+    "human_author": "344196393512075265",
+    "verified_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash_matches_queue": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639,
+    "all_pending_ids_in_live_contract_scope": true,
+    "archive_publication_enabled": false
+  },
+  "ownership": {
+    "queue_state_at_probe": "running",
+    "retained_gate": "waiting_human",
+    "owner": "supervisor:47532",
+    "attempt": 105,
+    "worker_pid_and_start_ticks_match": true,
+    "heartbeat_at_et": "2026-12-26T16:43:12.639153-05:00",
+    "native_fire_claim_present": false,
+    "worksheet_writer_os_lock_observed": false,
+    "pc1_desktop_lease_file_present": false,
+    "final_delivery_id": null
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "peer_online": false,
+    "peer_active": false,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "active_ping_count_this_probe": 0,
+    "active_probe_not_repeated": "Fresh Tailscale peer state remains offline; preceding probe recorded timeout_no_reply. No blind retry, CUA call or navigation.",
+    "approved_chrome_accounts_inspected": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready_proven": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_status": "validated_partial_pc1_unavailable",
+    "partial_delivery_discord_get": "1586007529253642313",
+    "successor_slots_checked": ["cron-20261225T1402", "cron-20261225T2102", "cron-20261226T0802", "cron-20261226T1402"],
+    "successor_receipts_checked_are_partial": true,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "checkpoint_and_partial_receipt_h_d_match": true,
+    "remaining": ["H Outstanding balance", "D paid-card evidence", "final API reconciliation", "final workbook verification", "canonical final delivery and independent readback"]
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Preservar o gate anterior. Só quando PC1 estiver online e livre, o mesmo supervisor reconcilia ownership e inspeciona sem input a aba Accounts do Chrome aprovado. Não solicitar nova autenticação sem desafio atual comprovado.",
+  "writes": "Somente esta evidência local; nenhuma mudança efetuada por este probe na fila, checkpoint, lease, agenda, planilha, Meta ou Discord."
+}
