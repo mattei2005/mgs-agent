@@ -1256,6 +1256,26 @@
       "report_infra_message_id": "1586200343677767843"
     },
     {
+      "id": "automation-recovery-95c0fc0195c3eb8265be07d8-pc1-reconciled-wait",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+      "status": "offline_reconcile_wait_tested_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "readback": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/pc1-offline-reconciliation.json",
+      "readback_sha256": "fbb58d73b65babcf93add5ea8c532db809ed3e659d507f8a0af02d0d54eca210",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/rollback-reconcile-offline",
+      "tests_passed": 57,
+      "skill_mirror_sha256": "269d01b88f88cf1fde530ec6636631c36063b5c4028c883884efd658d2c5ce24",
+      "pending_stage": "The original supervisor retains the claim and reconcile gate. Observe the next natural tick; PC1 H/D, financial reconciliation, independent acceptance and canonical delivery remain pending.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586248341564690473"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
