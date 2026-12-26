@@ -1,0 +1,66 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "resume_safe",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "discord_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "verified_message_ids": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749", "1569193434189668453"],
+    "h_authority_referenced_message": "1570814427081736268",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_job_enabled": true,
+    "contract_changes_since_snapshot": ["last_regroup_report"],
+    "active_scope_unchanged": true
+  },
+  "ownership": {
+    "queue_state_at_readback": "running",
+    "attempt": 2,
+    "failures_at_readback": 0,
+    "owner": "supervisor:2984051",
+    "worker_identity_confirmed_against_pid_start_ticks_and_operation": true,
+    "native_fire_claim_observed": false,
+    "writer_lock_held_observed": false,
+    "pc1_lease_held_observed": false,
+    "consumer_dispatching_and_scheduler_verified": true,
+    "queue_write_left_to_claim_owner": true
+  },
+  "pc1": {
+    "checked_at": "2026-12-25T21:28:57.996633-05:00",
+    "local_tailscale_online": true,
+    "same_peer_online": false,
+    "peer_last_seen": "2026-12-24T20:20:00.1Z",
+    "ping_rc": 1,
+    "response_timeout": true,
+    "inspected_chrome": false,
+    "auth_gate_observed": null,
+    "inputs": 0
+  },
+  "workbook": {
+    "live_get_at": "2026-12-25T21:28:29.250807-05:00",
+    "drive_can_edit_and_sheets_get": true,
+    "target_gid": 794137639,
+    "exact_active_ids": true,
+    "matches_validated_partial": true,
+    "frozen_gids_exact": [271321738, 554305337, 1293802358],
+    "archived_ids_exact": true,
+    "pending_h_cells_unchanged": 39,
+    "pending_d_cells_unchanged": 6,
+    "writes": 0
+  },
+  "delivery": {
+    "partial_notice_id": "1586203470069895179",
+    "partial_notice_verified_by_get": true,
+    "later_messages_in_thread_at_get": 0,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "pending": {
+    "checkpoint_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "next": "Após o backoff canônico e disponibilidade do PC1, revalidar os donos e a precedência da fila, verificar o mesmo Chrome e continuar apenas H/D sem evidência atual, conciliação final, validação e entrega da própria ocorrência. Sem modificar a fila diretamente."
+  }
+}
