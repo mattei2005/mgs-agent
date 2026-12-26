@@ -1,0 +1,102 @@
+{
+  "observed_at_et": "2026-12-26T09:41:10-05:00",
+  "authority": {
+    "current_allowlist_and_origin_match": true,
+    "job_hash_match": true,
+    "job_enabled": true,
+    "scope_valid": true,
+    "exact_sets_match_original": {
+      "account_ids": true,
+      "pay_now_account_ids": true,
+      "archived_account_ids": true
+    },
+    "exact_discord_get_owner_and_channel_matched": [
+      "1569193434189668453",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ]
+  },
+  "ownership": {
+    "state": "running",
+    "prior_gate": "waiting_human",
+    "attempt": 89,
+    "owner": "supervisor:3650285",
+    "worker_pid": 3651019,
+    "worker_pid_start_and_parent_verified": true,
+    "heartbeat_matches_owner": true,
+    "heartbeat_at": "2026-12-26T09:38:12.823839-05:00",
+    "cron_active": true,
+    "consumer_in_root_crontab": true,
+    "other_running_pc1_or_same_job": 0,
+    "native_fire_claim_present": false,
+    "native_next_run": "2026-12-26T14:02:00-05:00",
+    "locks": [
+      "3650279 /run/lock/alerts_infra_failed_alert_resolver.lock",
+      "3650285 /root/.hermes/shared/automation-continuity/dispatcher.lock"
+    ],
+    "finance_workers": [],
+    "desktop_lease": "absent"
+  },
+  "pc1": {
+    "backend": "Running",
+    "local_online": true,
+    "exact_configured_peer": true,
+    "online": false,
+    "active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "accounts_surface_inspected": false,
+    "fresh_meta_auth_challenge_observed": null,
+    "auth_ready": false,
+    "ping_ssh_or_ui_attempted_this_round": false
+  },
+  "reconciliation": {
+    "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+    "scheduled_at": "2026-12-25T08:02:00-05:00",
+    "thread_id": "1563926766286803004",
+    "prior_probe_sha256": "471574c3e63fcfc52a466c0b414b6221e344ccdb94388f4d0c9fe908d60987be",
+    "artifacts_unchanged": {
+      "checkpoint-partial.json": true,
+      "financial-validation-partial.json": true,
+      "workbook-partial-readback.json": true,
+      "pc1-pay-now-ledger.json": true,
+      "pc1-card-ledger.json": true
+    },
+    "original_partial_source_matches": true,
+    "pending_h": 39,
+    "pending_d": 4,
+    "pending_sets_match_partial_and_scope": true,
+    "successor_partial_sha_matches": true,
+    "final_delivery_id": null,
+    "independent_coverage_count": 0,
+    "final_artifacts": [],
+    "partial_delivery_id": "1586007529253642313",
+    "partial_exact_discord_get_verified": true,
+    "sheets_live_get_this_round": false,
+    "prior_sheet_live_get_at": "2026-12-26T08:57:47.793168-05:00",
+    "prior_sheet_live_state": "26/12 08:02 ET partial; protected tabs unchanged at that readback",
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events"
+  },
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "remaining": [
+    "probe_same_accounts_surface_when_pc1_reachable",
+    "h_outstanding_balance",
+    "d_paid_card_event_proofs",
+    "final_api_reconciliation",
+    "final_workbook_readback",
+    "canonical_delivery_and_independent_verification"
+  ],
+  "writes": {
+    "local_probe_receipt_only": true,
+    "business": 0,
+    "queue": 0,
+    "checkpoint": 0,
+    "discord": 0,
+    "desktop_lease": 0,
+    "infrastructure": 0
+  },
+  "next_safe_step": "Canonical supervisor retains the same occurrence and existing gate; once PC1 is reachable and free, verify the approved Chrome Accounts surface read-only. Do not request new login without a current challenge or replay against the successor grid."
+}
