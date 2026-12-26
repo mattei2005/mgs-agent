@@ -1,0 +1,62 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at_et": "2026-12-26T16:38:12-05:00",
+  "result": "pending_pc1_transport_auth_unobserved",
+  "authority": {
+    "discord_human_author_id": "344196393512075265",
+    "discord_get_verified_authority_messages": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_origin_thread_id": "1563926766286803004",
+    "current_zeus_allowlist_match": true,
+    "native_contract_hash_matches_queue_and_receipt": true,
+    "current_scope_matches_frozen_account_h_and_archive_sets": true,
+    "recurring_scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_previous_state": "waiting_human",
+    "owner": "supervisor:4191989",
+    "attempt": 170,
+    "exact_probe_worker_pid": 27184,
+    "worker_parent_matches_supervisor": true,
+    "native_job_enabled": true,
+    "native_fire_claim_present": false,
+    "finance_apply_worker_observed": false,
+    "sheet_writer_flock_observed": false,
+    "pc1_desktop_lease_present": false,
+    "resolver_cron_and_live_supervisor_observed": true
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "pc1_peer_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "prior_probe_with_no_ping_reply": "probe-only-20261226T161458-199018-0500-attempt169.json",
+    "fresh_ping_ssh_or_browser_attempted": false,
+    "accounts_surface_observed": false,
+    "auth_readiness": "unverified",
+    "new_auth_challenge_observed": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_id": "1585841798918447315",
+    "partial_notice_discord_get_verified": true,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_original_partial_and_current_authorized_scope": true,
+    "prior_sheet_readback": "probe-only-20261226T145416-595605-0500-attempt166.json#/reconciliation",
+    "native_latest_dispatch_unchanged_from_prior_sheet_readback": "2026-12-26T14:02:00-05:00",
+    "fresh_sheet_get_in_this_probe": false,
+    "original_business_refresh_complete": false,
+    "original_final_delivery_id": null
+  },
+  "business_checkpoint_or_queue_writes": false,
+  "next_step": "Preservar o bloqueio anterior sem pedir login com base em indisponibilidade de rede. No próximo ciclo elegível do mesmo supervisor, se PC1 estiver online e livre, inspecionar sem input a aba Accounts já aberta da Digital Trust no Chrome autorizado. Só liberar a próxima etapa após prova positiva no alvo. Continuam pendentes H, D, conciliação final, readback e entrega definitiva."
+}
