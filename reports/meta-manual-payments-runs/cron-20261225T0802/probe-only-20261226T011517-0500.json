@@ -1,0 +1,73 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "owner_discord_id": "344196393512075265",
+    "owner_currently_whitelisted": true,
+    "origin_thread_id": "1563926766286803004",
+    "exact_discord_get_verified": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "original_job_partial_and_live_job_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "original_native_dispatch_and_claim_match_partial": true,
+    "original_and_live_business_scope_core_match": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "owner_observed": "supervisor:3189299",
+    "state_observed": "running",
+    "previous_gate": "waiting_human",
+    "child_pid_and_start_time_match_worker_receipt": true,
+    "child_environment_operation_key_matches": true,
+    "other_running_pc1_or_same_job_claim_count": 0,
+    "native_fire_claim_present": false,
+    "finance_writer_flock_observed": false,
+    "pc1_lease_file_present": false,
+    "consumer_heartbeat_at": "2026-12-26T01:13:12.046625-05:00",
+    "consumer_cron_active": true,
+    "consumer_cron_schedule_observed": "2-57/5 * * * *"
+  },
+  "transport": {
+    "observed_at": "2026-12-26T01:15:17.106747-05:00",
+    "exact_wrapper_endpoint_matches_unique_pc1_peer": true,
+    "tailscale_backend": "Running",
+    "local_tailscale_online": true,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "active_retry_attempted": false,
+    "active_retry_note": "O peer continua explicitamente offline e não houve sinal de reconexão após os timeouts anteriores. Nenhum ping/SSH/Chrome foi acionado.",
+    "same_chrome_accounts_surface_inspected": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "sheet_observed_at": "2026-12-26T01:15:15.526879-05:00",
+    "canonical_service_account_drive_and_sheets_get": true,
+    "active_exact_account_ids_match_contract": true,
+    "active_account_count": 56,
+    "active_authored_matches_2102_partial": true,
+    "protected_tabs_authored_match_0802_baseline": [271321738, 554305337, 1293802358],
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "ledger_sha256": {
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+    },
+    "pending_sets_match_original_partial_receipt": true,
+    "pending_h_matches_live_h_scope": true,
+    "pending_h_count": 39,
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "partial_notices_verified_by_exact_discord_get": {"0802": "1586007529253642313", "2102": "1586203470069895179"},
+    "queue_final_delivery_id": null,
+    "independent_coverage_count": 0,
+    "final_delivery_verified": false
+  },
+  "next_step": "Preservar o gate anterior no supervisor. Quando o PC1 estiver online e livre, inspecionar sem input a lista Accounts da BM do contrato no Chrome aprovado. Sem AUTH_READY explícito não liberar o próximo retry. Na continuação já autorizada, recuperar somente H/D faltantes, conciliar pela API e validar a aba e a entrega final. Nunca repetir writes iniciais ou sobrescrever prova mais recente.",
+  "effects": {"business_writes": 0, "queue_writes": 0, "checkpoint_writes": 0, "discord_writes": 0, "pc1_input_actions": 0, "local_probe_receipt_only": true}
+}
