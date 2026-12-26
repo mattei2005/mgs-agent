@@ -1,0 +1,166 @@
+{
+  "mode": "probe_only",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "observed_at": "2026-12-25T19:39:10.525237-05:00",
+  "authority": {
+    "original_thread_id": "1563926766286803004",
+    "rodolfo_authority_registry_and_exact_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "native_contract_hash_live_match": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "active_ids_match": true,
+    "payments_authorized": false
+  },
+  "ownership": {
+    "queue_readback": {
+      "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+      "state": "running",
+      "cause": "waiting_human",
+      "owner": "supervisor:2865017",
+      "attempts": 24,
+      "delivery_id": null
+    },
+    "coverage_rows": 0,
+    "same_supervisor_oneshot_session_verified": true,
+    "native_fire_claim_present": false,
+    "other_same_job_running_queue_rows": 0,
+    "business_worker_processes_count": 0,
+    "writer_flock_held": false,
+    "pc1_lease_active": false,
+    "existing_consumer_cron_and_live_heartbeat_verified": true
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "pc1_peer_online": false,
+    "pc1_status_observed_at": "2026-12-25T19:38:37-05:00",
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "ping": "no_reply_timeout",
+    "prior_same_occurrence_ping_timeouts": 4,
+    "fresh_ping_attempts": 1,
+    "no_further_active_attempts_this_round": true,
+    "ssh_or_ui_attempted": false,
+    "authenticated_meta_read": false,
+    "new_authentication_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "artifact_sha256": {
+      "checkpoint-partial.json": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+      "financial-validation-partial.json": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+      "workbook-partial-readback.json": "f5d279970cfdd73dd9a69d2a5d7df77137121f712a5f76108b3308e29a74c545"
+    },
+    "live_drive_and_sheets_get_via_canonical_sa": true,
+    "active_authored_grid_equals_partial": true,
+    "active_count": 56,
+    "frozen_tabs_authored_match_baseline_gids": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "partial_notice_get_verified_id": "1586098040861630604",
+    "accepted_steps_not_replayed": [
+      "regroup_funding",
+      "refresh_september_invoices",
+      "initial_refresh_workbook"
+    ],
+    "pending_h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "pending_d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1547524853816263",
+        "name": "Growpowerhub-US-SHEIN-EN-05-G005",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1867022354284742",
+        "name": "Growpowerhub-US-SHEIN-EN-06-G006",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1414197490675732",
+        "name": "Mavroa-US-SHEIN-ES-02-G002",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "1543098427832443",
+        "name": "Mavroa-US-SHEIN-ES-03-G003",
+        "reason": "new_generic_payment_since_pc1_proof"
+      },
+      {
+        "account_id": "2852476828464907",
+        "name": "Mavroa-US-SHEIN-ES-04-G004",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "all_pending_h_d_cells_match_partial": true,
+    "pending_after_pc1": [
+      "final_meta_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ],
+    "canonical_final_artifact_present": false
+  },
+  "result": "pending_pc1_offline_auth_unverified",
+  "next_safe_step": "Preservar bloqueio anterior sem pedir nova autenticação. Quando o PC1 voltar ao Tailscale e houver admissão, conferir sem input o Chrome correto na mesma superfície Meta Accounts; somente prova positiva libera retry do mesmo slot pelo supervisor.",
+  "effects": {
+    "local_probe_receipt_only": true,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "business_writes": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0
+  }
+}
