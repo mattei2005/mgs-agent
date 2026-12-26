@@ -1,0 +1,72 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "exact_discord_gets_verified_as_rodolfo": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "rodolfo_in_zeus_whitelist": true,
+    "native_origin_and_hash_match_queue_source": true,
+    "native_job_enabled": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "recurring_scope": "active_tab_only",
+    "all_pending_targets_still_authorized": true
+  },
+  "ownership": {
+    "observed_at": "2026-12-26T11:48:02-05:00",
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:3785248",
+    "attempt": 68,
+    "worker_pid": 3787964,
+    "worker_start_ticks_verified": true,
+    "consumer_enabled": true,
+    "consumer_heartbeat_epoch": 1798303393.636496,
+    "consumer_cron_active": true,
+    "native_fire_claim_present_at_preflight": false,
+    "native_writer_lock_held_at_preflight": false,
+    "latest_native_slot": "2026-12-26T08:02:00-05:00",
+    "pc1_lease": "absent"
+  },
+  "transport": {
+    "observed_at": "2026-12-26T11:48:02-05:00",
+    "tailscale_backend": "Running",
+    "tailscale_self_online": true,
+    "pc1_peer_identity_matches": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "accounts_observed": false,
+    "authentication_challenge_observed": null,
+    "auth_ready": false,
+    "ssh_or_ui_attempted": false
+  },
+  "workbook": {
+    "observed_at": "2026-12-26T11:47:45-05:00",
+    "drive_get": 200,
+    "sheets_get": 200,
+    "exact_workbook": true,
+    "active_gid": 794137639,
+    "active_tab_matches_latest_partial_full": true,
+    "active_tab_matches_latest_partial_authored": true,
+    "protected_tabs_full_equal_to_original_prewrite": [271321738, 554305337, 1293802358],
+    "sheet_ids_match_baseline": true,
+    "active_ids_match_exactly": true,
+    "pending_H_cells_equal_to_original_partial": 39,
+    "pending_D_cells_equal_to_original_partial": 6,
+    "partial_notice_get_verified": "1586098040861630604",
+    "own_final_delivery_id": null
+  },
+  "pending": {
+    "source_of_exact_ids_and_events": "checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "original_partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "latest_partial_workbook_sha256": "9de62dc8ad9fc0b634ef0506ee3c27c1c331d269df02a4f7848d7fab0fe3eb8d",
+    "outstanding_balance_reads": 39,
+    "card_event_checks": 6,
+    "other_stages": ["meta_api_final_reconciliation", "final_workbook_readback", "exact_occurrence_delivery"]
+  },
+  "effects": {"business_writes": 0, "desktop_inputs": 0, "queue_writes": 0, "checkpoint_writes": 0, "discord_writes": 0},
+  "next": "O supervisor mantém a ocorrência aberta e controla o próximo probe. Quando o PC1 estiver online e livre, inspecionar a aba Accounts do Chrome autorizado sem cliques nem digitação. Sem prova positiva, preservar o gate anterior; não pedir autenticação sem desafio visível."
+}
