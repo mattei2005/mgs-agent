@@ -325,6 +325,9 @@ DEC25_PC1_KEY='5f87d9298eccedfd899dfa49'
 DEC25_PC1_SOURCE='native:zeus:2ee720363d7d:20261225T1402'
 DEC25_PC1_SLOT='2026-12-25T14:02:00-05:00'
 DEC25_PC1_HASH='acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974'
+DEC25_EVENING_PC1_KEY='95c0fc0195c3eb8265be07d8'
+DEC25_EVENING_PC1_SOURCE='native:zeus:2ee720363d7d:20261225T2102'
+DEC25_EVENING_PC1_SLOT='2026-12-25T21:02:00-05:00'
 # Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
 DEC25_PC1_PEER='100.85.69.58'
 
@@ -341,17 +344,33 @@ def pc1_peer_explicitly_offline():
 
 
 def dec25_pc1_transport_only(row,mode,source,base):
-    if (mode,row['key'],row['source_key'])!=('resume_safe',DEC25_PC1_KEY,DEC25_PC1_SOURCE):return False
+    if mode!='resume_safe':return False
+    pair=(row['key'],row['source_key'])
+    if pair==(DEC25_PC1_KEY,DEC25_PC1_SOURCE):
+        slot,directory=DEC25_PC1_SLOT,'cron-20261225T1402'
+    elif pair==(DEC25_EVENING_PC1_KEY,DEC25_EVENING_PC1_SOURCE):
+        slot,directory=DEC25_EVENING_PC1_SLOT,'cron-20261225T2102'
+        if (source.get('kind'),source.get('profile'),source.get('job_id'),source.get('authority_message_id'),
+                source.get('thread_id'),source.get('origin_thread_id'))!=(
+                'native','zeus','2ee720363d7d','1579207862499155989','1563926766286803004','1563926766286803004'):return False
+        # A newer native writer could furnish evidence for this slot without PC1.
+        # Do not bypass financial reconciliation after such a dispatch.
+        try:
+            jobs=json.loads((PROFILES/'zeus/cron/jobs.json').read_text())['jobs']
+            job,=(j for j in jobs if j['id']==source['job_id'])
+            if job.get('last_dispatch',{}).get('scheduled_at')!=slot:return False
+        except (OSError,ValueError,TypeError,KeyError,AttributeError):return False
+    else:return False
     if row.get('needs_reconciliation') or 'pc1' not in (row.get('observation') or '').casefold():return False
     if not re.search(r'offline|inacess[ií]vel',row['observation'],re.I):return False
-    checkpoint=base/'reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json'
+    checkpoint=base/'reports/meta-manual-payments-runs'/directory/'checkpoint-partial.json'
     if (source.get('resource'),source.get('stage'),source.get('scheduled_at'),source.get('contract_hash'),source.get('checkpoint'))!=(
-            'pc1','pc1_outstanding_balance_and_card_events',DEC25_PC1_SLOT,DEC25_PC1_HASH,str(checkpoint)):return False
+            'pc1','pc1_outstanding_balance_and_card_events',slot,DEC25_PC1_HASH,str(checkpoint)):return False
     try:progress=json.loads(checkpoint.read_text())
     except (OSError,ValueError):return False
     if not isinstance(progress,dict):return False
     return ((progress.get('source_key'),progress.get('scheduled_at'),progress.get('state'))==
-            (DEC25_PC1_SOURCE,DEC25_PC1_SLOT,'waiting_resource_pc1_transport')
+            (row['source_key'],slot,'waiting_resource_pc1_transport')
             and bool(progress.get('pending_h_ids') or progress.get('pending_d_events'))
             and pc1_peer_explicitly_offline())
 
@@ -687,20 +706,24 @@ def run_worker(row,mode,base=BASE,timeout=900):
     prefix=str(time.time_ns())
     with (root/(prefix+'.stderr')).open('w') as err:
         p=subprocess.Popen(['/root/.local/bin/hermes','-p',profile,'-z',prompt],cwd=str(base),env=env,stdout=subprocess.PIPE,stderr=err,text=True,start_new_session=True)
+        pid=p.pid
+        # killpg(1, ...) can broadcast on Linux. Never pass a coercible test
+        # double, reserved PID or unvalidated value to process-group cleanup.
+        if type(pid) is not int or pid<=1:raise RuntimeError('invalid isolated worker PID; no signal sent')
         from mgs_dtr_continuity import atomic
-        receipt={'pid':p.pid,'start_ticks':process_ticks(p.pid),'state':'running','started':time.time()}
+        receipt={'pid':pid,'start_ticks':process_ticks(pid),'state':'running','started':time.time()}
         try:atomic(root/'worker.json',receipt)
         except Exception:
-            try:os.killpg(p.pid,signal.SIGTERM)
+            try:os.killpg(pid,signal.SIGTERM)
             except ProcessLookupError:pass
             p.communicate(timeout=15)
             raise
         try:stdout,_=p.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
             # Only this isolated worker group; never a gateway or foreign owner.
-            os.killpg(p.pid,signal.SIGTERM)
+            os.killpg(pid,signal.SIGTERM)
             try:p.communicate(timeout=15)
-            except subprocess.TimeoutExpired:os.killpg(p.pid,signal.SIGKILL);p.communicate()
+            except subprocess.TimeoutExpired:os.killpg(pid,signal.SIGKILL);p.communicate()
             receipt.update(state='timed_out',finished=time.time());atomic(root/'worker.json',receipt)
             raise
         receipt.update(state='finished',finished=time.time(),returncode=p.returncode);atomic(root/'worker.json',receipt)

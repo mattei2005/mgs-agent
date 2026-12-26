@@ -54,16 +54,23 @@ class SupervisorTests(unittest.TestCase):
         j=self.add(resource='pc1');self.run_drive(busy=False)
         self.assertEqual(len(self.calls),1);self.assertEqual(self.q.get(j['key'])['state'],'retry_scheduled')
 
-    def dec25_pc1_fixture(self):
+    def dec25_pc1_fixture(self, evening=False):
         m=self.m;base=Path(self.tmp.name)
-        cp=base/'reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json'
+        key,source_key,slot,directory=(
+            ('95c0fc0195c3eb8265be07d8','native:zeus:2ee720363d7d:20261225T2102',
+             '2026-12-25T21:02:00-05:00','cron-20261225T2102') if evening else
+            (m.DEC25_PC1_KEY,m.DEC25_PC1_SOURCE,m.DEC25_PC1_SLOT,'cron-20261225T1402'))
+        cp=base/'reports/meta-manual-payments-runs'/directory/'checkpoint-partial.json'
         cp.parent.mkdir(parents=True)
-        cp.write_text(json.dumps(dict(source_key=m.DEC25_PC1_SOURCE,scheduled_at=m.DEC25_PC1_SLOT,
+        cp.write_text(json.dumps(dict(source_key=source_key,scheduled_at=slot,
                                       state='waiting_resource_pc1_transport',pending_h_ids=['fixture'])))
         source=dict(kind='native',profile='zeus',job_id='2ee720363d7d',resource='pc1',
-                    stage='pc1_outstanding_balance_and_card_events',scheduled_at=m.DEC25_PC1_SLOT,
+                    stage='pc1_outstanding_balance_and_card_events',scheduled_at=slot,
                     contract_hash=m.DEC25_PC1_HASH,checkpoint=str(cp))
-        row=dict(key=m.DEC25_PC1_KEY,source_key=m.DEC25_PC1_SOURCE,source=json.dumps(source),
+        if evening:
+            source.update(authority_message_id='1579207862499155989',thread_id='1563926766286803004',
+                          origin_thread_id='1563926766286803004')
+        row=dict(key=key,source_key=source_key,source=json.dumps(source),
                  observation='Pendente: PC1 offline no Tailscale.',needs_reconciliation=0)
         return base,source,row
 
@@ -71,7 +78,8 @@ class SupervisorTests(unittest.TestCase):
         base,_,row=self.dec25_pc1_fixture()
         with patch.object(self.m,'build_prompt',return_value='validated') as guard, \
              patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True), \
-             patch.object(self.m.subprocess,'Popen') as spawn:
+             patch.dict(self.m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(base/'runs')}), \
+             patch.object(self.m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')) as spawn:
             result=self.m.run_worker(row,'resume_safe',base=base)
         guard.assert_called_once_with(row,'resume_safe',base)
         spawn.assert_not_called()
@@ -82,6 +90,30 @@ class SupervisorTests(unittest.TestCase):
         with patch.object(self.m,'build_prompt',side_effect=self.m.ScopeBlocked), \
              patch.object(self.m,'pc1_peer_explicitly_offline') as probe:
             with self.assertRaises(self.m.ScopeBlocked):self.m.run_worker(row,'resume_safe',base=base)
+        probe.assert_not_called()
+
+    def test_dec25_evening_explicit_offline_keeps_same_queue_without_agent(self):
+        base,source,row=self.dec25_pc1_fixture(evening=True)
+        profiles=base/'profiles';jobs=profiles/'zeus/cron/jobs.json';jobs.parent.mkdir(parents=True)
+        jobs.write_text(json.dumps({'jobs':[{'id':source['job_id'],'last_dispatch':{'scheduled_at':source['scheduled_at']}}]}))
+        with patch.object(self.m,'PROFILES',profiles), patch.object(self.m,'build_prompt',return_value='validated') as guard, \
+             patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True), \
+             patch.dict(self.m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(base/'runs')}), \
+             patch.object(self.m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')) as spawn:
+            result=self.m.run_worker(row,'resume_safe',base=base)
+        guard.assert_called_once_with(row,'resume_safe',base)
+        spawn.assert_not_called()
+        self.assertEqual(self.m.disposition(result),'waiting_resource')
+
+    def test_dec25_evening_shortcut_cannot_mask_later_dispatch_or_other_authority(self):
+        base,source,row=self.dec25_pc1_fixture(evening=True)
+        profiles=base/'profiles';jobs=profiles/'zeus/cron/jobs.json';jobs.parent.mkdir(parents=True)
+        with patch.object(self.m,'PROFILES',profiles), \
+             patch.object(self.m,'pc1_peer_explicitly_offline',return_value=True) as probe:
+            jobs.write_text(json.dumps({'jobs':[{'id':source['job_id'],'last_dispatch':{'scheduled_at':'2026-12-26T08:02:00-05:00'}}]}))
+            self.assertFalse(self.m.dec25_pc1_transport_only(row,'resume_safe',source,base))
+            jobs.write_text(json.dumps({'jobs':[{'id':source['job_id'],'last_dispatch':{'scheduled_at':source['scheduled_at']}}]}))
+            self.assertFalse(self.m.dec25_pc1_transport_only(row,'resume_safe',dict(source,authority_message_id='other'),base))
         probe.assert_not_called()
 
     def test_dec25_offline_cannot_suppress_other_scopes_or_changed_phase(self):
@@ -96,6 +128,22 @@ class SupervisorTests(unittest.TestCase):
                 with self.subTest(target=target['key'],mode=mode,metadata=metadata):
                     self.assertFalse(self.m.dec25_pc1_transport_only(target,mode,metadata,base))
         probe.assert_not_called()
+
+    def test_worker_cleanup_rejects_reserved_or_coercible_process_ids(self):
+        class CoerciblePID:
+            def __index__(self):return 1
+        base=Path(self.tmp.name);row=dict(key='fixture',source_key='fixture:pid',source='{"profile":"zeus"}')
+        with patch.object(self.m,'build_prompt',return_value='validated'), \
+             patch.dict(self.m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(base/'runs')}), \
+             patch.object(self.m.subprocess,'Popen') as spawn, \
+             patch.object(self.m.os,'killpg',side_effect=AssertionError('unexpected signal')) as kill:
+            for pid in (0,1,-1,True,CoerciblePID()):
+                with self.subTest(pid=pid):
+                    spawn.return_value.pid=pid
+                    with self.assertRaisesRegex(RuntimeError,'invalid isolated worker PID'):
+                        self.m.run_worker(row,'resume_safe',base=base)
+            spawn.return_value.communicate.assert_not_called()
+        kill.assert_not_called();self.assertFalse((base/'runs/fixture/worker.json').exists())
 
     def test_pc1_overlay_requires_exact_peer_positive_offline(self):
         m=self.m
