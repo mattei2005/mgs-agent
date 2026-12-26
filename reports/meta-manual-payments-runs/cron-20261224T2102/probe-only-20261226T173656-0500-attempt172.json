@@ -1,0 +1,82 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at_et": "2026-12-26T17:36:56-05:00",
+  "result": "pending_pc1_offline_auth_unobserved",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "discord_get_validated_in_this_probe": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1570815017794674749",
+      "1569193434189668453"
+    ],
+    "h_authority_reply_to": "1570814427081736268",
+    "current_zeus_allowlist_match": true,
+    "origin_thread_id": "1563926766286803004",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "current_and_frozen_active_h_archive_sets_match": true,
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state": "running",
+    "previous_state": "waiting_human",
+    "owner": "supervisor:87840",
+    "attempt": 172,
+    "supervisor_heartbeat": "2026-12-26T17:33:12.213326-05:00",
+    "active_exact_worker_pid": 88292,
+    "native_fire_claim_present": false,
+    "finance_writer_flock_observed": false,
+    "pc1_lease_present": false,
+    "resolver_cron_and_live_consumer_verified": true
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "exact_peer_online": false,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "fresh_ping_ssh_or_browser_attempted": false,
+    "recent_same_peer_ping_timeout_receipt": "../cron-20261226T1402/probe-only-attempt-9-pc1-readback.json",
+    "accounts_surface_observed": false,
+    "authentication_readiness": "unverified",
+    "current_auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "sha256": {
+      "checkpoint-partial.json": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+      "financial-validation-partial.json": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8"
+    },
+    "partial_notification_discord_get_verified": "1585841798918447315",
+    "native_response_contained_in_partial_notification": true,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_partial_receipt_and_current_scope": true,
+    "previous_sheets_get_receipt": "probe-only-20261226T145416-595605-0500-attempt166.json#/reconciliation",
+    "latest_native_dispatch_unchanged_since_prior_get": "2026-12-26T14:02:00-05:00",
+    "fresh_sheets_get": false,
+    "original_business_complete": false,
+    "original_final_delivery_id": null,
+    "exact_delivery_route_registered_in_finance_adapter": false,
+    "remaining": [
+      "read_only_accounts_auth_probe",
+      "H",
+      "D",
+      "final_api_reconciliation",
+      "final_sheet_readback",
+      "same_slot_canonical_delivery_and_discord_get"
+    ]
+  },
+  "mutations": {
+    "queue": false,
+    "checkpoint": false,
+    "workbook": false,
+    "discord_post": false,
+    "browser_input": false
+  },
+  "next_step": "Supervisor mantém o gate de autenticação sem pedir novo login. Quando PC1 estiver online e livre, inspecionar sem input a aba Accounts já aberta no Chrome autorizado. Confirmar a rota canônica de entrega idempotente para esta chave antes de eventual publicação."
+}
