@@ -1,0 +1,65 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-26T00:55:23-05:00",
+  "result": "pending_pc1_offline_previous_auth_state_preserved",
+  "authority": {
+    "owner_id": "344196393512075265",
+    "scope_thread_id": "1563926766286803004",
+    "recurrence_scope_and_implementation_exact_discord_gets": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "owner_currently_whitelisted": true,
+    "live_native_job_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "queue_state_at_read": "running",
+    "previous_gate": "waiting_human",
+    "supervisor_owner": "supervisor:3169092",
+    "worker_pid": 3169829,
+    "worker_start_ticks_parent_operation_and_mode_match": true,
+    "other_running_pc1_operations_at_read": 0,
+    "native_fire_claim_present": false,
+    "writer_flock_observed": false,
+    "pc1_lease_file_present": false,
+    "dispatcher_schedule_and_current_heartbeat_observed": true
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "tailscale_local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_peer_last_seen": "2026-12-24T20:24:16.1Z",
+    "single_tailscale_ping_exit": 1,
+    "ping_result": "timeout_no_reply",
+    "ssh_or_ui_attempted": false,
+    "same_accounts_authenticated_read": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "canonical_service_account_drive_and_sheets_get": true,
+    "active_ids_match_contract": true,
+    "active_authored_matches_latest_partial_20261225T2102": true,
+    "protected_tabs_authored_match_original_baseline": [271321738, 554305337, 1293802358],
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_count": 39,
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "original_pending_sets_match_receipt_and_remain_in_live_scope_and_latest_partial": true,
+    "partial_notice_exact_discord_get": "1585841798918447315",
+    "existing_gate_notice_exact_discord_get": "1585875703268905011",
+    "delivery_id": null,
+    "independent_coverage_count": 0
+  },
+  "remaining": [
+    "When PC1 is online and free, inspect the already-open Digital Trust Accounts view in the approved Chrome without clicking or typing",
+    "Only after positive authentication proof and supervisor admission, recover pending H and D evidence without replaying accepted writes",
+    "Final API reconciliation, final workbook readback, canonical report delivery and verification"
+  ],
+  "writes": {"business": 0, "queue": 0, "checkpoint": 0, "discord": 0, "infrastructure": 0, "local_probe_receipt_only": true}
+}
