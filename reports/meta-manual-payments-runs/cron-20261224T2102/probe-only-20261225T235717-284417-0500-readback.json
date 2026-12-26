@@ -1,0 +1,52 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "observed_at": "2026-12-25T23:57:17.276752-05:00",
+  "base_probe_receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/probe-only-20261225T235625-240727-0500.json",
+  "base_probe_sha256": "229ab2fdd15a609d96eb09c92546d04ad940fd34e387e20bc65e329489152bf4",
+  "local_probe_dependency_recovery": "cron Python path lacked cryptography; resolved by existing Zeus virtualenv without installs or auth changes",
+  "ownership": {
+    "same_claim": true,
+    "dispatcher_flock_by_inode": true,
+    "writer_flock_by_inode": false,
+    "pc1_lease_active": false
+  },
+  "transport": {
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "at": "2026-12-25T23:57:17.263170-05:00",
+    "canonical_sa_drive_and_sheets_get_verified": true,
+    "active_authored_matches_latest_partial": true,
+    "matches_after_authorized_sort_normalization": true,
+    "active_ids_exact": true,
+    "archived_ids_exact": true,
+    "protected_tabs_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "protected_tabs_expected": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "tab_set_unchanged": true,
+    "checkpoint_and_partial_receipt_hash_unchanged": true,
+    "h_d_ledger_hash_unchanged": true,
+    "pending_h_count": 39,
+    "pending_d_events_count": 1,
+    "partial_notice_get_verified": "1585841798918447315",
+    "independent_coverage_count": 0,
+    "final_delivery_verified": false
+  },
+  "business_writes": 0,
+  "queue_writes": 0,
+  "checkpoint_writes": 0,
+  "discord_writes": 0
+}
