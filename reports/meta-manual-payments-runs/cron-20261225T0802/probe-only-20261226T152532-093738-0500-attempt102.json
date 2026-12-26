@@ -1,0 +1,60 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at_et": "2026-12-26T15:25:32.093738-05:00",
+  "authority": {
+    "original_recurrence": "1563960345826037821",
+    "active_tab_only": "1575022093777637377",
+    "current_scope": "1579207862499155989",
+    "recovery_policy_implementation": "1569193434189668453",
+    "discord_exact_message_and_origin_get": true,
+    "human_author": "344196393512075265",
+    "job_contract_hash_matches_queue": true,
+    "active_sheet_id": 794137639,
+    "pending_ids_in_current_scope": true,
+    "archive_publication_disabled": true
+  },
+  "ownership": {
+    "queue_state_at_probe": "running",
+    "supervisor_owner": "supervisor:4106037",
+    "same_operation_child_observed": true,
+    "native_fire_claim": false,
+    "worksheet_writer_lock_held": false,
+    "pc1_lease_file_present": false,
+    "attempt": 102,
+    "final_delivery_id": null
+  },
+  "transport": {
+    "source": "tailscale status --json",
+    "backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "fresh_active_ping": false,
+    "last_probe_reference": "probe-only-20261226T150007-015727-0500-attempt101.json",
+    "accounts_checked": false,
+    "new_meta_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "partial_receipt": "financial-validation-partial.json",
+    "same_slot_partial_status": "validated_partial_pc1_unavailable",
+    "partial_discord_messages_exact_get": ["1586007529253642313", "1586369599836786809"],
+    "subsequent_native_receipts_through": "2026-12-26T14:02:00-05:00",
+    "subsequent_receipts_are_partial": true,
+    "h_and_d_ledgers_hash_unchanged_since_attempt_101": true,
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "remaining": ["H Outstanding balance", "D paid-card events", "final API reconciliation", "final workbook validation", "canonical delivery and independent readback"],
+    "live_sheet_read_this_probe": false
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Supervisor revalida quando o PC1 estiver online, livre e sob o mesmo executor. Inspecionar sem input a aba Accounts no Chrome aprovado. Não solicitar novo login sem constatar desafio na superfície correta, nem reexecutar fases já aceitas.",
+  "writes": "Somente este recibo local de diagnóstico em modo probe_only. Sem alteração de fila, checkpoint, lease, agenda, planilha, Meta ou Discord."
+}
