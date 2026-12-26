@@ -1,0 +1,63 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "exact_discord_message_gets_verified_as_zeus_authorized_owner": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989"],
+    "native_job_enabled_and_scheduled": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "original_and_live_contract_sets_equal": true,
+    "scope": "active_tab_only",
+    "sheet_id": 794137639
+  },
+  "ownership": {
+    "logged_owner": "supervisor:3406342",
+    "attempt": 78,
+    "previous_state": "waiting_human",
+    "worker_pid": 3406758,
+    "worker_parent_start_ticks_and_exact_operation_probe_only_verified": true,
+    "dispatcher_lock_and_consumer_heartbeat_verified": true,
+    "root_consumer_schedule_verified": true,
+    "other_active_pc1_claims": 0,
+    "native_fire_claim_present": false,
+    "workbook_writer_lock_observed": false,
+    "financial_or_pc1_collectors_observed": false,
+    "pc1_desktop_lease_file_present": false
+  },
+  "transport": {
+    "observed_at_et": "2026-12-26T05:15:02-05:00",
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "exact_pc1_peer_count": 1,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "active_ping_ssh_or_ui_repeated": false,
+    "accounts_ui_observed": false,
+    "fresh_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "financial_partial_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "workbook_partial_readback_sha256": "ba7a6830a467d3390319608d1e8e8a98acd61fc4992082cb486ff5716e0228f4",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_financial_receipt_and_live_scope": true,
+    "pending_h_with_ledger_read_since_slot": 0,
+    "pending_d_with_ledger_read_since_slot": 0,
+    "partial_notice_exact_discord_get": {"http": 200, "message_id": "1586007529253642313"},
+    "final_delivery_id_registered": null,
+    "independent_coverage_count": 0,
+    "fresh_sheet_get_performed": false
+  },
+  "remaining": ["H Outstanding balance", "D eventos históricos de cobrança no cartão", "conciliação final pela API", "validação final da planilha", "entrega canônica com verificação independente"],
+  "next_safe_step": "O supervisor conserva o mesmo pedido e o gate anterior. Com PC1 online e livre, reconciliar o executor e inspecionar somente a aba Accounts já aberta no Chrome aprovado, sem clicar ou digitar. Não pedir nova autenticação sem um desafio atual comprovado.",
+  "effects": {"local_receipt_only": true, "desktop_lease_writes": 0, "business_writes": 0, "queue_writes": 0, "checkpoint_writes": 0, "discord_writes": 0}
+}
