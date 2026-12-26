@@ -1,0 +1,74 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "reconcile_first",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "business_messages_get_verified": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "recovery_message_get_verified": "1569193434189668453",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_enabled": true,
+    "native_fire_claim_observed": false,
+    "native_next_run_at": "2026-12-26T08:02:00-05:00",
+    "scope": "active_tab_only",
+    "only_contract_delta_from_before": "last_regroup_report"
+  },
+  "ownership": {
+    "checked_at": "2026-12-25T22:39:30.867911-05:00",
+    "owner": "supervisor:3044185",
+    "worker_pid": 3046911,
+    "verified_worker_parent_start_ticks_and_operation_environment": true,
+    "queue_state_at_readback": "running",
+    "attempt": 6,
+    "failures": 0,
+    "pc1_lease_observed": false,
+    "financial_worker_or_writer_lock_observed": false,
+    "consumer_schedule_and_live_dispatch_verified": true,
+    "retry_deadline_assigned_by_existing_supervisor_after_result": true,
+    "queue_written_by_this_attempt": false
+  },
+  "transport": {
+    "local_tailscale_backend_running": true,
+    "local_node_online": true,
+    "approved_pc1_peer_online": false,
+    "approved_pc1_ping_exit": 1,
+    "approved_pc1_ping_timed_out_no_reply": true,
+    "chrome_inspected": false,
+    "authentication_gate_observed": null,
+    "ui_inputs": 0
+  },
+  "workbook": {
+    "live_get_at": "2026-12-25T22:39:09.865550-05:00",
+    "canonical_sa_drive_edit_and_sheets_readback_verified": true,
+    "target_gid": 794137639,
+    "active_accounts_exact": 56,
+    "active_tab_exactly_matches_validated_partial": true,
+    "frozen_gids_exact_to_pre_write": [271321738, 554305337, 1293802358],
+    "archived_account_set_exact": true,
+    "pending_h_cells_unchanged": 39,
+    "pending_d_cells_unchanged": 6,
+    "fresh_h_ledger_proofs": 0,
+    "fresh_d_ledger_proofs": 0,
+    "partial_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "before_snapshot_sha256": "f5d279970cfdd73dd9a69d2a5d7df77137121f712a5f76108b3308e29a74c545",
+    "writes": 0
+  },
+  "delivery": {
+    "partial_notice_id": "1586203470069895179",
+    "partial_notice_http": 200,
+    "partial_notice_author_thread_and_content_verified": true,
+    "later_messages_http": 200,
+    "later_thread_messages": 0,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "preserved_id_fields": ["pending_h_ids", "pending_d_events"],
+    "next": "Retomar só quando o PC1 estiver alcançável e a admissão do mesmo executor estiver provada. Validar o Chrome aprovado, ler somente H/D faltantes, depois conciliar API, validar a planilha e verificar a entrega canônica desta ocorrência. Não repetir funding, invoices ou métricas iniciais já publicadas. Não pedir autenticação sem desafio observado."
+  }
+}
