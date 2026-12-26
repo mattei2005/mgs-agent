@@ -1,0 +1,67 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T01:41:23-05:00",
+  "status": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "actor_id": "344196393512075265",
+    "allowed_and_not_blocklisted": true,
+    "discord_exact_get_http_200": ["1579207862499155989", "1563960345826037821", "1569193434189668453"],
+    "origin_thread_id": "1563926766286803004",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639,
+    "active_tab_only": true
+  },
+  "ownership": {
+    "queue_state_observed": "running",
+    "queue_cause_observed": "waiting_human",
+    "owner": "supervisor:3207015",
+    "worker_pid": 3207744,
+    "worker_matches_process_start_parent_and_operation": true,
+    "consumer_heartbeat": "2026-12-26T01:38:11-05:00",
+    "native_fire_claim_observed": false,
+    "pc1_lease_file_present": false,
+    "writer_lock_held_at_readback": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "exact_pc1_peer_online": false,
+    "exact_pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "last_direct_ping_same_peer": "2026-12-26T01:36:13-05:00",
+    "last_direct_ping_result": "timeout",
+    "last_direct_ping_evidence": "../cron-20261225T0802/probe-only-20261226T013613-0500-transport.json",
+    "direct_ping_ssh_or_ui_retried_in_this_probe": false,
+    "current_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "drive_and_sheets_get_http": 200,
+    "workbook_identity_and_tab_set_match": true,
+    "active_ids_match_contract": true,
+    "active_authored_matches_2102_partial": true,
+    "protected_tabs_authored_match": [271321738, 554305337, 1293802358],
+    "pending_h": {"count": 39, "unchanged": 39, "ref": "checkpoint-partial.json#/pending_h_ids"},
+    "pending_d": {"count": 6, "unchanged": 6, "ref": "checkpoint-partial.json#/pending_d_events"},
+    "original_partial_notice_get_http": 200,
+    "original_partial_notice_id": "1586098040861630604",
+    "queue_delivery_id": null,
+    "final_delivery_verified": false,
+    "remaining": ["same_approved_chrome_meta_accounts_probe_without_input_when_pc1_returns", "only_pending_H_and_D_on_authorized_retry", "final_Meta_GET_reconciliation", "final_workbook_readback", "canonical_delivery_verification"]
+  },
+  "effects": {
+    "local_diagnostic_evidence_only": true,
+    "queue_or_checkpoint_writes": 0,
+    "discord_posts": 0,
+    "workbook_writes": 0,
+    "ui_inputs": 0,
+    "payments_or_billing_actions": 0
+  }
+}
