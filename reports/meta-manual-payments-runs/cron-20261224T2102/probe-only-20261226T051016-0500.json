@@ -1,0 +1,69 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "checked_at_et": "2026-12-26T05:10:16-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "current_allowlist_and_native_origin_verified": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "current_scope_authority": "1579207862499155989",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "original_human_messages_evidence": "probe-only-20261226T023521-0500.json#/authority/exact_discord_get_author_and_channel_verified",
+    "original_messages_receipt_sha256_matches_previous_readback": true
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:3399919",
+    "registered_probe_worker_pid": 3400687,
+    "attempt": 142,
+    "queue_state_observed": "running",
+    "prior_gate": "waiting_human",
+    "heartbeat_and_dispatcher_flock_verified": true,
+    "existing_consumer_schedule_verified": "2-57/5 * * * *",
+    "cron_service_active": true,
+    "native_fire_claim_present": false,
+    "other_running_pc1_occurrences": 0,
+    "workbook_writer_flock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "local_online": true,
+    "pc1_online": false,
+    "pc1_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "single_bounded_tailscale_ping": "timeout; no reply",
+    "ssh_or_chrome_probe_attempted": false,
+    "accounts_ui_observed": false,
+    "fresh_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "latest_partial_sheet_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "preceding_hashes_match_verified_receipts": true,
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "partial_notice_prior_exact_discord_get": "1585841798918447315",
+    "fresh_discord_or_sheet_get": false,
+    "pending_h_count": 39,
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events",
+    "final_delivery_id": null,
+    "independent_coverage_count": 0
+  },
+  "remaining_stages": [
+    "same_pc1_accounts_auth_probe",
+    "h_outstanding_balance",
+    "d_card_event",
+    "final_api_reconciliation",
+    "workbook_readback",
+    "canonical_delivery_and_independent_verification"
+  ],
+  "next_safe_step": "Supervisor retains the previous authentication gate. Check Tailscale peer availability and ownership before inspecting the existing Digital Trust Accounts tab on the approved Chrome, without clicks or typing. No further input or alternate profile is justified by this probe.",
+  "business_queue_checkpoint_discord_and_infra_writes": 0
+}
