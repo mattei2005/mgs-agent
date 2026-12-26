@@ -1,0 +1,71 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "discord_messages_verified_as_rodolfo": ["1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1569193434189668453"],
+    "current_whitelist_and_live_job_hash_verified": true,
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "pending_targets_authorized": true
+  },
+  "ownership": {
+    "attempt": 72,
+    "owner": "supervisor:3915191",
+    "worker_pid": 3916266,
+    "worker_start_ticks": "281828202",
+    "same_operation_and_owner_verified": true,
+    "consumer_enabled": true,
+    "consumer_heartbeat_at": 1798309391.7354603,
+    "native_fire_claim": false,
+    "native_writer_lock_held": false,
+    "latest_native_slot": "2026-12-26T08:02:00-05:00",
+    "pc1_lease": "absent"
+  },
+  "transport": {
+    "observed_at": "2026-12-26T13:25:20-05:00",
+    "pc1_online": false,
+    "exact_tailscale_peer_verified": true,
+    "local_peer_online": true,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "accounts_observed": false,
+    "authentication_challenge_observed": null,
+    "auth_ready": false,
+    "repeated_ssh_or_ui_probe_performed": false
+  },
+  "workbook": {
+    "drive_GET": 200,
+    "sheets_GET": 200,
+    "same_target": true,
+    "tabs_match": true,
+    "active_matches_latest_partial_full": true,
+    "protected_full_equal": [271321738, 554305337, 1293802358],
+    "live_active_ids_exact": true,
+    "pending_H_cells_same_as_original": 39,
+    "pending_D_cells_same_as_original": 6,
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "latest_partial_workbook_sha256": "9de62dc8ad9fc0b634ef0506ee3c27c1c331d269df02a4f7848d7fab0fe3eb8d",
+    "partial_notice_get_verified": "1586098040861630604",
+    "latest_partial_notice_get_verified": "1586369599836786809",
+    "own_final_delivery_id": null
+  },
+  "pending": {
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T1402/checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "pending_target_sets": ["pending_h_ids", "pending_d_events"],
+    "outstanding_balance_reads": 39,
+    "card_event_checks": 6,
+    "ledger_proofs_at_or_after_slot": {"H": 0, "D": 0},
+    "other_stages": ["meta_api_final_reconciliation", "final_workbook_readback", "exact_occurrence_delivery"]
+  },
+  "effects": {
+    "business_writes": 0,
+    "desktop_inputs": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0
+  },
+  "next": "Supervisor: preserve the original gate; do not retry SSH or the UI while the exact peer is explicitly offline. Once PC1 is online and free, inspect only the approved Chrome Accounts surface without input."
+}
