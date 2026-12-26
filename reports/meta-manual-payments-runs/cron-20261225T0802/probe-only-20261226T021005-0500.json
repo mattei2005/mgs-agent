@@ -1,0 +1,88 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "thread_id": "1563926766286803004",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "recorded_at": "2026-12-26T02:10:05.737131-05:00",
+  "authority": {
+    "human_author_and_channel_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "owner_currently_whitelisted": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "live_and_original_hash_match": true,
+    "sheet_id": 794137639,
+    "active_tab_only": true
+  },
+  "ownership": {
+    "supervisor": "supervisor:3230132",
+    "worker_parent_verified": true,
+    "worker_pid": 3232185,
+    "native_fire_claim": false,
+    "related_other_running": 0,
+    "writer_lock_held_at_inspection": false,
+    "desktop_lease_present": false,
+    "previous_gate": "waiting_human",
+    "supervisor_heartbeat": {
+      "at": 1798268592.9098864,
+      "phase": "dispatching",
+      "pid": 3230132
+    }
+  },
+  "transport": {
+    "observed_at": "2026-12-26T02:08:44.525368-05:00",
+    "exact_pc1_peer": true,
+    "local_tailscale_running_online": true,
+    "pc1_online": false,
+    "ping_exit": 1,
+    "ping_timeout": true,
+    "pong": false,
+    "peer_last_seen": "2026-12-24T20:24:16.1Z",
+    "chrome_observed": false,
+    "challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "canonical_sheet_get": true,
+    "all_tab_ids_match_original": true,
+    "active_exact_account_ids": true,
+    "active_matches_2102_partial": true,
+    "latest_partial_verified_at": "2026-12-25T21:04:58.411652-05:00",
+    "non_target_tabs_unchanged": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "partial_notice_exact_get": [
+      "1586007529253642313",
+      "1586203470069895179"
+    ],
+    "independent_coverage": false,
+    "delivery_id": null,
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T0802/checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "ledger_sha256": {
+      "pc1-card-ledger.json": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+      "pc1-pay-now-ledger.json": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b"
+    },
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events"
+  },
+  "next_step": "Supervisor preserva o gate e backoff. Quando PC1 estiver online e livre, ler sem input a lista Accounts da BM autorizada no Chrome aprovado. Não repetir etapas aceitas. Após prova positiva e readmissão autorizada, H/D pendentes, API final, validação da aba e entrega própria.",
+  "effects": {
+    "business_writes": 0,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "discord_writes": 0,
+    "desktop_actions": 0,
+    "local_probe_receipt_only": true
+  }
+}
