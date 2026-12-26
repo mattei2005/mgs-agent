@@ -1,0 +1,84 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at": "2026-12-26T03:55:14.407278-05:00",
+  "result": "pending_pc1_offline_prior_auth_gate_preserved",
+  "authority": {
+    "job_origin_and_current_allowlist_match": true,
+    "scope_authority_message_id": "1579207862499155989",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "prior_exact_discord_get_receipt": "probe-only-20261226T023521-0500.json",
+    "prior_exact_discord_get_receipt_sha256": "51dc7f78b0205d9063e1862e42dbb11b00af74bbd406f28d2999f2236a346d1a",
+    "authority_messages_exact_in_prior_get": [
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989",
+      "1570815017794674749",
+      "1569193434189668453"
+    ],
+    "fresh_discord_get_performed": false,
+    "mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "scope_and_protected_id_sets_match_run_baseline": true
+  },
+  "ownership": {
+    "claim_owner": "supervisor:3322928",
+    "previous_queue_state": "waiting_human",
+    "worker_process_matches_exact_operation_mode_and_parent": [
+      {
+        "pid": 3323796,
+        "ppid": 3322928,
+        "start_ticks": "278408129"
+      }
+    ],
+    "supervisor_heartbeat_at": "2026-12-26T03:53:11.078918-05:00",
+    "supervisor_dispatcher_flock_verified": true,
+    "existing_consumer_cron_verified": true,
+    "other_running_pc1_occurrences": 0,
+    "native_fire_claim_present": false,
+    "pc1_lease_active": false,
+    "workbook_writer_flock_observed": false
+  },
+  "transport": {
+    "backend": "Running",
+    "local_online": true,
+    "exact_pc1_peer_count": 1,
+    "pc1_online": false,
+    "pc1_active": false,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "ssh_ping_and_ui_not_repeated_after_offline_status": true,
+    "accounts_ui_observed": false,
+    "fresh_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/checkpoint-partial.json",
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_financial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_notice_prior_exact_discord_get": "1585841798918447315",
+    "final_delivery_id": null,
+    "independent_coverage_count": 0,
+    "latest_sheet_get_evidence": "probe-only-20261226T025028-0500.json",
+    "latest_partial_and_h_d_ledger_hashes_unchanged": true,
+    "fresh_sheet_get_this_probe": false,
+    "pending_h_count": 39,
+    "pending_h_ids": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_count": 1,
+    "pending_d_events": "checkpoint-partial.json#/pending_d_events"
+  },
+  "remaining_stages": [
+    "same_pc1_accounts_auth_probe",
+    "h_outstanding_balance",
+    "d_card_event",
+    "final_api_reconciliation",
+    "workbook_readback",
+    "canonical_delivery_and_independent_verification"
+  ],
+  "next_safe_step": "When the same PC1 is online and free, inspect the existing Digital Trust Accounts tab in the approved Chrome without input. Preserve the prior auth gate until positive proof. No current user action established. Supervisor owns this exact occurrence.",
+  "local_evidence_only": true,
+  "business_queue_checkpoint_discord_and_infra_writes": 0
+}
