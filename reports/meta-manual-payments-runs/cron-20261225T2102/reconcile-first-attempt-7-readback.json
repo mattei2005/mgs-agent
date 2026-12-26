@@ -1,0 +1,76 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "reconcile_first",
+  "status": "waiting_resource_pc1_transport",
+  "verified_at": "2026-12-25T22:49:43.423316-05:00",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "business_messages_get_verified": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "recovery_message_get_verified": "1569193434189668453",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "native_enabled": true,
+    "native_fire_claim_observed": false,
+    "native_next_run_at": "2026-12-26T08:02:00-05:00",
+    "mode": "active_tab_only",
+    "only_contract_delta_from_before": "last_regroup_report"
+  },
+  "ownership": {
+    "queue_state_at_check": "running",
+    "attempt": 7,
+    "failures": 0,
+    "owner": "supervisor:3053855",
+    "worker_pid": 3057893,
+    "verified_worker_parent_start_ticks_and_operation_environment": true,
+    "resolver_heartbeat": "2026-12-25T22:43:11.958288-05:00",
+    "resolver_schedule_and_flock_verified": true,
+    "pc1_lease_present": false,
+    "financial_writer_lock_observed": false,
+    "supervisor_owns_deferral_and_next_due": true,
+    "queue_modified": false
+  },
+  "transport": {
+    "local_backend_running": true,
+    "local_node_online": true,
+    "approved_pc1_peer_online": false,
+    "tailscale_ping_invoked_at": "2026-12-25T22:48:07-05:00",
+    "ping_timed_out_no_reply": true,
+    "chrome_inspected": false,
+    "authentication_gate_observed": null,
+    "ui_inputs": 0
+  },
+  "workbook": {
+    "drive_edit_and_sheets_grid_get_on_canonical_sa": true,
+    "target_gid": 794137639,
+    "active_accounts_exact": 56,
+    "active_tab_exact_matches_validated_partial": true,
+    "frozen_gids_exact_to_pre_write": [271321738, 554305337, 1293802358],
+    "archived_account_set_exact": true,
+    "pending_h_cells_unchanged": 39,
+    "pending_d_cells_unchanged": 6,
+    "post_slot_h_ledger_proofs": 0,
+    "post_slot_d_ledger_proofs": 0,
+    "h_ledger_sha256": "658ef666a1a585b136a2fd95cd733977a8b8fde0c91c60f3b1d08e15fb8d275b",
+    "d_ledger_sha256": "aca4c898a242ecd9d215ebe0185df0e36117b7aa88a629de2422e794025dee26",
+    "partial_snapshot_sha256": "93069c051f8e0221f5ce87eaf0b37a45fa1edaae8065161e03d09204a76fe6bf",
+    "before_snapshot_sha256": "f5d279970cfdd73dd9a69d2a5d7df77137121f712a5f76108b3308e29a74c545",
+    "writes": 0
+  },
+  "delivery": {
+    "partial_notice_id": "1586203470069895179",
+    "partial_notice_http": 200,
+    "partial_notice_bot_thread_and_pc1_reference_verified": true,
+    "later_messages_http": 200,
+    "later_thread_messages": 0,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "pending": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "preserved_id_fields": ["pending_h_ids", "pending_d_events"],
+    "next": "Reverificar transporte pelo supervisor após o cooldown. Com o mesmo PC1 disponível e admissão confirmada, validar o Chrome aprovado, retomar somente H/D faltantes, reconciliar a API final e validar planilha e entrega canônica desta ocorrência. Não repetir funding, invoices ou métricas iniciais já publicadas. Não pedir login sem desafio observado."
+  }
+}
