@@ -66,10 +66,14 @@ DECEMBER_25_1541_INDEX_ALERT = '1586121647390466189'
 DECEMBER_25_1541_MONITOR_SLOT = '2026-12-25T16:11:00-05:00'
 DECEMBER_25_2041_INDEX_KEY = 'dd4ac5496e55dd13f5b42f41'
 DECEMBER_25_2041_INDEX_ALERT = '1586197144606605334'
+DECEMBER_25_2141_INDEX_KEY = '8d43882e94bd4f625fece0e2'
+DECEMBER_25_2141_INDEX_ALERT = '1586212243333456055'
 SCHEDULED_INDEX_NOTICES = {
     DECEMBER_25_1541_INDEX_ALERT: (DECEMBER_25_1541_MONITOR_SLOT, '2'),
     DECEMBER_25_2041_INDEX_ALERT: ('2026-12-25T20:56:00-05:00', '1'),
+    DECEMBER_25_2141_INDEX_ALERT: ('2026-12-25T21:56:00-05:00', '1'),
 }
+REQUIRE_SCHEDULED_INDEX_NOTICE = {DECEMBER_25_2041_INDEX_ALERT, DECEMBER_25_2141_INDEX_ALERT}
 INDEX_RECOVERIES = {
     INDEX_KEY: INDEX_ALERT,
     '5372f4df6089c7f3c6810be5': '1573981654010036305',
@@ -102,6 +106,7 @@ INDEX_RECOVERIES = {
     DECEMBER_25_1441_INDEX_KEY: DECEMBER_25_1441_INDEX_ALERT,
     DECEMBER_25_1541_INDEX_KEY: DECEMBER_25_1541_INDEX_ALERT,
     DECEMBER_25_2041_INDEX_KEY: DECEMBER_25_2041_INDEX_ALERT,
+    DECEMBER_25_2141_INDEX_KEY: DECEMBER_25_2141_INDEX_ALERT,
 }
 INDEX_FAILURE_BOUNDS = {
     DECEMBER_08_INDEX_ALERT: (
@@ -211,6 +216,10 @@ INDEX_FAILURE_BOUNDS = {
     DECEMBER_25_2041_INDEX_ALERT: (
         '[2026-12-25 20:39:33] Flush do auto-commit: ',
         '[2026-12-25 20:39:35] ERRO no commit: staging falhou; lote preservado para retry',
+    ),
+    DECEMBER_25_2141_INDEX_ALERT: (
+        '[2026-12-25 21:39:52] Flush do auto-commit: ',
+        '[2026-12-25 21:39:53] ERRO no commit: staging falhou; lote preservado para retry',
     ),
 }
 
@@ -352,7 +361,7 @@ def index_lock_live_check(base, receipt):
         raise ValueError('Receipt predates source')
     scheduled_proof = None
     scheduled = SCHEDULED_INDEX_NOTICES.get(receipt['alert_id'])
-    if scheduled and (receipt['alert_id'] == DECEMBER_25_2041_INDEX_ALERT or not receipt.get('recovery_notice_id')):
+    if scheduled and (receipt['alert_id'] in REQUIRE_SCHEDULED_INDEX_NOTICE or not receipt.get('recovery_notice_id')):
         slot, failures = datetime.fromisoformat(scheduled[0]).timestamp(), scheduled[1]
         if source_fields.get('Falhas consecutivas') != failures or not source_at < slot:
             raise ValueError('Scheduled incident mismatch')
@@ -434,7 +443,7 @@ def index_lock_observation(base=BASE, root=None, queue_path=DB, reader=None, now
         if state['consecutive_failures'] != 0 or state.get('last_failure_details'):
             raise ValueError('Monitor remains unhealthy')
         scheduled = SCHEDULED_INDEX_NOTICES.get(alert)
-        if scheduled and (alert == DECEMBER_25_2041_INDEX_ALERT or not receipt.get('recovery_notice_id')):
+        if scheduled and (alert in REQUIRE_SCHEDULED_INDEX_NOTICE or not receipt.get('recovery_notice_id')):
             if stamp < datetime.fromisoformat(scheduled[0]).timestamp():
                 raise ValueError('Scheduled recovery monitor has not completed')
         result['evidence'] = (reader or index_lock_live_check)(base, receipt)

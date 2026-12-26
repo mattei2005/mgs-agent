@@ -908,5 +908,36 @@ class December25At2041IndexLockContinuityTests(December25At1541IndexLockContinui
         self.assertFalse(self.observe()['verified'])
 
 
+class December25At2141IndexLockContinuityTests(December25At2041IndexLockContinuityTests):
+    operation_key = '8d43882e94bd4f625fece0e2'
+    alert_id = '1586212243333456055'
+    failure_start = '[2026-12-25 21:39:52] Flush do auto-commit: reason=batch_target batches=10 elapsed=250s\n'
+    failure_end = '[2026-12-25 21:39:53] ERRO no commit: staging falhou; lote preservado para retry\n'
+    source_stamp = '2026-12-25T21:41:09-05:00'
+    first_push_stamp = '2026-12-25T21:50:00-05:00'
+    latest_push_stamp = '2026-12-25T21:55:00-05:00'
+    notice_stamp = '2026-12-25T21:56:10-05:00'
+    other_slot = '2026-12-25T22:11:10-05:00'
+    observation_now = 1798253790  # 21:56:30 ET
+
+    def setUp(self):
+        super().setUp()
+        self.state['last_check'] = '2026-12-25T21:56:02-05:00'
+        self.save()
+
+    def test_missing_notice_remains_unverified_before_scheduled_tick(self):
+        self.state['last_check'] = '2026-12-25T21:55:59-05:00'
+        self.save()
+        self.assertFalse(self.observe(lambda *args: self.fail('pre-slot live probe'))['verified'])
+
+    def test_neighbouring_flushes_do_not_certify_this_alert(self):
+        lock = "fatal: Unable to create '/root/mgs-agent/.git/index.lock': File exists.\n"
+        earlier = '[2026-12-25 21:35:40] Flush do auto-commit: reason=batch_target\n' + lock
+        later = '[2026-12-25 21:44:01] Flush do auto-commit: reason=batch_target\n' + lock
+        self.assertFalse(target.index_lock_failure_matches(earlier + later, self.alert_id))
+        self.assertFalse(target.index_lock_failure_matches(earlier + self.failure_start + self.failure_end + later, self.alert_id))
+        self.assertTrue(target.index_lock_failure_matches(earlier + self.failure_start + lock + self.failure_end + later, self.alert_id))
+
+
 if __name__ == '__main__':
     unittest.main()

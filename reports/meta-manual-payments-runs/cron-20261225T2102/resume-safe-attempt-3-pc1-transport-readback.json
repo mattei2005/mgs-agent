@@ -1,0 +1,76 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "resume_safe",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "business_message_ids_verified_by_get": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1575252034100138135", "1579207862499155989", "1570815017794674749"],
+    "recovery_authority_verified_by_get": "1569193434189668453",
+    "h_authority_referenced_message": "1570814427081736268",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_scope_unchanged": true,
+    "workbook_contract_changes_since_snapshot": ["last_regroup_report"],
+    "native_job_enabled": true
+  },
+  "ownership": {
+    "checked_at": "2026-12-25T21:40:42.918957-05:00",
+    "queue_state": "running",
+    "owner": "supervisor:2994808",
+    "worker_pid": 2997875,
+    "worker_operation_parent_and_start_ticks_verified": true,
+    "exact_queue_row_count": 1,
+    "attempt": 3,
+    "failures": 0,
+    "native_fire_claim_observed": false,
+    "writer_lock_held_observed": false,
+    "pc1_lease_held_observed": false,
+    "consumer_scheduler_and_live_dispatch_verified": true,
+    "queue_transition_and_backoff_left_to_owner": true
+  },
+  "pc1": {
+    "status_checked_at": "2026-12-25T21:39:23.323597-05:00",
+    "local_tailscale_online": true,
+    "same_peer_online": false,
+    "peer_last_seen": "2026-12-24T20:20:00.1Z",
+    "ping_finished_at": "2026-12-25T21:39:28.339568-05:00",
+    "ping_rc": 1,
+    "ping_response_received": false,
+    "peer_still_offline_at_final_check": true,
+    "inspected_chrome": false,
+    "auth_gate_observed": null,
+    "inputs": 0
+  },
+  "workbook": {
+    "live_get_at": "2026-12-25T21:40:13.579823-05:00",
+    "drive_can_edit_and_sheets_get": true,
+    "target_gid": 794137639,
+    "active_accounts": 56,
+    "exact_active_ids": true,
+    "matches_validated_partial_exactly": true,
+    "frozen_gids_exact": [271321738, 554305337, 1293802358],
+    "archived_accounts": 146,
+    "archived_ids_exact": true,
+    "pending_h_cells_unchanged": 39,
+    "pending_d_cells_unchanged": 6,
+    "h_or_d_ledger_proofs_at_or_after_slot": 0,
+    "writes": 0
+  },
+  "delivery": {
+    "checked_at": "2026-12-25T21:40:16.712936-05:00",
+    "partial_notice_id": "1586203470069895179",
+    "partial_notice_verified_by_get": true,
+    "later_messages_in_thread_at_get": 0,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "pending": {
+    "checkpoint_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/checkpoint-partial.json",
+    "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+    "pending_h_ids_field": "pending_h_ids",
+    "pending_d_events_field": "pending_d_events",
+    "next": "Aguardar o backoff do supervisor e a disponibilidade do PC1. Revalidar claim, precedência e a mesma janela Chrome; continuar apenas H/D faltantes, conciliação final, readback e entrega canônica vinculada à ocorrência. Nenhum replay de funding, invoices ou C/G/I/J."
+  }
+}
