@@ -310,7 +310,7 @@ Execute no repositório e use `PYTHONPATH=/root/mgs-agent/scripts` quando necess
 ## 4. Ativação parcial sem replay
 
 1. Após erro de transporte ou de status, releia `state.phase`, `media_qa`, `qa_proof` e `media_postprocess_complete`. Para `ACTIVATION_PENDING` com QA completo, abra também `engine-v3/state/activation/<request_id>-<account_id>.json`: o checkpoint de criação pode continuar `COMPLETE` sem conter o erro da ativação. Não diagnostique o renderer pelo erro genérico de topo.
-2. Faça GET dos campaign/adset/ad IDs existentes e compare `configured_status` (ou `status` quando ausente), conta, parents e creative IDs com a prova. Um batch pode deixar alguns filhos ACTIVE sob campanha PAUSED; um erro de readback pode ocorrer depois de todos ficarem ACTIVE. Nenhum desses estados autoriza recriação.
+2. Faça GET dos mesmos IDs e confronte conta, pais, creatives, `configured_status` (ou `status`) e `effective_status` com a prova e o journal de ativação. Pais ACTIVE não encerram `configured status mismatch`: anúncio PAUSED com `PENDING_REVIEW` é saldo de configuração, não reprovação. Sem recusa efetiva ou ação manual posterior, use a retomada central. Se todos já estiverem configurados ACTIVE, reconcilie só o fechamento. Nenhum desses estados autoriza recriação.
 3. Com autoridade vigente, QA cobrindo os mesmos IDs e sem gate de quota/review, retome somente a rota central:
 
 ```text
