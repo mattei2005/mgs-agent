@@ -1190,6 +1190,43 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "autopush-index-lock-recovery-dd4ac5496e55dd13f5b42f41",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_alert_id": "1586197144606605334",
+      "cause": "Native staging failed at 20:39:35 ET on a persistent empty index.lock; historical creator unconfirmed. The installed Hermes workspace snapshot independently reproduced an optional index-lock write with its inherited guard unset.",
+      "correction": "Preserved inode 2184090 by no-overwrite same-filesystem quarantine, verified the original index unchanged and left the native watcher as sole writer. The Hermes workspace snapshot now disables optional locks at the callsite for fresh processes; no gateway restart.",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
+        "/root/mgs-agent/tests/test_autopush_continuity.py",
+        "/root/mgs-agent/patches/hermes/current-runtime-manifest.json",
+        "/root/mgs-agent/patches/hermes/mgs-workspace-snapshot-no-optional-locks.patch",
+        "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/coding_context.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "sha256": {
+        "/root/mgs-agent/scripts/mgs_autopush_continuity.py": "1b38c951e05dfe56b7d9aabdc528c77acb78f4b64830fa8208898e221afd1a19",
+        "/root/mgs-agent/tests/test_autopush_continuity.py": "8404f22d6cb4d8bfbae161c5c5aab62721d2750e56ae5dfd567e2257beb64656",
+        "/root/mgs-agent/patches/hermes/current-runtime-manifest.json": "43ee08a354360af70485f60c58528da10e1e32e3e556c0596821eb88681c62e8",
+        "/root/mgs-agent/patches/hermes/mgs-workspace-snapshot-no-optional-locks.patch": "2046eeda43a12fa4dcb78242713b3e21d07b4800aca92a80ed6422d682369353",
+        "/root/.hermes/hermes-agent-port-main-b2ae3c05-mgs-20261202/agent/coding_context.py": "727a84a6c251768ee25c2dff2024ca918e7cecf4f3596c2a4a9fd0acb2cabe02",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md": "7a4c4aacc50aa941e9006436b22a8c79eb97f41c3998160d68134a738b88318a"
+      },
+      "runtime_rollback_sha256": "746354c29b3d0d85abd2c5880e79a6ca81ff94fc8ff44ff71cf21bc757f0dc71",
+      "quarantine_receipt": "/root/.hermes/shared/automation-continuity/runs/dd4ac5496e55dd13f5b42f41/lock-quarantine-receipt.json",
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/dd4ac5496e55dd13f5b42f41/recovery-checkpoint.json",
+      "independent_receipt": "/root/.hermes/shared/automation-continuity/runs/dd4ac5496e55dd13f5b42f41/recovery-evidence.json",
+      "first_native_retry_commit": "b577b30b136664798845b76e956ce7b0b22f0d78",
+      "scheduled_monitor": "2026-12-25T20:56:00-05:00",
+      "recovery_notice_get_verified": "1586200919127756882",
+      "recovery_notice_commit": "ee9be5c6a00500e99ef793a24bcaca507df039c4",
+      "status": "native_result_and_delivery_verified_waiting_supervisor_transition",
+      "tests_passed": 478,
+      "runtime_fixture": "Before: index.lock opened and renamed. After: same clean snapshot, index byte-identical, no index.lock opened, explicit staging still works.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586200343677767843"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
