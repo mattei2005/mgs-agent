@@ -1,0 +1,75 @@
+{
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "mode": "probe_only",
+  "observed_at": "2026-12-26T02:15:29.266583-05:00",
+  "status": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "current_owner_verified": true,
+    "discord_get_http": 200,
+    "recurring_message": "1563960345826037821",
+    "active_only_message": "1575022093777637377",
+    "scope_message": "1579207862499155989",
+    "recovery_message": "1569193434189668453",
+    "job_contract_sha256": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974"
+  },
+  "ownership": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:3239398",
+    "owner_process_live": true,
+    "native_fire_claim": false,
+    "pc1_lease_active": false,
+    "writer_lock_held": false,
+    "consumer_heartbeat": {
+      "at": 1798269192.3932958,
+      "phase": "dispatching",
+      "pid": 3239398
+    },
+    "consumer_enabled": true,
+    "next_native_slot": "2026-12-26T08:02:00-05:00"
+  },
+  "transport": {
+    "observed_in_this_round": true,
+    "tailscale_backend": "Running",
+    "exact_peer": "PC1",
+    "peer_online": false,
+    "peer_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "direct_ping_attempts": 1,
+    "direct_ping_result": "timeout/no reply",
+    "ssh_or_ui_attempted": false,
+    "current_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "previous_readback_evidence": "probe-only-20261226T014123-0500.json",
+    "previous_readback_sha256": "1f530291fb59562a239fdf633065b8d1710a6450c133e9a611be9856b18f0fd3",
+    "workbook_refetched_in_this_probe": false,
+    "pending_h": {
+      "count": 39,
+      "ref": "checkpoint-partial.json#/pending_h_ids"
+    },
+    "pending_d": {
+      "count": 6,
+      "ref": "checkpoint-partial.json#/pending_d_events"
+    },
+    "original_partial_notice_get_http": 200,
+    "original_partial_notice_id": "1586098040861630604",
+    "queue_delivery_id": null,
+    "final_delivery_receipt_present": false,
+    "final_delivery_verified": false,
+    "next_step": "When PC1 is reachable and free, supervisor may recheck the same approved Chrome/Meta Business surface without input. Preserve the authentication gate until positive proof; do not replay verified stages."
+  },
+  "effects": {
+    "local_evidence_only": true,
+    "queue_or_checkpoint_writes": 0,
+    "workbook_writes": 0,
+    "discord_posts": 0,
+    "ui_inputs": 0,
+    "payments_or_billing_actions": 0
+  }
+}
