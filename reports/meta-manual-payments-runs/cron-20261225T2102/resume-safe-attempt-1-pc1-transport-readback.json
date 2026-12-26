@@ -1,0 +1,147 @@
+{
+  "operation": "95c0fc0195c3eb8265be07d8",
+  "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+  "scheduled_at": "2026-12-25T21:02:00-05:00",
+  "mode": "resume_safe",
+  "recorded_at": "2026-12-25T21:20:19.813773-05:00",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "discord_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "verified_message_ids": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1570815017794674749",
+      "1569193434189668453"
+    ],
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974"
+  },
+  "ownership": {
+    "queue_state_at_receipt": "running",
+    "attempt": 1,
+    "failures": 0,
+    "supervisor_owner": "supervisor:2976874",
+    "identity_scoped_worker_verified": true,
+    "native_fire_claim_observed": false,
+    "writer_lock_held_observed": false,
+    "pc1_lease_held_observed": false
+  },
+  "supervisor_handoff": {
+    "expected_disposition": "waiting_resource",
+    "leave_queue_write_to_claim_owner": true,
+    "keep_canonical_backoff": true
+  },
+  "pc1": {
+    "same_peer_online": false,
+    "local_tailscale_online": true,
+    "status_checked_at": "2026-12-25T21:18:14.290839-05:00",
+    "probe_finished_at": "2026-12-25T21:18:36-05:00",
+    "response_timeout": true,
+    "ping_rc": 1,
+    "inspected_chrome": false,
+    "auth_gate_observed": null,
+    "inputs": 0
+  },
+  "workbook": {
+    "live_get_started_at": "2026-12-25T21:19:27.200961-05:00",
+    "target_gid": 794137639,
+    "active_count": 56,
+    "exact_active_ids": true,
+    "matches_validated_partial": true,
+    "frozen_gids_exact": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "archived_count_preserved": 146,
+    "writes": 0
+  },
+  "delivery": {
+    "partial_notice_id": "1586203470069895179",
+    "partial_notice_verified_by_get": true,
+    "final_delivery_verified": false,
+    "posts": 0
+  },
+  "checkpoint_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261225T2102/checkpoint-partial.json",
+  "checkpoint_sha256": "e6291aed3c9de66f830ce557f43f42f1d56c65b903e4846cff98c09abe439ef6",
+  "pending_h_ids": [
+    "1001115192056600",
+    "1018267074603840",
+    "1034081997659047",
+    "1062887799996139",
+    "1085117577390237",
+    "1107653168698121",
+    "1193600879907304",
+    "1245683183659911",
+    "1419148446852410",
+    "1492168699397108",
+    "1498990138663094",
+    "1526280818302320",
+    "1542257646409395",
+    "1583000095650153",
+    "1600310064116258",
+    "1663268201836138",
+    "1667350644977659",
+    "1736068407518263",
+    "1744611463000838",
+    "1753257812779707",
+    "1754588462350629",
+    "1829406761389732",
+    "1851640026221079",
+    "1877104513669062",
+    "1929541528211413",
+    "2031917360813819",
+    "2392553118185242",
+    "2429758060563333",
+    "2633813727134360",
+    "4511685129081248",
+    "536294549227786",
+    "781612907182683",
+    "7840111366055613",
+    "787796726891306",
+    "814915838330687",
+    "869857549542755",
+    "897046653487466",
+    "908704754163659",
+    "937846586033361"
+  ],
+  "pending_d_events": [
+    {
+      "account_id": "1150399088163771",
+      "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1547524853816263",
+      "name": "Growpowerhub-US-SHEIN-EN-05-G005",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1867022354284742",
+      "name": "Growpowerhub-US-SHEIN-EN-06-G006",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1414197490675732",
+      "name": "Mavroa-US-SHEIN-ES-02-G002",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "1543098427832443",
+      "name": "Mavroa-US-SHEIN-ES-03-G003",
+      "reason": "new_generic_payment_since_pc1_proof"
+    },
+    {
+      "account_id": "2852476828464907",
+      "name": "Mavroa-US-SHEIN-ES-04-G004",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ],
+  "next_stages": [
+    "Revalidar disponibilidade e a sessão Chrome aprovada no PC1 com lease e FIFO canônicos",
+    "Em lotes, somente H/D sem prova desta ocorrência e persistir cada lote",
+    "Somente reconciliação API final, readback da aba ativa e preservação das demais",
+    "Entregar pelo runner canônico e verificar a mensagem por GET independente"
+  ]
+}
