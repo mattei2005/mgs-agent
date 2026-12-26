@@ -1276,6 +1276,26 @@
       "report_infra_message_id": "1586248341564690473"
     },
     {
+      "id": "automation-recovery-95c0fc0195c3eb8265be07d8-pc1-reconciled-successor-wait",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+      "reconciled_successor": "native:zeus:2ee720363d7d:20261226T0802",
+      "status": "successor_readback_validated_offline_wait_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "readback": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/pc1-offline-reconciliation-after-20261226T0802.json",
+      "readback_sha256": "062c44c04059238d5d43a5eab412db7d4b998cdc74b9a43d7b4939c14c21e5eb",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/rollback-offline-successor-20261226T0802",
+      "tests_passed": 54,
+      "pending_stage": "Natural tick after successful worker exit; approved PC1 H/D collection, API and workbook reconciliation, exact original-slot adapter and independent delivery remain pending.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586377855309316262"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
