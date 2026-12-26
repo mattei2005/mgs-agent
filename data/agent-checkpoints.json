@@ -15762,12 +15762,22 @@
     {
       "agent": "ares",
       "id": "shein-1586449118102818990",
-      "next_step": "Plano live, verificação de tracking e execução central do mesmo request",
+      "next_step": "Nenhum write pendente; revisão e entrega dependem da Meta",
       "objective": "Duplicar C170 duas vezes na Yolokfx 02 G006 com 5 vídeos especificados",
       "source": "https://discord.com/channels/1185714635991679006/1558134300325716050/1586449118102818990",
-      "state": "cinco vídeos prontos e associados à conta; sem execução de campanha nesta fase",
+      "state": "concluído: campanhas 440 e 441 habilitadas, início agendado 26/12 às 13h45 est, 5 anúncios conferidos (4 em análise meta na leitura), 4 valores sb aceitos e gam confirmado pelo serviço",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-26T18:28:09+00:00"
+      "updated_at": "2026-12-26T18:36:33+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "shein-1586451449678790807-multi",
+      "next_step": "Admitir a primeira fonte, validar plano e executar em ordem pelo runner central",
+      "objective": "Duplicar 063/056/001/053 na Yolokfx 09, NOW após QA, USD 100 por cópia",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1586451449678790807-multi/aggregate.json",
+      "state": "intake persistido, quatro fontes, dez cópias solicitadas; sem write meta nesta etapa",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-26T18:33:25+00:00"
     },
     {
       "agent": "ares",
@@ -16901,5 +16911,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-26T18:28:09+00:00"
+  "updated_at": "2026-12-26T18:36:33+00:00"
 }
