@@ -1,0 +1,142 @@
+{
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "recorded_at": "2026-12-25T20:30:10-05:00",
+  "authority": {
+    "verified_exact_discord_author_and_origin_gets": [
+      "1563960055504838767",
+      "1563960345826037821",
+      "1575022093777637377",
+      "1575252034100138135",
+      "1579207862499155989"
+    ],
+    "verified_recovery_authorization_get": "1569193434189668453",
+    "rodolfo_in_zeus_registry_and_not_blocklisted": true,
+    "origin_thread_id": "1563926766286803004",
+    "native_run_snapshot_live_job_and_queue_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope": "active_tab_only",
+    "active_sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "queue_state": "running",
+    "preserved_cause": "waiting_human",
+    "owner": "supervisor:2906418",
+    "lease_until": "2026-12-25T20:47:03-05:00",
+    "due_at": "2026-12-25T20:21:27-05:00",
+    "worker_pid": 2913878,
+    "worker_start_ticks": "275731398",
+    "exact_supervised_probe_worker_verified": true,
+    "competing_active_same_job_or_pc1_claims": [],
+    "native_active_execution_claims": 0,
+    "native_fire_claim_present": false,
+    "workbook_or_pc1_processes": [],
+    "relevant_kernel_locks": [
+      {
+        "pid": 2906416,
+        "type": "FLOCK",
+        "mode": "WRITE",
+        "path": "/run/lock/alerts_infra_failed_alert_resolver.lock"
+      }
+    ],
+    "pc1_lease_file_present": false,
+    "next_native_slot": "2026-12-25T21:02:00-05:00",
+    "latest_queue_events": [
+      [
+        "claimed",
+        "2026-12-25T20:27:03-05:00"
+      ],
+      [
+        "deferred",
+        "2026-12-25T20:16:27-05:00"
+      ],
+      [
+        "claimed",
+        "2026-12-25T20:13:13-05:00"
+      ],
+      [
+        "deferred",
+        "2026-12-25T19:59:56-05:00"
+      ],
+      [
+        "claimed",
+        "2026-12-25T19:56:13-05:00"
+      ]
+    ],
+    "native_delivery_outcomes": [
+      [
+        "completed",
+        "2026-12-25T19:02:00+00:00",
+        "delivered"
+      ],
+      [
+        "completed",
+        "2026-12-25T13:02:00+00:00",
+        "delivered"
+      ],
+      [
+        "completed",
+        "2026-12-25T02:02:00+00:00",
+        "delivered"
+      ]
+    ],
+    "existing_resolver_cron_registered": true,
+    "cron_service_active": true
+  },
+  "transport": {
+    "observed_at": "2026-12-25T20:29:47-05:00",
+    "backend": "Running",
+    "local_peer_online": true,
+    "approved_endpoint_match_count": 1,
+    "host_name": "PC1",
+    "online": false,
+    "last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "active_ping_repeated": false,
+    "ssh_or_ui_attempted": false,
+    "new_auth_challenge_observed": null,
+    "auth_ready": false
+  },
+  "reconciliation": {
+    "readback_exact_tab_set": true,
+    "live_active_ids_match": true,
+    "morning_partial_matches_afternoon_baseline": true,
+    "live_matches_afternoon_partial": true,
+    "protected_equal_morning": [
+      271321738,
+      554305337,
+      1293802358
+    ],
+    "H_receipt_and_contract_match": true,
+    "D_receipt_match": true,
+    "canonical_sa_drive_and_sheets_get_ok": true,
+    "workbook_id_matches": true,
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_financial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_count": 4,
+    "pending_d_ids_in_active_scope": true,
+    "morning_partial_notice_verified_by_discord_get": "1586007529253642313",
+    "afternoon_partial_notice_verified_by_discord_get": "1586098040861630604",
+    "messages_read_after_morning_notice": 3,
+    "morning_final_artifact_or_delivery_id_observed": false,
+    "remaining_after_pc1": [
+      "final_meta_api_reconciliation",
+      "final_workbook_readback",
+      "canonical_delivery_verification"
+    ]
+  },
+  "next_safe_step": "Preservar a dependência humana anterior. Supervisor original verifica a mesma sessão Chrome/Meta quando o PC1 estiver online e sem conflito, com captura sem input; sem prova positiva não libera o retry, e offline não comprova novo desafio. Não repetir coletas, writes, publicação ou autenticação no probe_only.",
+  "effects": {
+    "local_probe_evidence_only": true,
+    "queue_writes": 0,
+    "checkpoint_writes": 0,
+    "business_writes": 0,
+    "discord_writes": 0,
+    "pc1_input_actions": 0
+  }
+}

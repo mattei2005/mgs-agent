@@ -64,6 +64,12 @@ DECEMBER_25_1441_INDEX_ALERT = '1586106542372167695'
 DECEMBER_25_1541_INDEX_KEY = '96532e7939c069b3be848550'
 DECEMBER_25_1541_INDEX_ALERT = '1586121647390466189'
 DECEMBER_25_1541_MONITOR_SLOT = '2026-12-25T16:11:00-05:00'
+DECEMBER_25_2041_INDEX_KEY = 'dd4ac5496e55dd13f5b42f41'
+DECEMBER_25_2041_INDEX_ALERT = '1586197144606605334'
+SCHEDULED_INDEX_NOTICES = {
+    DECEMBER_25_1541_INDEX_ALERT: (DECEMBER_25_1541_MONITOR_SLOT, '2'),
+    DECEMBER_25_2041_INDEX_ALERT: ('2026-12-25T20:56:00-05:00', '1'),
+}
 INDEX_RECOVERIES = {
     INDEX_KEY: INDEX_ALERT,
     '5372f4df6089c7f3c6810be5': '1573981654010036305',
@@ -95,6 +101,7 @@ INDEX_RECOVERIES = {
     DECEMBER_25_1241_INDEX_KEY: DECEMBER_25_1241_INDEX_ALERT,
     DECEMBER_25_1441_INDEX_KEY: DECEMBER_25_1441_INDEX_ALERT,
     DECEMBER_25_1541_INDEX_KEY: DECEMBER_25_1541_INDEX_ALERT,
+    DECEMBER_25_2041_INDEX_KEY: DECEMBER_25_2041_INDEX_ALERT,
 }
 INDEX_FAILURE_BOUNDS = {
     DECEMBER_08_INDEX_ALERT: (
@@ -201,6 +208,10 @@ INDEX_FAILURE_BOUNDS = {
         '[2026-12-25 15:36:52] Flush do auto-commit: ',
         '[2026-12-25 15:36:56] ERRO no commit: staging falhou; lote preservado para retry',
     ),
+    DECEMBER_25_2041_INDEX_ALERT: (
+        '[2026-12-25 20:39:33] Flush do auto-commit: ',
+        '[2026-12-25 20:39:35] ERRO no commit: staging falhou; lote preservado para retry',
+    ),
 }
 
 
@@ -280,7 +291,7 @@ def index_lock_failure_matches(log, alert_id):
     return bool(started and ended and 'Flush do auto-commit:' not in incident and lock_error in incident)
 
 
-def scheduled_index_notice(request, collection, slot, source_at):
+def scheduled_index_notice(request, collection, slot, source_at, failures):
     """Discover an existing native notice in the frozen slot; do not publish."""
     after = (int(slot * 1000) - 1420070400000) << 22
     recent = request('GET', f'{collection}?after={after}&limit=100')
@@ -298,7 +309,7 @@ def scheduled_index_notice(request, collection, slot, source_at):
         stamp = datetime.fromisoformat(msg['timestamp']).timestamp()
         fields = {f['name']: f['value'] for f in embeds[0].get('fields', [])}
         commit = fields.get('Último commit OK', '').strip('`')
-        if (slot <= stamp < slot + 240 and fields.get('Falhas anteriores') == '2'
+        if (slot <= stamp < slot + 240 and fields.get('Falhas anteriores') == failures
                 and re.fullmatch(r'[a-f0-9]{10}', commit)
                 and source_at < datetime.fromisoformat(fields['Horário']).timestamp() <= stamp):
             candidates.append((identity, commit, fields['Horário']))
@@ -340,10 +351,15 @@ def index_lock_live_check(base, receipt):
     if receipt['recovery_not_before'] < source_at:
         raise ValueError('Receipt predates source')
     scheduled_proof = None
-    if receipt['alert_id'] == DECEMBER_25_1541_INDEX_ALERT and not receipt.get('recovery_notice_id'):
-        slot = datetime.fromisoformat(DECEMBER_25_1541_MONITOR_SLOT).timestamp()
-        notice_id, commit_prefix, push_stamp = scheduled_index_notice(request, collection, slot, source_at)
-        scheduled_proof = slot, push_stamp
+    scheduled = SCHEDULED_INDEX_NOTICES.get(receipt['alert_id'])
+    if scheduled and (receipt['alert_id'] == DECEMBER_25_2041_INDEX_ALERT or not receipt.get('recovery_notice_id')):
+        slot, failures = datetime.fromisoformat(scheduled[0]).timestamp(), scheduled[1]
+        if source_fields.get('Falhas consecutivas', failures) != failures or not source_at < slot:
+            raise ValueError('Scheduled incident mismatch')
+        notice_id, commit_prefix, push_stamp = scheduled_index_notice(request, collection, slot, source_at, failures)
+        if receipt.get('recovery_notice_id', notice_id) != notice_id:
+            raise ValueError('Conflicting scheduled notice identity')
+        scheduled_proof = slot, push_stamp, failures
         notice_commit = subprocess.check_output(['git', '--no-optional-locks', '-C', str(base), 'rev-parse', '--verify', commit_prefix + '^{commit}'], timeout=10).decode().strip()
         if not re.fullmatch(r'[a-f0-9]{40}', notice_commit) or not notice_commit.startswith(commit_prefix):
             raise ValueError('Invalid scheduled notice commit')
@@ -368,9 +384,9 @@ def index_lock_live_check(base, receipt):
     if fields.get('Último commit OK', '').strip('`') != notice_commit[:10]:
         raise ValueError('Recovery notice commit mismatch')
     if scheduled_proof:
-        slot, push_stamp = scheduled_proof
+        slot, push_stamp, failures = scheduled_proof
         if (str(notice.get('channel_id')) != '1498132022634483894' or notice.get('mentions')
-                or not slot <= notice_at < slot + 240 or fields.get('Falhas anteriores') != '2'
+                or not slot <= notice_at < slot + 240 or fields.get('Falhas anteriores') != failures
                 or fields.get('Horário') != push_stamp
                 or f'[{push_stamp}] auto-push OK commit={notice_commit[:10]} branch=main' not in push.splitlines()):
             raise ValueError('Exact scheduled notice readback mismatch')
@@ -417,8 +433,9 @@ def index_lock_observation(base=BASE, root=None, queue_path=DB, reader=None, now
             raise ValueError('Fresh monitor missing')
         if state['consecutive_failures'] != 0 or state.get('last_failure_details'):
             raise ValueError('Monitor remains unhealthy')
-        if alert == DECEMBER_25_1541_INDEX_ALERT and not receipt.get('recovery_notice_id'):
-            if stamp < datetime.fromisoformat(DECEMBER_25_1541_MONITOR_SLOT).timestamp():
+        scheduled = SCHEDULED_INDEX_NOTICES.get(alert)
+        if scheduled and (alert == DECEMBER_25_2041_INDEX_ALERT or not receipt.get('recovery_notice_id')):
+            if stamp < datetime.fromisoformat(scheduled[0]).timestamp():
                 raise ValueError('Scheduled recovery monitor has not completed')
         result['evidence'] = (reader or index_lock_live_check)(base, receipt)
         if state_path.read_bytes() != before:

@@ -42,14 +42,14 @@ MGS production must fail closed if the Service Account is unavailable. Never cre
 ```text
 Use case                                      Required destination
 --------------------------------------------  ---------------------------------------------
-New automated file upload                     Approved MGS-AGENTS intake/staging target; resolve final backend
+New automated file upload or native Sheet      Approved MGS-AGENTS staging; resolve final backend
 Existing operational Sheet in My Drive        Keep ID; share current file with canonical SA
 Sheet with Forms/IMPORTRANGE/ID dependencies   Keep location unless migration is proven safe
 Ares creative upload                           SA writes approved staging; owner lane delivers permanent archive
 Service Account cannot access existing Sheet   Add canonical SA as Editor; do not change auth
 ```
 
-A Service Account may edit an existing My Drive Sheet that was explicitly shared with it, but new binary/file uploads belong in the Shared Drive because Service Accounts do not have personal storage quota.
+A Service Account may edit an existing My Drive Sheet that was explicitly shared with it. For new native Sheets, use Drive `files.create` with the approved Shared Drive parent rather than creating in personal storage and trying to move it later. See `references/service-account-my-drive-quota.md` for the bounded create-and-resume recipe.
 
 For storage-capacity or migration questions, classify the actual Drive with read-only metadata first, then distinguish access to existing files from creation of new files and storage ownership. Do not infer the Workspace edition from a displayed user/folder limit, or treat sharing a folder as transferring its storage charge. Compare expanding the existing Workspace storage before proposing a migration or authentication redesign; retrieve current official pricing and label account-specific eligibility as unverified until checked. Use `references/service-account-my-drive-quota.md` for the diagnosis sequence, capacity comparison and concise explanation.
 
@@ -290,11 +290,12 @@ For values-only status updates, distinguish authored formatting from computed pr
 
 ### Replay-safe report publication
 
-1. Freeze the planned dataset and preserve the original values and tab metadata in an immutable pre-write snapshot; save subsequent attempt snapshots separately so retrying cannot destroy the rollback baseline.
-2. Before resuming, read the exact target ranges with `values:batchGet`. Skip cells already equal to this operation's expected output, write only still-authorized missing cells, and stop on unexpected nonblank values rather than overwrite another editor's work. Use `RAW` for audit text so source strings cannot become formulas.
-3. Reconcile formatting as well as values. Read existing `conditionalFormats` before adding rules; compare target ranges, conditions and intended formats so a successful retry does not duplicate rules. Remove only duplicates attributable to this operation, in descending rule-index order, preserving user-authored rules.
-4. After the last factual qualification and formatting change, read every published range again with `valueRenderOption=UNFORMATTED_VALUE`. Normalize planned `None` to a blank cell and pad only API-omitted trailing empty cells to the planned dimensions; do not coerce identifiers or other string values to make a mismatch disappear. Treat `totalUpdatedCells` only as coarse transport evidence because blank-filled rectangular ranges can make it differ from logical nonblank counts. Require exact full-range values and dimensions, then regenerate the final dataset hashes and verification receipt.
-5. Seal the evidence manifest only after the final dataset and receipt are stable. An earlier successful readback does not validate a later correction.
+1. Verify the audience of the exact workbook before writing confidential operational data. Page through Drive `permissions.list` for the target and inspect inherited access on the intended parent before creating a file. Treat an `anyone` entry as broad access even when `allowFileDiscovery=false`; a new or hidden tab does not narrow the workbook audience. If the original workbook is too broadly shared and the requester authorizes a separate Sheet, create it in verified restricted staging, leave the original and its sharing unchanged, and recheck the new file's effective audience before writing report data.
+2. Freeze the planned dataset and preserve the original values and tab metadata in an immutable pre-write snapshot; save subsequent attempt snapshots separately so retrying cannot destroy the rollback baseline.
+3. Before resuming, read the exact target ranges with `values:batchGet`. Skip cells already equal to this operation's expected output, write only still-authorized missing cells, and stop on unexpected nonblank values rather than overwrite another editor's work. Use `RAW` for audit text so source strings cannot become formulas.
+4. Reconcile formatting as well as values. Read existing `conditionalFormats` before adding rules; compare target ranges, conditions and intended formats so a successful retry does not duplicate rules. Remove only duplicates attributable to this operation, in descending rule-index order, preserving user-authored rules.
+5. After the last factual qualification and formatting change, read every published range again with `valueRenderOption=UNFORMATTED_VALUE`. Normalize planned `None` to a blank cell and pad only API-omitted trailing empty cells to the planned dimensions; do not coerce identifiers or other string values to make a mismatch disappear. Treat `totalUpdatedCells` only as coarse transport evidence because blank-filled rectangular ranges can make it differ from logical nonblank counts. Require exact full-range values and dimensions, then regenerate the final dataset hashes and verification receipt.
+6. Deliver the verified tab link with its numeric `gid` and the main finding. Distinguish the finished workbook, the human recipient's access, and permanent archival: a Service Account readback proves neither of the latter. If access is unverified, ask for the exact work Google account only if needed to resolve access; do not share by link or grant access without the applicable authorization. Checkpoint a pending same-ID archive separately and never launch unrelated intake or housekeeping to move one report. Seal the evidence manifest only after the final dataset and receipt are stable.
 
 ## Shared Drive verification
 

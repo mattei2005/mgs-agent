@@ -1,0 +1,60 @@
+{
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_previous_auth_gate_preserved",
+  "authority": {
+    "origin_thread_id": "1563926766286803004",
+    "current_zeus_allowlist_and_origin_parent_match": true,
+    "rodolfo_messages_verified_by_exact_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "native_contract_hash_matches_queue_and_receipt": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "business_id": "155263197283282",
+    "recurring_scope": "active_tab_only",
+    "sheet_id": 794137639,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "queue_state": "running",
+    "underlying_gate": "waiting_human",
+    "supervisor_claim": "supervisor:2917158",
+    "exact_worker_pid": 2917523,
+    "worker_parent_operation_and_mode_verified": true,
+    "consumer_crontab_and_dispatcher_lock_verified": true,
+    "other_active_pc1_claims_observed": 0,
+    "native_fire_claim": false,
+    "workbook_writer_lock_observed": false,
+    "pc1_lease_file_present": false
+  },
+  "transport": {
+    "observed_at": "2026-12-25T20:35:03.823776-05:00",
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "approved_pc1_peer_matches": 1,
+    "pc1_peer_online": false,
+    "pc1_peer_active": false,
+    "pc1_last_seen_utc": "2026-12-24T20:20:00.1Z",
+    "previous_ping_evidence": "probe-only-20261225T201856-0500.json#/transport/tailscale_ping",
+    "new_ping_ssh_or_chrome_attempted": false,
+    "auth_ready": false,
+    "new_auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_receipt_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "pending_h_ids_pointer": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_pointer": "checkpoint-partial.json#/pending_d_events",
+    "pending_sets_match_receipt_and_live_contract": true,
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "accepted_steps_do_not_replay": ["regroup_funding", "refresh_closed_invoices", "initial_refresh_financial_metrics"],
+    "last_live_sheet_readback_evidence": "probe-only-20261225T200547-0500.json#/reconciliation",
+    "new_sheet_read_in_probe": false,
+    "discord_partial_notice_exact_get": "1585841798918447315",
+    "final_delivery_id": null,
+    "independent_coverage_records": 0,
+    "remaining": ["pending_H_and_D_UI_evidence", "final_Meta_API_reconciliation", "final_Sheets_readback", "canonical_delivery_GET"]
+  },
+  "next_safe_step": "Preserve the existing gate and executor. When transport is available and PC1 is free, inspect the already open Digital Trust Accounts tab in the approved Chrome without input. Only fresh exact-target evidence without a challenge admits the next authorized retry. Do not replay accepted stages, overwrite newer evidence, or reconstruct an earlier workbook snapshot.",
+  "effects": {"local_evidence_only": true, "queue_writes": 0, "checkpoint_writes": 0, "business_writes": 0, "discord_writes": 0, "pc1_input_actions": 0}
+}

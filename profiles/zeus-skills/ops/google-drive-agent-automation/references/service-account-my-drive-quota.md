@@ -17,6 +17,12 @@ Google Service Accounts do not have personal Drive storage quota. Folder visibil
 4. Run a one-item or one-cell write/readback/restore canary.
 5. Stop before downloading or processing a queue if the destination is a My Drive folder.
 
+## Create a native Sheet under a verified Shared Drive parent
+
+1. Complete the skill preflight. Freeze the intended dataset and authorization source with a single-writer checkpoint. Query `files.list` within the exact Shared Drive and parent, filtering active files by a request-specific `appProperties` marker. Consume all pages; reuse a single known match only after verifying its identity and current state. Stop on duplicate or incomplete results.
+2. If there is no match and no unresolved create attempt, record the intent and call `POST https://www.googleapis.com/drive/v3/files?supportsAllDrives=true` through the canonical helper with `name`, `mimeType: application/vnd.google-apps.spreadsheet`, `parents: [approved_parent_id]`, and the same `appProperties` marker. Capture the returned ID. On an ambiguous outcome, reconcile by checkpoint ID and marker before considering another create; an empty immediate search alone is not proof the create failed.
+3. Read the exact file back via Drive and Sheets. Verify the parent, `driveId`, native MIME, request marker, edit capability and the effective ACL before populating it. Read the actual initial tab ID, then write, read and clear a unique value in one blank cell. Verify it is blank again before restructuring the tabs. Follow **Replay-safe report publication** for the real data and final readback.
+
 ## Storage-capacity and migration assessment
 
 1. Establish the current storage type through the canonical helper, using a read-only Drive scope for diagnosis. Read `drives.get(driveId, fields=id,name,restrictions)` and `files.get(fileId, supportsAllDrives=true, fields=id,name,driveId,capabilities)`. A root named `Drive` is not evidence of My Drive; use the actual `driveId` and `drives.get` identity.
