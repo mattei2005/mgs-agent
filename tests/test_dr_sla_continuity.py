@@ -27,7 +27,7 @@ class RecoveryTests(unittest.TestCase):
                           embeds=[{'title': 'Backups MGS — verificação com falha', 'color': 15158332,
                                    'fields': [{'name': 'Estado', 'value': dr.ISSUE}]}])
         self.source = dict(kind='alert', profile='zeus', alert_id=dr.ALERT, alert_channel=dr.CHANNEL)
-        self.jobs = {job: dict(id=job, enabled=True, state='scheduled', no_agent=True,
+        self.jobs: dict[str, dict[str, Any]] = {job: dict(id=job, enabled=True, state='scheduled', no_agent=True,
                                script=f'{job}.sh', schedule={'kind': 'cron'}) for job in dr.CONTRACTS}
         contracts = patch.object(dr, 'CONTRACTS', {k: native_contract_hash(v) for k, v in self.jobs.items()})
         contracts.start()
@@ -153,9 +153,13 @@ class RecoveryTests(unittest.TestCase):
     def assert_supervisor_closes_only_sla(self):
         q = Queue(self.db)
         key, alert, source_key = self.row['key'], self.source['alert_id'], self.row['source_key']
-        row = q.enqueue(source_key, self.source, 'alert_unresolved', now=self.before)
-        q.db.execute('UPDATE requests SET key=? WHERE key=?', (key, row['key']))
-        if key in (dr.COMBINED_KEY, dr.RESTORE_ONLY_KEY):
+        row = q.enqueue(source_key, self.source, 'alert_unresolved',
+                        now=self.dec27_created if key == dr.DEC27_KEY else self.before)
+        if key == dr.DEC27_KEY:
+            self.assertEqual(row['key'], key)
+        else:
+            q.db.execute('UPDATE requests SET key=? WHERE key=?', (key, row['key']))
+        if key in (dr.COMBINED_KEY, dr.RESTORE_ONLY_KEY, dr.DEC27_KEY):
             q.defer(key, 'verifying', 'waiting_native_dr_sla_recovery', now=self.before, delay=300)
         historical_job = dr.RESTORE if key == dr.RESTORE_ONLY_KEY else dr.FULL
         historical = q.enqueue(f'native:zeus:{historical_job}', {'kind': 'native', 'job_id': historical_job}, 'original', now=self.before)
@@ -286,6 +290,83 @@ class RecoveryTests(unittest.TestCase):
 
     def test_combined_supervisor_main_closes_only_current_health_without_repost(self):
         self.combined_fixture()
+        self.assert_supervisor_closes_only_sla()
+
+    def dec27_fixture(self):
+        self.combined_fixture()
+        self.dec27_created = 1798408996.2863476
+        self.before = dr.stamp('2026-12-27T17:06:00-05:00').timestamp()
+        self.alert.update(id=dr.DEC27_ALERT, timestamp=dr.DEC27_AT)
+        self.alert['embeds'][0]['fields'][1]['value'] = dr.DEC27_LAST_TEST
+        self.source['alert_id'] = dr.DEC27_ALERT
+        self.row.update(key=dr.DEC27_KEY, source_key='alert:' + dr.DEC27_ALERT,
+                        source=json.dumps(self.source))
+
+    def test_dec27_defers_to_daily_then_weekly_without_api_or_worker(self):
+        self.dec27_fixture()
+        self.jobs[dr.FULL].update(last_status='error', next_run_at='2026-12-28T04:15:00-05:00')
+        self.jobs[dr.RESTORE].update(last_status='error', next_run_at='2027-01-03T05:45:00-05:00')
+        self.sync_jobs()
+        q = Queue(self.db)
+        self.addCleanup(q.close)
+        row = q.enqueue(self.row['source_key'], self.source, 'test', now=self.dec27_created)
+        self.assertEqual(row['key'], dr.DEC27_KEY)
+        active = lambda _: False
+        worker = Mock()
+        supervisor.reconcile_dr_sla(q, {}, self.alert, self.get_notice, active=active,
+                                    base=self.base, profiles=self.base/'profiles', now=self.before)
+        self.assertEqual(q.get(dr.DEC27_KEY)['state'], 'verifying')
+        daily_probe = dr.stamp('2026-12-28T05:35:00-05:00').timestamp()
+        self.assertEqual(q.get(dr.DEC27_KEY)['due'], daily_probe)
+        supervisor.drive(q, {}, worker, lambda: False, active, Mock(), now=self.before)
+        self.jobs[dr.FULL].update(last_status='ok', last_run_at='2026-12-28T04:52:00-05:00',
+                                  last_dispatch={'scheduled_at': '2026-12-28T04:15:00-05:00'},
+                                  next_run_at='2026-12-29T04:15:00-05:00')
+        self.jobs[dr.SLA].update(last_run_at='2026-12-28T05:30:05-05:00')
+        self.sync_jobs()
+        supervisor.reconcile_dr_sla(q, {}, self.alert, self.get_notice, active=active,
+                                    base=self.base, profiles=self.base/'profiles', now=daily_probe)
+        self.assertEqual(q.get(dr.DEC27_KEY)['due'], dr.stamp('2027-01-03T07:15:00-05:00').timestamp())
+        supervisor.drive(q, {}, worker, lambda: False, active, Mock(), now=daily_probe)
+        worker.assert_not_called()
+        self.get_notice.assert_not_called()
+        self.make_drive.assert_not_called()
+
+    def test_dec27_supervisor_accepts_only_new_pass_and_original_green_notice(self):
+        self.dec27_fixture()
+        # A green receipt from before the exact red alert proves nothing here.
+        proof, _ = self.gate()
+        self.assertIsNone(proof)
+        self.after = dr.stamp('2027-01-03T07:16:00-05:00').timestamp()
+        def advance(date):
+            return date.replace('2026-12-27', '2027-01-03').replace('20261227', '20270103')
+        for job in (dr.FULL, dr.RESTORE):
+            j = self.jobs[job]
+            j['last_dispatch']['scheduled_at'] = advance(j['last_dispatch']['scheduled_at'])
+            j['last_run_at'] = advance(j['last_run_at'])
+        self.jobs[dr.FULL]['next_run_at'] = '2027-01-04T04:15:00-05:00'
+        self.jobs[dr.RESTORE]['next_run_at'] = '2027-01-10T05:45:00-05:00'
+        self.jobs[dr.SLA]['last_run_at'] = advance(self.jobs[dr.SLA]['last_run_at'])
+        self.sync_jobs()
+        for field in ('remote_name', 'created_at_utc'):
+            self.result[field] = advance(self.result[field])
+        restore = self.state['last_restore_test']
+        for field in ('remote_name', 'tested_at_utc'):
+            restore[field] = advance(restore[field])
+        self.state['last_restore_attempt']['tested_at_utc'] = restore['tested_at_utc']
+        self.drive['fixture-archive-id', False]['name'] = self.result['remote_name']
+        full_output = self.output.with_name('2026-12-27_04-47-00.md')
+        full_output.with_name(advance(full_output.name)).write_text(advance(full_output.read_text()))
+        self.restore_output = self.restore_output.with_name(advance(self.restore_output.name))
+        self.sync_restore()
+        self.event['ts_utc'] = advance(self.event['ts_utc'])
+        self.log.write_text(json.dumps(self.event) + '\n')
+        self.sla['last_check_at'] = advance(self.sla['last_check_at'])
+        self.sync_sla()
+        self.notice.update(self.adapter.payload(True, [], self.state), timestamp=advance(self.notice['timestamp']))
+        self.alert['embeds'][0]['fields'][1]['value'] = dr.COMBINED_LAST_TEST
+        self.assertEqual(self.gate(), (None, None))
+        self.alert['embeds'][0]['fields'][1]['value'] = dr.DEC27_LAST_TEST
         self.assert_supervisor_closes_only_sla()
 
     def restore_only_fixture(self):
