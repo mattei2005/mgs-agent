@@ -85756,6 +85756,33 @@
       "verified_tests": 68,
       "report_infra_state": "GET_VERIFIED",
       "report_infra_message_id": "1586645953601999020"
+    },
+    {
+      "id": "meta-finance-dec25-1402-continuity-5f87d9298eccedfd899dfa49",
+      "type": "automation-continuity-adapter",
+      "agent": "zeus",
+      "at": "2026-12-27T03:04:28.896545-05:00",
+      "continuity_key": "5f87d9298eccedfd899dfa49",
+      "scheduled_at": "2026-12-25T14:02:00-05:00",
+      "source_thread_id": "1563926766286803004",
+      "authority_message_id": "1569193434189668453",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/recovery-financial-validation.json",
+      "evidence_sha256": "aab875279cac65afeac5612beada370f226ed69913108efb37dd6fe9c8a26d69",
+      "delivery_message_id": "1586655818097631273",
+      "get_readback": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/independent-delivery-readback.json",
+      "final_checkpoint": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/final-checkpoint.json",
+      "paths_sha256": {
+        "/root/mgs-agent/scripts/mgs_finance_continuity.py": "8eb7c26e39ea7c779e61c17bfb5b339eaa7515ac0d86e3b6aa0bf29ef2e31986",
+        "/root/mgs-agent/scripts/mgs_finance_dec26_evening.py": "b88638f89f4f0705e2af149ecf0a1fb9bdf873e4b545557fb771d0a767035296",
+        "/root/mgs-agent/tests/test_finance_continuity_delivery.py": "21ceac46108dce7432b5f71d1b62f81711396b6d48bfd69f8de0e4e5fe3d4286",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "4c747705499d9cf0334f624b71fa0ce6d8136b0784c5c3f043b903fd46dff195",
+        "/root/mgs-agent/profiles/zeus-skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "4c747705499d9cf0334f624b71fa0ce6d8136b0784c5c3f043b903fd46dff195"
+      },
+      "rollback_reference": "/root/.hermes/shared/automation-continuity/runs/5f87d9298eccedfd899dfa49/adapter-rollback",
+      "status": "finance_and_origin_delivery_get_verified",
+      "verified_tests": 69,
+      "report_infra_state": "GET_VERIFIED",
+      "report_infra_message_id": "1586655942811066419"
     }
   ],
   "profile_skill_references": [

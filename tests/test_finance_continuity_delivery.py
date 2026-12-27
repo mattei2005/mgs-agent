@@ -13,6 +13,34 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec25_afternoon_dedupes_against_its_own_offline_notice_only(self):
+        key = m.DEC25_AFTERNOON_KEY
+        source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]
+        meta = {'kind':'native','profile':'zeus','job_id':m.JOB,'thread_id':m.THREAD,
+                'origin_thread_id':m.THREAD,'contract_hash':digest,'scheduled_at':slot,
+                'authority_message_id':'1579207862499155989',
+                'checkpoint':str(m.BASE/m.DEC25_AFTERNOON_NATIVE_RUN/'checkpoint-partial.json')}
+        self.assertIn(key, m.SEPARATE_FINANCE_DELIVERY)
+        self.assertTrue(m.active_source_matches(key, source, meta))
+        self.assertFalse(m.active_source_matches(key, source, meta | {'checkpoint':str(m.BASE/m.DEC25_EVENING_NATIVE_RUN/'checkpoint-partial.json')}))
+        notice = {'id':mid,'channel_id':m.THREAD,'author':{'id':'1496296175014252634'},
+                  'content':f'(job_id: {m.JOB})\n**Atualização parcial das 14h02 ET:** o PC1 não respondeu pela rede'}
+        text = 'Atualização de 25/12 às 14h02 recuperada e conferida na aba Contas com saldo.'
+        own = notice | {'id':'101','content':text}
+        neighbors = [notice | {'id':'102','content':text.replace('14h02','21h02')},
+                     notice | {'id':'103','content':text.replace('25/12','26/12')}]
+
+        def reconcile(messages, orig=notice):
+            return m.reconcile_evening_delivery({'content':text}, key=key,
+                get=lambda _,url: orig if url.endswith('/'+mid) else messages)
+
+        self.assertIsNone(reconcile(neighbors))
+        self.assertEqual(reconcile(neighbors+[own]),'101')
+        with self.assertRaises(ValueError):
+            reconcile([own, own | {'id':'104'}])
+        with self.assertRaises(ValueError):
+            reconcile(neighbors, notice | {'content':notice['content'].replace('o PC1 não respondeu pela rede','autentique a Meta')})
+
     def test_dec24_evening_requires_its_transport_notice_and_exact_source(self):
         key = m.DEC24_EVENING_KEY
         source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]
