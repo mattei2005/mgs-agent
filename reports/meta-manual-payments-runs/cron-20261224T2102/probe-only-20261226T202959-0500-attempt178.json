@@ -1,0 +1,69 @@
+{
+  "mode": "probe_only",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "observed_at_et": "2026-12-26T20:29:59-05:00",
+  "result": "pending_pc1_offline_auth_unverified",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "discord_get_verified_authority_messages": ["1563960055504838767", "1563960345826037821", "1575022093777637377", "1579207862499155989", "1570815017794674749", "1569193434189668453"],
+    "current_zeus_allowlist_match": true,
+    "live_native_contract_hash_matches_frozen_source": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639,
+    "active_tab_only": true,
+    "balance_views_enabled": false
+  },
+  "ownership": {
+    "attempt": 178,
+    "queue_state": "running",
+    "queue_cause": "waiting_human",
+    "owner": "supervisor:268941",
+    "supervisor_worker_pid": 269362,
+    "supervisor_heartbeat_and_existing_resolver_cron_verified": true,
+    "native_fire_claim_present": false,
+    "finance_writer_flock_observed": false,
+    "desktop_lease_present": false,
+    "last_native_dispatch_et": "2026-12-26T14:02:00-05:00"
+  },
+  "pc1": {
+    "tailscale_backend": "Running",
+    "local_peer_online": true,
+    "exact_peer_online": false,
+    "exact_peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "ping_attempts": 1,
+    "ping_exit": 1,
+    "ping_result": "timed out; no reply",
+    "accounts_surface_observed": false,
+    "authentication_readiness": "unverified",
+    "current_auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_delivery_discord_get_verified": true,
+    "partial_delivery_id": "1585841798918447315",
+    "discord_get_transient_http_429_on_scope_message_recovered": true,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 1,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "original_pending_sets_match_partial_receipt_and_active_contract": true,
+    "later_partial_receipts_preserve_pending_H_ids_and_D_descriptor_through": "2026-12-26T14:02:00-05:00",
+    "fresh_workbook_get_this_probe": false,
+    "final_delivery_id_in_queue": null,
+    "exact_occurrence_registered_in_finance_adapter": false,
+    "remaining": ["read_only_accounts_auth_probe", "pc1_outstanding_balance", "pc1_card_event", "final_api_reconciliation", "final_sheet_readback", "same_slot_canonical_delivery_and_discord_get"]
+  },
+  "mutations": {
+    "queue": false,
+    "checkpoint": false,
+    "workbook": false,
+    "discord_post": false,
+    "browser_input": false,
+    "pc1_lease": false
+  },
+  "next_step": "Preservar a ocorrência e a decisão do supervisor. Quando o PC1 estiver online e livre, inspecionar sem input a aba Accounts já aberta no Chrome de Rodolfo para Digital Trust. Só liberar o gate com evidência positiva no alvo exato. Não pedir login sem desafio atual nem repetir as etapas já aceitas; a entrega final precisa da rota canônica da mesma ocorrência."
+}

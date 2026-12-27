@@ -1,0 +1,58 @@
+{
+  "mode": "probe_only",
+  "operation_key": "db49293dcadaf95caceb0b3e",
+  "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+  "scheduled_at": "2026-12-25T08:02:00-05:00",
+  "transport_observed_at_et": "2026-12-26T20:35:06.292260-05:00",
+  "authority": {
+    "discord_exact_get_rodolfo_non_bot": ["1563960345826037821", "1575022093777637377", "1579207862499155989", "1569193434189668453"],
+    "author_id": "344196393512075265",
+    "hash_matches_live_enabled_native_job_and_partial_receipt": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "sheet_id": 794137639,
+    "all_pending_h_and_d_within_live_active_scope": true
+  },
+  "ownership": {
+    "attempt": 113,
+    "queue_state_during_probe": "running",
+    "preserved_cause": "waiting_human",
+    "supervisor_pid": 273776,
+    "worker_pid": 274006,
+    "worker_start_ticks": "284408379",
+    "live_worker_and_parent_match_claim": true,
+    "configured_consumer_and_current_heartbeat_confirmed": true,
+    "native_fire_claim_present": false,
+    "writer_os_lock_detected": false,
+    "pc1_lease_file_present": false,
+    "queue_delivery_id": null
+  },
+  "transport": {
+    "tailscale_backend": "Running",
+    "tailscale_local_online": true,
+    "exact_pc1_peer_online": false,
+    "peer_last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "prior_bounded_ping_result": "timeout; see probe-only-20261226T013613-0500-transport.json",
+    "ssh_ping_or_cua_repeated_in_this_attempt": false,
+    "approved_chrome_accounts_inspected": false,
+    "current_meta_challenge_observed": null,
+    "auth_ready_proven": false
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "46174913ef96ec9d68b58fe91934b3be1ebf0dd0bf42008bf9312acda67a0c83",
+    "partial_financial_receipt": "financial-validation-partial.json",
+    "partial_financial_receipt_sha256": "31a01023ea1705de21e79109f5ff8904cbd06c7f75c0b07496bef29f8b5d96f5",
+    "partial_delivery_confirmed_by_discord_exact_get": "1586007529253642313",
+    "later_native_receipt": "../cron-20261226T1402/financial-validation-partial.json",
+    "later_receipt_remains_partial_and_all_original_h_pending": true,
+    "final_financial_or_final_workbook_receipt_found": false,
+    "pending_h_count": 39,
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_event_count": 4,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "after_pc1": ["conciliação final pela API", "validação final da planilha", "entrega canônica verificada por GET"]
+  },
+  "result": "pc1_offline_auth_unverified_preserve_prior_gate",
+  "next_condition": "Mesmo supervisor; revalidar owner e cooldown. Com PC1 online e livre, inspecionar a mesma aba Accounts no Chrome aprovado, sem clicar, digitar ou navegar. AUTH_READY requer prova positiva no alvo exato.",
+  "writes": "Somente este recibo de diagnóstico local; sem alterações na planilha, Meta, Discord, checkpoint, lease, fila ou configuração."
+}
