@@ -103,6 +103,10 @@ DEC25_EVENING_KEY = '95c0fc0195c3eb8265be07d8'
 DEC25_EVENING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261225T2102')
 DEC25_EVENING_RUN = DEC22_QUEUE / 'runs' / DEC25_EVENING_KEY
 RECOVERIES[DEC25_EVENING_KEY] = (DEC25_EVENING_RUN, 'historical-final-workbook.json')
+DEC25_AFTERNOON_KEY = '5f87d9298eccedfd899dfa49'
+DEC25_AFTERNOON_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261225T1402')
+DEC25_AFTERNOON_RUN = DEC22_QUEUE / 'runs' / DEC25_AFTERNOON_KEY
+RECOVERIES[DEC25_AFTERNOON_KEY] = (DEC25_AFTERNOON_RUN, 'historical-final-workbook.json')
 DEC26_AFTERNOON_KEY = 'f827493fed9a9ee8c415fb58'
 DEC26_AFTERNOON_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261226T1402')
 DEC26_AFTERNOON_RUN = DEC22_QUEUE / 'runs' / DEC26_AFTERNOON_KEY
@@ -111,7 +115,7 @@ DEC24_EVENING_KEY = '1466d3beca1a2c48859c324c'
 DEC24_EVENING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261224T2102')
 DEC24_EVENING_RUN = DEC22_QUEUE / 'runs' / DEC24_EVENING_KEY
 RECOVERIES[DEC24_EVENING_KEY] = (DEC24_EVENING_RUN, 'historical-final-workbook.json')
-DEC26_PRIOR_SCOPES = (DEC24_EVENING_KEY, DEC25_EVENING_KEY, DEC26_AFTERNOON_KEY)
+DEC26_PRIOR_SCOPES = (DEC24_EVENING_KEY, DEC25_AFTERNOON_KEY, DEC25_EVENING_KEY, DEC26_AFTERNOON_KEY)
 DEC26_SUCCESSOR_SCOPES = (*DEC26_PRIOR_SCOPES, DEC26_MORNING_KEY, DEC26_EVENING_KEY)
 HISTORICAL_FINANCE = {
     DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
@@ -119,6 +123,7 @@ HISTORICAL_FINANCE = {
     DEC22_AFTERNOON_KEY: (DEC22_AFTERNOON_NATIVE_RUN, 'resume-safe-attempt107-'),
     DEC26_MORNING_KEY: (DEC26_MORNING_NATIVE_RUN, ''),
     DEC26_EVENING_KEY: (DEC26_EVENING_NATIVE_RUN, ''),
+    DEC25_AFTERNOON_KEY: (DEC25_AFTERNOON_NATIVE_RUN, ''),
     DEC25_EVENING_KEY: (DEC25_EVENING_NATIVE_RUN, ''),
     DEC26_AFTERNOON_KEY: (DEC26_AFTERNOON_NATIVE_RUN, ''),
     DEC24_EVENING_KEY: (DEC24_EVENING_NATIVE_RUN, ''),
@@ -135,6 +140,7 @@ ACTIVE_OCCURRENCES = {
     DEC22_AFTERNOON_KEY: (SOURCE + ':20261222T1402', DEC22_HASH, '2026-12-22T14:02:00-05:00', '1585010691289382973'),
     DEC26_MORNING_KEY: (SOURCE + ':20261226T0802', DEC22_HASH, '2026-12-26T08:02:00-05:00', '1586369599836786809'),
     DEC26_EVENING_KEY: (SOURCE + ':20261226T2102', DEC22_HASH, DEC26_MORNING_SUCCESSOR, '1586565852260466781'),
+    DEC25_AFTERNOON_KEY: (SOURCE + ':20261225T1402', DEC22_HASH, '2026-12-25T14:02:00-05:00', '1586098040861630604'),
     DEC25_EVENING_KEY: (SOURCE + ':20261225T2102', DEC22_HASH, '2026-12-25T21:02:00-05:00', '1586203470069895179'),
     DEC26_AFTERNOON_KEY: (SOURCE + ':20261226T1402', DEC22_HASH, '2026-12-26T14:02:00-05:00', '1586460213672804392'),
     DEC24_EVENING_KEY: (SOURCE + ':20261224T2102', DEC22_HASH, '2026-12-24T21:02:00-05:00', '1585841798918447315'),
@@ -1070,6 +1076,7 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     slot_time = stamp.strftime('%H[h:]%M')
     expected_notice = ('o PC1 está sem conexão' if key == DEC26_MORNING_KEY
                        else 'mas o PC1 está offline: a rodada ficou na fila' if key == DEC26_EVENING_KEY
+                       else 'Atualização parcial das 14h02 ET:**' if key == DEC25_AFTERNOON_KEY
                        else 'o PC1 estava offline, então' if key == DEC25_EVENING_KEY
                        else 'Atualização parcial:** o PC1 estava offline' if key == DEC26_AFTERNOON_KEY
                        else 'o PC1 não respondeu pela rede e ficaram na fila de retomada' if key == DEC24_EVENING_KEY
@@ -1080,7 +1087,8 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     if ((notice.get('id'), notice.get('channel_id'), notice.get('author', {}).get('id')) !=
             (notice_id, THREAD, '1496296175014252634')
             or f'(job_id: {JOB})' not in notice.get('content', '')
-            or expected_notice not in notice['content']):
+            or expected_notice not in notice['content']
+            or (key == DEC25_AFTERNOON_KEY and 'o PC1 não respondeu pela rede' not in notice['content'])):
         raise ValueError('Original scheduled gate notice not verified')
     messages = get('GET', url + '?limit=100&after=' + notice_id)
     if not isinstance(messages, list) or len(messages) == 100:
