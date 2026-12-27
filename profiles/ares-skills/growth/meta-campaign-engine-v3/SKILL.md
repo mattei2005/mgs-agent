@@ -42,6 +42,10 @@ Audits           /root/mgs-agent/data/ares/meta-ads/engine-v3/audit/
 State/lanes      /root/mgs-agent/data/ares/meta-ads/engine-v3/state/
 ```
 
+## Eggbev Direto — admissão de pedidos novos
+
+Antes de preparar ou prometer a publicação de um novo clone da Conta 03, confira `operation_accounts["Eggbev-US-CC-EN-DIRECT"]`, o ID exato admitido pelo `direct-publish` e a possibilidade do delta de lance no schema ativo. Enquanto a operação estiver `PLAN_ONLY`, o preview de `pure_clone` não habilita escrita; um `direct_publication_request` histórico não habilita pedidos novos e não admite por extensão `bid_override`. Valide a origem humana, a fonte e o fuso da conta com o System User corporativo; se o modo, o lance ou a programação não forem admitidos, preserve o mesmo pedido sem writes, não use a rota BOT/SHEIN nem reabra a lease do predecessor cancelado. Separe essa lacuna técnica da delegação comercial do gestor. Só renegocie o início se tiver vencido sem criação.
+
 ## Progressive disclosure
 
 1. Arquitetura, lanes, batch e segurança → `references/architecture-and-runtime.md`.

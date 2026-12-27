@@ -15822,12 +15822,12 @@
     {
       "agent": "ares",
       "id": "shein-1586768279635239036",
-      "next_step": "Autorizar implementação localizada de CTA explícito na rota central; testar preservação de fonte/copy/tracking e QA, depois retomar o mesmo pedido. Não editar a fonte nem publicar com CTA diferente.",
-      "objective": "Duplicar C245 em cinco campanhas Yolokfx-02-g006 com dez vídeos, CTA Learn More, USD 60 por campanha, COCAP USD 0.90 e início 27/12/2026 11:00 ET",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/preflight-blockers/shein-1586768279635239036/preflight.json",
-      "state": "bloqueio pré-write: rota de clone com grupos herda get_offer da c245 e não aceita learn_more explícito; os dez arquivos foram confirmados em exclusivos; zero campanhas, uploads ou reservas para este request.",
+      "next_step": "Executar o plano validado pelo writer central; conferir cinco campanhas e dez anúncios, QA, parâmetros e UTMs; cadastrar chaves na SB.",
+      "objective": "Duplicar C245 em cinco campanhas Yolokfx-02-g006 com dez vídeos, USD 60 por campanha, Cost per result goal USD 0.90 e CTA da campanha fonte",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/preflight-blockers/shein-1586768279635239036/cta-amendment.json",
+      "state": "emenda autenticada: nicolas autorizou o cta da fonte no mesmo pedido. dez vídeos reservados, reconciliados e prontos na meta; plano central foi gerado, sem cópias confirmadas até o preflight.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-27T15:35:16+00:00"
+      "updated_at": "2026-12-27T15:51:58+00:00"
     },
     {
       "agent": "ares",
@@ -16991,5 +16991,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:43:50+00:00"
+  "updated_at": "2026-12-27T15:51:58+00:00"
 }
