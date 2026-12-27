@@ -11370,12 +11370,12 @@
     {
       "agent": "ares",
       "id": "ares-flat-1586814534511755275",
-      "next_step": "Não repetir mapa ou writes. Reconciliar novos batches e manutenção no mesmo request; conferir outbox parcial e publicar somente saldo auditado, preservando cobertura final de todos os 18 IDs.",
+      "next_step": "Continuar os batches restantes e preservação pelo mesmo executor; auditar o saldo e publicar somente fontes ainda sem mapa, verificando união exata dos 18 IDs.",
       "objective": "Tratar e entregar 18 vídeos SHEIN US EN em NICOLAS - Exclusivos",
       "source": "discord:1516887105543077949/1586814534511755275",
-      "state": "request f4a407529a0099e5f3cc7314bd021ab1: 18 qa locais; 8 tratados e relidos na pasta; 4 totalmente auditados e mapa parcial verificado na mensagem 1586823093374943395; outros 4 em exclusivos com originais aguardando preservação definitiva; 10 ainda sem entrega. fire canônico em execução.",
+      "state": "request f4a407529a0099e5f3cc7314bd021ab1: 18 qa locais; 12 cópias tratadas em exclusivos com recibos, 8 originais com preservação permanente auditada (mapas verificados 1586823093374943395 e 1586825996688953377), 4 originais no staging e 6 tratados ainda não entregues. fire canônico ativo.",
       "thread_id": "1586814534511755275",
-      "updated_at": "2026-12-27T19:08:48+00:00"
+      "updated_at": "2026-12-27T19:20:21+00:00"
     },
     {
       "agent": "ares",
@@ -13170,12 +13170,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-sms-fast-recovery-1586823297306468535",
-      "next_step": "Executar fixture de 403, dedupe e retry sem SMS antes de cutover com rollback",
+      "next_step": "Nenhuma ação de Rodolfo. Aceite não confirma entrega. Não replay de solicitação sem registro; falha comum de todo o site/SQLite não coberta.",
       "objective": "Eggbev: abrir o artigo rápido, preservar o pedido de SMS, recuperar falhas e mostrar resultado no WordPress",
-      "source": "Discord:1586823297306468535; plugins/mgs-eggbev-quiz-sms/README.md",
-      "state": "candidate_ready_isolated_tests_pending: baseline delay=0, cinco aceites 1-3s",
+      "source": "Discord:1586823297306468535; REPORT-INFRA:1586826089672736770; plugins/mgs-eggbev-quiz-sms/README.md; MatteiInc01:/home/runcloud/backups/eggbev-fast-recovery-1586823297306468535/",
+      "state": "completed_verified: capture-v1; caminho reserva testado em produção sem sms; 6 testes php/python e 5 cenários chromium; relatório wordpress nativo; 5 aceites 1–3s sem atraso; report-infra relido",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-27T19:12:42+00:00"
+      "updated_at": "2026-12-27T19:20:44+00:00"
     },
     {
       "agent": "zeus",
@@ -13960,12 +13960,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Próximo tick no mesmo job: 2026-12-27T14:02:00-05:00. Preservar escopo ativo e vazios históricos em D.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-27T21:02:00-05:00. Preservar escopo ativo e vazios históricos em D.",
       "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T0802/financial-validation.json",
-      "state": "rodada 2026-12-27t08:02:00-05:00 validada: 56 contas ativas, 39 h, nenhum evento d novo em aberto. as outras abas ficaram intactas. nenhum pagamento ou mudança de billing.",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/financial-validation.json",
+      "state": "rodada 2026-12-27t14:02:00-05:00 validada: 56 contas ativas, 39 saldos h e 2 eventos d reconciliados; nenhuma pendência nova, abas congeladas intactas; nenhum pagamento ou mudança de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-27T13:23:44+00:00"
+      "updated_at": "2026-12-27T19:27:28+00:00"
     },
     {
       "agent": "zeus",
@@ -17041,5 +17041,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:12:42+00:00"
+  "updated_at": "2026-12-27T19:27:28+00:00"
 }

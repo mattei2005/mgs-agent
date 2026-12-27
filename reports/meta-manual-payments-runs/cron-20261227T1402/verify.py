@@ -26,7 +26,7 @@ assert j['fire_claim']['by']==j0['fire_claim']['by'] and j['last_dispatch']==j0[
 assert native_contract_hash(j)==native_contract_hash(j0)
 assert datetime.fromisoformat(j['next_run_at'])>datetime.now().astimezone()
 before=load(b/'workbook-before.json'); after=read_workbook(c,require_edit=True)
-save('workbook-final-readback.json',after)
+assert load(b/'workbook-final-readback.json')==after, 'readback_changed_during_validator_reconciliation'
 mp=lambda z:{s['properties']['sheetId']:s for s in z['sheets']}
 prev,live=mp(before),mp(after); gid=c['sheet_id']; assert set(prev)==set(live)
 frozen=set(live)-{gid}; assert set(c['recurring_scope']['frozen_sheet_ids'])<=frozen
@@ -49,6 +49,11 @@ assert len([x for x in hdir.glob('*-receipt.json') if x.name.split('-')[0] in li
 val=lambda cells,i:cells[i].get('userEnteredValue',{})
 num=lambda cells,i:Decimal(str(val(cells,i)['numberValue']))
 windows=set(); months=set(); historical_blanks=[]; groups=Counter(); due_list=[]
+d_updates=load(b/'D/events-reconciled.json'); previous_pending={e['account_id'] for e in load(b/'refresh_workbook.log')['pending_ui']}; assert set(d_updates)==previous_pending<=active
+for aid,e in d_updates.items():
+ dpub=load(b/'D'/('published-'+aid+'.json')); assert dpub['status']=='pc1_proof_recorded_and_sheet_readback_pass' and dpub['account_id']==aid and dpub['latest_card']==cards[aid]['latest_card'] and e['read_at']==cards[aid]['read_at'] and not (dpub['meta_writes'] or dpub['payments_executed']); assert e['events']
+ import hashlib
+ assert all(hashlib.sha256(Path(f).read_bytes()).hexdigest()==d for f,d in e['sha256'].items())
 for aid,cells in rows.items():
  p=planned[aid]; prior=old_rows[aid]; h=hl['accounts'].get(aid); d=cards.get(aid,{})
  assert all(val(cells,i).get('stringValue')==p[k] for i,k in [(0,'name'),(1,'method'),(2,'default')]),('ABC',aid)
@@ -66,7 +71,8 @@ for aid,cells in rows.items():
   assert val(cells,4).get('stringValue')==expected and num(cells,5)==due and inv['collected_at'] in cells[5]['note'],('EF',aid)
   if expected:due_list.append(due)
  else:assert not val(cells,4) and val(cells,5)==({'numberValue':0} if aid in line else {}),('EF absent',aid)
- assert cells[3]==prior[3],('Historical D drift',aid)
+ if aid not in d_updates: assert cells[3]==prior[3],('Historical D drift',aid)
+ else: assert cells[3]!=prior[3] and str(b.resolve()/'D'/(aid+'-publish-input.json')) in cells[3]['note'],('D publication lineage',aid)
  if aid in line:
   assert h and num(cells,7)==Decimal(h['amount']) and h['source']==c['h_source'] and slot<=datetime.fromisoformat(h['read_at'])<=when
   assert h['run_dir']==str(hdir) if 'run_dir' in h else Path(h['receipt']).parent==hdir
@@ -83,5 +89,6 @@ for aid,cells in rows.items():
 assert dict(groups)==struct['groups'] and sum(due_list)==Decimal(inv['tab_total_usd']) and len(due_list)==inv['unpaid_in_current_tab']
 assert sum(num(rows[aid],7) for aid in line)==Decimal(pub['sum_usd'])
 result=dict(status='updated_validated',source_key=f'native:zeus:{j["id"]}:20261227T1402',scheduled_at=slot.isoformat(),claim_owner=j['fire_claim']['by'],contract_hash=native_contract_hash(j),verified_at=datetime.now().astimezone().isoformat(),business_refresh_complete=True,accounts=len(active),groups=dict(groups),fresh_metrics_count=len(rows),fresh_h_count=len(line),pending_H_account_ids=[],pending_ui=pending,historical_blank_d=historical_blanks,average_periods=sorted(windows),month_periods=sorted(months),invoice_period=inv['invoice_period'],invoices_pending=len(due_list),invoice_due_usd=str(sum(due_list)),invoices_outside=inv['outside_current_tab'],archived_accounts_preserved=len(archived),untouched_tabs=len(frozen),other_sheet_data_unchanged=True,metrics_run=str(met),invoice_run=str(inv_dir),h_run=str(hdir),next_run_at=j['next_run_at'],payments_executed=0,billing_changes=0,cron_changes=0)
+result['fresh_d_count']=len(d_updates); result['d_events_reconciled']=sum(len(v['events']) for v in d_updates.values())
 save('financial-validation.json',result)
 print({k:result[k] for k in ('status','accounts','fresh_metrics_count','fresh_h_count','invoice_period','invoices_pending','untouched_tabs')},'pending_H',0,'pending_D_events',len(pending))

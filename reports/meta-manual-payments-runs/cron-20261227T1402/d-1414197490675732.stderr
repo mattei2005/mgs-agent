@@ -1,0 +1,17 @@
+computer_use: approval bypass (--yolo / -z) escalated the cua-driver permission mode from the configured 'standard' to 'unrestricted' for this session. Runtime approval prompts are disabled and the driver's residual ceilings no longer apply. Drop the bypass flag to keep 'standard', or declare a version-3 computer_use.capability_manifest to keep a ceiling on bypassed runs.
+
+✨ cua-driver v0.87.0 is available (you have v0.21.0).
+   Update with: cua-driver update
+   Release notes: https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.87.0
+
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/run.py", line 92, in <module>
+    sys.argv=[str(B/'activity-read.py'),'--account-id',name,'--run-dir',str(B/'D'),'--owned-tab-proof',str(B/'surface-elements.json')]; runpy.run_path(sys.argv[0],run_name='__main__');sys.exit(0)
+                                                                                                                                        ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 294, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/activity-read.py", line 48, in <module>
+    assert time.monotonic()<deadline,'exact_activity_grid_not_ready';time.sleep(2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: exact_activity_grid_not_ready

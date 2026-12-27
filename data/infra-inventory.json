@@ -2673,6 +2673,28 @@
     },
     {
       "agent": "zeus",
+      "id": "eggbev-sms-fast-recovery-1586823297306468535",
+      "host": "MatteiInc01",
+      "paths": [
+        "/home/runcloud/webapps/eggbev/quiz/us/cc-v2-form/{index.html,submit-sms.php,receive-article.php}",
+        "/var/lib/php/session/mgs-eggbev-quiz-sms/{bridge.py,spool/queue.sqlite}",
+        "/home/runcloud/webapps/eggbev/wp-content/plugins/mgs-eggbev-sms-lab/ui-2.2.0/{panel.php,report.php}"
+      ],
+      "protocol": "capture-v1",
+      "report_infra_message_id": "1586826089672736770",
+      "report_infra_status": "sent_verified",
+      "request_message_id": "1586823297306468535",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-fast-recovery-1586823297306468535/; Zeus:/root/.hermes/profiles/zeus/artifacts/eggbev-fast-recovery-1586823297306468535/. Revert HTML first with exact purge; retain retry-aware drainage and do not restore DB snapshots over live data.",
+      "runtime": "Single mgs-eggbev-quiz-sms.service, existing approved sender and transport; optional article opt-in only; no new scheduler or provider.",
+      "source": "plugins/mgs-eggbev-quiz-sms/README.md; plugins/mgs-eggbev-quiz-sms/{quiz-index.html,submit.php,worker.py,bridge.py}; plugins/mgs-eggbev-sms-lab/ui-2.2.0; tests/test_eggbev_sms_recovery.py",
+      "status": "live_validated",
+      "thread_id": "1586053173225726256",
+      "type": "eggbev_fast_article_sms_capture_fallback_retry_and_report",
+      "validation": "Six isolated PHP/Python tests, five Chromium browser scenarios including timed-out capture and local recovery; exact Cloudflare URL purge and public/origin probes passed; canonical and UTM URL readback; 2x HTTP 202 from backup/primary on one fiction-only request, one completed fixture with no provider write; live native WordPress operator report rendered, 18 historical accepts independently retained; zero configured delay. Shared spool loss not covered.",
+      "worker_sha256": "7f1245d921b864b32d780edad9245b7e7f09da82bdf96ccca92dc3ae07005d3c"
+    },
+    {
+      "agent": "zeus",
       "id": "mgs-router-literal-url-1586059738913841213",
       "release_receipt": "/root/.local/share/mgs-router-rollbacks/1586059738913841213/release.json",
       "report_infra_message_id": "1586063153979203606",
@@ -85911,6 +85933,62 @@
           "sha256": "498219d10d3d6ebaa050c6c154c55d2ce0a7e7c2c574ff78177e4df687fab8ed"
         }
       ]
+    },
+    {
+      "id": "meta-manual-payments-20261227T1402",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "updated_validated",
+      "scheduled_at": "2026-12-27T14:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/financial-validation.json",
+      "updated_at": "2026-12-27T14:27:27.848296-05:00",
+      "report_infra_status": "posted_readback_verified",
+      "pc1_binding_changed": false,
+      "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/pc1-close-readback.json",
+      "verification": {
+        "status": "updated_validated",
+        "scheduled_at": "2026-12-27T14:02:00-05:00",
+        "verified_at": "2026-12-27T14:25:58.125124-05:00",
+        "accounts": 56,
+        "groups": {
+          "Cartão de crédito": 17,
+          "Linha de crédito": 39
+        },
+        "fresh_metrics_count": 56,
+        "fresh_h_count": 39,
+        "pending_ui": [],
+        "average_periods": [
+          [
+            "2026-12-24",
+            "2026-12-26"
+          ]
+        ],
+        "month_periods": [
+          [
+            "2026-11-01",
+            "2026-11-30"
+          ]
+        ],
+        "invoice_period": "2026-11-01",
+        "invoices_pending": 34,
+        "invoice_due_usd": "463668.43",
+        "business_refresh_complete": true,
+        "other_sheet_data_unchanged": true,
+        "archived_accounts_preserved": 146,
+        "next_run_at": "2026-12-27T21:02:00-05:00",
+        "payments_executed": 0,
+        "billing_changes": 0,
+        "cron_changes": 0,
+        "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/financial-validation.json",
+        "historical_blank_d_count": 40,
+        "fresh_d_proofs": 2,
+        "new_event_pending_count": 0,
+        "report_infra_status": "posted_readback_verified",
+        "browser_visible_tab_count_preserved": true,
+        "lease_free": true,
+        "report_infra_message_id": "1586827987360284855"
+      },
+      "report_infra_message_id": "1586827987360284855"
     }
   ],
   "profile_skill_references": [

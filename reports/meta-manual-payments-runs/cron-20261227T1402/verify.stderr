@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/verify.py", line 90, in <module>
+    assert sum(num(rows[aid],7) for aid in line)==Decimal(pub['sum_usd'])
+                                                          ~~~^^^^^^^^^^^
+KeyError: 'sum_usd'

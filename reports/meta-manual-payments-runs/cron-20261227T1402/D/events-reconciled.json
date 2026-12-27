@@ -1,0 +1,148 @@
+{
+  "1414197490675732": {
+    "events": [
+      {
+        "ref": "30514361134919143-30583045784717349",
+        "time": "2026-12-27T18:05:41+00:00",
+        "local_day": "2026-12-27",
+        "cents": "200000",
+        "currency": "USD"
+      }
+    ],
+    "prior_proof": {
+      "account_id": "1414197490675732",
+      "business_id": "155263197283282",
+      "ui_url_account_id_verified": true,
+      "read_at": "2026-12-27T00:41:26.260067-05:00",
+      "screenshot": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1414197490675732/verified-1414197490675732.png",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1414197490675732/input.json",
+      "rows": [
+        {
+          "date": "Dec 25, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        }
+      ],
+      "latest_card": {
+        "date": "Dec 25, 2026",
+        "method": "American Express ···· 4173",
+        "amount": "2000.00",
+        "status": "Paid"
+      },
+      "status": "verified_card",
+      "no_recent_spending_message": false
+    },
+    "visual": {
+      "asset_id": "1414197490675732",
+      "payment_account_id": "1414197490675732",
+      "business_id": "155263197283282",
+      "auth_gate": false,
+      "page_error": false,
+      "png": "1414197490675732-blocked.png",
+      "ax": "1414197490675732-blocked-ax.json",
+      "read_at": "2026-12-27T14:21:23.342016-05:00",
+      "transactions": [
+        [
+          "Dec 27, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ],
+        [
+          "Dec 25, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ],
+        [
+          "Dec 22, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ]
+      ]
+    },
+    "sha256": {
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/1414197490675732-blocked-ax.json": "1b2ea7c1f7544f1fbc94d86fd743340c510c7e081d40c6589640a14c22f7b111",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/1414197490675732-blocked.png": "a48d637e3c30b688a86fac4b164e6522f05b875bd41bfbd0e7b36314bf6fa679"
+    },
+    "read_at": "2026-12-27T14:21:23.342016-05:00"
+  },
+  "1543098427832443": {
+    "events": [
+      {
+        "ref": "30603733182647718-30341618798859158",
+        "time": "2026-12-27T16:48:08+00:00",
+        "local_day": "2026-12-27",
+        "cents": "200000",
+        "currency": "USD"
+      }
+    ],
+    "prior_proof": {
+      "account_id": "1543098427832443",
+      "business_id": "155263197283282",
+      "ui_url_account_id_verified": true,
+      "read_at": "2026-12-27T00:42:28.295401-05:00",
+      "screenshot": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1543098427832443/verified-1543098427832443.png",
+      "receipt": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1543098427832443/input.json",
+      "rows": [
+        {
+          "date": "Dec 25, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        }
+      ],
+      "latest_card": {
+        "date": "Dec 25, 2026",
+        "method": "American Express ···· 4173",
+        "amount": "2000.00",
+        "status": "Paid"
+      },
+      "status": "verified_card",
+      "no_recent_spending_message": false
+    },
+    "visual": {
+      "asset_id": "1543098427832443",
+      "payment_account_id": "1543098427832443",
+      "business_id": "155263197283282",
+      "auth_gate": false,
+      "page_error": false,
+      "png": "1543098427832443.png",
+      "ax": "1543098427832443-elements.json",
+      "read_at": "2026-12-27T14:22:25.279945-05:00",
+      "transactions": [
+        [
+          "Dec 27, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ],
+        [
+          "Dec 25, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ],
+        [
+          "Dec 23, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ],
+        [
+          "Dec 22, 2026",
+          "American Express ···· 4173",
+          "$2,000.00",
+          "Paid"
+        ]
+      ]
+    },
+    "sha256": {
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/1543098427832443-elements.json": "22b13dbc69ce366c1e372e29cab6f032d4dfdabdb6dfaa080afbdb97a86b5545",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/1543098427832443.png": "a1a2fdb45ab4e87ff9e79a6344fdb420f6c987405577551dad4b78890da941fd"
+    },
+    "read_at": "2026-12-27T14:22:25.279945-05:00"
+  }
+}

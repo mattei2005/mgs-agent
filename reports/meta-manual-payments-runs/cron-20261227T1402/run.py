@@ -60,7 +60,8 @@ if sys.argv[1]=='preflight':
    row=next(cs for cs in rows if cs and re.match(r'^ID da conta: 1770569568407466\b',cs[0].get('note','')));assert row[0]['userEnteredValue']['stringValue']=='Mavroa-US-SHEIN-ES-07-G004'
   save(name,d)
  print(json.dumps({'status':'preflight_pass','accounts':len(c['account_ids']),'h_targets':len(c['pay_now_account_ids']),'all_tabs_baseline':True,'concurrent_recovery_writers':0}))
-elif sys.argv[1]=='surface':
+elif sys.argv[1] in ('surface','surface-final'):
+ if sys.argv[1]=='surface-final':B=B/'pc1-final';B.mkdir(exist_ok=False)
  owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
  os.environ['HERMES_CUA_DRIVER_CMD']='/root/mgs-agent/scripts/mgs-pc1-cua-driver-ssh.sh'
  from tools.computer_use.tool import handle_computer_use,release_computer_use_session
@@ -84,9 +85,14 @@ elif sys.argv[1]=='surface':
  finally:release_computer_use_session(session);subprocess.run([sys.executable,lock,'release','--agent','zeus','--session-id',session],capture_output=True,text=True)
 elif sys.argv[1]=='guarded-h':
  sys.argv=[sys.argv[0]]+sys.argv[2:]; exec(compile((B/'guarded-h.py').read_text(),str(B/'guarded-h.py'),'exec'),globals())
-elif sys.argv[1]=='worker':
+elif sys.argv[1] in ('worker','activity','verify-activity'):
  name=sys.argv[2];j=job();bj=json.loads((B/'job-before.json').read_text());assert j['enabled'] and j['last_dispatch']==bj['last_dispatch'] and j['fire_claim']['by']==bj['fire_claim']['by'],'claim_changed'
  owner_guard(json.loads((H/'digital-trust-workbook-contract.json').read_text()))
+ if sys.argv[1]=='verify-activity':
+  runpy.run_path(str(B/'D/verify-activity.py'),run_name='__main__');sys.exit(0)
+ if sys.argv[1]=='activity':
+  allowed={v['account_id'] for v in json.loads((B/'refresh_workbook.log').read_text())['pending_ui']}; assert name in allowed
+  sys.argv=[str(B/'activity-read.py'),'--account-id',name,'--run-dir',str(B/'D'),'--owned-tab-proof',str(B/'surface-elements.json')]; runpy.run_path(sys.argv[0],run_name='__main__');sys.exit(0)
  if name in {'regroup_funding.py','refresh_september_invoices.py','refresh_workbook.py'}:
   from urllib.parse import urlparse
   import requests

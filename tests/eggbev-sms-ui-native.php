@@ -28,7 +28,7 @@ ui_gate(in_array('nicolas',(array)WP2FA\WP2FA::get_wp2fa_setting('excluded_users
 $cfg=ui_capture([]);
 $rep=ui_capture(['tab'=>'relatorios','period'=>'90']);
 foreach(['Configuração','Relatórios','Prévia no celular','id="eggbev-sms-current"','name="message"','name="url"','name="delay"','name="revision"','value="local-fixture"'] as $text)ui_gate(str_contains($cfg,$text),'config markup missing '.$text);
-foreach(['Aceitos pela SimpleTexting','Cliques únicos','Taxa de clique','Atividade diária','Diagnóstico do período','name="period"','name="from"','name="to"'] as $text)ui_gate(str_contains($rep,$text),'report markup missing '.$text);
+foreach(['Aceitos pela SimpleTexting','Cliques únicos','Taxa de clique','Registro e recuperação','Salvos pelo caminho de reserva','Tempo médio até o aceite','Atividade diária','Diagnóstico do período','name="period"','name="from"','name="to"'] as $text)ui_gate(str_contains($rep,$text),'report markup missing '.$text);
 ui_gate(!str_contains($rep,'name="message"')&&!str_contains($cfg,'data-metric="accepted"'),'tabs not separated');
 foreach(['accepted','clicks'] as $metric)ui_gate(preg_match('/data-metric="'.$metric.'"[^>]*>.*?<strong>'.preg_quote(esc_html(number_format_i18n($main[$metric])),'/').'<\/strong>/s',$rep)===1,'rendered KPI mismatch');
 do_action('admin_enqueue_scripts','toplevel_page_'.PAGE);
@@ -58,7 +58,7 @@ if($mode==='sql_fixture'){
     $dst=sms_report_period(['period'=>'custom','from'=>'2026-03-08','to'=>'2026-03-08'], $day->modify('+1 day'));
     $got=sms_report_data($dst,$path);
     ui_gate($end-$start===82800&&count($got['days'])===1,'DST half-open window broken');
-    ui_gate($got['totals']===['accepted'=>3,'tracked'=>1,'clicks'=>1,'pending'=>1,'rejected'=>0,'failed'=>1,'blocked'=>0,'unknown'=>0],'cohort/DST/fixture/untracked exclusion failure');
+    ui_gate($got['totals']===['accepted'=>3,'tracked'=>1,'clicks'=>1,'pending'=>1,'rejected'=>0,'failed'=>1,'blocked'=>0,'unknown'=>0,'requests'=>5,'backup_capture'=>0,'retry_pending'=>0,'recovered'=>0,'accept_seconds'=>0,'timed_accepts'=>0],'cohort/DST/fixture/untracked exclusion failure');
     echo "synthetic_sql_cohort_dst=verified\n";return;
 }
 wp_set_current_user($admin);
