@@ -1,0 +1,72 @@
+{
+  "operation_key": "d1ffafa6df48748dfe3feee7",
+  "source_key": "native:zeus:2ee720363d7d:20261226T2102",
+  "mode": "resume_safe",
+  "attempt": 2,
+  "scheduled_at": "2026-12-26T21:02:00-05:00",
+  "state": "waiting_resource_pc1_transport",
+  "business_refresh_complete": false,
+  "authority": {
+    "verified_by_exact_discord_get": true,
+    "author_id": "344196393512075265",
+    "recovery_authority_message_id": "1569193434189668453",
+    "schedule_authority_message_id": "1563960345826037821",
+    "active_tab_only_authority_message_id": "1575022093777637377",
+    "scope_amendment_message_id": "1579207862499155989",
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "target_sheet_id": 794137639
+  },
+  "ownership": {
+    "supervisor_owner": "supervisor:322578",
+    "supervisor_worker_pid": 322974,
+    "native_fire_claim": null,
+    "writer_lock_holder_observed": false,
+    "pc1_lease_locked": false,
+    "dispatcher_lock_owner_verified": true,
+    "retry_due_owner": "existing supervisor, after worker return"
+  },
+  "transport": {
+    "checked_at": "2026-12-26T21:30:36.038245-05:00",
+    "tailscale_backend_running": true,
+    "local_online": true,
+    "pc1_peer_online": false,
+    "tailscale_ping_exit": 1,
+    "tailscale_ping_timed_out": true,
+    "canonical_ssh_discovery_exit": 255,
+    "canonical_ssh_discovery_timed_out": true,
+    "native_browser_captured": false,
+    "meta_auth_status": "not_observed_transport_unavailable"
+  },
+  "sheets_readback": {
+    "checked_at": "2026-12-26T21:31:00.979989-05:00",
+    "canonical_sa_drive_edit_and_sheets_get_verified": true,
+    "active_ids_exact": true,
+    "active_count": 56,
+    "active_authored_matches_partial": true,
+    "all_three_non_target_sheets_exact_against_prewrite": true,
+    "new_h_receipts_or_cell_changes": [],
+    "new_d_receipts_or_cell_changes": [],
+    "pending_d_account_set_matches_initial_api_refresh": true
+  },
+  "delivery": {
+    "partial_notice_id": "1586565852260466781",
+    "origin_thread_id": "1563926766286803004",
+    "partial_notice_verified_by_exact_discord_get": true,
+    "final_delivery_validated": false
+  },
+  "pending": {
+    "exact_target_list_in": "checkpoint-partial.json",
+    "checkpoint_sha256": "7ceca290bcb5b8970b1ba7a48c7e7a66fd2ec25c183df92f6953fa10ea9b1b87",
+    "partial_validation_sha256": "b02edf91a9e173cf48f6ddc03d97ec9bff433bfbefcc6f190ce1551dc241972f",
+    "h_count": 39,
+    "d_event_count": 8,
+    "next": "Supervisor retries transport after cooldown. When reachable, revalidate the approved Chrome and queue ownership, reconcile any newer coverage per account, collect only missing H and D evidence, reconcile final API results, validate Sheets and deliver through the canonical runner with an exact Discord GET. Do not repeat accepted layers."
+  },
+  "this_attempt": {
+    "sheets_writes": 0,
+    "discord_writes": 0,
+    "pc1_ui_inputs": 0,
+    "queue_edits_by_worker": 0,
+    "infrastructure_changes": 0
+  }
+}
