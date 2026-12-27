@@ -174,17 +174,18 @@ def read_gate(row, message, *, base, profile, get_notice, active, now,
         check_finished = stamp(sla_job['last_run_at'])
         if not native_slot < full_finished < check_finished or check_finished.timestamp() > now:
             return None, None
+        if needs_restore:
+            restore_job = jobs[RESTORE]
+            if (stamp(restore_job['last_dispatch']['scheduled_at']) <= failed_at
+                    or restore_job['last_status'] != 'ok'):
+                return None, native_wait(restore_job, now, max_days=7, grace_minutes=90) if may_wait else None
         monitor = load(base/'scripts/mgs-offsite-backup.py', 'dr_sla_canonical_monitor')
         config = monitor.load_config()
         state = monitor.state_load(config)
         restore = None
         notice_after = full_finished
         if needs_restore:
-            restore_job = jobs[RESTORE]
-            if (stamp(restore_job['last_dispatch']['scheduled_at']) <= failed_at
-                    or restore_job['last_status'] != 'ok'):
-                return None, native_wait(restore_job, now, max_days=7, grace_minutes=90) if may_wait else None
-            restore, notice_after = restore_proof(state, restore_job, profile, failed_at)
+            restore, notice_after = restore_proof(state, jobs[RESTORE], profile, failed_at)
             if not notice_after < check_finished:
                 return None, None
         sla_path = base/'data/mgs-dr-sla-alert-state.json'

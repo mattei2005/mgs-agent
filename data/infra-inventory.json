@@ -5296,6 +5296,32 @@
     {
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
+      "backup_or_restore_replayed": false,
+      "evidence": "/root/.hermes/shared/automation-continuity/evidence/d7a26e009ad5d3ae8013d682/checkpoint.json",
+      "id": "dr-current-sla-d7a26e009ad5d3ae8013d682",
+      "native_full_job_id": "f0222c3bfcf0",
+      "native_restore_job_id": "940e9827b1ac",
+      "native_schedule_changed": false,
+      "native_sla_job_id": "453bfdd275b0",
+      "next_native_full_slot_et": "2026-12-28T04:15:00-05:00",
+      "next_native_restore_slot_et": "2027-01-03T05:45:00-05:00",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/scripts/mgs_dr_sla_continuity.py",
+        "/root/mgs-agent/tests/test_dr_sla_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/stateful-dr-sla-alerts.md"
+      ],
+      "report_infra_channel_id": "1498132022634483894",
+      "report_infra_status": "pending_get",
+      "rollback": "/root/.hermes/shared/automation-continuity/evidence/d7a26e009ad5d3ae8013d682/rollback",
+      "source_alert_id": "1586866325739929702",
+      "status": "observer_validated_pending_staging_capacity_native_pass_and_sla_delivery",
+      "type": "read_only_current_dr_sla_observer",
+      "validation": "92 regression tests passed. Production alert, original authority, job contracts and retained full archive and ACK verified. Live owner was not touched; read-only canary waits for the native cycles, with no replay or replacement notice."
+    },
+    {
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
       "business_delivery_message_id": "1572646146399273201",
       "cron_changes": 0,
       "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261118T0802/recovery-closure-checkpoint.json",
@@ -90158,8 +90184,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
-      "size_bytes": 86189,
-      "modified_at": "2026-12-26T21:12:42-05:00"
+      "size_bytes": 86433,
+      "modified_at": "2026-12-27T17:09:56-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_autopush_continuity.py",
@@ -90203,8 +90229,8 @@
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_dr_sla_continuity.py",
-      "size_bytes": 16505,
-      "modified_at": "2026-12-23T05:13:40-05:00"
+      "size_bytes": 16789,
+      "modified_at": "2026-12-27T17:09:56-05:00"
     },
     {
       "path": "/root/mgs-agent/scripts/mgs_dtr_continuity.py",

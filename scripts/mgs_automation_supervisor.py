@@ -1006,7 +1006,7 @@ def reconcile_dr_sla(q, observations, original_message, get_notice, *, active=or
             dr_sla.KEY: 'Pendente: aguardar execução nativa do backup completo, recibo no Drive e aviso canônico de recuperação SLA. Não repetir o backup histórico.',
             dr_sla.COMBINED_KEY: 'Pendente: aguardar backup completo e teste isolado pelos jobs nativos, recibos no Drive e aviso canônico de recuperação SLA. Não repetir o backup de 21/12 nem substituir o teste de 20/12.',
             dr_sla.RESTORE_ONLY_KEY: 'Pendente: aguardar PASS do teste isolado no ciclo semanal nativo, GET do arquivo testado e do aviso canônico de recuperação SLA. A decisão sobre o teste histórico de 20/12 permanece separada.',
-            dr_sla.DEC27_KEY: 'Pendente: falta espaço para recuperar o SLA de backup e restauração. Verificar os próximos ciclos nativos, o PASS isolado, os recibos no Drive e o aviso canônico por GET. Não repetir os slots de 27/12 nem alterar os gates históricos.',
+            dr_sla.DEC27_KEY: 'Pendente: os slots de 27/12 falharam por falta de espaço. Verificar os ciclos nativos, o PASS isolado, os recibos no Drive e o aviso canônico por GET. Não repetir os slots históricos nem alterar seus gates.',
         }[key]
         q.defer(key,'verifying','waiting_native_dr_sla_recovery',now=now,delay=due-now,observation=text)
 
