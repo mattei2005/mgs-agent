@@ -11370,12 +11370,12 @@
     {
       "agent": "ares",
       "id": "ares-flat-1586814534511755275",
-      "next_step": "Continuar último batch de 2 e preservação faltante pelo mesmo executor; auditar e publicar saldo de 6 antes de fechar, sem repetir nada.",
+      "next_step": "Nenhuma ação de intake pendente; preservar recibos, auditoria e outboxes.",
       "objective": "Tratar e entregar 18 vídeos SHEIN US EN em NICOLAS - Exclusivos",
       "source": "discord:1516887105543077949/1586814534511755275",
-      "state": "request f4a407529a0099e5f3cc7314bd021ab1: 18 qa locais; 16 cópias tratadas em exclusivos com recibos, 12 originais com preservação permanente auditada (mapas verificados 1586823093374943395, 1586825996688953377 e 1586829095369703478), 4 originais no staging e 2 tratados ainda não entregues. fire canônico ativo.",
+      "state": "concluído: request f4a407529a0099e5f3cc7314bd021ab1, 18 fontes e 18 tratados únicos auditados, clean no destino exclusivos, 18 raw nativos preservados pelos mesmos ids, zero pendências. mapa integral entregue em 4 mensagens verificadas: 1586823093374943395, 1586825996688953377, 1586829095369703478 e 1586831814289260861. três ressalvas de cta, sem reedição nem campanha.",
       "thread_id": "1586814534511755275",
-      "updated_at": "2026-12-27T19:32:37+00:00"
+      "updated_at": "2026-12-27T19:43:32+00:00"
     },
     {
       "agent": "ares",
@@ -17041,5 +17041,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T19:32:37+00:00"
+  "updated_at": "2026-12-27T19:43:32+00:00"
 }
