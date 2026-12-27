@@ -1,0 +1,62 @@
+{
+  "mode": "probe_only",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "observed_at_et": "2026-12-27T01:28:03.917784-05:00",
+  "result": "existing_probe_worker_active_no_duplicate_probe_auth_unverified",
+  "authority": {
+    "human_author_id": "344196393512075265",
+    "origin_thread_id": "1563926766286803004",
+    "origin_messages_verified_by_discord_get": ["1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "recovery_message_verified_by_discord_get": "1569193434189668453",
+    "current_zeus_allowlist_verified": true,
+    "native_contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "active_sheet_id": 794137639
+  },
+  "ownership": {
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:556873",
+    "attempt": 88,
+    "worker_pid": 568023,
+    "worker_start_ticks": "286164827",
+    "worker_parent_and_start_verified": true,
+    "worker_command_matches_operation_and_mode": true,
+    "native_fire_claim_present": false,
+    "pc1_desktop_lease_present_at_sample": false,
+    "workbook_writer_lock_observed": false,
+    "delivery_id": null,
+    "consumer_resolver_schedule": "2-57/5 * * * *"
+  },
+  "transport": {
+    "sample_at_et": "2026-12-27T01:27:47-05:00",
+    "tailscale_backend": "Running",
+    "vps_online": true,
+    "pc1_peer_online": true,
+    "pc1_last_handshake_et": "2026-12-27T01:23:41.937217105-05:00",
+    "approved_accounts_surface_inspected_by_observer": false,
+    "auth_ready_proven": false,
+    "fresh_challenge_observed": null
+  },
+  "reconciliation": {
+    "checkpoint": "checkpoint-partial.json",
+    "checkpoint_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt": "financial-validation-partial.json",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_h_count": 39,
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_d_event_count": 6,
+    "pending_sets_match_original_receipt_and_are_within_active_scope": true,
+    "successor_checkpoint": "../cron-20261226T2102/checkpoint-partial.json",
+    "successor_checkpoint_still_has_all_original_pending_h_ids_and_d_events": true,
+    "partial_notice_verified_by_discord_get": "1586098040861630604",
+    "final_delivery_validated": false,
+    "remaining_after_auth_probe": ["Outstanding balance", "Paid card events", "final Meta GET reconciliation", "workbook verification", "canonical delivery and independent GET"]
+  },
+  "next": "O worker já admitido pelo supervisor é o único a poder inspecionar a aba Accounts no Chrome autorizado nesta tentativa, sem cliques, teclado ou navegação. Preservar o gate anterior até prova direta; não pedir nova autenticação sem desafio atual comprovado.",
+  "business_or_queue_writes_by_observer": false,
+  "checkpoint_changed_by_observer": false
+}

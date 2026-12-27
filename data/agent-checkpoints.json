@@ -12730,12 +12730,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1586625293748281425",
-      "next_step": "Retomar apenas o saldo do mesmo request pela lane canônica. Reler claims, recibos e auditorias antes de mutar; reutilizar plan.json e QA em data/ares/creative-ops/intakes/1586625293748281425. No fechamento, reconciliar outbox publicada, auditar toda a cobertura e publicar apenas saldo na thread de origem.",
-      "objective": "18 vídeos SHEIN_US_EN 1–18 para NICOLAS - Exclusivos",
-      "source": "discord:1586625293748281425:1586630771139944560",
-      "state": "registro bc68993aeaa2e6717967bb2de6e91891. 4 fontes (1, 3, 7 e 8) permanentemente auditadas na pasta exclusiva, raw nativo preservado por mesmo id e mapa parcial publicado com readback no discord mensagem 1586630771139944560. saldo humano 14. execução canônica ativa; nenhum writer paralelo.",
+      "next_step": "Acompanhar read-only enquanto o fire estiver vivo; retomar imediatamente ao liberar, se faltar mídia, só o mesmo request e pelos IDs congelados. Auditar original nativo, RAW e clean no estoque. Reconciliar as duas outboxes e publicar só o saldo restante; não fazer novo registro.",
+      "objective": "Entregar todos os 18 vídeos SHEIN_US_EN 1–18 na pasta NICOLAS - Exclusivos",
+      "source": "discord:1586625293748281425:1586633308622819472",
+      "state": "continuação confirmada pelo mesmo gestor em 1586633308622819472. mesmo registro bc68993aeaa2e6717967bb2de6e91891: 8 permanentes auditados e mapas já publicados com readback (1586630771139944560, 1586633692623675422). saldo 10; terceiro batch 754e4b82ee01e571b8e00835134c660d com claim do executor canônico ativo.",
       "thread_id": "1586625293748281425",
-      "updated_at": "2026-12-27T06:24:44+00:00"
+      "updated_at": "2026-12-27T06:36:09+00:00"
     },
     {
       "agent": "ares",
@@ -16951,5 +16951,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:24:44+00:00"
+  "updated_at": "2026-12-27T06:36:09+00:00"
 }
