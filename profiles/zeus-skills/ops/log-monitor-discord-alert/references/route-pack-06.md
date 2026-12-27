@@ -82,6 +82,12 @@ curl -s -X POST "$WEBHOOK_URL" \
 
 **3 monitors corrigidos (02/05/2026):** monitor-tool-loops, monitor-anthropic-cost, monitor-service-restarts.
 
+### Functional endpoint probes and independent alerts
+
+1. Resolve the exact business endpoint and its safe application response before changing the monitor. Use a bounded request that cannot create a lead, send a message or follow a tracked link; match status **and** the expected JSON field or `Location`. A healthy homepage or an arbitrary HTTP status does not prove the transaction path. On failure, repeat the same probe once with short backoff; if confirmed, compare the exact public and origin routes without changing protections.
+2. Reuse the existing runner and lock if the added check fits the measured cadence. Inspect the alert target independently of the panel: Discord `GET /channels/{id}` exposes `thread_metadata.archived` and `locked`; GET of an old message can still succeed when updates cannot. Use the authorized active alert lane and its own state/outbox. Publish this check's transitions before the unrelated panel write; do not reopen or replace an archived thread just to unblock the check.
+3. Test healthy silence, wrong response body, repeat suppression, failure/recovery delivery and exact message readback with isolated state and a mock transport. Let the real scheduled cycle run; confirm fresh per-check observations and an empty healthy outbox. Report the scheduled probe and alert transport validation separately; do not force a production failure or post a fake incident to prove the monitor.
+
 ### 3. Logrotate — Nunca deixar logs crescer sem controle
 
 Sem rotação, logs de crons `*/5` ou `*/15` crescem 100-200 linhas/hora. `monitor-service-restarts.log` atingiu 4.2 MB em semanas.
