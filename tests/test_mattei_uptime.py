@@ -60,6 +60,18 @@ class Tests(unittest.TestCase):
         self.assertIn(label,m.event_payload(m.events_for(state,obs))['embeds'][0]['description'])
         state['announced'][key]='access_restricted';self.assertEqual(m.events_for(state,obs),[])
         self.assertEqual(len(m.events_for(state,{key:{'status':'ok'}})),1)
+    def test_eggbev_sms_alert_and_recovery_have_independent_receipts(self):
+        with tempfile.TemporaryDirectory(dir='/root/.hermes/profiles/zeus/cache/scratch') as temp:
+            path=pathlib.Path(temp)/'endpoint-monitor.json'; discord=MockDiscord();discord.channel=m.EGGBEV_SMS_ALERT_CHANNEL
+            keys=['flow:'+label for label in m.EGGBEV_SMS_PROBES]; obs={k:{'status':'ok','http':303,'seconds':0.2} for k in keys}
+            m.publish_eggbev_sms(obs,path,discord);self.assertEqual(discord.posts,0)
+            broken=copy.deepcopy(obs);broken[keys[0]].update(status='access_restricted',http=403)
+            m.publish_eggbev_sms(broken,path,discord);m.publish_eggbev_sms(broken,path,discord)
+            self.assertEqual(discord.posts,1);self.assertEqual(discord.get('1')['embeds'][0]['title'],'Eggbev SMS — alteração de disponibilidade')
+            m.publish_eggbev_sms(obs,path,discord);stored=json.loads(path.read_text())
+            self.assertEqual(discord.posts,2);self.assertEqual(discord.get('2')['mentions'],[])
+            self.assertEqual(discord.get('2')['embeds'][0]['title'],'Eggbev SMS — recuperação')
+            self.assertEqual(stored['outbox'],[]);self.assertEqual(len(stored['receipts']),2)
     def test_dedupe_and_recovery(self):
         s={'announced':{'site:eggbev.com':'timeout'}}
         self.assertEqual(m.events_for(s,{'site:eggbev.com':{'status':'timeout'}}),[])

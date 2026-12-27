@@ -7,6 +7,8 @@ from zoneinfo import ZoneInfo
 BASE=Path('/root/mgs-agent')
 CONFIG=BASE/'data/mattei-uptime-config.json'
 STATE=BASE/'data/mattei-uptime-state.json'
+EGGBEV_SMS_STATE=Path('/root/.hermes/profiles/zeus/state/eggbev-quiz-sms/endpoint-monitor.json')
+EGGBEV_SMS_ALERT_CHANNEL='1498132022634483894'
 spec=importlib.util.spec_from_file_location('runcloud_transport',BASE/'scripts/monitor-runcloud.py')
 assert spec is not None and spec.loader is not None
 transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
@@ -199,7 +201,19 @@ def event_payload(events):
     recovered=all(e['status']=='ok' for e in events)
     body='\n'.join(lines)+'\n\n'+('Recuperação observada pela mesma sonda externa.' if recovered else 'Repetição da leitura concluída. Restrição/challenge não comprova queda. TCP inalcançável não comprova máquina desligada. Sem mudanças nos sites ou reinícios. Próximo passo: Zeus investigar a camada indicada; qualquer ajuste crítico depende da confirmação de Rodolfo.')
     assert len(body)<4096
-    return {'embeds':[{'title':'Mattei — recuperação' if recovered else 'Mattei — alteração de disponibilidade','description':body,'color':3066993 if recovered else 15158332}]}
+    service='Eggbev SMS' if all(e['key'].startswith('flow:') for e in events) else 'Mattei'
+    return {'embeds':[{'title':service+(' — recuperação' if recovered else ' — alteração de disponibilidade'),'description':body,'color':3066993 if recovered else 15158332}]}
+
+def publish_eggbev_sms(observations,path,discord):
+    assert set(observations)=={'flow:'+k for k in EGGBEV_SMS_PROBES}
+    state=json.loads(path.read_text()) if path.exists() else {'announced':{},'outbox':[]}
+    state.update(last_check=datetime.datetime.now(datetime.timezone.utc).isoformat(),observations=observations)
+    reconcile_queued(state,observations);save(path,state)
+    deliver(state,path,discord)
+    events=events_for(state,observations)
+    if events:
+        enqueue(state,event_payload(events),'eggbev_sms_events');state['outbox'][-1]['events']=events
+        save(path,state);deliver(state,path,discord)
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--dry-run',action='store_true');ap.add_argument('--config',type=Path,default=CONFIG);ap.add_argument('--state',type=Path,default=STATE);args=ap.parse_args()
@@ -208,14 +222,19 @@ def main():
     assert all(d in allowed for s in cfg['servers'] for d in s['domains']),'scope_changed_fail_closed'
     obs=collect(cfg);stamp=datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%d/%m/%Y %H:%M %Z')
     state=json.loads(args.state.read_text()) if args.state.exists() else {'announced':{},'outbox':[]}
-    events=events_for(state,obs);summary={'checked_at':stamp,'sites':len([k for k in obs if k.startswith('site:')]),'servers':3,'states':{status:sum(v['status']==status for v in obs.values()) for status in sorted(set(v['status'] for v in obs.values()))},'events':len(events)}
+    flow={k:v for k,v in obs.items() if k.startswith('flow:')}; legacy={k:v for k,v in obs.items() if k not in flow}
+    events=events_for(state,legacy);summary={'checked_at':stamp,'sites':len([k for k in obs if k.startswith('site:')]),'servers':3,'states':{status:sum(v['status']==status for v in obs.values()) for status in sorted(set(v['status'] for v in obs.values()))},'events':len(events)}
     if cfg.get('eggbev_sms_checks') is True:summary['flow_checks']=len(EGGBEV_SMS_PROBES)
     if args.dry_run:print(json.dumps({'mode':'dry-run',**summary,'observations':obs},ensure_ascii=False));return 0
-    transport.load_env('/root/.hermes/profiles/zeus/.env');discord=transport.Discord(os.environ['DISCORD_BOT_TOKEN'],cfg['channel_id'])
+    transport.load_env('/root/.hermes/profiles/zeus/.env'); token=os.environ['DISCORD_BOT_TOKEN']
+    if flow:
+        # Publish flow alerts independently: the legacy panel's thread can be archived.
+        publish_eggbev_sms(flow,EGGBEV_SMS_STATE,transport.Discord(token,EGGBEV_SMS_ALERT_CHANNEL))
+    discord=transport.Discord(token,cfg['channel_id'])
     # Reconcile accepted POSTs before enqueuing new events; never replay ambiguous writes.
-    reconcile_queued(state,obs);save(args.state,state)
+    reconcile_queued(state,legacy);save(args.state,state)
     deliver(state,args.state,discord)
-    events=events_for(state,obs)
+    events=events_for(state,legacy)
     state.update(last_check=datetime.datetime.now(datetime.timezone.utc).isoformat(),observations=obs,summary=summary);save(args.state,state)
     payload=panel(cfg,obs,stamp)
     if state.get('panel_id'):
