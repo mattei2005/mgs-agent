@@ -335,6 +335,10 @@ DEC26_MORNING_PC1_SLOT='2026-12-26T08:02:00-05:00'
 DEC26_MORNING_PC1_READBACK='pc1-offline-reconciliation-20261226T0802.json'
 DEC26_MORNING_RECONCILED_SUCCESSOR='2026-12-26T14:02:00-05:00'
 DEC26_MORNING_SUCCESSOR_READBACK='pc1-offline-reconciliation-after-20261226T1402.json'
+DEC26_MORNING_SUCCESSORS={
+    DEC26_MORNING_RECONCILED_SUCCESSOR:('1402',DEC26_MORNING_SUCCESSOR_READBACK,'1586460213672804392'),
+    '2026-12-26T21:02:00-05:00':('2102','pc1-offline-reconciliation-after-20261226T2102.json','1586565852260466781'),
+}
 # Match the endpoint used by mgs-pc1-cua-driver-ssh.sh, not a hostname alias.
 DEC25_PC1_PEER='100.85.69.58'
 
@@ -421,8 +425,8 @@ def dec25_pc1_transport_only(row,mode,source,base):
             and pc1_peer_explicitly_offline())
 
 
-def dec26_morning_successor_inputs(run):
-    successor=run.parent/'cron-20261226T1402'
+def dec26_morning_successor_inputs(run,stamp='1402'):
+    successor=run.parent/f'cron-20261226T{stamp}'
     files={
         'successor_checkpoint':successor/'checkpoint-partial.json',
         'successor_partial_receipt':successor/'financial-validation-partial.json',
@@ -433,7 +437,7 @@ def dec26_morning_successor_inputs(run):
     }
     log=json.loads(files['successor_regroup_log'].read_text())
     regroup=Path(log['run_dir'])
-    if (regroup.parent!=run.parent or not re.fullmatch(r'regroup-20261226T140[0-9]{9}',regroup.name)
+    if (regroup.parent!=run.parent or not re.fullmatch(r'regroup-20261226T'+re.escape(stamp[:3])+r'[0-9]{9}',regroup.name)
             or log['status']!='regroup_validated' or any(log[k] for k in ('changes','meta_writes','payments_executed'))):
         raise ValueError('Unreconciled successor regroup provenance')
     files['successor_regroup_receipt']=regroup/'receipt.json'
@@ -461,10 +465,10 @@ def dec26_morning_pc1_transport_only(row,mode,source,base):
         slot=job['last_dispatch']['scheduled_at']
         if (not job.get('enabled') or job.get('state')!='scheduled' or job.get('fire_claim')
                 or native_contract_hash(job)!=DEC25_PC1_HASH
-                or slot not in (DEC26_MORNING_PC1_SLOT,DEC26_MORNING_RECONCILED_SUCCESSOR)):return False
-        successor=slot==DEC26_MORNING_RECONCILED_SUCCESSOR
+                or (slot!=DEC26_MORNING_PC1_SLOT and slot not in DEC26_MORNING_SUCCESSORS)):return False
+        successor=DEC26_MORNING_SUCCESSORS.get(slot)
         if successor and job.get('last_status')!='ok':return False
-        receipt=DEC26_MORNING_SUCCESSOR_READBACK if successor else DEC26_MORNING_PC1_READBACK
+        receipt=successor[1] if successor else DEC26_MORNING_PC1_READBACK
         readback=json.loads((root/receipt).read_text())
         worker=json.loads((root/'worker.json').read_text())
         if (worker['state'],worker['returncode'])!=('finished',0) or not worker['start_ticks']:return False
@@ -487,12 +491,13 @@ def dec26_morning_pc1_transport_only(row,mode,source,base):
                       'pc1-pay-now-ledger.json','pc1-card-ledger.json')})
         if readback['sha256']!={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()}:return False
         if successor:
+            stamp,_,notice=successor
             if (readback['authority_message_id']!=source['authority_message_id']
                     or readback['checkpoint']!=str(checkpoint)
                     or readback['original_partial_matches_successor_baseline'] is not True
                     or readback['live_matches_successor_partial'] is not True
-                    or readback['successor_partial_delivery_id']!='1586460213672804392'):return False
-            later,inputs,regroup=dec26_morning_successor_inputs(run)
+                    or readback['successor_partial_delivery_id']!=notice):return False
+            later,inputs,regroup=dec26_morning_successor_inputs(run,stamp)
             if any((later/name).exists() for name in ('financial-validation.json','recovery-final-workbook.json')):return False
             hashes={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in inputs.items()}
             if readback['successor_sha256']!=hashes:return False
@@ -500,7 +505,33 @@ def dec26_morning_pc1_transport_only(row,mode,source,base):
             # alter the contract scope or invalidate the original checkpoint/ledgers.
             name='digital-trust-workbook-contract.json'
             old=json.loads((root/DEC26_MORNING_PC1_READBACK).read_text())
-            if old['sha256']!={**readback['sha256'],name:hashes['successor_contract_before']}:return False
+            prior_sha=old['sha256']
+            if stamp=='2102':
+                first_stamp,first_receipt,first_notice=DEC26_MORNING_SUCCESSORS[DEC26_MORNING_RECONCILED_SUCCESSOR]
+                first_path=root/first_receipt
+                first_bytes=first_path.read_bytes()
+                first=json.loads(first_bytes)
+                first_run,first_files,first_regroup=dec26_morning_successor_inputs(run,first_stamp)
+                first_hashes={k:hashlib.sha256(p.read_bytes()).hexdigest() for k,p in first_files.items()}
+                if (readback['first_successor_proof_sha256']!=hashlib.sha256(first_bytes).hexdigest()
+                        or readback['first_successor_partial_delivery_id']!=first_notice
+                        or readback['first_successor_partial_matches_latest_baseline'] is not True
+                        or (first['operation_key'],first['source_key'],first['contract_hash'],first['successor_partial_delivery_id'])!=
+                        (row['key'],row['source_key'],source['contract_hash'],first_notice)
+                        or first['final_delivery_present'] is not False
+                        or first['live_matches_successor_partial'] is not True
+                        or first['original_partial_matches_successor_baseline'] is not True
+                        or first['frozen_gids']!=readback['frozen_gids']
+                        or first['successor_sha256']!=first_hashes
+                        or first_hashes['successor_baseline']!=readback['sha256']['partial_workbook']
+                        or hashes['successor_baseline']!=first_hashes['successor_partial_workbook']
+                        or any((first_run/n).exists() for n in ('financial-validation.json','recovery-final-workbook.json'))):return False
+                if prior_sha!={**first['sha256'],name:first_hashes['successor_contract_before']}:return False
+                if json.loads(inputs['successor_contract_before'].read_text())!={
+                        **json.loads(first_files['successor_contract_before'].read_text()),
+                        'last_regroup_report':str(first_regroup)}:return False
+                prior_sha=first['sha256']
+            if prior_sha!={**readback['sha256'],name:hashes['successor_contract_before']}:return False
             previous=json.loads(inputs['successor_contract_before'].read_text())
             current=json.loads(files[name].read_text())
             if current!={**previous,'last_regroup_report':str(regroup)}:return False

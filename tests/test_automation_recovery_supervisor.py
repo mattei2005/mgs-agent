@@ -327,6 +327,55 @@ class SupervisorTests(unittest.TestCase):
             for path in inputs.values():
                 raw=path.read_bytes();path.write_bytes(raw+b' ');self.assertFalse(gate());path.write_bytes(raw)
             (later/'financial-validation.json').write_text('{}');self.assertFalse(gate())
+            (later/'financial-validation.json').rename(later/'fixture-final-marker')
+
+            # A second later partial must chain through the first; it does not
+            # discharge H/D or substitute its notice for the original report.
+            latest_slot='2026-12-26T21:02:00-05:00'
+            latest=run.parent/'cron-20261226T2102';latest.mkdir()
+            latest_regroup=run.parent/'regroup-20261226T210401687855';latest_regroup.mkdir()
+            latest_job={**later_job,'last_dispatch':{'scheduled_at':latest_slot},'last_run_at':'latest-finished-run'}
+            jobs.write_text(json.dumps({'jobs':[latest_job]}))
+            first_baseline=inputs['successor_baseline']
+            first_baseline.write_bytes(files['partial_workbook'].read_bytes())
+            newer['successor_sha256']['successor_baseline']=hashlib.sha256(first_baseline.read_bytes()).hexdigest()
+            successor_receipt.write_text(json.dumps(newer))
+            (latest/'contract-before.json').write_bytes(files[contract].read_bytes())
+            files[contract].write_text(json.dumps({**before,'last_regroup_report':str(latest_regroup)}))
+            latest_log=json.dumps(dict(run_dir=str(latest_regroup),status='regroup_validated',changes=[],meta_writes=0,payments_executed=0))
+            (latest/'regroup_funding.log').write_text(latest_log);(latest_regroup/'receipt.json').write_text(latest_log)
+            for name in ('checkpoint-partial.json','financial-validation-partial.json','workbook-partial-readback.json'):
+                (latest/name).write_text('latest '+name)
+            (latest/'workbook-before.json').write_bytes(inputs['successor_partial_workbook'].read_bytes())
+            _,latest_inputs,_=m.dec26_morning_successor_inputs(run,'2102')
+            latest_receipt=root/'pc1-offline-reconciliation-after-20261226T2102.json'
+            self.assertFalse(gate())
+            last=dict(newer,last_dispatch=latest_job['last_dispatch'],last_run_at=latest_job['last_run_at'],
+                      first_successor_partial_matches_latest_baseline=True,
+                      first_successor_partial_delivery_id=newer['successor_partial_delivery_id'],
+                      first_successor_proof_sha256=hashlib.sha256(successor_receipt.read_bytes()).hexdigest(),
+                      successor_partial_delivery_id='1586565852260466781',
+                      sha256={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in files.items()},
+                      successor_sha256={n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in latest_inputs.items()})
+            latest_receipt.write_text(json.dumps(last))
+            self.assertTrue(gate())
+            self.assertEqual(m.drive(q,{},lambda r,mode:m.run_worker(r,mode,base=base),lambda:False,lambda _:False,
+                                    lambda *_:self.fail('notified'),now=800,max_jobs=1),1)
+            wait=q.get(row['key']);self.assertEqual((wait['state'],wait['due'],wait['failures'],wait['delivery_id']),('waiting_resource',1100,0,None))
+            spawn.assert_not_called()
+            offline.return_value=False
+            self.assertFalse(gate())
+            offline.return_value=True
+            for field,value in (('first_successor_proof_sha256','wrong'),('first_successor_partial_delivery_id','1586565852260466781'),
+                                ('first_successor_partial_matches_latest_baseline',False),('final_delivery_present',True)):
+                latest_receipt.write_text(json.dumps({**last,field:value}));self.assertFalse(gate())
+            baseline=latest_inputs['successor_baseline'];original=baseline.read_bytes()
+            baseline.write_bytes(original+b'drift')
+            latest_receipt.write_text(json.dumps({**last,'successor_sha256':{**last['successor_sha256'],
+                                                   'successor_baseline':hashlib.sha256(baseline.read_bytes()).hexdigest()}}))
+            self.assertFalse(gate())
+            baseline.write_bytes(original);latest_receipt.write_text(json.dumps(last))
+            self.assertTrue(gate())
 
     def test_worker_cleanup_rejects_reserved_or_coercible_process_ids(self):
         class CoerciblePID:
