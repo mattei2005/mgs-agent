@@ -13,6 +13,45 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec25_morning_requires_exact_checkpoint_and_dedupes_by_slot(self):
+        key = m.DEC25_MORNING_KEY
+        source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]
+        meta = {'kind':'native','profile':'zeus','job_id':m.JOB,'thread_id':m.THREAD,
+                'origin_thread_id':m.THREAD,'contract_hash':digest,'scheduled_at':slot,
+                'authority_message_id':'1579207862499155989',
+                'checkpoint':str(m.BASE/m.DEC25_MORNING_NATIVE_RUN/'checkpoint-partial.json')}
+        self.assertIn(key, m.SEPARATE_FINANCE_DELIVERY)
+        self.assertTrue(m.active_source_matches(key, source, meta))
+        for wrong in ({'scheduled_at':m.ACTIVE_OCCURRENCES[m.DEC25_AFTERNOON_KEY][2]},
+                      {'checkpoint':str(m.BASE/m.DEC25_AFTERNOON_NATIVE_RUN/'checkpoint-partial.json')},
+                      {'authority_message_id':'1575022093777637377'}):
+            self.assertFalse(m.active_source_matches(key, source, meta | wrong))
+        job = {'id':m.JOB,'enabled':True,'state':'scheduled','last_status':'ok',
+               'origin':{'user_id':'344196393512075265','thread_id':m.THREAD},
+               'last_dispatch':{'scheduled_at':m.DEC26_MORNING_SUCCESSOR}}
+        with patch.object(m, 'native_contract_hash', return_value=digest):
+            self.assertTrue(m.scope(job, key=key))
+            self.assertFalse(m.scope(job | {'fire_claim':{'by':'native'}}, key=key))
+            self.assertFalse(m.scope(job | {'enabled':False}, key=key))
+        notice = {'id':mid,'channel_id':m.THREAD,'author':{'id':'1496296175014252634'},
+                  'content':f'(job_id: {m.JOB})\n**Atualização parcial:** como o PC1 está inacessível, a conferência ficou na fila.'}
+        text = 'Atualização de 25/12 às 08h02 recuperada e conferida na aba Contas com saldo.'
+        own = notice | {'id':'101','content':text}
+        neighbors = [notice | {'id':'102','content':text.replace('08h02','14h02')},
+                     notice | {'id':'103','content':text.replace('25/12','26/12')}]
+
+        def reconcile(messages, original=notice):
+            return m.reconcile_evening_delivery({'content':text}, key=key,
+                get=lambda _,url: original if url.endswith('/'+mid) else messages)
+
+        self.assertIsNone(reconcile(neighbors))
+        self.assertEqual(reconcile(neighbors + [own]), '101')
+        for messages, original in (([own, own | {'id':'104'}], notice),
+                                   ([own | {'content':text+' divergente'}], notice),
+                                   ([], notice | {'content':f'(job_id: {m.JOB})\nAutentique a Meta'})):
+            with self.assertRaises(ValueError):
+                reconcile(messages, original)
+
     def test_dec25_afternoon_dedupes_against_its_own_offline_notice_only(self):
         key = m.DEC25_AFTERNOON_KEY
         source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]

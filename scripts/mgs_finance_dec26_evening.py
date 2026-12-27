@@ -152,7 +152,7 @@ def verify_prior_slot(base, contract, book, *, key):
     api = load(api_path)
     assert (str(api_path),sha(api_path),api['operation_key'],api['source_key']) == (evidence['final_api'],evidence['final_api_sha256'],key,source)
     assert api['actor_verified'] and not api['unmatched_events'] and not api['meta_writes']
-    if key == f.DEC25_AFTERNOON_KEY:
+    if key in (f.DEC25_MORNING_KEY, f.DEC25_AFTERNOON_KEY):
         assert (api['original_cutoff'],api['original_plan_sha256']) == (plan['collected_at'],sha(plan_path))
     ids = {d['account_id'] for d in cp['pending_d_events']}
     assert ids == set(evidence['D_original_events_verified']) == set(api['sources']) == set(api['resolved']) <= set(successor['D_original_events_reconciled'])
