@@ -11370,12 +11370,12 @@
     {
       "agent": "ares",
       "id": "ares-flat-1586814534511755275",
-      "next_step": "Verificar estabilidade, bytes, proveniência, conciliação, QA e executar o mesmo fluxo canônico.",
+      "next_step": "Reusar execution intake-1586814534511755275 e plano/QA por ID (FREE_E_BIKE/PV); stage via mesmo claim e complete. Foreground só leitura enquanto o fire ativo; depois auditar preservação e Exclusivos e publicar mapa verificado na origem.",
       "objective": "Tratar e entregar 18 vídeos SHEIN US EN em NICOLAS - Exclusivos",
       "source": "discord:1516887105543077949/1586814534511755275",
-      "state": "pedido humano autenticado no canal pai; 18 candidatos 1.mp4 a 18.mp4 distintos do restante da entrada; destino canônico resolvido; sem write de mídia.",
+      "state": "request f4a407529a0099e5f3cc7314bd021ab1, primeiro batch 5350c0bc8efdc3296e02c6e9f3a462e9 claimed, staging_isolation=true. foreground cedeu ao fire canônico ao reler o lease; nenhum write de mídia encontrado. 18 qa/clean preservados e plano congelado.",
       "thread_id": "1586814534511755275",
-      "updated_at": "2026-12-27T18:35:35+00:00"
+      "updated_at": "2026-12-27T18:43:17+00:00"
     },
     {
       "agent": "ares",
@@ -17031,5 +17031,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:35:35+00:00"
+  "updated_at": "2026-12-27T18:43:18+00:00"
 }
