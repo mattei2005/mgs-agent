@@ -1,0 +1,218 @@
+{
+  "observed_at_et": "2026-12-26T22:55:22.664646-05:00",
+  "authority": {
+    "whitelisted": true,
+    "origin_matches": true,
+    "author_id": "344196393512075265",
+    "authority_message_id": "1579207862499155989",
+    "contract_scope_matches": true,
+    "schedule": "2 8,14,21 * * *",
+    "enabled": true,
+    "job_state": "scheduled",
+    "last_status": "ok",
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "hash_matches": true,
+    "sheet_id": 794137639,
+    "scope_mode": "active_tab_only",
+    "balance_views_enabled": false,
+    "payments_authorized": false,
+    "discord_get": {
+      "scope": {
+        "http": 200,
+        "exact_target": true,
+        "author_id": "344196393512075265",
+        "is_bot": false,
+        "expected_human": true,
+        "has_text": true,
+        "keywords": {
+          "yolokfx": false,
+          "zero": true,
+          "conta": true,
+          "saldo": true
+        }
+      },
+      "recurrence": {
+        "http": 200,
+        "exact_target": true,
+        "author_id": "344196393512075265",
+        "is_bot": false,
+        "expected_human": true,
+        "has_text": true,
+        "keywords": {
+          "planilha": true,
+          "dia": true,
+          "vezes": false,
+          "08": false,
+          "21": false
+        }
+      },
+      "active_only": {
+        "http": 200,
+        "exact_target": true,
+        "author_id": "344196393512075265",
+        "is_bot": false,
+        "expected_human": true,
+        "has_text": true,
+        "keywords": {
+          "saldo": true,
+          "aba": true,
+          "atualiza": true
+        }
+      },
+      "recovery": {
+        "http": 200,
+        "exact_target": true,
+        "author_id": "344196393512075265",
+        "is_bot": false,
+        "expected_human": true,
+        "has_text": true,
+        "keywords": {
+          "aprov": false,
+          "pod": true,
+          "faz": false,
+          "sim": false
+        }
+      },
+      "partial": {
+        "http": 200,
+        "exact_target": true,
+        "author_id": "1496296175014252634",
+        "is_bot": true,
+        "expected_human": false,
+        "has_text": true,
+        "keywords": {
+          "parcial": true,
+          "21h02": false,
+          "21:02": false,
+          "24/12": false,
+          "pc1": true,
+          "pendente": true
+        }
+      }
+    }
+  },
+  "ownership": {
+    "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+    "source_matches": true,
+    "operation_key": "1466d3beca1a2c48859c324c",
+    "attempt": 181,
+    "state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:388594",
+    "owner_process_exists": true,
+    "dispatcher_lock_matches_owner": true,
+    "heartbeat": {
+      "at": 1798343592.1838024,
+      "phase": "dispatching",
+      "pid": 388594
+    },
+    "native_fire_claim_present": false,
+    "finance_writer_flock_observed": false,
+    "pc1_lease_file_present": false,
+    "pc1_lease_expires_at": null,
+    "final_delivery_id": null
+  },
+  "pc1": {
+    "peer_host": "PC1",
+    "peer_online": false,
+    "peer_active": false,
+    "last_seen_utc": "2026-12-24T20:24:16.1Z",
+    "second_overlay_readback": {
+      "backend": "Running",
+      "local_online": true,
+      "target": [
+        {
+          "host": "PC1",
+          "online": false,
+          "active": false,
+          "last_seen_utc": "2026-12-24T20:24:16.1Z"
+        }
+      ]
+    },
+    "ssh_attempted": false,
+    "accounts_surface_observed": false,
+    "authentication_readiness": "unverified",
+    "current_auth_challenge_observed": null
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "initial_refresh_partial_validated": true,
+    "pending_h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "pending_d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "pending_sets_match_original_validation_and_scope": true,
+    "same_pending_in_latest_slot": true,
+    "prior_partial_workbook_readback_exists": true,
+    "newer_checkpoint_sha256": "7ceca290bcb5b8970b1ba7a48c7e7a66fd2ec25c183df92f6953fa10ea9b1b87",
+    "pending_h_count": 39,
+    "pending_d_event_count": 1,
+    "partial_discord_message_id": "1585841798918447315",
+    "partial_discord_readback_exact": true,
+    "fresh_workbook_get_this_probe": false,
+    "remaining": [
+      "pc1_read_only_auth_probe",
+      "pc1_outstanding_balance",
+      "pc1_card_event",
+      "final_api_reconciliation",
+      "final_sheet_readback",
+      "canonical_delivery_and_exact_discord_get"
+    ]
+  },
+  "mode": "probe_only",
+  "result": "pending_pc1_offline_auth_unverified",
+  "mutations": {
+    "queue": false,
+    "checkpoint": false,
+    "workbook": false,
+    "discord_post": false,
+    "browser_input": false,
+    "pc1_lease": false
+  },
+  "next_step": "Aguardar PC1 online e livre. O supervisor existente preserva o gate. Na ocorrência exata, validar sem input a aba Accounts já aberta no Chrome aprovado; somente uma prova positiva admite o próximo retry autorizado."
+}
