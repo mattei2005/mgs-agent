@@ -1,0 +1,62 @@
+{
+  "operation_key": "d1ffafa6df48748dfe3feee7",
+  "source_key": "native:zeus:2ee720363d7d:20261226T2102",
+  "mode": "resume_safe",
+  "scheduled_at": "2026-12-26T21:02:00-05:00",
+  "status": "waiting_resource_pc1_transport",
+  "authority": {
+    "rodolfo_message_get_verified": ["1569193434189668453", "1563960345826037821", "1575022093777637377", "1579207862499155989"],
+    "native_contract_hash_match": true,
+    "active_sheet_id": 794137639,
+    "native_fire_claim_present": false
+  },
+  "ownership": {
+    "observed_at": "2026-12-26T22:06:40-05:00",
+    "queue_state": "running",
+    "owner": "supervisor:350690",
+    "attempt": 5,
+    "dispatcher_lock_held_by_owner": true,
+    "worker_pid_and_start_verified": true,
+    "next_retry_owned_by_existing_supervisor": true
+  },
+  "transport": {
+    "observed_at": "2026-12-26T22:06:40-05:00",
+    "tailscale_backend_running": true,
+    "vps_online": true,
+    "pc1_online": false,
+    "pc1_last_seen": "2026-12-24T20:24:16.1Z",
+    "chrome_captured": false,
+    "auth_state": "not_observed_transport_unavailable"
+  },
+  "workbook": {
+    "observed_at": "2026-12-26T22:06:19.955727-05:00",
+    "canonical_sa_verified_drive_edit_and_sheets_get": true,
+    "job_dispatch_and_scope_stable": true,
+    "active_count": 56,
+    "active_ids_exact": true,
+    "active_authored_equals_partial": true,
+    "non_target_tabs_exact_against_prewrite": [271321738, 554305337, 1293802358],
+    "archived_count": 146,
+    "pending_h_delta": [],
+    "pending_d_delta": []
+  },
+  "delivery": {
+    "thread_id": "1563926766286803004",
+    "partial_notice_id": "1586565852260466781",
+    "partial_notice_exact_get_verified": true,
+    "later_messages_observed": 0,
+    "final_delivery_validated": false
+  },
+  "next": {
+    "exact_pending_ids_path": "checkpoint-partial.json",
+    "checkpoint_sha256": "7ceca290bcb5b8970b1ba7a48c7e7a66fd2ec25c183df92f6953fa10ea9b1b87",
+    "pending_h_count": 39,
+    "pending_d_count": 8,
+    "stage": "Revalidate the same PC1 Chrome when reachable under the existing claim, reconcile newer per-ID coverage, then recover only missing H/D, final API reconciliation, and workbook/delivery verification by the canonical runner."
+  },
+  "business_writes": 0,
+  "pc1_ui_inputs": 0,
+  "discord_writes": 0,
+  "queue_edits": 0,
+  "infrastructure_changes": 0
+}
