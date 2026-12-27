@@ -15822,12 +15822,12 @@
     {
       "agent": "ares",
       "id": "shein-1586768279635239036",
-      "next_step": "Conferir QA de todos os IDs, ativação e horário; depois cadastrar UTMs do readback terminal na Smart Bidding.",
-      "objective": "Concluir cinco cópias C245, dez vídeos, CTA Get Offer herdado, USD 60 por dia e COCAP USD 0.90",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1586768279635239036/state.json",
-      "state": "cinco campanhas e dez anúncios criados pausados pelo engine. get fresco confirmou dez posts novos e cta get offer; retomada canônica apenas de qa, pós-processamento e ativação, sem replay da criação.",
+      "next_step": "Nenhum saldo de criação, ativação ou cadastro. Preservar o estado; revisão ou ajustes somente mediante pedido específico.",
+      "objective": "Cinco cópias C245, dez vídeos, CTA Get Offer, USD 60/dia por campanha, COCAP USD 0.90",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1586768279635239036/closing-summary.json",
+      "state": "c444 a c448 habilitadas e conferidas; início 11h et preservado com ativação após 11h. dez vídeos conciliados, utms confirmadas na sb; um anúncio c444 reprovado sem motivo específico retornado e dois c448 em análise meta.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-27T15:57:43+00:00"
+      "updated_at": "2026-12-27T16:06:17+00:00"
     },
     {
       "agent": "ares",
@@ -16991,5 +16991,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:57:43+00:00"
+  "updated_at": "2026-12-27T16:06:17+00:00"
 }
