@@ -102,14 +102,14 @@ def verify(base, contract, book):
                        'snapshot_sha256':read['snapshot_sha256'],'evidence_sha256':{str(p):sha(p) for p in (auth_path,previous_path,read_path,bound_path,api_path,native/'checkpoint-partial.json')}}
 
 
-def verify_prior_slot(base, contract, book):
-    """Bind the 25 Dec pending events to the verified 26 Dec publication, without replay."""
+def verify_prior_slot(base, contract, book, *, key):
+    """Bind a pinned earlier slot to the verified 26 Dec publication, without replay."""
     import mgs_finance_continuity as f
     from zoneinfo import ZoneInfo
 
-    key = f.DEC25_EVENING_KEY
+    assert key in (f.DEC25_EVENING_KEY, f.DEC26_AFTERNOON_KEY)
     source, digest, slot, notice = f.ACTIVE_OCCURRENCES[key]
-    root, native = base / f.DEC25_EVENING_RUN, base / f.DEC25_EVENING_NATIVE_RUN
+    root, native = base / f.RECOVERIES[key][0], base / f.HISTORICAL_FINANCE[key][0]
     load, sha = f.load, f.sha
     evidence_path = root / 'same-slot-reconciliation.json'
     evidence = load(evidence_path)

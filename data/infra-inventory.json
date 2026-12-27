@@ -85674,6 +85674,34 @@
       "status": "finance_and_origin_delivery_get_verified",
       "type": "automation-continuity-adapter",
       "verified_tests": 65
+    },
+    {
+      "id": "meta-finance-dec25-2102-continuity-95c0fc0195c3eb8265be07d8",
+      "type": "automation-continuity-adapter",
+      "agent": "zeus",
+      "at": "2026-12-27T01:58:22.851763-05:00",
+      "continuity_key": "95c0fc0195c3eb8265be07d8",
+      "scheduled_at": "2026-12-25T21:02:00-05:00",
+      "source_thread_id": "1563926766286803004",
+      "authority_message_id": "1569193434189668453",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/recovery-financial-validation.json",
+      "evidence_sha256": "b48246a8aaf7ed2a9014474bca79762e977dbeb18e2d3d0675b276f10248db0a",
+      "delivery_message_id": "1586638680288657541",
+      "get_readback": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/independent-delivery-readback.json",
+      "final_checkpoint": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/final-checkpoint.json",
+      "paths_sha256": {
+        "/root/mgs-agent/scripts/mgs_finance_continuity.py": "111218d13b010b0ce914c07e9cdc376f56b12838d74cf790b4d598c4743b795f",
+        "/root/mgs-agent/scripts/mgs_finance_dec26_evening.py": "1ba8315a21b9ea2448b3de5ae58dba679c26cff78fd7d54207bfb0b91edcc57c",
+        "/root/mgs-agent/tests/test_finance_continuity_delivery.py": "8d59b39e8905e932b2a3d258ac3120af74103209a692c93926727da2d5650640",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py": "47742efc3bef2a3a3f9021233d2cf9ce2cd86d2b1900e5f4b423310741789028",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "ecf455796c83bae96cf8fdfb393e0b5cbf4830ef90fe49abf9abe2e0463f953d",
+        "/root/mgs-agent/profiles/zeus-skills/ops/meta-manual-payments-planning/references/recurring-refresh.md": "ecf455796c83bae96cf8fdfb393e0b5cbf4830ef90fe49abf9abe2e0463f953d"
+      },
+      "rollback_reference": "/root/.hermes/shared/automation-continuity/runs/95c0fc0195c3eb8265be07d8/adapter-rollback",
+      "status": "finance_and_origin_delivery_get_verified",
+      "verified_tests": 66,
+      "report_infra_state": "GET_VERIFIED",
+      "report_infra_message_id": "1586639367533895701"
     }
   ],
   "profile_skill_references": [

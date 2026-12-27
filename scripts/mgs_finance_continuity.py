@@ -103,6 +103,11 @@ DEC25_EVENING_KEY = '95c0fc0195c3eb8265be07d8'
 DEC25_EVENING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261225T2102')
 DEC25_EVENING_RUN = DEC22_QUEUE / 'runs' / DEC25_EVENING_KEY
 RECOVERIES[DEC25_EVENING_KEY] = (DEC25_EVENING_RUN, 'historical-final-workbook.json')
+DEC26_AFTERNOON_KEY = 'f827493fed9a9ee8c415fb58'
+DEC26_AFTERNOON_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261226T1402')
+DEC26_AFTERNOON_RUN = DEC22_QUEUE / 'runs' / DEC26_AFTERNOON_KEY
+RECOVERIES[DEC26_AFTERNOON_KEY] = (DEC26_AFTERNOON_RUN, 'historical-final-workbook.json')
+DEC26_SUCCESSOR_SCOPES = (DEC25_EVENING_KEY, DEC26_MORNING_KEY, DEC26_AFTERNOON_KEY, DEC26_EVENING_KEY)
 HISTORICAL_FINANCE = {
     DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
     DEC22_MORNING_KEY: (DEC22_MORNING_NATIVE_RUN, 'resume-safe-attempt99-'),
@@ -110,6 +115,7 @@ HISTORICAL_FINANCE = {
     DEC26_MORNING_KEY: (DEC26_MORNING_NATIVE_RUN, ''),
     DEC26_EVENING_KEY: (DEC26_EVENING_NATIVE_RUN, ''),
     DEC25_EVENING_KEY: (DEC25_EVENING_NATIVE_RUN, ''),
+    DEC26_AFTERNOON_KEY: (DEC26_AFTERNOON_NATIVE_RUN, ''),
 }
 SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE)
 ACTIVE_OCCURRENCES = {
@@ -124,6 +130,7 @@ ACTIVE_OCCURRENCES = {
     DEC26_MORNING_KEY: (SOURCE + ':20261226T0802', DEC22_HASH, '2026-12-26T08:02:00-05:00', '1586369599836786809'),
     DEC26_EVENING_KEY: (SOURCE + ':20261226T2102', DEC22_HASH, DEC26_MORNING_SUCCESSOR, '1586565852260466781'),
     DEC25_EVENING_KEY: (SOURCE + ':20261225T2102', DEC22_HASH, '2026-12-25T21:02:00-05:00', '1586203470069895179'),
+    DEC26_AFTERNOON_KEY: (SOURCE + ':20261226T1402', DEC22_HASH, '2026-12-26T14:02:00-05:00', '1586460213672804392'),
 }
 
 
@@ -228,7 +235,7 @@ def scope(job, *, key=KEY):
             and (key not in HISTORICAL_FINANCE or (
                 (job.get('origin') or {}).get('user_id'), (job.get('origin') or {}).get('thread_id'))
                 == ('344196393512075265', THREAD))
-            and (key not in (DEC25_EVENING_KEY, DEC26_MORNING_KEY, DEC26_EVENING_KEY) or (
+            and (key not in DEC26_SUCCESSOR_SCOPES or (
                 job.get('last_status') == 'ok'
                 and (job.get('last_dispatch') or {}).get('scheduled_at') == DEC26_MORNING_SUCCESSOR))
             and (key != DEC23_EVENING_KEY or (
@@ -243,8 +250,7 @@ def scope(job, *, key=KEY):
 
 def active_source_matches(key, source_key, source):
     expected_source, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
-    native_run = {DEC25_EVENING_KEY: DEC25_EVENING_NATIVE_RUN, DEC26_MORNING_KEY: DEC26_MORNING_NATIVE_RUN,
-                  DEC26_EVENING_KEY: DEC26_EVENING_NATIVE_RUN}.get(key)
+    native_run = HISTORICAL_FINANCE[key][0] if key in DEC26_SUCCESSOR_SCOPES else None
     return ((source_key, source.get('contract_hash'), source.get('scheduled_at'), source.get('origin_thread_id')) == (
         expected_source, job_hash, slot, THREAD) and (native_run is None or (
         source.get('kind'), source.get('profile'), source.get('job_id'), source.get('thread_id'),
@@ -722,9 +728,9 @@ def historical_receipt(base, contract, book, *, key):
     if key == DEC26_EVENING_KEY:
         from mgs_finance_dec26_evening import verify
         return verify(base, contract, book)
-    if key == DEC25_EVENING_KEY:
+    if key in (DEC25_EVENING_KEY, DEC26_AFTERNOON_KEY):
         from mgs_finance_dec26_evening import verify_prior_slot
-        return verify_prior_slot(base, contract, book)
+        return verify_prior_slot(base, contract, book, key=key)
     run, snapshot = RECOVERIES[key]
     native_run, prefix = HISTORICAL_FINANCE[key]
     source, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
@@ -842,7 +848,7 @@ def seal_historical(base=BASE, reader=read_workbook, *, key):
         book = reader(contract)
         run, name = RECOVERIES[key]
         snapshot = base / run / name
-        if key in (DEC22_AFTERNOON_KEY, DEC25_EVENING_KEY, DEC26_MORNING_KEY) and not snapshot.exists():
+        if key in (DEC22_AFTERNOON_KEY, DEC25_EVENING_KEY, DEC26_MORNING_KEY, DEC26_AFTERNOON_KEY) and not snapshot.exists():
             historical_receipt(base, contract, book, key=key)
             atomic(snapshot, book)
         assert book == load(snapshot), 'worksheet changed before the historical seal'
@@ -1012,7 +1018,7 @@ def render(receipt, contract):
         if receipt.get('continuity_key') == DEC26_EVENING_KEY:
             d_summary = (f"Histórico de {len(receipt['D_original_events_reconciled'])} contas conciliado. "
                          'A última cobrança paga no cartão foi registrada; um crédito publicitário ficou de fora.')
-        if receipt.get('continuity_key') == DEC25_EVENING_KEY:
+        if receipt.get('continuity_key') in (DEC25_EVENING_KEY, DEC26_AFTERNOON_KEY):
             d_summary = (f"{len(receipt['D_original_events_reconciled'])} cobranças pagas em cartão da ocorrência "
                          'conciliadas com a Meta; os valores já publicados foram preservados.')
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
@@ -1058,6 +1064,7 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     expected_notice = ('o PC1 está sem conexão' if key == DEC26_MORNING_KEY
                        else 'mas o PC1 está offline: a rodada ficou na fila' if key == DEC26_EVENING_KEY
                        else 'o PC1 estava offline, então' if key == DEC25_EVENING_KEY
+                       else 'Atualização parcial:** o PC1 estava offline' if key == DEC26_AFTERNOON_KEY
                        else 'Você precisa autenticar a Meta no Chrome do PC1.' if key in HISTORICAL_FINANCE
                        else 'A atualização das 08h02 ET não foi concluída porque a API da Meta atingiu o limite de chamadas' if key == DEC24_MORNING_KEY
                        else 'A atualização das 21h02 ficou na fila')
@@ -1167,7 +1174,7 @@ def observation(job, *, base=BASE, only_key=None):
             last = datetime.fromisoformat(job['last_run_at']).timestamp()
             # These adapters expressly keep the pinned successor's metrics;
             # last_run_at is the end of that tick, not its earlier sample time.
-            if key not in (DEC25_EVENING_KEY, DEC26_MORNING_KEY, DEC26_EVENING_KEY) and last > datetime.fromisoformat(receipt['validated_metrics_at']).timestamp():
+            if key not in DEC26_SUCCESSOR_SCOPES and last > datetime.fromisoformat(receipt['validated_metrics_at']).timestamp():
                 continue
             return resume(job, base=base, verify_only=True, key=key)
         return None
