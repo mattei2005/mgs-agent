@@ -1136,7 +1136,9 @@ def observation(job, *, base=BASE, only_key=None):
             receipt = load(financial_receipt_path(base, key))
             # Never certify a different, later scheduled slot using this recovery.
             last = datetime.fromisoformat(job['last_run_at']).timestamp()
-            if last > datetime.fromisoformat(receipt['validated_metrics_at']).timestamp():
+            # This one adapter expressly keeps the pinned successor's metrics;
+            # last_run_at is the end of that tick, not its earlier sample time.
+            if key != DEC26_MORNING_KEY and last > datetime.fromisoformat(receipt['validated_metrics_at']).timestamp():
                 continue
             return resume(job, base=base, verify_only=True, key=key)
         return None

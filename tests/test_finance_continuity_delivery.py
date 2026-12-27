@@ -13,6 +13,39 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec26_morning_uses_only_its_offline_notice_and_exact_scope(self):
+        key = m.DEC26_MORNING_KEY
+        source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]
+        origin = {'user_id': '344196393512075265', 'thread_id': m.THREAD}
+        job = {'id': m.JOB, 'enabled': True, 'state': 'scheduled', 'last_status': 'ok',
+               'origin': origin, 'last_dispatch': {'scheduled_at': m.DEC26_MORNING_SUCCESSOR}}
+        metadata = {'kind': 'native', 'profile': 'zeus', 'job_id': m.JOB, 'thread_id': m.THREAD,
+                    'origin_thread_id': m.THREAD, 'contract_hash': digest, 'scheduled_at': slot,
+                    'authority_message_id': '1579207862499155989',
+                    'checkpoint': str(m.BASE / m.DEC26_MORNING_NATIVE_RUN / 'checkpoint-partial.json')}
+        self.assertTrue(m.active_source_matches(key, source, metadata))
+        self.assertFalse(m.active_source_matches(key, source, metadata | {'checkpoint': '/wrong'}))
+        with patch.object(m, 'native_contract_hash', return_value=digest):
+            self.assertTrue(m.scope(job, key=key))
+            self.assertFalse(m.scope(job | {'fire_claim': {'by': 'native'}}, key=key))
+            self.assertFalse(m.scope(job | {'last_dispatch': {'scheduled_at': slot}}, key=key))
+        notice = {'id': mid, 'channel_id': m.THREAD, 'author': {'id': '1496296175014252634'},
+                  'content': f'(job_id: {m.JOB})\no PC1 está sem conexão'}
+        report = 'Atualização de 26/12 às 08h02 recuperada e conferida na aba Contas com saldo.'
+        match = notice | {'id': '123', 'content': report}
+        later = notice | {'id': '124', 'content': report.replace('08h02', '21h02')}
+
+        def check(messages, orig=notice):
+            return m.reconcile_evening_delivery({'content': report}, key=key, get=lambda _, url: (
+                orig if url.endswith('/' + mid) else messages))
+
+        self.assertIsNone(check([later]))
+        self.assertEqual(check([later, match]), '123')
+        with self.assertRaises(ValueError):
+            check([match | {'content': report + ' divergente'}])
+        with self.assertRaises(ValueError):
+            check([], notice | {'content': f'(job_id: {m.JOB})\nAutentique a Meta'})
+
     def test_historical_afternoon_cannot_reuse_same_dates_other_notices_or_reports(self):
         key = m.DEC22_AFTERNOON_KEY
         source, job_hash, slot, notice_id = m.ACTIVE_OCCURRENCES[key]
