@@ -5003,6 +5003,16 @@
     },
     {
       "agent": "ares",
+      "id": "EGGBEV-DIRECT-1586770946973245561",
+      "next_step": "Admitir e validar tecnicamente no executor central a publicação programada de clone com delta COST_CAP na rota Direct da Conta 03, com exclusão mútua e sem reutilizar exceção histórica nem BOT. Revalidar horário antes de qualquer write; se vencido sem criação, obter somente novo início de Nicolas. Retomar o mesmo pedido, conciliar QA/Meta e cadastrar UTMs na SB após readback.",
+      "objective": "Duplicar 2x a campanha 446 (120251617440230507) — Eggbev Direto Conta 03 1481815942722118 — USD45/dia cada, COST_CAP USD0.95 por resultado nas cópias, início 2026-12-27T11:00:00-05:00 America/New_York",
+      "source": "https://discord.com/channels/1185714635991679006/1580936751915077752/1586770946973245561",
+      "state": "blocked_technical_admission; origem nicolas 1055570806945620030 autenticada, autoridade operacional 1585643317843206206; conta usd, fonte ativa, lowest_cost_without_cap, offsite_conversions, 1 conjunto 120251617441360507, 4 anúncios e website url cc-v2-form com tracking próprio relidos via system user canônico; vínculo page/pixel verificado. zero writes meta/sb, zero ids novos, zero agendamento. engine v3 operação direct plan_only, única exceção do publisher vinculada ao pedido histórico 1585646022691127400; schema nega bid_override no direct. lease compartilhada aponta para predecessor cancelado e cercado contra replay; não alterar nem retomar.",
+      "thread_id": "1580936751915077752",
+      "updated_at": "2026-12-27T15:43:50+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "EGGBEV-DIRECT-CAMPAIGNS-03-1580957327563948075",
       "next_step": "Zeus/Tech: separar admissão, seleção de credencial por operação e naming do executor compartilhado, com regressão BOT e isolamento. Ares valida na origem. Não repetir grant, não pedir login de anunciante para Direto e não operar campanha de teste.",
       "objective": "Preparar Campaign Ops Direto Conta 03",
@@ -16981,5 +16991,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:35:16+00:00"
+  "updated_at": "2026-12-27T15:43:50+00:00"
 }

@@ -14,6 +14,10 @@ Use ao converter pedidos naturais em input do runner comum. Para mídia, autorid
 
 Antes de `prepare-media`, confirme por preflight read-only a base viva da fonte e a capacidade do compiler de aplicar a base pedida nesse modo. URL como campo Meta exige só validação de formato HTTP(S), host e ausência de credenciais; não abrir a URL nem usar checker de domínio. A rota `clone_prestaged` que herda `destination_base` não aplica `website_url` (campo da referência externa), e `target_quiz_version` só aceita `pure_clone`, preservando o host. Se a base divergir e a rota instalada não suportar o delta, não reserve mídia nem aceite um plano que herdou o link: preserve o pedido e escale a camada de compilação, sem trocar perfil/fonte ou fracionar o lote. Na retomada, confira base literal e UTMs de cada campanha/conjunto em todos os anúncios antes de ativar.
 
+### Duplicação com botão Meta explícito
+
+Antes de `prepare-media` em `clone_prestaged` por grupos, confira o enum do CTA dos anúncios-fonte por preflight read-only, incluindo `call_to_action_types` quando houver AFS. Enquanto a rota agrupada só herdar o botão, avance apenas se todos os CTAs usados pelo compilador já coincidirem com o pedido. Em divergência, confirme se o schema e o compilador instalados oferecem override suportado; se não, registre o botão expresso, a leitura da fonte e a ausência de efeitos em `audit/shein/preflight-blockers/<request_id>/` e vincule o checkpoint. Não reserve, suba mídia ou publique com o CTA herdado. Não use headline como atalho, não edite a fonte/manifest selado e mantenha a habilitação técnica separada da transação. Depois de suportado, valide o CTA em todos os slots do plano e do readback junto com copy, destino, tracking e identidade.
+
 ### Duplicação curta e repetição adicional
 
 #### Coleta compacta antes do dry-run
