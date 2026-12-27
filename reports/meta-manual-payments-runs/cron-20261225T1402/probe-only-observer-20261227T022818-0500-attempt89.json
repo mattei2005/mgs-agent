@@ -1,0 +1,68 @@
+{
+  "mode": "probe_only",
+  "operation_key": "5f87d9298eccedfd899dfa49",
+  "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+  "scheduled_at": "2026-12-25T14:02:00-05:00",
+  "observed_at_et": "2026-12-27T02:28:18.558624-05:00",
+  "result": "existing_supervisor_probe_active_auth_unverified",
+  "authority": {
+    "author": "344196393512075265",
+    "origin_thread": "1563926766286803004",
+    "original_scope_and_expansion_GET_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989"
+    ],
+    "implementation_GET_verified": "1569193434189668453",
+    "native_job_hash_matches": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "active_sheet_id": 794137639
+  },
+  "owner": {
+    "queue_state": "running",
+    "cause": "waiting_human",
+    "owner": "supervisor:693150",
+    "attempt": 89,
+    "worker_pid": 696876,
+    "worker_matches_claim_and_probe_command": true,
+    "pc1_desktop_lease_active": false,
+    "native_fire_claim_or_worker_observed": false,
+    "workbook_writer_lock_observed": false,
+    "consumer_enabled": true,
+    "consumer_heartbeat": {
+      "at": 1798355900.0496297,
+      "phase": "dispatching",
+      "pid": 693150
+    }
+  },
+  "transport": {
+    "backend": "Running",
+    "pc1_peer_online": true,
+    "last_handshake": "2026-12-27T02:23:41.936771913-05:00",
+    "approved_meta_surface_observed": false,
+    "auth_ready_proven": false,
+    "fresh_challenge_observed": null
+  },
+  "checkpoint": {
+    "original_sha256": "f2bca57241d23fc9eb17bbeb8b7793839ff2c8d31d1749817b2717820bd36720",
+    "partial_receipt_sha256": "cb3d2392ffe71d4d53e5374f1ad96a80b8f15dbded7c9745645ab8bafd8ce98f",
+    "pending_h_ids_ref": "checkpoint-partial.json#/pending_h_ids",
+    "pending_d_events_ref": "checkpoint-partial.json#/pending_d_events",
+    "pending_h_count": 39,
+    "pending_d_events_count": 6,
+    "all_original_pending_also_pending_in_successor": true,
+    "remaining": [
+      "PC1 Outstanding balance",
+      "PC1 Paid card events",
+      "final Meta API reconciliation",
+      "workbook readback",
+      "canonical final delivery and independent GET"
+    ]
+  },
+  "delivery": {
+    "partial_discord_message_GET_verified": "1586098040861630604",
+    "queue_delivery_id": null,
+    "original_final_receipt_present": false
+  },
+  "wrote_business_state": false,
+  "wrote_queue_or_checkpoint": false
+}

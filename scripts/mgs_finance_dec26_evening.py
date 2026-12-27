@@ -107,7 +107,7 @@ def verify_prior_slot(base, contract, book, *, key):
     import mgs_finance_continuity as f
     from zoneinfo import ZoneInfo
 
-    assert key in (f.DEC25_EVENING_KEY, f.DEC26_AFTERNOON_KEY)
+    assert key in f.DEC26_PRIOR_SCOPES
     source, digest, slot, notice = f.ACTIVE_OCCURRENCES[key]
     root, native = base / f.RECOVERIES[key][0], base / f.HISTORICAL_FINANCE[key][0]
     load, sha = f.load, f.sha
