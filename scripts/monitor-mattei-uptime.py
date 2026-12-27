@@ -11,6 +11,10 @@ spec=importlib.util.spec_from_file_location('runcloud_transport',BASE/'scripts/m
 assert spec is not None and spec.loader is not None
 transport=importlib.util.module_from_spec(spec);spec.loader.exec_module(transport)
 save=transport.save
+EGGBEV_SMS_PROBES={
+    'Eggbev SMS — solicitação': ('/quiz/us/cc-v2-form/submit-sms.php', 400),
+    'Eggbev SMS — links antigos': ('/s.php', 303),
+}
 
 def classify(rc,code,body,seconds,limit=8):
     text=body.lower()
@@ -53,6 +57,48 @@ def server_probe(server):
         except OSError:ports[str(port)]=False
     return {'status':'ok' if any(ports.values()) else 'unreachable','ports':ports}
 
+def eggbev_sms_probe(label, origin=None):
+    path, expected=EGGBEV_SMS_PROBES[label]
+    args=['curl','-sS','--connect-timeout','3','--max-time','5','--proto','=https',
+          '--write-out','\nMGS_METRICS:%{json}']
+    if origin:args+=['--resolve','eggbev.com:443:'+origin]
+    if expected==400:
+        # Empty JSON: never contains consent, a phone, or a queue identifier.
+        args+=['-H','Origin: https://eggbev.com','-H','Content-Type: application/json',
+               '-H','Sec-Fetch-Site: same-origin','--data-binary','{}']
+    else:
+        # HEAD without a key: no recorded click and no follow of the redirect.
+        args+=['--head']
+    try:
+        p=subprocess.run([*args,'https://eggbev.com'+path],capture_output=True,timeout=7)
+        raw,marker,meta=p.stdout.rpartition(b'\nMGS_METRICS:')
+        metrics=json.loads(meta) if marker else {};code=int(metrics.get('http_code',0))
+        seconds=round(float(metrics.get('time_total',0)),3)
+        body=raw[:4096].decode(errors='replace')
+        valid=False
+        if not p.returncode and code==expected:
+            if expected==400:
+                try:valid=json.loads(body)=={'status':'consent_required'}
+                except ValueError:pass
+            else:
+                valid=any(line.lower().startswith('location:') and
+                          line.split(':',1)[1].strip().startswith('https://eggbev.com/rec-us-cc-bankamericard-card/?')
+                          for line in body.splitlines())
+        status='ok' if valid else ('application_error' if not p.returncode and code==expected else classify(p.returncode,code,body,seconds))
+        if not valid and (not p.returncode and 200<=code<300 or status in ('ok','slow')):status='application_error'
+        return {'status':status,'http':code,'seconds':seconds,'curl_rc':p.returncode}
+    except subprocess.TimeoutExpired:return {'status':'timeout','http':0,'seconds':7,'curl_rc':28}
+    except (OSError,ValueError,TypeError):return {'status':'probe_error','http':0,'seconds':0}
+
+def eggbev_sms_check(label, origin, probe=eggbev_sms_probe, sleep=time.sleep):
+    first=probe(label)
+    if first['status']=='ok':return first
+    sleep(2)
+    result=probe(label)
+    if result['status']!='ok':
+        result['origins']={origin:probe(label,origin=origin)}
+    return result
+
 def collect(cfg):
     bindings={}
     for s in cfg['servers']:
@@ -61,6 +107,10 @@ def collect(cfg):
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         jobs={pool.submit(website,d,ips,cfg['slow_seconds']):'site:'+d for d,ips in bindings.items()}
         jobs.update({pool.submit(server_probe,s):'server:'+s['name'] for s in cfg['servers']})
+        if cfg.get('eggbev_sms_checks') is True:
+            origins=[s['ip'] for s in cfg['servers'] if s['name']=='MatteiInc01' and 'eggbev.com' in s['domains']]
+            assert len(origins)==1,'eggbev_sms_origin_binding'
+            jobs.update({pool.submit(eggbev_sms_check,k,origins[0]):'flow:'+k for k in EGGBEV_SMS_PROBES})
         for future in concurrent.futures.as_completed(jobs):result[jobs[future]]=future.result()
     for s in cfg['servers']:
         key='server:'+s['name']
@@ -130,11 +180,13 @@ def panel(cfg,obs,stamp):
         host=obs['server:'+s['name']];lines=[s['ip']+' — '+LABELS[host['status']], 'Site público                     Estado       HTTP  Tempo', '----------------------------------------------------------']
         for domain in s['domains']:
             r=obs['site:'+domain];lines.append(f"{domain:32} {LABELS[r['status']]:12} {r.get('http',0):3}  {r.get('seconds',0):4.1f}s")
+        flow_rows=[(label,obs['flow:'+label]) for label in EGGBEV_SMS_PROBES if 'flow:'+label in obs] if s['name']=='MatteiInc01' else []
+        for label,r in flow_rows:lines.append(f"{label:32} {LABELS[r['status']]:12} {r.get('http',0):3}  {r.get('seconds',0):4.1f}s")
         desc='```\n'+'\n'.join(lines)+'\n```\nTCP 22/80/443: '+', '.join(k+(' aberto' if v else ' sem resposta') for k,v in host['ports'].items())
         interval=cfg.get('interval_seconds',3600)
         cadence='1 minuto' if interval==60 else ('1 hora' if interval==3600 else str(interval)+' segundos')
         desc+='\nChecagem: '+stamp+' • atualização a cada '+cadence+'.'
-        embeds.append({'title':s['name']+' — '+str(len(s['domains']))+' vínculos MGS','description':desc,'color':3066993 if all(obs['site:'+d]['status']=='ok' for d in s['domains']) and host['status']=='ok' else 15844367})
+        embeds.append({'title':s['name']+' — '+str(len(s['domains']))+' vínculos MGS','description':desc,'color':3066993 if all(obs['site:'+d]['status']=='ok' for d in s['domains']) and host['status']=='ok' and all(r['status']=='ok' for _,r in flow_rows) else 15844367})
     return {'content':'','allowed_mentions':{'parse':[]},'embeds':embeds}
 
 def event_payload(events):
@@ -157,6 +209,7 @@ def main():
     obs=collect(cfg);stamp=datetime.datetime.now(ZoneInfo('America/New_York')).strftime('%d/%m/%Y %H:%M %Z')
     state=json.loads(args.state.read_text()) if args.state.exists() else {'announced':{},'outbox':[]}
     events=events_for(state,obs);summary={'checked_at':stamp,'sites':len([k for k in obs if k.startswith('site:')]),'servers':3,'states':{status:sum(v['status']==status for v in obs.values()) for status in sorted(set(v['status'] for v in obs.values()))},'events':len(events)}
+    if cfg.get('eggbev_sms_checks') is True:summary['flow_checks']=len(EGGBEV_SMS_PROBES)
     if args.dry_run:print(json.dumps({'mode':'dry-run',**summary,'observations':obs},ensure_ascii=False));return 0
     transport.load_env('/root/.hermes/profiles/zeus/.env');discord=transport.Discord(os.environ['DISCORD_BOT_TOKEN'],cfg['channel_id'])
     # Reconcile accepted POSTs before enqueuing new events; never replay ambiguous writes.

@@ -2654,6 +2654,24 @@
     },
     {
       "agent": "zeus",
+      "host": "MatteiInc01",
+      "id": "eggbev-sms-acl-1586806638327758889",
+      "paths": [
+        "/home/runcloud/webapps/eggbev/quiz/us/cc-v2-form/submit-sms.php",
+        "/home/runcloud/webapps/eggbev/s.php"
+      ],
+      "report_infra_status": "pending",
+      "request_message_id": "1586806638327758889",
+      "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-acl-1586806638327758889/before.getfacl with exact hashes/ACL preconditions; monitoring opt-in and pre-change assets backed up at Zeus:/root/.hermes/profiles/zeus/artifacts/eggbev-sms-acl-1586806638327758889/.",
+      "runtime": "mgs-eggbev-quiz-sms.service and existing monitor-mattei-uptime.py schedule; no new scheduler, restart, or change to delivery configuration",
+      "source": "plugins/mgs-eggbev-quiz-sms/README.md; scripts/monitor-mattei-uptime.py; data/mattei-uptime-config.json; tests/test_mattei_uptime.py",
+      "status": "endpoints_validated_monitor_readback_pending",
+      "thread_id": "1586053173225726256",
+      "type": "eggbev_quiz_sms_acl_recovery_and_endpoint_monitoring",
+      "validation": "Named runtime user read only on 2/2; owner/group/mode/sources unchanged. Edge/origin invalid consent 400 and tracker HEAD 303; existing historical key HEAD matched destination without adding click. Exact public 202 accepted the same reserved-number request twice with one completed fixture row and no provider dispatch. Two new keyed monitor probes, manual edge/origin checks and 12 monitor tests passed. No replay or change to link, consent, or sender."
+    },
+    {
+      "agent": "zeus",
       "id": "mgs-router-literal-url-1586059738913841213",
       "release_receipt": "/root/.local/share/mgs-router-rollbacks/1586059738913841213/release.json",
       "report_infra_message_id": "1586063153979203606",

@@ -1,4 +1,5 @@
 import copy,importlib.util,json,pathlib,tempfile,unittest
+from unittest.mock import patch
 spec=importlib.util.spec_from_file_location('uptime','/root/mgs-agent/scripts/monitor-mattei-uptime.py');assert spec and spec.loader
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class MockDiscord:
@@ -32,6 +33,33 @@ class Tests(unittest.TestCase):
         def probe(*a,**kw):calls.append(kw);return {'status':'http_error','http':503,'seconds':1}
         r=m.website('eggbev.com',['1.2.3.4'],8,probe=probe,sleep=lambda _:None)
         self.assertTrue(r['confirmed']);self.assertEqual(calls[-1],{'origin':'1.2.3.4'})
+    def test_eggbev_sms_safe_payload_and_exact_acceptance_boundary(self):
+        request,tracker=m.EGGBEV_SMS_PROBES
+        def response(code, body):
+            return m.subprocess.CompletedProcess([],0,body+b'\nMGS_METRICS:'+json.dumps({'http_code':code,'time_total':0.1}).encode(),b'')
+        with patch.object(m.subprocess,'run',side_effect=[
+            response(400,b'{"status":"consent_required"}'),response(400,b'{"status":"other"}'),
+            response(403,b'Access denied'),response(202,b'{"status":"queued"}'),
+            response(303,b'Location: https://eggbev.com/rec-us-cc-bankamericard-card/?utm_source=sms\r\n'),
+            response(303,b'Location: https://eggbev.com/other\r\n'),
+        ]) as run:
+            self.assertEqual(m.eggbev_sms_probe(request)['status'],'ok')
+            args=run.call_args.args[0];self.assertEqual(args[args.index('--data-binary')+1],'{}')
+            self.assertEqual(m.eggbev_sms_probe(request)['status'],'application_error')
+            self.assertEqual(m.eggbev_sms_probe(request)['status'],'access_restricted')
+            self.assertEqual(m.eggbev_sms_probe(request)['status'],'application_error')
+            self.assertEqual(m.eggbev_sms_probe(tracker)['status'],'ok')
+            args=run.call_args.args[0];self.assertIn('--head',args);self.assertNotIn('--location',args)
+            self.assertEqual(args[-1],'https://eggbev.com/s.php');self.assertEqual(m.eggbev_sms_probe(tracker)['status'],'application_error')
+    def test_eggbev_sms_incident_retries_and_has_origin(self):
+        label=next(iter(m.EGGBEV_SMS_PROBES)); key='flow:'+label; calls=[]
+        def probe(name,origin=None):
+            calls.append((name,origin));return {'status':'access_restricted','http':403,'seconds':1}
+        state={'announced':{}}; obs={key:m.eggbev_sms_check(label,'1.2.3.4',probe,sleep=lambda _:None)}
+        self.assertEqual(calls,[(label,None),(label,None),(label,'1.2.3.4')]);self.assertEqual(len(m.events_for(state,obs)),1)
+        self.assertIn(label,m.event_payload(m.events_for(state,obs))['embeds'][0]['description'])
+        state['announced'][key]='access_restricted';self.assertEqual(m.events_for(state,obs),[])
+        self.assertEqual(len(m.events_for(state,{key:{'status':'ok'}})),1)
     def test_dedupe_and_recovery(self):
         s={'announced':{'site:eggbev.com':'timeout'}}
         self.assertEqual(m.events_for(s,{'site:eggbev.com':{'status':'timeout'}}),[])
