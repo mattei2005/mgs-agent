@@ -55,6 +55,22 @@ def load_rules(path: Path = RULES_PATH) -> dict[str, Any]:
         assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
         assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
         assert rule["authority"] in data["authority"].values()
+    for pair, media in data.get("exact_medium_tag_by_domain_country", {}).items():
+        assert pair in data["vertical_by_domain_country"]
+        assert pair not in data.get("operation_override_by_domain_country", {})
+        domain = pair.rsplit("|", 1)[0]
+        assert domain not in data.get("force_manager_tag_by_domain", {})
+        assert domain not in data.get("missing_manager_tag_by_domain", {})
+        assert isinstance(media, dict) and media
+        for medium, rule in media.items():
+            assert isinstance(medium, str) and medium not in {"", "-"}
+            assert medium == medium.strip() and not VALID_MANAGER.fullmatch(medium)
+            assert not re.search(r"-(d|s)$", medium.lower())
+            assert VALID_MANAGER.fullmatch(rule["manager_tag"])
+            assert rule["manager_tag"][:4] in data["manager_identity"]
+            assert dt.date.fromisoformat(rule["from_date"]).isoformat() == rule["from_date"]
+            assert re.fullmatch(r"[0-9]{17,20}", rule["authority"])
+            assert rule["authority"] in data["authority"].values()
     for pair, rule in data.get("source_medium_by_domain_country", {}).items():
         assert pair in data["vertical_by_domain_country"]
         assert pair not in data.get("operation_override_by_domain_country", {})
@@ -270,6 +286,14 @@ def build_plan(paths: dict[str, Path], *, rules_path: Path = RULES_PATH) -> dict
                     operation_authority = operation_override["authority"]
                     applied_operation_authorities.add(operation_authority)
                     route = "confirmed_dated_operation_override"
+            # Exact noncanonical medium confirmation; never rewrite raw lineage,
+            # canonical tags, empty-medium policy or another country/domain.
+            exact_medium = rules.get("exact_medium_tag_by_domain_country", {}).get(source_pair, {}).get(original_medium)
+            if not manager_tag and exact_medium and source_date >= exact_medium["from_date"]:
+                manager_tag = exact_medium["manager_tag"]
+                operation_authority = exact_medium["authority"]
+                applied_operation_authorities.add(operation_authority)
+                route = "confirmed_exact_medium"
             if not manager_tag:
                 suffix_match = re.search(r"-(d|s)$", original_medium.lower())
                 observed = operation_suffixes.get(domain, set())

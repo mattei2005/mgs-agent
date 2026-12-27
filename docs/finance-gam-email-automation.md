@@ -168,7 +168,8 @@ Autoridade: Rodolfo `1586594687479709779`, thread `1545426987756298340`, respost
 - A linha pendente tem placement `pl_digital-trust_eggbev_us`, medium literal **`sms`**, campanha `eggbev-quiz`, CAD `0.047300218355273364`. Não é medium vazio: o alerta resumido não expôs esse detalhe da fonte.
 - Classificar esse medium exato em `eggbev.com|us` como Nicolas/tráfego direto, `g006-s`, vertical existente `us-cc-en`, desde a data financeira 25/12/2026. Regra permanente para a mesma combinação domínio/país/medium; preservar o medium bruto na linhagem.
 - Não mudar a regra de vazio/`-` (`g006-d`), media explícitos `-d`/`-s`, gestores canônicos, outras strings desconhecidas, países/subdomínios ou lançamentos anteriores. A confirmação não autoriza todo Eggbev em direto, mudança no tracking ou nova campanha.
-- Complementar somente a parcela pendente sob a mesma identidade de fonte, mantendo os 47 grupos existentes. Regra candidata: `exact_medium_tag_by_domain_country.eggbev.com|us.sms`; publicação, aplicação e aceite pertencem ao checkpoint `ZEUS-FINANCE-EGGBEV-SMS-1586594687479709779`, não são comprovados somente por este registro.
+- Complemento concluído pela mesma identidade de fonte:461linhas/48grupos,47grupos anteriores preservados, somente CAD`0.047300218355273364` adicional; zero pendências, revisão933/audit10722, último dia completo25/12. Replay `already_applied` preservou revisão/audit.
+- Regra ativa `exact_medium_tag_by_domain_country.eggbev.com|us.sms`, release `eggbev-sms-1586594687479709779`:615testes completos (335Node/280Python),54regressões no runtime publicado, ensaio sem escrita, backups e hashes local/remoto conferidos. API e seis checks desktop/mobile passaram; sessões temporárias revogadas. Próximo dia26/12 ainda corrente, sem antecipação. Evidência: `reports/finance-eggbev-sms-1586594687479709779.md`; checkpoint `ZEUS-FINANCE-EGGBEV-SMS-1586594687479709779`.
 
 ## Fontes obrigatórias
 

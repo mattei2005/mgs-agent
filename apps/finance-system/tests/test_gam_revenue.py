@@ -20,6 +20,66 @@ from finance_gam_revenue_sync import blocker_body, healthy_state_fields, missing
 
 
 class GamRevenuePlanTests(unittest.TestCase):
+    def test_eggbev_sms_exact_medium_supplement_and_replay(self):
+        rules = load_rules()
+        authority = '1586594687479709779'
+        self.assertEqual(rules['exact_medium_tag_by_domain_country']['eggbev.com|us']['sms'], {'manager_tag':'g006-s','from_date':'2026-12-25','authority':authority})
+        for day in ['2026-12-25','2026-12-26','2027-01-01']:
+            with self.subTest(day=day), tempfile.TemporaryDirectory() as td:
+                previous = deepcopy(rules)
+                previous.pop('exact_medium_tag_by_domain_country')
+                usd = [[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]]
+                cad = [[day,'pl_digital-trust_eggbev_us',m,'eggbev-quiz','x',v] for m,v in [('g006-d',2),('g006-s',3),('q1-s',4),('sms',0.047300218355273364),('g001-s',5),('-',6),('',7)]]
+                old = self.pair(td,usd,cad,previous)
+                self.assertEqual(len(old['blockers']),1)
+                self.assertEqual(old['blockers'][0]['medium'],'sms')
+                plan = self.replan(td,old,rules)
+                self.assertEqual(plan['blockers'],[])
+                self.assertEqual(plan['mapping_authority_message_id'],authority)
+                current = {e['id']:e for e in plan['entries']}
+                for entry in old['entries']:
+                    self.assertEqual(current[entry['id']],entry)
+                delta = [e for e in plan['entries'] if e['id'] not in {x['id'] for x in old['entries']}]
+                self.assertEqual(len(delta),1)
+                self.assertEqual((delta[0]['country'],delta[0]['source_vertical'],delta[0]['manager'],delta[0]['source_manager_tag']),('US','us-cc-en','nicolas','g006-s'))
+                self.assertTrue(delta[0]['id'].endswith('|unidentified-'+authority))
+                self.assertEqual(Decimal(delta[0]['gross']),Decimal(old['blockers'][0]['revenue']))
+                for key in ['source_totals','source_import_id','source_bundle_sha256','source_hashes']:
+                    self.assertEqual(plan[key],old[key])
+                self.assertEqual(plan['entries'],self.replan(td,plan,rules)['entries'])
+                sms = next(x for x in plan['lineage'] if x['source_medium']=='sms')
+                self.assertEqual(sms['manager_route'],'confirmed_exact_medium')
+                self.assertEqual(sms['campaign'],'eggbev-quiz')
+                for row in plan['lineage']:
+                    if row['domain']=='eggbev.com' and row['source_medium'] in {'','-'}:
+                        self.assertEqual(row['manager_tag'],'g006-d')
+
+    def test_eggbev_sms_preserves_history_countries_and_unknown_media(self):
+        rules = load_rules()
+        previous = deepcopy(rules)
+        previous.pop('exact_medium_tag_by_domain_country')
+        cases = [('2026-12-24','pl_digital-trust_eggbev_us','sms'),('2026-12-25','pl_digital-trust_eggbev_gb','sms'),('2026-12-25','pl_digital-trust_eggbev_br','sms'),('2026-12-25','pl_digital-trust_eggbevfinanzas_us','sms'),('2026-12-25','pl_digital-trust_eggbev_ca','sms'),('2026-12-25','pl_digital-trust_eggbev_us','unknown'),('2026-12-25','pl_digital-trust_eggbev_us','SMS')]
+        for day,placement,medium in cases:
+            with self.subTest(day=day,placement=placement,medium=medium), tempfile.TemporaryDirectory() as td:
+                old = self.pair(td,[[day,'pl_digital-trust_creditoparaveiculo_br','g002-s','c','x',1]],[[day,placement,m,'c','x',1] for m in ['g006-d','g006-s',medium]],previous)
+                plan = self.replan(td,old,rules)
+                for key in ['entries','lineage','blockers','source_totals','source_import_id','mapping_authority_message_id']:
+                    self.assertEqual(plan[key],old[key])
+
+    def test_exact_medium_rules_reject_canonical_empty_and_invalid_authority(self):
+        for medium in ['', '-', 'g006-s', 'q1-d']:
+            with self.subTest(medium=medium),tempfile.TemporaryDirectory() as td:
+                rules=load_rules()
+                rule=rules['exact_medium_tag_by_domain_country']['eggbev.com|us'].pop('sms')
+                rules['exact_medium_tag_by_domain_country']['eggbev.com|us'][medium]=rule
+                p=pathlib.Path(td)/'rules.json';p.write_text(json.dumps(rules))
+                with self.assertRaises(AssertionError):load_rules(p)
+        with tempfile.TemporaryDirectory() as td:
+            rules=load_rules()
+            rules['exact_medium_tag_by_domain_country']['eggbev.com|us']['sms']['authority']='1111111111111111111'
+            p=pathlib.Path(td)/'rules.json';p.write_text(json.dumps(rules))
+            with self.assertRaises(AssertionError):load_rules(p)
+
     def test_eggbev_gb_unidentified_bot_immutable_supplement(self):
         rules = load_rules()
         authority = '1584946603188424796'
@@ -136,6 +196,8 @@ class GamRevenuePlanTests(unittest.TestCase):
     def test_eggbev_suffix_preserves_prior_dates_and_other_pairs(self):
         rules=load_rules();previous=deepcopy(rules)
         previous.pop('source_medium_by_domain_country')
+        previous.pop('exact_medium_tag_by_domain_country')
+        previous['authority'].pop('eggbev_us_sms_direct')
         previous['authority'].pop('eggbev_us_suffix_and_empty_bot')
         previous['operation_override_by_domain_country']['eggbev.com|us']={'suffix':'s','from_date':'2026-12-14','authority':'1582051553483952129'}
         cases=[('2026-12-11','pl_digital-trust_eggbev_us'),('2026-12-12','pl_digital-trust_eggbev_us'),('2026-12-13','pl_digital-trust_eggbev_us'),('2026-12-17','pl_digital-trust_eggbev_br'),('2026-12-17','pl_digital-trust_eggbev_gb'),('2026-12-17','pl_digital-trust_eggbevfinanzas_us')]
