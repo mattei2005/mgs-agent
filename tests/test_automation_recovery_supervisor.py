@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 BASE=Path('/root/mgs-agent');sys.path.insert(0,str(BASE/'scripts'))
 from mgs_automation_continuity import Queue
+from mgs_finance_continuity import RECOVERIES
 SUP=BASE/'scripts/mgs_automation_supervisor.py'
 
 
@@ -258,6 +259,7 @@ class SupervisorTests(unittest.TestCase):
                    sha256={name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in files.items()})
         receipt=root/m.DEC26_MORNING_PC1_READBACK
         with patch.object(m,'PROFILES',profiles),patch.object(m,'DEC25_PC1_HASH',digest), \
+             patch.dict(RECOVERIES,{row['key']:(root,'test-final-workbook.json')}), \
              patch.dict(m.os.environ,{'MGS_CONTINUITY_RUN_ROOT':str(root.parent)}), \
              patch.object(m,'pc1_peer_explicitly_offline',return_value=True) as offline, \
              patch.object(m.subprocess,'Popen',side_effect=AssertionError('unexpected agent dispatch')) as spawn:
