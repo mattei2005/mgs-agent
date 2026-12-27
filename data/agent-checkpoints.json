@@ -13129,6 +13129,16 @@
     },
     {
       "agent": "zeus",
+      "id": "eggbev-sms-acl-1586806638327758889",
+      "next_step": "Validar fluxo público com número ficcional sem envio, investigar persistência e lacrar inventário/REPORT-INFRA",
+      "objective": "Restaurar novos SMS da quiz Eggbev e links históricos com verificação de recorrência",
+      "source": "Discord:1586806638327758889; MatteiInc01:/home/runcloud/backups/eggbev-sms-acl-1586806638327758889/receipt.json",
+      "state": "acl_restored_http_verified: leiturafpm2/2 sem escrita, origem e borda 400 consent_required e tracker head303",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-27T18:04:44+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "eggbev-sms-attribution-1586058432274767943",
       "next_step": "Nenhuma ação nesta etapa. Não reabrir atribuição ou mudar a precedência das UTMs sem pedido.",
       "objective": "Tratar o erro ao salvar o destino da landing Sms",
@@ -17001,5 +17011,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T17:53:05+00:00"
+  "updated_at": "2026-12-27T18:04:44+00:00"
 }
