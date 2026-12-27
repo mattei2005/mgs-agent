@@ -13,6 +13,28 @@ import mgs_finance_continuity as m
 
 
 class ActiveTabRecoveryTests(unittest.TestCase):
+    def test_dec25_evening_reconciles_only_its_own_notice_and_report(self):
+        key = m.DEC25_EVENING_KEY
+        source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]
+        meta = {'kind':'native','profile':'zeus','job_id':m.JOB,'thread_id':m.THREAD,
+                'origin_thread_id':m.THREAD,'contract_hash':digest,'scheduled_at':slot,
+                'authority_message_id':'1579207862499155989',
+                'checkpoint':str(m.BASE/m.DEC25_EVENING_NATIVE_RUN/'checkpoint-partial.json')}
+        self.assertTrue(m.active_source_matches(key, source, meta))
+        self.assertFalse(m.active_source_matches(key, source, meta | {'checkpoint':str(m.BASE/m.DEC26_EVENING_NATIVE_RUN/'checkpoint-partial.json')}))
+        notice = {'id':mid,'channel_id':m.THREAD,'author':{'id':'1496296175014252634'},
+                  'content':f'(job_id: {m.JOB})\no PC1 estava offline, então a coleta ficou pendente.'}
+        content = 'Atualização de 25/12 às 21h02 recuperada e conferida na aba Contas com saldo.'
+        same = notice | {'id':'123','content':content}
+        successor = notice | {'id':'124','content':content.replace('25/12','26/12')}
+        def reconcile(messages):
+            return m.reconcile_evening_delivery({'content':content}, key=key,
+                get=lambda _,url: notice if url.endswith('/'+mid) else messages)
+        self.assertIsNone(reconcile([successor]))
+        self.assertEqual(reconcile([same,successor]), '123')
+        with self.assertRaises(ValueError):
+            reconcile([same | {'content':content+' divergente'}])
+
     def test_dec26_evening_does_not_accept_morning_delivery_or_another_checkpoint(self):
         key = m.DEC26_EVENING_KEY
         source, digest, slot, mid = m.ACTIVE_OCCURRENCES[key]

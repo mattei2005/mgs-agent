@@ -61,6 +61,9 @@ class SupervisorTests(unittest.TestCase):
             ('95c0fc0195c3eb8265be07d8','native:zeus:2ee720363d7d:20261225T2102',
              '2026-12-25T21:02:00-05:00','cron-20261225T2102') if evening else
             (m.DEC25_PC1_KEY,m.DEC25_PC1_SOURCE,m.DEC25_PC1_SLOT,'cron-20261225T1402'))
+        # An accepted production seal must never take the fixture's offline
+        # transport branch into the live delivery adapter.
+        self.enterContext(patch.dict(RECOVERIES, {key:(base/'runs'/key,'fixture-final-workbook.json')}))
         cp=base/'reports/meta-manual-payments-runs'/directory/'checkpoint-partial.json'
         cp.parent.mkdir(parents=True)
         cp.write_text(json.dumps(dict(source_key=source_key,scheduled_at=slot,

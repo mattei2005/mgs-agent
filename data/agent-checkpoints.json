@@ -12730,12 +12730,12 @@
     {
       "agent": "ares",
       "id": "creative-intake-1586625293748281425",
-      "next_step": "Acompanhar read-only enquanto o fire estiver vivo; retomar imediatamente ao liberar, se faltar mídia, só o mesmo request e pelos IDs congelados. Auditar original nativo, RAW e clean no estoque. Reconciliar as duas outboxes e publicar só o saldo restante; não fazer novo registro.",
+      "next_step": "Reconciliar os recibos e preservação do quarto e último batches. Com fire ativo, só auditoria de leitura; se liberar, retomar apenas o mesmo request. Revalidar mapa anterior e publicar unicamente as 6 linhas do saldo ao fechar todos os 18.",
       "objective": "Entregar todos os 18 vídeos SHEIN_US_EN 1–18 na pasta NICOLAS - Exclusivos",
       "source": "discord:1586625293748281425:1586633308622819472",
-      "state": "continuação confirmada pelo mesmo gestor em 1586633308622819472. mesmo registro bc68993aeaa2e6717967bb2de6e91891: 8 permanentes auditados e mapas já publicados com readback (1586630771139944560, 1586633692623675422). saldo 10; terceiro batch 754e4b82ee01e571b8e00835134c660d com claim do executor canônico ativo.",
+      "state": "mesmo registro bc68993aeaa2e6717967bb2de6e91891. 12 permanentes auditados e mapeados em três mensagens verificadas (1586630771139944560, 1586633692623675422, 1586636958405369856). uso posterior validado sem mover de volta nem alterar reserva. saldo 6; quarto batch tratado, aguardando arquivo no fire canônico.",
       "thread_id": "1586625293748281425",
-      "updated_at": "2026-12-27T06:36:09+00:00"
+      "updated_at": "2026-12-27T06:49:05+00:00"
     },
     {
       "agent": "ares",
@@ -16951,5 +16951,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T06:36:09+00:00"
+  "updated_at": "2026-12-27T06:49:05+00:00"
 }
