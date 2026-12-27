@@ -13910,12 +13910,12 @@
     {
       "agent": "zeus",
       "id": "meta-manual-payments-digital-trust",
-      "next_step": "Após autenticação no mesmo Chrome de Rodolfo no PC1, confirmar acesso fresco à lista Accounts da BM do contrato, em probe_only sem escrever/navegar; a aba própria com desafio foi fechada, a aba original de novidades do AdBlock continuou ativa e a aba Meta ficou inativa, portanto essa superfície não prova liberação nem um desafio atual no probe. Exigir leitura fresca do alvo, após autenticação confirmada, antes de AUTH_READY. Retomar somente os H pendentes e os eventos D ainda abertos segundo o checkpoint e a reconciliação atual, reconciliar evidências já publicadas por ID e fazer API final/readback. Não reaplicar funding, invoices ou a publicação inicial; não reabrir contas arquivadas, não certificar outro slot e não duplicar o aviso do cron. Para o consumidor em probe_only: se o desafio persistir, começar o retorno interno com a frase exata Bloqueado: autenticação humana exigida pela Meta no Chrome do PC1. Se o probe for inconclusivo, retornar internamente Pendente: probe inconclusivo, manter o gate de autenticação humana anterior, sem alegar desafio novo. Não repetir navegação, não alterar abas preexistentes e não repostar aviso do cron original.",
-      "objective": "Atualização financeira recorrente Digital Trust, mesmo workbook e job",
-      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261223T1402/gate-financial-validation.json",
-      "state": "rodada 2026-12-23t14:02:00-05:00: invoices e métricas api validadas para 56 contas ativas; 39 saldos h e 3 eventos d pendentes por passkey meta comprovada em ax e pixels no chrome de rodolfo no pc1. abas não alvo preservadas. nenhum pagamento ou alteração de billing.",
+      "next_step": "Próximo tick no mesmo job: 2026-12-27T14:02:00-05:00. Preservar escopo ativo e vazios históricos em D.",
+      "objective": "Atualização financeira recorrente: Digital Trust, mesmo workbook e job",
+      "source": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T0802/financial-validation.json",
+      "state": "rodada 2026-12-27t08:02:00-05:00 validada: 56 contas ativas, 39 h, nenhum evento d novo em aberto. as outras abas ficaram intactas. nenhum pagamento ou mudança de billing.",
       "thread_id": "1563926766286803004",
-      "updated_at": "2026-12-23T19:06:45+00:00"
+      "updated_at": "2026-12-27T13:23:44+00:00"
     },
     {
       "agent": "zeus",
@@ -15901,6 +15901,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-intraday-1586735338649296969",
+      "next_step": "Nenhum; pedido reconciliado, não republicar",
+      "objective": "Entregar sete Intradays G006 com resumo financeiro nas threads vinculadas",
+      "source": "discord:1586735338649296969",
+      "state": "concluído: sete intradays e sete resumos posteriores às partes, relidos no discord; arquivo sanitizado verificado; zero writes meta, agenda intacta",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-27T13:25:28+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-intraday-g006-1579532316273807551",
       "next_step": "Concluído; não reenviar. Boostingecon e Escalatepower sem atividade no recorte. Atraso GAM/SB de 77–80 min em seis contas, n/d em Boostingecon.",
       "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro em cada thread, sem alterar campanhas",
@@ -16951,5 +16961,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T07:02:49+00:00"
+  "updated_at": "2026-12-27T13:25:28+00:00"
 }
