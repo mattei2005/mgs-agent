@@ -16011,6 +16011,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-intraday-1586888913807482974",
+      "next_step": "Validar contas Meta e coletar fontes para novo corte",
+      "objective": "Entregar sete Intradays G006 atualizados com resumo financeiro",
+      "source": "discord:1586888913807482974",
+      "state": "novo pedido autenticado, sete pares atuais validados, somente leitura meta e sb",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-27T23:30:41+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-intraday-g006-1579532316273807551",
       "next_step": "Concluído; não reenviar. Boostingecon e Escalatepower sem atividade no recorte. Atraso GAM/SB de 77–80 min em seis contas, n/d em Boostingecon.",
       "objective": "Entregar sete Intradays SHEIN G006 com resumo financeiro em cada thread, sem alterar campanhas",
@@ -17061,5 +17071,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T20:43:18+00:00"
+  "updated_at": "2026-12-27T23:30:41+00:00"
 }
