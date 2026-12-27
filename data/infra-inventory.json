@@ -85783,6 +85783,31 @@
       "verified_tests": 69,
       "report_infra_state": "GET_VERIFIED",
       "report_infra_message_id": "1586655942811066419"
+    },
+    {
+      "id": "meta-finance-dec25-0802-continuity-db49293dcadaf95caceb0b3e",
+      "type": "automation-continuity-adapter",
+      "agent": "zeus",
+      "at": "2026-12-27T03:25:04.601119-05:00",
+      "continuity_key": "db49293dcadaf95caceb0b3e",
+      "scheduled_at": "2026-12-25T08:02:00-05:00",
+      "source_thread_id": "1563926766286803004",
+      "authority_message_id": "1569193434189668453",
+      "evidence": "/root/.hermes/shared/automation-continuity/runs/db49293dcadaf95caceb0b3e/recovery-financial-validation.json",
+      "evidence_sha256": "fb916a80280998cecad830ebcb3096de04da367de5a09da03e41e9f3e489fa82",
+      "delivery_message_id": "1586660796073775146",
+      "get_readback": "/root/.hermes/shared/automation-continuity/runs/db49293dcadaf95caceb0b3e/independent-delivery-readback.json",
+      "final_checkpoint": "/root/.hermes/shared/automation-continuity/runs/db49293dcadaf95caceb0b3e/final-checkpoint.json",
+      "paths_sha256": {
+        "/root/mgs-agent/scripts/mgs_finance_continuity.py": "24a61accdd20ef3db6407dd2e5ca3c13bec86871104e075f049946e84018e2ee",
+        "/root/mgs-agent/scripts/mgs_finance_dec26_evening.py": "46e096fe841e37383f277e4560798158a303c8641beccaebd2fdf77f8086a2bd",
+        "/root/mgs-agent/tests/test_finance_continuity_delivery.py": "539e3e0e15cdcebdc9a2653bde079418291c14b473516ce404bf6b5652be37d3"
+      },
+      "rollback_reference": "/root/.hermes/shared/automation-continuity/runs/db49293dcadaf95caceb0b3e/adapter-rollback",
+      "status": "finance_and_origin_delivery_get_verified",
+      "verified_tests": 42,
+      "report_infra_state": "GET_VERIFIED",
+      "report_infra_message_id": "1586660990777561110"
     }
   ],
   "profile_skill_references": [
