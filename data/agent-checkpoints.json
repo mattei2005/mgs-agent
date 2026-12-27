@@ -7183,6 +7183,16 @@
       "updated_at": "2026-12-19T23:08:31+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1586813110252081344",
+      "next_step": "Reativar somente os mesmos três IDs e reler os estados; sem recorrência.",
+      "objective": "Pausar 441, 439, 440 e reativar à meia-noite na Yolokfx-02-g006",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1586813110252081344/activation.json",
+      "state": "scheduled: 441, 439 e 440 paused por get e retorno 28/12/2026 00h00 america/new_york; uma execução confirmada.",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-27T18:34:26+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SNAP-CORE22-AUTO-1566497067512369283",
       "next_step": "Nenhum:2987 ativa;2955 retida para rollback; Livepatch saudável; PIDs dos agentes iguais; sem reboot; Snap sem candidatos. Observadores d476a2649595 e f17da87f7d57 concluídos/desabilitados sem próximo disparo; histórico automático supersedido pela execução manual.",
@@ -11356,6 +11366,16 @@
       "state": "concluído 3/3: pedido 88c90d96605a055926121852d880799d, batch d627169c7dfc7afdacc256e0b2c1cf37, três raws preservados pelos mesmos ids e três cleans com metadata verificada em exclusivos. mapa publicado e relido na mensagem 1586060452465610872.",
       "thread_id": "1586055737677709414",
       "updated_at": "2026-12-25T16:38:13+00:00"
+    },
+    {
+      "agent": "ares",
+      "id": "ares-flat-1586814534511755275",
+      "next_step": "Verificar estabilidade, bytes, proveniência, conciliação, QA e executar o mesmo fluxo canônico.",
+      "objective": "Tratar e entregar 18 vídeos SHEIN US EN em NICOLAS - Exclusivos",
+      "source": "discord:1516887105543077949/1586814534511755275",
+      "state": "pedido humano autenticado no canal pai; 18 candidatos 1.mp4 a 18.mp4 distintos do restante da entrada; destino canônico resolvido; sem write de mídia.",
+      "thread_id": "1586814534511755275",
+      "updated_at": "2026-12-27T18:35:35+00:00"
     },
     {
       "agent": "ares",
@@ -17011,5 +17031,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:11:59+00:00"
+  "updated_at": "2026-12-27T18:35:35+00:00"
 }
