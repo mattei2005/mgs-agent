@@ -1,0 +1,182 @@
+{
+  "mode": "probe_only",
+  "result": "AUTH_READY",
+  "operation_key": "1466d3beca1a2c48859c324c",
+  "source_key": "native:zeus:2ee720363d7d:20261224T2102",
+  "scheduled_at": "2026-12-24T21:02:00-05:00",
+  "attempt": 182,
+  "owner": "supervisor:681203",
+  "heartbeat": {
+    "at": 1798355301.7820516,
+    "phase": "dispatching",
+    "pid": 681203
+  },
+  "observed_at": "2026-12-27T02:10:47.936696-05:00",
+  "recorded_at": "2026-12-27T02:12:35.107076-05:00",
+  "authority": {
+    "user_id": "344196393512075265",
+    "thread_id": "1563926766286803004",
+    "human_discord_get_verified": [
+      "1563960345826037821",
+      "1575022093777637377",
+      "1579207862499155989",
+      "1569193434189668453"
+    ],
+    "contract_hash": "acaa2c40edc57be8333b82dffec0c5e52a1faf8bbcbf798aa072184bc4685974",
+    "scope_mode": "active_tab_only",
+    "sheet_id": 794137639,
+    "active_account_count": 56
+  },
+  "pc1": {
+    "tailscale_direct_ping_ok": true,
+    "approved_cua_list_windows_ok": true,
+    "profile": "Rodolfo",
+    "route": "business.facebook.com/latest/billing_hub/accounts",
+    "business_id": "155263197283282",
+    "visible_balance_header": "Outstanding balance",
+    "same_capture_ax_pixel_matches": [
+      {
+        "account_id": "1492168699397108",
+        "name": "Yolokfx-US-SHEIN-EN-07-G002",
+        "literal_outstanding_balance": "$30,538.95"
+      },
+      {
+        "account_id": "1193600879907304",
+        "name": "Yolokfx-US-SHEIN-EN-10-G001",
+        "literal_outstanding_balance": "$18.83"
+      },
+      {
+        "account_id": "1667350644977659",
+        "name": "Yolokfx-US-SHEIN-EN-11-G003",
+        "literal_outstanding_balance": "$514.00"
+      },
+      {
+        "account_id": "1929541528211413",
+        "name": "Yolokfx-US-SHEIN-EN-12-G006",
+        "literal_outstanding_balance": "$0.00"
+      }
+    ],
+    "target_auth_challenge_visible": false,
+    "other_native_dialog_candidate_observed": false,
+    "browser_input": false,
+    "shared_lease_acquired": false,
+    "capture": {
+      "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/probe-only-20261227T021047-0500-attempt182-auth-ready.png",
+      "sha256": "28142ab27a6d8e8f9f7d3222345789c4c71eee4f706c9008d5e29650771b0f0c"
+    },
+    "ax_excerpt": {
+      "path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261224T2102/probe-only-20261227T021047-0500-attempt182-auth-ready-ax.json",
+      "sha256": "9906ff914329cf9b4e2f9cefcb66b55baf46a250794c7f54f5ba69a931358e2b"
+    }
+  },
+  "reconciliation": {
+    "checkpoint_sha256": "39dff20e5542c3de3af80f675ab3716a48062f97d1931e818817e6d4c3da660a",
+    "partial_validation_sha256": "7feab25da435cd645b98ebae6e2791cd06bc16530631d851a33644dcf60452b8",
+    "partial_delivery_get_verified": "1585841798918447315",
+    "final_delivery_id": null,
+    "native_fire_claim_present": false,
+    "finance_writer_flock_observed": false,
+    "pending_h_ids": [
+      "1001115192056600",
+      "1018267074603840",
+      "1034081997659047",
+      "1062887799996139",
+      "1085117577390237",
+      "1107653168698121",
+      "1193600879907304",
+      "1245683183659911",
+      "1419148446852410",
+      "1492168699397108",
+      "1498990138663094",
+      "1526280818302320",
+      "1542257646409395",
+      "1583000095650153",
+      "1600310064116258",
+      "1663268201836138",
+      "1667350644977659",
+      "1736068407518263",
+      "1744611463000838",
+      "1753257812779707",
+      "1754588462350629",
+      "1829406761389732",
+      "1851640026221079",
+      "1877104513669062",
+      "1929541528211413",
+      "2031917360813819",
+      "2392553118185242",
+      "2429758060563333",
+      "2633813727134360",
+      "4511685129081248",
+      "536294549227786",
+      "781612907182683",
+      "7840111366055613",
+      "787796726891306",
+      "814915838330687",
+      "869857549542755",
+      "897046653487466",
+      "908704754163659",
+      "937846586033361"
+    ],
+    "pending_d_events": [
+      {
+        "account_id": "1150399088163771",
+        "name": "Creditoparaveiculo-BR-CAR-BR-14-G001",
+        "reason": "new_generic_payment_since_pc1_proof"
+      }
+    ],
+    "newer_partial_validations": [
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261225T0802",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261225T1402",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261225T2102",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261226T0802",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261226T1402",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      },
+      {
+        "source_key": "native:zeus:2ee720363d7d:20261226T2102",
+        "business_refresh_complete": false,
+        "fresh_h_count": 0,
+        "overlap_pending_h": 39
+      }
+    ],
+    "remaining": [
+      "pc1_outstanding_balance",
+      "pc1_card_event",
+      "final_api_reconciliation",
+      "final_sheet_readback",
+      "canonical_delivery_and_exact_discord_get"
+    ]
+  },
+  "mutations": {
+    "queue": false,
+    "checkpoint": false,
+    "workbook": false,
+    "discord_post": false,
+    "browser_input": false,
+    "business": false
+  },
+  "next_step": "Somente o supervisor pode liberar o próximo retry da mesma ocorrência. Reconciliar outra vez os writes posteriores por ID e não reconstituir ou sobrescrever snapshot histórico. Esta captura prova acesso, não coleta ou publicação H/D."
+}
