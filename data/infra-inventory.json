@@ -1338,6 +1338,28 @@
       "report_infra_message_id": "1586471187041615933"
     },
     {
+      "id": "automation-recovery-d79edbded95cd5382535ea6e-pc1-wait-after-2102",
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "business_authority_message_id": "1579207862499155989",
+      "source_key": "native:zeus:2ee720363d7d:20261226T0802",
+      "status": "successor_chain_readback_and_offline_deferral_canary_verified_business_pending",
+      "paths": [
+        "/root/mgs-agent/scripts/mgs_automation_supervisor.py",
+        "/root/mgs-agent/tests/test_automation_recovery_supervisor.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/common-automation-continuity.md"
+      ],
+      "readback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/pc1-offline-reconciliation-after-20261226T2102.json",
+      "readback_sha256": "638f2516f4cd612945285b63c39f08b77c16e29275bbd4e84902d3699128b982",
+      "canary": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/canary-after-20261226T2102.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/rollback-after-20261226T2102",
+      "tests_passed": 96,
+      "skill_mirror_sha256": "7d92a23d56d558d712be6edb4154f6d0fc5ff9ff6e076309f7133c7b34bb27da",
+      "pending_stage": "Natural tick after the current worker exits. Same PC1/Chrome, original 39 H and 7 D events, final API reconciliation, workbook validation and original canonical delivery remain pending. No business target, queue or scheduler mutation by the worker.",
+      "report_infra_status": "delivered_get_verified",
+      "report_infra_message_id": "1586568277965152280"
+    },
+    {
       "id": "automation-recovery-5f87d9298eccedfd899dfa49-pc1-admission",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
