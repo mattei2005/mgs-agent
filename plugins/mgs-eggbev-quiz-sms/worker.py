@@ -72,6 +72,7 @@ def deliver(box, cipher, token, opener, template, track_id=None, direct_url=None
     code, body=api(opener,token,'/api/contacts/'+phone)
     if code==200:
         if not isinstance(body,dict) or body.get('subscriptionStatus')!='OPT_IN':return 'blocked',code,None
+    elif code in (0,401,403,429) or 500<=code<=599:return 'retry_pre_send',code,None
     elif code!=404:return 'not_sent',code,None
     code, body=api(opener,token,'/api/messages',{'accountPhone':SENDER,'contactPhone':phone,'mode':'SINGLE_SMS_STRICTLY','text':text})
     pid=body.get('id') if isinstance(body,dict) else None
@@ -115,7 +116,7 @@ def main(probe=False):
                         return n in (SENDER,'1'+SENDER)
                     assert code==200 and isinstance(rows,list) and result['totalElements']==len(rows) and result['totalPages']<=1 and sum(bound(r) for r in rows if isinstance(r,dict))==1, 'provider sender preflight'
                     expires=now+1800
-                h=rpc(p,{'op':'tick'}); assert type(h.get('live')) is bool and type(h.get('pending')) is int and re.fullmatch('[a-f0-9]{64}',h['template_sha256'])
+                h=rpc(p,{'op':'tick'}); assert type(h.get('live')) is bool and type(h.get('pending')) is int and re.fullmatch('[a-f0-9]{64}',h['template_sha256']) and h.get('recovery_protocol')=='capture-v1'
                 health={'observed_at':now,**h,'sender_verified':True,'worker_link_protocol':'direct-v1'}
                 atomic(STATE/'health.json',health)
                 if probe:print(json.dumps(health)); return 0
@@ -123,8 +124,12 @@ def main(probe=False):
                     t=rpc(p,{'op':'claim'})
                     if t.get('status')=='claimed':
                         template=t['template']; status,http,pid=deliver(box,t['cipher'],token,opener,template,t['id'] if t.get('tracked',False) else None,t.get('direct_url'))
-                        r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
-                        assert r['status']==status
+                        if status=='retry_pre_send':
+                            r=rpc(p,{'op':status,'id':t['id'],'http':http,'cipher':t['cipher']})
+                            status=r['status'];assert status in ('queued','not_sent')
+                        else:
+                            r=rpc(p,{'op':'finish','id':t['id'],'status':status,'http':http,'provider_id':pid})
+                            assert r['status']==status
                         atomic(STATE/'last-result.json',{'status':status,'http':http,'observed_at':int(time.time()),'template_sha256':hashlib.sha256(template.encode('ascii')).hexdigest()})
                         if http in (401,403,429):expires=0
                         continue

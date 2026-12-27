@@ -11370,12 +11370,12 @@
     {
       "agent": "ares",
       "id": "ares-flat-1586814534511755275",
-      "next_step": "Manter writer canônico; verificar RAW same-ID permanente e auditar por fonte antes de publicar mapa do subconjunto ou fechamento. Continuar o saldo pelo mesmo request.",
+      "next_step": "Não repetir mapa ou writes. Reconciliar novos batches e manutenção no mesmo request; conferir outbox parcial e publicar somente saldo auditado, preservando cobertura final de todos os 18 IDs.",
       "objective": "Tratar e entregar 18 vídeos SHEIN US EN em NICOLAS - Exclusivos",
       "source": "discord:1516887105543077949/1586814534511755275",
-      "state": "request f4a407529a0099e5f3cc7314bd021ab1: 18 fontes com qa/sanitização local, primeiro batch completo, 4 tratados relidos em exclusivos (6, 7, 8, 10); os 4 originais permanecem preservados no staging aguardando manutenção; segundo batch claimed e staging isolado. sem mapa publicado.",
+      "state": "request f4a407529a0099e5f3cc7314bd021ab1: 18 qa locais; 8 tratados e relidos na pasta; 4 totalmente auditados e mapa parcial verificado na mensagem 1586823093374943395; outros 4 em exclusivos com originais aguardando preservação definitiva; 10 ainda sem entrega. fire canônico em execução.",
       "thread_id": "1586814534511755275",
-      "updated_at": "2026-12-27T18:58:10+00:00"
+      "updated_at": "2026-12-27T19:08:48+00:00"
     },
     {
       "agent": "ares",
@@ -13166,6 +13166,16 @@
       "state": "closed_owner_saved: rodolfo salvou o destino sem placement na revisão 45 e informou que o deixou assim. a correção do campo router não altera a landing, as utms ou seu contrato de atribuição.",
       "thread_id": "1586053173225726256",
       "updated_at": "2026-12-25T16:48:42+00:00"
+    },
+    {
+      "agent": "zeus",
+      "id": "eggbev-sms-fast-recovery-1586823297306468535",
+      "next_step": "Executar fixture de 403, dedupe e retry sem SMS antes de cutover com rollback",
+      "objective": "Eggbev: abrir o artigo rápido, preservar o pedido de SMS, recuperar falhas e mostrar resultado no WordPress",
+      "source": "Discord:1586823297306468535; plugins/mgs-eggbev-quiz-sms/README.md",
+      "state": "candidate_ready_isolated_tests_pending: baseline delay=0, cinco aceites 1-3s",
+      "thread_id": "1586053173225726256",
+      "updated_at": "2026-12-27T19:12:42+00:00"
     },
     {
       "agent": "zeus",
@@ -17031,5 +17041,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T18:58:10+00:00"
+  "updated_at": "2026-12-27T19:12:42+00:00"
 }

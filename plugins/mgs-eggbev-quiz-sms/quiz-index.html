@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'none'; default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <title>Credit Card Quiz - Eggbev</title>
+  <meta property="og:title" content="Credit Card Quiz - Eggbev">
+  <link rel="canonical" href="https://eggbev.com/quiz/us/cc-v2-form/">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #f2f7f4; color: #102017; }
+    .shell { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: clamp(14px, 4vw, 42px); background: radial-gradient(circle at left top, #22c55e2e, transparent 34%), radial-gradient(circle at right bottom, #14b8a624, transparent 36%), linear-gradient(135deg, #f2f7f4 0%, white 48%, #eefdf4 100%); }
+    .card { position: relative; width: min(100%, 560px); margin: auto; text-align: center; background: white; overflow: hidden; padding: clamp(42px, 7vw, 66px) clamp(22px, 5vw, 52px) clamp(28px, 4vw, 44px); border: 1px solid #16a34a24; border-radius: clamp(26px, 4vw, 34px); box-shadow: 0 28px 80px #0f172a24, 0 8px 22px #16a34a14; }
+    .card::before { content: ''; position: absolute; inset: 0 0 auto; height: 8px; background: linear-gradient(90deg, #16a34a, #22c55e, #14b8a6); }
+    .logo { display: flex; justify-content: center; margin: 0 0 22px; }
+    .logo img { display: block; width: auto; max-width: min(215px, 70%); max-height: 70px; object-fit: contain; }
+    .badge { display: inline-flex; margin: 0 auto 18px; padding: 8px 14px; border-radius: 999px; background: #16a34a1a; color: #15803d; font-size: 13px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; }
+    header { margin: 0 0 clamp(22px, 4vw, 30px); }
+    h1 { max-width: 470px; margin: 0 auto; font-size: 30px; line-height: 1.2; letter-spacing: -.025em; color: #101827; font-weight: 850; }
+    h2 { max-width: 440px; margin: 0 auto clamp(22px, 4vw, 32px); font-size: clamp(16px, 1.65vw, 19px); line-height: 1.45; font-weight: 600; color: #31403a; }
+    h2:focus { outline: none; }
+    #credit-score-question { color: #15803d; font-weight: 700; }
+    .options { display: flex; flex-direction: column; gap: clamp(14px, 2.2vw, 18px); width: 100%; max-width: 470px; margin: 0 auto clamp(26px, 5vw, 34px); }
+    [hidden] { display: none !important; }
+    .cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: clamp(58px, 6vw, 68px); padding: 17px 24px; cursor: pointer; text-decoration: none; text-align: center; font: inherit; font-size: clamp(16px, 1.6vw, 18px); font-weight: 750; line-height: 1.2; border-radius: 999px; transition: transform .16s, background .16s, border-color .16s, box-shadow .16s; }
+    .cta { border: 1px solid #dce5df; background: #f4f7f5; color: #31403a; }
+    .cta:focus-visible { outline: 3px solid #3b82f661; outline-offset: 3px; }
+    @media (hover: hover) and (pointer: fine) {
+      .cta:hover { transform: translateY(-1px); border-color: #166534; background: linear-gradient(#15803d, #166534); color: #fff; box-shadow: 0 16px 30px #16a34a52, inset 0 1px 0 #ffffff52; }
+      .cta:active { transform: none; }
+    }
+    #step-two .options .cta { background: #31403a; border-color: #31403a; color: #fff; }
+    footer { font-size: 8px; line-height: 1.65; color: #80878f; }
+    footer::before { content: ''; display: block; width: 100%; height: 1px; margin: 0 auto 16px; background: linear-gradient(90deg, transparent, #0f172a1f, transparent); }
+    footer a { color: inherit; text-underline-offset: 2px; }
+    footer .sms-legal { font-size: 8px; }
+    footer p { width: min(100%, 196px); margin: 10px auto 0; font-size: 8px; line-height: 1.5; color: #535e58; }
+    @media (max-width: 480px) {
+      .shell { padding: 14px; }
+      .card { width: calc(100vw - 28px); max-width: 400px; padding: 40px 22px 26px; border-radius: 24px; }
+      h1 { font-size: 22px; line-height: 1.22; }
+      .options { gap: 14px; margin-bottom: 26px; }
+      .cta { min-height: 58px; font-size: 16px; }
+      .logo img { max-height: 58px; }
+    }
+    @media (max-height: 700px) { .shell { padding-block: 24px; } }
+    @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+    .contact-preview { margin: 0 auto 16px; padding: 14px 16px; width: 100%; max-width: 470px; border: 1px solid #dce5df; border-radius: 16px; background: #f8fbf9; text-align: left; }
+    .contact-preview p { margin: 0 0 12px; color: #45564a; font-size: 12px; line-height: 1.45; }
+    .contact-preview label { display: block; margin-bottom: 10px; color: #31403a; font-size: 13px; line-height: 1.45; font-weight: 650; }
+    .contact-preview input:not([type=checkbox]) { width: 100%; margin-top: 4px; padding: 10px 12px; border: 1px solid #bccfc2; border-radius: 9px; background: #fff; color: #102017; font: inherit; font-size: 16px; }
+    .contact-preview .consent-line { display: flex; align-items: flex-start; gap: 8px; font-weight: 450; margin: 0; font-size: 8px; line-height: 1.5; min-height: 24px; }
+    .contact-preview .consent-line input[type="checkbox"] { width: 8px; height: 8px; min-width: 8px; min-height: 8px; flex: 0 0 8px; }
+    .contact-preview input[type=checkbox] { flex: 0 0 auto; margin: 2px 0 0; width: 17px; height: 17px; accent-color: #15803d; }
+    .contact-preview a { color: #166534; text-underline-offset: 2px; }
+    .contact-preview input:focus-visible, .contact-preview a:focus-visible { outline: 2px solid #15803d; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="card" aria-labelledby="title">
+      <div class="logo"><img src="eggbev-logo.png" alt="Eggbev"></div>
+      <div class="badge">Quick Eligibility Check</div>
+      <header><h1 id="title">Find the Best Credit Card for You</h1></header>
+      <section id="step-one" aria-labelledby="q1">
+        <h2 id="q1">What credit limit do you need?</h2>
+        <div class="options">
+          <button class="cta yes" type="button">$1,000–$1,999</button>
+          <button class="cta no" type="button">$2,000–$2,999</button>
+          <button class="cta no" type="button">$3,000–$3,999</button>
+          <button class="cta no" type="button">$4,000 or more</button>
+        </div>
+      </section>
+      <section id="step-two" aria-labelledby="q2" hidden>
+        <h2 id="q2" tabindex="-1"><span id="credit-score-question">Do you have a bad credit score?</span><br><span id="credit-offer-intro">Fill the form below and we will send the best credit card offer for you !</span></h2>
+        <form id="contact-preview" class="contact-preview" aria-label="Optional contact form" autocomplete="off" novalidate>
+          <label for="preview-name">Name
+            <input id="preview-name" type="text" placeholder="Your name" maxlength="100" autocomplete="off">
+          </label>
+          <label for="preview-phone">U.S. phone number
+            <input id="preview-phone" type="tel" inputmode="tel" placeholder="(000) 000-0000" maxlength="24" autocomplete="off">
+          </label>
+          <label class="consent-line" for="preview-terms">
+            <input id="preview-terms" type="checkbox">
+            <span>By submitting this form and providing your mobile number, you consent to receive Promotional messages from Eggbev. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for assistance. Consent is not a condition of purchase. <a href="https://eggbev.com/terms-of-service/" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="https://eggbev.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span>
+          </label>
+          <label class="consent-line" for="account-alerts">
+            <input id="account-alerts" type="checkbox">
+            <span>I would also like to receive Account Alerts &amp; Service Related Messages</span>
+          </label>
+          <p id="sms-status" role="status" hidden></p>
+        </form>
+        <div class="options">
+          <a class="cta yes" href="https://eggbev.com/rec-us-cc-bankamericard-card/">SHOW MY OFFER</a>
+        </div>
+      </section>
+      <footer>
+        <a href="https://eggbev.com/privacy-policy/">Privacy Policy</a><span aria-hidden="true"> | </span><a href="https://eggbev.com/terms-of-service/">Terms of Service</a><span aria-hidden="true"> | </span><a href="#disclaimer">Disclaimer</a>
+        <div class="sms-legal"><a href="https://eggbev.com/sms-privacy-policy/">SMS Privacy Policy</a><span aria-hidden="true"> | </span><a href="https://eggbev.com/sms-terms-conditions/">SMS Terms &amp; Conditions</a></div>
+        <p id="disclaimer" tabindex="-1">For informational purposes only. This quiz does not check your credit or determine eligibility. Approval and terms are set by the card issuer.</p>
+        <p class="eggbev-ownership">Eggbev.com Blog is owned by Mattei Services Inc.</p>
+      </footer>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const stepOne = document.getElementById('step-one');
+      const stepTwo = document.getElementById('step-two');
+      const answers = stepTwo.querySelectorAll('.options .cta');
+      const landing = new URL(answers[0].href);
+      const internal = new Set(['page_id', 'p', 'mgs_dq_country', 'mgs_dq_slug']);
+      for (const [key, value] of new URLSearchParams(location.search)) {
+        if (!internal.has(key) && !landing.searchParams.has(key)) landing.searchParams.append(key, value);
+      }
+      const form = document.getElementById('contact-preview');
+      const name = document.getElementById('preview-name');
+      const phone = document.getElementById('preview-phone');
+      const terms = document.getElementById('preview-terms');
+      const usNumber = /^(?:983[2-57-9]\d{6}|(?:2(?:0[1-35-9]|1[02-9]|2[03-57-9]|3[1459]|4[08]|5[1-46]|6[0279]|7[02469]|8[13])|3(?:0[1-57-9]|1[02-9]|2[013-79]|3[0-24679]|4[167]|5[0-3]|6[01349]|8[056])|4(?:0[124-9]|1[02-579]|2[3-5]|3[0245]|4[023578]|58|6[349]|7[02589]|8[04])|5(?:0[1-57-9]|1[0235-8]|20|3[0149]|4[01]|5[179]|6[1-47]|7[0-5]|8[0256])|6(?:0[1-35-9]|1[024-9]|2[03689]|3[016]|4[0156]|5[01679]|6[0-279]|78|8[0-269])|7(?:0[1-46-8]|1[2-9]|2[04-8]|3[0-2478]|4[0378]|5[47]|6[02359]|7[0-59]|8[156])|8(?:0[1-68]|1[02-8]|2[0168]|3[0-2589]|4[03578]|5[046-9]|6[02-5]|7[028])|9(?:0[1346-9]|1[02-9]|2[0589]|3[0146-8]|4[01357-9]|5[12469]|7[0-3589]|8[04-69]))[2-9]\d{6})$/;
+      form.reset();
+      form.addEventListener('submit', e => e.preventDefault());
+      phone.addEventListener('input', event => {
+        if (event.isComposing) return;
+        const raw = phone.value;
+        if (!/^\s*\+?[0-9().\s-]*$/.test(raw)) return;
+        const digits = raw.replace(/\D/g, '');
+        let national = digits;
+        let prefix = 0;
+        if (raw.trimStart().startsWith('+') || digits.startsWith('1')) {
+          if (digits.length !== 11 || !digits.startsWith('1')) return;
+          national = digits.slice(1);
+          prefix = 1;
+        }
+        if (national.length > 10) return;
+        const caret = phone.selectionStart ?? raw.length;
+        const digitsToLeft = Math.max(0, raw.slice(0, caret).replace(/\D/g, '').length - prefix);
+        let formatted = national ? '(' + national.slice(0, 3) : '';
+        if (national.length > 3) formatted += ') ' + national.slice(3, 6);
+        if (national.length > 6) formatted += '-' + national.slice(6);
+        if (formatted === raw) return;
+        phone.value = formatted;
+        let pos = 0;
+        if (caret === raw.length) pos = formatted.length;
+        else for (let remaining = digitsToLeft; pos < formatted.length && remaining > 0; pos++) {
+          if (/\d/.test(formatted[pos])) remaining--;
+        }
+        phone.setSelectionRange(pos, pos);
+      });
+      for (const field of [name, phone, terms]) {
+        field.addEventListener('input', () => field.setCustomValidity(''));
+      }
+      window.addEventListener('pageshow', event => { if (event.persisted) form.reset(); });
+      const smsStatus = document.getElementById('sms-status');
+      let sending = false;
+      let intent = null;
+      for (const answer of answers) {
+        answer.href = landing.href;
+        answer.addEventListener('click', async event => {
+          if (sending) { event.preventDefault(); return; }
+          if (!terms.checked) { form.reset(); return; }
+          event.preventDefault();
+          const raw = phone.value.trim();
+          const digits = raw.replace(/\D/g, '');
+          const national = digits.length === 11 && digits[0] === '1' ? digits.slice(1) : digits;
+          const formatOK = /^\+?[0-9().\s-]+$/.test(raw) && (!raw.startsWith('+') || (digits.length === 11 && digits[0] === '1'));
+          name.setCustomValidity(name.value.trim() ? '' : 'Enter your name.');
+          phone.setCustomValidity(formatOK && usNumber.test(national) ? '' : 'Enter a valid U.S. phone number.');
+          if (!form.reportValidity()) return;
+          if (!intent || intent.phone !== national) intent = {phone: national, id: crypto.randomUUID()};
+          sending = true;
+          smsStatus.hidden = false;
+          smsStatus.textContent = 'Requesting your text…';
+          const payload = JSON.stringify({phone: national, consent: true, request_id: intent.id});
+          const capture = async (path) => {
+            const r = await fetch(path, {
+              method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error', keepalive: true,
+              headers: {'Content-Type': 'application/json'}, body: payload
+            });
+            return r.status === 202 && (await r.json()).status === 'queued';
+          };
+          const fastCapture = (path, budget) => new Promise(resolve => {
+            const timer = setTimeout(() => resolve(false), budget);
+            capture(path).then(resolve, () => resolve(false)).finally(() => clearTimeout(timer));
+          });
+          try {
+            const saved = await fastCapture('/quiz/us/cc-v2-form/submit-sms.php', 400)
+              || await fastCapture('/quiz/us/cc-v2-form/receive-article.php', 700);
+            if (saved) form.reset();
+            window.location.assign(landing.href);
+          } finally {
+            sending = false;
+          }
+        });
+      }
+      for (const answer of stepOne.querySelectorAll('button')) {
+        answer.addEventListener('click', () => {
+          stepOne.hidden = true;
+          stepTwo.hidden = false;
+          document.getElementById('q2').focus({preventScroll: true});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

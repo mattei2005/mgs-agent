@@ -103,6 +103,15 @@ function render_report(): void {
       <article class="eg-kpi" data-metric="clicks"><h3>Cliques únicos</h3><strong><?php echo esc_html(number_format_i18n($m['clicks'])); ?></strong><p>Um clique contabilizado por SMS rastreável.</p></article>
       <article class="eg-kpi eg-kpi-accent" data-metric="ctr"><h3>Taxa de clique</h3><strong><?php echo esc_html($ctr); ?></strong><p><?php echo esc_html($m['tracked']?$countLabel:'Nenhum SMS aceito com link rastreável no período.'); ?></p></article>
     </div>
+    <section class="eg-box eg-diagnostics" aria-label="Registro e recuperação dos pedidos de SMS">
+      <h3>Registro e recuperação</h3>
+      <dl><?php foreach(['requests'=>'Pedidos registrados','backup_capture'=>'Salvos pelo caminho de reserva','retry_pending'=>'Aguardando nova tentativa','recovered'=>'Recuperados e aceitos'] as $key=>$text): ?>
+        <div><dt><?php echo esc_html($text); ?></dt><dd><?php echo esc_html(number_format_i18n($m[$key])); ?></dd></div>
+      <?php endforeach; ?>
+        <div><dt>Tempo médio até o aceite</dt><dd><?php echo esc_html($m['timed_accepts']?number_format_i18n($m['accept_seconds']/$m['timed_accepts'],1).' s':'Sem base'); ?></dd></div>
+      </dl>
+      <p class="eg-help">O relógio começa quando o pedido entra na fila e termina no aceite da SimpleTexting. Não mede a entrega no celular. Tentativas que não chegaram a nenhum caminho de captura não são pedidos registrados.</p>
+    </section>
     <?php render_daily($report['days'],$m);
     $hasDiagnostic=($m['pending']+$m['rejected']+$m['failed']+$m['blocked']+$m['unknown'])>0; ?>
     <details class="eg-box eg-diagnostics" <?php if($hasDiagnostic)echo 'open'; ?>>
