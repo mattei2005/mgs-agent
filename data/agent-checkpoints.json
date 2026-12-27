@@ -15822,12 +15822,12 @@
     {
       "agent": "ares",
       "id": "shein-1586768279635239036",
-      "next_step": "Executar o plano validado pelo writer central; conferir cinco campanhas e dez anúncios, QA, parâmetros e UTMs; cadastrar chaves na SB.",
-      "objective": "Duplicar C245 em cinco campanhas Yolokfx-02-g006 com dez vídeos, USD 60 por campanha, Cost per result goal USD 0.90 e CTA da campanha fonte",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/preflight-blockers/shein-1586768279635239036/cta-amendment.json",
-      "state": "emenda autenticada: nicolas autorizou o cta da fonte no mesmo pedido. dez vídeos reservados, reconciliados e prontos na meta; plano central foi gerado, sem cópias confirmadas até o preflight.",
+      "next_step": "Conferir QA de todos os IDs, ativação e horário; depois cadastrar UTMs do readback terminal na Smart Bidding.",
+      "objective": "Concluir cinco cópias C245, dez vídeos, CTA Get Offer herdado, USD 60 por dia e COCAP USD 0.90",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1586768279635239036/state.json",
+      "state": "cinco campanhas e dez anúncios criados pausados pelo engine. get fresco confirmou dez posts novos e cta get offer; retomada canônica apenas de qa, pós-processamento e ativação, sem replay da criação.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-27T15:51:58+00:00"
+      "updated_at": "2026-12-27T15:57:43+00:00"
     },
     {
       "agent": "ares",
@@ -16991,5 +16991,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T15:51:58+00:00"
+  "updated_at": "2026-12-27T15:57:43+00:00"
 }
