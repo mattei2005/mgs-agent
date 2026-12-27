@@ -161,6 +161,15 @@ Autoridade: Rodolfo `1584946603188424796`, thread `1545426987756298340`, em resp
 - Regra executável publicada: `unidentified_operation_by_domain_country.eggbev.com|gb`. Release `eggbev-gb-bot-1584946603188424796`, 610 testes completos (333 Node/277 Python), ensaio real, backup e hashes local/remoto validados. Complemento de20/12 aplicado:457linhas/49grupos,48grupos anteriores preservados, revisão812/audit10478, zero pendências e replay idempotente.
 - Cadeia diária retomada para21/12:445linhas/52grupos, revisão814/audit10482, zero pendências; novo replay sem duplicação. Gastos e receita completos até21/12, próxima data22/12 ainda corrente. API e seis checks desktop/mobile passaram em cada data; sessões temporárias encerradas. Fonte: `reports/finance-eggbev-gb-bot-1584946603188424796.md`; checkpoint `ZEUS-FINANCE-EGGBEV-GB-BOT-1584946603188424796`.
 
+## Eggbev US — medium literal `sms` em direto desde 25/12/2026
+
+Autoridade: Rodolfo `1586594687479709779`, thread `1545426987756298340`, resposta à exceção de 25/12: `g006-s` / `us-cc-en`.
+
+- A linha pendente tem placement `pl_digital-trust_eggbev_us`, medium literal **`sms`**, campanha `eggbev-quiz`, CAD `0.047300218355273364`. Não é medium vazio: o alerta resumido não expôs esse detalhe da fonte.
+- Classificar esse medium exato em `eggbev.com|us` como Nicolas/tráfego direto, `g006-s`, vertical existente `us-cc-en`, desde a data financeira 25/12/2026. Regra permanente para a mesma combinação domínio/país/medium; preservar o medium bruto na linhagem.
+- Não mudar a regra de vazio/`-` (`g006-d`), media explícitos `-d`/`-s`, gestores canônicos, outras strings desconhecidas, países/subdomínios ou lançamentos anteriores. A confirmação não autoriza todo Eggbev em direto, mudança no tracking ou nova campanha.
+- Complementar somente a parcela pendente sob a mesma identidade de fonte, mantendo os 47 grupos existentes. Regra candidata: `exact_medium_tag_by_domain_country.eggbev.com|us.sms`; publicação, aplicação e aceite pertencem ao checkpoint `ZEUS-FINANCE-EGGBEV-SMS-1586594687479709779`, não são comprovados somente por este registro.
+
 ## Fontes obrigatórias
 
 O par diário é completo somente com:

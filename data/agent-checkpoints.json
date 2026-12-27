@@ -8567,12 +8567,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-EGGBEV-SMS-1586594687479709779",
-      "next_step": "Candidato, testes e ensaio; publicação guardada, complemento, replay e API/UI.",
-      "objective": "Classificar exceção Eggbev US medium sms como g006-s/us-cc-en; completar somente CAD0.047300218355273364 em 25/12 e salvar regra exata permanente",
-      "source": "docs/finance-gam-email-automation.md",
-      "state": "autoridade discord validada; fonte contém sms/eggbev-quiz, não medium vazio. demais regras eggbev, inclusive ausência bot, preservadas. preparação isolada em andamento.",
+      "next_step": "Aguardar gate Python, publicar por publish.py e aplicar pelo intake canônico com par original; replay, API/UI e report.",
+      "objective": "Aplicar somente complemento Eggbev US medium sms g006-s/us-cc-en em 25/12 e regra exata permanente",
+      "source": "apps/finance-system/private/eggbev-sms-1586594687479709779",
+      "state": "candidato isolado; ensaio real aprovou 461 linhas/48 grupos, 47 anteriores intactos. 54 regressões focadas e gate node aprovados. gate python em execução silenciosa proc_3906b6487503; nenhuma publicação/escrita financeira ainda.",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-27T04:02:10+00:00"
+      "updated_at": "2026-12-27T04:12:31+00:00"
     },
     {
       "agent": "zeus",
@@ -16941,5 +16941,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T04:02:10+00:00"
+  "updated_at": "2026-12-27T04:12:31+00:00"
 }
