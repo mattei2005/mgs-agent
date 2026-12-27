@@ -90,10 +90,16 @@ DEC22_AFTERNOON_KEY = '0f305ba4a28f62c1b4fe17a0'
 DEC22_AFTERNOON_RUN = DEC22_QUEUE / 'runs' / DEC22_AFTERNOON_KEY
 DEC22_AFTERNOON_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261222T1402')
 RECOVERIES[DEC22_AFTERNOON_KEY] = (DEC22_AFTERNOON_RUN, 'historical-final-workbook.json')
+DEC26_MORNING_KEY = 'd79edbded95cd5382535ea6e'
+DEC26_MORNING_NATIVE_RUN = Path('reports/meta-manual-payments-runs/cron-20261226T0802')
+DEC26_MORNING_RUN = DEC22_QUEUE / 'runs' / DEC26_MORNING_KEY
+DEC26_MORNING_SUCCESSOR = '2026-12-26T21:02:00-05:00'
+RECOVERIES[DEC26_MORNING_KEY] = (DEC26_MORNING_RUN, 'historical-final-workbook.json')
 HISTORICAL_FINANCE = {
     DEC21_KEY: (DEC21_NATIVE_RUN, 'resume-safe-attempt163-'),
     DEC22_MORNING_KEY: (DEC22_MORNING_NATIVE_RUN, 'resume-safe-attempt99-'),
     DEC22_AFTERNOON_KEY: (DEC22_AFTERNOON_NATIVE_RUN, 'resume-safe-attempt107-'),
+    DEC26_MORNING_KEY: (DEC26_MORNING_NATIVE_RUN, ''),
 }
 SEPARATE_FINANCE_DELIVERY = (DEC23_EVENING_KEY, DEC24_MORNING_KEY, *HISTORICAL_FINANCE)
 ACTIVE_OCCURRENCES = {
@@ -105,6 +111,7 @@ ACTIVE_OCCURRENCES = {
     DEC22_MORNING_KEY: (DEC22_MORNING_SOURCE, DEC22_HASH, DEC22_MORNING_SLOT, DEC22_MORNING_NOTICE),
     DEC24_MORNING_KEY: (DEC24_MORNING_SOURCE, DEC22_HASH, DEC24_MORNING_SLOT, DEC24_MORNING_NOTICE),
     DEC22_AFTERNOON_KEY: (SOURCE + ':20261222T1402', DEC22_HASH, '2026-12-22T14:02:00-05:00', '1585010691289382973'),
+    DEC26_MORNING_KEY: (SOURCE + ':20261226T0802', DEC22_HASH, '2026-12-26T08:02:00-05:00', '1586369599836786809'),
 }
 
 
@@ -208,6 +215,9 @@ def scope(job, *, key=KEY):
             and (key not in HISTORICAL_FINANCE or (
                 (job.get('origin') or {}).get('user_id'), (job.get('origin') or {}).get('thread_id'))
                 == ('344196393512075265', THREAD))
+            and (key != DEC26_MORNING_KEY or (
+                job.get('last_status') == 'ok'
+                and (job.get('last_dispatch') or {}).get('scheduled_at') == DEC26_MORNING_SUCCESSOR))
             and (key != DEC23_EVENING_KEY or (
                 (job.get('origin') or {}).get('user_id') == '344196393512075265'
                 and (job.get('origin') or {}).get('thread_id') == THREAD
@@ -220,8 +230,11 @@ def scope(job, *, key=KEY):
 
 def active_source_matches(key, source_key, source):
     expected_source, job_hash, slot, _ = ACTIVE_OCCURRENCES[key]
-    return (source_key, source.get('contract_hash'), source.get('scheduled_at'), source.get('origin_thread_id')) == (
-        expected_source, job_hash, slot, THREAD)
+    return ((source_key, source.get('contract_hash'), source.get('scheduled_at'), source.get('origin_thread_id')) == (
+        expected_source, job_hash, slot, THREAD) and (key != DEC26_MORNING_KEY or (
+        source.get('kind'), source.get('profile'), source.get('job_id'), source.get('thread_id'),
+        source.get('authority_message_id'), source.get('checkpoint')) == (
+        'native', 'zeus', JOB, THREAD, '1579207862499155989', str(BASE / DEC26_MORNING_NATIVE_RUN / 'checkpoint-partial.json'))))
 
 
 def authored(sheet):
@@ -688,6 +701,9 @@ def historical_receipt(base, contract, book, *, key):
     if key == DEC22_AFTERNOON_KEY:
         from mgs_finance_historical_d import verify_dec22_afternoon
         return verify_dec22_afternoon(base, contract, book)
+    if key == DEC26_MORNING_KEY:
+        from mgs_finance_dec26_morning import verify
+        return verify(base, contract, book)
     run, snapshot = RECOVERIES[key]
     native_run, prefix = HISTORICAL_FINANCE[key]
     source, job_hash, slot, notice = ACTIVE_OCCURRENCES[key]
@@ -805,7 +821,7 @@ def seal_historical(base=BASE, reader=read_workbook, *, key):
         book = reader(contract)
         run, name = RECOVERIES[key]
         snapshot = base / run / name
-        if key == DEC22_AFTERNOON_KEY and not snapshot.exists():
+        if key in (DEC22_AFTERNOON_KEY, DEC26_MORNING_KEY) and not snapshot.exists():
             historical_receipt(base, contract, book, key=key)
             atomic(snapshot, book)
         assert book == load(snapshot), 'worksheet changed before the historical seal'
@@ -969,6 +985,9 @@ def render(receipt, contract):
             d_summary = 'O evento pendente era crédito publicitário; a última cobrança no cartão foi preservada.'
         if receipt.get('continuity_key') == DEC22_AFTERNOON_KEY:
             d_summary = 'Dois eventos reconciliados: uma cobrança no cartão e um crédito publicitário. A cobrança mais recente já publicada foi preservada.'
+        if receipt.get('continuity_key') == DEC26_MORNING_KEY:
+            d_summary = (f"{len(receipt['D_original_events_reconciled'])} cobranças pagas no cartão confirmadas e registradas. "
+                         f"{len(receipt['later_slot_pending_d'])} evento posterior segue na rodada correspondente.")
         return (f"Atualização de {slot:%d/%m às %Hh%M} recuperada e conferida na aba Contas com saldo.\n"
                 f"https://docs.google.com/spreadsheets/d/{contract['spreadsheet_id']}/edit#gid={contract['sheet_id']}\n\n"
                 f"• {receipt['accounts']} contas conferidas: {groups['Cartão de crédito']} no cartão e {groups['Linha de crédito']} na linha. Três abas congeladas preservadas.\n"
@@ -1009,7 +1028,8 @@ def reconcile_evening_delivery(payload, *, get=None, key=DEC23_EVENING_KEY):
     stamp = datetime.fromisoformat(slot)
     slot_label = stamp.strftime('%d/%m')
     slot_time = stamp.strftime('%H[h:]%M')
-    expected_notice = ('Você precisa autenticar a Meta no Chrome do PC1.' if key in HISTORICAL_FINANCE
+    expected_notice = ('o PC1 está sem conexão' if key == DEC26_MORNING_KEY
+                       else 'Você precisa autenticar a Meta no Chrome do PC1.' if key in HISTORICAL_FINANCE
                        else 'A atualização das 08h02 ET não foi concluída porque a API da Meta atingiu o limite de chamadas' if key == DEC24_MORNING_KEY
                        else 'A atualização das 21h02 ficou na fila')
     notice = get('GET', url + '/' + notice_id)
