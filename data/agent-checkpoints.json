@@ -11110,12 +11110,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1587118102103986186",
-      "next_step": "Congelar os 18 IDs por nome exato e estabilidade; reconciliar registry/claims e validar proveniência antes de registrar.",
+      "next_step": "Consumir em writer único os batches do mesmo request e o complete canônico; auditar os originais e destinos e publicar o mapa na origem.",
       "objective": "Tratar e arquivar o lote explícito 1–18 cleaned de Nicolas em SHEIN_US_EN/VID/Exclusivos",
-      "source": "discord://1185714635991679006/1516887105543077949/1587118102103986186",
-      "state": "pedido humano autenticado no canal pai; entrada flat ativa e destino exclusivo resolvido. nenhum write de mídia neste pedido.",
+      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/plan.json",
+      "state": "18 ids congelados, autorização autenticada, sha e qa origem/clean confirmados, sem duplicatas. request 614fc35107c7aca632ebe0abeb7c8985 registrado e plano bindado.",
       "thread_id": "1587118102103986186",
-      "updated_at": "2026-12-28T14:42:03+00:00"
+      "updated_at": "2026-12-28T14:48:49+00:00"
     },
     {
       "agent": "ares",
@@ -17151,5 +17151,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:42:03+00:00"
+  "updated_at": "2026-12-28T14:48:50+00:00"
 }
