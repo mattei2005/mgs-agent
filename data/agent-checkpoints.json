@@ -7746,6 +7746,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-ARCHIVE-EXCLUSIVE-ALIAS-755D7A1A-20261228",
+      "next_step": "Drive confirmou atalho 1DhLlES1bTEq4uB_RMYO_-CuSYMeEUbzF explicitamente na lixeira em NICOLAS - Exclusivos; SA não pode restaurar. Arquivo permanente, fontes, ACK e reserva íntegros. Se não intencional, dono restaura o mesmo atalho na mesma pasta; Zeus valida entrega, stock e job exato sem recópia. Se intencional, preservar e aguardar decisão para esse ID. O cron original 83b148017b4d permanece; slice verde não fecha o caso.",
+      "objective": "Reconciliar o atalho exclusivo do job 755d7a1a7baad517d764e711b9e39dbc, preservando os mesmos IDs, vídeo e reserva.",
+      "source": "/root/.hermes/profiles/zeus/artifacts/archive-monitor-investigations/ARES-ARCHIVE-CRON-20261228T081120Z-755d7a1a.json",
+      "state": "blocked_owner_disposition",
+      "thread_id": "1562078493498540042",
+      "updated_at": "2026-12-28T08:16:13+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-ARCHIVE-EXCLUSIVE-ALIASES-20261227",
       "next_step": "19:26 EST: SOURCE_CHANGED veio de ensure_shortcuts após cache/ACK, não de bytes/quota. Jobs 69eed88809c98b786fc1391f55a51295 e 6a60086782d0cc9c1b9f26331739ce4e: ACKs e streams 4 fontes + 4 arquivados íntegros, compat nativa aprovada. Atalhos 1U5u3bs_H_ibAndGUQ5qiFmLgxVCu1wnG e 1fGvNhWsBBkie2Vi-PqNQp6iwXlp2bdlN explicitamente na lixeira, nenhum substituto ativo no NICOLAS - Exclusivos, SA canUntrash=false. Autoria não atribuída; Drive Activity SERVICE_DISABLED. Se descarte não intencional, dono restaura os mesmos IDs e Zeus valida ambos os recibos de entrega, stock e monitor, sem cópia. Se intencional, preservar descarte e obter decisão específica de reconciliação; slice verde não fecha IDs. Sem mutação Google e sem novo writer/cron.",
       "objective": "Reconciliar os dois atalhos exclusivos de Nicolas sem alterar os IDs, a reserva ou o arquivo permanente",
@@ -17091,5 +17101,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T03:00:53+00:00"
+  "updated_at": "2026-12-28T08:16:13+00:00"
 }
