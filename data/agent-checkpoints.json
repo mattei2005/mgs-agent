@@ -15961,6 +15961,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1587198203273420944",
+      "next_step": "Pedido concluído; pendente somente análise assíncrona da Meta, sem confirmar entrega.",
+      "objective": "Duplicar a campanha 050 cinco vezes na Yolokfx Conta 09, com início imediato e orçamento e lance da fonte",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1587198203273420944/closure-receipt.json",
+      "state": "cinco cópias da 050 (075, 076, 077, 078, 079) ativas na meta; dez anúncios habilitados, todos em análise. orçamento de usd 20 por campanha por dia, usd 100 no lote; cocap usd 0,40. cadastro sb e inserção gam confirmados pelo serviço para ambas as chaves.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-28T20:08:20+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -17191,5 +17201,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T19:21:34+00:00"
+  "updated_at": "2026-12-28T20:08:20+00:00"
 }
