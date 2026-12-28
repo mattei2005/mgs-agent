@@ -11110,12 +11110,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1587118102103986186",
-      "next_step": "Auditar os dois batches restantes e publicar apenas os seis IDs ainda não mapeados; confirmar cobertura integral e preservação por mesmo ID.",
+      "next_step": "Conferir recibo native same-ID dos dois últimos; correr auditoria integral, reler as três partes anteriores e publicar mapa do saldo de seis IDs.",
       "objective": "Tratar e arquivar o lote explícito 1–18 cleaned de Nicolas em SHEIN_US_EN/VID/Exclusivos",
-      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-12-2294412.json",
-      "state": "request 614fc35107c7aca632ebe0abeb7c8985: 12 de 18 com clean em exclusivos, raw permanente, reserva e mapa parcial verificados; terceira parte na mensagem 1587129921128497315. saldo de 6 no executor canônico.",
+      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-16-2301076.json",
+      "state": "request 614fc35107c7aca632ebe0abeb7c8985 complete com 18 recibos de clean; 16 fontes já auditadas integralmente e 12 publicadas. raws nativos dos arquivos 14 e 17 ainda em passagem de preservação, não creditados como entrega integral.",
       "thread_id": "1587118102103986186",
-      "updated_at": "2026-12-28T15:32:12+00:00"
+      "updated_at": "2026-12-28T15:43:13+00:00"
     },
     {
       "agent": "ares",
@@ -17151,5 +17151,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:32:12+00:00"
+  "updated_at": "2026-12-28T15:43:13+00:00"
 }
