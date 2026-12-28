@@ -1,0 +1,71 @@
+{
+  "2323706575049143": {
+    "events": [
+      {
+        "time": "2026-12-28T09:01:10+00:00",
+        "local_day": "2026-12-28",
+        "cents": "4698",
+        "currency": "USD",
+        "evidence": "unique_account_local_date_currency_amount_and_explicit_paid_card"
+      }
+    ],
+    "prior_proof": {
+      "account_id": "2323706575049143",
+      "business_id": "155263197283282",
+      "ui_url_account_id_verified": true,
+      "read_at": "2026-12-09T21:35:52.861902-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/d/2323706575049143/accounts-route-scroll-focused/verified-2323706575049143.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261209T2102/d/2323706575049143/accounts-route-scroll-focused/receipt.json",
+      "rows": [
+        {
+          "date": "Dec 9, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "147.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 5, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "147.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 2, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "147.00",
+          "status": "Paid"
+        }
+      ],
+      "latest_card": {
+        "date": "Dec 9, 2026",
+        "method": "American Express ···· 4173",
+        "amount": "147.00",
+        "status": "Paid"
+      },
+      "status": "verified_card",
+      "no_recent_spending_message": false
+    },
+    "visual": {
+      "business_id": "155263197283282",
+      "asset_id": "2323706575049143",
+      "payment_account_id": "2323706575049143",
+      "transactions": [
+        {
+          "date": "Dec 28, 2026",
+          "method": "American Express •••• 4173",
+          "amount": "$46.98",
+          "status": "Paid"
+        }
+      ],
+      "latest_paid_card": "American Express •••• 4173",
+      "authentication_gate": false,
+      "page_error": false
+    },
+    "sha256": {
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261228T0802/D/scroll-ax.json": "ea40121de139704d94f962428b5fb68029ecb26488c04f67fbb2065bdfcf0468",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261228T0802/D/scroll.png": "9c08097cb19ba9e6d749d85912b594f9920f43fa4d8d0ab0b6757bb8f3754fe0",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261228T0802/D/scroll.txt": "401345216686cc44cb7b186189f3e2b930a83ef5214d6ff5eeaea1f11de88672"
+    },
+    "read_at": "2026-12-28T08:21:25.977907-05:00"
+  }
+}
