@@ -15942,12 +15942,12 @@
     {
       "agent": "ares",
       "id": "shein-1587134231950139424",
-      "next_step": "Autorizar manutenção delimitada da compilação agrupada SHEIN fora da transação para CTA explícito e limpeza da descrição, preservando parâmetros, origem e relógio; depois refazer preflight e dry-run do mesmo pedido. Nenhum writer chamado.",
-      "objective": "Yolokfx-02-g006: duplicar C245 uma vez, US$70, Cost per result goal US$0.90, início imediato após QA/aprovação, 2 anúncios com os vídeos 026/027, copy literal, LEARN_MORE e descrição vazia",
-      "source": "Discord 1558134300325716050/1587134231950139424; data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587134231950139424/{request,preflight}.json",
-      "state": "prewrite_blocked",
+      "next_step": "Validar patch separado do writer para CTA Learn More e descrição vazia; publicar sob lock e REPORT-INFRA; retomar o mesmo request após comparar plano por slot.",
+      "objective": "Duplicar C245 Yolokfx-02-g006 uma vez: US$70/dia, COCAP US$0.90, 2 anúncios 026/027, Learn More, descrição vazia, início imediato após QA; preservar original",
+      "source": "Discord 1558134300325716050/1587134231950139424 e aprovação autenticada de Rodolfo 1587135783880491039 vinculada à pergunta 1587135257813979370; preflight blocker do mesmo request.",
+      "state": "approved_maintenance",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-28T15:48:32+00:00"
+      "updated_at": "2026-12-28T15:51:55+00:00"
     },
     {
       "agent": "ares",
@@ -17161,5 +17161,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:48:32+00:00"
+  "updated_at": "2026-12-28T15:51:55+00:00"
 }
