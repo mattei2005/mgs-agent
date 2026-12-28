@@ -11110,12 +11110,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1587118102103986186",
-      "next_step": "Conferir recibo native same-ID dos dois últimos; correr auditoria integral, reler as três partes anteriores e publicar mapa do saldo de seis IDs.",
+      "next_step": "Nenhum saldo. Não repetir a execução nem a publicação; uso em campanha requer outro pedido autorizado. O vídeo 4 mantém a ausência de chamada e CTA no quadro final de origem.",
       "objective": "Tratar e arquivar o lote explícito 1–18 cleaned de Nicolas em SHEIN_US_EN/VID/Exclusivos",
-      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-16-2301076.json",
-      "state": "request 614fc35107c7aca632ebe0abeb7c8985 complete com 18 recibos de clean; 16 fontes já auditadas integralmente e 12 publicadas. raws nativos dos arquivos 14 e 17 ainda em passagem de preservação, não creditados como entrega integral.",
+      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/final-audit.json",
+      "state": "concluído: request 614fc35107c7aca632ebe0abeb7c8985 complete; 18 fontes únicas tratadas, raw nativo permanente por mesmo id, clean=true no destino atual exclusivo e reservas preservadas. mapa de 18 origens publicado e relido nas mensagens 1587124182213459979, 1587126931097391315, 1587129921128497315 e 1587134737758294253.",
       "thread_id": "1587118102103986186",
-      "updated_at": "2026-12-28T15:43:13+00:00"
+      "updated_at": "2026-12-28T15:47:05+00:00"
     },
     {
       "agent": "ares",
@@ -15941,6 +15941,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1587134231950139424",
+      "next_step": "Autorizar manutenção delimitada da compilação agrupada SHEIN fora da transação para CTA explícito e limpeza da descrição, preservando parâmetros, origem e relógio; depois refazer preflight e dry-run do mesmo pedido. Nenhum writer chamado.",
+      "objective": "Yolokfx-02-g006: duplicar C245 uma vez, US$70, Cost per result goal US$0.90, início imediato após QA/aprovação, 2 anúncios com os vídeos 026/027, copy literal, LEARN_MORE e descrição vazia",
+      "source": "Discord 1558134300325716050/1587134231950139424; data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587134231950139424/{request,preflight}.json",
+      "state": "prewrite_blocked",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-28T15:48:32+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -17151,5 +17161,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:43:13+00:00"
+  "updated_at": "2026-12-28T15:48:32+00:00"
 }
