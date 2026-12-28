@@ -79,7 +79,7 @@ function render_report(): void {
       <form id="eg-period" method="get" action="<?php echo esc_url(admin_url('admin.php')); ?>">
         <input type="hidden" name="page" value="<?php echo esc_attr(PAGE); ?>"><input type="hidden" name="tab" value="relatorios">
         <div class="eg-period-field"><label for="eg-period-select">Período</label><select id="eg-period-select" name="period">
-          <?php foreach(['7'=>'Últimos 7 dias','30'=>'Últimos 30 dias','90'=>'Últimos 90 dias','custom'=>'Personalizado'] as $key=>$option): ?>
+          <?php foreach(['1'=>'Hoje','7'=>'Últimos 7 dias','30'=>'Últimos 30 dias','90'=>'Últimos 90 dias','custom'=>'Personalizado'] as $key=>$option): ?>
             <option value="<?php echo esc_attr($key); ?>" <?php selected((string)$key,$period['selection']); ?>><?php echo esc_html($option); ?></option>
           <?php endforeach; ?>
         </select></div>

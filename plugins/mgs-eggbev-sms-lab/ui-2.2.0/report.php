@@ -5,9 +5,9 @@ namespace MGS\EggbevSmsLab;
 function sms_report_period(array $input, \DateTimeImmutable $today): array {
     $today = $today->setTime(0, 0);
     $min = $today->modify('-89 days');
-    $selection = $input['period'] ?? '90';
+    $selection = $input['period'] ?? '1';
     $warning = false;
-    if (!is_string($selection) || !in_array($selection, ['7','30','90','custom'], true)) {
+    if (!is_string($selection) || !in_array($selection, ['1','7','30','90','custom'], true)) {
         $selection='90';
         $warning=true;
     }
