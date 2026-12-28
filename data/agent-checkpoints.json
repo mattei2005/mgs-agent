@@ -11110,12 +11110,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1587118102103986186",
-      "next_step": "Acompanhar os batches canônicos sem writer paralelo; retomar só se a lane liberar. Auditar o saldo e publicar somente os IDs ainda não mapeados na thread.",
+      "next_step": "Auditar os dois batches restantes e publicar apenas os seis IDs ainda não mapeados; confirmar cobertura integral e preservação por mesmo ID.",
       "objective": "Tratar e arquivar o lote explícito 1–18 cleaned de Nicolas em SHEIN_US_EN/VID/Exclusivos",
-      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-8-2285044.json",
-      "state": "request 614fc35107c7aca632ebe0abeb7c8985: 8 de 18 com clean em exclusivos, raw permanente, reserva, mapa parcial publicado e relido nas mensagens 1587124182213459979 e 1587126931097391315. segundo batch também concluído; saldo humano de 10.",
+      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-12-2294412.json",
+      "state": "request 614fc35107c7aca632ebe0abeb7c8985: 12 de 18 com clean em exclusivos, raw permanente, reserva e mapa parcial verificados; terceira parte na mensagem 1587129921128497315. saldo de 6 no executor canônico.",
       "thread_id": "1587118102103986186",
-      "updated_at": "2026-12-28T15:20:17+00:00"
+      "updated_at": "2026-12-28T15:32:12+00:00"
     },
     {
       "agent": "ares",
@@ -17151,5 +17151,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:20:17+00:00"
+  "updated_at": "2026-12-28T15:32:12+00:00"
 }
