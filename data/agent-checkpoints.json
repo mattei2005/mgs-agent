@@ -16240,6 +16240,16 @@
       "updated_at": "2026-12-26T14:45:43+00:00"
     },
     {
+      "agent": "ares",
+      "id": "shein-intraday-g006-1587093779595264042",
+      "next_step": "Preflight, coleta Meta/SB e RPS",
+      "objective": "Entregar sete Intradays SHEIN G006 com resumo por conta, sem alterar campanhas ou agenda",
+      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1587093779595264042/request.json",
+      "state": "pedido autenticado; pares e destinos validados, aguardando identidade meta e fontes live",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-28T13:05:57+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "shein-messenger-flow-research-20260810",
       "next_step": "Workbook completo entregue: /root/.hermes/profiles/zeus/artifacts/SHEIN_Messenger_Fluxos_Completos_2026-08-10.xlsx; 54 mensagens por página, M01-M30 completos, 8 criativos, 60 URLs HTTP 200",
@@ -17101,5 +17111,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T08:16:13+00:00"
+  "updated_at": "2026-12-28T13:05:57+00:00"
 }
