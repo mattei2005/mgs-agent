@@ -96,6 +96,8 @@ def build(request, source, number, account_config):
                 child['_headline'] = group['headline']
             if 'description' in group:
                 child['_description'] = group['description']
+            if 'cta' in group:
+                child['_cta'] = group['cta']
             one = _build_one(child, source, number+offset, account_config)
             payload = payload or one; campaigns.extend(one['campaigns'])
         payload['request_id'] = request['request_id']; payload['campaigns'] = campaigns
@@ -280,6 +282,8 @@ def _build_one(request, source, number, account_config):
                 if not placement_in_tags:
                     website_tags = _with_placement(website_tags)
             cta = copy.deepcopy(media['call_to_action']); cta.setdefault('value', {})['link'] = request['website_url'] if reference else p['destination_base'] + '?' + website_tags
+            if '_cta' in request:
+                cta['type'] = request['_cta']
             vd = {'title': request.get('_headline', media.get('title') or media.get('name')),
                   'message': request.get('_primary_text', request.get('primary_text', media['message'])), 'call_to_action': cta}
             if not image:
@@ -287,7 +291,10 @@ def _build_one(request, source, number, account_config):
             if not vd['title']:
                 raise ValueError('copy headline missing')
             if '_description' in request:
-                vd['link_description'] = request['_description']
+                # An explicitly empty description means no field on the new
+                # creative, not the description inherited from the source.
+                if request['_description']:
+                    vd['link_description'] = request['_description']
             elif media.get('link_description') or media.get('description'):
                 vd['link_description'] = media.get('link_description') or media['description']
             creative = {'name': f'SHEIN {p["manager_code"]} C{number} {asset["canonical_filename"]}',

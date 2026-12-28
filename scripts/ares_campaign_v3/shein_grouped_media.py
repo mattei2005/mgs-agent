@@ -26,12 +26,16 @@ def validate_groups(request):
     files=[]
     for g in groups:
         required = {'files','product_label','primary_text'}
-        if not isinstance(g,dict) or not required <= set(g) or set(g) - (required | {'headline','description'}):
-            raise ValueError('group requires files, product_label, primary_text and permits optional headline/description only')
+        if not isinstance(g,dict) or not required <= set(g) or set(g) - (required | {'headline','description','cta'}):
+            raise ValueError('group requires files, product_label, primary_text and permits optional headline/description/CTA only')
         if 'headline' in g and (not isinstance(g['headline'],str) or not g['headline'].strip()):
             raise ValueError('optional group headline must be a nonempty literal string')
-        if 'description' in g and (not isinstance(g['description'],str) or not g['description'].strip()):
-            raise ValueError('optional group description must be a nonempty literal string')
+        if 'description' in g and (not isinstance(g['description'],str) or (g['description'] and not g['description'].strip())):
+            raise ValueError('optional group description must be literal text or exactly empty')
+        if 'cta' in g and g['cta'] != 'LEARN_MORE':
+            raise ValueError('unsupported explicit group CTA; use exact LEARN_MORE')
+        if ('cta' in g or g.get('description') == '') and (request.get('mode') != 'clone_prestaged' or request.get('source_account')):
+            raise ValueError('CTA override and blank description require a same-account new-media clone')
         if not isinstance(g['files'],list) or not 1<=len(g['files'])<=5:
             raise ValueError('group requires one through five media files')
         if not all(isinstance(g[k],str) and g[k].strip() for k in ['product_label','primary_text']):

@@ -516,6 +516,19 @@
       "preserved timing and SLA policies"
     ]
   },
+  "nicolas_duplication_explicit_deltas": {
+    "approved_by": "344196393512075265",
+    "source_message_id": "1587135783880491039",
+    "source_thread_id": "1558134300325716050",
+    "approval_prompt_id": "1587135257813979370",
+    "effective_at": "2026-12-28T15:50:58.434000+00:00",
+    "requester_id": "1055570806945620030",
+    "parent_channel_id": "1548150155184701440",
+    "partition": "G006",
+    "scope": "Pedido atual e futuras duplicações SHEIN autorizadas do Nicolas nesta partição: a campanha indicada é a fonte; aplique na cópia somente os deltas expressamente pedidos, sem novo aval comercial. Preserve fonte e configurações não solicitadas, ressalvadas as normalizações e gates já contratuais.",
+    "implementation": "Em clone_prestaged agrupado na mesma conta, cta=LEARN_MORE é explícito e description='' materializa ausência de descrição. Campos omitidos continuam herdados. Outros campos ou enums dependem da modalidade e capacidade real do runner; limitação técnica não reabre autorização comercial.",
+    "preserve": "Autoridade live, isolamento de conta/partição, budget exato, mídia e reconciliação, QA antes de liberar e readback. Não amplia credenciais, billing, escopo crítico ou outros sistemas. Não autoriza editar a fonte, canários extras ou recorrência."
+  },
   "account_currency": "resolve_by_live_Meta_readback_per_account",
   "authority": {
     "allowed_on_explicit_manager_request": [
