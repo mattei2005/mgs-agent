@@ -13210,12 +13210,12 @@
     {
       "agent": "zeus",
       "id": "eggbev-sms-report-yesterday-1587112123090075708",
-      "next_step": "Validar Ontem em WordPress e Chromium, aplicar apenas ao painel existente, reler o resultado e verificar REPORT-INFRA.",
+      "next_step": "Nenhuma ação. Rollback dos dois arquivos no inventário mantém Hoje como padrão.",
       "objective": "Adicionar Ontem aos filtros de SMS da Quiz Eggbev sem mudar Hoje como padrão.",
-      "source": "Discord:1587112123090075708; plugins/mgs-eggbev-sms-lab/ui-2.2.0/",
-      "state": "staging: teste de regressão confirmou que Ontem não existe no baseline.",
+      "source": "Discord:1587112123090075708; plugins/mgs-eggbev-sms-lab/ui-2.2.0/; REPORT-INFRA:1587112829847339160",
+      "state": "completed_verified: Ontem filtra apenas o dia anterior em UTC; Hoje preservado na abertura, relatório WordPress e Chromium conferidos, sem mudança no SMS.",
       "thread_id": "1586053173225726256",
-      "updated_at": "2026-12-28T14:17:18Z"
+      "updated_at": "2026-12-28T14:19:46Z"
     },
     {
       "agent": "zeus",

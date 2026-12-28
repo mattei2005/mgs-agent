@@ -7,13 +7,15 @@ function sms_report_period(array $input, \DateTimeImmutable $today): array {
     $min = $today->modify('-89 days');
     $selection = $input['period'] ?? '1';
     $warning = false;
-    if (!is_string($selection) || !in_array($selection, ['1','7','30','90','custom'], true)) {
+    if (!is_string($selection) || !in_array($selection, ['1','yesterday','7','30','90','custom'], true)) {
         $selection='90';
         $warning=true;
     }
     $from=$min;
     $to=$today;
-    if ($selection==='custom') {
+    if ($selection==='yesterday') {
+        $from=$to=$today->modify('-1 day');
+    } elseif ($selection==='custom') {
         $parse = static function($value) use ($today): ?\DateTimeImmutable {
             if (!is_string($value) || !preg_match('/\A\d{4}-\d{2}-\d{2}\z/D',$value)) return null;
             $day=\DateTimeImmutable::createFromFormat('!Y-m-d',$value,$today->getTimezone());
