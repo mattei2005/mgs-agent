@@ -15942,12 +15942,12 @@
     {
       "agent": "ares",
       "id": "shein-1587134231950139424",
-      "next_step": "Preparar exatamente dois vídeos; validar plano PAUSED→ACTIVE por slot; executar e conferir readback da Meta e cadastro SB.",
-      "objective": "Duplicar C245 Yolokfx-02-g006 uma vez: US$70/dia, COCAP US$0.90, anúncios 026/027, Learn More, descrição vazia, início imediato após QA",
-      "source": "Aprovação 1587135783880491039; audit do preflight e manutenção group-deltas-1587135783880491039; REPORT-INFRA 1587137270341963991.",
-      "state": "resuming_original",
+      "next_step": "Nenhum saldo de criação, habilitação ou cadastro SB; status de revisão Meta não exige ação de Ares. Veiculação não verificada.",
+      "objective": "C245 duplicada uma vez em C458 Yolokfx-02-g006, com deltas de Nicolas confirmados",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587134231950139424/resolution.json; política SHEIN-US-DIRECT.nicolas_duplication_explicit_deltas",
+      "state": "complete",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-28T15:57:14+00:00"
+      "updated_at": "2026-12-28T16:06:58+00:00"
     },
     {
       "agent": "ares",
@@ -17161,5 +17161,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:57:14+00:00"
+  "updated_at": "2026-12-28T16:06:58+00:00"
 }
