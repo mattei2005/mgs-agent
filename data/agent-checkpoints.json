@@ -11110,12 +11110,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-1587118102103986186",
-      "next_step": "Enquanto o fire estiver ativo, consultar claims e recibos em leitura. Quando liberar, reaproveitar o tick útil ou retomar apenas o saldo no executor; auditar o RAW permanente e publicar o mapa verificado.",
+      "next_step": "Acompanhar a execução canônica sem writer paralelo. Auditar preservação/entrega do saldo, reler a outbox parcial e publicar somente novos IDs verificados.",
       "objective": "Tratar e arquivar o lote explícito 1–18 cleaned de Nicolas em SHEIN_US_EN/VID/Exclusivos",
-      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/plan.json",
-      "state": "request 614fc35107c7aca632ebe0abeb7c8985 com 18 fontes verificadas localmente. batch bd257eedec1495e2d4909d96faf4de16 tem 4 recibos de entrega; writer foreground cedeu ao fire canônico ativo após complete. preservação nativa e mapa ainda não auditados.",
+      "source": "data/ares/creative-ops/executions/intake-1587118102103986186/partial-audit-4-2276366.json",
+      "state": "request 614fc35107c7aca632ebe0abeb7c8985: 4 de 18 com clean em exclusivos, raw permanente, reserva e mapa parcial publicado e relido na mensagem 1587124182213459979. a execução canônica assumiu o segundo batch do mesmo pedido.",
       "thread_id": "1587118102103986186",
-      "updated_at": "2026-12-28T14:58:53+00:00"
+      "updated_at": "2026-12-28T15:05:07+00:00"
     },
     {
       "agent": "ares",
@@ -17151,5 +17151,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T14:58:53+00:00"
+  "updated_at": "2026-12-28T15:05:07+00:00"
 }
