@@ -15942,12 +15942,12 @@
     {
       "agent": "ares",
       "id": "shein-1587134231950139424",
-      "next_step": "Validar patch separado do writer para CTA Learn More e descrição vazia; publicar sob lock e REPORT-INFRA; retomar o mesmo request após comparar plano por slot.",
-      "objective": "Duplicar C245 Yolokfx-02-g006 uma vez: US$70/dia, COCAP US$0.90, 2 anúncios 026/027, Learn More, descrição vazia, início imediato após QA; preservar original",
-      "source": "Discord 1558134300325716050/1587134231950139424 e aprovação autenticada de Rodolfo 1587135783880491039 vinculada à pergunta 1587135257813979370; preflight blocker do mesmo request.",
-      "state": "approved_maintenance",
+      "next_step": "Preparar exatamente dois vídeos; validar plano PAUSED→ACTIVE por slot; executar e conferir readback da Meta e cadastro SB.",
+      "objective": "Duplicar C245 Yolokfx-02-g006 uma vez: US$70/dia, COCAP US$0.90, anúncios 026/027, Learn More, descrição vazia, início imediato após QA",
+      "source": "Aprovação 1587135783880491039; audit do preflight e manutenção group-deltas-1587135783880491039; REPORT-INFRA 1587137270341963991.",
+      "state": "resuming_original",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-28T15:51:55+00:00"
+      "updated_at": "2026-12-28T15:57:14+00:00"
     },
     {
       "agent": "ares",
@@ -17161,5 +17161,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T15:51:55+00:00"
+  "updated_at": "2026-12-28T15:57:14+00:00"
 }
