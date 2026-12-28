@@ -16672,10 +16672,10 @@
       "kind": "decision",
       "owner": "Rodolfo Mattei",
       "review_due": null,
-      "status": "active",
-      "superseded_by": null,
+      "status": "superseded",
+      "superseded_by": "ZEUS-INFRA-DEV-RUNCLOUD-REPORT-READER-1587094279002788053",
       "title": "Full técnico infra-dev com delegações WAF e download controlado de backups",
-      "updated_at": "2026-11-30T15:39:22+00:00"
+      "updated_at": "2026-12-28T13:08:42+00:00"
     },
     {
       "canonical_key": "zeus.authorization.infra-dev.963808102891798649",
@@ -16694,6 +16694,24 @@
       "superseded_by": "ZEUS-INFRA-DEV-FULL-TECH-BACKUP-1576985637008048240",
       "title": "Full técnico infra-dev com delegação WAF por site e endpoint",
       "updated_at": "2026-11-30T15:39:22+00:00"
+    },
+    {
+      "canonical_key": "zeus.authorization.infra-dev.963808102891798649",
+      "canonical_source": "data/authorized-users.json",
+      "consumers": [
+        "infra-dev",
+        "zeus"
+      ],
+      "domain": "tech",
+      "effective_at": "2026-12-28T13:06:02.900000+00:00",
+      "id": "ZEUS-INFRA-DEV-RUNCLOUD-REPORT-READER-1587094279002788053",
+      "kind": "decision",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Full técnico infra-dev: WAF, download controlado e visualização de relatórios RunCloud",
+      "updated_at": "2026-12-28T13:08:42+00:00"
     },
     {
       "canonical_key": "zeus.web.perplexity_canary",
@@ -20456,5 +20474,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-27T04:12:31+00:00"
+  "updated_at": "2026-12-28T13:08:42+00:00"
 }

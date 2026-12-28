@@ -198,6 +198,12 @@ A generic watchdog pass does not prove a specific consumer. After this check, ru
 
 For Search Console API enablement, Service Usage IAM, property access and read-only inspection, use `references/search-console-service-account-access.md`. Treat API enablement and property membership as separate gates; neither proves the other.
 
+## Direct viewer grant on one existing workbook
+
+For an exact-file, named-recipient viewer grant, confirm the authorized requester, intended audience, exact workbook ID and native title (the conversational label may be different), and approval boundary before changing ACL. Resolve the file and parent/Shared Drive through the canonical Service Account, verify `canShare`, and paginate both file and parent/Drive ACLs. Do not change Drive restrictions, memberships, link sharing or the file's placement to make a grant succeed. If matching access is already a direct `user` `reader`, do not post again; reconcile inherited or higher access before any mutation.
+
+Capture the original ACL in a restricted rollback receipt and use a single `permissions.create` on the workbook ID with explicit `type=user`, `role=reader`, and the exact approved recipient. Exact permission GET plus the post-write ACL diff must show only the added direct file permission; unrelated ACLs and parent/Drive membership must remain identical. Re-read both Sheets' metadata and values/formulas to validate preservation when only sharing is authorized; in that access-only case the narrowly scoped ACL itself is the canary and no sentinel may be written to cell content. Treat a timed-out or ambiguous POST as a readback problem first, not an instruction to issue another grant. Use compact Sheets partial-response masks without whitespace, e.g. `spreadsheetId,properties(title),sheets(properties(sheetId,title))`.
+
 ## Sheets verification
 
 ### Verify whether an automated column is updating

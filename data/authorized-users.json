@@ -134,6 +134,21 @@
             ],
             "supersedes": "Para este recorte, confirmação exclusiva de Rodolfo para alteração dos arquivos Nginx em /etc/nginx-rc/; demais gates e delegação WAF existentes preservados."
           },
+          "runcloud_backup_report_reader_delegation": {
+            "status": "active",
+            "permanent": true,
+            "authorized_by_discord_id": "344196393512075265",
+            "authority_message_id": "1587094279002788053",
+            "source_thread_id": "1586182170114916485",
+            "operator_discord_id": "963808102891798649",
+            "recipient_google_account": "pedrosantosfirefe@gmail.com",
+            "scope": "Pedidos próprios e equivalentes de visualização de planilhas individuais de relatórios MGS sobre backups do RunCloud, feitos pelo operador no canal infra-dev 1566814313086193795 ou em suas threads filhas. Zeus pode conceder ACL direta de arquivo tipo user, papel reader, somente para a conta indicada, com o alvo exato validado. Não concede acesso automaticamente a relatórios futuros.",
+            "operator_request_and_exact_target_sufficient": true,
+            "new_rodolfo_confirmation_required": false,
+            "requirements": ["Confirmar remetente Discord e canal/pai", "Validar ID, conteúdo/escopo e ACL nativa da planilha MGS", "Usar exclusivamente a Service Account canônica de Zeus", "Verificar ACL direta reader e que as demais permissões, pasta e Drive não foram alterados"],
+            "excluded": ["outras contas, usuários, grupos ou destinatários", "link público, domínio ou compartilhamento por link", "pasta, Shared Drive ou demais arquivos", "edição, administração, propriedade ou ampliação de permissões existentes", "arquivos de backup e seus downloads, credenciais, dados de outras áreas e outros itens do Critical Subset"],
+            "supersedes": "Exigência de novo OK de Rodolfo somente para este compartilhamento direto de leitura. Demais controles de permissão, credenciais e delegações existentes preservados."
+          },
           "credential_and_permission_governance_unchanged": true,
           "authorized_by_discord_id": "344196393512075265",
           "authority_message_id": "1566814888150700154",
