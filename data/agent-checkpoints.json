@@ -16322,12 +16322,12 @@
     {
       "agent": "ares",
       "id": "shein-intraday-g006-1587171282305290453",
-      "next_step": "Preflight, coleta Meta/SB e RPS",
+      "next_step": "Nenhuma pendência; não reenviar esta rodada",
       "objective": "Entregar sete Intradays SHEIN G006 com resumo por conta, sem alterar campanhas ou agenda",
-      "source": "/root/.hermes/profiles/ares/cache/scratch/shein-intraday-1587171282305290453/request.json",
-      "state": "pedido autenticado; sete pares e destinos validados",
+      "source": "/root/mgs-agent/data/ares/meta-ads/reports/shein-on-demand-requests/1587171282305290453/final-reconciliation.json",
+      "state": "concluído: sete intradays e sete resumos get-verificados, 50 campanhas, 28/12/2026 13:12–13:13 est em usd; zero alterações em campanhas ou agenda; evidências arquivadas",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-28T18:12:34+00:00"
+      "updated_at": "2026-12-28T18:16:56+00:00"
     },
     {
       "agent": "zeus",
@@ -17191,5 +17191,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-28T18:12:34+00:00"
+  "updated_at": "2026-12-28T18:16:56+00:00"
 }
