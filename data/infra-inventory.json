@@ -2698,14 +2698,15 @@
       "id": "eggbev-sms-report-today-1587109762120556788",
       "host": "MatteiInc01",
       "paths": ["/home/runcloud/webapps/eggbev/wp-content/plugins/mgs-eggbev-sms-lab/ui-2.2.0/panel.php", "/home/runcloud/webapps/eggbev/wp-content/plugins/mgs-eggbev-sms-lab/ui-2.2.0/report.php"],
-      "report_infra_status": "pending",
+      "report_infra_message_id": "1587111858932944967",
+      "report_infra_status": "sent_verified",
       "request_message_id": "1587109762120556788",
       "rollback": "MatteiInc01:/home/runcloud/backups/eggbev-sms-report-today-1587109762120556788/before/plugin/ui-2.2.0/; restore only panel.php and report.php under the existing deployment lock. Never restore the queue for this UI change.",
       "source": "plugins/mgs-eggbev-sms-lab/ui-2.2.0/; plugins/mgs-eggbev-sms-lab/README.md; tests/eggbev-sms-report-period.php; tests/eggbev-sms-ui-native.php; wp-quiz-lead-funnel/SKILL.md",
       "status": "live_validated",
       "thread_id": "1586053173225726256",
       "type": "eggbev_sms_report_today_default",
-      "validation": "Live source and backup hashes independently matched. Native operator render and aggregate readback for Hoje (UTC), 7/30/90 days and custom. Chromium 390/1440px against native rendered fixtures, network isolated. Live public quiz HTTP 200, report login gate 302, existing PHP ACLs and intake/editor assets preserved. No SMS sent or queue writes.",
+      "validation": "Live source and backup hashes independently matched. Native operator render and aggregate readback for Hoje (UTC), 7/30/90 days and custom; existing native suite passed inline assets, access controls and ordered reconciliation. Chromium 390/1440px against native rendered fixtures, network isolated. Live public quiz HTTP 200, report login gate 302, existing PHP ACLs and intake/editor assets preserved. No SMS sent or queue writes.",
       "version": "2.2.0"
     },
     {
