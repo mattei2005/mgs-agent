@@ -7,6 +7,6 @@ mod=runpy.run_path('/root/mgs-agent/scripts/discord-bot-post.py',run_name='reado
 req=urllib.request.Request(f'https://discord.com/api/v10/channels/{cid}/messages/{mid}',headers={'Authorization':'Bot '+t,'User-Agent':'MGS-Zeus/1.0'})
 with urllib.request.urlopen(req,timeout=20) as res: assert res.status==200; msg=json.load(res)
 assert (msg['id'],msg['channel_id'],msg['content'],len(msg['embeds']),len(msg['mentions']),len(msg['mention_roles']),msg['mention_everyone'])==(mid,cid,'',1,0,0,False)
-e=msg['embeds'][0]; assert e['title'].startswith('REPORT-INFRA'); assert any(f['name']=='Evidência' and 'cron-20261228T1402/financial-validation.json' in f['value'] for f in e['fields']);assert msg['author']['bot'] is True
+e=msg['embeds'][0]; assert e['title'].startswith('REPORT-INFRA'); assert any(f['name']=='Evidência' and 'cron-20261228T2102/financial-validation.json' in f['value'] for f in e['fields']);assert msg['author']['bot'] is True
 with (b/'report-infra-readback.json').open('x') as f:json.dump(dict(status='posted_readback_verified',message_id=mid,channel_id=cid,embed_count=1,mentions=0),f)
 print('REPORT-INFRA: exact target readback verified')
