@@ -11150,12 +11150,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1587485822549237864",
-      "next_step": "Continuar apenas o saldo do request 81dcdcb7f6bbb2552cf5c6b2315bd133 e o mesmo complete do batch f34e285068c1c0ddb79fad59f1ad1d0d; não iniciar segundo writer. Reconciliar plano e QA em executions/intake-1587485822549237864. Após RAW same-ID/ACK/Exclusivos, auditar conjunto exato, reler parte Discord 1587491073071251489 e publicar só os IDs faltantes na origem",
+      "next_step": "Continuar somente os 6 do request 81dcdcb7f6bbb2552cf5c6b2315bd133. Usar plano congelado e provas em executions/intake-1587485822549237864; após RAW/ACK/Exclusivos, auditar os 18, reler partes 1587491073071251489 e 1587497087266721923 e publicar o saldo na origem",
       "objective": "Tratar 18 vídeos SHEIN_US_EN numerados de Nicolas e entregar em Exclusivos",
-      "source": "Discord 1587485822549237864, starter no canal 1516887105543077949",
-      "state": "4 entregues e auditados com raw same-id e stock em exclusivos; mapa parcial publicado e relido; 14 ainda sem conclusão, segundo batch com 4 tratados aguardando arquivo no executor canônico ativo",
+      "source": "Discord: starter 1587485822549237864 no canal 1516887105543077949; retomada humana 1587496587331113062 na thread original",
+      "state": "12 entregues e auditados com raw same-id; mapa publicado e relido em duas partes; 6 pendentes; continuação autenticada, executor canônico ativo sem writer em paralelo",
       "thread_id": "1587485822549237864",
-      "updated_at": "2026-12-29T15:27:42+00:00"
+      "updated_at": "2026-12-29T15:46:48+00:00"
     },
     {
       "agent": "ares",
@@ -17301,5 +17301,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T15:45:54+00:00"
+  "updated_at": "2026-12-29T15:46:48+00:00"
 }
