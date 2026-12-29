@@ -1,0 +1,89 @@
+{
+  "1543098427832443": {
+    "events": [
+      {
+        "time": "2026-12-29T09:20:40+00:00",
+        "local_day": "2026-12-29",
+        "cents": "200000",
+        "currency": "USD",
+        "evidence": "unique_account_local_date_currency_amount_and_explicit_paid_card"
+      }
+    ],
+    "prior_proof": {
+      "account_id": "1543098427832443",
+      "business_id": "155263197283282",
+      "ui_url_account_id_verified": true,
+      "read_at": "2026-12-27T14:22:25.279945-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/verified-1543098427832443.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261227T1402/D/1543098427832443-publish-input.json",
+      "rows": [
+        {
+          "date": "Dec 27, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 25, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 23, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 22, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "2000.00",
+          "status": "Paid"
+        }
+      ],
+      "latest_card": {
+        "date": "Dec 27, 2026",
+        "method": "American Express ···· 4173",
+        "amount": "2000.00",
+        "status": "Paid"
+      },
+      "status": "verified_card",
+      "no_recent_spending_message": false
+    },
+    "visual": {
+      "business_id": "155263197283282",
+      "asset_id": "1543098427832443",
+      "payment_account_id": "1543098427832443",
+      "authentication_gate": false,
+      "page_error": false,
+      "latest_paid_card": "American Express ···· 4173",
+      "transactions": [
+        {
+          "date": "Dec 29, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "$2,000.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 27, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "$2,000.00",
+          "status": "Paid"
+        },
+        {
+          "date": "Dec 25, 2026",
+          "method": "American Express ···· 4173",
+          "amount": "$2,000.00",
+          "status": "Paid"
+        }
+      ]
+    },
+    "sha256": {
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native-ax.json": "731727c4cbbf4de6271bb6d913fdc4dc1fab4e7934f4dc9576529fc77b17527d",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native.png": "c71b27d21b9ea4f96e17993a913bebeba431acb609ce05ca463e321c0ebb71ef",
+      "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native.txt": "0a1378dfeca6441dfb7361f77672629ef2ef1a7a731966e7633fca70988aeb7d"
+    },
+    "read_at": "2026-12-29T08:22:41.037718-05:00"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "read",
+  "receipt_path": "/root/mgs-agent/reports/meta-manual-payments-runs/pc1-20261229T082157079122/1543098427832443-receipt.json",
+  "read_at": "2026-12-29T08:22:41.037718-05:00",
+  "no_recent_spending_message": false,
+  "account_requested": "1543098427832443",
+  "text_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native.txt",
+  "elements_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native-ax.json",
+  "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/native.png",
+  "headings": [
+    "Meta Business Suite"
+  ],
+  "billing_excerpt": "\nDate\nPayment method\nAmount\nStatus\nDec 29, 2026\nAmerican Express ···· 4173\n$2,000.00\nPaid\nDec 27, 2026\nAmerican Express ···· 4173\n$2,000.00\nPaid\nDec 25, 2026\nAmerican Express ···· 4173\n$2,000.00\nPaid",
+  "payment_controls": [
+    {
+      "index": 61,
+      "role": "Hyperlink",
+      "label": "Accounts"
+    },
+    {
+      "index": 62,
+      "role": "Text",
+      "label": "Accounts"
+    },
+    {
+      "index": 65,
+      "role": "Hyperlink",
+      "label": "Payment activity"
+    },
+    {
+      "index": 66,
+      "role": "Text",
+      "label": "Payment activity"
+    },
+    {
+      "index": 195,
+      "role": "Hyperlink",
+      "label": "View all activity"
+    }
+  ],
+  "source": "verified_inline_paid_card",
+  "visual_ax_event_reconciliation": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261229T0802/D/events-reconciled.json"
+}
