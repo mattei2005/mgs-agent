@@ -44,6 +44,9 @@ O script é read-only contra Discord e grava snapshots locais em:
 7. Reconciliar mensagens recentes do destino por autor e conteúdo exato. Publicar somente as partes ausentes em `POST /channels/{destino}/messages`; persistir o ID retornado de cada parte antes de avançar. Em falha parcial ou resposta perdida, reler IDs e destino antes de repetir; não reenviar o relatório inteiro.
 8. Fazer `GET /channels/{destino}/messages/{message_id}` de cada publicação e exigir `channel_id`, `author.id` e `content` exatos. Contar as partes em código e conferir a quantidade planejada, distinguindo introdução de partes do relatório. Encerrar com confirmação curta e link da primeira parte da análise, sem ecoar novamente o relatório na origem.
 
+- Se houver pedido explícito para marcar destinatários, confirme IDs canônicos e acesso ao destino. Depois de validar as partes, publique um índice separado com links diretos por destinatário e `allowed_mentions: {parse: [], users: [IDs exatos]}`. No GET do índice, confira `mentions` contra a lista autorizada e confirme ausência de menções a cargos ou `@everyone`. Isso confirma as marcações, não a leitura pelos destinatários.
+- Para revalidar partes recentes e contíguas da origem, prefira um único GET de histórico que cubra o conjunto inteiro e compare todos os IDs, autores e textos; GETs individuais em paralelo no mesmo canal podem provocar 429. No destino, mantenha o readback exato por mensagem, cadence os envios e respeite `retry_after`.
+
 ### Critérios de verificação
 
 - **Seleção:** prints, data/hora e mensagens de origem apontam para a mesma análise; nenhuma seção, conta ou invoice foi omitida.
