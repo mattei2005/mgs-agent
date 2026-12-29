@@ -4942,6 +4942,33 @@
       "updated_at": "2026-11-25T12:36:41.376777+00:00"
     },
     {
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "id": "dr-hourly-shutdown-561d37b217ff95b1f8e6ed13",
+      "job_id": "3ff8bd8ca40d",
+      "source_alert_id": "1587613739119673510",
+      "source_thread": "1527004682382479380",
+      "failed_execution": "a65474e941014c1a87c276f4752d106f",
+      "slot": "2026-12-29T18:23:00-05:00",
+      "native_verification_slot": "2026-12-29T19:23:00-05:00",
+      "cause": "Hypervisor-initiated guest shutdown during first backup component; no ciphertext, remote slot or delivery for the failed occurrence.",
+      "paths": [
+        "scripts/mgs_dr_recovery_continuity.py",
+        "scripts/mgs_automation_supervisor.py",
+        "tests/test_dr_contention_continuity.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/dr-resumable-upload-recovery.md"
+      ],
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/561d37b217ff95b1f8e6ed13/checkpoint.json",
+      "rollback": "/root/.hermes/profiles/zeus/cache/scratch/dr-hourly-561d37b217ff95b1f8e6ed13-before",
+      "report_infra_message_id": "1587616926350184560",
+      "report_infra_get_verified": true,
+      "validation": "68 focused tests passed; previous native local receipt and corporate-SA archive and ACK GET matched. Exact successor and recovery notice still pending.",
+      "schedule_changes": false,
+      "backup_replayed": false,
+      "gateway_restart": false,
+      "status": "observer_deployed_pending_native_success_and_delivery"
+    },
+    {
       "ack_id": "1rvauyzSGMecwqLBB_hestYbI5Tb-G5Ni",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",

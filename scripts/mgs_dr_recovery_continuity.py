@@ -180,10 +180,11 @@ def interrupted_success(job, profile, *, base=BASE, reader=None):
             run = runs[0]
             dispatched = datetime.fromisoformat(job['last_dispatch']['dispatched_at'])
             finished = datetime.fromisoformat(job['last_run_at'])
+            recorded = datetime.fromisoformat(run['finished_at'])
             if (run['source'] != 'builtin' or run['status'] != 'completed' or run['error']
                     or run['delivery_outcome'] != 'suppressed' or run['handoff_pending'] != 0
                     or not dispatched <= datetime.fromisoformat(run['started_at'])
-                    <= datetime.fromisoformat(run['finished_at']) <= finished):
+                    <= min(finished, recorded) or abs((recorded-finished).total_seconds()) > 60):
                 return None
         checked = _hourly_success(job, profile, INTERRUPTED_NEXT, base=base, reader=reader, exact=True)
         if checked:
