@@ -13,6 +13,8 @@ metadata:
 
 # Direct Traffic SHEIN Operations — MGS/Ares
 
+Fechamento por ROI: refiltre o dia completo, não a lista anterior. Veja `references/financial-source-sb-adjusted.md`.
+
 Em duplicações autorizadas do Nicolas/G006, aplique só os deltas pedidos à cópia, preserve a fonte e herde omissões conforme o contrato. Não peça outro aval comercial nem publique por herança se faltar capacidade técnica. Valide cada slot; veja `references/request-intake.md`.
 
 **Orçamento de campanha existente:** valide o escopo canônico ativo da origem da ordem, separado do vínculo da thread do relatório. Se a origem for exclusiva de criação, informe o plano em leitura e peça a confirmação dos valores na origem autorizada para otimização, sem escrever. Execução histórica não supersede escopo ativo. Para corte de Intraday, use [aumento percentual avulso](references/status-only-readiness-and-signatures.md#aumento-percentual-avulso-de-orçamento-diário).
