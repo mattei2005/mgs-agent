@@ -6303,6 +6303,16 @@
       "updated_at": "2026-10-30T16:52:54+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-INTRADAY-1587530531988316161",
+      "next_step": "Nenhuma ação pendente; preservar o lote, sem replay",
+      "objective": "Sete Intradays SHEIN G006 com resumo em cada thread, sem writes Meta",
+      "source": "https://discord.com/channels/1185714635991679006/1567162580273729629/1587530531988316161",
+      "state": "concluído por get: 7 contas, 61 campanhas relatadas e 7 resumos como última parte; arquivo verificado; sem alterações de campanha ou agenda.",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-29T18:06:03+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SHEIN-INTRADAY-REPORTS-1565155357074923732",
       "next_step": "Primeiro fire28/10 23:31ET(+25s);runner coleta fontes novas por rodada e valida cada publicacao por GET. Nao confundir teste live sem POST com entrega agendada.",
@@ -16041,6 +16051,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1587530449582821553",
+      "next_step": "Inventário encontrou 18/18 vídeos exatos e limpos em NICOLAS - Exclusivos, sem reserva concorrente. Pre-stage canônico em execução; só depois manifesto, placement/check e Engine v3.",
+      "objective": "Yolokfx 02 G006: campanha 116 × 9; USD60/dia cada, COCAP USD0,90, 18 vídeos Wigs agrupados; início 30/12/2026 00:15 ET",
+      "source": "Discord 1587530449582821553; Nicolas 1055570806945620030",
+      "state": "prestaging",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-29T18:02:49+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -17311,5 +17331,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T17:55:05+00:00"
+  "updated_at": "2026-12-29T18:06:03+00:00"
 }
