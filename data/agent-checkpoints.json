@@ -11150,12 +11150,12 @@
     {
       "agent": "ares",
       "id": "ares-creative-intake-1587485822549237864",
-      "next_step": "Conferir human-sources.json e local-preflight.json em data/ares/creative-ops/executions/intake-1587485822549237864; classificar e validar proveniência antes do registro",
+      "next_step": "Reconciliar registry 81dcdcb7f6bbb2552cf5c6b2315bd133 e batches no diretório executions/intake-1587485822549237864; verificar stock/Exclusivos e RAW same-ID e publicar mapa",
       "objective": "Tratar 18 vídeos SHEIN_US_EN numerados de Nicolas e entregar em Exclusivos",
       "source": "Discord 1587485822549237864, starter no canal 1516887105543077949",
-      "state": "preflight do lote exato em curso, sem writes de mídia",
+      "state": "18 fontes com qa, proveniência e plano de registro validados; execução canônica em acompanhamento",
       "thread_id": "1587485822549237864",
-      "updated_at": "2026-12-29T15:03:52+00:00"
+      "updated_at": "2026-12-29T15:08:27+00:00"
     },
     {
       "agent": "ares",
@@ -16022,12 +16022,12 @@
     {
       "agent": "ares",
       "id": "shein-1587467721468022795",
-      "next_step": "Meta confirmou 468–477 ACTIVE, início 09:10 EST, USD550/dia, e SB confirmou as duas chaves dessas 10; 1 anúncio reprovado em 472, outro ativo. 478–479 PAUSED USD55 cada; Meta registrou horário nativo 09:10:07. Os dois anúncios omitem image_templates, image_animation e video_uncrop. Aguardar aceite autenticado nesta origem para continuar QA/ativação nos mesmos IDs; cadastrar só as UTMs das duas restantes.",
-      "objective": "Yolokfx-US-SHEIN-EN-02-G006: 459×4, 464×2, 466×2, 441×2, 447×2; USD55 por campanha; início 2026-12-29T09:10:00-05:00",
-      "source": "Discord 1587467721468022795; Nicolas 1055570806945620030; 2026-12-29T13:49:58.522Z",
-      "state": "awaiting_feature_acceptance",
+      "next_step": "478–479 e seus anúncios conferidos ACTIVE nos mesmos IDs após aceite; início nativo preservado; SB confirmou o cadastro das duas chaves do saldo (12 campanhas no total). Uma reprovação em 472 foi reportada na conferência anterior; nenhuma substituição solicitada.",
+      "objective": "Yolokfx 02 G006: 12 cópias; USD55/dia cada; início original 2026-12-29T09:10:00-05:00",
+      "source": "Discord 1587467721468022795; aceite 1587486737079341078; meta-approved-delta-fresh e sb-receipt-approved-delta",
+      "state": "complete_with_meta_ad_disapproval",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-29T14:16:45+00:00"
+      "updated_at": "2026-12-29T15:13:53+00:00"
     },
     {
       "agent": "ares",
@@ -17291,5 +17291,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T15:03:52+00:00"
+  "updated_at": "2026-12-29T15:13:53+00:00"
 }
