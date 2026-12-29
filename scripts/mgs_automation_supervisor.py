@@ -79,6 +79,19 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     dr_key=dr_sla.ALERT_TO_KEY.get(alert_id or source.get('alert_id'))
     if operation in dr_sla.ALERT_CONTRACTS or dr_key:
         return bool(dr_key and operation in (None,dr_key) and dr_sla.qualifies(observation,operation=dr_key))
+    if operation==dr_recovery.INTERRUPTED_KEY or (alert_id or source.get('alert_id'))==dr_recovery.INTERRUPTED_ALERT:
+        receipt=observation.get('receipt')
+        return bool(operation in (None,dr_recovery.INTERRUPTED_KEY) and dr_recovery.interrupted_source(source)
+                    and observation.get('target')==dr_recovery.CONTENTION_SOURCE and isinstance(receipt,dict)
+                    and receipt.get('kind')==dr_recovery.INTERRUPTED_KIND
+                    and receipt.get('operation')==dr_recovery.INTERRUPTED_KEY
+                    and receipt.get('missed_slot')==dr_recovery.INTERRUPTED_SLOT
+                    and receipt.get('native_success_slot')==dr_recovery.INTERRUPTED_NEXT
+                    and receipt.get('failed_execution')==dr_recovery.INTERRUPTED_EXECUTION
+                    and receipt.get('verified_execution') and receipt.get('archive_id') and receipt.get('ack_id')
+                    and receipt.get('archive_and_ack_get_verified') is True
+                    and receipt.get('canonical_local_delivery_verified') is True
+                    and receipt.get('historical_snapshot_recovered') is False)
     if operation==dr_recovery.CONTENTION_KEY:
         receipt=observation.get('receipt')
         return bool(observation.get('target')==dr_recovery.CONTENTION_SOURCE
@@ -765,6 +778,8 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
         elif previous=='verifying':mode='verify_only'
         if row['key']==dr_recovery.CONTENTION_KEY and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # The missing historical snapshot never entered collection.
+        if row['key']==dr_recovery.INTERRUPTED_KEY and mode in ('resume_safe','reconcile_first'):
+            mode='verify_only'  # The capture was interrupted before encryption; never recreate the old slot.
         if row['key'] in dr_sla.ALERT_CONTRACTS and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # SLA diagnosis does not authorize another backup or restore.
         if row['source_key']==WEEKLY_SOURCE and mode in ('resume_safe','reconcile_first'):
@@ -783,6 +798,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             text=runner(row,mode);state=disposition(text)
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
             read_only_wait = (row['key'] in dr_sla.ALERT_CONTRACTS or row['key']==dr_recovery.CONTENTION_KEY
+                              or row['key']==dr_recovery.INTERRUPTED_KEY
                               or (previous=='verifying' and row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE | watchdog.DEC16_SCOPE)))
             if read_only_wait and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
@@ -942,6 +958,12 @@ def notify_result(q,row,text,transport):
 
 
 def completed_notice(row):
+    if row['key']==dr_recovery.INTERRUPTED_KEY and row.get('evidence'):
+        observed=json.loads(row['evidence'])
+        if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
+            return ('Resolvido: o backup das 19h23 ET voltou a gravar no Drive; arquivo e recibo validados por GET. '
+                    'O snapshot das 18h23 ET foi interrompido pelo desligamento da VPS, não foi gravado e não foi recriado. '
+                    'Agenda preservada. Nenhuma ação de Rodolfo.')
     if row['key']==dr_recovery.CONTENTION_KEY and row.get('evidence'):
         observed=json.loads(row['evidence'])
         if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
@@ -951,6 +973,38 @@ def completed_notice(row):
                     'O ponto de 18/12 às 04h23 ET não foi gravado e não foi recriado. '
                     'A espera pelo backup diário foi ajustada, sem alterar a agenda. Nenhuma ação de Rodolfo.')
     return 'Resolvido: produtor e resultado verificados por nova leitura.'
+
+
+def reconcile_dr_interrupted(q, observations, *, active=original_active, base=BASE,
+                             profiles=PROFILES, now=None, readback=dr_recovery.interrupted_success):
+    row=q.get(dr_recovery.INTERRUPTED_KEY)
+    if (not row or row['source_key']!=dr_recovery.CONTENTION_SOURCE or row['owner']
+            or row['state'] not in ('queued','retry_scheduled','verifying','reconciling','waiting_resource')):
+        return
+    source=json.loads(row['source']);source['continuity_key']=row['key']
+    if not dr_recovery.interrupted_source(source) or active(source):return
+    now=time.time() if now is None else now
+    profile=profiles/'zeus'
+    try:
+        def job_at():
+            jobs=json.loads((profile/'cron/jobs.json').read_text())['jobs']
+            job,=[j for j in jobs if j.get('id')==dr_recovery.JOB]
+            return job
+        job=job_at()
+        if (job.get('enabled') is not True or job.get('state')!='scheduled' or job.get('fire_claim')
+                or native_contract_hash(job)!=dr_recovery.CONTRACT):return
+        recovered=readback(job,profile,base=base)
+        if job_at()!=job or active(source):return
+        if recovered:
+            observations[row['source_key']]=recovered
+            q.observe(row['source_key'],'OK',recovered,now=now)
+            return
+        due=epoch(dr_recovery.INTERRUPTED_NEXT)+22*60
+        if now<due and row['due']<due and not row['needs_reconciliation']:
+            q.defer(row['key'],'verifying','waiting_native_dr_hourly_after_shutdown',now=now,delay=due-now,
+                    observation='Pendente: validar o ciclo nativo das 19h23 ET e GET de arquivo e ACK; o snapshot das 18h23 ET não foi gravado e não será recriado.')
+    except (OSError, TypeError, ValueError, KeyError):
+        return
 
 
 def reconcile_dr_contention(q, observations, *, active=original_active, base=BASE,
@@ -1199,6 +1253,7 @@ def main(resolver):
         for dr_alert in dr_sla.ALERT_TO_KEY:
             reconcile_dr_sla(q,observations,indexed.get(dr_alert),watchdog_receipt,active=original_active)
         reconcile_dr_contention(q,observations)
+        reconcile_dr_interrupted(q,observations)
         def weekly_message(channel,mid):
             status,message=resolver.discord_api(token,'GET',f'/channels/{channel}/messages/{mid}')
             return message if status==200 else {}
@@ -1216,7 +1271,7 @@ def main(resolver):
         # Retry accepted-but-unverified delivery without re-executing business work.
         for row in q.db.execute("SELECT * FROM requests WHERE state IN ('completed_validated','waiting_human','blocked_decision')"):
             row=dict(row)
-            text=completed_notice(row) if row['state']=='completed_validated' and row['key']==dr_recovery.CONTENTION_KEY else row.get('observation') or completed_notice(row)
+            text=completed_notice(row) if row['state']=='completed_validated' and row['key'] in (dr_recovery.CONTENTION_KEY,dr_recovery.INTERRUPTED_KEY) else row.get('observation') or completed_notice(row)
             try:notify_result(q,row,text,post_verified)
             except Exception:q.service('delivery_pending:'+row['key'],True)
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'idle','open':len(q.open())})

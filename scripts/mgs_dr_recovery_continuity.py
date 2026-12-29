@@ -3,10 +3,12 @@
 Each receipt distinguishes restored current protection from an original snapshot.
 Never uploads, changes scheduler history, deletes, or sends a business report.
 """
-from datetime import datetime
+from contextlib import closing
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import sqlite3
 import time
 import urllib.parse
 import urllib.request
@@ -36,6 +38,19 @@ CONTENTION_SOURCE = 'native:zeus:' + JOB
 CONTENTION_KIND = 'dr_hourly_current_protection_after_contention'
 CONTENTION_FAILURE_OUTPUT = '2026-12-18_04-53-09.md'
 CONTENTION_FAILURE_SHA = '3d6cefd424cfe00f53d66602f65089b27d392e52826ea421da0c6912311217b6'
+INTERRUPTED_KEY = '561d37b217ff95b1f8e6ed13'
+INTERRUPTED_ALERT = '1587613739119673510'
+INTERRUPTED_SLOT = '2026-12-29T18:23:00-05:00'
+INTERRUPTED_NEXT = '2026-12-29T19:23:00-05:00'
+INTERRUPTED_EXECUTION = 'a65474e941014c1a87c276f4752d106f'
+INTERRUPTED_KIND = 'dr_hourly_current_protection_after_shutdown'
+
+
+def interrupted_source(source):
+    return all(source.get(k) == v for k, v in {
+        'kind': 'native', 'profile': 'zeus', 'job_id': JOB, 'thread_id': THREAD,
+        'contract_hash': CONTRACT, 'alert_id': INTERRUPTED_ALERT, 'alert_channel': CHANNEL,
+    }.items())
 
 
 def scope(job):
@@ -66,8 +81,7 @@ def drive_reader():
     return get
 
 
-def contention_success(job, profile, *, base=BASE, reader=None):
-    """Verify current protection from a natural hourly run, never the missed snapshot."""
+def _hourly_success(job, profile, earliest_slot, *, base, reader, exact=False):
     try:
         slot = job['last_dispatch']['scheduled_at']
         finished = datetime.fromisoformat(job['last_run_at'])
@@ -76,12 +90,11 @@ def contention_success(job, profile, *, base=BASE, reader=None):
         if (job['id'] != JOB or job['enabled'] is not True or job['state'] != 'scheduled'
                 or job['no_agent'] is not True or job['last_status'] != 'ok' or job.get('fire_claim')
                 or native_contract_hash(job) != CONTRACT
-                or not datetime.fromisoformat(CONTENTION_NEXT) <= planned <= dispatched <= finished
+                or (exact and slot != earliest_slot)
+                or not datetime.fromisoformat(earliest_slot) <= planned <= dispatched <= finished
                 or not 0 <= (finished-dispatched).total_seconds() < 3600):
             return None
         out = profile / 'cron/output' / JOB
-        if hashlib.sha256((out / CONTENTION_FAILURE_OUTPUT).read_bytes()).hexdigest() != CONTENTION_FAILURE_SHA:
-            return None
         output = out / (finished.strftime('%Y-%m-%d_%H-%M-%S') + '.md')
         raw = output.read_text()
         header, sep, payload = raw.partition('\n---\n')
@@ -113,13 +126,74 @@ def contention_success(job, profile, *, base=BASE, reader=None):
                 or any(ack_body.get(k) != v for k, v in expected_ack.items())
                 or json.loads(state.read_text())['last_success']['quick'] != result or output.read_text() != raw):
             return None
-        return {'status': 'OK', 'verified': True, 'target': CONTENTION_SOURCE, 'at': finished.timestamp(),
-                'source': {'kind': 'native', 'profile': 'zeus', 'job_id': JOB, 'thread_id': THREAD, 'contract_hash': CONTRACT},
-                'receipt': {'kind': CONTENTION_KIND, 'operation': CONTENTION_KEY, 'missed_slot': CONTENTION_SLOT,
-                            'native_success_slot': slot, 'archive_id': file_id, 'ack_id': ack['file_id'],
-                            'archive_and_ack_get_verified': True, 'historical_snapshot_recovered': False}}
+        return finished.timestamp(), {'native_success_slot': slot, 'archive_id': file_id,
+                                      'ack_id': ack['file_id'], 'archive_and_ack_get_verified': True,
+                                      'historical_snapshot_recovered': False}
     except (AttributeError, KeyError, OSError, RuntimeError, TypeError, ValueError):
         return None
+
+
+def _current_protection(at, receipt):
+    return {'status': 'OK', 'verified': True, 'target': CONTENTION_SOURCE, 'at': at,
+            'source': {'kind': 'native', 'profile': 'zeus', 'job_id': JOB, 'thread_id': THREAD,
+                       'contract_hash': CONTRACT}, 'receipt': receipt}
+
+
+def contention_success(job, profile, *, base=BASE, reader=None):
+    """Verify current protection from a natural hourly run, never the missed snapshot."""
+    try:
+        failure = profile / 'cron/output' / JOB / CONTENTION_FAILURE_OUTPUT
+        if hashlib.sha256(failure.read_bytes()).hexdigest() != CONTENTION_FAILURE_SHA:
+            return None
+    except OSError:
+        return None
+    checked = _hourly_success(job, profile, CONTENTION_NEXT, base=base, reader=reader)
+    if checked:
+        at, receipt = checked
+        return _current_protection(at, dict(receipt, kind=CONTENTION_KIND, operation=CONTENTION_KEY,
+                                            missed_slot=CONTENTION_SLOT))
+    return None
+
+
+def interrupted_success(job, profile, *, base=BASE, reader=None):
+    """Require the frozen failed execution and the exact next native local delivery."""
+    if ((job.get('last_dispatch') or {}).get('scheduled_at') != INTERRUPTED_NEXT
+            or job.get('deliver') != 'local' or job.get('last_error')
+            or job.get('last_delivery_unverified')):
+        return None
+    try:
+        path = profile / 'cron/executions.db'
+        with closing(sqlite3.connect(path.as_uri() + '?mode=ro', uri=True, timeout=2)) as db:
+            db.row_factory = sqlite3.Row
+            failed = db.execute('SELECT * FROM executions WHERE id=? AND job_id=?',
+                                (INTERRUPTED_EXECUTION, JOB)).fetchone()
+            if (not failed or failed['source'] != 'builtin' or failed['status'] != 'unknown'
+                    or 'worker exited with status -15' not in (failed['error'] or '')
+                    or failed['delivery_outcome'] is not None or failed['handoff_pending'] != 0
+                    or datetime.fromisoformat(failed['scheduled_instant']) != datetime.fromisoformat(INTERRUPTED_SLOT)):
+                return None
+            slot = datetime.fromisoformat(INTERRUPTED_NEXT).astimezone(timezone.utc)
+            runs = db.execute('SELECT * FROM executions WHERE job_id=? AND scheduled_instant=?',
+                              (JOB, slot.isoformat())).fetchall()
+            if len(runs) != 1:
+                return None
+            run = runs[0]
+            dispatched = datetime.fromisoformat(job['last_dispatch']['dispatched_at'])
+            finished = datetime.fromisoformat(job['last_run_at'])
+            if (run['source'] != 'builtin' or run['status'] != 'completed' or run['error']
+                    or run['delivery_outcome'] != 'suppressed' or run['handoff_pending'] != 0
+                    or not dispatched <= datetime.fromisoformat(run['started_at'])
+                    <= datetime.fromisoformat(run['finished_at']) <= finished):
+                return None
+        checked = _hourly_success(job, profile, INTERRUPTED_NEXT, base=base, reader=reader, exact=True)
+        if checked:
+            at, receipt = checked
+            return _current_protection(at, dict(receipt, kind=INTERRUPTED_KIND, operation=INTERRUPTED_KEY,
+                                                missed_slot=INTERRUPTED_SLOT, failed_execution=INTERRUPTED_EXECUTION,
+                                                verified_execution=run['id'], canonical_local_delivery_verified=True))
+    except (AttributeError, KeyError, IndexError, OSError, sqlite3.Error, TypeError, ValueError):
+        return None
+    return None
 
 
 def observation(job, *, base=BASE, reader=None, getter=None):
