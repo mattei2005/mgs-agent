@@ -16402,12 +16402,12 @@
     {
       "agent": "ares",
       "id": "shein-intraday-g006-1587451504393191476",
-      "next_step": "Concluir gate de revisão, publicar cada relatório e o resumo final; reconciliar por GET",
+      "next_step": "Encerrado; não republicar este pedido.",
       "objective": "Gerar sete Intradays SHEIN G006 com resumo financeiro final por conta, sem alterar campanhas ou agenda",
       "source": "discord:1185714635991679006/1567162580273729629/1587451504393191476",
-      "state": "coleta live meta e sb confirmada; sete relatórios renderizados no pedido",
+      "state": "concluído: 7 intradays, 28 partes e 7 resumos verificados no discord; 48 campanhas; corte 29/12/2026 07:47–07:48 est; nenhuma alteração em campanhas ou agenda.",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-29T12:50:49+00:00"
+      "updated_at": "2026-12-29T12:52:38+00:00"
     },
     {
       "agent": "zeus",
@@ -17271,5 +17271,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T12:50:49+00:00"
+  "updated_at": "2026-12-29T12:52:38+00:00"
 }
