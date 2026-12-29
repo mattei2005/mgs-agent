@@ -25,9 +25,13 @@ Completion criterion: only the procedure and evidence required for the current a
 
 Receita de REST e verificação: `references/discord-threads-lifecycle.md`, seção **Encerramento explícito com histórico preservado**.
 
-## Parar alertas e limpar mensagens
+## Limpar mensagens sem alterar a thread
 
-Quando o pedido combinar parar um monitor e apagar mensagens, interrompa primeiro todos os agendamentos comprovadamente pertencentes ao mesmo monitor, inclusive a continuação noturna, e verifique o encerramento da execução em andamento antes da limpeza. Pausar a agenda não encerra um processo já iniciado. Preserve o job para retomada; não remova sua definição nem amplie a exclusão além dos IDs ou do intervalo autorizados. Confirme o resultado em duas partes: monitor parado e mensagens efetivamente apagadas. Procedimento: `references/discord-batch-message-deletion-rate-limits.md`.
+Em limpeza seguida de republicação, valide no Discord o pedido humano vigente e, se houver handoff, o bot remetente e a lista exata que lhe cabe. Uma nova rodada tem inventário próprio: preserve a thread, o canal pai, os avisos nativos e qualquer mensagem fora da lista autorizada. Separe os alvos por executor, sem duas identidades tentando excluir a mesma mensagem, e mantenha o autor do relatório como único publicador.
+
+Depois do readback dos alvos, dê uma única confirmação curta na origem. Se a confirmação com menção ao executor já foi publicada e conferida, ela é a resposta pública; não repita o resumo na mesma thread. Só libere a republicação após a validação e deixe explícito que o aviso não comprova a entrega do relatório.
+
+Quando o pedido também parar um monitor, interrompa todos os agendamentos do mesmo monitor, inclusive a continuação noturna, e verifique o fim da execução em andamento antes da limpeza. Pausar a agenda não encerra processos já iniciados. Preserve o job para retomada e confirme separadamente a parada e a exclusão. Procedimento: `references/discord-batch-message-deletion-rate-limits.md`.
 
 ## Exclusão de canais obsoletos
 

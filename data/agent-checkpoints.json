@@ -12208,6 +12208,16 @@
       "updated_at": "2026-12-29T04:17:59+00:00"
     },
     {
+      "agent": "ares",
+      "id": "ares.shein.thread-refresh.1587327066087366727",
+      "next_step": "Nenhuma ação pendente. Não repetir exclusão nem publicação.",
+      "objective": "Limpar mensagens removíveis e republicar os mesmos recortes SHEIN 27/12 e 28/12 (parcial), ROI até +20%, ordenando criação decrescente dentro de cada conta.",
+      "source": "discord:1587252375050260552/1587327066087366727; confirmação 1587328019339415573; cache/scratch/shein-thread-clean-1587327066087366727/{cleanup-readback.json,publish-receipt.json}",
+      "state": "concluído: 23 mensagens antigas verificadas ausentes; thread, canal pai e quatro avisos nativos preservados. 16 partes publicadas e verificadas, 126 campanhas em 27/12 e 183 em 28/12. inícios 1587328160704364596 e 1587328192203460741, última parte 1587328217977716877.",
+      "thread_id": "1587252375050260552",
+      "updated_at": "2026-12-29T04:35:46+00:00"
+    },
+    {
       "agent": "atena",
       "id": "atena-access-clarification-1569465550864908481",
       "next_step": "Na próxima execução autorizada, usar somente acessos canônicos existentes; não ampliar transporte. Fincgriffin aguarda aviso de migração quando a etapa não puder ser concluída noWordPress; não presumir mudança concluída.",
@@ -16362,12 +16372,12 @@
     {
       "agent": "ares",
       "id": "shein-intraday-g006-1587325645862731891",
-      "next_step": "Publicar somente as partes aprovadas sob lock do pedido, reler cada mensagem por GET e arquivar.",
+      "next_step": "Nenhuma pendência; não republicar.",
       "objective": "Entregar sete Intradays SHEIN G006 nas threads das contas, com resumo financeiro, sem alterar campanhas ou agenda.",
       "source": "discord:1185714635991679006/1567162580273729629/1587325645862731891",
-      "state": "sete intradays, 28 partes e sete resumos preparados e validados; fontes atuais do dia 28/12/2026, 23:27 est.",
+      "state": "concluído: sete intradays, 28 partes e sete resumos verificados no discord; 50 campanhas, corte 28/12/2026 23:27 est em usd; nenhuma alteração nas campanhas ou na agenda; evidências arquivadas.",
       "thread_id": "1567162580273729629",
-      "updated_at": "2026-12-29T04:29:49+00:00"
+      "updated_at": "2026-12-29T04:31:17+00:00"
     },
     {
       "agent": "zeus",
@@ -17231,5 +17241,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T04:29:49+00:00"
+  "updated_at": "2026-12-29T04:35:47+00:00"
 }

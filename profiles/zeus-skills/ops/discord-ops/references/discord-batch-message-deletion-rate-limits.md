@@ -11,13 +11,20 @@ Use when Rodolfo explicitly asks to delete several Discord messages from one cha
    - proactive delay of about 0.45 seconds between deletes;
    - on HTTP 429, parse Discord's numeric `retry_after`, sleep `retry_after + 0.25s`, then retry;
    - cap at 8 attempts per message;
-   - treat HTTP 404 as idempotent success only when the message was in the preflight list or a prior attempt already succeeded;
-   - retry bounded 5xx/transport failures, but fail closed on other 4xx responses.
+   - count prior absence only for a target with a trusted preflight or prior receipt and exact `404 / 10008`; do not count it as a new deletion;
+   - after an ambiguous DELETE (5xx or transport failure), GET the exact ID first; retry only if the same authorized message is still present. Fail closed on other 4xx responses.
 5. Resolve the Zeus bot token only from the local protected runtime/1Password route. Never print, persist, or interpolate it into logs or command output.
 6. After repeated 429s from a high-level tool, stop that tool path instead of looping. Switch once to a sequential rate-limit-aware Discord REST caller and report the recovered partial count honestly.
 7. Apply the same bounded 429/retry_after handling to GET preflight and GET verification, not only DELETE. A successful DELETE followed by a rate-limited readback is unverified, not a failed deletion: resume the exact GET and do not repeat DELETE blindly. Persist each per-ID outcome incrementally so a later verification failure cannot erase progress.
 8. For explicit IDs, verify every target with exact GET returning HTTP 404 and Discord code 10008; aggregate requested, deleted, already-absent and failed counts programmatically. For date-range cleanup, also refetch the channel and prove the first remaining historical message predates the requested cutoff. Distinguish newly requested replacement alerts from old messages.
 9. Append an audit event with requested/deleted/already-missing/failure counts and exact IDs. Do not claim complete deletion unless readback proves it.
+
+## Delegated thread cleanup before republication
+
+1. `GET /users/@me` for the executing bot and `GET /channels/{thread_id}` for the thread, guild and parent. Fetch the human command, bot handoff and each target by exact message ID. Check the live author IDs and message ownership, the current authorization, and any newer human clarification. Bind this run to the new command and handoff IDs; a previous cleanup receipt is not the target list for another round.
+2. Assign each target to a single executor and record the preflight before deleting any message, especially when the human command itself is a target. Keep the source IDs, target IDs, author IDs and types in the audit/receipt, not the deleted text. Treat ordinary messages (`type=0`) and replies (`type=19`) as possible targets when explicitly in scope; author alone does not make a native event deletable. Capture the native event IDs and the thread/parent state to compare after the batch.
+3. Perform sequential deletion and per-ID `GET 404 / 10008` as above. Re-read the thread, parent and the preserved native events. Keep coordination messages from the current run out of the historical batch; do not add other authors' targets on a partial result.
+4. Publish the single completion notice through the canonical Discord transport with an explicit allowed mention for the reporting agent. Prefer a standalone notice if the other agent may remove the handoff anchor during cleanup, because a reply to a disappearing message can fail. Verify the exact notice and mention by GET; if delivery to a bot matters, correlate the notice ID with the recipient's turn log or session. Release republication only after the required readbacks and carry forward the original report order, grouping, columns and sorting without republishing as the cleanup executor.
 
 ## Stop the producer before deleting its alerts
 
