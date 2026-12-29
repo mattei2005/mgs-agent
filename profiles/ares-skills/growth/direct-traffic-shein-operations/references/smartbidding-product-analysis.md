@@ -57,6 +57,12 @@ Resolver conta/gestor pelo contrato vivo e validar o domínio antes da consulta.
 
 Dias atípicos exigem comparação histórica, não inferência pelo último dia.
 
+### Histórico para triagem de pausa a partir de fechamentos publicados
+
+- Se “essas campanhas” remeter a duas listas diárias, congele a união dos IDs Meta dos fechamentos publicados e confira a interseção, as contagens, os subtotais e os recibos antes de ler novas métricas. Não aplique novamente o teto diário ao histórico acumulado, não confunda a lista com uma pausa executada e não substitua por todas as ativas. Valide se o pedido é apenas leitura.
+- Para status atual de uma coorte multi-contas já congelada, priorize `act_<id>/campaigns` com `filtering=[{"field":"campaign.id","operator":"IN","value":[...]}]` em lotes pequenos por conta já autorizada. Confirme o HTTP por lote, valide identidade e unicidade, conclua paginação e recupere por GET direto somente os IDs que faltarem. Se o filtro não for aplicado, não persista linhas fora do recorte; valide por GET dos IDs exatos. Isso reduz latência e pontos lógicos em relação a um GET Graph por campanha. Se houver falha, preserve o financeiro e os status obtidos; retome somente os IDs sem cobertura.
+- Para a tabela de decisão, mostre os ROIs das sete datas fechadas, ROI acumulado ponderado pelo gasto, gasto da janela, cobertura e status configurado atual. Preserve números literais, ordenação de criação pedida e blocos por gestor/conta. Uma campanha habilitada pode não estar entregando; e um dia sem atividade não é ROI zero. Diferencie saldo histórico de decisão de pausa. Valide um caso sem gasto, uma lacuna de SB frente a uma linha Meta, conservação e igualdade entre IDs da coorte e linhas entregues.
+
 ### Campanhas com reprovados — triagem para revisar anúncios
 
 - Congele os `ad_id` do relatório de reprovações referenciado. Resolva cada `ad_id → account_id + campaign_id` na Meta, recuperando por GET exato os que deixaram a lista atual; não acrescente reprovações novas à coorte sem pedido. Campanhas criadas depois do mês não tinham histórico nessa janela; ausência em fontes consultadas não é ROI zero.
