@@ -23,6 +23,8 @@
 - Ao localizar um submenu institucional, confira os links efetivos de cada filho depois da troca de slug: itens vinculados pelo ID da página podem já apontar para o endereço canônico, enquanto um pai customizado conserva o rótulo e a URL antigos. Se só o pai divergir, altere apenas esse item. No tema que clona o menu para a gaveta móvel, espere o preloader sair, confirme o elemento do toque, abra a gaveta e o submenu separadamente e meça o retângulo realmente visível; a presença dos links no DOM fechado não comprova navegação.
 - Para igualar o fundo do rodapé ao cabeçalho, encontre a variável que o cabeçalho realmente usa e prefira reutilizá-la numa regra exclusiva do rodapé no objeto CSS existente. Compare cores computadas, estado normal/hover/foco, contraste e largura depois de a transição do tema assentar. Não copie registro empresarial de um site de referência: confira o operador do alvo separadamente e não trate o vínculo com o grupo como prova do registro legal.
 
+- Para texto residual de relacionados e recomendações, rastreie o nó renderizado até o `get_theme_mod()` ou o campo `title` da instância ativa do widget. Se a cópia vem do banco, trocar `gettext` ou locale não resolve; altere só a chave confirmada e preserve instâncias inativas, campos irmãos e o layout. Valide também a gaveta aberta; um título presente no DOM, mas fora da tela, não comprova apresentação no menu móvel.
+
 ## Público e cache
 
 - Um `set_theme_mod` correto não invalida necessariamente WP Fastest Cache. Confronte a URL normal com a cópia literal de `cache/all/<path>/index.html` e qualquer variante mobile realmente existente. `cf-cache-status:DYNAMIC` não exclui cache de origem.
