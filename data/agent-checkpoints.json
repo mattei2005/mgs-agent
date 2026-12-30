@@ -4724,12 +4724,12 @@
     {
       "agent": "atena",
       "id": "ATENA-WANTABRAND-POLICIES-1587891198159356095",
-      "next_step": "Com confirmação específica, recertificar e renovar somente /about/, /contact/, /cookie-policy/ e /privacy-policy/ conforme stage3-pending-cache-targets.json. Não repetir gravação de menu ou rodapé.",
-      "objective": "Concluir páginas institucionais inglesas, menu de cabeçalho e identificação empresarial no rodapé do Wantabrand",
-      "source": "Discord 1587901757319553156",
-      "state": "cinco páginas e quatro aliases concluídos no ciclo anterior. no ciclo atual: pai 50774 site information e identificação empresarial registrados/publicados; submenu testado em desktop e celular. home, terms e artigo-controle já mostram o resultado após renovação seletiva. quatro novos endereços ainda servem cabeçalho/rodapé antigos; nenhuma expansão de cache. inventário reports/wantabrand-institutional-menu-1587901757319553156.md; report-infra 1587903049010249860.",
+      "next_step": "Confrontar tema/templating exatos, aplicar revisão e apresentação localizada compatível; não substituir tema global sem gate. Preservar slugs, políticas factuais e formulário.",
+      "objective": "Revisar as cinco páginas institucionais e metas em inglês; alinhar ao modelo público Yolokfx e ampliar posicionamento editorial para tendências, consumo e compras",
+      "source": "Discord 1587905709381652582",
+      "state": "novo pedido 1587905709381652582 autenticado. em comparação de render e tema; aprovação exata de cache continua limitada à lista original. cabeçalho e assinatura já aplicados; nenhuma nova alteração ainda.",
       "thread_id": "1587891198159356095",
-      "updated_at": "2026-12-30T18:39:58+00:00"
+      "updated_at": "2026-12-30T18:51:20+00:00"
     },
     {
       "agent": "zeus",
@@ -16171,6 +16171,16 @@
     },
     {
       "agent": "ares",
+      "id": "shein-1587904220819103846",
+      "next_step": "Sem write pendente; revisão da Meta segue de forma assíncrona. Não repetir campanha nem cadastro SB.",
+      "objective": "Duplicar a campanha 083 quatro vezes, com início imediato e budget de USD 150 por dia por cópia.",
+      "source": "data/ares/meta-ads/audit/shein/campaigns/intake/shein-1587904220819103846/sb-key-values-receipt.json",
+      "state": "complete: 086, 087, 088, 089 ativas; 3 anúncios efetivamente ativos e 5 em análise; utms cadastradas com confirmação gam pelo serviço.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2026-12-30T18:54:44+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "shein-bid-1569299061759021218",
       "next_step": "Concluido; nenhuma alteracao pendente.",
       "objective": "Ajustar somente C251,C252,C253,C254,C255 de Yolokfx-US-SHEIN-EN-03-G005 para Cost per result goal USD0.75",
@@ -17451,5 +17461,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:39:58+00:00"
+  "updated_at": "2026-12-30T18:54:44+00:00"
 }
