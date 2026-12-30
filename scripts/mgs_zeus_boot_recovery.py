@@ -1,5 +1,5 @@
 """Read-only evidence for explicitly registered post-boot contention alerts."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 import json
 from pathlib import Path
@@ -34,6 +34,8 @@ class Occurrence:
     journal_until: str
     kind: str
     exit_statuses: tuple[int, ...] = ()
+    repeat_of: str = ''
+    original_delivery: str = ''
 
     @property
     def target(self):
@@ -47,7 +49,11 @@ ATENA = Occurrence('2932d66ea35e8f76ad226887', '1587615208426438768',
                    'Tue 2026-12-29 18:32:27 EST', 12, 10, '2026-12-29T23:32:27+00:00',
                    '2026-12-29 23:32:28 UTC', 'atena_post_boot_startup_contention_recovered',
                    (75,) + (1,) + (75,) * 10)
-RECOVERIES = {o.key: o for o in (ZEUS, ATENA)}
+ATENA_REPEAT = replace(ATENA, key='3ed7d466904ffc3490848160', alert='1587797663192059905',
+                       alert_at='2026-12-30T11:41:02.759000+00:00',
+                       kind='atena_post_boot_unchanged_monitor_warning', repeat_of=ATENA.key,
+                       original_delivery='1587625860675018879')
+RECOVERIES = {o.key: o for o in (ZEUS, ATENA, ATENA_REPEAT)}
 BY_ALERT = {o.alert: o for o in RECOVERIES.values()}
 
 
@@ -66,7 +72,45 @@ def qualifies(source, observation, occurrence=ZEUS):
             and receipt.get('alert_get_verified') is True
             and receipt.get('discord_connected') is True
             and receipt.get('boot_contention_verified') is True
-            and (not occurrence.exit_statuses or receipt.get('exit_statuses') == list(occurrence.exit_statuses)))
+            and (not occurrence.exit_statuses or receipt.get('exit_statuses') == list(occurrence.exit_statuses))
+            and (not occurrence.repeat_of or receipt.get('repeat_of') == {
+                'operation': occurrence.repeat_of, 'alert_id': RECOVERIES[occurrence.repeat_of].alert,
+                'delivery_id': occurrence.original_delivery, 'get_verified': True}))
+
+
+def reconcile_repeat(occurrence, observed, prior, get_message):
+    """Bind a repeat to the earlier closed occurrence and its exact delivery."""
+    original = RECOVERIES[occurrence.repeat_of]
+    if (not prior or prior['key'] != original.key or prior['source_key'] != original.target
+            or prior['state'] != 'completed_validated' or prior['owner'] or not prior['evidence']):
+        return None
+    try:
+        baseline = json.loads(prior['evidence'])
+        if (baseline.get('verified') is not True or baseline.get('status') != 'OK'
+                or not qualifies(json.loads(prior['source']), baseline, original)
+                or not stamp(original.alert_at) <= float(baseline['at']) < stamp(occurrence.alert_at)):
+            return None
+        receipt = observed['receipt']
+        for key in ('boot_id', 'invocation_id', 'pid', 'process_start_ticks', 'nrestarts', 'exit_statuses'):
+            if receipt[key] != baseline['receipt'][key]:
+                return None
+        if not exact_alert(get_message(original.alert), original):
+            return None
+        delivered = get_message(occurrence.original_delivery)
+        ref = delivered.get('message_reference') or {}
+        embeds = delivered.get('embeds') or []
+        if ((delivered.get('id'), delivered.get('channel_id'), delivered.get('author', {}).get('id'),
+             ref.get('message_id'), ref.get('channel_id')) != (occurrence.original_delivery, CHANNEL, BOT,
+                                                               original.alert, CHANNEL)
+                or delivered.get('content') != '' or len(embeds) != 1
+                or embeds[0].get('title') != '✅ ALERTA CORRIGIDO' or embeds[0].get('color') != 3066993
+                or not stamp(original.alert_at) < stamp(delivered['timestamp']) < stamp(occurrence.alert_at)):
+            return None
+        return {**observed, 'receipt': {**receipt, 'repeat_of': {
+            'operation': original.key, 'alert_id': original.alert,
+            'delivery_id': occurrence.original_delivery, 'get_verified': True}}}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return None
 
 
 def stamp(value):

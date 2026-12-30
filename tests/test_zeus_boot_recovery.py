@@ -250,3 +250,67 @@ class AtenaBootRecoveryTests(unittest.TestCase):
         self.assertEqual(len(read), 1)
         self.assertEqual(posted[0]['message_reference']['message_id'], mid)
         runner.assert_not_called()
+
+    def repeat_fixture(self):
+        original_observation = self.observe()
+        self.q.complete(z.ATENA.key, original_observation, now=self.now)
+        original_alert = deepcopy(self.alert)
+        self.o = o = z.ATENA_REPEAT
+        self.now = z.stamp('2026-12-30T12:00:00+00:00')
+        self.runtime['updated_at'] = '2026-12-30T11:59:30+00:00'
+        self.alert.update(id=o.alert, timestamp=o.alert_at)
+        self.source.update(alert_id=o.alert)
+        row = self.q.enqueue(o.target, self.source, 'alert_unresolved', now=z.stamp(o.alert_at) + 30)
+        self.q.db.execute('UPDATE requests SET key=? WHERE key=?', (o.key, row['key']))
+        return {
+            o.alert: self.alert,
+            z.ATENA.alert: original_alert,
+            o.original_delivery: {'id': o.original_delivery, 'channel_id': z.CHANNEL, 'content': '',
+                                  'timestamp': '2026-12-30T00:18:21.847000+00:00',
+                                  'author': {'id': z.BOT}, 'embeds': [{'title': '✅ ALERTA CORRIGIDO', 'color': 3066993}],
+                                  'message_reference': {'message_id': z.ATENA.alert, 'channel_id': z.CHANNEL}},
+        }
+
+    def test_repeat_needs_own_live_readback_and_prior_gets_then_notifies_exact_alert(self):
+        messages = self.repeat_fixture()
+        getter = Mock(side_effect=messages.__getitem__)
+        original = self.q.get(z.ATENA.key)
+        self.assertFalse(z.qualifies(self.source, self.observe(), self.o))
+        obs = self.reconcile(getter)
+        self.assertEqual([c.args[0] for c in getter.call_args_list],
+                         [self.o.alert, z.ATENA.alert, self.o.original_delivery])
+        self.assertTrue(supervisor.completion_scope_matches(self.source, obs[self.o.target], operation=self.o.key))
+        runner = Mock(side_effect=AssertionError('no duplicated work'))
+        transport = Mock(return_value='123456789')
+        notify = lambda row, text: supervisor.notify_result(self.q, row, text, transport)
+        supervisor.drive(self.q, obs, runner, lambda: False, lambda _: False, notify, now=self.now)
+        self.assertEqual(self.q.get(z.ATENA.key), original)
+        closed = self.q.get(self.o.key)
+        assert closed is not None
+        self.assertEqual(closed['state'], 'completed_validated')
+        self.assertEqual(transport.call_args.args[0]['message_reference']['message_id'], self.o.alert)
+        self.assertIn('repetiu', transport.call_args.args[0]['embeds'][0]['description'])
+        runner.assert_not_called()
+
+    def test_repeat_refuses_changed_invocation_notice_or_unclosed_original(self):
+        messages = self.repeat_fixture()
+        self.service['InvocationID'] = 'different'
+        self.assertEqual(self.reconcile(messages.__getitem__), {})
+        self.service['InvocationID'] = self.o.invocation
+        messages[self.o.original_delivery]['message_reference']['message_id'] = self.o.alert
+        self.assertEqual(self.reconcile(messages.__getitem__), {})
+        messages[self.o.original_delivery]['message_reference']['message_id'] = z.ATENA.alert
+        self.q.db.execute("UPDATE requests SET state='blocked_decision' WHERE key=?", (z.ATENA.key,))
+        self.assertEqual(self.reconcile(messages.__getitem__), {})
+
+    def test_repeat_refuses_cross_occurrence_or_changed_original_writer(self):
+        messages = self.repeat_fixture()
+        old = self.q.get(z.ATENA.key)
+        assert old is not None
+        prior = json.loads(old['evidence'])
+        prior['receipt']['process_start_ticks'] += 1
+        self.q.db.execute('UPDATE requests SET evidence=? WHERE key=?', (json.dumps(prior), z.ATENA.key))
+        self.assertEqual(self.reconcile(messages.__getitem__), {})
+        self.q.db.execute('UPDATE requests SET evidence=? WHERE key=?', (old['evidence'], z.ATENA.key))
+        messages[self.o.alert] = messages[z.ATENA.alert]
+        self.assertEqual(self.reconcile(messages.__getitem__), {})

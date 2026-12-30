@@ -966,6 +966,14 @@ def notify_result(q,row,text,transport):
 
 
 def completed_notice(row):
+    if row['key']==zeus_boot.ATENA_REPEAT.key and row.get('evidence'):
+        observed=json.loads(row['evidence'])
+        if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
+            return ('Resolvido: o alerta das 06h41 ET repetiu o das 18h36 ET após o intervalo '
+                    'do monitor. O contador não aumentou e a Atena segue conectada ao Discord '
+                    'na mesma execução desde 18h32 ET. O aviso original de recuperação foi '
+                    'conferido; nenhuma tentativa de partida foi repetida. A agenda e os '
+                    'gateways não foram alterados. Nenhuma ação de Rodolfo.')
     if row['key']==zeus_boot.ATENA.key and row.get('evidence'):
         observed=json.loads(row['evidence'])
         if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
@@ -1009,6 +1017,10 @@ def reconcile_gateway_boot(q, observations, get_message, *, occurrence, active=o
     if not zeus_boot.matches_source(source,occurrence) or active(source):return
     readback=readback or (lambda message, **kw: zeus_boot.observe(message,occurrence=occurrence,**kw))
     observed=readback(get_message(occurrence.alert),profiles=profiles)
+    if observed and occurrence.repeat_of:
+        prior=q.get(occurrence.repeat_of)
+        observed=zeus_boot.reconcile_repeat(occurrence,observed,prior,get_message)
+        if q.get(occurrence.repeat_of)!=prior:return
     if (observed and verified_observation(observed) and zeus_boot.qualifies(source,observed,occurrence)
             and not active(source) and q.get(row['key'])==row):
         observations[occurrence.target]=observed
