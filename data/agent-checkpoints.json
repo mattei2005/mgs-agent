@@ -16652,12 +16652,12 @@
     {
       "agent": "ares",
       "id": "shein-status-1587627122913054741",
-      "next_step": "Revalidar e executar status ACTIVE no horário exato; reconciliar os mesmos IDs com exclusões",
+      "next_step": "Reconciliar apenas as exceções registradas; não repetir as ativações confirmadas",
       "objective": "Pausa e reativação pontual da coorte exata da Yolokfx 02 G006",
       "source": "https://discord.com/channels/1185714635991679006/1558134300325716050/1587627122913054741",
-      "state": "scheduled",
+      "state": "partial_activated",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-30T01:12:50+00:00"
+      "updated_at": "2026-12-30T05:07:55+00:00"
     },
     {
       "agent": "zeus",
@@ -17381,5 +17381,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T02:25:35+00:00"
+  "updated_at": "2026-12-30T05:07:55+00:00"
 }
