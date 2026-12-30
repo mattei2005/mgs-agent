@@ -4724,12 +4724,12 @@
     {
       "agent": "atena",
       "id": "ATENA-WANTABRAND-EN-US-AUDIT-1587931903431024660",
-      "next_step": "Somente com confirmação desta lista exata, recertificar as 67 pré-imagens e renovar só as cópias que continuarem obsoletas. Sem regravar textos, datas ou publicar rascunhos.",
-      "objective": "Varrer superfícies públicas do Wantabrand, corrigir idioma na origem e preservar datas dos publicados",
-      "source": "Discord 1587931903431024660",
-      "state": "dois rótulos corrigidos nas opções wordpress e relidos; 165 urls públicas varridas. três cópias de html nas urls já aprovadas renovadas. zero pendentes, 34 publicados com datas preservadas e 188 rascunhos sem intervenção. restam 66 cópias html antigas e o post-sitemap.xml da pendência anterior. lista fechada com 67 urls na aba gid=7701 da planilha 1nf_kqib-c8cbrshb-k0bewejg59_rmg0owy97zhlqbm, relida. inventário reports/wantabrand-en-us-audit-1587931903431024660.md; report-infra 1587934822305632398.",
+      "next_step": "Com confirmação exata, recertificar e renovar só https://wantabrand.com/rec-us-app-shein-circle-of-style/ se sua cópia antiga persistir. Não repetir saves de data ou renovações concluídas.",
+      "objective": "Corrigir a localização em en-US e distribuir as datas de publicação dos 34 posts confirmados do Wantabrand",
+      "source": "Discord 1587936202047234059",
+      "state": "34 datas locais/gmt verificadas no wordpress e no yoast, de 30/09/2026 a 30/12/2026, com horário distinto e intervalos de 2 a 4 dias. 188 rascunhos fora do escopo. as 67 urls aprovadas foram renovadas e verificadas, e as cópias previamente autorizadas da home e do controle 61953 renovadas após prova de datas antigas. 33/34 artigos com data nova na url normal; somente o rec 61943 serve cópia anterior fora da lista. sitemap normal com 33 posts elegíveis (exclusão preexistente do rec). inventário reports/wantabrand-redate-and-cache-1587936202047234059.md; planilha de datas gid=7702 relida.",
       "thread_id": "1587891198159356095",
-      "updated_at": "2026-12-30T20:46:15+00:00"
+      "updated_at": "2026-12-30T21:06:47+00:00"
     },
     {
       "agent": "atena",
@@ -17501,5 +17501,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:00:56+00:00"
+  "updated_at": "2026-12-30T21:06:47+00:00"
 }
