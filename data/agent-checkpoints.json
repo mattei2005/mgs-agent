@@ -7265,12 +7265,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-STATUS-1587919578137104455",
-      "next_step": "Aplicar somente status PAUSED; confirmar integralmente e preparar a reativação única.",
-      "objective": "Pausar as 33 campanhas da lista e reativar somente elas na Yolokfx 02 G006 em 31/12 às 00:00 America/New_York",
+      "next_step": "Reativar somente a lista congelada sem tocar nas demais e fazer readback; sem recorrência.",
+      "objective": "Pausar e reativar somente as 33 campanhas da lista na Yolokfx-02-g006",
       "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1587919578137104455/activation.json",
-      "state": "planned: mensagem, permissão live, conta e 33 ids confirmados",
+      "state": "scheduled: 33 pausadas por get, demais campanhas fora dos payloads; agenda única para 2026-12-31t00:00:00-05:00 america/new_york.",
       "thread_id": "1558134300325716050",
-      "updated_at": "2026-12-30T19:55:49+00:00"
+      "updated_at": "2026-12-30T20:02:51+00:00"
     },
     {
       "agent": "zeus",
@@ -11590,12 +11590,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1587921473136238734",
-      "next_step": "Conferir conjunto e posicao 5 pelo snapshot data/ares/creative-ops/manual-discord/1587921473136238734/intake-observation-01.json; registrar somente fontes inequivocas",
-      "objective": "Tratar e arquivar fontes 1 a 18 de Nicolas em SHEIN_US_EN VID Exclusivos",
+      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0, batch 4c38f72993c85c3043a2d88718d6b0be, foreground proc_da737ea79b20. Reconciliar coordinator-state e o journal antes da transicao; manter writer unico, continuar saldo e auditar os 18 RAWs e cleans. Provas: data/ares/creative-ops/manual-discord/1587921473136238734/",
+      "objective": "Tratar e arquivar os 18 videos numerados em SHEIN_US_EN VID Nicolas Exclusivos",
       "source": "discord:1516887105543077949/1587921473136238734",
-      "state": "preflight de identidade e proveniencia",
+      "state": "primeiro bloco tratado e em arquivo canonico; 18 fontes admitidas e plano congelado",
       "thread_id": "1587921473136238734",
-      "updated_at": "2026-12-30T19:54:02+00:00"
+      "updated_at": "2026-12-30T20:07:54+00:00"
     },
     {
       "agent": "ares",
@@ -17491,5 +17491,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T19:55:49+00:00"
+  "updated_at": "2026-12-30T20:07:54+00:00"
 }
