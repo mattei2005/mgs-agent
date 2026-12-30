@@ -86512,6 +86512,87 @@
           "sha256": "a989e428da6476d8dc7a11af99572e952ac2266f505a27ca52272911c34fc597"
         }
       ]
+    },
+    {
+      "id": "shein-status-1587627122913054741",
+      "type": "campaign_status_one_shot_and_thread_authority",
+      "status": "SCHEDULED",
+      "account_id": "1583000095650153",
+      "source_thread_id": "1558134300325716050",
+      "source_message_id": "1587627122913054741",
+      "authority_message_id": "1587633571147817114",
+      "owner_execution_message_id": "1587634031514878117",
+      "business_target": "2026-12-30T00:00:00-05:00",
+      "physical_start": "2026-12-29T23:58:15-05:00",
+      "scheduler_job_id": "220e231f63d8",
+      "paused_numbers": [
+        "14",
+        "15",
+        "80",
+        "125",
+        "234",
+        "431",
+        "436",
+        "437",
+        "438",
+        "439",
+        "441",
+        "444",
+        "447",
+        "449",
+        "450",
+        "451",
+        "452",
+        "453",
+        "455",
+        "456",
+        "457",
+        "458",
+        "460",
+        "462",
+        "463",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "470",
+        "471",
+        "472",
+        "473",
+        "474",
+        "475",
+        "476",
+        "477",
+        "478",
+        "479"
+      ],
+      "activation_blocked": {
+        "444": "no_active_ad_path",
+        "455": "no_active_ad_path"
+      },
+      "protected_numbers": [
+        "435",
+        "448"
+      ],
+      "updated_at": "2026-12-29T20:12:50.817930-05:00",
+      "files": [
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1587627122913054741.py",
+          "sha256": "d1d53ea20809ec440ac6c07c13365c950c8505f7fd8f2c90ca07dcb2196974c6",
+          "size_bytes": 22440
+        },
+        {
+          "path": "/root/.hermes/profiles/ares/scripts/shein-status-1587627122913054741-control.py",
+          "sha256": "7c07a2b24ca7417f6cf577901c2a3da986c9b25b44a6dc30caf99f64673f45d0",
+          "size_bytes": 15030
+        },
+        {
+          "path": "/root/mgs-agent/context/ares-operational-map.md",
+          "sha256": "4c22a62db7beaadd2f9c90008c7e9363e1351bb81468d5b3acac5010c94c6f73",
+          "size_bytes": 83298
+        }
+      ]
     }
   ],
   "profile_skill_references": [
