@@ -42,6 +42,16 @@ RECOVERIES = {
         'private_receipt': True,
         'failed_at': '2026-12-17T08:19:06-05:00',
     },
+    '0e72d2270f0106afd22985a3': {
+        'alert': '1587821845401567356',
+        'sha': 'ed300fba94b5ef58e9a8504fdbde452b89b9a33ac2b718122ee9e8300637a63f',
+        'authority': '1572624743071350866',
+        'start': '2026-12-24', 'end': '2026-12-30', 'days': 7,
+        'script_sha': 'cdd0118b75cb751744c34322aa8bf9446e211c2907e1213245cc1440842bf89b',
+        'private_receipt': True,
+        'failed_at': '2026-12-30T08:17:08-05:00',
+        'sparse_partition': True,
+    },
 }
 
 
@@ -110,6 +120,12 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
             raise ValueError('Canonical state changed or not verified')
         if state.get('period_start') != spec['start'] or state.get('period_end') != spec['end'] or state.get('days') != spec['days'] or state.get('includes_current_day') is not True:
             raise ValueError('Wrong recovered report dates')
+        if spec.get('sparse_partition') and not (
+            state.get('sparse_scope_partition_verified') is True
+            and receipt.get('sparse_independent_partition_verified') is True
+            and receipt.get('independent_full_column_get') is True
+        ):
+            raise ValueError('Missing sparse report confirmation')
         if spec.get('failed_at'):
             started = datetime.fromisoformat(state['started_at_et'])
             completed = datetime.fromisoformat(state['completed_at_et'])

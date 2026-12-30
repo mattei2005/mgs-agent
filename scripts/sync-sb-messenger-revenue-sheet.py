@@ -295,7 +295,8 @@ def sparse_projection(rows, days):
 
 
 async def verify_sparse_source(route, payload, rows):
-    if len(rows) < 1000 or set(payload) != {"initialDate", "finalDate", "publishers", "currency"}:
+    if (len(rows) < 1000 or set(payload) != {"initialDate", "finalDate", "publishers", "currency"}
+            or payload["currency"] != "BRL"):
         return False
     publishers = payload["publishers"]
     if not isinstance(publishers, list) or len(publishers) != 51 or not all(isinstance(p, str) for p in publishers):

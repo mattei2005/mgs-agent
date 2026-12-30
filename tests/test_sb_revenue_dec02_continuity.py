@@ -1,6 +1,7 @@
 # pyright: reportMissingImports=false
 import copy
 import json
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -28,7 +29,10 @@ class DecemberRevenueTests(unittest.TestCase):
         for name in ('checkpoint.json', 'expected-column.json'):
             (self.root / name).write_bytes((BASE / 'reports/automation-recovery' / KEY / name).read_bytes())
         script = 'sync-sb-messenger-revenue-sheet.py'
-        (self.base / 'scripts' / script).write_bytes((BASE / 'scripts' / script).read_bytes())
+        # An exact historical receipt tests the historical runner, not HEAD.
+        (self.base / 'scripts' / script).write_bytes(subprocess.check_output(
+            ['git', 'show', f'e75d436c19:scripts/{script}'], cwd=BASE,
+        ))
         self.receipt = json.loads((self.root / 'checkpoint.json').read_text())
         self.state = self.receipt['canonical_state']
         self.save_state()

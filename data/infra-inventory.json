@@ -23707,6 +23707,17 @@
       "log": "/root/mgs-agent/logs/sync-sb-messenger-revenue-sheet.log",
       "owner": "Zeus/Revenue Tech",
       "previous_report": "discord:#alerts-infra/1546134307003957300",
+      "recovery_0e72d2270f0106afd22985a3": {
+        "alert_id": "1587821845401567356",
+        "authority_message_id": "1572624743071350866",
+        "recovery_authorization_message_id": "1569193434189668453",
+        "cause": "The ordinary 100-profile/100-row floors rejected a genuine rolling-window contraction. The approved 51-publisher set was unchanged, and all seven dates reconciled with disjoint date slices; 13 old positive rows belonged to dates outside the new window.",
+        "prevention": "Keep ordinary floors; only the pinned BRL publisher set and independent date-slice multiset parity permit the bounded sparse path. Keep 95% match gate and lower absolute bounds. Investment unchanged.",
+        "readback": "24–30 Dec including partial today; 91 exact-cent numeric rows (44 positive, 47 zero), unmatched blank, all other entered formulas and values unchanged. Canonical apply plus independent Sheets GET.",
+        "receipt": "/root/.hermes/shared/automation-continuity/runs/0e72d2270f0106afd22985a3/closure.json",
+        "rollback": "/root/.hermes/shared/automation-continuity/runs/0e72d2270f0106afd22985a3/",
+        "status": "business_validated_pending_natural_supervisor_closure"
+      },
       "recovery_1564976324366311435": {
         "independent_receipt": "/root/mgs-agent/backups/sb-messenger-cache-recovery-1564976324366311435/independent-readback.json",
         "next_step": "Continue unchanged daily schedule at 08:17 America/New_York; no operator action.",
@@ -23781,7 +23792,7 @@
       "risk": "medium",
       "schedule": "17 8 * * * America/New_York",
       "script": "/root/mgs-agent/scripts/sync-sb-messenger-revenue-sheet.py",
-      "script_sha256": "5c78105750b21c62f35eb2dc41f0db04188970de5c72170d1f2e0f7421d934ae",
+      "script_sha256": "cdd0118b75cb751744c34322aa8bf9446e211c2907e1213245cc1440842bf89b",
       "source": "Smart Bidding Messenger Daily / report/messenger; revenue selects seven DATE values including today partial; --invest-3d-json remains partial today plus exactly the three preceding complete dates. Three-day revenue superseded by authorization1572624743071350866; prior receipts below remain historical.",
       "source_report": "discord:#alerts-infra/1549758862117179397",
       "state": "/root/mgs-agent/data/sb-messenger-revenue-sheet-sync-state.json",
