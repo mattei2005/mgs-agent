@@ -7213,6 +7213,16 @@
       "updated_at": "2026-12-27T18:34:26+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-STATUS-1587632433640247458",
+      "next_step": "Nenhuma ação na cópia; pedido original 1587627122913054741 na thread da conta 1558134300325716050, sem reexecução pela cópia",
+      "objective": "Pausar e reativar somente as 40 campanhas da lista na Yolokfx-02-g006; preservar 435 e 448",
+      "source": "/root/mgs-agent/data/ares/meta-ads/state/status-only/shein-status-1587632433640247458/activation.json",
+      "state": "cancelled_duplicate_origin: rodolfo mandou não executar nesta thread. sem post meta, sem agendamento; lease própria liberada",
+      "thread_id": "1587632433640247458",
+      "updated_at": "2026-12-30T00:51:29+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SNAP-CORE22-AUTO-1566497067512369283",
       "next_step": "Nenhum:2987 ativa;2955 retida para rollback; Livepatch saudável; PIDs dos agentes iguais; sem reboot; Snap sem candidatos. Observadores d476a2649595 e f17da87f7d57 concluídos/desabilitados sem próximo disparo; histórico automático supersedido pela execução manual.",
@@ -16640,6 +16650,16 @@
       "updated_at": "2026-12-29T15:45:54+00:00"
     },
     {
+      "agent": "ares",
+      "id": "shein-status-1587627122913054741",
+      "next_step": "Congelar coorte pelos IDs Meta e confirmar pausa por leitura",
+      "objective": "Pausar somente as 40 campanhas da Yolokfx 02 listadas e religar às 00h00 EST de 30/12, excluindo 435 e 448",
+      "source": "https://discord.com/channels/1185714635991679006/1558134300325716050/1587627122913054741",
+      "state": "autorização e origem confirmadas; pré-leitura iniciando",
+      "thread_id": "1558134300325716050",
+      "updated_at": "2026-12-30T00:49:52+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "shein-wantabrand-v2-1580931864418455615",
       "next_step": "Nenhuma ação pendente. URL: https://wantabrand.com/quiz/us/sh2-g002/. REPORT-INFRA 1580933794834161726.",
@@ -17361,5 +17381,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-29T23:04:26+00:00"
+  "updated_at": "2026-12-30T00:51:29+00:00"
 }

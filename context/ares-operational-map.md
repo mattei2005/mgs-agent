@@ -294,12 +294,12 @@ shein-g006                         1548150155184701440   Rodolfo, Nicolas, Geizi
 - A declaração define escopo, não solicita execução de campanha nem mudança na Meta. Preflight/readback da conta exata continua obrigatório antes de qualquer execução futura.
 - Fonte: declaração de Rodolfo na própria conversa; o ID da mensagem de definição não foi fornecido e não deve ser inventado.
 
-### Escopo exclusivo — Yolokfx Conta 02 G006 Criação
+### Escopo — Yolokfx Conta 02 G006 Campanhas
 
-- Por definição explícita de Rodolfo Mattei, esta conversa/thread `1558134300325716050`, no canal pai `shein-g006` (`1548150155184701440`), é exclusiva para criação de campanhas da conta `Yolokfx-US-SHEIN-EN-02-G006` (`1583000095650153` no catálogo SHEIN), gestor Nicolas/G006.
-- O recorte aplica-se somente à conversa identificada; não restringe outras conversas do canal pai nem altera a autoridade geral SHEIN. Não usar outras contas aqui nem transformar esta conversa em rota de relatórios/otimização.
-- A declaração define escopo, não solicita execução de campanha nem mudança na Meta. Preflight/readback da conta exata continua obrigatório antes de qualquer execução futura.
-- Fonte: declaração de Rodolfo na própria conversa; o ID da mensagem de definição não foi fornecido e não deve ser inventado.
+- Esta conversa/thread `1558134300325716050`, no canal pai `shein-g006` (`1548150155184701440`), atende exclusivamente a conta `Yolokfx-US-SHEIN-EN-02-G006` (`1583000095650153` no catálogo SHEIN), gestor Nicolas/G006 (`1055570806945620030`).
+- Rodolfo Mattei confirmou em `1587633571147817114` que esta origem também permite pedidos explícitos de Nicolas para pausar e reativar campanhas existentes, inclusive os pedidos atuais e futuros equivalentes com horário definido. Não exigir repetição no canal pai nem nova aprovação de Rodolfo para esse recorte. Criação, duplicação e clone continuam admitidos; a autorização de status não torna esta uma rota de relatórios ou de otimização, nem abrange outras contas, orçamento, campos não solicitados, automação recorrente ou Critical Subset.
+- Manter autenticação da ordem e permissão live, resolução da conta e dos IDs exatos, preflight/readback Meta e gates de programação. O título manual permanece inalterado.
+- Histórico supersedido: a definição registrada em 09/10/2026 limitava esta origem à criação da mesma conta; a mensagem da definição inicial não foi registrada. A correção explícita de Rodolfo acima substitui somente a limitação de ação.
 
 ### Escopo exclusivo — Boostingecon Conta 06 G006 Criação
 
