@@ -14,6 +14,8 @@ Nunca use uma Application Password válida como justificativa para pular `sites.
 
 ## 2. Faça snapshot e bloqueio contra estado stale
 
+Para revisar todas as páginas institucionais já publicadas, enumere `GET /wp-json/wp/v2/pages?context=edit&status=publish&per_page=100` pelo transporte autorizado. Percorra as páginas da coleção e reconcilie total e IDs únicos com o escopo humano. Resolva as canônicas pelo campo `link` de cada ID; nomes no menu, aliases que redirecionam e URLs em sitemap não substituem o inventário. Só inclua rascunhos, artigos ou a home dinâmica se forem pedidos separadamente ou fizerem parte do recorte confirmado.
+
 Para cada ID, salve antes do primeiro write:
 
 - endpoint REST (`posts`, `pages` ou CPT);
@@ -76,11 +78,17 @@ Consulte `OPTIONS /wp-json/wp/v2/<post_type>/<id>` com a identidade editorial.
 - Para pedido de “mesmo template”, compare o tema ativo, templates realmente atribuíveis e o layout público nos dois sites. Meça coluna, hierarquia, espaçamento e pontos de quebra em mais de uma largura; `page-template-default` igual não significa que o template PHP ou o resultado sejam iguais. Se o tema da referência não estiver instalado e só a apresentação das páginas estiver autorizada, implemente e descreva a adaptação localizada no tema ativo, sem dizer que trocou o tema.
 - Prefira CSS escopado aos IDs institucionais no objeto nativo existente, com replay local antes de gravar. Confirme fonte efetivamente carregada, largura da coluna, ausência de overflow, formulário e âncoras em desktop e celular. Use uma página de controle fora do recorte para provar que não herdou as regras. Hierarquia, numeração e navegação podem seguir a referência sem copiar texto ou transplantar práticas de dados, empresa e cláusulas de outro site.
 
+## Atualizar a data visível de revisão institucional
+
+1. Confirme que a revisão de fato ocorreu e localize o rótulo de atualização no `content.raw` ou no renderer; não confunda com a data de publicação ou vigência. Para “hoje”, confira no WordPress `current_datetime()->format('Y-m-d')`, `wp_timezone_string()` e o idioma editorial antes de formatar o rótulo. Recuse o payload preparado se a data civil mudar antes do save.
+2. No conteúdo salvo, substitua apenas a data do bloco existente. Se o pedido cobrir todas as páginas da lista e alguma não tiver rótulo, insira um único parágrafo Gutenberg de atualização na posição editorial equivalente. Compare o diff e exija que a inversa recupere o corpo anterior, preservando links, âncoras e shortcodes. Se o texto vier do tema, use a rota do renderer em vez de duplicá-lo no corpo.
+3. Para uma mudança só de corpo, envie somente `content`. Releia `date` e `date_gmt` e compare com a pré-imagem, junto das metas e campos protegidos. Trate `modified_gmt` e o `lastmod` correspondente no sitemap como derivados da gravação, não como prova da data visível e não como campos a sobrescrever. Exija o novo rótulo dentro do corpo na URL normal; confira separadamente a partição de sitemap afetada, sem ampliar a autorização de cache para outros caminhos.
+
 ## 6. Faça readback público real
 
-Valide cada URL com cache-buster em desktop e mobile:
+Valide cada URL canônica normal, como visitante, em desktop e mobile. Use cache-buster apenas para diagnosticar divergência, nunca para aprovar a entrega:
 
-- HTTP 200 e canonical original;
+- HTTP 200 e canônica esperada: a original quando preservada, a nova URL canônica quando houve troca de slug;
 - H1/título esperado;
 - zero Lorem/pseudo-latim, nomes ou captions demo;
 - links internos esperados presentes;
