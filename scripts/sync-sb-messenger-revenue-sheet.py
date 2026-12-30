@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import hashlib
 import importlib.util
 import json
 import os
@@ -25,7 +26,7 @@ import unicodedata
 import urllib.parse
 import urllib.request
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import datetime, time as civil_time, timedelta, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -55,6 +56,11 @@ SEGURADOR_ALIASES = {
 }
 MIN_MATCHED_SHEET_ROWS = 100
 MIN_SOURCE_MATCH_RATIO = Decimal("0.95")
+# Below the ordinary floors, require the original publisher set and exact
+# parity with two disjoint date queries from the same authenticated route.
+SPARSE_MIN_SOURCE = 90
+SPARSE_MIN_MATCHED = 85
+SPARSE_PUBLISHER_SET_SHA256 = "d9c3efbd85208a9c312bb20bdb1d0d38e4ca14f22c0202f304d9c41d112a2f1d"
 # Includes browser admission, navigation and the native report response.
 # Consumers allow an additional 30 seconds for process startup and cleanup.
 INVEST_REPORT_TOTAL_TIMEOUT_SECONDS = 150
@@ -249,7 +255,86 @@ class GoogleClient:
         )
 
 
-async def capture_report_route(route, future, request_payload: dict) -> None:
+def report_rows(data):
+    return data if isinstance(data, list) else next(
+        (data[key] for key in ("data", "rows", "result", "items")
+         if isinstance(data, dict) and isinstance(data.get(key), list)),
+        [],
+    )
+
+
+def revenue_window(payload):
+    def local_date(key):
+        instant = datetime.fromisoformat(str(payload.get(key) or "").replace("Z", "+00:00"))
+        return instant.astimezone(NY).date() if instant.tzinfo else instant.date()
+
+    try:
+        first, last = local_date("initialDate"), local_date("finalDate")
+    except ValueError as exc:
+        raise RuntimeError("Smart Bidding last-seven-days window is invalid") from exc
+    if (last - first).days != 6:
+        raise RuntimeError(f"Smart Bidding source window is not seven inclusive days: {first}..{last}")
+    return first, last
+
+
+def sparse_projection(rows, days):
+    result = Counter()
+    seen = set()
+    for row in rows:
+        day = str(row["DATE"])[:10]
+        if day not in days:
+            continue
+        revenue = Decimal(str(row["REVENUE"] if row["REVENUE"] is not None else 0))
+        if not revenue.is_finite():
+            raise RuntimeError("Invalid revenue in independent Smart Bidding scope check")
+        seen.add(day)
+        result[day, str(row["DOMAIN"]), str(row["PROFILE_NAME"] or "").strip(), revenue] += 1
+    if seen != days:
+        raise RuntimeError("Incomplete dates in independent Smart Bidding scope check")
+    return result
+
+
+async def verify_sparse_source(route, payload, rows):
+    if len(rows) < 1000 or set(payload) != {"initialDate", "finalDate", "publishers", "currency"}:
+        return False
+    publishers = payload["publishers"]
+    if not isinstance(publishers, list) or len(publishers) != 51 or not all(isinstance(p, str) for p in publishers):
+        return False
+    digest = hashlib.sha256(json.dumps(sorted(publishers), separators=(",", ":")).encode()).hexdigest()
+    if digest != SPARSE_PUBLISHER_SET_SHA256:
+        return False
+    first, _ = revenue_window(payload)
+    dates = [(first + timedelta(days=i)).isoformat() for i in range(7)]
+    names = {norm(r.get("PROFILE_NAME")) for r in rows if str(r.get("DATE"))[:10] in dates} - {""}
+    if not SPARSE_MIN_SOURCE <= len(names) < 105:
+        return False
+
+    split = datetime.combine(first + timedelta(days=4), civil_time(), NY).astimezone(timezone.utc)
+    def utc_text(instant):
+        return instant.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+    halves = (
+        (dict(payload, finalDate=utc_text(split - timedelta(milliseconds=1))), set(dates[:4])),
+        (dict(payload, initialDate=utc_text(split)), set(dates[4:])),
+    )
+    whole = sparse_projection(rows, set(dates))
+    verified = Counter()
+    for part, days in halves:
+        response = await route.fetch(post_data=json.dumps(part), max_redirects=0, max_retries=0, timeout=20000)
+        try:
+            if response.status not in (200, 201):
+                raise RuntimeError(
+                    f"Smart Bidding scope check HTTP {response.status}; Retry-After={response.headers.get('retry-after', '')}"
+                )
+            verified.update(sparse_projection(report_rows(await response.json()), days))
+        finally:
+            await response.dispose()
+    if whole != verified:
+        raise RuntimeError("Smart Bidding sparse report differs from independent date slices")
+    return True
+
+
+async def capture_report_route(route, future, request_payload: dict, *, sparse_proof=None) -> None:
     """Fetch the native report once without Chromium's evictable body cache.
 
     Keep the dashboard's exact request/auth/scope and fulfill the same request
@@ -259,6 +344,7 @@ async def capture_report_route(route, future, request_payload: dict) -> None:
         await route.continue_()
         return
     response = None
+    fulfilled = False
     try:
         body = route.request.post_data_json
         if not isinstance(body, dict):
@@ -272,18 +358,22 @@ async def capture_report_route(route, future, request_payload: dict) -> None:
             )
         data = await response.json()
         await route.fulfill(response=response)
+        fulfilled = True
+        if sparse_proof is not None:
+            sparse_proof["verified"] = await verify_sparse_source(route, body, report_rows(data))
         if not future.done():
             future.set_result(data)
     except Exception as exc:
         if not future.done():
             future.set_exception(exc)
-        await route.abort()
+        if not fulfilled:
+            await route.abort()
     finally:
         if response is not None:
             await response.dispose()
 
 
-async def fetch_live_report() -> tuple[list[dict], dict]:
+async def fetch_live_report(*, sparse_proof=None) -> tuple[list[dict], dict]:
     if not SB_STATE.exists() or SB_STATE.stat().st_size < 1000:
         raise RuntimeError("Smart Bidding authenticated state is unavailable")
     async with async_playwright() as playwright:
@@ -305,41 +395,23 @@ async def fetch_live_report() -> tuple[list[dict], dict]:
             request_payload: dict = {}
 
             async def on_report(route) -> None:
-                await capture_report_route(route, future, request_payload)
+                await capture_report_route(route, future, request_payload, sparse_proof=sparse_proof)
 
             await page.route(lambda url: url.split("?")[0] == REPORT_API, on_report)
             await page.goto(DASHBOARD_URL, wait_until="domcontentloaded", timeout=120000)
             data = await asyncio.wait_for(future, timeout=120)
-            rows = data if isinstance(data, list) else next(
-                (
-                    data[key]
-                    for key in ("data", "rows", "result", "items")
-                    if isinstance(data, dict) and isinstance(data.get(key), list)
-                ),
-                [],
-            )
-            return rows, request_payload
+            return report_rows(data), request_payload
         finally:
             await browser.close()
 
 
-def aggregate_report(rows: list[dict], request_payload: dict) -> tuple[dict[str, Decimal], dict[str, str], Decimal, dict]:
+def aggregate_report(rows: list[dict], request_payload: dict, *, sparse_verified=False) -> tuple[dict[str, Decimal], dict[str, str], Decimal, dict]:
     publishers = request_payload.get("publishers") or []
-    start_text = str(request_payload.get("initialDate") or "")
-    end_text = str(request_payload.get("finalDate") or "")
     if len(rows) < 1000 or len(publishers) < 30:
         raise RuntimeError(
             f"Smart Bidding scope unexpectedly small: rows={len(rows)} publishers={len(publishers)}"
         )
-    try:
-        start_instant = datetime.fromisoformat(start_text.replace("Z", "+00:00"))
-        end_instant = datetime.fromisoformat(end_text.replace("Z", "+00:00"))
-        start_date = start_instant.astimezone(NY).date() if start_instant.tzinfo else start_instant.date()
-        end_date = end_instant.astimezone(NY).date() if end_instant.tzinfo else end_instant.date()
-    except ValueError as exc:
-        raise RuntimeError("Smart Bidding last-seven-days window is invalid") from exc
-    if (end_date - start_date).days != 6:
-        raise RuntimeError(f"Smart Bidding source window is not seven inclusive days: {start_date}..{end_date}")
+    start_date, end_date = revenue_window(request_payload)
 
     # Keep the native seven-day fetch unchanged for shared investment consumers.
     # Rodolfo1572624743071350866 restores revenue to seven inclusive dates.
@@ -370,7 +442,7 @@ def aggregate_report(rows: list[dict], request_payload: dict) -> tuple[dict[str,
         aggregate[key] += revenue
         labels.setdefault(key, name)
     rounded = {key: cents(value) for key, value in aggregate.items()}
-    if not 100 <= len(rounded) <= 300:
+    if not (SPARSE_MIN_SOURCE if sparse_verified else 100) <= len(rounded) <= 300:
         raise RuntimeError(f"Smart Bidding named-profile count outside safety bounds: {len(rounded)}")
     summary = {
         "period_start": period_dates[0],
@@ -538,6 +610,7 @@ def validate_match_coverage(
     aggregate: dict[str, Decimal],
     expected: dict[int, Decimal],
     mapped_keys: set[str],
+    *, sparse_verified=False,
 ) -> dict[str, object]:
     """Require broad Sheet coverage of the live Smart Bidding profile scope.
 
@@ -550,7 +623,8 @@ def validate_match_coverage(
         raise RuntimeError("Segurador match coverage cannot be evaluated")
     sheet_ratio = Decimal(len(expected)) / Decimal(len(named_rows))
     source_ratio = Decimal(len(mapped_keys)) / Decimal(len(aggregate))
-    if len(expected) < MIN_MATCHED_SHEET_ROWS or source_ratio < MIN_SOURCE_MATCH_RATIO:
+    minimum = SPARSE_MIN_MATCHED if sparse_verified else MIN_MATCHED_SHEET_ROWS
+    if len(expected) < minimum or source_ratio < MIN_SOURCE_MATCH_RATIO:
         raise RuntimeError(
             "Segurador match coverage below safety gate: "
             f"sheet_rows={len(expected)}/{len(named_rows)} "
@@ -696,7 +770,7 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def main() -> int:
+def main(*, before_write=None) -> int:
     args = parse_args()
     load_env(BASE / ".env")
     load_env(Path("/root/.hermes/profiles/zeus/.env"))
@@ -710,11 +784,15 @@ def main() -> int:
             return 0
         client = GoogleClient()
         preflight = client.preflight()
-        report_rows, request_payload = asyncio.run(fetch_live_report())
-        aggregate, labels, blank_revenue, report_summary = aggregate_report(report_rows, request_payload)
+        sparse_proof = {}
+        report_rows, request_payload = asyncio.run(fetch_live_report(sparse_proof=sparse_proof))
+        sparse_verified = sparse_proof.get("verified") is True
+        aggregate, labels, blank_revenue, report_summary = aggregate_report(
+            report_rows, request_payload, sparse_verified=sparse_verified,
+        )
         values, named_rows = sheet_snapshot(client, preflight["row_count"])
         expected, mapped_keys = match_sheet_rows(named_rows, aggregate)
-        coverage = validate_match_coverage(named_rows, aggregate, expected, mapped_keys)
+        coverage = validate_match_coverage(named_rows, aggregate, expected, mapped_keys, sparse_verified=sparse_verified)
         unused_keys = sorted(key for key in aggregate if key not in mapped_keys)
         unused_names = [labels[key] for key in unused_keys]
         matched_sheet_rows = set(expected)
@@ -724,6 +802,7 @@ def main() -> int:
             "started_at_et": started,
             "completed_at_et": now_et(),
             **report_summary,
+            "sparse_scope_partition_verified": sparse_verified,
             "sheet_named_rows": len(named_rows),
             "matched_rows": len(expected),
             **coverage,
@@ -737,6 +816,10 @@ def main() -> int:
         if args.dry_run:
             print(json.dumps(base_summary, ensure_ascii=False, separators=(",", ":")))
             return 0
+        if report_summary["period_end"] != datetime.now(NY).date().isoformat():
+            raise RuntimeError("Smart Bidding revenue window no longer ends today in Eastern time")
+        if before_write is not None:
+            before_write(base_summary, values, expected, preflight["row_count"])
 
         canary_result = canary(client, values, preflight["row_count"])
         values_after_canary, named_rows_after = sheet_snapshot(client, preflight["row_count"])

@@ -86689,6 +86689,71 @@
         "report_infra_message_id": "1587657915664175146"
       },
       "report_infra_message_id": "1587657915664175146"
+    },
+    {
+      "id": "meta-manual-payments-20261230T0802",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "updated_validated",
+      "scheduled_at": "2026-12-30T08:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T0802/financial-validation.json",
+      "updated_at": "2026-12-30T08:30:20.147544-05:00",
+      "report_infra_status": "posted_readback_verified",
+      "pc1_binding_changed": false,
+      "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T0802/pc1-close-readback.json",
+      "procedure_update": {
+        "skill": "meta-manual-payments-planning",
+        "references": [
+          "accounts-list-search.md"
+        ],
+        "changes": "Approved owned-tab Search UIA ValuePattern recovery after empty synthetic input; exact missing IDs and full AX/pixels verified",
+        "mirror_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T0802/skill-mirror-sha256.txt",
+        "live_collector_changed": false
+      },
+      "verification": {
+        "status": "updated_validated",
+        "scheduled_at": "2026-12-30T08:02:00-05:00",
+        "verified_at": "2026-12-30T08:29:44.144285-05:00",
+        "accounts": 56,
+        "groups": {
+          "Cartão de crédito": 17,
+          "Linha de crédito": 39
+        },
+        "fresh_metrics_count": 56,
+        "fresh_h_count": 39,
+        "pending_ui": [],
+        "average_periods": [
+          [
+            "2026-12-27",
+            "2026-12-29"
+          ]
+        ],
+        "month_periods": [
+          [
+            "2026-11-01",
+            "2026-11-30"
+          ]
+        ],
+        "invoice_period": "2026-11-01",
+        "invoices_pending": 34,
+        "invoice_due_usd": "463668.43",
+        "business_refresh_complete": true,
+        "other_sheet_data_unchanged": true,
+        "archived_accounts_preserved": 146,
+        "next_run_at": "2026-12-30T14:02:00-05:00",
+        "payments_executed": 0,
+        "billing_changes": 0,
+        "cron_changes": 0,
+        "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T0802/financial-validation.json",
+        "historical_blank_d_count": 40,
+        "fresh_d_proofs": 0,
+        "new_event_pending_count": 0,
+        "report_infra_status": "posted_readback_verified",
+        "browser_visible_tab_count_preserved": true,
+        "lease_free": true,
+        "report_infra_message_id": "1587825212181848308"
+      },
+      "report_infra_message_id": "1587825212181848308"
     }
   ],
   "profile_skill_references": [
