@@ -1,10 +1,13 @@
 """Regression coverage for Messenger report body-cache eviction recovery."""
 import asyncio
+import hashlib
 import importlib.util
+import json
+from datetime import date, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, patch
 
 
 spec = importlib.util.spec_from_file_location(
@@ -86,6 +89,37 @@ class ReportCaptureTests(unittest.IsolatedAsyncioTestCase):
             await future
         route.fetch.assert_not_awaited()
         route.abort.assert_awaited_once()
+
+
+    async def test_sparse_revenue_requires_exact_scope_and_multiset_parity(self):
+        days = [(date(2026, 12, 24) + timedelta(days=i)).isoformat() for i in range(7)]
+        rows = [{'DATE': day, 'DOMAIN': 'publisher', 'PROFILE_NAME': f'p{i % 95}', 'REVENUE': '1.01'}
+                for day in days for i in range(150)]
+        payload = {'initialDate': '2026-12-24T13:00:00Z', 'finalDate': '2026-12-30T13:00:00Z',
+                   'currency': 'BRL', 'publishers': [f'id{i:02}' for i in range(51)]}
+        digest = hashlib.sha256(json.dumps(payload['publishers'], separators=(',', ':')).encode()).hexdigest()
+        def response(data):
+            return SimpleNamespace(status=200, json=AsyncMock(return_value=data), dispose=AsyncMock())
+
+        with patch.object(helper, 'SPARSE_PUBLISHER_SET_SHA256', digest):
+            route = SimpleNamespace(fetch=AsyncMock(side_effect=[response(rows[:600]), response(rows[600:])]))
+            self.assertTrue(await helper.verify_sparse_source(route, payload, rows))
+            self.assertEqual(route.fetch.await_count, 2)
+            slices = [json.loads(call.kwargs['post_data']) for call in route.fetch.await_args_list]
+            self.assertEqual(slices[0]['finalDate'], '2026-12-28T04:59:59.999Z')
+            self.assertEqual(slices[1]['initialDate'], '2026-12-28T05:00:00.000Z')
+            self.assertEqual(slices[0]['publishers'], payload['publishers'])
+            route.fetch.reset_mock(side_effect=True)
+            self.assertFalse(await helper.verify_sparse_source(
+                route, dict(payload, publishers=payload['publishers'][:-1] + ['different']), rows,
+            ))
+            route.fetch.assert_not_awaited()
+            route.fetch.side_effect = [response(rows[:600]), response(rows[600:-1] + [dict(rows[-1], REVENUE='1.02')])]
+            with self.assertRaisesRegex(RuntimeError, 'differs from independent date slices'):
+                await helper.verify_sparse_source(route, payload, rows)
+        with self.assertRaisesRegex(RuntimeError, 'count outside safety bounds'):
+            helper.aggregate_report(rows, payload)
+        self.assertEqual(len(helper.aggregate_report(rows, payload, sparse_verified=True)[0]), 95)
 
 
 if __name__ == '__main__':
