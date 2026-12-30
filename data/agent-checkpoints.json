@@ -6323,6 +6323,16 @@
       "updated_at": "2026-12-29T23:04:26+00:00"
     },
     {
+      "agent": "ares",
+      "id": "SHEIN-INTRADAY-1587780103679647775",
+      "next_step": "Validar destinos e fontes vivas, revisar e reconciliar entrega por thread",
+      "objective": "Entregar sete Intradays SHEIN G006, cada qual com resumo financeiro, sem writes Meta ou mudanças de agenda",
+      "source": "https://discord.com/channels/1185714635991679006/1567162580273729629/1587780103679647775",
+      "state": "in_progress: origem autenticada; validando sete bindings e preparando coleta nova",
+      "thread_id": "1567162580273729629",
+      "updated_at": "2026-12-30T10:32:23+00:00"
+    },
+    {
       "agent": "zeus",
       "id": "SHEIN-INTRADAY-REPORTS-1565155357074923732",
       "next_step": "Primeiro fire28/10 23:31ET(+25s);runner coleta fontes novas por rodada e valida cada publicacao por GET. Nao confundir teste live sem POST com entrega agendada.",
@@ -17381,5 +17391,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T05:07:55+00:00"
+  "updated_at": "2026-12-30T10:32:23+00:00"
 }
