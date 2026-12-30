@@ -41,6 +41,11 @@ Nunca atribuir a causa ao Monarx apenas porque `monarx-agent.service` também pa
 - restart autorizado MGS: evidência em `events-audit.jsonl` e finalizer;
 - crash real: `NRestarts` crescente, exit inesperado e ausência de shutdown global.
 
+### Contenção de partida do Hermes após reboot
+
+- Diferencie a recusa transitória por dono do host sem resposta no canal de controle de um crash do agente já conectado. Cruze o ID do boot, journal de recusas e retries, `InvocationID`/PID/start ticks ao estabilizar e `gateway_state.json` recente com Discord conectado. O delta do alerta não é a contagem bruta de tentativas no journal.
+- Use o GET do alerta exato e um observador somente leitura do mesmo boot/serviço para entregar pelo supervisor existente. Não reinicie, force, tome o lock ou mude cadência para testar um serviço já recuperado. Uma nova invocação, contador crescente, Discord desconectado ou dono ativo impedem o aceite. Isso evita replay do incidente, mas não previne a disputa no próximo boot: validar essa prevenção isoladamente e separar a ativação de mudanças de topologia/systemd da recuperação do alerta.
+
 ### Marcador de manutenção após retomada autorizada
 
 Quando `monitor-vps-health.py` reclamar `active=active expected=inactive`, não parar o serviço nem remover a contenção às cegas. Reconciliar audit → inventário → REPORT-INFRA → Git → histórico original, até identificar a autoridade e o resultado real. Se Rodolfo autorizou a retomada e ela foi validada, expirar somente a exceção antiga em `vps-health-expected-service-states.json`, preservando razão, fonte e horário originais e acrescentando supersessão explícita com mensagem do owner e REPORT-INFRA. Validar pelo loader, pela coleta real e pelo readback da resolução Discord. Isso não altera autorização nem prova fechamento de outros itens de segurança no checkpoint histórico; sem evidência inequívoca, escalar em vez de mudar o marcador.
