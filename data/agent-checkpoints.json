@@ -11590,12 +11590,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1587921473136238734",
-      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0, batch 4c38f72993c85c3043a2d88718d6b0be, foreground proc_da737ea79b20. Reconciliar coordinator-state e o journal antes da transicao; manter writer unico, continuar saldo e auditar os 18 RAWs e cleans. Provas: data/ares/creative-ops/manual-discord/1587921473136238734/",
+      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0; primeiro batch 4c38f72993c85c3043a2d88718d6b0be concluido e RAWs preservados; proximo claim d31232fcb1141b564faddb2dfa2d6641, sem tratamento do foreground. Reutilizar prepared.json, reviews.json e plan.json de data/ares/creative-ops/manual-discord/1587921473136238734/. Foreground audita e publica somente o saldo comprovado; nao iniciar writer com fire ativo.",
       "objective": "Tratar e arquivar os 18 videos numerados em SHEIN_US_EN VID Nicolas Exclusivos",
       "source": "discord:1516887105543077949/1587921473136238734",
-      "state": "primeiro bloco tratado e em arquivo canonico; 18 fontes admitidas e plano congelado",
+      "state": "4 entregas com recibo; 14 pendentes; rotina canonica assumiu a lane",
       "thread_id": "1587921473136238734",
-      "updated_at": "2026-12-30T20:07:54+00:00"
+      "updated_at": "2026-12-30T20:13:20+00:00"
     },
     {
       "agent": "ares",
@@ -17491,5 +17491,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:07:54+00:00"
+  "updated_at": "2026-12-30T20:13:20+00:00"
 }
