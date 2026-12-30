@@ -132,6 +132,10 @@ Para pedido com um único alvo apto, não retire esse único membro de `prepared
 
 5. Restaure o relógio real antes de persistir o resultado dos testes; relógio injetado para simular a janela não pode datar o recibo como se a execução futura já tivesse ocorrido. Mantenha instante simulado em campo próprio, separado de `captured_at`/`updated_at` reais.
 
+## Correção de escopo da thread durante um pedido
+
+Se Rodolfo confirmar na origem que uma thread antes registrada como exclusiva de criação também recebe pausa/reativação, autentique a mensagem e aplique a correção ao pedido original do operador autorizado, sem exigir repost no canal pai. Preserve a conta, o horário calculado da mensagem original e os números excluídos. Faça supersessão da mesma chave no registro institucional e preserve a regra anterior como histórico; uma correção só de status não concede relatórios, orçamento, outras contas ou recorrência. Para exclusões nomeadas, congele e confira seus IDs por GET separadamente, exija disjunção da seleção e não faça POST nelas. Não trate precedente histórico nem título como substituto de uma correção autenticada.
+
 ## Preparação de reativação pontual
 
 Em one-shot determinístico com resumo por stdout, use `no_agent=true`, `deliver=origin`, `failure_deliver=local` e `wrap_response=off`. No registro vivo do Hermes, confira `wrap_response is False` (booleano persistido, não a string `off` da ferramenta), `repeat.times=1`, destino Discord exato e horário técnico. Se somente o validador interpretar mal o tipo, corrija a leitura e recertifique o mesmo job; não recrie a agenda. Replay e diagnóstico devem gerar zero nova publicação operacional.
