@@ -4723,13 +4723,23 @@
     },
     {
       "agent": "atena",
-      "id": "ATENA-WANTABRAND-PENDING-1587920434014199965",
-      "next_step": "Preparar revisões isoladas e imagens originais, qualificar análise Yoast 29.0 e transporte; publicar apenas após QA da revisão exata.",
-      "objective": "Revisar somente os artigos pendentes do Wantabrand, alcançar Yoast verde em ambas as análises, substituir mídia e publicar apenas os aprovados",
-      "source": "Discord 1587920434014199965",
-      "state": "inventário nativo e rest convergiram em 32 posts pending, inclusive os quatro ilustrados. metas de score seo/legibilidade retornaram zero nos 32; investigação de indexables e mecanismo genuíno em andamento; nenhuma publicação ou write editorial.",
+      "id": "ATENA-WANTABRAND-EN-US-AUDIT-1587931903431024660",
+      "next_step": "Confirmar saldo de pending e isolar strings/options do tema e widgets; conferir todo o acervo público e planejar apenas deltas autorizados.",
+      "objective": "Varrer superfícies públicas do Wantabrand, corrigir na origem texto residual PT/ES em en-US e distribuir apenas datas de artigos ainda pending",
+      "source": "Discord 1587931903431024660",
+      "state": "novo pedido de raquel autenticado, o lote anterior está encerrado como publicado. em inventário nativo e varredura de idioma; nenhuma mudança de data ou de tema neste ciclo.",
       "thread_id": "1587891198159356095",
-      "updated_at": "2026-12-30T19:50:04+00:00"
+      "updated_at": "2026-12-30T20:35:47+00:00"
+    },
+    {
+      "agent": "atena",
+      "id": "ATENA-WANTABRAND-PENDING-1587920434014199965",
+      "next_step": "Com aprovação exata da gestora, recertificar e renovar somente https://wantabrand.com/post-sitemap.xml na origem. Verificar 32/32 no XML normal e manter artigos sem novos saves.",
+      "objective": "Revisar, validar e publicar somente os artigos originalmente pendentes do Wantabrand",
+      "source": "Discord 1587920434014199965",
+      "state": "32/32 posts publicados e verificados individualmente em url normal/desktop/móvel; seo 84–93 e legibilidade 90 nas duas camadas. 34 anexos novos, 32 destacadas, 33 internas, 32 ctas literais preservados. site key en-us e planilha seo100 1nf_kqib-c8cbrshb-k0bewejg59_rmg0owy97zhlqbm verificados. única pendência identificada: post-sitemap.xml normal serve xml antigo (0/32, fresco 32/32); origem wpfc comprovada, nenhuma invalidação executada. inventário reports/wantabrand-pending-seo-1587920434014199965.md; report-infra 1587931363640737834.",
+      "thread_id": "1587891198159356095",
+      "updated_at": "2026-12-30T20:32:31+00:00"
     },
     {
       "agent": "atena",
@@ -11590,12 +11600,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1587921473136238734",
-      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0; primeiro batch 4c38f72993c85c3043a2d88718d6b0be concluido e RAWs preservados; proximo claim d31232fcb1141b564faddb2dfa2d6641, sem tratamento do foreground. Reutilizar prepared.json, reviews.json e plan.json de data/ares/creative-ops/manual-discord/1587921473136238734/. Foreground audita e publica somente o saldo comprovado; nao iniciar writer com fire ativo.",
+      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0. Rotina canonica segue os proximos batches, sem writer paralelo; auditar e publicar apenas o saldo. Reconciliar as duas outboxes parciais e auditoria em data/ares/creative-ops/manual-discord/1587921473136238734/; reutilizar plano e provas de QA.",
       "objective": "Tratar e arquivar os 18 videos numerados em SHEIN_US_EN VID Nicolas Exclusivos",
       "source": "discord:1516887105543077949/1587921473136238734",
-      "state": "4 entregas com recibo; 14 pendentes; rotina canonica assumiu a lane",
+      "state": "8 entregues e auditados, raws permanentes; 10 ainda pendentes",
       "thread_id": "1587921473136238734",
-      "updated_at": "2026-12-30T20:13:20+00:00"
+      "updated_at": "2026-12-30T20:26:27+00:00"
     },
     {
       "agent": "ares",
@@ -17491,5 +17501,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:13:20+00:00"
+  "updated_at": "2026-12-30T20:35:47+00:00"
 }
