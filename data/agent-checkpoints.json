@@ -16122,12 +16122,12 @@
     {
       "agent": "ares",
       "id": "shein-1587805217813172275",
-      "next_step": "Verificar ativação dos mesmos IDs e cadastrar as UTMs confirmadas na SB",
+      "next_step": "Sem replay ou troca de anúncio: preservar a ativação confirmada e a pendência externa de status/revisão.",
       "objective": "Duplicar C114 cinco vezes na Yolokfx 13 G005, USD 150 por campanha, COCAP USD 0,65 e início imediato em 30/12",
-      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1587805217813172275/request.json",
-      "state": "engine confirmou 5 cópias paused e 10 anúncios; qa e ativação central em andamento",
+      "source": "/root/mgs-agent/data/ares/meta-ads/audit/shein/campaigns/intake/shein-1587805217813172275/completion-receipt.json",
+      "state": "cópias 120, 121, 122, 123, 124 active por readback; 750 usd/dia; cocap 0,65 usd; utms sb aceitas com gam ok; 6 ads ativos, 3 em análise e 1 pausado por recusa de transição de status meta; insights sem métricas reportadas",
       "thread_id": "1579504932736868435",
-      "updated_at": "2026-12-30T12:16:15+00:00"
+      "updated_at": "2026-12-30T12:22:00+00:00"
     },
     {
       "agent": "ares",
@@ -17411,5 +17411,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T12:16:15+00:00"
+  "updated_at": "2026-12-30T12:22:00+00:00"
 }
