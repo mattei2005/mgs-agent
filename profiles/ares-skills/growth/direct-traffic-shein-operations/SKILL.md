@@ -15,7 +15,7 @@ metadata:
 
 Fechamento por ROI: refiltre o dia completo, não a lista anterior. Veja `references/financial-source-sb-adjusted.md`.
 
-Intraday multicontas: use **Lotes Intraday** em `references/canonical-report-renderer.md`. Publique na thread de cada conta, com resumo ao final quando exigido; releia todas as partes por GET. Não altere campanhas nem agenda.
+Intraday multicontas: siga **Lotes Intraday** em `references/canonical-report-renderer.md`. Publique por conta, com resumo exigido mesmo sem atividade. Releia partes e resumos por GET; na origem, linke cada entrega confirmada. Não altere campanhas nem agenda.
 
 Em duplicações autorizadas do Nicolas/G006, aplique só os deltas pedidos à cópia, preserve a fonte e herde omissões conforme o contrato. Não peça outro aval comercial nem publique por herança se faltar capacidade técnica. Valide cada slot; veja `references/request-intake.md`.
 
