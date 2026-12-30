@@ -5017,6 +5017,32 @@
       "status": "exact_readonly_observer_deployed_pending_supervisor_delivery"
     },
     {
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "id": "atena-repeat-warning-3ed7d466904ffc3490848160",
+      "source_alert_id": "1587797663192059905",
+      "target": "atena-gateway.service",
+      "original_operation": "2932d66ea35e8f76ad226887",
+      "original_recovery_notice_get_verified": "1587625860675018879",
+      "boot_id": "f66c35623bbd46aaaef704b045c62721",
+      "invocation_id": "22c0a31d5ab2410e9b97bb97e885e63c",
+      "paths": [
+        "scripts/mgs_zeus_boot_recovery.py",
+        "scripts/mgs_automation_supervisor.py",
+        "tests/test_zeus_boot_recovery.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/route-pack-05.md"
+      ],
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/3ed7d466904ffc3490848160/boot-reconciliation.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/3ed7d466904ffc3490848160/before",
+      "report_infra_message_id": "1587800359680868425",
+      "report_infra_get_verified": true,
+      "validation": "47 focused tests passed; duplicate warning confirmed by the two monitor ticks and three exact Discord GETs; live systemd, journal and Discord writer matched the original closed occurrence.",
+      "schedule_changes": false,
+      "gateway_restart": false,
+      "startup_topology_changed": false,
+      "status": "exact_readonly_observer_deployed_pending_supervisor_delivery"
+    },
+    {
       "ack_id": "1rvauyzSGMecwqLBB_hestYbI5Tb-G5Ni",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
