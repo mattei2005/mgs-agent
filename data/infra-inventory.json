@@ -4993,6 +4993,28 @@
       "status": "exact_readonly_observer_deployed_pending_supervisor_delivery"
     },
     {
+      "agent": "zeus",
+      "authority_message_id": "1569193434189668453",
+      "id": "atena-post-boot-recovery-2932d66ea35e8f76ad226887",
+      "source_alert_id": "1587615208426438768",
+      "target": "atena-gateway.service",
+      "boot_id": "f66c35623bbd46aaaef704b045c62721",
+      "invocation_id": "22c0a31d5ab2410e9b97bb97e885e63c",
+      "paths": [
+        "scripts/mgs_zeus_boot_recovery.py",
+        "scripts/mgs_automation_supervisor.py",
+        "tests/test_zeus_boot_recovery.py",
+        "/root/.hermes/profiles/zeus/skills/ops/log-monitor-discord-alert/references/route-pack-05.md"
+      ],
+      "checkpoint": "/root/.hermes/shared/automation-continuity/runs/2932d66ea35e8f76ad226887/boot-reconciliation.json",
+      "rollback": "/root/.hermes/shared/automation-continuity/runs/2932d66ea35e8f76ad226887/before",
+      "validation": "Exact Discord alert, 12 post-boot admission refusals/retries, exact systemd invocation, process start ticks and current Hermes Discord writer; tests cover isolating Atena from Zeus and no gateway replay.",
+      "schedule_changes": false,
+      "gateway_restart": false,
+      "startup_topology_changed": false,
+      "status": "exact_readonly_observer_deployed_pending_supervisor_delivery"
+    },
+    {
       "ack_id": "1rvauyzSGMecwqLBB_hestYbI5Tb-G5Ni",
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",

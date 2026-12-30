@@ -62,8 +62,10 @@ def completion_scope_matches(source, observation, *, operation=None, alert_id=No
     observation=observation or {}
     if source.get('contract_hash') and (observation.get('source') or {}).get('contract_hash')!=source['contract_hash']:
         return False
-    if operation==zeus_boot.KEY or (alert_id or source.get('alert_id'))==zeus_boot.ALERT:
-        return operation in (None,zeus_boot.KEY) and zeus_boot.qualifies(source,observation)
+    boot=(zeus_boot.RECOVERIES.get(operation or '') or zeus_boot.BY_ALERT.get(source.get('alert_id',''))
+          or zeus_boot.BY_ALERT.get(alert_id or ''))
+    if boot:
+        return operation in (None,boot.key) and alert_id in (None,boot.alert) and zeus_boot.qualifies(source,observation,boot)
     if operation in ACTIVE_OCCURRENCES:
         target, _, slot, notice = ACTIVE_OCCURRENCES[operation]
         return bool(active_source_matches(operation, observation.get('target'), source)
@@ -783,7 +785,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             mode='verify_only'  # The missing historical snapshot never entered collection.
         if row['key']==dr_recovery.INTERRUPTED_KEY and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # The capture was interrupted before encryption; never recreate the old slot.
-        if row['key']==zeus_boot.KEY and mode in ('resume_safe','reconcile_first'):
+        if row['key'] in zeus_boot.RECOVERIES and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # No gateway start or replay to verify a recovered boot.
         if row['key'] in dr_sla.ALERT_CONTRACTS and mode in ('resume_safe','reconcile_first'):
             mode='verify_only'  # SLA diagnosis does not authorize another backup or restore.
@@ -804,7 +806,7 @@ def drive(q,observations,runner,busy,active,notify,now=None,max_jobs=1):
             if previous=='waiting_human' and not text.startswith('AUTH_READY:') and state in ('retry_scheduled','waiting_resource','verifying'):state='waiting_human'
             read_only_wait = (row['key'] in dr_sla.ALERT_CONTRACTS or row['key']==dr_recovery.CONTENTION_KEY
                               or row['key']==dr_recovery.INTERRUPTED_KEY
-                              or row['key']==zeus_boot.KEY
+                              or row['key'] in zeus_boot.RECOVERIES
                               or (previous=='verifying' and row['key'] in (watchdog.SCOPE | watchdog.DEC10_SCOPE | watchdog.DEC16_SCOPE)))
             if read_only_wait and state=='retry_scheduled':state='verifying'
             delay=3600 if state=='blocked_decision' else (900 if state=='verifying' else 300)
@@ -964,6 +966,14 @@ def notify_result(q,row,text,transport):
 
 
 def completed_notice(row):
+    if row['key']==zeus_boot.ATENA.key and row.get('evidence'):
+        observed=json.loads(row['evidence'])
+        if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
+            return ('Resolvido: a Atena voltou a conectar ao Discord às 18h32 ET e permaneceu ativa '
+                    'na mesma execução. Após o reboot da VPS, o Hermes recusou partidas enquanto '
+                    'outro gateway ainda não havia informado quais perfis atendia. A recuperação foi '
+                    'automática, sem reinício manual. A verificação agora reconhece este incidente '
+                    'sem repetir a partida; a prevenção da disputa no próximo boot não foi implantada.')
     if row['key']==zeus_boot.KEY and row.get('evidence'):
         observed=json.loads(row['evidence'])
         if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
@@ -989,19 +999,24 @@ def completed_notice(row):
     return 'Resolvido: produtor e resultado verificados por nova leitura.'
 
 
-def reconcile_zeus_boot(q, observations, get_message, *, active=original_active,
-                        profiles=PROFILES, readback=zeus_boot.observe):
-    row=q.get(zeus_boot.KEY)
-    if (not row or row['source_key']!=zeus_boot.TARGET or row['owner']
+def reconcile_gateway_boot(q, observations, get_message, *, occurrence, active=original_active,
+                           profiles=PROFILES, readback=None):
+    row=q.get(occurrence.key)
+    if (not row or row['source_key']!=occurrence.target or row['owner']
             or row['state'] not in ('queued','retry_scheduled','verifying','reconciling','waiting_resource')):
         return
     source=json.loads(row['source']);source['continuity_key']=row['key']
-    if not zeus_boot.matches_source(source) or active(source):return
-    observed=readback(get_message(zeus_boot.ALERT),profiles=profiles)
-    if (observed and verified_observation(observed) and zeus_boot.qualifies(source,observed)
+    if not zeus_boot.matches_source(source,occurrence) or active(source):return
+    readback=readback or (lambda message, **kw: zeus_boot.observe(message,occurrence=occurrence,**kw))
+    observed=readback(get_message(occurrence.alert),profiles=profiles)
+    if (observed and verified_observation(observed) and zeus_boot.qualifies(source,observed,occurrence)
             and not active(source) and q.get(row['key'])==row):
-        observations[zeus_boot.TARGET]=observed
-        q.observe(zeus_boot.TARGET,'OK',observed)
+        observations[occurrence.target]=observed
+        q.observe(occurrence.target,'OK',observed)
+
+
+def reconcile_zeus_boot(q, observations, get_message, **kwargs):
+    return reconcile_gateway_boot(q,observations,get_message,occurrence=zeus_boot.ZEUS,**kwargs)
 
 
 def reconcile_dr_interrupted(q, observations, *, active=original_active, base=BASE,
@@ -1275,7 +1290,8 @@ def main(resolver):
         def watchdog_receipt(mid):
             status,message=resolver.discord_api(token,'GET',f'/channels/{resolver.CHANNEL_ID}/messages/{mid}')
             return message if status==200 else {}
-        reconcile_zeus_boot(q,observations,watchdog_receipt)
+        for occurrence in zeus_boot.RECOVERIES.values():
+            reconcile_gateway_boot(q,observations,watchdog_receipt,occurrence=occurrence,active=original_active)
         reconcile_watchdog(q,observations,watchdog_receipt,active=original_active,
                            failure_message=indexed.get(watchdog.ALERT))
         reconcile_watchdog_dec10(q,observations,watchdog_receipt,active=original_active)
@@ -1301,7 +1317,7 @@ def main(resolver):
         # Retry accepted-but-unverified delivery without re-executing business work.
         for row in q.db.execute("SELECT * FROM requests WHERE state IN ('completed_validated','waiting_human','blocked_decision')"):
             row=dict(row)
-            text=completed_notice(row) if row['state']=='completed_validated' and row['key'] in (dr_recovery.CONTENTION_KEY,dr_recovery.INTERRUPTED_KEY,zeus_boot.KEY) else row.get('observation') or completed_notice(row)
+            text=completed_notice(row) if row['state']=='completed_validated' and (row['key'] in zeus_boot.RECOVERIES or row['key'] in (dr_recovery.CONTENTION_KEY,dr_recovery.INTERRUPTED_KEY)) else row.get('observation') or completed_notice(row)
             try:notify_result(q,row,text,post_verified)
             except Exception:q.service('delivery_pending:'+row['key'],True)
         q.service('heartbeat',{'pid':os.getpid(),'at':time.time(),'phase':'idle','open':len(q.open())})

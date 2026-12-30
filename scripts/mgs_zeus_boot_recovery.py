@@ -1,4 +1,5 @@
-"""Read-only evidence for the exact Zeus post-boot startup contention alert."""
+"""Read-only evidence for explicitly registered post-boot contention alerts."""
+from dataclasses import dataclass
 from datetime import datetime
 import json
 from pathlib import Path
@@ -19,93 +20,134 @@ RESTARTS = 7
 KIND = 'zeus_post_boot_startup_contention_recovered'
 
 
-def matches_source(source):
+@dataclass(frozen=True)
+class Occurrence:
+    key: str
+    alert: str
+    alert_at: str
+    profile: str
+    invocation: str
+    active_enter: str
+    restarts: int
+    alert_delta: int
+    active_at: str
+    journal_until: str
+    kind: str
+    exit_statuses: tuple[int, ...] = ()
+
+    @property
+    def target(self):
+        return f'alert:{self.alert}'
+
+
+ZEUS = Occurrence(KEY, ALERT, ALERT_AT, 'zeus', INVOCATION, ACTIVE_ENTER, RESTARTS, 6,
+                  '2026-12-29T23:31:31+00:00', '2026-12-29 23:31:32 UTC', KIND)
+ATENA = Occurrence('2932d66ea35e8f76ad226887', '1587615208426438768',
+                   '2026-12-29T23:36:02.153000+00:00', 'atena', '22c0a31d5ab2410e9b97bb97e885e63c',
+                   'Tue 2026-12-29 18:32:27 EST', 12, 10, '2026-12-29T23:32:27+00:00',
+                   '2026-12-29 23:32:28 UTC', 'atena_post_boot_startup_contention_recovered',
+                   (75,) + (1,) + (75,) * 10)
+RECOVERIES = {o.key: o for o in (ZEUS, ATENA)}
+BY_ALERT = {o.alert: o for o in RECOVERIES.values()}
+
+
+def matches_source(source, occurrence=ZEUS):
     return (source.get('kind'), source.get('profile'), source.get('alert_id'),
-            source.get('alert_channel')) == ('alert', 'zeus', ALERT, CHANNEL)
+            source.get('alert_channel')) == ('alert', 'zeus', occurrence.alert, CHANNEL)
 
 
-def qualifies(source, observation):
+def qualifies(source, observation, occurrence=ZEUS):
     receipt = observation.get('receipt')
-    return (matches_source(source) and observation.get('target') == TARGET
+    return (matches_source(source, occurrence) and observation.get('target') == occurrence.target
             and isinstance(receipt, dict)
             and (receipt.get('kind'), receipt.get('operation'), receipt.get('alert_id'),
                  receipt.get('boot_id'), receipt.get('invocation_id'), receipt.get('nrestarts'))
-            == (KIND, KEY, ALERT, BOOT, INVOCATION, RESTARTS)
+            == (occurrence.kind, occurrence.key, occurrence.alert, BOOT, occurrence.invocation, occurrence.restarts)
             and receipt.get('alert_get_verified') is True
             and receipt.get('discord_connected') is True
-            and receipt.get('boot_contention_verified') is True)
+            and receipt.get('boot_contention_verified') is True
+            and (not occurrence.exit_statuses or receipt.get('exit_statuses') == list(occurrence.exit_statuses)))
 
 
 def stamp(value):
     return datetime.fromisoformat(value).timestamp()
 
 
-def live_service():
+def live_service(occurrence=ZEUS):
     raw = subprocess.check_output([
-        'systemctl', 'show', 'zeus-gateway.service', '-p', 'MainPID', '-p', 'ActiveState',
+        'systemctl', 'show', f'{occurrence.profile}-gateway.service', '-p', 'MainPID', '-p', 'ActiveState',
         '-p', 'SubState', '-p', 'Result', '-p', 'NRestarts', '-p', 'InvocationID',
         '-p', 'ActiveEnterTimestamp',
     ], text=True, timeout=10)
     return dict(line.split('=', 1) for line in raw.splitlines())
 
 
-def boot_journal():
+def boot_journal(occurrence=ZEUS):
     raw = subprocess.check_output([
-        'journalctl', '-b', BOOT, '-u', 'zeus-gateway.service', '--utc', '-q',
-        '--since', '2026-12-29 23:29:15 UTC', '--until', '2026-12-29 23:31:32 UTC',
+        'journalctl', '-b', BOOT, '-u', f'{occurrence.profile}-gateway.service', '--utc', '-q',
+        '--since', '2026-12-29 23:29:15 UTC', '--until', occurrence.journal_until,
         '--no-pager', '-o', 'json', '--output-fields=MESSAGE',
     ], text=True, timeout=10)
     return [json.loads(line).get('MESSAGE') for line in raw.splitlines()]
 
 
-def exact_alert(message):
+def exact_alert(message, occurrence=ZEUS):
     embeds = message.get('embeds') or []
     if ((message.get('id'), message.get('channel_id'), message.get('timestamp'))
-            != (ALERT, CHANNEL, ALERT_AT) or message.get('content') != ''
+            != (occurrence.alert, CHANNEL, occurrence.alert_at) or message.get('content') != ''
             or message.get('author', {}).get('id') != BOT or len(embeds) != 1):
         return False
     embed = embeds[0]
     return (embed.get('title') == 'Service reiniciando em excesso' and embed.get('color') == 15158332
             and [(f.get('name'), f.get('value')) for f in embed.get('fields', [])]
-            == [('Service', '`zeus-gateway`'), ('Reinícios', '6x'), ('Janela', '24h'),
+            == [('Service', f'`{occurrence.profile}-gateway`'), ('Reinícios', f'{occurrence.alert_delta}x'), ('Janela', '24h'),
                 ('Ação', 'Investigar logs e causa do restart.')])
 
 
-def observe(message, *, profiles, now=None, service=live_service, journal=boot_journal,
+def observe(message, *, profiles, occurrence=ZEUS, now=None, service=None, journal=None,
             boot_path=Path('/proc/sys/kernel/random/boot_id'), proc=Path('/proc')):
     now = time.time() if now is None else now
+    service = service or (lambda: live_service(occurrence))
+    journal = journal or (lambda: boot_journal(occurrence))
     try:
-        if not exact_alert(message) or boot_path.read_text().strip().replace('-', '') != BOOT:
+        if not exact_alert(message, occurrence) or boot_path.read_text().strip().replace('-', '') != BOOT:
             return None
         svc = service()
         if any(svc.get(k) != v for k, v in {
             'ActiveState': 'active', 'SubState': 'running', 'Result': 'success',
-            'InvocationID': INVOCATION, 'NRestarts': str(RESTARTS),
-            'ActiveEnterTimestamp': ACTIVE_ENTER,
+            'InvocationID': occurrence.invocation, 'NRestarts': str(occurrence.restarts),
+            'ActiveEnterTimestamp': occurrence.active_enter,
         }.items()):
             return None
         pid = int(svc['MainPID'])
         if pid <= 1:
             return None
-        status = json.loads((profiles / 'zeus/gateway_state.json').read_text())
+        status = json.loads((profiles / occurrence.profile / 'gateway_state.json').read_text())
         discord = status['platforms']['discord']
         ticks = int((proc / str(pid) / 'stat').read_text().rsplit(')', 1)[1].split()[19])
         fresh = stamp(status['updated_at'])
         if (status['pid'] != pid or status['start_time'] != ticks or status['gateway_state'] != 'running'
                 or status.get('restart_requested') is not False or discord['state'] != 'connected'
-                or not stamp('2026-12-29T23:31:31+00:00') <= stamp(discord['updated_at']) <= fresh
-                or not stamp(ALERT_AT) + 600 <= fresh <= now + 5 or fresh < now - 180):
+                or not stamp(occurrence.active_at) <= stamp(discord['updated_at']) <= fresh
+                or not stamp(occurrence.alert_at) + 600 <= fresh <= now + 5 or fresh < now - 180):
+            return None
+        if occurrence.exit_statuses and (discord.get('writer_pid'), discord.get('writer_start_time')) != (pid, ticks):
             return None
         rows = [s for s in journal() if isinstance(s, str)]
         contention = sum('A gateway already owns this host and has not published its served set yet.' in s
                          for s in rows)
+        prefix = re.escape(f'{occurrence.profile}-gateway.service: ')
         retries = [int(m[1]) for s in rows if (m := re.fullmatch(
-            r'zeus-gateway\.service: Scheduled restart job, restart counter is at (\d+)\.', s))]
-        if contention != RESTARTS or retries != list(range(1, RESTARTS + 1)) or service() != svc:
+            prefix + r'Scheduled restart job, restart counter is at (\d+)\.', s))]
+        exits = [int(m[1]) for s in rows if (m := re.fullmatch(
+            prefix + r'Main process exited, code=exited, status=(\d+)/[A-Z]+', s))]
+        if (contention != occurrence.restarts or retries != list(range(1, occurrence.restarts + 1))
+                or (occurrence.exit_statuses and tuple(exits) != occurrence.exit_statuses) or service() != svc):
             return None
-        return {'status': 'OK', 'verified': True, 'target': TARGET, 'at': fresh,
-                'receipt': {'kind': KIND, 'operation': KEY, 'alert_id': ALERT, 'boot_id': BOOT,
-                            'invocation_id': INVOCATION, 'nrestarts': RESTARTS, 'pid': pid,
+        return {'status': 'OK', 'verified': True, 'target': occurrence.target, 'at': fresh,
+                'receipt': {'kind': occurrence.kind, 'operation': occurrence.key, 'alert_id': occurrence.alert,
+                            'boot_id': BOOT, 'invocation_id': occurrence.invocation,
+                            'nrestarts': occurrence.restarts, 'pid': pid, 'exit_statuses': exits,
                             'process_start_ticks': ticks, 'alert_get_verified': True,
                             'discord_connected': True, 'boot_contention_verified': True}}
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, IndexError, TypeError, AttributeError):

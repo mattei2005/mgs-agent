@@ -1,8 +1,10 @@
+from copy import deepcopy
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from scripts import mgs_automation_supervisor as supervisor
 
@@ -110,3 +112,141 @@ class ZeusBootRecoveryTests(unittest.TestCase):
         supervisor.drive(q, fake, runner, lambda: False, lambda _: False, Mock(), now=self.now + 1)
         self.assertEqual(runner.call_args.args[1], 'verify_only')
         self.assertEqual(self.row(q)['state'], 'verifying')
+
+
+class AtenaBootRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.o = o = z.ATENA
+        self.now = z.stamp('2026-12-30T00:05:00+00:00')
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        (self.root / 'atena').mkdir()
+        (self.root / 'proc/42').mkdir(parents=True)
+        (self.root / 'proc/42/stat').write_text('42 (hermes) S ' + '0 ' * 18 + '123\n')
+        (self.root / 'boot').write_text(z.BOOT)
+        self.runtime = {'pid': 42, 'start_time': 123, 'gateway_state': 'running',
+                        'restart_requested': False, 'updated_at': '2026-12-30T00:04:30+00:00',
+                        'platforms': {'discord': {'state': 'connected', 'writer_pid': 42, 'writer_start_time': 123,
+                                                  'updated_at': '2026-12-29T23:32:41+00:00'}}}
+        self.service = {'ActiveState': 'active', 'SubState': 'running', 'Result': 'success',
+                        'InvocationID': o.invocation, 'NRestarts': '12', 'MainPID': '42',
+                        'ActiveEnterTimestamp': o.active_enter}
+        self.journal = ['A gateway already owns this host and has not published its served set yet.'] * 12
+        for i, status in enumerate(o.exit_statuses, 1):
+            reason = 'TEMPFAIL' if status == 75 else 'FAILURE'
+            self.journal.extend([f'atena-gateway.service: Main process exited, code=exited, status={status}/{reason}',
+                                 f'atena-gateway.service: Scheduled restart job, restart counter is at {i}.'])
+        self.alert = {'id': o.alert, 'channel_id': z.CHANNEL, 'timestamp': o.alert_at, 'content': '',
+                      'author': {'id': z.BOT}, 'embeds': [{'title': 'Service reiniciando em excesso', 'color': 15158332,
+                          'fields': [{'name': name, 'value': value} for name, value in [
+                              ('Service', '`atena-gateway`'), ('Reinícios', '10x'), ('Janela', '24h'),
+                              ('Ação', 'Investigar logs e causa do restart.')]]}]}
+        self.source = {'kind': 'alert', 'profile': 'zeus', 'alert_id': o.alert, 'alert_channel': z.CHANNEL}
+        self.q = supervisor.Queue(self.root / 'queue.sqlite')
+        self.addCleanup(self.q.close)
+        row = self.q.enqueue(o.target, self.source, 'alert_unresolved', now=z.stamp(o.alert_at))
+        self.q.db.execute('UPDATE requests SET key=? WHERE key=?', (o.key, row['key']))
+
+    def observe(self, message=None, **_):
+        (self.root / 'atena/gateway_state.json').write_text(json.dumps(self.runtime))
+        return z.observe(self.alert if message is None else message, profiles=self.root, occurrence=self.o,
+                         now=self.now, service=lambda: dict(self.service), journal=lambda: self.journal,
+                         boot_path=self.root / 'boot', proc=self.root / 'proc')
+
+    def reconcile(self, getter, active=lambda _: False):
+        obs = {}
+        supervisor.reconcile_gateway_boot(self.q, obs, getter, occurrence=self.o, active=active, readback=self.observe)
+        return obs
+
+    def test_only_exact_atena_alert_closes_without_replay_and_uses_canonical_notice(self):
+        getter = Mock(return_value=self.alert)
+        obs = self.reconcile(getter)
+        self.assertTrue(supervisor.completion_scope_matches(self.source, obs[self.o.target], operation=self.o.key))
+        self.assertFalse(supervisor.completion_scope_matches(self.source, obs[self.o.target], operation=z.KEY))
+        self.assertFalse(supervisor.completion_scope_matches(self.source, obs[self.o.target], alert_id=z.ALERT))
+        runner = Mock(side_effect=AssertionError('must not start or replay'))
+        transport = Mock(return_value='123456789')
+        notify = lambda row, text: supervisor.notify_result(self.q, row, text, transport)
+        supervisor.drive(self.q, obs, runner, lambda: False, lambda _: False, notify, now=self.now)
+        getter.assert_called_once_with(self.o.alert)
+        runner.assert_not_called()
+        row = self.q.get(self.o.key)
+        assert row is not None
+        self.assertEqual(row['state'], 'completed_validated')
+        self.assertEqual(transport.call_args.args[0]['message_reference']['message_id'], self.o.alert)
+        self.assertIn('Atena', transport.call_args.args[0]['embeds'][0]['description'])
+        notify(row, 'must not post twice')
+        transport.assert_called_once()
+
+    def test_owner_human_and_foreign_writer_are_never_probed(self):
+        getter = Mock(side_effect=AssertionError('guard must precede GET'))
+        self.assertEqual(self.reconcile(getter, active=lambda _: True), {})
+        self.q.claim('another-supervisor', now=self.now)
+        self.assertEqual(self.reconcile(getter), {})
+        self.q.defer(self.o.key, 'waiting_human', 'live gate', now=self.now)
+        self.assertEqual(self.reconcile(getter), {})
+        getter.assert_not_called()
+
+    def test_wrong_delta_newer_invocation_or_missing_exit_are_not_success(self):
+        self.assertIsNotNone(self.observe())
+        alert = deepcopy(self.alert)
+        alert['embeds'][0]['fields'][1]['value'] = '12x'
+        self.assertIsNone(self.observe(alert))
+        self.runtime['platforms']['discord']['writer_start_time'] += 1
+        self.assertIsNone(self.observe())
+        self.runtime['platforms']['discord']['writer_start_time'] -= 1
+        self.service['InvocationID'] = 'newer'
+        self.assertIsNone(self.observe())
+        self.service['InvocationID'] = self.o.invocation
+        self.journal.pop(-2)
+        self.assertIsNone(self.observe())
+
+    def test_missing_evidence_never_runs_a_replay_mode(self):
+        runner = Mock(return_value='Pendente: verificação.')
+        supervisor.drive(self.q, {}, runner, lambda: False, lambda _: False, Mock(), now=self.now)
+        self.assertEqual(runner.call_args.args[1], 'verify_only')
+        row = self.q.get(self.o.key)
+        assert row is not None
+        self.assertEqual(row['state'], 'verifying')
+
+    def test_entrypoint_reconciles_legacy_and_get_verifies_one_reply(self):
+        mid = self.o.alert
+        legacy = {'last_seen_id': mid, 'processed': {mid: {'status': 'continuity_owned', 'continuity_key': self.o.key}}}
+        resolver = Mock(CHANNEL_ID=z.CHANNEL)
+        resolver.load_state.return_value = legacy
+        resolver.fetch_messages.return_value = []
+        resolver.discord_api.return_value = (200, self.alert)
+        resolver.is_candidate.return_value = False
+        resolver.recovered_cron_script.return_value = None
+        posted = []
+        read = []
+        def request(method, url, payload=None):
+            if method == 'POST':
+                posted.append(payload)
+                return {'id': '123456789'}
+            self.assertEqual(method, 'GET')
+            self.assertTrue(url.endswith('/123456789'))
+            read.append(url)
+            return {'id': '123456789', 'content': posted[0]['content'], 'embeds': posted[0]['embeds']}
+        observation = self.observe()
+        queue_class = supervisor.Queue
+        runner = Mock(side_effect=AssertionError('must not dispatch work'))
+        with (patch.object(supervisor, 'Queue', return_value=self.q),
+              patch.object(supervisor, 'collect', return_value=({}, [])),
+              patch.object(supervisor, 'original_active', return_value=False),
+              patch.object(supervisor, 'run_worker', runner),
+              patch.object(z, 'observe', return_value=observation),
+              patch('mgs_alert_transport.request', side_effect=request),
+              patch.object(sys, 'argv', ['isolated-resolver'])):
+            self.assertEqual(supervisor.main(resolver), 0)
+        check = queue_class(self.root / 'queue.sqlite')
+        self.addCleanup(check.close)
+        row = check.get(self.o.key)
+        assert row is not None
+        self.assertEqual(row['state'], 'completed_validated')
+        self.assertEqual(legacy['processed'][mid]['status'], 'done')
+        self.assertEqual(len(posted), 1)
+        self.assertEqual(len(read), 1)
+        self.assertEqual(posted[0]['message_reference']['message_id'], mid)
+        runner.assert_not_called()

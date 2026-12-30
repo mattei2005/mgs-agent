@@ -45,6 +45,7 @@ Nunca atribuir a causa ao Monarx apenas porque `monarx-agent.service` também pa
 
 - Diferencie a recusa transitória por dono do host sem resposta no canal de controle de um crash do agente já conectado. Cruze o ID do boot, journal de recusas e retries, `InvocationID`/PID/start ticks ao estabilizar e `gateway_state.json` recente com Discord conectado. O delta do alerta não é a contagem bruta de tentativas no journal.
 - Use o GET do alerta exato e um observador somente leitura do mesmo boot/serviço para entregar pelo supervisor existente. Não reinicie, force, tome o lock ou mude cadência para testar um serviço já recuperado. Uma nova invocação, contador crescente, Discord desconectado ou dono ativo impedem o aceite. Isso evita replay do incidente, mas não previne a disputa no próximo boot: validar essa prevenção isoladamente e separar a ativação de mudanças de topologia/systemd da recuperação do alerta.
+- Se vários gateways emitirem alertas no mesmo boot, registre cada ocorrência separadamente em `mgs_zeus_boot_recovery.py` (`RECOVERIES`). Vincule o delta do embed ao alerta exato e o contador total, os códigos de saída e o PID/start ticks do writer Discord à invocação daquele perfil; não reaproveite o recibo do gateway vizinho. Preserve o supervisor em execução: o próximo tick natural reconcilia a fila e publica ou confere por GET o único aviso de recuperação.
 
 ### Marcador de manutenção após retomada autorizada
 
