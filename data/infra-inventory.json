@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-30T06:46:04-05:00",
+    "updated_at": "2026-12-30T14:07:44.345755+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -86767,6 +86767,43 @@
         "report_infra_message_id": "1587825212181848308"
       },
       "report_infra_message_id": "1587825212181848308"
+    },
+    {
+      "id": "finance-manager-codes-1587829724368076831",
+      "agent": "zeus",
+      "type": "finance_manager_sidebar_presentation",
+      "authority_message_ids": [
+        "1587829724368076831"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-30T14:07:44.345755+00:00",
+      "status": "completed_verified",
+      "report_path": "reports/finance-manager-codes-1587829724368076831.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/manager-codes-1587829724368076831",
+      "release_id": "manager-codes-1587829724368076831",
+      "labels": [
+        "Nicolas · G006 ↗",
+        "Joe · G004 ↗",
+        "Isliago · G003 ↗",
+        "Kelly · G005 ↗",
+        "Ícaro · G001 ↗",
+        "Ihaby · G007 ↗"
+      ],
+      "files": {
+        "apps/finance-system/public/navigation.js": "daf4ea1b6317a036e1ebe5b970db9dd5e011ca13f9f3ca35cf1503590b2be4c1",
+        "apps/finance-system/tests/navigation-profile.test.mjs": "6dc6b303d4b3383548929e07e019a213a5bf2d6810cd5b0e86285a4e51fff68c"
+      },
+      "tests": 616,
+      "ui_views": 6,
+      "financial_writes": 0,
+      "gateway_restarts": 0,
+      "manager_role_isolation_preserved": true,
+      "financial_fingerprints_preserved": true,
+      "skill_readback": {
+        "path": "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/preventive-release-gate-and-review.md",
+        "sha256": "9d7fac0ad1922fdd35de40a2dc62df457bde3537fd726e49b9cbb248f3a19465",
+        "summary": "Validate generated freshness prefix separately from navigation source; preserve it in stage."
+      }
     }
   ],
   "profile_skill_references": [
