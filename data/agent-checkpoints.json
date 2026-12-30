@@ -9247,12 +9247,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-RATEIO-1587836728855761106",
-      "next_step": "Inventariar catálogo live, backup, ensaio e aplicação auditada com readback",
-      "objective": "Aplicar somente os nove sites informados ao rateio de dezembro/2026 em diante, preservando fatos e meses anteriores",
+      "next_step": "Readback do último POST após timeout foreground; retomar somente alterações faltantes e encerrar sessão QA específica",
+      "objective": "Aplicar os nove sites ao rateio de dezembro em diante",
       "source": "docs/finance-site-rateio-december-2026.md",
-      "state": "preflight_readonly",
+      "state": "partial_apply_reconciling_timeout",
       "thread_id": "1545426987756298340",
-      "updated_at": "2026-12-30T14:18:14+00:00"
+      "updated_at": "2026-12-30T14:31:37+00:00"
     },
     {
       "agent": "zeus",
@@ -17441,5 +17441,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T14:18:14+00:00"
+  "updated_at": "2026-12-30T14:31:37+00:00"
 }
