@@ -11600,12 +11600,12 @@
     {
       "agent": "ares",
       "id": "ares-intake-1587921473136238734",
-      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0. Rotina canonica segue os proximos batches, sem writer paralelo; auditar e publicar apenas o saldo. Reconciliar as duas outboxes parciais e auditoria em data/ares/creative-ops/manual-discord/1587921473136238734/; reutilizar plano e provas de QA.",
+      "next_step": "Request 04cfc9e6b1eaf95a689e4f2a429d63e0. Rotina canonica com fire vivo segue saldo; auditar apenas estado estabilizado e publicar somente IDs ainda nao publicados. Provas e outboxes em data/ares/creative-ops/manual-discord/1587921473136238734/; nao iniciar writer concorrente.",
       "objective": "Tratar e arquivar os 18 videos numerados em SHEIN_US_EN VID Nicolas Exclusivos",
       "source": "discord:1516887105543077949/1587921473136238734",
-      "state": "8 entregues e auditados, raws permanentes; 10 ainda pendentes",
+      "state": "12 entregues e auditados, raws permanentes; 6 ainda pendentes",
       "thread_id": "1587921473136238734",
-      "updated_at": "2026-12-30T20:26:27+00:00"
+      "updated_at": "2026-12-30T20:39:20+00:00"
     },
     {
       "agent": "ares",
@@ -17501,5 +17501,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T20:35:47+00:00"
+  "updated_at": "2026-12-30T20:39:20+00:00"
 }
