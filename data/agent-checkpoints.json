@@ -4724,12 +4724,12 @@
     {
       "agent": "atena",
       "id": "ATENA-WANTABRAND-POLICIES-1587891198159356095",
-      "next_step": "Salvar canário no mesmo ID com contenção WPFC por requisição; reler REST e URL normal antes de expandir.",
-      "objective": "Localizar três políticas do Wantabrand e adaptar o rodapé usando Yolokfx como referência",
+      "next_step": "Após confirmação dos oito endereços, recertificar cache-targets.json ou regenerar somente leitura, renovar apenas cópias obsoletas dessa lista e validar URLs normais e lastmod. Não repassar saves editoriais.",
+      "objective": "Localizar três políticas publicadas do Wantabrand e adaptar o rodapé ao modelo Yolokfx",
       "source": "Discord 1587891500950225100",
-      "state": "inventário nativo confirmado: páginas 51059, 4575, 4578 e menu de rodapé 228. traduções e preservação de links/blocos verificadas. pré-checagens nativas passaram; sem mudança pública executada.",
+      "state": "três ids e rodapé 228 aplicados e relidos; render fresco verificado em dispositivo móvel e desktop. cópias normais wpfc antigas em oito urls provadas; nenhum purge executado. relatório reports/wantabrand-policies-footer-1587891198159356095.md; report-infra 1587895477960052737; direção ampla capturada como kci-bcd9ab1345240e7d, sem cutover global.",
       "thread_id": "1587891198159356095",
-      "updated_at": "2026-12-30T18:02:11+00:00"
+      "updated_at": "2026-12-30T18:09:53+00:00"
     },
     {
       "agent": "zeus",
@@ -16112,12 +16112,12 @@
     {
       "agent": "ares",
       "id": "shein-1587528745781043353",
-      "next_step": "Confirmar na origem qual 069 é a fonte: Tablet 3 (120250726911260372) ou Juego de cuchillos de cocina 2 (120250195918370372). Validar o ID escolhido, sem alterar a fonte, e retomar o mesmo pedido pelo Engine central. Nenhuma cópia criada.",
-      "objective": "Mavroa 04 G004: duplicar 069 três vezes para início imediato, USD 150/dia por cópia; mensagem 1587528745781043353, recebida 2026-12-29 12:52:27 EST; lance herdado.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587528745781043353/preflight.json",
-      "state": "awaiting_source_selection",
+      "next_step": "Obter autorização delimitada para seleção pelo ID de origem na duplicação pura do executor central. Fonte 120250726911260372 confirmada na Meta; há duas campanhas 069 e o plano não admite o ID neste modo. Preservar mesmo pedido, relógio e parâmetros; revalidar plano, QA e leitura final. Sem cópias, fila ou alteração das fontes.",
+      "objective": "Mavroa 04 G004: duplicar 069 Tablet 3 — 28/12 três vezes; início imediato, USD 150/dia por cópia, lance herdado. Pedido 1587528745781043353 recebido em 2026-12-29 12:52:27 EST; escolha autenticada 1587894498938069174.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587528745781043353/source-selection.json",
+      "state": "blocked_source_id_unsupported",
       "thread_id": "1558131644135637163",
-      "updated_at": "2026-12-29T17:55:05+00:00"
+      "updated_at": "2026-12-30T18:09:17+00:00"
     },
     {
       "agent": "ares",
@@ -17451,5 +17451,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T18:02:11+00:00"
+  "updated_at": "2026-12-30T18:09:53+00:00"
 }

@@ -14,6 +14,12 @@
 4. Para a rota nativa já autorizada, use `set_theme_mod` da instalação, com CAS da linha completa e snapshot protegido. Preserve autoload. Quando a implementação permitir, limite o query guard a um único UPDATE exato emitido pelo WordPress e use transação/row-lock somente após certificar InnoDB; reverta em falha. Isso não é uma autorização genérica de SQL ou de mudança de configuração.
 5. Registre intenção antes da transmissão e não repita após timeout/recibo incompleto. Faça readback independente em outro processo; comprove a alteração de uma única chave, demais idiomas e opções idênticos, templates/posts/metas/taxonomias/indexables preservados.
 
+## Menu e widgets do rodapé
+
+- Releia os itens do menu depois de traduzir as páginas vinculadas e antes de travar o snapshot do rodapé: o título retornado pode ser derivado do título da página quando o `post_title` do item está vazio. Capture o valor nativo e o rótulo efetivo separadamente; se a primeira intenção foi recusada antes de escrever, prove que opções, itens e vínculo do menu não mudaram antes de iniciar uma intenção com o novo baseline.
+- Se widgets movidos para inativos reaparecerem após um save nativo, compare `sidebars_widgets` com a cópia `theme_mods_<tema>.sidebars_widgets.data` na instalação. Prove com `wp_map_sidebars_widgets()` em leitura que a cópia do tema restaura as colunas que ficaram vazias. Quando o pedido cobrir o layout e ambas as pré-imagens forem validadas, atualize somente o mapeamento dos widgets de rodapé nos dois registros, preservando suas instâncias, as outras áreas e o timestamp da cópia do tema. Simule a projeção antes do write, releia ambos em um processo independente e confira o frontend: a opção correta dentro da requisição de write não garante persistência após o remapeamento nativo.
+- Para política institucional com overflow em mobile, meça os links no corpo antes de mexer no tema. Quando a causa for uma URL longa exibida como texto, troque só o rótulo por uma descrição curta, preserve o `href` e valide a largura da revisão exata em 360 e 390 px.
+
 ## Público e cache
 
 - Um `set_theme_mod` correto não invalida necessariamente WP Fastest Cache. Confronte a URL normal com a cópia literal de `cache/all/<path>/index.html` e qualquer variante mobile realmente existente. `cf-cache-status:DYNAMIC` não exclui cache de origem.
