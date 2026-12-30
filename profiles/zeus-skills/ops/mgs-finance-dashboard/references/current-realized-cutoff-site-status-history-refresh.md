@@ -34,6 +34,12 @@ Esta regra vale para agosto de 2026, setembro de 2026 e as competências seguint
 
 ## Sites e gestores
 
+**Participantes desde dezembro/2026 — Rodolfo1587836728855761106:** consultar `/root/mgs-agent/docs/finance-site-rateio-december-2026.md` e checkpoint `ZEUS-FINANCE-RATEIO-1587836728855761106`. A lista de nove sites vale para dezembro inteiro e próximos meses até nova instrução; supersede somente o conjunto anterior de participantes, inclusive Mavroa/Escalatepower, a partir dessa competência. Preservar novembro e anteriores, receitas/gastos, redes, cotas e regras remuneratórias. Continuidade usa o provisionamento canônico; não pré-criar futuros meses.
+
+**Alteração autorizada do conjunto:** resolver cada nome para um único ID do catálogo live; salvar backup e plano antes/depois; ensaiar o recálculo e a continuidade do mês seguinte sem criá-lo em produção. Preferir a API existente de sites com revisão/CSRF e readback por item. O endpoint pode materializar `invalid_source` já derivado da rede; validar a equivalência exata em vez de confundir isso com troca de rede. Comparar fatos por ID único, não por ordem do array, pois atualizações de sites nativos podem reordenar blocos sem mudar valores. Conferir nominal, ledger e meses preservados separadamente dos resultados legitimamente recalculados.
+
+Executar séries de recálculos em lotes limitados pelo tempo medido do canário, mantendo recibo durável por item; não assumir que dezenas de salvamentos cabem no timeout foreground. Antes de retomar um timeout, provar ausência de executor sobrevivente e reconciliar status/auditoria do último POST: commit sem recibo retoma por leitura, nunca por repetição cega. Encerrar somente a sessão QA própria, sem revogar sessões humanas; preparar cleanup identificável antes de trabalhos longos.
+
 - Mostrar todos os sites em uma tabela única com coluna `Rateio das Despesas Gerais`.
 - Legenda visual: `Participa` entra nos resultados e participa do rateio; `Não participa` entra nos resultados, mas não participa do rateio. Os valores internos `ATIVO/INATIVO` permanecem apenas para compatibilidade técnica e não devem aparecer como rótulos nessa interface.
 - Receita e gastos de sites inativos nunca são removidos dos totais gerais.

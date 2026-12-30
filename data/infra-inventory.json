@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2026-12-30T09:09:03-05:00",
+    "updated_at": "2026-12-30T14:39:18.403975+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -86804,6 +86804,98 @@
         "sha256": "9d7fac0ad1922fdd35de40a2dc62df457bde3537fd726e49b9cbb248f3a19465",
         "summary": "Validate generated freshness prefix separately from navigation source; preserve it in stage."
       }
+    },
+    {
+      "id": "finance-site-rateio-1587836728855761106",
+      "agent": "zeus",
+      "type": "monthly_site_allocation_configuration",
+      "authority_message_ids": [
+        "1587836033532305431",
+        "1587836728855761106"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2026-12-30T14:39:18.403975+00:00",
+      "status": "completed_verified",
+      "canonical_source": "docs/finance-site-rateio-december-2026.md",
+      "canonical_sha256": "66d3780e1b066644932555954cf4c3498437e844f9b3178fb23aa8d827ab1b3c",
+      "report_path": "reports/finance-site-rateio-1587836728855761106.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/site-rateio-1587836728855761106",
+      "readback": {
+        "pass": true,
+        "authority": "1587836728855761106",
+        "period": "2026-12",
+        "revision_before": 1058,
+        "revision_after": 1085,
+        "total_sites": 49,
+        "active": [
+          "creditoparaveiculo",
+          "eggbev",
+          "escalatepower",
+          "gamezonead",
+          "gamingadx",
+          "growpowerhub",
+          "mavroa",
+          "vizioid",
+          "yolokfx"
+        ],
+        "active_count": 9,
+        "inactive_count": 40,
+        "active_units": 9,
+        "changed": 26,
+        "audit_ids": [
+          "10905",
+          "10904",
+          "10903",
+          "10902",
+          "10901",
+          "10898",
+          "10897",
+          "10896",
+          "10895",
+          "10894",
+          "10893",
+          "10892",
+          "10891",
+          "10890",
+          "10889",
+          "10888",
+          "10887",
+          "10886",
+          "10885",
+          "10884",
+          "10883",
+          "10882",
+          "10881",
+          "10880",
+          "10879",
+          "10878"
+        ],
+        "nominal_inputs_preserved": true,
+        "financial_facts_preserved": true,
+        "earlier_months_and_all_other_scenarios_preserved": true,
+        "ledger_and_history_preserved": true,
+        "calculation_readback": true,
+        "future_configuration_carry_verified": true,
+        "future_month_created": false,
+        "quote_refresh_reconciled": [
+          "10899"
+        ]
+      },
+      "ui_views": 2,
+      "backup": {
+        "pass": true,
+        "local": "/root/mgs-agent/apps/finance-system/private/site-rateio-1587836728855761106/before.json",
+        "remote": "/home/zeus/mgs-finance-backups/gam-email/site-rateio-1587836728855761106.json",
+        "sha256": "e21e7d535355d88e17b01bdde4f93ee59f2e995b490bc07d325d5d0cf8a02390"
+      },
+      "skill_readback": {
+        "path": "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/current-realized-cutoff-site-status-history-refresh.md",
+        "sha256": "842961e934e836f5361cb3678912238c6f58f32bac07dc0e769c7bccb45664bf"
+      },
+      "new_payments": 0,
+      "production_code_changes": 0,
+      "restarts": 0,
+      "cron_changes": 0
     }
   ],
   "profile_skill_references": [

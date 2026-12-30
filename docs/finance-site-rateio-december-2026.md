@@ -29,4 +29,6 @@ A continuidade segue o provisionamento mensal canônico, transportando configura
 
 ## Estado de execução
 
-Consultar checkpoint `ZEUS-FINANCE-RATEIO-1587836728855761106` e evidências em `apps/finance-system/private/site-rateio-1587836728855761106/`. Esta decisão não substitui a validação de produção.
+Consultar checkpoint `ZEUS-FINANCE-RATEIO-1587836728855761106` e evidências em `apps/finance-system/private/site-rateio-1587836728855761106/`.
+
+**Aplicado e validado:** dezembro passou a 9 participantes/9 cotas e 40 não participantes, com 26 status alterados pela API existente. Revisão1058→1085 inclui uma atualização automática de câmbio separada e reconciliada. Preservados fatos, redes, cotas individuais, ledger, histórico e todos os outros cenários. Continuidade para janeiro ensaiada sem criação produtiva; cron canônico mantido. Relatório: `reports/finance-site-rateio-1587836728855761106.md`.
