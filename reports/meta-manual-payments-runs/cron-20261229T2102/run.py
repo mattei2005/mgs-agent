@@ -196,4 +196,27 @@ elif sys.argv[1] in ('worker','activity','verify-activity'):
   note="   if col==monthcol:header['userEnteredValue']="
   assert src.count(note)==1; src=src.replace(note,"   if col==balancecol and any(p['balance'] is None for p in planned):header['note']+=' Saldo histórico preservado somente nas contas sem balance retornado pela Meta; confira a data na nota de cada célula.'\n   if col==monthcol:header['userEnteredValue']=")
   sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),{'__name__':'__main__','__file__':str(S/name)});sys.exit(0)
+ if name=='read_pc1_accounts_list.py' and os.getenv('MGS_RESUME_H_SEARCH_CHIP')=='1':
+  src=(S/name).read_text()
+  anchor=" for aid in a.account_ids:\n  t=lookup[aid];cap();gate();ss=search();assert len(ss)==1,'search_not_unique';"
+  guarded=''' previous_query=None
+ for aid in a.account_ids:
+  t=lookup[aid];cap();gate();ss=search()
+  chips=[e for e in es if e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ')]
+  if chips:
+   assert created and previous_query and len(chips)==1 and chips[0]['label']=='Clear Name contains '+previous_query,'unknown_filter_do_not_clear'
+   act({'action':'click','element':chips[0]['index']})
+   for _ in range(12):
+    cap();gate();ss=search()
+    remaining=[e for e in es if e.get('role')=='Button' and e.get('label','').startswith('Clear Name contains ')]
+    if not remaining and len(ss)==1 and any(e.get('role')=='DataItem' and ' ID: ' in e.get('label','') for e in es):break
+    time.sleep(0.5)
+   else:raise RuntimeError('owned_filter_clear_not_verified')
+  assert len(ss)==1,'search_not_unique'
+  previous_query=t['name']
+  '''
+  assert src.count(anchor)==1; src=src.replace(anchor,guarded)
+  src=src.replace("else:raise RuntimeError('owned_filter_clear_not_verified')", "else:raise RuntimeError('owned_filter_clear_not_verified')")
+  env={'__name__':'__main__','__file__':str(S/name)}
+  sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),env);sys.exit(0)
  sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')
