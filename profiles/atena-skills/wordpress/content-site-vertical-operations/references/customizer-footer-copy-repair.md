@@ -20,6 +20,8 @@
 - Se widgets movidos para inativos reaparecerem após um save nativo, compare `sidebars_widgets` com a cópia `theme_mods_<tema>.sidebars_widgets.data` na instalação. Prove com `wp_map_sidebars_widgets()` em leitura que a cópia do tema restaura as colunas que ficaram vazias. Quando o pedido cobrir o layout e ambas as pré-imagens forem validadas, atualize somente o mapeamento dos widgets de rodapé nos dois registros, preservando suas instâncias, as outras áreas e o timestamp da cópia do tema. Simule a projeção antes do write, releia ambos em um processo independente e confira o frontend: a opção correta dentro da requisição de write não garante persistência após o remapeamento nativo.
 - Para política institucional com overflow em mobile, meça os links no corpo antes de mexer no tema. Quando a causa for uma URL longa exibida como texto, troque só o rótulo por uma descrição curta, preserve o `href` e valide a largura da revisão exata em 360 e 390 px.
 
+- Para igualar o fundo do rodapé ao cabeçalho, encontre a variável que o cabeçalho realmente usa e prefira reutilizá-la numa regra exclusiva do rodapé no objeto CSS existente. Compare cores computadas, estado normal/hover/foco, contraste e largura depois de a transição do tema assentar. Não copie registro empresarial de um site de referência: confira o operador do alvo separadamente e não trate o vínculo com o grupo como prova do registro legal.
+
 ## Público e cache
 
 - Um `set_theme_mod` correto não invalida necessariamente WP Fastest Cache. Confronte a URL normal com a cópia literal de `cache/all/<path>/index.html` e qualquer variante mobile realmente existente. `cf-cache-status:DYNAMIC` não exclui cache de origem.

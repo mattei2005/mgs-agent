@@ -65,6 +65,12 @@ Consulte `OPTIONS /wp-json/wp/v2/<post_type>/<id>` com a identidade editorial.
 4. Registre o ID como atualizado somente após readback.
 5. Se uma etapa posterior falhar, restaure em ordem reversa apenas os registros já atualizados usando o snapshot; depois valide o rollback.
 
+## Alterar slugs de páginas existentes sem romper URLs
+
+- Diferencie páginas hierárquicas de posts: confirme na versão instalada se `_wp_old_slug` cobre o post type; não presuma redirecionamento automático para `page`. Prove os novos slugs livres pelo ID e pela unicidade nativa sem gerar 404 cacheável no endereço final.
+- Use somente uma rota de redirecionamento já certificada para o site. Num vhost Apache que honre o `.htaccess` da própria aplicação e em pedido que cubra o cutover, fixe origem, proprietário e SHA da pré-imagem e teste uma regra reversível, restrita à URL antiga e a um parâmetro de canário, antes de alterar os slugs. Prove 302 no parâmetro, 200 normal intacto e restaure a pré-imagem exata. As regras permanentes devem fazer 301 de caminhos literais GET/HEAD para destinos same-origin, antes das regras de cache, sem editar blocos gerenciados pelo WordPress ou webserver global; use o inverso se a validação da rota falhar.
+- Troque as páginas e os hrefs editoriais coordenadamente; mantenha IDs, confira que itens de menu do tipo `post_type` acompanham os novos permalinks por ID e releia âncoras customizadas. Teste a URL antiga sem query (301 direto), a nova (200, canônica própria), links internos e mapa de páginas. Na renovação seletiva, não invalide antigo endereço já interceptado por 301 só para eliminar cópia inerte; recertifique e renove apenas as representações realmente servidas e comprovadamente antigas, incluindo o XML no arquivo real quando coberto pela aprovação.
+
 ## 6. Faça readback público real
 
 Valide cada URL com cache-buster em desktop e mobile:
