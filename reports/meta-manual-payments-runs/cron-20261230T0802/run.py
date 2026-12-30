@@ -216,7 +216,13 @@ elif sys.argv[1] in ('worker','activity','verify-activity'):
   previous_query=t['name']
   '''
   assert src.count(anchor)==1; src=src.replace(anchor,guarded)
-  src=src.replace("else:raise RuntimeError('owned_filter_clear_not_verified')", "else:raise RuntimeError('owned_filter_clear_not_verified')")
+  if os.getenv('MGS_H_USE_UIA')=='1':
+   old="act({'action':'click','coordinate':search_pixel_point(ss[0],last)});gate();act({'action':'key','keys':'ctrl+a'});act({'action':'type','text':t['name']});deadline="
+   new="assert created,'owned_tab_unproven'; gate(); reply=call({'action':'set_value','element':ss[0]['index'],'value':t['name']}); assert reply.get('ok') is True and not reply.get('code') and not reply.get('error'),'uia_set_failed'; deadline="
+   assert src.count(old)==1; src=src.replace(old,new)
+   old_snap='pic=snap(aid);matches='
+   new_snap="full=json.loads(Path(last['elements_file']).read_text()) if last.get('elements_file') else last; (B/(aid+'-elements.json')).write_text(json.dumps(full,ensure_ascii=False)); pic=snap(aid);matches="
+   assert src.count(old_snap)==1; src=src.replace(old_snap,new_snap)
   env={'__name__':'__main__','__file__':str(S/name)}
   sys.argv=[str(S/name)]+sys.argv[3:];sys.path.insert(0,str(S));exec(compile(src,str(S/name),'exec'),env);sys.exit(0)
  sys.argv=[str(S/name)]+sys.argv[3:];runpy.run_path(str(S/name),run_name='__main__')
