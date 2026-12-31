@@ -87051,6 +87051,66 @@
           "sha256": "b3a3c1012f745cf707c1d08d4c23417017d193a5f2e33a8e05d72d05d1d90fad"
         }
       ]
+    },
+    {
+      "id": "meta-manual-payments-20261230T2102",
+      "agent": "zeus",
+      "type": "scheduled_financial_refresh",
+      "status": "updated_validated",
+      "scheduled_at": "2026-12-30T21:02:00-05:00",
+      "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T2102/financial-validation.json",
+      "updated_at": "2026-12-30T21:22:07.913676-05:00",
+      "report_infra_status": "posted_readback_verified",
+      "pc1_binding_changed": false,
+      "pc1_surface_readback": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T2102/pc1-close-readback.json",
+      "verification": {
+        "status": "updated_validated",
+        "scheduled_at": "2026-12-30T21:02:00-05:00",
+        "verified_at": "2026-12-30T21:21:37.440033-05:00",
+        "accounts": 56,
+        "groups": {
+          "Cartão de crédito": 17,
+          "Linha de crédito": 39
+        },
+        "fresh_metrics_count": 56,
+        "fresh_h_count": 39,
+        "pending_ui": [],
+        "average_periods": [
+          [
+            "2026-12-27",
+            "2026-12-29"
+          ],
+          [
+            "2026-12-28",
+            "2026-12-30"
+          ]
+        ],
+        "month_periods": [
+          [
+            "2026-11-01",
+            "2026-11-30"
+          ]
+        ],
+        "invoice_period": "2026-11-01",
+        "invoices_pending": 0,
+        "invoice_due_usd": "0",
+        "business_refresh_complete": true,
+        "other_sheet_data_unchanged": true,
+        "archived_accounts_preserved": 146,
+        "next_run_at": "2026-12-31T08:02:00-05:00",
+        "payments_executed": 0,
+        "billing_changes": 0,
+        "cron_changes": 0,
+        "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261230T2102/financial-validation.json",
+        "historical_blank_d_count": 40,
+        "fresh_d_proofs": 0,
+        "new_event_pending_count": 0,
+        "report_infra_status": "posted_readback_verified",
+        "browser_visible_tab_count_preserved": true,
+        "lease_free": true,
+        "report_infra_message_id": "1588019432679018507"
+      },
+      "report_infra_message_id": "1588019432679018507"
     }
   ],
   "profile_skill_references": [
