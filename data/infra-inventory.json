@@ -87224,6 +87224,33 @@
           "sha256": "581e4ce7ba87fc1398f40693bcfca92c12f268d3a1d2cdf02bf3e1f81674797c"
         }
       ]
+    },
+    {
+      "id": "ARES-SHEIN-ROI-HISTORY-DAILY-1588210546677649500",
+      "owner": "ares",
+      "type": "hermes_cron",
+      "status": "scheduled",
+      "job_id": "a9179060b4b2",
+      "schedule": "58 9 * * *",
+      "timezone": "America/New_York",
+      "first_run": "2027-01-01T09:58:00-05:00",
+      "script": "/root/.hermes/profiles/ares/scripts/shein-roi-history-daily.py",
+      "policy": "data/ares/meta-ads/policies/shein-roi-history-daily.json",
+      "thread_id": "1587407576352555039",
+      "authorization_message_id": "1588210546677649500",
+      "audit_path": "data/ares/meta-ads/audit/shein/roi-history-daily-1588210546677649500",
+      "mode": "read_only",
+      "scope": "fixed_209_campaigns_20_accounts",
+      "delivery": "exact_thread_multipart_readback; scheduler_local",
+      "operational_schedule_conflicts": 0,
+      "baseline_names": [
+        "monitor-tool-loops.sh",
+        "monitor_honcho_billing_watch.py",
+        "monitor_hermes_pending_writes.py",
+        "finalize-hermes-structural-write.py",
+        "hermes-news-explainer-watchdog.py",
+        "monitor-mattei-uptime.py"
+      ]
     }
   ],
   "profile_skill_references": [

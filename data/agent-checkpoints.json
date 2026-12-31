@@ -6485,12 +6485,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-ROI-HISTORY-DAILY-1588210546677649500",
-      "next_step": "Validar coleta e render; instalar job único; readback, auditoria e REPORT-INFRA",
+      "next_step": "Primeiro disparo agendado; runner valida partes via GET e mantém recibo por dia. Para reversão pausar somente este job.",
       "objective": "Relatório recorrente SHEIN: 7 dias fechados + parcial, coorte fixa de 209, na origem, ~10h NY",
       "source": "discord:1587407576352555039/1588210546677649500",
-      "state": "autorização autenticada; agenda auditada para 09h59; execução em prévia read-only sem post",
+      "state": "cron determinístico ativo, readback confirmado; prévia live sem publicação, 4 testes, auditoria antes/depois sem colisões operacionais. próxima execução 01/01/2027 09h58 ny.",
       "thread_id": "1587407576352555039",
-      "updated_at": "2026-12-31T15:06:45+00:00"
+      "updated_at": "2026-12-31T15:10:08+00:00"
     },
     {
       "agent": "ares",
@@ -17541,5 +17541,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-31T15:06:45+00:00"
+  "updated_at": "2026-12-31T15:10:09+00:00"
 }
