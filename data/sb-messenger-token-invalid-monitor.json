@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    772464,
     772485,
     772507,
     772542,
@@ -1029,7 +1028,8 @@
     836660,
     836667,
     836692,
-    836711
+    836711,
+    837523
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -5005,9 +5005,9 @@
     "digital-trust|newsounde|15|290": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-29T20:02:21.000Z",
+        "created_at": "2026-12-31T00:01:52.000Z",
         "domain": "newsounde",
-        "notification_id": 836055,
+        "notification_id": 837523,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Broadcast": 3,
@@ -5033,7 +5033,8 @@
         831753,
         833075,
         834736,
-        836055
+        836055,
+        837523
       ],
       "opened_at": "2026-12-21T07:12:09-05:00",
       "repeat_count": 0,
@@ -8835,31 +8836,17 @@
       "status": "active"
     }
   },
-  "last_check": "2026-12-30T18:57:09-05:00",
+  "last_check": "2026-12-30T19:12:09-05:00",
   "last_delivery": {
-    "at": "2026-12-30T07:12:21-05:00",
+    "at": "2026-12-30T19:12:09-05:00",
     "cursor_ids": [
-      836389,
-      836415,
-      836438,
-      836460,
-      836483,
-      836506,
-      836530,
-      836564,
-      836579,
-      836597,
-      836633,
-      836660,
-      836667,
-      836692,
-      836711
+      837523
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 836711,
+  "last_seen_id": 837523,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
