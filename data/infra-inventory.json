@@ -1190,6 +1190,18 @@
   ],
   "runtime_artifacts": [
     {
+      "id": "ares-shein-pure-clone-exact-source-1588198973599125557",
+      "agent": "ares",
+      "type": "campaign_preflight_maintenance",
+      "authorization_message_id": "1588198973599125557",
+      "status": "installed_offline_validated",
+      "policy": "ares.shein.pure-clone-exact-source-maintenance",
+      "request_id": "shein-1587528745781043353",
+      "files": ["scripts/ares_campaign_v3/shein_single_clone.py", "tests/test_shein_exact_duplicate_source.py", "context/routes.md"],
+      "backup": "data/ares/meta-ads/audit/maintenance/shein-exact-source-1588198973599125557/before",
+      "evidence": "21 regressões offline aprovadas; escolha exige ID e número na mesma conta, GET direto, origem humana e gates vigentes. Sem mudança no writer, orçamento, credencial ou escopo."
+    },
+    {
       "agent": "zeus",
       "authority_message_id": "1569193434189668453",
       "cause": "Native staging at 21:39:53 ET failed on an aged empty Git index.lock. A gateway-proxied oneshot began just before the inode birth, but no process-level evidence attributes the lock to that session. Guard activation on an already-running receiver is not proven by patched source or launcher environment.",

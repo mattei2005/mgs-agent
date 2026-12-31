@@ -16172,12 +16172,12 @@
     {
       "agent": "ares",
       "id": "shein-1587528745781043353",
-      "next_step": "Obter autorização delimitada para seleção pelo ID de origem na duplicação pura do executor central. Fonte 120250726911260372 confirmada na Meta; há duas campanhas 069 e o plano não admite o ID neste modo. Preservar mesmo pedido, relógio e parâmetros; revalidar plano, QA e leitura final. Sem cópias, fila ou alteração das fontes.",
-      "objective": "Mavroa 04 G004: duplicar 069 Tablet 3 — 28/12 três vezes; início imediato, USD 150/dia por cópia, lance herdado. Pedido 1587528745781043353 recebido em 2026-12-29 12:52:27 EST; escolha autenticada 1587894498938069174.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587528745781043353/source-selection.json",
-      "state": "blocked_source_id_unsupported",
+      "next_step": "Manutenção de seleção por ID autorizada por Rodolfo 1588198973599125557 e validada; 107, 108, 109 publicadas e verificadas PAUSED, 6 anúncios com provas de mídia. Única divergência de features: API omite video_uncrop nos seis anúncios (fonte e payload OPT_IN), sem cobertura permanente na conta. Obter aceite material específico para ativar os mesmos IDs, revalidar readback/QA e completar SB apenas sobre o saldo elegível. Não recriar. Reprovações Meta são informativas e separadas.",
+      "objective": "Mavroa 04 G004: 3 duplicações da 069 Tablet 3 — 28/12; US$ 150/dia por cópia; COCAP herdado US$ 0,90; início imediato depois do QA. Pedido 1587528745781043353 e escolha 1587894498938069174.",
+      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587528745781043353/activation-feature-readback.json",
+      "state": "awaiting_review_video_uncrop",
       "thread_id": "1558131644135637163",
-      "updated_at": "2026-12-30T18:09:17+00:00"
+      "updated_at": "2026-12-31T14:26:24+00:00"
     },
     {
       "agent": "ares",
@@ -17521,5 +17521,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-31T13:25:47+00:00"
+  "updated_at": "2026-12-31T14:26:24+00:00"
 }

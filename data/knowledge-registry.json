@@ -17547,6 +17547,24 @@
       "updated_at": "2026-11-01T15:29:32+00:00"
     },
     {
+      "canonical_key": "ares.shein.pure-clone-exact-source-maintenance",
+      "canonical_source": "context/routes.md",
+      "consumers": [
+        "ares",
+        "zeus"
+      ],
+      "domain": "growth",
+      "effective_at": "2026-12-31T14:15:42+00:00",
+      "id": "ares-shein-pure-clone-exact-source-maintenance",
+      "kind": "policy",
+      "owner": "Rodolfo Mattei",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "SHEIN: seleção pelo ID em duplicações puras com número ambíguo",
+      "updated_at": "2026-12-31T14:18:16+00:00"
+    },
+    {
       "canonical_key": "ares.shein.pure_clone_queue_source_media",
       "canonical_source": "/root/.hermes/profiles/ares/skills/growth/direct-traffic-shein-operations/references/campaign-runtime-recovery.md",
       "consumers": [
@@ -20595,5 +20613,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-30T21:51:22+00:00"
+  "updated_at": "2026-12-31T14:18:16+00:00"
 }

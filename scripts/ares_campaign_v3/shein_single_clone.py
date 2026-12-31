@@ -43,6 +43,7 @@ REQUEST_FIELDS.update({'quantity', 'preserve_posts', 'start_now', 'budget_from_r
 REQUEST_FIELDS.update({'bid_strategy', 'bid_usd', 'campaign_groups', 'manager_media_folder_id'})
 REQUEST_FIELDS.update({'source_account', 'source_campaign_id', 'website_url', 'primary_text', 'target_page_id'})
 REQUEST_FIELDS.add('target_quiz_version')
+REQUEST_FIELDS.add('selected_source_campaign_id')
 CURRENT_PROFILE: ContextVar[dict[str, Any] | None] = ContextVar('shein_account_profile', default=None)
 
 
@@ -104,6 +105,7 @@ def validate_request(request: dict[str, Any]) -> None:
     validate_quiz_delta(request)
     from .shein_reference import validate_intent
     validate_intent(request)
+    _exact_same_account_source(request)
     if set(request) - REQUEST_FIELDS:
         raise RouteBlocked('unknown request field')
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,119}', str(request.get('request_id') or '')):
@@ -612,9 +614,41 @@ def resolve_intent(request, source, *, now=None, profile=None):
     return resolved
 
 
+def _exact_same_account_source(request):
+    if 'selected_source_campaign_id' not in request:
+        return None
+    cid = request['selected_source_campaign_id']
+    if (request.get('mode', 'pure_clone') != 'pure_clone' or 'source_account' in request
+            or 'source_campaign_id' in request or 'website_url' in request
+            or not isinstance(cid, str) or not re.fullmatch(r'[1-9][0-9]{1,31}', cid)):
+        raise RouteBlocked('exact same-account source ID is supported only in pure_clone')
+    return cid
+
+
+def _campaign_number(name):
+    match = re.match(r'^([0-9]+)\s*-', str(name or ''))
+    return int(match[1]) if match else None
+
+
+def _select_same_account_source(request, inventory):
+    selected = _exact_same_account_source(request)
+    candidates = {item['id'] for item in inventory
+                  if _campaign_number(item.get('name')) == int(request['source_number'])}
+    if selected is not None:
+        if selected not in candidates:
+            raise RouteBlocked('selected campaign ID does not match the same-account source number')
+        return selected
+    if len(candidates) != 1:
+        raise RouteBlocked('source campaign missing or ambiguous')
+    return next(iter(candidates))
+
+
 def _prepare(request, config, common, token, *, reference_only=False, source_only=False):
     profile = CURRENT_PROFILE.get() or {}
     reference = profile.get('reference_profile')
+    exact_source = _exact_same_account_source(request)
+    if exact_source and reference:
+        raise RouteBlocked('selected campaign ID requires a same-account source')
     queries = [
         {'name': 'account', 'path': 'act_' + account_id(), 'params': {'fields': 'id,name,currency,timezone_name,account_status,disable_reason,user_tasks'}},
         {'name': 'identity', 'path': 'me', 'params': {'fields': 'id,name,client_business_id'}},
@@ -642,14 +676,7 @@ def _prepare(request, config, common, token, *, reference_only=False, source_onl
                 or ra.get('account_status') != 1 or ra.get('disable_reason') != 0
                 or not {'ANALYZE', 'ADVERTISE'}.issubset(ra.get('user_tasks') or [])):
             raise RouteBlocked('live reference account identity, health or access mismatch')
-    sources = []
-    for item in inventory:
-        match = re.match(r'^([0-9]+)\s*-', str(item.get('name') or ''))
-        if match and int(match.group(1)) == int(request['source_number']):
-            sources.append(item)
-    if not reference and len(sources) != 1:
-        raise RouteBlocked('source campaign missing or ambiguous')
-    cid = request['source_campaign_id'] if reference else sources[0]['id']
+    cid = request['source_campaign_id'] if reference else _select_same_account_source(request, inventory)
     raw = _batch(common, token, [
         {'name': 'campaign', 'path': cid, 'params': {'fields': 'id,account_id,name,status,objective,daily_budget,bid_strategy,buying_type,special_ad_categories,special_ad_category_country'}},
         {'name': 'adsets', 'path': cid + '/adsets', 'params': {'fields': 'id,name,status,start_time,bid_amount,bid_constraints,bid_strategy,billing_event,optimization_goal,targeting,attribution_spec,promoted_object,is_dynamic_creative,regional_regulated_categories,regional_regulation_identities', 'limit': 50}},
@@ -657,6 +684,9 @@ def _prepare(request, config, common, token, *, reference_only=False, source_onl
     expected_source_account = (reference or profile).get('account_id') or account_id()
     if raw['campaign'].get('id') != cid or raw['campaign'].get('account_id') != expected_source_account:
         raise RouteBlocked('live source campaign/account binding mismatch')
+    if exact_source and (_campaign_number(raw['campaign'].get('name')) != int(request['source_number'])
+                         or raw['campaign'].get('status') in {'DELETED', 'ARCHIVED'}):
+        raise RouteBlocked('selected source number or eligibility changed in live readback')
     sets = [x for x in _complete_edge(raw['adsets']) if x.get('status') not in {'DELETED', 'ARCHIVED'}]
     ads = [x for x in _complete_edge(raw['ads']) if x.get('status') not in {'DELETED', 'ARCHIVED'}]
     if len(sets) != 1 or not 1 <= len(ads) <= 5:
