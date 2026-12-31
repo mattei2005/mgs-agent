@@ -16172,12 +16172,12 @@
     {
       "agent": "ares",
       "id": "shein-1587528745781043353",
-      "next_step": "Manutenção de seleção por ID autorizada por Rodolfo 1588198973599125557 e validada; 107, 108, 109 publicadas e verificadas PAUSED, 6 anúncios com provas de mídia. Única divergência de features: API omite video_uncrop nos seis anúncios (fonte e payload OPT_IN), sem cobertura permanente na conta. Obter aceite material específico para ativar os mesmos IDs, revalidar readback/QA e completar SB apenas sobre o saldo elegível. Não recriar. Reprovações Meta são informativas e separadas.",
-      "objective": "Mavroa 04 G004: 3 duplicações da 069 Tablet 3 — 28/12; US$ 150/dia por cópia; COCAP herdado US$ 0,90; início imediato depois do QA. Pedido 1587528745781043353 e escolha 1587894498938069174.",
-      "source": "data/ares/meta-ads/audit/shein/preflight-blockers/shein-1587528745781043353/activation-feature-readback.json",
-      "state": "awaiting_review_video_uncrop",
+      "next_step": "Encerrado no mesmo pedido e IDs. Rodolfo 1588203805722550325 aceitou somente ausência de video_uncrop nos seis anúncios. 107, 108 e 109 ACTIVE; três anúncios ACTIVE e três pausados com reprovação Meta 2490468, sem intervenção editorial. Smart Bidding confirmou as duas chaves com três valores cada e gamInsert=ok; sem conferência visual independente.",
+      "objective": "Mavroa 04 G004: 3 duplicações da 069 Tablet 3 — 28/12; US$ 150/dia por cópia; COCAP herdado US$ 0,90; início imediato após QA.",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1587528745781043353/sb-key-values-receipt.json",
+      "state": "complete_active_sb_confirmed",
       "thread_id": "1558131644135637163",
-      "updated_at": "2026-12-31T14:26:24+00:00"
+      "updated_at": "2026-12-31T14:44:28+00:00"
     },
     {
       "agent": "ares",
@@ -17521,5 +17521,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2026-12-31T14:26:24+00:00"
+  "updated_at": "2026-12-31T14:44:28+00:00"
 }
