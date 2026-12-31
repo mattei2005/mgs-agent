@@ -1,7 +1,13 @@
 {
-  "status": "updated_validated",
-  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261230T212110643004",
-  "collected_at": "2026-12-30T21:21:06.539744-05:00",
+  "status": "updated_metrics_pending_card_history",
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/20261231T080550123281",
+  "collected_at": "2026-12-31T08:05:45.876100-05:00",
   "accounts": 56,
-  "pending_ui": []
+  "pending_ui": [
+    {
+      "account_id": "1481815942722118",
+      "name": "Eggbev-US-CC-EN-03 (FAX-US-02)",
+      "reason": "new_generic_payment_since_pc1_proof"
+    }
+  ]
 }
