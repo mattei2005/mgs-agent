@@ -1,0 +1,68 @@
+{
+  "status": "read",
+  "receipt_path": "/root/mgs-agent/reports/meta-manual-payments-runs/pc1-20261231T082054959837/1481815942722118-receipt.json",
+  "read_at": "2026-12-31T08:21:52.500285-05:00",
+  "no_recent_spending_message": false,
+  "account_requested": "1481815942722118",
+  "text_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261231T0802/D/first-1481815942722118.txt",
+  "elements_path": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261231T0802/D/first-elements_dcaea1bd5c0845db8132920bbbd56a20.json",
+  "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20261231T0802/D/first-computer_use_ce55de93d4704de9abe8ca632cf6be18.png",
+  "headings": [
+    "Meta Business Suite"
+  ],
+  "billing_excerpt": "\nDate\nPayment method\nAmount\nStatus\nDec 30, 2026\nMasterCard ···· 2311\n$2,000.00\nPaid\nDec 26, 2026\nMasterCard ···· 2311\n$2,000.00\nPaid\nDec 22, 2026\nAdvertising credit\n$0.01\nPaid",
+  "payment_controls": [
+    {
+      "index": 61,
+      "role": "Hyperlink",
+      "label": "Accounts"
+    },
+    {
+      "index": 62,
+      "role": "Text",
+      "label": "Accounts"
+    },
+    {
+      "index": 65,
+      "role": "Hyperlink",
+      "label": "Payment activity"
+    },
+    {
+      "index": 66,
+      "role": "Text",
+      "label": "Payment activity"
+    },
+    {
+      "index": 211,
+      "role": "Hyperlink",
+      "label": "View all activity"
+    }
+  ],
+  "visual_verification": {
+    "business_id": "155263197283282",
+    "asset_id": "1481815942722118",
+    "payment_account_id": "1481815942722118",
+    "pixel_ax_parity": true,
+    "rows": [
+      [
+        "Dec 30, 2026",
+        "MasterCard ···· 2311",
+        "$2,000.00",
+        "Paid"
+      ],
+      [
+        "Dec 26, 2026",
+        "MasterCard ···· 2311",
+        "$2,000.00",
+        "Paid"
+      ],
+      [
+        "Dec 22, 2026",
+        "Advertising credit",
+        "$0.01",
+        "Paid"
+      ]
+    ],
+    "image_inspected": true
+  }
+}
