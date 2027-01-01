@@ -5,6 +5,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
@@ -83,6 +84,47 @@ class TokenMonitorContinuityTests(unittest.TestCase):
             'cdd665cd23879e737e88f70a', '1583109662067134546',
             '2026-12-17T08:27:10-05:00', 1797513156.192, 1797514399.1644282, 1797514620,
         )
+
+    def test_jan01_requires_exact_native_noop_and_delivers_diagnostic(self):
+        key, alert = target.JAN01_RECOVERY, target.JAN01_ALERT
+        tick = '2027-01-01T05:12:09-05:00'
+        slot = datetime.fromisoformat('2027-01-01T05:12:00-05:00').timestamp()
+        now = slot + 300
+        self.state.update(last_check=tick, last_seen_id=838743)
+        self.live['last_seen_id'] = 838743
+        self.save()
+        root = self.base / 'reports/automation-recovery' / key
+        root.mkdir()
+        path = root / 'checkpoint.json'
+        native = dict(self.live)
+        receipt = dict(self.receipt, operation_key=key, alert_id=alert, preserved_cursor=838743,
+                       natural_tick_not_before=slot, natural_tick_verified=tick, natural_run_result=native)
+
+        def observe(candidate):
+            path.write_text(json.dumps(candidate))
+            return target.observation(self.base, lambda base: self.live, now=now,
+                                      queue_path=None, key=key, alert=alert)
+
+        self.assertFalse(observe(dict(receipt, natural_tick_verified='2027-01-01T05:27:09-05:00'))['verified'])
+        self.assertFalse(observe(dict(receipt, natural_run_result=dict(native, mode='suppressed')))['verified'])
+        self.assertFalse(observe(dict(receipt, natural_run_result=dict(native, last_seen_id=838744)))['verified'])
+        result = observe(receipt)
+        self.assertTrue(result['verified'])
+        self.assertEqual(result['evidence']['recovered_slot'], tick)
+        from mgs_automation_continuity import Queue  # type: ignore[reportMissingImports]
+        from mgs_automation_supervisor import drive  # type: ignore[reportMissingImports]
+        q = Queue(self.base / 'jan01-isolated.sqlite3')
+        self.addCleanup(q.close)
+        q.enqueue('alert:' + alert, {'kind': 'alert', 'profile': 'zeus', 'alert_id': alert,
+                                    'alert_channel': '1498132022634483894'}, 'alert_unresolved', now=1798796897.8973649)
+        self.assertIsNotNone(q.get(key))
+        calls = []
+        drive(q, {result['target']: result}, lambda *args: self.fail('business replay'),
+              lambda: False, lambda source: False, lambda row, text: calls.append((row['key'], text)), now=now)
+        self.assertEqual(q.get(key)['state'], 'completed_validated')
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0][0], key)
+        self.assertIn('05h12 ET', calls[0][1])
 
     def test_dec24_native_suppression_does_not_replay(self):
         key, alert = 'e37bd440c556174244acbd6a', '1585808695391035392'

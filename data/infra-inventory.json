@@ -4042,10 +4042,18 @@
       "report_infra_get_verified": true,
       "report_infra_message_id": "1588497113795395621",
       "rollback": "Protected before-image retained at 0600. Do not restore stale authentication or replay login to manufacture a receipt; any reversal must reconcile the session lease and owner.",
+      "followup_receipt": "reports/automation-recovery/2e2f71a4ff0aaccf514df74c/checkpoint.json",
+      "followup_report_infra_message_id": "1588500993937641523",
+      "followup_report_infra_get_verified": true,
+      "followup_paths": [
+        "scripts/mgs_sb_token_monitor_continuity.py",
+        "scripts/mgs_automation_supervisor.py",
+        "tests/test_sb_token_monitor_continuity.py"
+      ],
       "source_alert_id": "1588492628423483484",
-      "status": "canonical_dry_run_verified_natural_tick_and_supervisor_delivery_pending",
+      "status": "natural_tick_verified_awaiting_supervisor_closure",
       "type": "scoped_monitor_recovery",
-      "validation": "Both authorized companies; /company and /notification HTTP 200. Separate locked canonical dry-run exit 0, 744 matching source notifications, no new alerts, unchanged cursor 838743 and unchanged monitor-state bytes. Next natural monitor slot 05:12 ET."
+      "validation": "05:12:09 ET natural slot returned noop with cursor 838743, zero new alerts, zero failures and no pending outbox. Subsequent canonical locked dry-run confirmed 744 live notifications, zero new alerts, and unchanged state bytes. 94 regressions passed. Original supervisor retains final verification and diagnostic delivery."
     },
     {
       "agent": "zeus",
