@@ -20,7 +20,7 @@ def save(name,obj):
 c=load(state/'digital-trust-workbook-contract.json'); c0=load(b/'contract-before.json')
 for k in ('spreadsheet_id','business_id','sheet_id','recurring_scope','balance_views','account_ids','pay_now_account_ids','archived_account_ids','payments_authorized','month_since','month_until','h_source'):
  assert c[k]==c0[k],k
-slot=datetime.fromisoformat('2026-12-31T14:02:00-05:00')
+slot=datetime.fromisoformat('2026-12-31T21:02:00-05:00')
 j=next(x for x in load('/root/.hermes/profiles/zeus/cron/jobs.json')['jobs'] if x['id']==c['cron_job_id']); j0=load(b/'job-before.json')
 assert j['fire_claim']['by']==j0['fire_claim']['by'] and j['last_dispatch']==j0['last_dispatch'] and datetime.fromisoformat(j['last_dispatch']['scheduled_at'])==slot
 assert native_contract_hash(j)==native_contract_hash(j0)
@@ -88,7 +88,7 @@ for aid,cells in rows.items():
   historical_blanks.append({'account_id':aid,'name':p['name'],'reason':d.get('status','no_instrument_proof')})
 assert dict(groups)==struct['groups'] and sum(due_list)==Decimal(inv['tab_total_usd']) and len(due_list)==inv['unpaid_in_current_tab']
 assert sum(num(rows[aid],7) for aid in line)==Decimal(pub['sum_usd'])
-result=dict(status='updated_validated',source_key=f'native:zeus:{j["id"]}:20261231T1402',scheduled_at=slot.isoformat(),claim_owner=j['fire_claim']['by'],contract_hash=native_contract_hash(j),verified_at=datetime.now().astimezone().isoformat(),business_refresh_complete=True,accounts=len(active),groups=dict(groups),fresh_metrics_count=len(rows),fresh_h_count=len(line),pending_H_account_ids=[],pending_ui=pending,historical_blank_d=historical_blanks,average_periods=sorted(windows),month_periods=sorted(months),invoice_period=inv['invoice_period'],invoices_pending=len(due_list),invoice_due_usd=str(sum(due_list)),invoices_outside=inv['outside_current_tab'],archived_accounts_preserved=len(archived),untouched_tabs=len(frozen),other_sheet_data_unchanged=True,metrics_run=str(met),invoice_run=str(inv_dir),h_run=str(hdir),next_run_at=j['next_run_at'],payments_executed=0,billing_changes=0,cron_changes=0)
+result=dict(status='updated_validated',source_key=f'native:zeus:{j["id"]}:20261231T2102',scheduled_at=slot.isoformat(),claim_owner=j['fire_claim']['by'],contract_hash=native_contract_hash(j),verified_at=datetime.now().astimezone().isoformat(),business_refresh_complete=True,accounts=len(active),groups=dict(groups),fresh_metrics_count=len(rows),fresh_h_count=len(line),pending_H_account_ids=[],pending_ui=pending,historical_blank_d=historical_blanks,average_periods=sorted(windows),month_periods=sorted(months),invoice_period=inv['invoice_period'],invoices_pending=len(due_list),invoice_due_usd=str(sum(due_list)),invoices_outside=inv['outside_current_tab'],archived_accounts_preserved=len(archived),untouched_tabs=len(frozen),other_sheet_data_unchanged=True,metrics_run=str(met),invoice_run=str(inv_dir),h_run=str(hdir),next_run_at=j['next_run_at'],payments_executed=0,billing_changes=0,cron_changes=0)
 result['fresh_d_count']=len(d_updates); result['d_events_reconciled']=sum(len(v['events']) for v in d_updates.values())
 save('financial-validation.json',result)
 print({k:result[k] for k in ('status','accounts','fresh_metrics_count','fresh_h_count','invoice_period','invoices_pending','untouched_tabs')},'pending_H',0,'pending_D_events',len(pending))
