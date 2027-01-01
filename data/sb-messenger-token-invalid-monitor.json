@@ -30,7 +30,6 @@
     "pending": null
   },
   "delivered_ids": [
-    772820,
     772840,
     772864,
     773025,
@@ -1029,7 +1028,8 @@
     838175,
     838203,
     838225,
-    838743
+    838743,
+    838847
   ],
   "failure_alert_sent_for": 0,
   "incidents": {
@@ -1353,9 +1353,9 @@
     "digital-trust|boostingecon|30|1761": {
       "alert": {
         "company": "digital-trust",
-        "created_at": "2026-12-30T12:01:53.000Z",
+        "created_at": "2027-01-01T12:02:28.000Z",
         "domain": "boostingecon",
-        "notification_id": 836389,
+        "notification_id": 838847,
         "page_count_scope": "mapped-sb-user-id",
         "page_statuses": {
           "Blocked": 6,
@@ -1424,7 +1424,8 @@
         832281,
         833697,
         835054,
-        836389
+        836389,
+        838847
       ],
       "opened_at": "2026-10-05T08:12:18-04:00",
       "repeat_count": 0,
@@ -8850,17 +8851,17 @@
       "status": "active"
     }
   },
-  "last_check": "2027-01-01T06:57:10-05:00",
+  "last_check": "2027-01-01T07:12:10-05:00",
   "last_delivery": {
-    "at": "2026-12-31T19:12:09-05:00",
+    "at": "2027-01-01T07:12:10-05:00",
     "cursor_ids": [
-      838743
+      838847
     ],
     "message_ids": [],
     "notification_ids": []
   },
   "last_error": null,
-  "last_seen_id": 838743,
+  "last_seen_id": 838847,
   "manual_reconciliation": {
     "at": "2026-09-03T17:30:07-04:00",
     "basis": "fresh live DTR+SB 21-profile audit; 19 exact/removed plus 2 acknowledged normal pre-campaign Pages; live SB notification delta after resolution=0; Discord alert messages deleted",
