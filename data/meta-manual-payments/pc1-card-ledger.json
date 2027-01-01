@@ -41,10 +41,16 @@
       "account_id": "1150399088163771",
       "business_id": "155263197283282",
       "ui_url_account_id_verified": true,
-      "read_at": "2026-12-27T00:37:04.033900-05:00",
-      "screenshot": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1150399088163771/verified-1150399088163771.png",
-      "receipt": "/root/.hermes/shared/automation-continuity/runs/d79edbded95cd5382535ea6e/d-canonical-publication/1150399088163771/input.json",
+      "read_at": "2027-01-01T14:21:33.442105-05:00",
+      "screenshot": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T1402/D/verified-1150399088163771.png",
+      "receipt": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T1402/D/1150399088163771-publish-input.json",
       "rows": [
+        {
+          "date": "Jan 1, 2027",
+          "method": "MasterCard ···· 2311",
+          "amount": "900.00",
+          "status": "Paid"
+        },
         {
           "date": "Dec 24, 2026",
           "method": "MasterCard ···· 2311",
@@ -53,7 +59,7 @@
         }
       ],
       "latest_card": {
-        "date": "Dec 24, 2026",
+        "date": "Jan 1, 2027",
         "method": "MasterCard ···· 2311",
         "amount": "900.00",
         "status": "Paid"
