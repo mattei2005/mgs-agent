@@ -5,7 +5,7 @@
     "warning_percent": 50.0,
     "critical_percent": 90.0
   },
-  "last_check": "2026-12-31T18:39:01.586659-05:00",
+  "last_check": "2026-12-31T19:39:02.223080-05:00",
   "overall_level": "normal",
   "last_metrics": [
     {
@@ -21,22 +21,22 @@
     {
       "type": "token",
       "action": "read",
-      "used": 10,
-      "remaining": 9990,
+      "used": 0,
+      "remaining": 10000,
       "limit": 10000,
-      "percent": 0.1,
+      "percent": 0.0,
       "level": "normal",
-      "reset_at": "2026-12-31T19:30:22.948424-05:00"
+      "reset_at": null
     },
     {
       "type": "account",
       "action": "read_write",
-      "used": 10,
-      "remaining": 49990,
+      "used": 24,
+      "remaining": 49976,
       "limit": 50000,
-      "percent": 0.02,
+      "percent": 0.05,
       "level": "normal",
-      "reset_at": "2027-01-01T18:30:22.948424-05:00"
+      "reset_at": "2027-01-01T18:30:22.616241-05:00"
     }
   ],
   "consecutive_probe_failures": 0,
