@@ -966,6 +966,14 @@ def notify_result(q,row,text,transport):
 
 
 def completed_notice(row):
+    from mgs_sb_token_monitor_continuity import JAN01_RECOVERY
+    if row['key']==JAN01_RECOVERY and row.get('evidence'):
+        observed=json.loads(row['evidence'])
+        if verified_observation(observed) and completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):
+            return ('Resolvido: o monitor do Smart Bidding voltou a consultar as notificações na rodada das 05h12 ET. '
+                    'A leitura independente confirmou zero alertas novos, cursor 838743 preservado e nenhum envio pendente. '
+                    'A falha ocorria na restauração da sessão; por que ela deixou de funcionar não foi comprovado. '
+                    'Credenciais e agenda não mudaram. Nenhuma ação de Rodolfo.')
     if row['key']==zeus_boot.ATENA_REPEAT.key and row.get('evidence'):
         observed=json.loads(row['evidence'])
         if completion_scope_matches(json.loads(row['source']),observed,operation=row['key']):

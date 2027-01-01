@@ -15,12 +15,15 @@ BASE = Path('/root/mgs-agent')
 KEY = '24c94f890699dee6148cf511'
 ALERT = '1572362593874608159'
 SOURCE_KEY = 'alert:' + ALERT
+JAN01_RECOVERY = '2e2f71a4ff0aaccf514df74c'
+JAN01_ALERT = '1588492628423483484'
 RECOVERIES = {
     KEY: ALERT,
     'e853905050082dbd77669386': '1575042753283227769',
     '30a0fa5072c640801ae68885': '1577677620479262761',
     'cdd665cd23879e737e88f70a': '1583109662067134546',
     'e37bd440c556174244acbd6a': '1585808695391035392',
+    JAN01_RECOVERY: JAN01_ALERT,
 }
 SUPPRESSION_RECOVERY = 'e37bd440c556174244acbd6a'
 QUEUE_DB = Path('/root/.hermes/shared/automation-continuity/queue.sqlite3')
@@ -104,6 +107,14 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
         stamp = datetime.fromisoformat(state['last_check']).timestamp()
         if stamp < receipt['natural_tick_not_before'] or stamp > now + 30 or now - stamp > 1200:
             raise ValueError('Fresh subsequent producer tick not verified')
+        if key == JAN01_RECOVERY:
+            tick = datetime.fromisoformat(receipt['natural_tick_verified']).timestamp()
+            slot = datetime.fromisoformat('2027-01-01T05:12:00-05:00').timestamp()
+            native = receipt['natural_run_result']
+            if (receipt['natural_tick_not_before'] != slot or not slot <= tick < slot + 60
+                    or stamp < tick or native.get('ok') is not True or native.get('mode') != 'noop'
+                    or native.get('new_alerts') != 0 or native.get('last_seen_id') != receipt['preserved_cursor']):
+                raise ValueError('Exact 05:12 ET natural no-op not certified')
         if state.get('consecutive_failures') != 0 or state.get('last_error') is not None or state.get('pending') is not None:
             raise ValueError('Canonical monitor still unhealthy or pending')
         cursor = verified_suppression_cursor(receipt, state) if suppressed else receipt['preserved_cursor']
@@ -122,6 +133,8 @@ def observation(base=BASE, reader=None, now=None, queue_path=QUEUE_DB, key=KEY, 
             'credentials_changed': False})
         if suppressed:
             result['evidence']['suppressed_notification_ids'] = receipt['suppressed_notification_ids']
+        if key == JAN01_RECOVERY:
+            result['evidence']['recovered_slot'] = receipt['natural_tick_verified']
     except Exception as exc:
         result['receipt'] += '; unverified:' + type(exc).__name__
     return result
