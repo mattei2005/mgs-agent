@@ -19,6 +19,14 @@ Rodolfo `1546618148571058266`, critical auxiliary-service confirmation `15466196
 4. Scope the column and its CSS to the requested expense list. Inspect native and historical renderers separately; where a historical source has no charge dates, display `—` without modifying immutable history or unrelated dashboard summaries and personnel lists.
 5. Test single, multiple, repeated-date and null-date expenses against the API, then open/cancel the editor and reload. Check desktop column fit and mobile reachability for every column, not only table overflow. Finish with unchanged expense definitions and financial fingerprints; presentation acceptance must not depend on saving a real expense.
 
+## Zero-valued charge date exception
+
+- Rodolfo `1588751407975235676` authorizes an exact zero-valued company charge with no billing date. This narrowly supersedes the unconditional date requirement when changing a positive charge to zero. Keep review status and `checked_on` independent: `Conferido` still requires a valid review date, including a next-year date for a prior-month expense. Never fill a missing billing date from the review date or clock.
+- Apply the exception per component in both the browser's `required` state and the server validator. Preserve positive-charge date validation, existing unchanged-undated legacy allowances, explicit date/month validation, charge IDs/order, exact decimal totals and normal revision/audit/calculation guards. In a mixed list, a zero row must not exempt a positive row.
+- Test positive-to-zero, initially zero, new zero components, zero-to-positive, mixed rows, empty/invalid/tiny-positive amounts, invalid explicit dates and independent review dates. Use the real HTTP mutation/calculation/readback in an isolated test database; production browser acceptance must open/edit/cancel/reload without a financial POST when the request is a behavior fix, not a specific monthly data correction.
+- Signed debit zero may serialize as `-0`; test mathematical zero without rewriting the financial engine merely to satisfy strict JavaScript signed-zero identity. Stabilize candidate tests before launching long full gates; if any manifest-covered file changes, rerun the gates against the final bytes.
+- For authenticated asset checks, distinguish actual raw `app.js` from `navigation.js` with its generated `window.MGSUpdateBoot` prefix. Preserve a real prefix when present; do not require it on every asset.
+
 ## Account creation — live BM, not cached optional inventory
 - New registrations: ID is the only editable identity field. Sites remain selectable per month. Name, currency and IANA timezone are readonly and filled by a real BM read.
 - `meta-lookup.mjs` exposes authenticated/CSRF-protected start/status endpoints. Numeric literal ID only (no silent act_ cleanup). Queue is private filesystem JSON with UUID handles, 16 pending cap, timeout and readiness checks.
