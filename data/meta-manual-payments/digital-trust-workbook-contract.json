@@ -523,8 +523,8 @@
   },
   "latest_refresh_qualification": {
     "status": "updated_validated",
-    "scheduled_at": "2027-01-01T14:02:00-05:00",
-    "verified_at": "2027-01-01T14:24:08.627656-05:00",
+    "scheduled_at": "2027-01-01T21:02:00-05:00",
+    "verified_at": "2027-01-01T21:22:37.965980-05:00",
     "accounts": 56,
     "groups": {
       "Cartão de crédito": 17,
@@ -537,6 +537,10 @@
       [
         "2026-12-29",
         "2026-12-31"
+      ],
+      [
+        "2026-12-30",
+        "2027-01-01"
       ]
     ],
     "month_periods": [
@@ -545,24 +549,24 @@
         "2026-11-30"
       ]
     ],
-    "invoice_period": "2026-11-01",
-    "invoices_pending": 0,
-    "invoice_due_usd": "0",
+    "invoice_period": "2026-12-01",
+    "invoices_pending": 12,
+    "invoice_due_usd": "307401.59",
     "business_refresh_complete": true,
     "other_sheet_data_unchanged": true,
     "archived_accounts_preserved": 146,
-    "next_run_at": "2027-01-01T21:02:00-05:00",
+    "next_run_at": "2027-01-02T08:02:00-05:00",
     "payments_executed": 0,
     "billing_changes": 0,
     "cron_changes": 0,
-    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T1402/financial-validation.json",
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T2102/financial-validation.json",
     "historical_blank_d_count": 40,
-    "fresh_d_proofs": 1,
+    "fresh_d_proofs": 0,
     "new_event_pending_count": 0,
     "report_infra_status": "posted_readback_verified",
     "browser_visible_tab_count_preserved": true,
     "lease_free": true,
-    "report_infra_message_id": "1588639039072895047"
+    "report_infra_message_id": "1588744430641487944"
   },
   "layout_version": 3,
   "manual_live_validation_at": "2026-10-25T13:44:38.255406-04:00",
@@ -580,7 +584,7 @@
   "month_since": "2026-11-01",
   "month_until": "2026-11-30",
   "native_schedule_state": "enabled_dynamic_live_funding_regroup",
-  "next_run_at": "2027-01-01T21:02:00-05:00",
+  "next_run_at": "2027-01-02T08:02:00-05:00",
   "pay_now_account_ids": [
     "1542257646409395",
     "1062887799996139",
@@ -633,14 +637,12 @@
     "status": "no_current_event_pending",
     "account_ids": [],
     "pending_ui": [],
-    "resolved_account_ids": [
-      "1150399088163771"
-    ],
-    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T1402/financial-validation.json",
-    "verified_at": "2027-01-01T14:24:08.627656-05:00",
+    "resolved_account_ids": [],
+    "evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T2102/financial-validation.json",
+    "verified_at": "2027-01-01T21:22:37.965980-05:00",
     "historical_blank_count": 40,
     "history_gaps_are_not_zero": true,
-    "prior_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T0802/financial-validation.json"
+    "prior_evidence": "/root/mgs-agent/reports/meta-manual-payments-runs/cron-20270101T1402/financial-validation.json"
   },
   "pending_new_account_fields": {
     "authority_message_id": "1575016959395893258",
