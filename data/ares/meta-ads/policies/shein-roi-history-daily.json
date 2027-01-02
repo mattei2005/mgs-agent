@@ -24,17 +24,17 @@
   "discord_transport": "Ares exact thread multipart readback",
   "script": "shein-roi-history-daily.py",
   "presentation": {
-    "version": 3,
-    "authorization_message_id": "1588739390962671740",
-    "supersedes_authorization_message_id": "1588734610320130168",
+    "version": 4,
+    "authorization_message_id": "1588757237256429602",
+    "supersedes_authorization_message_id": "1588739390962671740",
     "first_scheduled_report_day": "2027-01-02",
     "legend": "Standalone short lines for status, missing values, coverage and partial/incomplete markers; financial source and cutoffs separate.",
     "subtotal_scope": "Meta configured ACTIVE (A or A*) and calculable unrounded accumulated 8-day ROI",
-    "bands": ["ROI < 0% (red)", "0% <= ROI <= 10% (orange)", "10% < ROI <= 20% (yellow)"],
-    "combined_subtotal": "0% <= ROI <= 20%; exact sum of orange and yellow, not an additional band",
+    "bands": ["ROI < 0% (red)", "0% <= ROI <= 10% (blue diamond)", "10% < ROI <= 20% (yellow)"],
+    "combined_subtotal": "0% <= ROI <= 20%; exact sum of blue and yellow, not an additional band",
     "group_by": ["general", "manager_code"],
     "metrics": ["campaign_count", "spend_usd", "net_revenue_usd", "balance_usd"],
-    "previous_version": "Separate legend and two bands (ROI < 0%, 0% <= ROI <= 20%); preserve all previously published reports."
+    "previous_version": "Same bands and subtotals, with an orange circle instead of a blue diamond for 0% to 10%; preserve all previously published reports."
   },
   "rollback": "Pause this Hermes job only; preserve plan, manifests and posted messages."
 }

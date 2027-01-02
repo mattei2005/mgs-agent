@@ -6,7 +6,7 @@ Use para gerar, corrigir ou validar relatórios financeiros SHEIN, tanto agendad
 
 ## Histórico diário consolidado (7 dias fechados + parcial)
 
-Siga `data/ares/meta-ads/policies/shein-roi-history-daily.json#/presentation`, não o renderer Intraday por conta. Para revisar apenas o layout, reexecute `shein_roi_history/render7.py` em cópia do snapshot publicado, reconcilie cada subtotal ao detalhe financeiro e valide a ordem e o limite UTF-16 das partes. Preserve os recibos entregues e a agenda original. Calcule as faixas com ROI sem arredondar, separe `n/d` e some os subtotais antes de arredondar para exibição. Em faixas adjacentes, valide a inclusão dos limites exatos e a ausência de sobreposição. Identifique a soma combinada como subtotal, não como faixa adicional.
+Siga `data/ares/meta-ads/policies/shein-roi-history-daily.json#/presentation`, não o renderer Intraday por conta. Para revisar apenas o layout, reexecute `shein_roi_history/render7.py` em cópia do snapshot publicado, reconcilie cada subtotal ao detalhe financeiro e valide a ordem e o limite UTF-16 das partes. Preserve os recibos entregues e a agenda original. Calcule as faixas com ROI sem arredondar, separe `n/d` e some os subtotais antes de arredondar para exibição. Em faixas adjacentes, valide a inclusão dos limites exatos e a ausência de sobreposição. Identifique a soma combinada como subtotal, não como faixa adicional. Diferencie faixas vizinhas por cor e forma, mantendo o intervalo por escrito para leitura sem depender da cor.
 
 ## Contagem pontual de ativas com ROI negativo
 
