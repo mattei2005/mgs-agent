@@ -6294,6 +6294,16 @@
     },
     {
       "agent": "ares",
+      "id": "SHEIN-G004-YOLO09-STATUS-1588760208241459252",
+      "next_step": "À meia-noite, o runner determinístico reconcilia os três IDs e altera exclusivamente status das campanhas, com readback; consultar recibo terminal, sem replay.",
+      "objective": "Pausar 090, 091 e 092 da Yolokfx Conta 09 e reativar somente em 02/01/2027 00h00 Nova York, sem recriar.",
+      "source": "discord:1576794784272490678/1588760208241459252;data/ares/meta-ads/state/status-only/shein-status-1588760208241459252/activation.json",
+      "state": "pausa confirmada por get dos três ids; reativação pontual agendada e verificada; ids e campos não alvo preservados.",
+      "thread_id": "1576794784272490678",
+      "updated_at": "2027-01-02T03:32:14+00:00"
+    },
+    {
+      "agent": "ares",
       "id": "SHEIN-G006-YOLO02-ACTIVATE-1563031426381774959",
       "next_step": "Concluído; nenhuma recorrência criada",
       "objective": "Ativação status-only das 100 campanhas nominais, sem alterar budget, lance, filhos ou programação",
@@ -17641,5 +17651,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:24:18+00:00"
+  "updated_at": "2027-01-02T03:32:14+00:00"
 }
