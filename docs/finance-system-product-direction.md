@@ -44,6 +44,14 @@ Publicado e validado o editor em Câmbio e inválidos: cinco listas Rede1/Rede2/
 
 Esta entrega amplia e supersede a descrição anterior do gerenciamento de vínculos mensais, mantendo as regras financeiras já aprovadas: a fonte ativa é o registro do site no workspace do mês.360testes, transferências pelas cinco redes e roundtrip financeiro em stage;34viewports públicos e sete meses históricos validados. Implantação sem mutação financeira; agosto mantém5.08 e saldo74376.81. Fonte: `reports/finance-network-month-1552101423754514465.md`.
 
+## Cobrança zerada sem data — 1588751407975235676
+
+Decisão de Rodolfo na thread1545426987756298340: uma cobrança de Despesas Gerais com valor exatamente zero pode ser salva sem data da cobrança, inclusive quando substitui um valor positivo. A exceção é por componente; uma linha zerada não dispensa a data de outra cobrança positiva. Preservar a compatibilidade existente de valores antigos sem data que não foram alterados e validar normalmente qualquer data preenchida.
+
+A data de conferência é independente da data da cobrança e da competência: `Conferido` continua exigindo uma data válida de revisão, permitindo por exemplo `01/01/2027` para revisar um mês anterior. Não inventar data de cobrança nem alterar valores de meses específicos como teste da correção. Esta decisão supersede somente a exigência incondicional de data ao zerar uma cobrança; demais validações, histórico e proteções de escrita permanecem.
+
+Estado de implantação e provas: checkpoint `ZEUS-FINANCE-ZERO-CHARGE-1588751407975235676`; evidências em `apps/finance-system/private/zero-charge-1588751407975235676/`. A decisão não equivale, por si só, a confirmação de publicação.
+
 ## Despesas e conciliação G002 — 1552090743085076510
 
 Publicado/validado o salvamento rápido de conferência/data de Despesas Gerais quando a cobrança já materializada mantém definição, valor e moeda originais. O resultado exato é preservado; alterações financeiras, folha e origens ambíguas continuam recalculando. SB Tech Bot629.28CAD:17.670ms→1974ms desktop/2215ms mobile no teste isolado;357 testes e34 viewports de despesas+34 gerais em produção, sem escrita financeira da implantação.

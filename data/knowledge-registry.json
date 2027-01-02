@@ -13979,6 +13979,24 @@
       "updated_at": "2026-10-22T13:29:55+00:00"
     },
     {
+      "canonical_key": "finance.expense-zero-charge-date",
+      "canonical_source": "docs/finance-system-product-direction.md",
+      "consumers": [
+        "finance-system",
+        "zeus"
+      ],
+      "domain": "finance",
+      "effective_at": "2027-01-02T03:07:45+00:00",
+      "id": "FINANCE-ZERO-CHARGE-1588751407975235676",
+      "kind": "decision",
+      "owner": "Rodolfo",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Cobrança zero dispensa data; conferência independente",
+      "updated_at": "2027-01-02T03:07:45+00:00"
+    },
+    {
       "canonical_key": "finance.cost-attribution.zuout-g006.2026-10-onward",
       "canonical_source": "docs/finance-account-ownership.md",
       "consumers": [
@@ -20664,5 +20682,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T02:05:14+00:00"
+  "updated_at": "2027-01-02T03:07:45+00:00"
 }
