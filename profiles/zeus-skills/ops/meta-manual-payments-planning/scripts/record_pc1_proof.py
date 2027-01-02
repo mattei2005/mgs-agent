@@ -5,6 +5,7 @@ from pathlib import Path
 from datetime import datetime
 from decimal import Decimal
 from urllib.parse import quote
+from card_charge_display import DATE_SUFFIX, enabled as dated_display_enabled, with_charge_date
 sys.path.insert(0,'/root/mgs-agent/scripts')
 import mgs_google_workspace_auth as g
 H=Path('/root/mgs-agent/data/meta-manual-payments')
@@ -38,6 +39,10 @@ def main():
   assert len(matches)==1;i=matches[0];c=rows[i]['values'][3];c['userEnteredFormat'].pop('backgroundColor',None);c['userEnteredFormat'].pop('backgroundColorStyle',None)
   if latest:c['userEnteredValue']={'numberValue':float(Decimal(latest['amount']))};c['note']=f"Última cobrança no cartão: USD {latest['amount']}; {latest['method']}; {latest['date']}; Paid. Leitura PC1 autenticada em {entry['read_at']}; URL/BM/conta verificadas visualmente. Advertising credit e falhas excluídos. Fonte: {rp}. Instrumento histórico não é necessariamente o default atual."
   else:c.pop('userEnteredValue',None);c['note']='Sem cobrança localizada na leitura PC1 de '+entry['read_at']+'. UI sem gastos recentes; não é prova de inexistência universal de histórico. Fonte '+str(rp)
+  if dated_display_enabled(contract):
+   fmt=c['userEnteredFormat'];current=fmt.get('numberFormat')
+   if latest or (current and DATE_SUFFIX.search(current.get('pattern',''))):
+    fmt['numberFormat']=with_charge_date(current,latest)
   api('POST',root+':batchUpdate',{'requests':[{'updateCells':{'start':{'sheetId':contract['sheet_id'],'rowIndex':i,'columnIndex':3},'rows':[{'values':[c]}],'fields':'userEnteredValue,userEnteredFormat,note'}}]});assert api('GET',url)==expected
   ledger=json.loads((H/'pc1-card-ledger.json').read_text());ledger['accounts'][aid]=entry;tmp=H/'pc1-card-ledger.next';tmp.write_text(json.dumps(ledger,ensure_ascii=False,indent=2));os.chmod(tmp,0o600);os.replace(tmp,H/'pc1-card-ledger.json');assert json.loads((H/'pc1-card-ledger.json').read_text())['accounts'][aid]==entry
  print(json.dumps({'status':'pc1_proof_recorded_and_sheet_readback_pass','account_id':aid,'latest_card':latest,'meta_writes':0,'payments_executed':0},ensure_ascii=False))

@@ -87669,6 +87669,36 @@
           "sha256": "d5f4f0538bd96bb444f7b062ad21527597ad35d624a0d382b6cd84f2661b0965"
         }
       ]
+    },
+    {
+      "id": "meta-manual-payments-card-date-1588723934562615306",
+      "agent": "zeus",
+      "type": "financial_sheet_display",
+      "status": "verified",
+      "updated_at": "2027-01-01T20:08:10.377246-05:00",
+      "source_message_id": "1588723934562615306",
+      "thread_id": "1563926766286803004",
+      "sheet_id": 794137639,
+      "date_cells": 16,
+      "unverified_left_blank": 40,
+      "evidence": "/root/.hermes/secure-backups/meta-manual-payments/card-date-1588723934562615306/receipt.json",
+      "runtime_paths": [
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/SKILL.md",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/record_pc1_proof.py",
+        "/root/.hermes/profiles/zeus/skills/ops/meta-manual-payments-planning/scripts/card_charge_display.py"
+      ],
+      "mirror_paths": [
+        "profiles/zeus-skills/ops/meta-manual-payments-planning/SKILL.md",
+        "profiles/zeus-skills/ops/meta-manual-payments-planning/scripts/record_pc1_proof.py",
+        "profiles/zeus-skills/ops/meta-manual-payments-planning/scripts/card_charge_display.py"
+      ],
+      "sha256": {
+        "SKILL.md": "ac8415b62f21b96333ff1fa83ddbbddcc44f6d2fd14f1b31456ce707fcc6d4b4",
+        "scripts/record_pc1_proof.py": "2fb8849fec7ff4e24e0ac338b6546afc92a3599bad6fe24b1ec7066631661547",
+        "scripts/card_charge_display.py": "fb288cd46ff01ebe035b47ca3d8186b48b2ad8b3531725f42b7884ba00b3c281"
+      },
+      "report_infra_message_id": "1588725562090979331",
+      "report_infra_status": "posted_readback_verified"
     }
   ],
   "profile_skill_references": [

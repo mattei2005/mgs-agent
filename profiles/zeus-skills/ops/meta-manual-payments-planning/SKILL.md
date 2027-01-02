@@ -75,6 +75,7 @@ Quando Rodolfo pedir inclusão em **Contas com saldo**, adicionar os IDs exatos 
 - API é a primeira rota. Inspecionar campos/rotas suportados antes de declarar que a API não atende; ausência de instrumento no endpoint consultado não é impossibilidade global da API. Não derivar um tipo de cartão de transaction IDs ou códigos opacos.
 - Se precisar de UI, usar sessão autenticada aprovada e conferir conta/BM/perfil/URL reais. Um gate numa janela não prova que o Facebook esteja deslogado em todo o PC1. Só pedir login após verificar a superfície correta; preservar janelas, perfis e credenciais.
 - Se faltar prova, deixar o campo em branco, sinalizar a lacuna e preservar o valor anterior no backup/audit, sem apresentá-lo como cartão. Sem evento no histórico não significa cobrança zero. Não somar últimas cobranças de datas diferentes como um total mensal.
+- Na aba ativa **Contas com saldo** (gid `794137639`), D exibe **valor em USD · DD/MM/AAAA** a partir da mesma cobrança confirmada (pedido `1588723934562615306`). `record_pc1_proof.py` atualiza a data literal no `numberFormat` da célula sem converter o valor numérico em texto e sem alterar a data da prova histórica. Na atualização inicial ou num reparo, conciliar conta, centavos e nota de D com o ledger e verificar `formattedValue`, valor numérico, ambas as seções do formato, leitura integral das demais células e preservação dos vazios; não inferir data a partir da hora da coleta.
 
 ### 3. Média diária e planejamento entre cartões
 
