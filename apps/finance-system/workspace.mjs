@@ -39,7 +39,8 @@ export function validateExpenseCharges(value,period,existing=null,prior=null){
   if(typeof item.amount!=='string')fail('Valor da cobrança inválido');const amount=validateDecimal(item.amount,'Valor da cobrança',{min:0});let date=item.date;
   if(date===null||date===''){
    const legacy=prior?.charges?.find(c=>c.id===item.id&&c.date===null),old=legacy?.amount??(!prior?.charges&&item.id==='legacy'?(existing?.edit_amount??existing?.input):undefined);
-   if(old===undefined||units(validateDecimal(String(old).replace(/^-/,''),'Valor anterior',{min:0}))!==units(amount))fail('Informe a data da cobrança');date=null;
+   // A zero component has no billing event; review date remains independent.
+   if(units(amount)!==0n&&(old===undefined||units(validateDecimal(String(old).replace(/^-/,''),'Valor anterior',{min:0}))!==units(amount)))fail('Informe a data da cobrança');date=null;
   }else{
    if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||date.slice(0,7)!==period)fail('A data da cobrança deve pertencer ao mês selecionado');
    const parsed=new Date(date+'T00:00:00Z');if(!Number.isFinite(parsed.getTime())||parsed.toISOString().slice(0,10)!==date)fail('Data da cobrança inválida');

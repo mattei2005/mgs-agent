@@ -28,6 +28,15 @@
     "authorization_message_id": "1588757237256429602",
     "supersedes_authorization_message_id": "1588739390962671740",
     "first_scheduled_report_day": "2027-01-02",
+    "default_approval": {
+      "status": "approved",
+      "scope": "future_shein_roi_history_reports_in_this_thread_only",
+      "thread_id": "1587407576352555039",
+      "approved_by_discord_id": "344196393512075265",
+      "approval_message_id": "1588759981757562963",
+      "approved_at": "2027-01-02T03:24:57.384000+00:00",
+      "accepted_preview_message_id": "1588759055663628540"
+    },
     "legend": "Standalone short lines for status, missing values, coverage and partial/incomplete markers; financial source and cutoffs separate.",
     "subtotal_scope": "Meta configured ACTIVE (A or A*) and calculable unrounded accumulated 8-day ROI",
     "bands": ["ROI < 0% (red)", "0% <= ROI <= 10% (blue diamond)", "10% < ROI <= 20% (yellow)"],

@@ -6515,12 +6515,12 @@
     {
       "agent": "ares",
       "id": "SHEIN-ROI-PREVIEW-1588758558252728565",
-      "next_step": "Renderizar sobre o snapshot preservado e verificar leitura de todas as partes do envio avulso",
+      "next_step": "Encerrado. A rotina original fica inalterada.",
       "objective": "Entregar relatório integral de 01/01 com o layout novo nesta thread",
       "source": "discord:1587407576352555039/1588758558252728565",
-      "state": "pedido autenticado; snapshot agendado anterior identificado",
+      "state": "entregue e verificado por get: 24 partes, 209 campanhas, 20 contas, seis gestores. abertura discord 1588759055663628540. originais preservados, zero writes meta.",
       "thread_id": "1587407576352555039",
-      "updated_at": "2027-01-02T03:19:51+00:00"
+      "updated_at": "2027-01-02T03:21:46+00:00"
     },
     {
       "agent": "ares",
@@ -9747,12 +9747,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-ZERO-CHARGE-1588751407975235676",
-      "next_step": "Aguardar gates completos finais Node/Python; publicar com backup e rollback; validar UI real e registrar REPORT-INFRA",
+      "next_step": "Nenhuma pendência técnica; usuário pode atualizar a tela e salvar zero sem data de cobrança com conferência independente",
       "objective": "Permitir cobrança zero sem data, mantendo conferência independente e validação de cobranças positivas",
-      "source": "/root/mgs-agent/apps/finance-system/private/zero-charge-1588751407975235676/stage-ui-proof.json",
-      "state": "testing_candidate",
+      "source": "reports/finance-zero-charge-1588751407975235676.md;apps/finance-system/private/zero-charge-1588751407975235676/report-infra-receipt.json",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2027-01-02T03:07:20+00:00"
+      "updated_at": "2027-01-02T03:24:18+00:00"
     },
     {
       "agent": "zeus",
@@ -16142,12 +16142,12 @@
     {
       "agent": "ares",
       "id": "shein-1586065783778316461",
-      "next_step": "Aguardar aceite exato de Icaro na origem; retomar apenas QA/ativação dos mesmos IDs e cadastro SB depois do readback terminal",
+      "next_step": "Não repetir ativação nem reverter pausas manuais. SB sem cadastro confirmado: UTMs conferidas, mas a etapa exige QA terminal para o saldo após intervenções e alterações no conjunto de anúncios.",
       "objective": "Duplicar campanha 197 em cinco na Yolokfx-US-SHEIN-EN-05-G001, USD 100 por dia em cada, início imediato após QA",
-      "source": "/root/mgs-agent/data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1586065783778316461/feature-readback-diagnostic.json",
-      "state": "waiting: cópias 205–209 publicadas e pausadas; 10 anúncios conferidos; meta não confirmou brilho e contraste em 10 e carrossel para vídeo em 5; sem ativação ou cadastro sb",
+      "source": "data/ares/meta-ads/state/shein-campaigns/single-clone/shein-1586065783778316461/manual-activation-readback-1588757625376481424.json",
+      "state": "meta confirmou ativação manual das 5 cópias em 25/12 pelo perfil claudia farias. atualmente 205 e 209 ligadas (209 sem anúncio aprovado); 206, 207 e 208 pausadas após ativação. zero writes meta/sb nesta conferência.",
       "thread_id": "1558123871817965589",
-      "updated_at": "2026-12-25T17:06:26+00:00"
+      "updated_at": "2027-01-02T03:21:56+00:00"
     },
     {
       "agent": "ares",
@@ -17641,5 +17641,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:19:51+00:00"
+  "updated_at": "2027-01-02T03:24:18+00:00"
 }

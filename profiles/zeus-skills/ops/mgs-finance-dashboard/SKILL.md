@@ -15,6 +15,8 @@ metadata:
 
 Match approved closing-Sheet values within scope; keep API precision as evidence. Finish phases in order; conferência is read-only.
 
+Expenses: distinguish missing, zero and archived; correct only the named month. Zero charges need no billing date; Conferido still needs its independent review date.
+
 ## Recall and close remuneration-policy decisions
 
 1. For questions about previously discussed targets, read the matching registry entry and initiative checkpoints, then their canonical decision sources. Filter by the finance initiative, remuneration or currency-policy key before returning results; print only matching records and short source sections, not the whole registry or every finance reference.

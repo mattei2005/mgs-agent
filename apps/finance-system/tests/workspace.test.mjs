@@ -16,6 +16,19 @@ test('dated charges exact totals, month gate, legacy undated and input rejection
  const old={edit_amount:'570.24',edit_currency:'USD'};const legacy=[{id:'legacy',date:null,amount:'570.24'}];assert.equal(validateExpenseCharges(legacy,'2026-09',old).amount,'570.24');assert.throws(()=>validateExpenseCharges([{...legacy[0],amount:'600'}],'2026-09',old));
  const prior={charges:legacy};assert.equal(validateExpenseCharges(legacy,'2026-09',old,prior).amount,'570.24');assert.equal(validateExpenseCharges([{id:'a',date:'2026-09-05',amount:'1.123456789012345678'},{id:'b',date:'2026-09-06',amount:'2'}],'2026-09').amount,'3.123456789012345678');
 });
+test('zero charges accept missing date when replacing positive or dated charges',()=>{
+ const old={edit_amount:'15.63',edit_currency:'USD'};
+ for(const prior of [null,{charges:[{id:'legacy',date:null,amount:'15.63'}]},{charges:[{id:'legacy',date:'2026-12-05',amount:'15.63'}]}])for(const amount of ['0','0.00','000.000000000000000000'])for(const date of [null,'']){
+  const out=validateExpenseCharges([{id:'legacy',date,amount}],'2026-12',old,prior);
+  assert.equal(out.amount,'0');assert.equal(out.charges[0].date,null);
+ }
+});
+test('zero date exception remains per charge and rejects invalid positive and date inputs',()=>{
+ const zero={id:'zero',date:null,amount:'0'},paid={id:'paid',date:'2026-12-08',amount:'2.25'};
+ assert.equal(validateExpenseCharges([zero,paid],'2026-12').amount,'2.25');
+ for(const bad of [{...paid,date:null},{...paid,date:null,amount:'0.000000000000000001'},{...zero,amount:'-1'},{...zero,amount:''},{...zero,date:'2026-11-01'},{...zero,date:'2026-12-32'}])assert.throws(()=>validateExpenseCharges([bad],'2026-12'));
+ assert.throws(()=>validateExpenseCharges([zero,{...paid,date:null}],'2026-12'));
+});
 test('company expense review fast path proves financial origin and fails closed',()=>{
  const prior={kind:'expense',id:'company|142',target:'company|142',category:'company',label:'SB Tech Bot:',amount:'629.28',currency:'CAD',direction:'debit',archived:false,status:'A conferir',checked_on:null},existing={...prior,edit_amount:'629.28',edit_currency:'CAD'},next={...prior,status:'Conferido',checked_on:'2026-09-22'};
  assert.equal(expenseReviewUnchanged(existing,prior,next),true);
@@ -80,6 +93,12 @@ test('financial workspace: daily blanks, expenses CRUD, payroll, FX lifecycle, r
   await change({target:ce.id,label:ce.label,status:'Conferido',checked_on:'2026-09-25'});ce=(await sept()).domain.expenses.find(e=>e.id===ce.id);assert.equal(ce.charges[0].date,'2026-09-10');assert.equal(ce.checked_on,'2026-09-25');
   await change({target:ce.id,label:ce.label,archived:true});ce=(await sept()).domain.expenses.find(e=>e.id===ce.id);assert.equal(Number(ce.usd),0);assert.equal(ce.charges.length,1);
   await change({target:ce.id,label:ce.label,archived:false});ce=(await sept()).domain.expenses.find(e=>e.id===ce.id);assert.equal(ce.edit_amount,'50');assert.equal(ce.charges.length,1);
+  // Exact zero + missing billing date + an independent next-year review date.
+  await change({target:ce.id,label:ce.label,currency:'CAD',charges:[{id:'sep10',date:null,amount:'0'}],status:'Conferido',checked_on:'2027-01-01'});
+  ce=(await sept()).domain.expenses.find(e=>e.id===ce.id);assert.equal(ce.edit_amount,'0');assert.equal(Math.abs(Number(ce.usd)),0);assert.equal(ce.charges[0].date,null);assert.equal(ce.status,'Conferido');assert.equal(ce.checked_on,'2027-01-01');
+  const zeroRevision=(await sept()).revision;
+  await post('/api/scenarios/workspace-2026-09/expenses',{revision:zeroRevision,category:'company',target:ce.id,label:ce.label,currency:'CAD',charges:[{id:'sep10',date:null,amount:'1'}],status:'Conferido',checked_on:'2027-01-01'},400);
+  assert.equal((await sept()).revision,zeroRevision);
   const augAfter=(await db.query('SELECT * FROM scenarios WHERE id=$1',[WORKSPACE])).rows[0];assert.deepEqual(augAfter,augBefore);
   await fs.writeFile(path.join(root,'private/ui-redesign-1546005809845243944/api-evidence.json'),JSON.stringify({pass:true,test_database:directory,baseline_preserved:true,blank_input:true,expense_crud:true,payroll_protected:true,fixed_quote_preserved:true,invalids_editable:true,revision_conflict:true}));
  }finally{await new Promise(r=>server.close(r));await db.close();}

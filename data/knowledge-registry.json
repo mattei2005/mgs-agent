@@ -6559,6 +6559,23 @@
       "updated_at": "2027-01-02T03:15:33+00:00"
     },
     {
+      "canonical_key": "ares.shein.roi-history-daily.presentation.default-approval",
+      "canonical_source": "data/ares/meta-ads/policies/shein-roi-history-daily.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "ares.campaign-ops",
+      "effective_at": "2027-01-01T22:24:57-05:00",
+      "id": "ARES-SHEIN-ROI-HISTORY-DEFAULT-1588759981757562963",
+      "kind": "decision",
+      "owner": "Ares",
+      "review_due": null,
+      "status": "active",
+      "superseded_by": null,
+      "title": "Aprovação do formato padrão do histórico SHEIN nesta thread",
+      "updated_at": "2027-01-02T03:25:35+00:00"
+    },
+    {
       "canonical_key": "ares.shein.reporting.rps-visible-column",
       "canonical_source": "/root/.hermes/profiles/ares/skills/growth/direct-traffic-shein-operations/references/canonical-report-renderer.md",
       "consumers": [
@@ -20699,5 +20716,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:15:33+00:00"
+  "updated_at": "2027-01-02T03:25:35+00:00"
 }

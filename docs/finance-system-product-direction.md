@@ -50,7 +50,7 @@ Decisão de Rodolfo na thread1545426987756298340: uma cobrança de Despesas Gera
 
 A data de conferência é independente da data da cobrança e da competência: `Conferido` continua exigindo uma data válida de revisão, permitindo por exemplo `01/01/2027` para revisar um mês anterior. Não inventar data de cobrança nem alterar valores de meses específicos como teste da correção. Esta decisão supersede somente a exigência incondicional de data ao zerar uma cobrança; demais validações, histórico e proteções de escrita permanecem.
 
-Estado de implantação e provas: checkpoint `ZEUS-FINANCE-ZERO-CHARGE-1588751407975235676`; evidências em `apps/finance-system/private/zero-charge-1588751407975235676/`. A decisão não equivale, por si só, a confirmação de publicação.
+Implantação publicada e validada: `reports/finance-zero-charge-1588751407975235676.md`; checkpoint `ZEUS-FINANCE-ZERO-CHARGE-1588751407975235676`; evidências em `apps/finance-system/private/zero-charge-1588751407975235676/`. Gates completos e navegador produtivo confirmaram a regra, sem alterações nos lançamentos financeiros reais.
 
 ## Despesas e conciliação G002 — 1552090743085076510
 
