@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Inventário de infraestrutura compartilhada MGS. Gerado por infra-discovery.sh.",
-    "updated_at": "2027-01-01T22:35:39-05:00",
+    "updated_at": "2027-01-02T03:55:59.996607+00:00",
     "generated_by": "infra-discovery.sh"
   },
   "system_packages": [
@@ -87804,6 +87804,72 @@
         "path": "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/billing-origin-meta-id-and-brand.md",
         "sha256": "769cef2f329983377a4ae30963c43e87e36c382fa72cec71244091e76ef80f0e",
         "verified": true
+      }
+    },
+    {
+      "id": "finance-january-expenses-1588766489102655509",
+      "agent": "zeus",
+      "type": "finance_monthly_expense_alignment",
+      "authority_message_ids": [
+        "1588766148336291931",
+        "1588766489102655509"
+      ],
+      "thread_id": "1545426987756298340",
+      "updated_at": "2027-01-02T03:55:59.996607+00:00",
+      "status": "completed_verified",
+      "report_path": "reports/finance-january-expenses-1588766489102655509.md",
+      "evidence_path": "/root/mgs-agent/apps/finance-system/private/january-expenses-1588766489102655509",
+      "source": "workspace-2026-12",
+      "target": "workspace-2027-01",
+      "source_revision": 1178,
+      "target_revision": 2,
+      "matched": 30,
+      "dated_components": 18,
+      "sms_excluded": true,
+      "audit_ids": [
+        "11015",
+        "11016",
+        "11017",
+        "11018",
+        "11019",
+        "11020",
+        "11021",
+        "11022",
+        "11023",
+        "11024",
+        "11025",
+        "11026",
+        "11027",
+        "11028",
+        "11029",
+        "11030",
+        "11031",
+        "11032",
+        "11033",
+        "11034",
+        "11035",
+        "11036",
+        "11037",
+        "11038",
+        "11039",
+        "11040",
+        "11041",
+        "11042",
+        "11043",
+        "11044"
+      ],
+      "backup": "/home/mgsfinance/releases/pg-auth-1545934831664242748/private/january-expenses-1588766489102655509-before.json.gz",
+      "totals_original": {
+        "USD": "2241.25",
+        "BRL": "50"
+      },
+      "status_all_active": "A conferir",
+      "exception_missing_source_date": "Wire Fee",
+      "protected_scopes_preserved": true,
+      "api_readback": true,
+      "skill_readback": {
+        "path": "/root/.hermes/profiles/zeus/skills/ops/mgs-finance-dashboard/references/billing-origin-meta-id-and-brand.md",
+        "sha256": "e7e79a6875a163bee9371be2bf8c8d94216322336b14c28fdab1e5ef4fda4d3e"
       }
     }
   ],

@@ -9077,12 +9077,12 @@
     {
       "agent": "zeus",
       "id": "ZEUS-FINANCE-JAN-EXPENSES-1588766489102655509",
-      "next_step": "Aplicar transação com backup/revisão; recalcular; verificar valores, datas, revisão e isolamento",
+      "next_step": "Nenhuma escrita pendente; Wire Fee permanece sem data porque a fonte dezembro não informa data, sem inventar cobrança",
       "objective": "Igualar despesas gerais janeiro2027 a dezembro2026 com datas no mesmo dia de janeiro, A conferir, sem ajuste histórico SMS",
-      "source": "Discord:1588766148336291931;Discord:1588766489102655509;apps/finance-system/private/january-expenses-1588766489102655509/baseline.json",
-      "state": "baseline_verified",
+      "source": "reports/finance-january-expenses-1588766489102655509.md;apps/finance-system/private/january-expenses-1588766489102655509/api-readback.json;apps/finance-system/private/january-expenses-1588766489102655509/report-infra-receipt.json",
+      "state": "completed_verified",
       "thread_id": "1545426987756298340",
-      "updated_at": "2027-01-02T03:51:23+00:00"
+      "updated_at": "2027-01-02T03:56:01+00:00"
     },
     {
       "agent": "zeus",
@@ -17661,5 +17661,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:51:23+00:00"
+  "updated_at": "2027-01-02T03:56:01+00:00"
 }
