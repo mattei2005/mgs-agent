@@ -9076,6 +9076,16 @@
     },
     {
       "agent": "zeus",
+      "id": "ZEUS-FINANCE-JAN-EXPENSES-1588766489102655509",
+      "next_step": "Aplicar transação com backup/revisão; recalcular; verificar valores, datas, revisão e isolamento",
+      "objective": "Igualar despesas gerais janeiro2027 a dezembro2026 com datas no mesmo dia de janeiro, A conferir, sem ajuste histórico SMS",
+      "source": "Discord:1588766148336291931;Discord:1588766489102655509;apps/finance-system/private/january-expenses-1588766489102655509/baseline.json",
+      "state": "baseline_verified",
+      "thread_id": "1545426987756298340",
+      "updated_at": "2027-01-02T03:51:23+00:00"
+    },
+    {
+      "agent": "zeus",
       "id": "ZEUS-FINANCE-JOE-EXCEPTION-1575202919324844063",
       "next_step": "Operação normal;nenhuma pendência. Não reaplicar nem propagar exceção. Aviso já visível; não afirmar leitura humana.",
       "objective": "Joe outubro10% excepcional/pessoal/aviso e datas reais por cotação",
@@ -17651,5 +17661,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T03:32:14+00:00"
+  "updated_at": "2027-01-02T03:51:23+00:00"
 }
