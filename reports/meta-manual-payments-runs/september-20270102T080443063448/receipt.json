@@ -1,0 +1,27 @@
+{
+  "status": "september_invoices_updated_validated",
+  "accounts": 56,
+  "new_columns": "E Invoice; F Dezembro — saldo em aberto",
+  "invoice_period": "2026-12-01",
+  "visible_invoice_numbers": 24,
+  "unpaid_in_tab": 24,
+  "tab_due_usd": "627024.41",
+  "unpaid_bm": 25,
+  "bm_due_usd": "696451.71",
+  "outside_accounts": [
+    {
+      "account_id": "1619565326512341",
+      "source": "business_invoices_index",
+      "invoice": "27040731",
+      "due": "69427.3",
+      "original": "69427.3",
+      "status": "Unpaid",
+      "due_date": "2027-01-31T08:00:00+0000",
+      "billing_period": "2026-12-01"
+    }
+  ],
+  "full_grid_readback": true,
+  "prior_cells_preserved": true,
+  "payments_executed": 0,
+  "run_dir": "/root/mgs-agent/reports/meta-manual-payments-runs/september-20270102T080443063448"
+}
