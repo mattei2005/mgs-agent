@@ -6519,10 +6519,27 @@
       "kind": "policy",
       "owner": "Ares",
       "review_due": null,
+      "status": "superseded",
+      "superseded_by": "ARES-SHEIN-ROI-HISTORY-DAILY-PRESENTATION-1588739390962671740",
+      "title": "Histórico diário SHEIN: legenda e subtotais por faixa de ROI",
+      "updated_at": "2027-01-02T02:05:14+00:00"
+    },
+    {
+      "canonical_key": "ares.shein.roi-history-daily.presentation",
+      "canonical_source": "data/ares/meta-ads/policies/shein-roi-history-daily.json",
+      "consumers": [
+        "ares"
+      ],
+      "domain": "ares.campaign-ops",
+      "effective_at": "2027-01-02T09:58:00-05:00",
+      "id": "ARES-SHEIN-ROI-HISTORY-DAILY-PRESENTATION-1588739390962671740",
+      "kind": "policy",
+      "owner": "Ares",
+      "review_due": null,
       "status": "active",
       "superseded_by": null,
-      "title": "Histórico diário SHEIN: legenda e subtotais por faixa de ROI",
-      "updated_at": "2027-01-02T01:49:26+00:00"
+      "title": "Histórico diário SHEIN: faixa laranja de 0% a 10%",
+      "updated_at": "2027-01-02T02:05:14+00:00"
     },
     {
       "canonical_key": "ares.shein.reporting.rps-visible-column",
@@ -20647,5 +20664,5 @@
     }
   ],
   "schema_version": 1,
-  "updated_at": "2027-01-02T01:49:26+00:00"
+  "updated_at": "2027-01-02T02:05:14+00:00"
 }

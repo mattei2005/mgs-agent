@@ -87273,11 +87273,12 @@
       "scope": "fixed_209_campaigns_20_accounts",
       "delivery": "exact_thread_multipart_readback; scheduler_local",
       "presentation_revision": {
-        "version": 2,
-        "authorization_message_id": "1588734610320130168",
+        "version": 3,
+        "authorization_message_id": "1588739390962671740",
+        "supersedes_authorization_message_id": "1588734610320130168",
         "renderer": "/root/.hermes/profiles/ares/scripts/shein_roi_history/render7.py",
-        "renderer_sha256": "013930969d16ff5ec7ec3a5e1c4bf99f59b596a42dc327c3bf97aa2ca18a13d1",
-        "audit_path": "data/ares/meta-ads/audit/shein/roi-history-daily-1588210546677649500/presentation-1588734610320130168",
+        "renderer_sha256": "bb9f0b6f9f89c92254badbf8437002f8033c5db2090c3345d691ad61ad21ba8c",
+        "audit_path": "data/ares/meta-ads/audit/shein/roi-history-daily-1588210546677649500/presentation-1588739390962671740",
         "first_scheduled_report_day": "2027-01-02"
       },
       "operational_schedule_conflicts": 0,
