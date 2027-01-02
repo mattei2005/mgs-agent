@@ -4,6 +4,10 @@
 
 Use para gerar, corrigir ou validar relatórios financeiros SHEIN, tanto agendados quanto avulsos, e para investigar diferenças entre o relatório e a dashboard Smart Bidding. Consulte a regra e sua vigência em `SHEIN-US-DIRECT.json#/reporting/on_demand_default_layout/financial_source_standard`; autoridade, IDs e estado do rollout pertencem ao contrato/audit, não a esta receita.
 
+## Histórico diário consolidado (7 dias fechados + parcial)
+
+Siga `data/ares/meta-ads/policies/shein-roi-history-daily.json#/presentation`, não o renderer Intraday por conta. Para revisar apenas o layout, reexecute `shein_roi_history/render7.py` em cópia do snapshot publicado, reconcilie cada subtotal ao detalhe financeiro e valide a ordem e o limite UTF-16 das partes. Preserve os recibos entregues e a agenda original. Calcule as faixas com ROI sem arredondar, separe `n/d` e some os subtotais antes de arredondar para exibição.
+
 ## Contagem pontual de ativas com ROI negativo
 
 1. Autentique pedido e origem. Resolva o universo autorizado no catálogo de contas da operação, não no índice de threads ou no cron. Aplique `mgs-ares-asset-scope.py check-account <ID> --json` a cada conta e `mgs-domain-scope.py check --agent ares <host> --json` a cada host dos publishers. Confirme identidade, moeda e fuso por `graph_batch_get` com a identidade corporativa da operação; derive a data civil atual por conta, agrupando apenas datas e moedas coincidentes.

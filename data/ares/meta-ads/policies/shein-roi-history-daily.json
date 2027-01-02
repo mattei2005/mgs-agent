@@ -23,5 +23,16 @@
   "deliver": "local",
   "discord_transport": "Ares exact thread multipart readback",
   "script": "shein-roi-history-daily.py",
+  "presentation": {
+    "version": 2,
+    "authorization_message_id": "1588734610320130168",
+    "first_scheduled_report_day": "2027-01-02",
+    "legend": "Standalone short lines for status, missing values, coverage and partial/incomplete markers; financial source and cutoffs separate.",
+    "subtotal_scope": "Meta configured ACTIVE (A or A*) and calculable unrounded accumulated 8-day ROI",
+    "bands": ["ROI < 0%", "0% <= ROI <= 20%"],
+    "group_by": ["general", "manager_code"],
+    "metrics": ["campaign_count", "spend_usd", "net_revenue_usd", "balance_usd"],
+    "previous_version": "Inline legend and overall campaign counts only; preserve all previously published reports."
+  },
   "rollback": "Pause this Hermes job only; preserve plan, manifests and posted messages."
 }
